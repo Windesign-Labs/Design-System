@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/coverage
+**/.vite
+.git
+.claude
+*.log
+*.local
+**/.env
+**/.env.*
+!**/.env.example
+*.pdf
+packages/cli/registry
+packages/mcp/data
