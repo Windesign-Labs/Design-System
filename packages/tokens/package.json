@@ -11,12 +11,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/superdev-windesign/Design-System.git",
+    "url": "git+https://github.com/Windesign-Labs/Design-System.git",
     "directory": "packages/tokens"
   },
   "homepage": "https://galactic-deepskyblue-toad-85.hostingersite.com",
   "bugs": {
-    "url": "https://github.com/superdev-windesign/Design-System/issues"
+    "url": "https://github.com/Windesign-Labs/Design-System/issues"
   },
   "publishConfig": {
     "access": "public"

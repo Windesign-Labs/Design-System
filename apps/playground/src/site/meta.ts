@@ -2,7 +2,7 @@ import pkg from "../../../../packages/react/package.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
 /** The public repository the site is built from. */
-export const REPO_URL = "https://github.com/superdev-windesign/Design-System";
+export const REPO_URL = "https://github.com/Windesign-Labs/Design-System";
 
 /** The component library's version, shown beside the wordmark. */
 export const VERSION = pkg.version;
