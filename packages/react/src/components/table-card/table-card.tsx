@@ -1,6 +1,7 @@
 "use client";
 // Structure follows Untitled UI's table card (MIT); see THIRD_PARTY_NOTICES.md.
 
+import { Children, createContext, isValidElement, useContext } from "react";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { RiArrowDownLine, RiExpandUpDownLine, RiQuestionLine } from "@remixicon/react";
 import { Button as AriaButton, Cell, Column, useTableOptions } from "react-aria-components";
@@ -35,17 +36,45 @@ import { cx } from "../../utils/cx";
  * `TableSelectionCell` are the checkbox column for `selectionMode="multiple"`.
  */
 
+export type TableCardVariant = "default" | "framed";
+
+const VariantContext = createContext<TableCardVariant>("default");
+
 export interface TableCardProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * `default`: one white card, the header ruled off above the table.
+   * `framed`: a soft-cornered shell with the header in it and the table and
+   * footer in an inset panel (the Card `framed` look).
+   */
+  variant?: TableCardVariant;
   ref?: Ref<HTMLDivElement>;
 }
 
-export function TableCard({ className, ref, ...props }: TableCardProps) {
+export function TableCard({ variant = "default", className, children, ref, ...props }: TableCardProps) {
+  if (variant === "framed") {
+    const items = Children.toArray(children);
+    const isHeader = (c: unknown) => isValidElement(c) && c.type === TableCardHeader;
+    return (
+      <VariantContext.Provider value="framed">
+        <div
+          ref={ref}
+          {...props}
+          className={cx("bui-table-card bui-card-framed flex flex-col overflow-hidden border border-line bg-muted p-1 shadow-raised", className)}
+        >
+          {items.filter(isHeader)}
+          <div className="bui-card-panel overflow-hidden border border-line bg-surface">{items.filter((c) => !isHeader(c))}</div>
+        </div>
+      </VariantContext.Provider>
+    );
+  }
   return (
     <div
       ref={ref}
       {...props}
       className={cx("bui-table-card overflow-hidden rounded-surface border border-line bg-surface shadow-raised", className)}
-    />
+    >
+      {children}
+    </div>
   );
 }
 
@@ -60,8 +89,15 @@ export interface TableCardHeaderProps {
 }
 
 export function TableCardHeader({ title, badge, description, actions, className }: TableCardHeaderProps) {
+  const framed = useContext(VariantContext) === "framed";
   return (
-    <div className={cx("flex flex-col items-start gap-4 border-b border-line px-4 py-5 sm:px-6 md:flex-row md:items-center", className)}>
+    <div
+      className={cx(
+        "flex flex-col items-start gap-4 md:flex-row md:items-center",
+        framed ? "px-3 pt-2 pb-3 sm:px-4" : "border-b border-line px-4 py-5 sm:px-6",
+        className,
+      )}
+    >
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-title-sm-strong text-fg">{title}</h2>

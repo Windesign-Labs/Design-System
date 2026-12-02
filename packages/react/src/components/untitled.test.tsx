@@ -65,3 +65,15 @@ describe("TableCard", () => {
     expect(screen.getByRole("status")).toHaveTextContent("12 selected");
   });
 });
+
+describe("Framed cards", () => {
+  it("puts the header in the shell and the rest in the inset panel", async () => {
+    const { TableCardExample } = await import("../blocks/table-card/table-card-example");
+    const { container } = render(<TableCardExample variant="framed" />);
+    const shell = container.querySelector(".bui-card-framed")!;
+    const panel = shell.querySelector(":scope > .bui-card-panel")!;
+    expect(shell.querySelector(":scope > div h2")).toHaveTextContent("Team members");
+    expect(panel.querySelector("table")).toBeInTheDocument();
+    expect(panel.querySelector("table h2")).toBeNull();
+  });
+});

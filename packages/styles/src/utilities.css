@@ -707,6 +707,47 @@
   }
 }
 
+/* Framed card (Card variant="framed", TableCard variant="framed"): a shell
+   with soft squircle corners and a 4px inset, and a panel inside whose
+   corners run concentric with it. Where corner-shape is supported the radius
+   is drawn as a squircle (a larger radius reads as the same size, with a
+   smoother start); elsewhere it falls back to a plain 20px / 16px corner. */
+@layer utilities {
+  .bui-card-framed {
+    --frame-radius: 20px;
+    --frame-inset: 4px;
+    border-radius: var(--frame-radius);
+  }
+  .bui-card-framed .bui-card-panel {
+    border-radius: calc(var(--frame-radius) - var(--frame-inset));
+  }
+  /* The header sits in the shell's band above the panel. */
+  .bui-card-framed > .bui-card-header {
+    padding: 0.5rem 0.75rem 0.625rem;
+    align-items: center;
+  }
+  .bui-card-framed > .bui-card-header :is(h2, h3, h4) {
+    font-size: var(--ds-text-body-md-strong-size);
+    line-height: var(--ds-text-body-md-strong-line-height);
+    font-weight: var(--ds-text-body-md-strong-weight);
+  }
+  @supports (corner-shape: squircle) {
+    .bui-card-framed {
+      border-radius: calc(var(--frame-radius) * 2.5);
+      corner-shape: squircle;
+    }
+    .bui-card-framed .bui-card-panel {
+      border-radius: calc(var(--frame-radius) * 2.5 - var(--frame-inset) - 1px);
+      corner-shape: squircle;
+    }
+  }
+  @media (max-width: 639px) {
+    .bui-card-framed {
+      --frame-radius: 14px;
+    }
+  }
+}
+
 /* Table card: the checkbox column hugs its box, and the next column starts close to it. */
 @layer components {
   .bui-table :is(th, td).bui-table-select {

@@ -10,6 +10,7 @@ import { Button } from "../../components/button/button";
 import { IconButton } from "../../components/buttons/icon-button";
 import { Pagination } from "../../components/pagination/pagination";
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "../../components/table/table";
+import type { TableCardVariant } from "../../components/table-card/table-card";
 import {
   TableCard,
   TableCardFooter,
@@ -84,7 +85,7 @@ function StatusBadge({ active }: { active: boolean }) {
  * and sortable table with avatars, status and team chips, row actions, and
  * a pagination footer.
  */
-export function TableCardExample({ className }: { className?: string }) {
+export function TableCardExample({ variant, className }: { variant?: TableCardVariant; className?: string }) {
   const [sort, setSort] = useState<SortDescriptor>({ column: "name", direction: "ascending" });
   const [selected, setSelected] = useState<Selection>(new Set(["2"]));
   const [page, setPage] = useState(1);
@@ -100,7 +101,7 @@ export function TableCardExample({ className }: { className?: string }) {
   const count = selected === "all" ? MEMBERS.length : selected.size;
 
   return (
-    <TableCard className={className}>
+    <TableCard variant={variant} className={className}>
       <TableCardHeader
         title="Team members"
         badge={

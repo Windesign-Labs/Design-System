@@ -9,18 +9,21 @@ import { cx } from "../../utils/cx";
  *   outline  paper surface with a hairline rule (default)
  *   sunken   recessed paper, for cards on a white surface
  *   raised   lifted with the raised shadow, for cards that move or float
+ *   framed   a soft-cornered shell with a 4px inset: the header sits in the
+ *            shell and the content goes in a `CardPanel` inside it
  *
  * Make a whole card clickable by giving `CardTitle` an `href`: the title's
  * link stretches over the card, so there's one link to tab to and one name
  * read out, and buttons inside the card keep working above it.
  */
 
-export type CardVariant = "outline" | "sunken" | "raised";
+export type CardVariant = "outline" | "sunken" | "raised" | "framed";
 
 const VARIANT: Record<CardVariant, string> = {
   outline: "border border-line bg-surface",
   sunken: "border border-line bg-sunken",
   raised: "border border-line bg-surface shadow-raised",
+  framed: "bui-card-framed border border-line bg-muted p-1 shadow-raised",
 };
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
@@ -34,7 +37,8 @@ export function Card({ variant = "outline", as: Tag = "div", className, ...props
     <Tag
       {...props}
       className={cx(
-        "bui-card group/card relative flex flex-col overflow-hidden rounded-surface text-fg",
+        "bui-card group/card relative flex flex-col overflow-hidden text-fg",
+        variant !== "framed" && "rounded-surface",
         VARIANT[variant],
         // A stretched title link draws the focus ring around the whole card.
         "has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-focus",
@@ -58,7 +62,7 @@ export interface CardHeaderProps {
 
 export function CardHeader({ title, description, kicker, action, className, children }: CardHeaderProps) {
   return (
-    <div className={cx("flex items-start gap-3 px-5 pt-5", className)}>
+    <div className={cx("bui-card-header flex items-start gap-3 px-5 pt-5", className)}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {kicker && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{kicker}</p>}
         {typeof title === "string" ? <CardTitle>{title}</CardTitle> : title}
@@ -101,6 +105,14 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
 /** The ruled strip at the bottom: actions, a timestamp, a link. Buttons stay clickable over a stretched title. */
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={cx("relative z-10 flex flex-wrap items-center gap-2 border-t border-line px-5 py-3 text-body-sm text-fg-secondary", className)} />;
+}
+
+/**
+ * The inset panel of a `framed` card: its corners follow the shell's, 4px in.
+ * Put charts, lists and tables here; the header stays in the shell above it.
+ */
+export function CardPanel({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div {...props} className={cx("bui-card-panel relative flex-1 overflow-hidden border border-line bg-surface", className)} />;
 }
 
 /** Media flush with the card's top edge. */
