@@ -325,7 +325,7 @@ const SPATIAL_ENTRIES: CatalogEntry[] = [
 
 /* ─────────────────────────────────── Physics ─────────────────────────────────── */
 
-const SKILLS = ["React", "Tokens", "Motion", "Aria", "Figma", "Charts", "Glass", "Moon", "Themes", "Tests", "Docs", "Blocks"];
+const SKILLS = ["React", "Tokens", "Motion", "Aria", "Figma", "Charts", "Brands", "Moon", "Themes", "Tests", "Docs", "Blocks"];
 
 const SKILL_CHIPS = SKILLS.map((s, i) => (
   <Chip key={s} color={(["orange", "lime", "rose", "yellow", "cyan", "blue", "purple"] as const)[i % 7]} className="px-3 py-1.5">

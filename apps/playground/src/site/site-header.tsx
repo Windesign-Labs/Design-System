@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { RiCloseLine, RiGithubLine, RiMenuLine, RiMoonLine, RiSearchLine, RiShapesFill, RiSunLine } from "@remixicon/react";
 import {
-  BRANDS,
   Badge,
   CommandGroup,
   CommandItem,
@@ -20,7 +19,7 @@ import type { Brand } from "@windesign-ds/react";
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";
-import { REPO_URL, VERSION } from "./meta";
+import { REPO_URL, SITE_BRANDS, VERSION } from "./meta";
 import { NAV, entriesIn } from "./routes";
 import type { Route } from "./routes";
 
@@ -51,7 +50,7 @@ function ThemeToggle({ className }: { className?: string }) {
 }
 
 /**
- * Windesign, Moon or Glass, as a dropdown: every component restyles, and the
+ * Windesign or Moon, as a dropdown: every component restyles, and the
  * change spreads out from the control. Each option shows the brand's accent.
  */
 function BrandSwitch({ className }: { className?: string }) {
@@ -73,7 +72,7 @@ function BrandSwitch({ className }: { className?: string }) {
       className={cx("w-auto", className)}
       triggerClassName="h-8"
     >
-      {BRANDS.map(({ id, label, accentColor }) => (
+      {SITE_BRANDS.map(({ id, label, accentColor }) => (
         <SelectItem key={id} id={id} textValue={label}>
           <span className="flex items-center gap-2">
             {/* The brand's own accent, from its token, not the current theme's. */}

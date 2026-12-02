@@ -25,7 +25,7 @@ export const groupBySlug = (slug: string) => GROUPS.find((g) => groupSlug(g.name
 export const PATTERN_GROUPS: Group[] = ["Blocks", "Charts", "Templates"];
 
 /** Components made for one brand's look. */
-export const BRAND_GROUPS: Group[] = ["Moon", "Glass"];
+export const BRAND_GROUPS: Group[] = ["Moon"];
 
 /** The component chapters: everything that isn't a foundation, a pattern or a brand. */
 export const COMPONENT_GROUPS: Group[] = GROUPS.map((g) => g.name).filter((g) => g !== "Foundations" && !PATTERN_GROUPS.includes(g) && !BRAND_GROUPS.includes(g));

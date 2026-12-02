@@ -1,3 +1,4 @@
+import { SITE_BRANDS } from "./meta";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -14,7 +15,6 @@ import {
 } from "@remixicon/react";
 import {
   AnimatedNumber,
-  BRANDS,
   BorderBeam,
   Button,
   CopyButton,
@@ -136,8 +136,8 @@ const INSTALL = "npx windesign-ds@latest add dynamic-island";
 const HERO_STATS: { value: number; label: string }[] = [
   { value: CATALOG.length, label: "components" },
   { value: effectCount, label: "effects" },
-  { value: BRANDS.length, label: "brands" },
-  { value: BRANDS.length * 2, label: "themes" },
+  { value: SITE_BRANDS.length, label: "brands" },
+  { value: SITE_BRANDS.length * 2, label: "themes" },
 ];
 
 /** The hero's numbers. AnimatedNumber counts each up from zero on first render. */
@@ -185,7 +185,7 @@ function Hero() {
         </h1>
 
         <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
-          {CATALOG.length} accessible React components, charts, templates and effects on one set of tokens. Three brands, light and dark, any accent,
+          {CATALOG.length} accessible React components, charts, templates and effects on one set of tokens. Two brands, light and dark, any accent,
           and not one component rewritten to switch.
         </p>
 
@@ -346,14 +346,14 @@ function ComponentMarquee() {
 function BrandShowcase() {
   const { brand, setBrand } = useTheme();
   const control = useRef<HTMLDivElement>(null);
-  const current = BRANDS.find((b) => b.id === brand) ?? BRANDS[0]!;
+  const current = SITE_BRANDS.find((b) => b.id === brand) ?? SITE_BRANDS[0]!;
   return (
     <section aria-labelledby="brands" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <Reveal className="flex flex-col gap-6 lg:col-span-5">
         <SectionHeading
           id="brands"
-          title="One system. Three brands."
-          description="Windesign's tonal teal, Moon's soft panels and Glass's frosted light. Switch here and watch the whole page change: same components, same code, new tokens."
+          title="One system. Two brands."
+          description="Windesign's tonal teal and Moon's soft panels. Switch here and watch the whole page change: same components, same code, new tokens."
         />
         <div ref={control} className="flex flex-col gap-3">
           <SegmentedControl
@@ -367,7 +367,7 @@ function BrandShowcase() {
             }}
             className="flex w-full"
           >
-            {BRANDS.map(({ id, label }) => (
+            {SITE_BRANDS.map(({ id, label }) => (
               <SegmentedControlItem key={id} id={id} className="flex-1">
                 {label}
               </SegmentedControlItem>

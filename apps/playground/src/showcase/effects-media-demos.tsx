@@ -248,7 +248,7 @@ const MEDIA_ENTRIES: CatalogEntry[] = [
 /* ────────────────────────────── Scroll and transitions ────────────────────────────── */
 
 const CHANGES = [
-  ["Glass brand", "A third brand on a thick Liquid Glass material, with 26 components of its own."],
+  ["Moon brand", "A second brand with soft panels, and ten components of its own."],
   ["Moon gets its own forms", "Pill switches, a straight tab underline and 40px controls, from Moon's own source."],
   ["Docs redesign", "A sidebar, breadcrumbs, a filter, and an On this page rail on every component."],
   ["Effects", "Seventy animated components, every one on tokens and still under reduced motion."],
@@ -256,7 +256,7 @@ const CHANGES = [
 
 const TOUR = [
   { title: "Tokens first", description: "Every colour, radius, shadow and duration comes from one set of tokens.", visual: <Art seed="tokens first" /> },
-  { title: "Three brands", description: "Windesign, Moon and Glass restyle every component without a fork.", visual: <Art seed="three brands" /> },
+  { title: "Two brands", description: "Windesign and Moon restyle every component without a fork.", visual: <Art seed="two brands" /> },
   { title: "Light and dark", description: "Themes remap the same names, so nothing branches on theme.", visual: <Art seed="light and dark" /> },
   { title: "Built to be read", description: "React Aria behaviour, one focus ring, and checked contrast.", visual: <Art seed="built to be read" /> },
 ];

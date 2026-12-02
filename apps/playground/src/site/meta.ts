@@ -1,3 +1,4 @@
+import { BRANDS } from "@windesign-ds/react";
 import pkg from "../../../../packages/react/package.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
@@ -26,3 +27,10 @@ export function sourceUrl(entry: CatalogEntry) {
   }
   return undefined;
 }
+
+/**
+ * The brands this site offers. Glass still ships in @windesign-ds/react and
+ * @windesign-ds/styles; the site just doesn't show it. Add it back here (and
+ * in index.html's pre-paint script) to bring it back.
+ */
+export const SITE_BRANDS = BRANDS.filter((brand) => brand.id !== "glass");
