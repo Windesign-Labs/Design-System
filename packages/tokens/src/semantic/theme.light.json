@@ -68,12 +68,12 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{color.paper.600}",
+        "$value": "{color.paper.700}",
         "$description": "text-secondary"
       },
       "tertiary": {
         "$type": "color",
-        "$value": "{color.paper.500}",
+        "$value": "{color.paper.600}",
         "$description": "text-tertiary"
       },
       "disabled": {
@@ -88,16 +88,16 @@
       },
       "danger": {
         "$type": "color",
-        "$value": "{color.red.500}"
+        "$value": "{color.red.600}"
       },
       "danger-placeholder": {
         "$type": "color",
-        "$value": "{color.red.400}"
+        "$value": "{color.red.600}"
       },
       "placeholder": {
         "$type": "color",
-        "$value": "{color.paper.500}",
-        "$description": "text-placeholder (same value in dark)"
+        "$value": "{color.paper.600}",
+        "$description": "text-placeholder"
       }
     },
     "icon": {
@@ -167,7 +167,7 @@
       },
       "danger": {
         "$type": "color",
-        "$value": "{color.red.500}"
+        "$value": "{color.red.600}"
       },
       "control": {
         "$type": "color",
@@ -687,22 +687,22 @@
       "2": {
         "$type": "color",
         "$value": "{color.sky.300}",
-        "$description": "A violet."
+        "$description": "A sky blue."
       },
       "3": {
         "$type": "color",
         "$value": "{color.indigo.300}",
-        "$description": "A warm red."
+        "$description": "An indigo."
       },
       "4": {
         "$type": "color",
         "$value": "{color.cyan.300}",
-        "$description": "A yellow."
+        "$description": "A cyan."
       },
       "5": {
         "$type": "color",
         "$value": "{color.amber.300}",
-        "$description": "A green."
+        "$description": "A warm amber."
       }
     }
   },

@@ -192,6 +192,11 @@
         "$type": "color",
         "$value": "#F06A6A"
       },
+      "dodoria-lighter": {
+        "$type": "color",
+        "$value": "#FF8F8F",
+        "$description": "Danger text on Moon's dark danger tint, where dodoria-light falls short of 4.5:1."
+      },
       "raditz": {
         "$type": "color",
         "$value": "#B3804A"

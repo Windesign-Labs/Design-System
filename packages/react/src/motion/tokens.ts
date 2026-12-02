@@ -10,6 +10,19 @@ export const easing = {
   standard: [0.4, 0, 0.2, 1],
   /** motion.easing.overshoot — small settle past the target */
   overshoot: [0.34, 1.2, 0.64, 1],
+  /** motion.easing.exit — accelerating exits */
+  exit: [0.4, 0, 1, 1],
+} as const;
+
+/**
+ * Interface durations in seconds (motion.duration.* in @windesign-ds/tokens),
+ * for `motion` transitions that sit beside CSS ones. `tokens.test.ts` checks them.
+ */
+export const duration = {
+  fast: 0.1,
+  base: 0.15,
+  moderate: 0.2,
+  slow: 0.25,
 } as const;
 
 /**

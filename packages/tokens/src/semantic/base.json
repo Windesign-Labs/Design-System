@@ -559,6 +559,11 @@
         "$type": "cubicBezier",
         "$value": "{easing.decelerate}"
       },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{easing.accelerate}",
+        "$description": "Accelerating exits: a panel or sheet leaving the screen speeds away rather than easing to a stop."
+      },
       "ease": {
         "$type": "cubicBezier",
         "$value": "{easing.ease}"

@@ -397,7 +397,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.rose.500}"
+          "$value": "{color.rose.400}"
         }
       },
       "yellow": {
@@ -650,22 +650,22 @@
       "2": {
         "$type": "color",
         "$value": "{color.sky.400}",
-        "$description": "A violet."
+        "$description": "A sky blue."
       },
       "3": {
         "$type": "color",
         "$value": "{color.indigo.400}",
-        "$description": "A warm red."
+        "$description": "An indigo."
       },
       "4": {
         "$type": "color",
         "$value": "{color.cyan.400}",
-        "$description": "A yellow."
+        "$description": "A cyan."
       },
       "5": {
         "$type": "color",
         "$value": "{color.amber.400}",
-        "$description": "A green."
+        "$description": "A warm amber."
       }
     }
   },

@@ -152,6 +152,14 @@
         "bg": {
           "$type": "color",
           "$value": "{color.moon.tint-success-dark}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.roshi-light}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.moon.roshi-lighter}"
         }
       },
       "danger": {
@@ -165,7 +173,11 @@
         },
         "text": {
           "$type": "color",
-          "$value": "{color.moon.chichi-light}"
+          "$value": "{color.moon.dodoria-lighter}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.dodoria-light}"
         }
       },
       "warning": {
@@ -176,12 +188,28 @@
         "bg": {
           "$type": "color",
           "$value": "{color.moon.tint-warning-dark}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.krillin}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.moon.krillin-light}"
         }
       },
       "info": {
         "bg": {
           "$type": "color",
           "$value": "{color.moon.tint-info-dark}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.whis-light}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.moon.whis-lighter}"
         }
       }
     },
@@ -274,6 +302,70 @@
         "fg": {
           "$type": "color",
           "$value": "{color.moon.chichi-light}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.chichi} 24%, transparent)"
+        }
+      },
+      "blue": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.whis} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.whis-lighter}"
+        }
+      },
+      "cyan": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.hit} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.hit-light}"
+        }
+      },
+      "lime": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.roshi} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.roshi-lighter}"
+        }
+      },
+      "orange": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.raditz} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.raditz-light}"
+        }
+      },
+      "purple": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.frieza} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.frieza-lighter}"
+        }
+      },
+      "yellow": {
+        "bg": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.krillin} 24%, transparent)"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.moon.krillin-light}"
         }
       }
     },
@@ -298,6 +390,38 @@
         "$type": "color",
         "$value": "{color.moon.hit}"
       }
+    },
+    "indicator": {
+      "green": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.moon.roshi-light}"
+        },
+        "halo": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.roshi-light} 24%, transparent)"
+        }
+      },
+      "yellow": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.moon.krillin}"
+        },
+        "halo": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.krillin} 24%, transparent)"
+        }
+      },
+      "indigo": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.moon.whis-light}"
+        },
+        "halo": {
+          "$type": "color",
+          "$value": "color-mix(in srgb, {color.moon.whis-light} 24%, transparent)"
+        }
+      }
     }
   },
   "gradient": {
@@ -318,6 +442,20 @@
         "disabled": {
           "$type": "gradient",
           "$value": "linear-gradient({color.paper.800}, {color.paper.800})"
+        }
+      },
+      "danger": {
+        "default": {
+          "$type": "gradient",
+          "$value": "linear-gradient({color.moon.dodoria}, {color.moon.dodoria})"
+        },
+        "hover": {
+          "$type": "gradient",
+          "$value": "linear-gradient({color.moon.dodoria-deep}, {color.moon.dodoria-deep})"
+        },
+        "pressed": {
+          "$type": "gradient",
+          "$value": "linear-gradient({color.moon.dodoria-deeper}, {color.moon.dodoria-deeper})"
         }
       }
     }

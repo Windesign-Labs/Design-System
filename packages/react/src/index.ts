@@ -61,7 +61,7 @@ export * from "./components/step-wizard/step-wizard";
 export * from "./components/stat-card/stat-card";
 
 export { ChevronDownSmall, ChevronLeft16, ChevronRight16, ChevronRightSmall, ChevronSortDown, ChevronUpDownSmall } from "./icons/chevrons";
-export { easing, effectDuration, layoutSpring } from "./motion/tokens";
+export { duration, easing, effectDuration, layoutSpring } from "./motion/tokens";
 export { focusRing, focusRingInset, focusRingNative } from "./recipes/focus-ring";
 export { cx } from "./utils/cx";
 
