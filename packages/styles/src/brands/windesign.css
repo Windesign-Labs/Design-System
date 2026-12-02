@@ -219,3 +219,27 @@
   background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ds-color-accent-600) 45%, var(--ds-color-border-field)), var(--ds-elevation-raised);
 }
+
+/* Status colours. Success text matches the success icon (one green, not two
+   shades). Danger and warning text and icons move one or two steps brighter
+   so a small mark reads clearly, and the dark danger and warning tints use
+   the bright 500 hue instead of a muddy 800, so they no longer look
+   blackish. Moon and Glass keep their own values. */
+:root:not([data-brand])[data-theme="light"],
+[data-brand="windesign"][data-theme="light"],
+:is(:root:not([data-brand]), [data-brand="windesign"]) [data-theme="light"]:not([data-brand], [data-brand="moon"] *, [data-brand="glass"] *) {
+  --ds-color-status-success-text: var(--ds-color-green-700);
+  --ds-color-status-warning-fg: var(--ds-color-amber-700);
+  --ds-color-status-warning-text: var(--ds-color-amber-700);
+  --ds-color-status-danger-fg: var(--ds-color-red-600);
+  --ds-color-status-danger-text: var(--ds-color-red-600);
+}
+
+:root:not([data-brand])[data-theme="dark"],
+[data-brand="windesign"][data-theme="dark"],
+:is(:root:not([data-brand]), [data-brand="windesign"]) [data-theme="dark"]:not([data-brand], [data-brand="moon"] *, [data-brand="glass"] *) {
+  --ds-color-status-warning-bg: color-mix(in srgb, var(--ds-color-amber-500) 16%, transparent);
+  --ds-color-status-danger-bg: color-mix(in srgb, var(--ds-color-red-500) 18%, transparent);
+  --ds-color-status-danger-fg: var(--ds-color-red-400);
+  --ds-color-status-danger-text: var(--ds-color-red-400);
+}
