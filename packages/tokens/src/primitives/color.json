@@ -1213,6 +1213,53 @@
       "$type": "color",
       "$value": "#fff"
     },
+    "harbor": {
+      "50": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.016 252)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(94.5% 0.036 253)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(89.5% 0.066 253)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(82% 0.1 254)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(72% 0.135 255)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(61% 0.155 255)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "oklch(53% 0.155 256)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(44.5% 0.14 256)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(37% 0.115 257)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(30% 0.09 258)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(22% 0.065 258)"
+      },
+      "$description": "Windesign accent: a clear harbour blue, on Lagoon's lightness steps so every contrast pair holds. Buttons sit on 700 in light; marks, rings and fills on 600."
+    },
     "lagoon": {
       "50": {
         "$type": "color",
@@ -1258,104 +1305,104 @@
         "$type": "color",
         "$value": "oklch(22% 0.038 195)"
       },
-      "$description": "Windesign accent (Tonal teal): a muted teal. Buttons sit on 700 in light; marks, rings and fills on 600."
+      "$description": "The accent before Windesign went blue: a muted teal. Kept as an accent choice. Buttons sit on 700 in light; marks, rings and fills on 600."
     },
     "accent": {
       "50": {
         "$type": "color",
-        "$value": "{color.lagoon.50}"
+        "$value": "{color.harbor.50}"
       },
       "100": {
         "$type": "color",
-        "$value": "{color.lagoon.100}"
+        "$value": "{color.harbor.100}"
       },
       "200": {
         "$type": "color",
-        "$value": "{color.lagoon.200}"
+        "$value": "{color.harbor.200}"
       },
       "300": {
         "$type": "color",
-        "$value": "{color.lagoon.300}"
+        "$value": "{color.harbor.300}"
       },
       "400": {
         "$type": "color",
-        "$value": "{color.lagoon.400}"
+        "$value": "{color.harbor.400}"
       },
       "500": {
         "$type": "color",
-        "$value": "{color.lagoon.500}"
+        "$value": "{color.harbor.500}"
       },
       "600": {
         "$type": "color",
-        "$value": "{color.lagoon.600}"
+        "$value": "{color.harbor.600}"
       },
       "700": {
         "$type": "color",
-        "$value": "{color.lagoon.700}"
+        "$value": "{color.harbor.700}"
       },
       "800": {
         "$type": "color",
-        "$value": "{color.lagoon.800}"
+        "$value": "{color.harbor.800}"
       },
       "900": {
         "$type": "color",
-        "$value": "{color.lagoon.900}"
+        "$value": "{color.harbor.900}"
       },
       "950": {
         "$type": "color",
-        "$value": "{color.lagoon.950}"
+        "$value": "{color.harbor.950}"
       }
     },
     "paper": {
       "50": {
         "$type": "color",
-        "$value": "oklch(98.4% 0.006 190)"
+        "$value": "oklch(98.4% 0.006 252)"
       },
       "100": {
         "$type": "color",
-        "$value": "oklch(95.8% 0.013 188)"
+        "$value": "oklch(95.8% 0.013 250)"
       },
       "200": {
         "$type": "color",
-        "$value": "oklch(93.4% 0.017 187)"
+        "$value": "oklch(93.4% 0.017 249)"
       },
       "300": {
         "$type": "color",
-        "$value": "oklch(87.2% 0.024 187)"
+        "$value": "oklch(87.2% 0.024 249)"
       },
       "400": {
         "$type": "color",
-        "$value": "oklch(76.5% 0.027 189)"
+        "$value": "oklch(76.5% 0.027 251)"
       },
       "500": {
         "$type": "color",
-        "$value": "oklch(61.5% 0.028 191)"
+        "$value": "oklch(62% 0.028 253)"
       },
       "600": {
         "$type": "color",
-        "$value": "oklch(49.5% 0.026 193)"
+        "$value": "oklch(49.5% 0.026 255)"
       },
       "700": {
         "$type": "color",
-        "$value": "oklch(40% 0.023 195)"
+        "$value": "oklch(40% 0.023 257)"
       },
       "800": {
         "$type": "color",
-        "$value": "oklch(30.5% 0.019 196)"
+        "$value": "oklch(30.5% 0.019 258)"
       },
       "900": {
         "$type": "color",
-        "$value": "oklch(23.5% 0.016 197)"
+        "$value": "oklch(23.5% 0.016 259)"
       },
       "925": {
         "$type": "color",
-        "$value": "oklch(20% 0.014 197)"
+        "$value": "oklch(20% 0.014 259)"
       },
       "950": {
         "$type": "color",
-        "$value": "oklch(16.5% 0.013 198)"
+        "$value": "oklch(16.5% 0.013 260)"
       },
-      "$description": "Windesign neutrals (Tonal teal): cool greys tinted towards teal. 950 is the ink in light and the page in dark. Moon and Glass re-point this ramp."
+      "$description": "Windesign neutrals: cool greys tinted towards blue. 950 is the ink in light and the page in dark. Moon and Glass re-point this ramp."
     },
     "terracotta": {
       "50": {

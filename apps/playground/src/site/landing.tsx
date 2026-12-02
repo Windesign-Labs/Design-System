@@ -353,7 +353,7 @@ function BrandShowcase() {
         <SectionHeading
           id="brands"
           title="One system. Two brands."
-          description="Windesign's tonal teal and Moon's soft panels. Switch here and watch the whole page change: same components, same code, new tokens."
+          description="Windesign's harbour blue and Moon's soft panels. Switch here and watch the whole page change: same components, same code, new tokens."
         />
         <div ref={control} className="flex flex-col gap-3">
           <SegmentedControl

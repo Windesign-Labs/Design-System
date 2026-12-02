@@ -8,14 +8,16 @@ const root = document.documentElement;
 const accent600 = () => root.style.getPropertyValue("--ds-color-accent-600");
 
 afterEach(() => {
-  applyAccent("lagoon");
+  applyAccent("harbor");
   localStorage.clear();
   delete (document as { startViewTransition?: unknown }).startViewTransition;
 });
 
 describe("accent helpers", () => {
   it("maps presets onto their ramp, shifted where text needs it", () => {
-    expect(accentVariables("lagoon")).toBeNull();
+    expect(accentVariables("harbor")).toBeNull();
+    // The teal Windesign used to wear stays a preset too.
+    expect(accentVariables("lagoon")!["--ds-color-accent-600"]).toBe("var(--ds-color-lagoon-600)");
     // The old default stays a preset, so a stored "terracotta" still resolves.
     expect(accentVariables("terracotta")!["--ds-color-accent-600"]).toBe("var(--ds-color-terracotta-600)");
     expect(accentVariables("blue")!["--ds-color-accent-600"]).toBe("var(--ds-color-blue-600)");
@@ -79,7 +81,7 @@ describe("AccentPicker", () => {
         <Current />
       </ThemeProvider>,
     );
-    expect(screen.getByRole("radio", { name: "Lagoon" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Harbor" })).toBeChecked();
     expect(screen.getByRole("button", { name: /Reset/ })).toBeDisabled();
 
     await user.click(screen.getByRole("radio", { name: "Blue" }));
@@ -89,7 +91,7 @@ describe("AccentPicker", () => {
     expect(screen.getByText("Accent: Blue")).toHaveAttribute("role", "status");
 
     await user.click(screen.getByRole("button", { name: /Reset/ }));
-    expect(screen.getByText("lagoon")).toBeInTheDocument();
+    expect(screen.getByText("harbor")).toBeInTheDocument();
     expect(accent600()).toBe("");
     expect(localStorage.getItem("test-accent")).toBeNull();
   });

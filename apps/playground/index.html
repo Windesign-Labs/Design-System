@@ -35,9 +35,9 @@
         var brand = localStorage.getItem("ds-brand");
         if (brand === "moon") root.dataset.brand = brand;
         var a = localStorage.getItem("ds-accent");
-        var presets = { terracotta: ["terracotta", 0], red: ["red", 0], orange: ["orange", 100], emerald: ["emerald", 100], teal: ["teal", 100], blue: ["blue", 0], purple: ["purple", 0], fuchsia: ["fuchsia", 0] };
+        var presets = { lagoon: ["lagoon", 0], terracotta: ["terracotta", 0], red: ["red", 0], orange: ["orange", 100], emerald: ["emerald", 100], teal: ["teal", 100], blue: ["blue", 0], purple: ["purple", 0], fuchsia: ["fuchsia", 0] };
         var mix = { 50: "white 92%", 100: "white 84%", 200: "white 68%", 300: "white 50%", 400: "white 32%", 500: "white 16%", 600: "", 700: "black 16%", 800: "black 32%", 900: "black 48%", 950: "black 62%" };
-        if (a && a !== "lagoon") {
+        if (a && a !== "harbor") {
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].forEach(function (s) {
             var p = presets[a];
             var v = p ? "var(--ds-color-" + p[0] + "-" + Math.min(950, s + p[1]) + ")" : mix[s] ? "color-mix(in oklab, " + a + ", " + mix[s] + ")" : a;

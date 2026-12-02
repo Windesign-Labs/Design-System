@@ -644,22 +644,22 @@
     "effect": {
       "1": {
         "$type": "color",
-        "$value": "{color.teal.400}",
+        "$value": "{color.blue.400}",
         "$description": "Decorative palette for effects (auroras, beams, confetti): a cool blue."
       },
       "2": {
         "$type": "color",
-        "$value": "{color.cyan.400}",
+        "$value": "{color.sky.400}",
         "$description": "A violet."
       },
       "3": {
         "$type": "color",
-        "$value": "{color.emerald.400}",
+        "$value": "{color.indigo.400}",
         "$description": "A warm red."
       },
       "4": {
         "$type": "color",
-        "$value": "{color.sky.400}",
+        "$value": "{color.cyan.400}",
         "$description": "A yellow."
       },
       "5": {

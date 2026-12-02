@@ -245,7 +245,7 @@ function ProseDemo() {
   return (
     <Prose dropCap className="w-full">
       <p>
-        One hue does most of the work. Cool tide-grey pages, deep teal-black type and a single lagoon accent keep the interface calm, so the
+        One hue does most of the work. Cool blue-grey pages, deep blue-black type and a single harbour-blue accent keep the interface calm, so the
         content leads. Corners are soft and buttons are pills.
       </p>
       <h2>Why one typeface</h2>
