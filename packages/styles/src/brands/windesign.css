@@ -167,3 +167,42 @@
 :where(:root:not([data-brand]), [data-brand="windesign"]) .bui-toggle:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-selected][data-disabled] {
   opacity: 0.5;
 }
+
+/* Switch: a solid track with a white knob, no tick (Untitled UI's toggle).
+   Off is a light grey with a little Cobalt mixed in, so it sits with the
+   theme; as in Untitled UI the knob's shadow draws the edge on white.
+   Sizes follow Untitled UI: sm 36×20, md 44×24, lg 52×28; the knob sits
+   2px inside and travels the track width less its height. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-switch-track:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  --sw-w: 2.75rem;
+  --sw-h: 1.5rem;
+  --sw-off: color-mix(in oklch, var(--ds-color-accent-600) 10%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  --sw-off-hover: color-mix(in oklch, var(--ds-color-accent-600) 18%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  width: var(--sw-w);
+  height: var(--sw-h);
+  border-width: 0;
+  background-color: var(--sw-off);
+  transition: background-color var(--ds-motion-duration-fast) ease;
+  &[data-size="sm"] { --sw-w: 2.25rem; --sw-h: 1.25rem; }
+  &[data-size="lg"] { --sw-w: 3.25rem; --sw-h: 1.75rem; }
+  &[data-shape="rectangle"] { border-radius: 0.375rem; }
+  & .bui-switch-tick { display: none; }
+  & .bui-switch-knob {
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: auto;
+    height: calc(var(--sw-h) - 0.25rem);
+    aspect-ratio: 1;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgb(16 24 40 / 0.18), 0 1px 2px rgb(16 24 40 / 0.1);
+    --tw-ring-shadow: 0 0 #0000;
+  }
+  &[data-selected] .bui-switch-knob { translate: calc(var(--sw-w) - var(--sw-h)) 0; }
+  &[data-shape="rectangle"] .bui-switch-knob { border-radius: 0.25rem; }
+}
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is([dir="rtl"] .bui-switch-track, .bui-switch-track:dir(rtl))[data-selected]:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) .bui-switch-knob {
+  translate: calc(var(--sw-h) - var(--sw-w)) 0;
+}
+:where(:root:not([data-brand]), [data-brand="windesign"]) .group[data-hovered] > .bui-switch-track:not([data-selected]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  background-color: var(--sw-off-hover);
+}

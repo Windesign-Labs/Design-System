@@ -124,3 +124,21 @@
 [data-shape="cawar"] :is(.bui-segmented-thumb, .bui-segmented-item) {
   border-radius: calc(var(--ds-radius-control-md) - 3px);
 }
+
+/* Switch: a squircle tile, not a pill. Track radius is 0.42 × height and
+   the knob 0.42 × its own size (round fallback 0.25 ×), the same height
+   rule as every other control. */
+[data-shape="cawar"] .bui-switch-track {
+  border-radius: calc(var(--sw-h, 1.5rem) * 0.25);
+  & .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.25); }
+}
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"] .bui-switch-track {
+    border-radius: calc(var(--sw-h, 1.5rem) * 0.42);
+    corner-shape: squircle;
+    & .bui-switch-knob {
+      border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.42);
+      corner-shape: squircle;
+    }
+  }
+}

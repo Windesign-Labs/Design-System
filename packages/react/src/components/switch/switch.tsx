@@ -92,6 +92,8 @@ export function SwitchTrack({
     <span
       aria-hidden
       data-selected={on || undefined}
+      data-size={size}
+      data-shape={shape}
       className={cx(
         "bui-switch-track relative shrink-0 overflow-hidden border bg-muted transition-[border-color]",
         motion,
