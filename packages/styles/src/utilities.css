@@ -721,6 +721,12 @@
   .bui-card-framed .bui-card-panel {
     border-radius: calc(var(--frame-radius) - var(--frame-inset));
   }
+  /* Anything else that sits in the shell's 4px inset (a metric tile, a
+     sliding highlight) takes the same concentric radius as the panel, so its
+     corners follow the shell's instead of a small radius that gets clipped. */
+  .bui-card-framed .bui-card-inset {
+    border-radius: calc(var(--frame-radius) - var(--frame-inset));
+  }
   /* The header sits in the shell's band above the panel. */
   .bui-card-framed > .bui-card-header {
     padding: 0.5rem 0.75rem 0.625rem;
@@ -736,7 +742,7 @@
       border-radius: calc(var(--frame-radius) * 2.5);
       corner-shape: squircle;
     }
-    .bui-card-framed .bui-card-panel {
+    .bui-card-framed :is(.bui-card-panel, .bui-card-inset) {
       border-radius: calc(var(--frame-radius) * 2.5 - var(--frame-inset) - 1px);
       corner-shape: squircle;
     }
