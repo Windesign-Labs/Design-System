@@ -38,7 +38,7 @@ type IconComponent = ComponentType<{
 const styles = sortCx({
   group: [
     "inline-flex items-stretch isolate",
-    "bui-control rounded-control-md border border-line-control bg-surface",
+    "bui-control rounded-control-md border border-line-field bg-surface",
     // Hairlines between items, outer corners rounded-sm on the first/last item
     "divide-x divide-line overflow-hidden",
   ].join(" "),

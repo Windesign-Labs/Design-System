@@ -52,8 +52,8 @@ export function Alert({ tone = "neutral", title, children, icon, actions, onDism
     >
       {Icon && <Icon aria-hidden className={cx("mt-px size-5 shrink-0", t.iconColor)} />}
       <div className={cx("flex min-w-0 flex-1 flex-col gap-1", onDismiss && "pe-6")}>
-        {title && <p className={cx("text-body-md-strong", t.accent)}>{title}</p>}
-        {children && <div className="text-body-md text-pretty text-fg">{children}</div>}
+        {title && <p className={cx("bui-alert-title text-body-md-strong", t.accent)}>{title}</p>}
+        {children && <div className="bui-alert-body text-body-md text-pretty text-fg">{children}</div>}
         {actions && <div className="mt-2 flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
       {onDismiss && (

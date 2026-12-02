@@ -17,17 +17,17 @@
       },
       "md": {
         "$type": "dimension",
-        "$value": "{radius.10}"
+        "$value": "{radius.8}"
       }
     },
     "item": {
       "$type": "dimension",
-      "$value": "{radius.8}",
+      "$value": "{radius.6}",
       "$description": "Day cells, small selectable items"
     },
     "tile": {
       "$type": "dimension",
-      "$value": "{radius.8}",
+      "$value": "{radius.6}",
       "$description": "Small icon tiles (20px and under)"
     },
     "chip": {
@@ -36,17 +36,17 @@
     },
     "surface": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.12}",
       "$description": "Cards and month panels"
     },
     "overlay": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.8}",
       "$description": "Menus, listboxes"
     },
     "panel": {
       "$type": "dimension",
-      "$value": "{radius.20}",
+      "$value": "{radius.16}",
       "$description": "Large popovers and dialogs"
     },
     "action": {
@@ -87,6 +87,11 @@
         "$type": "dimension",
         "$value": "{radius.20}"
       }
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Modal dialogs and drawers (Untitled UI rounded-2xl)"
     }
   },
   "size": {
@@ -97,11 +102,11 @@
       },
       "sm": {
         "$type": "dimension",
-        "$value": "{size.32}"
+        "$value": "{size.36}"
       },
       "md": {
         "$type": "dimension",
-        "$value": "{size.36}"
+        "$value": "{size.40}"
       }
     },
     "icon": {

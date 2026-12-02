@@ -45,10 +45,10 @@ export type DialogFrame = "modal" | "drawer-start" | "drawer-end" | "drawer-bott
 export const DialogFrameContext = createContext<DialogFrame>("modal");
 
 const FRAME: Record<DialogFrame, string> = {
-  modal: "max-h-full rounded-overlay border shadow-overlay",
+  modal: "max-h-full rounded-dialog border shadow-overlay",
   "drawer-start": "h-full border-e",
   "drawer-end": "h-full border-s",
-  "drawer-bottom": "max-h-full rounded-t-overlay border-t",
+  "drawer-bottom": "max-h-full rounded-t-dialog border-t",
 };
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";

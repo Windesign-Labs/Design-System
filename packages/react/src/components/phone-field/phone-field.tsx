@@ -125,7 +125,7 @@ export function PhoneField({
         className={cx(
           fieldShell({ isDisabled, isInvalid }, "md"),
           "ps-1",
-          !isDisabled && "hover:not-focus-within:ring-line-control-hover",
+          !isDisabled && "hover:not-focus-within:ring-line-field-hover",
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >

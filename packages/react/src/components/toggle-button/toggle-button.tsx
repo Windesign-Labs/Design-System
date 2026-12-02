@@ -65,7 +65,7 @@ export function ToggleButtonGroup({ className, ...props }: ToggleButtonGroupProp
     <AriaToggleButtonGroup
       {...props}
       className={cx(
-        "inline-flex gap-0.5 rounded-control-md border border-line-control bg-surface p-0.5",
+        "inline-flex gap-0.5 rounded-control-md border border-line-field bg-surface p-0.5",
         "data-[orientation=vertical]:flex-col",
         "[&>*]:rounded-control-sm",
         className,

@@ -34,11 +34,11 @@ export function Card({ variant = "outline", as: Tag = "div", className, ...props
     <Tag
       {...props}
       className={cx(
-        "group/card relative flex flex-col overflow-hidden rounded-surface text-fg",
+        "bui-card group/card relative flex flex-col overflow-hidden rounded-surface text-fg",
         VARIANT[variant],
         // A stretched title link draws the focus ring around the whole card.
         "has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-focus",
-        "has-[[data-card-link]]:transition-[border-color,box-shadow] has-[[data-card-link]]:duration-(--ds-motion-duration-base) has-[[data-card-link]]:hover:border-line-control",
+        "has-[[data-card-link]]:transition-[border-color,box-shadow] has-[[data-card-link]]:duration-(--ds-motion-duration-base) has-[[data-card-link]]:hover:border-line-hover",
         className,
       )}
     />

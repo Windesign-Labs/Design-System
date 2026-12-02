@@ -64,12 +64,12 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
       {...props}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={(state) => cx(
-        "group inline-flex max-w-full cursor-default items-center gap-1 rounded-chip border border-line-control bg-surface text-fg",
+        "group inline-flex max-w-full cursor-default items-center gap-1 rounded-chip border border-line-field bg-surface text-fg",
         "transition-[background-color,border-color,color] duration-(--ds-motion-duration-base)",
         "group-data-[size=md]/tags:h-7 group-data-[size=md]/tags:px-2 group-data-[size=md]/tags:text-body-sm-strong",
         "group-data-[size=sm]/tags:h-6 group-data-[size=sm]/tags:px-1.5 group-data-[size=sm]/tags:text-caption-strong",
         state.selectionMode !== "none" && "cursor-pointer",
-        "data-[hovered]:border-line-control-hover data-[hovered]:bg-surface-hover",
+        "data-[hovered]:border-line-field-hover data-[hovered]:bg-surface-hover",
         "data-[selected]:border-accent-600 data-[selected]:bg-accent-600 data-[selected]:text-on-action",
         "data-[disabled]:cursor-not-allowed data-[disabled]:border-line data-[disabled]:text-fg-disabled",
         "data-[allows-removing]:pe-0.5",

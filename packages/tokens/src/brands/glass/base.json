@@ -80,6 +80,10 @@
         "$type": "dimension",
         "$value": "{radius.24}"
       }
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.24}"
     }
   },
   "font": {
@@ -127,6 +131,18 @@
       "scale": {
         "$type": "number",
         "$value": "{scale.103}"
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.32}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.36}"
       }
     }
   }

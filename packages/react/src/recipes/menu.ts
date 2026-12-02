@@ -8,13 +8,13 @@
  *
  * The panel lifts off the page (the overlay shadow) and slides a few pixels
  * out from its trigger's side as it fades in. Rows nest inside the panel's
- * corner (overlay radius minus the 6px padding, about the control radius);
+ * corner (Untitled UI: 8px panel, 6px rows in a 6px inset);
  * the row under the pointer or keyboard takes the hover surface, and the
  * chosen row carries a short accent rule in its margin.
  */
 export const MENU_POPOVER_SURFACE = [
   "max-w-[calc(100vw-32px)] overflow-y-auto",
-  "rounded-overlay border glass-panel p-1.5 shadow-overlay",
+  "rounded-overlay border glass-panel px-1.5 py-1 shadow-overlay",
   "transition-[opacity,translate] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
   "data-[entering]:opacity-0 data-[exiting]:opacity-0",
   "data-[placement=bottom]:data-[entering]:-translate-y-1 data-[placement=top]:data-[entering]:translate-y-1",
@@ -30,7 +30,7 @@ export const MENU_POPOVER_WIDTH = "w-66.5";
 export const MENU_ITEMS_CONTAINER = "flex w-full flex-col gap-0.5 outline-none";
 
 export const MENU_ITEM = [
-  "relative flex min-h-control-sm w-full cursor-pointer items-center gap-2 rounded-control-md px-2 py-1.5 text-start",
+  "relative flex min-h-control-sm w-full cursor-pointer items-center gap-2 rounded-item px-2.5 py-2 text-start",
   "text-body-md text-fg outline-none transition-colors duration-(--ds-motion-duration-fast)",
 ].join(" ");
 

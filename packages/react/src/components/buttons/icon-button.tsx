@@ -52,7 +52,7 @@ const styles = sortCx({
     // Same outline, hover and press as Button's secondary variant, so the two sit together.
     "bui-button-secondary relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
     "bg-surface text-icon",
-    "border border-line-control",
+    "border border-line-field",
     "select-none cursor-pointer press-motion",
     focusRingNative,
     "hover:border-fg hover:text-fg",

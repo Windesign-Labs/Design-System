@@ -157,6 +157,22 @@
       "group": {
         "$type": "color",
         "$value": "{color.ios.glass-line}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.paper.400}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.paper.400}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.border.control}"
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{color.border.control-hover}"
       }
     },
     "status": {
@@ -413,6 +429,14 @@
       "surface-disabled": {
         "$type": "color",
         "$value": "{color.ios.glass-inset}"
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.paper.100}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.paper.50}"
       }
     },
     "progress": {

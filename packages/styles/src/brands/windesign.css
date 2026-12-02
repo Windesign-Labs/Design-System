@@ -1,0 +1,109 @@
+/* Windesign (the default brand), on Untitled UI's component spec.
+   Scoped so a page or preview set to Moon or Glass never picks these up.
+   Untitled UI is MIT licensed; see THIRD_PARTY_NOTICES.md. */
+
+/* Solid buttons: the hover shade fades in (Untitled UI uses a quick linear
+   colour change) instead of wicking up, and the button carries the
+   skeuomorphic edge: a hairline inner ring, a 2px darker base and an xs drop. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  box-shadow:
+    inset 0 0 0 1px rgb(10 13 18 / 0.18),
+    inset 0 -2px 0 0 rgb(10 13 18 / 0.05),
+    0 1px 2px 0 rgb(10 13 18 / 0.05);
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))::before {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity var(--ds-motion-duration-fast) linear;
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-hovered]:not([data-disabled])::before {
+  opacity: 1;
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+  box-shadow: none;
+}
+
+/* The faint white rim along the top of a solid button. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *)):not([data-disabled])::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+
+/* Cards: Untitled UI's container is a 1px secondary border with an xs drop. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-card:not(:where([data-brand="moon"] *, [data-brand="glass"] *)):not(.bg-sunken) {
+  box-shadow: var(--ds-elevation-raised);
+}
+
+/* Tables: a grey header band in sentence case with small medium text, a
+   light rule under it, roomier cells and secondary text for data. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-table:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  & th {
+    padding: 0.75rem 1.5rem;
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-text-caption-strong-size);
+    line-height: var(--ds-text-caption-strong-line-height);
+    font-weight: var(--ds-text-caption-strong-weight);
+    text-transform: none;
+    color: var(--ds-color-text-tertiary);
+    background-color: var(--ds-color-bg-sunken);
+    border-bottom: 1px solid var(--ds-color-border-default);
+  }
+  & td {
+    padding: 1rem 1.5rem;
+    color: var(--ds-color-text-secondary);
+  }
+  & :is(th, td):first-child {
+    padding-inline-start: 1.5rem;
+  }
+  & :is(th, td):last-child {
+    padding-inline-end: 1.5rem;
+  }
+  & tbody tr:not(:last-child) {
+    border-bottom-color: var(--ds-color-border-default);
+  }
+  &.bui-table-sticky th {
+    border-bottom-color: transparent;
+    background-color: var(--ds-color-bg-sunken);
+    box-shadow: inset 0 -1px 0 var(--ds-color-border-default);
+  }
+  &.bui-table-sm th {
+    padding: 0.5rem 1rem;
+  }
+  &.bui-table-sm td {
+    padding: 0.625rem 1rem;
+  }
+  &.bui-table-sm :is(th, td):first-child {
+    padding-inline-start: 1rem;
+  }
+  &.bui-table-sm :is(th, td):last-child {
+    padding-inline-end: 1rem;
+  }
+}
+
+/* Pill badges carry a hairline ring in their own colour (Untitled UI's 200 ring). */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-chip:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Alerts: one container for every tone (white, secondary border, xs drop);
+   the tone lives in the icon only, as in Untitled UI. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-alert:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  background-color: var(--ds-color-bg-surface);
+  border-color: var(--ds-color-border-default);
+  box-shadow: var(--ds-elevation-raised);
+
+  & .bui-alert-title {
+    color: var(--ds-color-text-primary);
+  }
+  & .bui-alert-body {
+    color: var(--ds-color-text-secondary);
+  }
+}

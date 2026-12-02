@@ -80,6 +80,44 @@ SOFTWARE.
 default palette (MIT License, © Tailwind Labs, Inc.) by
 `packages/tokens/scripts/sync-tailwind-palette.mjs`.
 
+## Untitled UI
+
+Windesign's component spec (sizes, radii, borders, shadows, field focus,
+table, tabs and badge treatments) follows the Untitled UI React kit
+(https://github.com/untitleduico/react), used under the MIT License below.
+These files are adapted from it:
+
+| This repository | Untitled UI source |
+|---|---|
+| `packages/react/src/components/featured-icon/featured-icon.tsx` | `components/foundations/featured-icon/featured-icon.tsx` |
+| `packages/react/src/components/badge-group/badge-group.tsx` | `components/base/badges/badge-groups.tsx` |
+| `packages/react/src/components/pagination-dots/pagination-dots.tsx` | `components/application/pagination/pagination-dot.tsx`, `pagination-line.tsx` |
+| `packages/styles/src/brands/windesign.css`, and the Windesign values in `packages/tokens/src/semantic/*.json` and `primitives/effects.json` | `styles/theme.css`, `components/base/**` |
+
+```
+MIT License
+
+Copyright (c) 2025 Untitled UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Moon Design System
 
 The Moon brand takes its colour values, shadows, typeface choice and component

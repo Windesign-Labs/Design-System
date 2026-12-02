@@ -91,8 +91,8 @@ export function TreeSelect({
           aria-labelledby={`${id}-label ${id}-value`}
           aria-describedby={description ? `${id}-description` : undefined}
           className={cx(
-            "bui-control flex h-control-md w-full cursor-pointer items-center gap-1.5 rounded-control-md border border-line-control bg-surface px-2.5 text-start text-body-md shadow-raised",
-            "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-line-control-hover data-[hovered]:bg-surface-hover",
+            "bui-control flex h-control-md w-full cursor-pointer items-center gap-1.5 rounded-control-md border border-line-field bg-surface px-2.5 text-start text-body-md shadow-raised",
+            "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-line-field-hover data-[hovered]:bg-surface-hover",
             "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
             focusRing,
           )}

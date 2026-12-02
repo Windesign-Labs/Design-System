@@ -35,7 +35,7 @@ export function EmptyState({ icon: Icon, media, title, description, actions, siz
       className={cx(
         "flex flex-col items-center text-center",
         size === "md" ? "gap-4 px-6 py-12" : "gap-3 px-4 py-8",
-        variant === "ruled" && "rounded-surface border border-dashed border-line-control",
+        variant === "ruled" && "rounded-surface border border-dashed border-line-hover",
         className,
       )}
     >

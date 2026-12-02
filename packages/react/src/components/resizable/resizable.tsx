@@ -193,7 +193,7 @@ function ResizeHandle({ horizontal, rtl, label, controls, value, min, max, group
       <span
         aria-hidden
         className={cx(
-          "z-10 rounded-full border border-line-control bg-surface shadow-raised transition-colors group-hover:border-line-control-hover",
+          "z-10 rounded-full border border-line-field bg-surface shadow-raised transition-colors group-hover:border-line-field-hover",
           horizontal ? "h-6 w-1.5" : "h-1.5 w-6",
         )}
       />

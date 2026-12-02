@@ -22,7 +22,6 @@ import type {
 import { Label } from "./label";
 import { HintText } from "./hint-text";
 import { cx, sortCx } from "../../utils/cx";
-import { FIELD_RULE } from "../../recipes/field";
 
 /**
  * Architecture (mirrors the Untitled UI / React Aria pattern):
@@ -135,13 +134,12 @@ const inputStyles = sortCx({
     "relative flex w-full items-center",
     "rounded-control-md",
     "bg-surface text-icon-tertiary",
-    "ring ring-inset ring-line-control",
+    "shadow-raised ring ring-inset ring-line-field",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
-    FIELD_RULE,
   ].join(" "),
 
   // Heights come from the control size tokens, so Input matches Button and the
-  // other fields in every brand (36/32 in Windesign, 40/32 in Moon).
+  // other fields in every brand (40/36 in Windesign, 40/32 in Moon).
   fieldSize: {
     medium: "min-h-control-md px-2",
     small: "min-h-control-sm px-1.5",
@@ -202,17 +200,17 @@ export function InputBase({
             !isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-line-control-hover",
+            "ring-line-field-hover",
           // Focus wins over hover
           isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-focus after:scale-x-100",
+            "ring-emphasis ring-focus",
           // Disabled
           isDisabled &&
-            "bg-field-disabled text-field-icon-disabled",
+            "bg-field-disabled text-field-icon-disabled shadow-none",
           // Invalid
-          isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
+          isInvalid && "ring-line-danger text-icon-danger",
           isInvalid && isFocusWithin && !isDisabled && "ring-emphasis",
           ctx.fieldClassName,
           fieldClassName,
@@ -224,7 +222,7 @@ export function InputBase({
           {hasAddon ? (
             leadingAddon
           ) : Leading ? (
-            <Leading className={inputStyles.icon} aria-hidden />
+            <Leading className={cx(inputStyles.icon, "ms-1 me-1 text-icon-tertiary")} aria-hidden />
           ) : null}
           <AriaInput
             ref={ref}

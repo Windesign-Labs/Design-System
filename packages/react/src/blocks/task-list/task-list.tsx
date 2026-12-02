@@ -37,7 +37,7 @@ function StatusIcon({ status }: { status: TaskStatus }) {
     );
   }
   const map = {
-    pending: { className: "border border-dashed border-line-control", icon: null },
+    pending: { className: "border border-dashed border-line-hover", icon: null },
     done: { className: "bg-status-success text-status-success-text", icon: RiCheckLine },
     failed: { className: "bg-status-danger text-status-danger-text", icon: RiCloseLine },
     skipped: { className: "bg-muted text-fg-secondary", icon: RiSkipForwardLine },

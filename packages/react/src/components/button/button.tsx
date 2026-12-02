@@ -11,25 +11,25 @@ import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
 /**
- * Button, set flat on the paper.
+ * Button, on the Untitled UI button spec.
  *
  *                  md (default)        sm                  xs
- *   height         control-md (36)     control-sm (32)     control-xs (24)
- *   padding        px 12               px 10               px 8
- *   gap            6                   6                   4
+ *   height         control-md (40)     control-sm (36)     control-xs (24)
+ *   padding        px 14               px 12               px 8
+ *   gap            4                   4                   4
  *   icon           20                  18                  14
  *   text           body-md-strong      body-md-strong      caption-emphasis
  *   icon-only      square at the control height
  *
- *   primary    flat ink (the accent in dark); the hover shade wicks up from
- *              the bottom edge (see bg-action-primary)
- *   danger     flat red, deepening the same way
- *   secondary  a paper outline that inks in to full ink on hover
- *   tertiary   quiet: accent text, no fill until hover tints it
+ *   primary    solid accent with a soft inner edge; hover deepens the fill
+ *              (Untitled UI's skeuomorphic primary, see brands/windesign.css)
+ *   danger     solid red, deepening the same way
+ *   secondary  white with the field border and an xs shadow; hover fills grey
+ *   tertiary   quiet: no fill until hover tints it
  *   ink        always the text colour, in any brand or theme, for an action
  *              that belongs with black-and-white selection rather than the accent
  *
- * No drop shadows. A trailing icon (usually an arrow) steps forward on hover.
+ * Only the xs shadow on outlined buttons. A trailing icon (usually an arrow) steps forward on hover.
  *
  * Built on React Aria's Button, so state styling uses its data attributes
  * (`data-hovered`, `data-pressed`, `data-disabled`, `data-focus-visible`)
@@ -74,8 +74,8 @@ const styles = {
   ].join(" "),
 
   size: {
-    md: "bui-button-md h-control-md gap-1.5 rounded-control-md px-3 text-body-md-strong",
-    sm: "h-control-sm gap-1.5 rounded-control-sm px-2.5 text-body-md-strong",
+    md: "bui-button-md h-control-md gap-1 rounded-control-md px-3.5 text-body-md-strong",
+    sm: "h-control-sm gap-1 rounded-control-sm px-3 text-body-md-strong",
     xs: "h-control-xs gap-1 rounded-control-xs px-2 text-caption-emphasis",
   },
 
@@ -106,9 +106,9 @@ const styles = {
     danger: "bui-button-solid bg-action-danger text-on-action data-[disabled]:text-action-danger-fg-disabled",
     ink: "bg-fg text-canvas transition-colors data-[hovered]:bg-fg-secondary data-[pressed]:bg-fg-secondary data-[disabled]:bg-muted data-[disabled]:text-fg-disabled",
     secondary: [
-      "bui-button-secondary border border-line-control bg-surface text-fg",
-      "data-[hovered]:border-fg data-[pressed]:border-fg data-[pressed]:bg-surface-pressed",
-      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled",
+      "bui-button-secondary border border-line-field bg-surface text-fg shadow-raised",
+      "transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-surface-hover data-[pressed]:bg-surface-pressed",
+      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
     ].join(" "),
     tertiary: [
       "bg-transparent text-action-tertiary-fg",

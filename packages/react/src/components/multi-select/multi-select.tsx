@@ -117,7 +117,7 @@ export function MultiSelect<T extends MultiSelectOption>({
         className={cx(
           fieldShell({ isDisabled, isInvalid }, "md"),
           // The shell lights up whenever the input or a tag inside it has focus.
-          !isDisabled && "hover:not-focus-within:ring-line-control-hover",
+          !isDisabled && "hover:not-focus-within:ring-line-field-hover",
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
@@ -134,7 +134,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                     id={item.id}
                     textValue={item.label}
                     className={cx(
-                      "inline-flex h-control-xs max-w-full items-center gap-0.5 rounded-chip border border-line-control bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
+                      "inline-flex h-control-xs max-w-full items-center gap-0.5 rounded-chip border border-line-field bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
                       focusRing,
                     )}
                   >

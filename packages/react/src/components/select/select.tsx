@@ -23,7 +23,7 @@ import type {
 } from "react-aria-components";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing } from "../../recipes/focus-ring";
-import { FIELD_INPUT, FIELD_RULE, fieldShell } from "../../recipes/field";
+import { FIELD_INPUT, fieldShell } from "../../recipes/field";
 import {
   MENU_ITEM,
   MENU_ITEM_ACTIVE,
@@ -115,14 +115,13 @@ export function Select<T extends object>({
             ref={triggerRef}
             className={cx(
               "relative flex w-full cursor-pointer items-center justify-between rounded-control-md",
-              "border border-line-control bg-surface text-fg",
-              "transition-[background-color,border-color,padding,font-size] duration-(--ds-motion-duration-moderate)",
-              "data-[hovered]:border-line-control-hover",
-              FIELD_RULE,
-              isOpen && "border-focus after:scale-x-100",
-              focusRing,
-              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary",
-              size === "sm" ? "gap-1 px-1.75 py-1 text-body-sm" : "gap-1.5 px-2.5 py-2 text-body-md",
+              "bui-control bg-surface text-fg shadow-raised ring ring-inset ring-line-field outline-none",
+              "transition-[background-color,box-shadow] duration-(--ds-motion-duration-fast)",
+              "data-[hovered]:ring-line-field-hover",
+              (isOpen || undefined) && "ring-emphasis ring-focus",
+              "data-[focus-visible]:ring-emphasis data-[focus-visible]:ring-focus",
+              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
+              size === "sm" ? "min-h-control-sm gap-2 px-3 text-body-md" : "min-h-control-md gap-2 px-3 text-body-md",
               triggerClassName,
             )}
           >

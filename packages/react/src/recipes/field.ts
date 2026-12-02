@@ -3,12 +3,10 @@ import { cx } from "../utils/cx";
 /**
  * The text-field shell shared by every field built after Input: ComboBox,
  * NumberField, SearchField, PasswordField, DateField, TimeField, ColorField
- * and MultiSelect. It matches Input's look, a ledger field: a surface with a
- * crisp 1px control outline that darkens on hover. Focus turns the outline
- * to the focus colour and draws a pen rule along the bottom edge from the
- * start; an invalid field holds that rule in danger red (thickening the
- * outline while focused) instead of tinting the whole field. Disabled is a
- * flat fill.
+ * and MultiSelect. It matches Input's look, on the Untitled UI field spec: a white surface
+ * with the 1px field border and an xs shadow. Focus thickens the outline to
+ * 2px in the focus colour; an invalid field holds a danger outline (2px while
+ * focused). Disabled is a flat fill.
  *
  * Pass the render state of the React Aria `Group` (or field) that wraps the
  * input; every flag is optional so plain elements can use it too.
@@ -36,15 +34,15 @@ export const FIELD_RULE = cx(
 export function fieldShell(state: FieldShellState, size: FieldSize = "md") {
   const focused = (state.isFocusWithin || state.isFocused) && !state.isDisabled;
   return cx(
-    "relative flex w-full items-center rounded-control-md bg-surface text-icon-tertiary ring ring-inset ring-line-control",
+    "relative flex w-full items-center rounded-control-md bg-surface text-icon-tertiary shadow-raised ring ring-inset ring-line-field",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
     FIELD_RULE,
     size === "md" ? "min-h-control-md gap-1.5 px-2.5" : "min-h-control-sm gap-1 px-2",
-    state.isHovered && !focused && !state.isDisabled && !state.isInvalid && "ring-line-control-hover",
-    focused && !state.isInvalid && "ring-focus after:scale-x-100",
-    state.isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
+    state.isHovered && !focused && !state.isDisabled && !state.isInvalid && "ring-line-field-hover",
+    focused && !state.isInvalid && "ring-emphasis ring-focus",
+    state.isInvalid && "ring-line-danger text-icon-danger",
     state.isInvalid && focused && "ring-emphasis",
-    state.isDisabled && "cursor-not-allowed bg-field-disabled text-field-icon-disabled",
+    state.isDisabled && "cursor-not-allowed bg-field-disabled text-field-icon-disabled shadow-none",
   );
 }
 

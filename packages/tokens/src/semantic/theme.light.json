@@ -4,56 +4,56 @@
     "bg": {
       "canvas": {
         "$type": "color",
-        "$value": "{color.paper.100}",
+        "$value": "{color.paper.50}",
         "$description": "background-full"
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.paper.50}",
+        "$value": "{color.white}",
         "$description": "background-primary-default"
       },
       "surface-hover": {
         "$type": "color",
-        "$value": "{color.paper.100}",
+        "$value": "{color.paper.50}",
         "$description": "background-primary-hover, dropdown-item-hover-background"
       },
       "surface-pressed": {
         "$type": "color",
-        "$value": "{color.paper.200}",
+        "$value": "{color.paper.100}",
         "$description": "background-primary-active"
       },
       "surface-disabled": {
         "$type": "color",
-        "$value": "{color.paper.100}",
+        "$value": "{color.paper.50}",
         "$description": "background-primary-disabled"
       },
       "sunken": {
         "$type": "color",
-        "$value": "{color.paper.200}",
+        "$value": "{color.paper.50}",
         "$description": "background-secondary-default"
       },
       "sunken-hover": {
         "$type": "color",
-        "$value": "{color.paper.300}",
+        "$value": "{color.paper.100}",
         "$description": "background-secondary-hover"
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.paper.200}",
+        "$value": "{color.paper.100}",
         "$description": "background-tertiary-default"
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.paper.300}",
+        "$value": "{color.paper.200}",
         "$description": "background-quaternary-default"
       },
       "muted-hover": {
         "$type": "color",
-        "$value": "{color.paper.300}"
+        "$value": "{color.paper.200}"
       },
       "strong-hover": {
         "$type": "color",
-        "$value": "{color.paper.400}"
+        "$value": "{color.paper.300}"
       },
       "danger-subtle": {
         "$type": "color",
@@ -143,17 +143,17 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.paper.300}",
+        "$value": "{color.paper.200}",
         "$description": "border-button-default"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.paper.400}",
+        "$value": "{color.paper.300}",
         "$description": "border-button-hover"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{color.paper.400}",
+        "$value": "{color.paper.300}",
         "$description": "border-button-active"
       },
       "focus": {
@@ -163,7 +163,7 @@
       },
       "group": {
         "$type": "color",
-        "$value": "{color.paper.300}"
+        "$value": "{color.paper.200}"
       },
       "danger": {
         "$type": "color",
@@ -179,7 +179,17 @@
       },
       "separator": {
         "$type": "color",
-        "$value": "{color.paper.300}"
+        "$value": "{color.paper.200}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.paper.300}",
+        "$description": "Edge of text fields, select triggers and outline buttons (Untitled UI border-primary). Containers use border.default; checkbox, radio and switch use border.control for 3:1."
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{color.paper.300}",
+        "$description": "Field border on hover. Untitled UI keeps it unchanged; Moon and Glass darken it."
       }
     },
     "selection": {
@@ -379,71 +389,71 @@
       "blue": {
         "bg": {
           "$type": "color",
-          "$value": "{color.blue.200}"
+          "$value": "{color.blue.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.blue.800}"
+          "$value": "{color.blue.700}"
         }
       },
       "cyan": {
         "bg": {
           "$type": "color",
-          "$value": "{color.cyan.200}"
+          "$value": "{color.cyan.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.cyan.800}"
+          "$value": "{color.cyan.700}"
         }
       },
       "lime": {
         "bg": {
           "$type": "color",
-          "$value": "{color.lime.200}"
+          "$value": "{color.lime.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.lime.800}"
+          "$value": "{color.lime.700}"
         }
       },
       "orange": {
         "bg": {
           "$type": "color",
-          "$value": "{color.orange.200}"
+          "$value": "{color.orange.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.orange.800}"
+          "$value": "{color.orange.700}"
         }
       },
       "purple": {
         "bg": {
           "$type": "color",
-          "$value": "{color.purple.100}"
+          "$value": "{color.purple.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.purple.600}"
+          "$value": "{color.purple.700}"
         }
       },
       "rose": {
         "bg": {
           "$type": "color",
-          "$value": "{color.rose.200}"
+          "$value": "{color.rose.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.rose.800}"
+          "$value": "{color.rose.700}"
         }
       },
       "yellow": {
         "bg": {
           "$type": "color",
-          "$value": "{color.yellow.200}"
+          "$value": "{color.yellow.50}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.yellow.800}"
+          "$value": "{color.yellow.700}"
         }
       }
     },
@@ -749,17 +759,17 @@
   "elevation": {
     "raised": {
       "$type": "shadow",
-      "$value": "{shadow.rule}",
+      "$value": "{shadow.xs}",
       "$description": "shadow-rule"
     },
     "overlay": {
       "$type": "shadow",
-      "$value": "{shadow.float}",
+      "$value": "{shadow.lg}",
       "$description": "shadow-float"
     },
     "hairline": {
       "$type": "shadow",
-      "$value": "{shadow.rule}"
+      "$value": "{shadow.xs}"
     },
     "control-checked": {
       "$type": "shadow",

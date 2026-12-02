@@ -101,7 +101,7 @@ export function TabList<T extends object>({ className, ref, ...props }: TabListP
         {...props}
         className={(state) =>
           cx(
-            "bui-tabs-list flex w-full items-center gap-1 border-b border-separator",
+            "bui-tabs-list flex w-full items-center gap-3 border-b border-separator",
             typeof className === "function" ? className(state) : className,
           )
         }
@@ -109,7 +109,7 @@ export function TabList<T extends object>({ className, ref, ...props }: TabListP
       {underline && (
         <span
           aria-hidden
-          className="bui-tabs-indicator pointer-events-none absolute -bottom-px left-0 h-1 bg-accent-600 ink-lens transition-[transform,width] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
+          className="bui-tabs-indicator pointer-events-none absolute -bottom-px left-0 h-0.5 bg-accent-600 transition-[transform,width] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
           style={{
             transform: `translateX(${underline.left}px)`,
             width: underline.width,
@@ -136,7 +136,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
       {...props}
       className={(state) =>
         cx(
-          "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-2.5 py-2 whitespace-nowrap",
+          "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-1 pt-1 pb-2.5 whitespace-nowrap",
           "outline-none transition-colors duration-(--ds-motion-duration-base) ease-standard",
           "focus-visible:rounded-control-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           state.isDisabled && "cursor-not-allowed opacity-50",
@@ -152,7 +152,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
               isSelected
                 ? "text-body-md-strong text-fg"
                 : // Same weight as the selected tab, so labels don't shift width on selection.
-                  "text-body-md-strong text-fg-secondary group-data-[hovered]/tab:text-fg",
+                  "text-body-md-strong text-fg-tertiary group-data-[hovered]/tab:text-fg-secondary",
             )}
           >
             {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
@@ -161,8 +161,8 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
           {count != null && (
             <span
               className={cx(
-                "inline-flex items-center font-mono text-caption tabular-nums whitespace-nowrap",
-                isSelected ? "text-fg" : "text-fg-tertiary",
+                "inline-flex items-center rounded-full px-2 text-caption-strong tabular-nums whitespace-nowrap ring ring-inset",
+                isSelected ? "bg-muted text-fg ring-line" : "bg-sunken text-fg-secondary ring-line",
               )}
             >
               {count}

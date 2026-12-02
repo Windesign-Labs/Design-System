@@ -110,7 +110,7 @@ export function Composer({
   return (
     <form onSubmit={send} className={cx("flex w-full flex-col gap-2", className)}>
       <ComposerLoader active={isWorking} radius={10} className="w-full">
-        <div className="flex flex-col gap-1.5 rounded-panel border border-line-control p-1.5 shadow-raised">
+        <div className="flex flex-col gap-1.5 rounded-panel border border-line-field p-1.5 shadow-raised">
           {files.length > 0 && (
             <ul aria-label="Attached files" className="flex flex-wrap gap-1.5 px-1.5 pt-1">
               {files.map((file, i) => (

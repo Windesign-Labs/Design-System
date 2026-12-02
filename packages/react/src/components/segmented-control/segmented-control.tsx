@@ -96,7 +96,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       className={(state) =>
         cx(
           "bui-segmented relative inline-flex items-start gap-0.5 rounded-control-md",
-          variant === "solid" && "border border-line bg-surface p-0.5",
+          variant === "solid" && "border border-line bg-sunken p-1",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -104,7 +104,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       {variant === "solid" && thumb && (
         <span
           aria-hidden
-          className="bui-segmented-thumb pointer-events-none absolute left-0 top-0 rounded-control-sm bg-fg transition-[transform,width,height] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
+          className="bui-segmented-thumb pointer-events-none absolute left-0 top-0 rounded-item bg-surface shadow-raised ring ring-inset ring-line-field transition-[transform,width,height] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
           style={{
             transform: `translate(${thumb.left}px, ${thumb.top}px)`,
             width: thumb.width,
@@ -135,12 +135,12 @@ export function SegmentedControlItem({
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-control-sm px-2.5 py-1 text-center whitespace-nowrap",
+          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item px-3 py-1.5 text-center whitespace-nowrap",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           state.isSelected
-            ? cx("text-body-md-strong", variant === "solid" ? "text-canvas" : "text-fg")
-            : "text-body-md-strong text-fg-secondary hover:text-fg",
+            ? "text-body-md-strong text-fg"
+            : "text-body-md-strong text-fg-tertiary hover:text-fg-secondary",
           // Plain segments mark the choice with a short accent rule.
           variant === "plain" &&
             "after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent-600 after:transition-[scale] after:duration-(--ds-motion-duration-moderate)",

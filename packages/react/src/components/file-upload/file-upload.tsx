@@ -220,7 +220,7 @@ export function FileUpload({
             ? "border-solid border-line"
             : dragOver
               ? "border-dashed border-focus"
-              : "border-dashed border-line-control group-hover:border-fg",
+              : "border-dashed border-line-hover group-hover:border-accent-600",
           "transition-[border-color] duration-(--ds-motion-duration-moderate) ease-out",
         )}
       />

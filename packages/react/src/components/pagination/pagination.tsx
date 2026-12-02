@@ -68,12 +68,12 @@ function paginationRange(
 
 // No transition on the cells: animating background/shadow/color makes the
 // previously-active number visibly fade out ("flicker") on every page change.
-const cell = "flex size-control-sm shrink-0 items-center justify-center rounded-control-sm font-mono text-body-sm tabular-nums";
+const cell = "flex size-control-md shrink-0 items-center justify-center rounded-control-md text-body-md-strong tabular-nums";
 
 /** Below this nav width, Previous/Next drop their labels and siblingCount
  *  clamps to 0 — the full-label, full-sibling layout starts clipping
- *  somewhere around 380–420px depending on totalPages' digit count. */
-const COMPACT_WIDTH = 420;
+ *  somewhere around 480–520px with the 40px cells, depending on totalPages' digit count. */
+const COMPACT_WIDTH = 520;
 
 function useIsCompact() {
   const ref = useRef<HTMLElement>(null);
@@ -146,8 +146,8 @@ export function Pagination({
                   cell,
                   "cursor-pointer press-motion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   item === page
-                    ? "bg-fg text-canvas"
-                    : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
+                    ? "bg-surface-hover text-fg"
+                    : "text-fg-tertiary hover:bg-surface-hover hover:text-fg-secondary",
                 )}
               >
                 {item}

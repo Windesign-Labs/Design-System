@@ -93,7 +93,7 @@ export function SwitchTrack({
       aria-hidden
       data-selected={on || undefined}
       className={cx(
-        "bui-switch-track relative shrink-0 overflow-hidden border bg-surface transition-[border-color]",
+        "bui-switch-track relative shrink-0 overflow-hidden border bg-muted transition-[border-color]",
         motion,
         s.track,
         r.track,
@@ -119,7 +119,7 @@ export function SwitchTrack({
           s.thumb,
           s.offset,
           r.thumb,
-          on ? cx("bg-surface text-accent-600", s.travel) : hover ? "bg-line-control-hover" : "bg-line-control",
+          on ? cx("bg-surface text-accent-600 shadow-raised", s.travel) : "bg-surface shadow-raised ring ring-line-control",
         )}
       >
         {on && (

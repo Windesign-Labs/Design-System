@@ -268,7 +268,7 @@ export function MeetingScheduler({
               <div className="flex flex-col gap-3 pt-2 pb-3">
                 <MonthPanel offset={0} showPrev showNext />
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 rounded-control-md border border-line-control bg-surface px-2 py-2 text-body-md-strong text-fg">
+                  <span className="flex items-center gap-1.5 rounded-control-md border border-line-field bg-surface px-2 py-2 text-body-md-strong text-fg">
                     {chip && (
                       <>
                         <span>{chip.date}</span>

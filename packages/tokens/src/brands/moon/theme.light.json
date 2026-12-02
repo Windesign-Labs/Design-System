@@ -137,6 +137,34 @@
       "control-hover": {
         "$type": "color",
         "$value": "{color.moon.zeno}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.paper.400}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.paper.400}"
+      },
+      "group": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.border.control}"
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{color.border.control-hover}"
       }
     },
     "status": {
@@ -424,6 +452,46 @@
         "$type": "color",
         "$value": "color-mix(in srgb, {color.accent.600} 12%, transparent)",
         "$description": "Moon's hover: a piccolo tint on every interactive row and ghost control."
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.paper.100}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.paper.50}"
+      },
+      "surface-pressed": {
+        "$type": "color",
+        "$value": "{color.paper.200}"
+      },
+      "surface-disabled": {
+        "$type": "color",
+        "$value": "{color.paper.100}"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.paper.200}"
+      },
+      "sunken-hover": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.paper.200}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "muted-hover": {
+        "$type": "color",
+        "$value": "{color.paper.300}"
+      },
+      "strong-hover": {
+        "$type": "color",
+        "$value": "{color.paper.400}"
       }
     }
   },

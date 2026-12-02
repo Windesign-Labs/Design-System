@@ -177,7 +177,7 @@ export function ColorPicker({
         <AriaButton
           aria-label={showLabel ? undefined : label}
           className={cx(
-            "inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md border border-line-control bg-surface ps-1.5 pe-2 text-body-md-strong text-fg",
+            "inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md border border-line-field bg-surface ps-1.5 pe-2 text-body-md-strong text-fg",
             "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-fg",
             focusRing,
             className,

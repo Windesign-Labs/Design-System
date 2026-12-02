@@ -82,7 +82,7 @@ export function Tooltip({ children, className, size = "sm", showArrow = true, of
       {...props}
       className={(state) =>
         cx(
-          "bui-tooltip pointer-events-none z-50 max-w-60 select-none rounded-control-sm bg-fg text-canvas",
+          "bui-tooltip pointer-events-none z-50 max-w-60 select-none rounded-control-sm bg-fg text-canvas shadow-overlay",
           sizes[size],
           // A plain fade. react-aria stamps `data-entering` on mount then
           // removes it, and holds the element mounted while `data-exiting` is

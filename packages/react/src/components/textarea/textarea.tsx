@@ -21,7 +21,6 @@ import {
   type TextFieldProps,
 } from "../input/input";
 import { cx, sortCx } from "../../utils/cx";
-import { FIELD_RULE } from "../../recipes/field";
 
 /**
  * Multiline sibling of `Input` — same React Aria plumbing, same field shell,
@@ -78,9 +77,8 @@ const textareaStyles = sortCx({
     "relative flex w-full flex-col",
     "rounded-control-md",
     "bg-surface text-icon-tertiary",
-    "ring ring-inset ring-line-control",
+    "shadow-raised ring ring-inset ring-line-field",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
-    FIELD_RULE,
   ].join(" "),
 
   // Matches Input's insets, so a stacked input and textarea share one edge:
@@ -175,17 +173,17 @@ export function TextareaBase({
             !isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-line-control-hover",
+            "ring-line-field-hover",
           // Focus wins over hover
           isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-focus after:scale-x-100",
+            "ring-emphasis ring-focus",
           // Disabled
           isDisabled &&
-            "bg-field-disabled text-field-icon-disabled",
+            "bg-field-disabled text-field-icon-disabled shadow-none",
           // Invalid
-          isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
+          isInvalid && "ring-line-danger text-icon-danger",
           isInvalid && isFocusWithin && !isDisabled && "ring-emphasis",
           ctx.fieldClassName,
           fieldClassName,

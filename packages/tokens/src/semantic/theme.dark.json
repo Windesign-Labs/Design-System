@@ -12,7 +12,7 @@
       },
       "surface-hover": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {color.paper.700} 60%, transparent)"
+        "$value": "{color.paper.800}"
       },
       "surface-pressed": {
         "$type": "color",
@@ -124,11 +124,11 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.paper.700}"
+        "$value": "{color.paper.800}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.paper.500}"
+        "$value": "{color.paper.700}"
       },
       "pressed": {
         "$type": "color",
@@ -140,7 +140,7 @@
       },
       "group": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {color.paper.600} 60%, transparent)"
+        "$value": "{color.paper.800}"
       },
       "danger": {
         "$type": "color",
@@ -157,6 +157,15 @@
       "separator": {
         "$type": "color",
         "$value": "{color.paper.800}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.paper.700}",
+        "$description": "Dark counterpart of border.field."
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{color.paper.700}"
       }
     },
     "selection": {
@@ -712,17 +721,17 @@
   "elevation": {
     "raised": {
       "$type": "shadow",
-      "$value": "{shadow.rule-strong}",
+      "$value": "{shadow.xs-strong}",
       "$description": "shadow-rule"
     },
     "overlay": {
       "$type": "shadow",
-      "$value": "{shadow.float-strong}",
+      "$value": "{shadow.lg-strong}",
       "$description": "shadow-float"
     },
     "hairline": {
       "$type": "shadow",
-      "$value": "{shadow.rule-strong}"
+      "$value": "{shadow.xs-strong}"
     },
     "control-checked": {
       "$type": "shadow",

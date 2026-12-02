@@ -1,10 +1,11 @@
 // The colour set was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look follows Untitled UI's pill badge (MIT).
 import type { HTMLAttributes, Ref } from "react";
 import { cx, sortCx } from "../../utils/cx";
 
 /**
- * Coloured label chip: a flat tag on the chip radius, px 6. Three emphasis
+ * Coloured label chip (Untitled UI pill badge): a tinted pill, px 8, with a
+ * hairline ring in its own colour in Windesign. Three emphasis
  * levels:
  *
  *   bold    py 2, text-body-md-strong, tabular figures — status and deltas
@@ -34,7 +35,7 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const styles = sortCx({
-  base: "inline-flex items-center justify-center rounded-chip px-1.5 whitespace-nowrap tabular-nums",
+  base: "bui-chip inline-flex items-center justify-center rounded-chip px-2 whitespace-nowrap tabular-nums",
   variant: {
     bold: "py-0.5 text-body-md-strong",
     subtle: "py-1 text-body-md-strong",

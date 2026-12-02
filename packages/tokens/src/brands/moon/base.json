@@ -46,6 +46,10 @@
     "action": {
       "$type": "dimension",
       "$value": "{radius.full}"
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
     }
   },
   "font": {
@@ -69,6 +73,10 @@
       "md": {
         "$type": "dimension",
         "$value": "{size.40}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.32}"
       }
     }
   },

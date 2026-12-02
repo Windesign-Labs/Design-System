@@ -100,7 +100,7 @@ export function BackToTop({ threshold = 480, scrollRef, focusTargetId = "main", 
       onPress={goTop}
       className={cx(
         placement,
-        "bui-back-to-top end-6 bottom-6 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-control bg-surface text-fg shadow-overlay",
+        "bui-back-to-top end-6 bottom-6 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-field bg-surface text-fg shadow-overlay",
         "animate-row-slide-in transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover",
         focusRing,
         className,
