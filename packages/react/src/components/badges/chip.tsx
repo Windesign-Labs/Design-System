@@ -38,7 +38,7 @@ const styles = sortCx({
   variant: {
     bold: "py-0.5 text-body-md-strong",
     subtle: "py-1 text-body-md-strong",
-    caption: "py-1 font-mono text-caption uppercase",
+    caption: "py-1 font-mono text-eyebrow uppercase",
   },
   color: {
     orange: "bg-tag-orange text-tag-orange-fg",

@@ -6,6 +6,7 @@ import type {
   ComponentType,
   Ref,
 } from "react";
+import { focusRingNative } from "../../recipes/focus-ring";
 import { cx, sortCx } from "../../utils/cx";
 import { directionalIconClass } from "../../utils/directional-icon";
 
@@ -18,7 +19,8 @@ import { directionalIconClass } from "../../utils/directional-icon";
  *   small    32×32       16×16
  */
 
-type IconButtonSize = "medium" | "small";
+/** `md` / `sm` match Button; `medium` / `small` are kept as deprecated aliases. */
+type IconButtonSize = "md" | "sm" | "medium" | "small";
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -43,31 +45,33 @@ export interface IconLinkButtonProps
   ref?: Ref<HTMLAnchorElement>;
 }
 
+const normalizeSize = (size: IconButtonSize): "md" | "sm" => (size === "medium" ? "md" : size === "small" ? "sm" : size);
+
 const styles = sortCx({
   base: [
-    "relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
+    // Same outline, hover and press as Button's secondary variant, so the two sit together.
+    "bui-button-secondary relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
     "bg-surface text-icon",
     "border border-line-control",
-    "select-none cursor-pointer",
-    "transition-[background-color,border-color,color] duration-(--ds-motion-duration-base) ease-out",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+    "select-none cursor-pointer press-motion",
+    focusRingNative,
     "hover:border-fg hover:text-fg",
     "active:bg-surface-pressed active:border-fg",
-    "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:border-line disabled:text-icon-disabled disabled:opacity-60",
+    "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:border-line disabled:text-icon-disabled",
   ].join(" "),
   size: {
-    medium: "size-9",
-    small: "size-8",
+    md: "size-control-md",
+    sm: "size-control-sm",
   },
   icon: {
-    medium: "size-5 shrink-0",
-    small: "size-4 shrink-0",
+    md: "size-icon-md shrink-0",
+    sm: "size-icon-sm shrink-0",
   },
 });
 
 export function IconButton({
   icon: Icon,
-  size = "medium",
+  size = "md",
   className,
   type = "button",
   ref,
@@ -77,10 +81,10 @@ export function IconButton({
     <button
       ref={ref}
       type={type}
-      className={cx(styles.base, styles.size[size], className)}
+      className={cx(styles.base, styles.size[normalizeSize(size)], className)}
       {...props}
     >
-      <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
+      <Icon className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Icon))} aria-hidden />
     </button>
   );
 }
@@ -88,7 +92,7 @@ export function IconButton({
 /** Anchor counterpart to IconButton for external and navigational actions. */
 export function IconLinkButton({
   icon: Icon,
-  size = "medium",
+  size = "md",
   className,
   ref,
   ...props
@@ -96,10 +100,10 @@ export function IconLinkButton({
   return (
     <a
       ref={ref}
-      className={cx(styles.base, styles.size[size], className)}
+      className={cx(styles.base, styles.size[normalizeSize(size)], className)}
       {...props}
     >
-      <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
+      <Icon className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Icon))} aria-hidden />
     </a>
   );
 }

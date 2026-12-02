@@ -301,6 +301,25 @@
         "$value": "{font.tracking.caption}"
       }
     },
+    "eyebrow": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.16}"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}"
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.tracking.eyebrow}",
+        "$description": "The running head above a group: set in the mono face, in capitals. One role instead of copied caption + tracking classes."
+      }
+    },
     "headline-emphasis": {
       "size": {
         "$type": "dimension",

@@ -96,7 +96,7 @@ export function Image({ alt, ratio, fit = "cover", caption, figureLabel, frameCl
     <figure className="flex flex-col gap-2">
       {frame}
       <figcaption className="flex gap-2 text-body-sm text-fg-secondary">
-        {figureLabel && <span className="shrink-0 font-mono text-caption tracking-wide text-fg uppercase">{figureLabel}</span>}
+        {figureLabel && <span className="shrink-0 font-mono text-eyebrow uppercase text-fg">{figureLabel}</span>}
         <span className="text-pretty">{caption}</span>
       </figcaption>
     </figure>

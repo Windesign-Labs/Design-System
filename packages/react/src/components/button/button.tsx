@@ -6,6 +6,7 @@ import {
   composeRenderProps,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
+import { RiLoader4Line } from "@remixicon/react";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -69,7 +70,7 @@ const styles = {
     "group/button inline-flex items-center justify-center overflow-hidden whitespace-nowrap",
     "cursor-pointer select-none font-sans press-motion",
     focusRing,
-    "data-[disabled]:cursor-not-allowed",
+    "data-[disabled]:cursor-not-allowed data-[pending]:cursor-progress",
   ].join(" "),
 
   size: {
@@ -107,7 +108,7 @@ const styles = {
     secondary: [
       "bui-button-secondary border border-line-control bg-surface text-fg",
       "data-[hovered]:border-fg data-[pressed]:border-fg data-[pressed]:bg-surface-pressed",
-      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary",
+      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled",
     ].join(" "),
     tertiary: [
       "bg-transparent text-action-tertiary-fg",
@@ -136,7 +137,13 @@ export function Button(props: ButtonProps) {
         cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], className),
       )}
     >
-      {Leading ? <Leading className={styles.icon[size]} aria-hidden /> : null}
+      {/* Pending (isPending): React Aria blocks further presses and announces the
+          state; the leading slot shows a spinner so the label stays readable. */}
+      {rest.isPending ? (
+        <RiLoader4Line className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
+      ) : Leading ? (
+        <Leading className={styles.icon[size]} aria-hidden />
+      ) : null}
       {!iconOnly && children != null ? <span className={styles.label[size]}>{children}</span> : null}
       {!iconOnly && Trailing ? <Trailing className={cx(styles.icon[size], styles.trailing)} aria-hidden /> : null}
     </AriaButton>

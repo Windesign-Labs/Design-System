@@ -28,7 +28,7 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, "children
 
 const SIZE: Record<ToggleButtonSize, { box: string; icon: string; square: string }> = {
   md: { box: "h-control-md gap-1.5 px-2.5 text-body-md-strong", icon: "size-icon-md", square: "w-control-md px-0" },
-  sm: { box: "h-control-sm gap-1 px-2 text-body-sm-strong", icon: "size-icon-sm", square: "w-control-sm px-0" },
+  sm: { box: "h-control-sm gap-1 px-2 text-body-md-strong", icon: "size-icon-sm", square: "w-control-sm px-0" },
 };
 
 export function ToggleButton({ icon: Icon, children, size = "md", className, ...props }: ToggleButtonProps) {
@@ -39,8 +39,7 @@ export function ToggleButton({ icon: Icon, children, size = "md", className, ...
       {...props}
       className={composeRenderProps(className, (className) =>
         cx(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none",
-          "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-base)",
+          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none press-motion",
           "data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
           "data-[selected]:bg-muted data-[selected]:text-fg data-[selected]:ring data-[selected]:ring-line-control data-[selected]:ring-inset",
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:data-[selected]:bg-surface-disabled",

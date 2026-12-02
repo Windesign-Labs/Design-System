@@ -50,7 +50,8 @@ import { FIELD_RULE } from "../../recipes/field";
  * invalid.
  */
 
-export type InputSize = "medium" | "small";
+/** `md` / `sm` match Button; `medium` / `small` are kept as aliases. */
+export type InputSize = "md" | "sm" | "medium" | "small";
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -139,15 +140,21 @@ const inputStyles = sortCx({
     FIELD_RULE,
   ].join(" "),
 
+  // Heights come from the control size tokens, so Input matches Button and the
+  // other fields in every brand (36/32 in Windesign, 40/32 in Moon).
   fieldSize: {
-    medium: "p-2",                // 8px all sides → h auto = 36
-    small:  "h-8 px-1.5 py-2",    // 32 / 6 / 8
+    medium: "min-h-control-md px-2",
+    small: "min-h-control-sm px-1.5",
+    md: "min-h-control-md px-2",
+    sm: "min-h-control-sm px-1.5",
   },
 
   // When a leadingAddon is present (Phone basic): tighten left padding.
   fieldWithAddonSize: {
-    medium: "h-9 ps-1 pe-2 py-2", // 36 / 4 / 8 / 8
-    small:  "h-8 ps-1 pe-1.5 py-2",
+    medium: "min-h-control-md ps-1 pe-2",
+    small: "min-h-control-sm ps-1 pe-1.5",
+    md: "min-h-control-md ps-1 pe-2",
+    sm: "min-h-control-sm ps-1 pe-1.5",
   },
 
   content: "flex w-full items-center gap-2 min-w-0",

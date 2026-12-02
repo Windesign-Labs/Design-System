@@ -125,7 +125,7 @@ export function PillTabList({ children, className, ref, ...props }: PillTabListP
           aria-hidden
           className={cx(
             "pointer-events-none absolute left-0 top-0",
-            "transition-[transform,width,height] duration-300",
+            "transition-[transform,width,height] duration-(--ds-motion-duration-slow)",
             "[transition-timing-function:cubic-bezier(0.34,1.2,0.64,1)]",
             styles.radius[thumb.variant],
             styles.thumb[thumb.variant],
@@ -167,7 +167,7 @@ export function PillTab({
       className={cx(
         "group relative z-10 flex shrink-0 cursor-pointer items-center gap-1 px-2 py-1.25",
         styles.radius[variant],
-        "outline-none transition-colors duration-150 ease",
+        "outline-none transition-colors duration-(--ds-motion-duration-base) ease-out",
         "focus-visible:outline-2 focus-visible:outline-focus",
         className,
       )}
@@ -176,7 +176,7 @@ export function PillTab({
         aria-hidden
         className={cx(
           "pointer-events-none absolute inset-0 opacity-0",
-          "transition-opacity duration-200 ease-out",
+          "transition-opacity duration-(--ds-motion-duration-moderate) ease-out",
           styles.radius[variant],
           styles.hover[variant],
           !isSelected && "group-hover:opacity-100",

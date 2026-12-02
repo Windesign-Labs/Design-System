@@ -422,6 +422,13 @@
           "$value": "color-mix(in srgb, {color.moon.whis-light} 24%, transparent)"
         }
       }
+    },
+    "bg": {
+      "surface-hover": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, {color.accent.400} 20%, transparent)",
+        "$description": "Moon's hover: a piccolo tint on every interactive row and ghost control."
+      }
     }
   },
   "gradient": {

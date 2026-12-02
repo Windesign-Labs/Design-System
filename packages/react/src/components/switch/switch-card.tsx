@@ -54,7 +54,7 @@ export function SwitchCard({
         cx(
           "group flex w-full items-center justify-between gap-3 rounded-surface border py-3 pe-5 ps-4 select-none",
           state.isSelected ? "border-accent-600" : "border-line",
-          "transition-colors duration-150 ease",
+          "transition-colors duration-(--ds-motion-duration-base) ease-out",
           state.isHovered && !state.isDisabled
             ? "bg-surface-hover"
             : "bg-surface",

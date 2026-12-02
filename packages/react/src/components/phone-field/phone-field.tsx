@@ -155,7 +155,7 @@ export function PhoneField({
             </SelectValue>
             <ChevronDownSmall aria-hidden className="size-3.5 text-fg-secondary" />
           </AriaButton>
-          <Popover triggerRef={shellRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-72 p-1.5")}>
+          <Popover triggerRef={shellRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-72")}>
             <ListBox items={sorted} className={cx(MENU_ITEMS_CONTAINER, "max-h-64 overflow-auto")}>
               {(c) => (
                 <ListBoxItem

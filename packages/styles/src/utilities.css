@@ -1,16 +1,17 @@
 /* Tailwind v4 utilities shared by several components. Import via tailwind.css. */
 
 /* Press feedback: colors change quickly, the scale eases back slowly.
-   Driven by React Aria's data attributes so touch and keyboard presses match. */
+   Driven by React Aria's data attributes so touch and keyboard presses match;
+   native buttons (IconButton, ButtonGroup items, CloseButton) use :active. */
 @utility press-motion {
   transition:
-    background-color var(--ds-motion-duration-base) ease,
-    border-color var(--ds-motion-duration-base) ease,
-    box-shadow var(--ds-motion-duration-base) ease,
-    color var(--ds-motion-duration-base) ease,
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
 
-  &[data-pressed]:not([data-disabled]) {
+  &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
     transform: scale(var(--ds-motion-press-scale));
     transition-duration:
       var(--ds-motion-duration-base),

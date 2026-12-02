@@ -60,7 +60,7 @@ export function CardHeader({ title, description, kicker, action, className, chil
   return (
     <div className={cx("flex items-start gap-3 px-5 pt-5", className)}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        {kicker && <p className="font-mono text-caption tracking-wide text-fg-secondary uppercase">{kicker}</p>}
+        {kicker && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{kicker}</p>}
         {typeof title === "string" ? <CardTitle>{title}</CardTitle> : title}
         {description && <p className="text-body-md text-pretty text-fg-secondary">{description}</p>}
         {children}

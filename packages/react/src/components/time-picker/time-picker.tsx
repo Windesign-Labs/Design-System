@@ -95,7 +95,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
           <AriaButton aria-label="Choose a time" isDisabled={props.isDisabled || props.isReadOnly} className={FIELD_BUTTON}>
             <RiTimeLine aria-hidden className="size-4" />
           </AriaButton>
-          <AriaPopover triggerRef={groupRef} placement="bottom end" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-44 p-1.5")}>
+          <AriaPopover triggerRef={groupRef} placement="bottom end" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-44")}>
             <AriaDialog aria-label="Times" className="outline-none">
               <ListBox
                 aria-label="Times"

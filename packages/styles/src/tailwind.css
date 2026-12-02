@@ -353,6 +353,10 @@
   --text-caption-emphasis--line-height: var(--ds-text-caption-emphasis-line-height);
   --text-caption-emphasis--font-weight: var(--ds-text-caption-emphasis-weight);
   --text-caption-emphasis--letter-spacing: var(--ds-text-caption-emphasis-tracking);
+  --text-eyebrow: var(--ds-text-eyebrow-size);
+  --text-eyebrow--line-height: var(--ds-text-eyebrow-line-height);
+  --text-eyebrow--font-weight: var(--ds-text-eyebrow-weight);
+  --text-eyebrow--letter-spacing: var(--ds-text-eyebrow-tracking);
   --text-headline-emphasis: var(--ds-text-headline-emphasis-size);
   --text-headline-emphasis--line-height: var(--ds-text-headline-emphasis-line-height);
   --text-headline-emphasis--font-weight: var(--ds-text-headline-emphasis-weight);

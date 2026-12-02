@@ -138,7 +138,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
         cx(
           "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-2.5 py-2 whitespace-nowrap",
           "outline-none transition-colors duration-(--ds-motion-duration-base) ease-standard",
-          "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-focus",
+          "focus-visible:rounded-control-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           state.isDisabled && "cursor-not-allowed opacity-50",
           typeof className === "function" ? className(state) : className,
         )
@@ -151,7 +151,8 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
               "inline-flex items-center gap-1.5",
               isSelected
                 ? "text-body-md-strong text-fg"
-                : "text-body-md text-fg-secondary group-data-[hovered]/tab:text-fg",
+                : // Same weight as the selected tab, so labels don't shift width on selection.
+                  "text-body-md-strong text-fg-secondary group-data-[hovered]/tab:text-fg",
             )}
           >
             {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
@@ -184,7 +185,7 @@ export function TabPanel({ className, ref, ...props }: TabPanelProps) {
       {...props}
       className={(state) =>
         cx(
-          "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-focus",
+          "focus-visible:rounded-control-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           typeof className === "function" ? className(state) : className,
         )
       }

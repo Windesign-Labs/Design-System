@@ -81,7 +81,7 @@ export function Countdown({ to, units = ["days", "hours", "minutes", "seconds"],
             >
               {String(p.amount).padStart(2, "0")}
             </span>
-            {size === "md" && <span className="font-mono text-caption tracking-wide text-fg-secondary uppercase">{p.unit}</span>}
+            {size === "md" && <span className="font-mono text-eyebrow uppercase text-fg-secondary">{p.unit}</span>}
           </span>
         </Fragment>
       ))}

@@ -65,7 +65,7 @@ function Collapsible({ collapsed, children, className }: { collapsed: boolean; c
   return localize((
     <span
       className={cx(
-        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity] duration-300 ease-in-out",
+        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity] duration-(--ds-motion-duration-slow) ease-standard",
         // Expanded, the cap is the row itself: a fixed cap (it was 160px)
         // clipped any label wider than it, "Components and Blocks" included.
         collapsed ? "max-w-0 opacity-0" : "max-w-full opacity-100",
@@ -112,7 +112,7 @@ function NavItem({
       title={collapsed ? label : undefined}
       className={cx(
         "relative flex items-center justify-between overflow-hidden rounded-control-md p-2",
-        "transition-[width,background-color] duration-300 ease-in-out",
+        "transition-[width,background-color] duration-(--ds-motion-duration-slow) ease-standard",
         collapsed ? "w-9" : "w-full",
         // The current page: a paper row lifted off the sunken rail, marked by
         // a short accent rule in its margin (the same mark as a chosen Select option).
@@ -310,7 +310,7 @@ export function DashboardSidebar({
         flat
           ? "bg-canvas"
           : "rounded-panel border border-line bg-sunken",
-        "transition-[width] duration-300 ease-in-out",
+        "transition-[width] duration-(--ds-motion-duration-slow) ease-standard",
         // Collapsed rail keeps the 60px spec: 1px border + 11px padding on each
         // side leaves an exactly 36px column so the w-9 (36px) icon items center.
         collapsed
@@ -332,7 +332,7 @@ export function DashboardSidebar({
         {/* Workspace switcher / collapse control */}
         <div
           className={cx(
-            "flex w-full transition-[gap] duration-300 ease-in-out",
+            "flex w-full transition-[gap] duration-(--ds-motion-duration-slow) ease-standard",
             collapsed
               ? "flex-col-reverse items-start justify-center gap-2.5"
               : "flex-row items-center justify-between",
@@ -345,7 +345,7 @@ export function DashboardSidebar({
               widths below are 16px larger than the footprint they produce. */}
           <div
             className={cx(
-              "-m-2 min-w-0 overflow-hidden p-2 transition-[max-width,opacity,transform] duration-300 ease-in-out",
+              "-m-2 min-w-0 overflow-hidden p-2 transition-[max-width,opacity,transform] duration-(--ds-motion-duration-slow) ease-standard",
               mobile && flat && searchActive
                 ? "max-w-0 scale-95 opacity-0"
                 : "max-w-51.5 scale-100 opacity-100",
@@ -366,7 +366,7 @@ export function DashboardSidebar({
             <div
               ref={searchFieldRef}
               className={cx(
-                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-300 ease-in-out",
+                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-(--ds-motion-duration-slow) ease-standard",
                 FIELD_RULE,
                 searchActive
                   ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring ring-inset ring-focus after:scale-x-100"
@@ -398,7 +398,7 @@ export function DashboardSidebar({
                 tabIndex={searchActive ? 0 : -1}
                 className={cx(
                   "min-w-0 bg-transparent text-body-md-strong tracking-[-0.015em] text-fg outline-none placeholder:text-fg-tertiary",
-                  "transition-[width,opacity] duration-200 ease-in-out",
+                  "transition-[width,opacity] duration-(--ds-motion-duration-moderate) ease-standard",
                   searchActive
                     ? "w-full flex-1 opacity-100 delay-100"
                     : "pointer-events-none w-0 flex-none opacity-0 delay-0",
@@ -409,7 +409,7 @@ export function DashboardSidebar({
                 aria-label="Clear navigation search"
                 onClick={() => deactivateSearch(true)}
                 className={cx(
-                  "shrink-0 bg-muted-hover transition-opacity duration-150",
+                  "shrink-0 bg-muted-hover transition-opacity duration-(--ds-motion-duration-base)",
                   searchActive ? "opacity-100 delay-150" : "pointer-events-none opacity-0 delay-0",
                 )}
               />
@@ -435,12 +435,12 @@ export function DashboardSidebar({
                 setSuppressUserHover(isExpanding);
               }}
               className={cx(
-                "cursor-pointer text-icon-secondary transition-transform duration-300 ease-in-out",
+                "cursor-pointer text-icon-secondary transition-transform duration-(--ds-motion-duration-slow) ease-standard",
                 collapsed && "flex w-9 items-center justify-center",
               )}
             >
               <RiSideBarFill
-                className={cx("size-5 transition-transform duration-300 ease-in-out", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
+                className={cx("size-5 transition-transform duration-(--ds-motion-duration-slow) ease-standard", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
                 aria-hidden
               />
             </button>
@@ -491,7 +491,7 @@ export function DashboardSidebar({
               onClick={activateSearch}
               className={cx(
                 "flex cursor-pointer items-center gap-2 rounded-control-md bg-muted p-2 hover:bg-muted-hover",
-                "transition-[width,background-color] duration-300 ease-in-out",
+                "transition-[width,background-color] duration-(--ds-motion-duration-slow) ease-standard",
                 collapsed ? "w-9" : "w-full",
               )}
             >

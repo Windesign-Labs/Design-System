@@ -110,7 +110,7 @@ export function AgentProgress({
   return (
     <section aria-label={ariaLabel} className={cx("flex w-full max-w-md flex-col overflow-hidden rounded-surface border border-line bg-surface", className)}>
       <header className="flex items-center gap-3 px-4 pt-3.5 pb-3">
-        <p className="flex-1 font-mono text-caption tracking-wide text-fg-secondary uppercase">
+        <p className="flex-1 font-mono text-eyebrow uppercase text-fg-secondary">
           {done ? "Done" : "Working"} <span aria-hidden>·</span> <span className="tabular-nums">{done ? `${steps.length} of ${steps.length}` : leftLabel}</span>
         </p>
         <button

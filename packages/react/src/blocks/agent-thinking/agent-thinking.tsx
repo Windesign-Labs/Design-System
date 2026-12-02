@@ -126,7 +126,7 @@ function DotsIndicator({ variant }: { variant: "wave" | "spin" }) {
             width: DOTS_SIZE,
             height: DOTS_SIZE,
             opacity,
-            transition: `opacity ${DOTS_FADE_MS}ms ease`,
+            transition: `opacity ${DOTS_FADE_MS}ms ease-out`,
           }}
         />
       ))}

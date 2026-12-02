@@ -116,7 +116,9 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
 }
 
 const monthNavButton = cx(
-  "flex size-4 cursor-pointer items-center justify-center rounded-hairline text-fg-secondary",
+  "relative flex size-4 cursor-pointer items-center justify-center rounded-hairline text-fg-secondary",
+  // 16px glyph, 24×24 hit area (WCAG 2.5.8).
+  "before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
   "transition-colors duration-(--ds-motion-duration-base) hover:bg-sunken-hover",
   focusRing,
 );

@@ -128,7 +128,7 @@ export function CalendarTemplate({ className }: TemplateProps) {
           ))}
         </CheckboxGroup>
         <section aria-labelledby="cal-next" className="flex flex-col gap-2">
-          <h3 id="cal-next" className="font-mono text-caption tracking-wide text-fg-secondary uppercase">
+          <h3 id="cal-next" className="font-mono text-eyebrow uppercase text-fg-secondary">
             Up next
           </h3>
           {upcoming.length ? (

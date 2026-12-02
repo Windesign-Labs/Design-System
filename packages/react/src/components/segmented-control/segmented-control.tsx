@@ -140,7 +140,7 @@ export function SegmentedControlItem({
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           state.isSelected
             ? cx("text-body-md-strong", variant === "solid" ? "text-canvas" : "text-fg")
-            : "text-body-md text-fg-secondary hover:text-fg",
+            : "text-body-md-strong text-fg-secondary hover:text-fg",
           // Plain segments mark the choice with a short accent rule.
           variant === "plain" &&
             "after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent-600 after:transition-[scale] after:duration-(--ds-motion-duration-moderate)",

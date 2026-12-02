@@ -142,7 +142,7 @@ function HourFormatToggle({ use24h, onChange }: { use24h: boolean; onChange: (us
             type="button"
             onClick={() => onChange(i === 1)}
             className={cx(
-              "cursor-pointer rounded-md px-2.5 py-1 text-body-md-strong transition-colors duration-150 ease",
+              "cursor-pointer rounded-control-sm px-2.5 py-1 text-body-md-strong transition-colors duration-(--ds-motion-duration-base) ease-out",
               selected ? "bg-surface text-fg shadow-hairline" : "text-fg-secondary hover:text-fg",
             )}
           >
@@ -222,7 +222,7 @@ export function MeetingScheduler({
           {triggerLabel}
         </span>
         <ChevronDownSmall
-          className={cx("size-4 shrink-0 text-fg-secondary transition-transform duration-200 ease", isOpen && "rotate-180")}
+          className={cx("size-4 shrink-0 text-fg-secondary transition-transform duration-(--ds-motion-duration-moderate) ease-out", isOpen && "rotate-180")}
         />
       </button>
       <Popover

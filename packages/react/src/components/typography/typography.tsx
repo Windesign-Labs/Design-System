@@ -96,7 +96,7 @@ export function Blockquote({ children, cite, source, className }: BlockquoteProp
       <blockquote cite={source} className="text-title-md-strong text-pretty text-fg italic">
         {children}
       </blockquote>
-      {cite && <figcaption className="font-mono text-caption tracking-wide text-fg-secondary uppercase">— {cite}</figcaption>}
+      {cite && <figcaption className="font-mono text-eyebrow uppercase text-fg-secondary">— {cite}</figcaption>}
     </figure>
   );
 }

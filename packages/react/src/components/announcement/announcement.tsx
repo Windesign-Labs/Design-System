@@ -4,7 +4,8 @@
 
 import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { duration, easing } from "../../motion/tokens";
 import { RiShieldStarFill } from "@remixicon/react";
 import { Button } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
@@ -105,6 +106,7 @@ export function Announcement({
   const [dismissed, setDismissed] = useState(false);
   const hasIntro = introDelay !== undefined;
 
+  const reduceMotion = useReducedMotion() ?? false;
   return (
     <AnimatePresence onExitComplete={onClose}>
       {!dismissed && (
@@ -116,14 +118,14 @@ export function Announcement({
               ? {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.25, ease: "easeOut", delay: introDelay },
+                  transition: reduceMotion ? { duration: 0 } : { duration: duration.slow, ease: easing.enter, delay: introDelay },
                 }
               : undefined
           }
           exit={{
             opacity: 0,
             y: -4,
-            transition: { duration: 0.2, ease: "easeInOut" },
+            transition: reduceMotion ? { duration: 0 } : { duration: duration.moderate, ease: easing.exit },
           }}
           className={cx(styles.card, className)}
           {...props}

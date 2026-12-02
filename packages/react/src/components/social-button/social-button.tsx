@@ -88,7 +88,7 @@ const styles = sortCx({
     "button-press-motion",
     "transition-[background-color,border-color,color,filter] duration-(--ds-motion-duration-base) ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-    "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60",
+    "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
   ].join(" "),
   // Heights, radii and glyph sizes are the base Button's medium and small to
   // the pixel, so a social button can sit in a form beside a Button without
@@ -96,12 +96,12 @@ const styles = sortCx({
   // of providers should line up without a wrapper doing the work, and
   // `fullWidth` opts out.
   size: {
-    medium: "h-9 w-75 rounded-control-md px-3 text-body-md-strong",
-    small: "h-8 w-62.5 rounded-control-sm px-2.5 text-body-md-strong",
+    medium: "h-control-md w-75 rounded-control-md px-3 text-body-md-strong",
+    small: "h-control-sm w-62.5 rounded-control-sm px-2.5 text-body-md-strong",
   },
   iconOnlySize: {
-    medium: "size-9 w-9 rounded-control-md px-0",
-    small: "size-8 w-8 rounded-control-sm px-0",
+    medium: "size-control-md rounded-control-md px-0",
+    small: "size-control-sm rounded-control-sm px-0",
   },
   // A touch under the base Button's icon sizes (20/18): a brand mark is
   // denser than a line icon and reads heavier at the same box.

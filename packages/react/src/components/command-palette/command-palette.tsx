@@ -304,7 +304,7 @@ export function CommandItem({
               aria-hidden
               layoutId={palette ? `${palette.highlightId}-highlight` : undefined}
               transition={palette?.reduceMotion ? { duration: 0 } : layoutSpring}
-              className="absolute inset-0 -z-10 rounded-control-md bg-muted"
+              className="absolute inset-0 -z-10 rounded-control-md bg-surface-hover"
             />
           )}
           {Icon && (

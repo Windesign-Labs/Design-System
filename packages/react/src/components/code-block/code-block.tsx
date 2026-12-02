@@ -42,8 +42,8 @@ export function CodeBlock({ code, language, title, showLineNumbers = false, high
     <figure className={cx("flex min-w-0 flex-col overflow-hidden rounded-surface border border-line bg-sunken", className)}>
       {(heading || isCopyable) && (
         <figcaption className="flex min-h-10 items-center justify-between gap-3 border-b border-line ps-4 pe-1.5">
-          <span className={cx("truncate", title ? "text-body-sm-strong text-fg" : "font-mono text-caption tracking-wide text-fg-secondary uppercase")}>{heading}</span>
-          {title && language && <span className="ms-auto font-mono text-caption tracking-wide text-fg-secondary uppercase">{language}</span>}
+          <span className={cx("truncate", title ? "text-body-sm-strong text-fg" : "font-mono text-eyebrow uppercase text-fg-secondary")}>{heading}</span>
+          {title && language && <span className="ms-auto font-mono text-eyebrow uppercase text-fg-secondary">{language}</span>}
           {isCopyable && <CopyButton value={code} iconOnly size="xs" label="Copy code" />}
         </figcaption>
       )}

@@ -48,7 +48,7 @@ function Collapsible({ collapsed, children }: { collapsed: boolean; children: Re
   return localize((
     <span
       className={cx(
-        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-300 ease-in-out",
+        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-(--ds-motion-duration-slow) ease-standard",
         collapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
       )}
     >

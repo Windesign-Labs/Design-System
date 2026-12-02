@@ -16,7 +16,7 @@ import {
 import type { MenuItemProps as AriaMenuItemProps, MenuProps as AriaMenuProps, MenuSectionProps as AriaMenuSectionProps, PopoverProps } from "react-aria-components";
 import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react";
 import type { IconComponent } from "../button/button";
-import { MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
+import { MENU_GROUP_LABEL, MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 
 /**
@@ -69,7 +69,7 @@ export function Menu<T extends object>({ className, popoverClassName, placement,
       placement={placement}
       offset={offset}
       isNonModal={menubar ? true : undefined}
-      className={cx(MENU_POPOVER_SURFACE, "min-w-52 p-1.5", popoverClassName)}
+      className={cx(MENU_POPOVER_SURFACE, "min-w-52", popoverClassName)}
     >
       <div
         className="contents"
@@ -93,7 +93,7 @@ export function Menu<T extends object>({ className, popoverClassName, placement,
       >
         {/* Submenus are popovers of their own and don't hand off to the bar. */}
         <MenubarMenuContext.Provider value={null}>
-          <AriaMenu {...props} autoFocus={autoFocus ?? (menubar?.autoFocusFirst ? "first" : undefined)} className={cx(MENU_ITEMS_CONTAINER, "gap-0.5", className)} />
+          <AriaMenu {...props} autoFocus={autoFocus ?? (menubar?.autoFocusFirst ? "first" : undefined)} className={cx(MENU_ITEMS_CONTAINER, className)} />
         </MenubarMenuContext.Provider>
       </div>
     </AriaPopover>
@@ -118,8 +118,8 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={(state) =>
         cx(
-          "group flex w-full cursor-pointer items-start gap-2 rounded-control-md px-2 py-1.75 text-start text-body-md-strong outline-none",
-          "transition-colors duration-(--ds-motion-duration-fast)",
+          MENU_ITEM,
+          "group items-start",
           variant === "danger" ? "text-fg-danger" : "text-fg",
           state.isFocused && (variant === "danger" ? "bg-danger-subtle" : "bg-surface-hover"),
           state.isOpen && "bg-surface-hover",
@@ -147,7 +147,7 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
               </Text>
             )}
           </span>
-          {shortcut && <Keyboard className="ms-4 shrink-0 self-center font-mono text-caption tracking-wide text-fg-secondary">{shortcut}</Keyboard>}
+          {shortcut && <Keyboard className="ms-4 shrink-0 self-center font-mono text-eyebrow text-fg-secondary">{shortcut}</Keyboard>}
           {hasSubmenu && <RiArrowRightSLine aria-hidden className="size-4 shrink-0 self-center text-icon-secondary rtl:rotate-180" />}
         </>
       )}
@@ -165,7 +165,7 @@ export interface MenuSectionProps<T extends object> extends Omit<AriaMenuSection
 export function MenuSection<T extends object>({ title, className, children, ...props }: MenuSectionProps<T>) {
   return (
     <AriaMenuSection {...props} className={cx("flex flex-col gap-0.5", className)}>
-      {title && <Header className="px-2 pt-2 pb-1 font-mono text-caption tracking-wide text-fg-secondary uppercase">{title}</Header>}
+      {title && <Header className={MENU_GROUP_LABEL}>{title}</Header>}
       {children}
     </AriaMenuSection>
   );

@@ -14,7 +14,7 @@ export const cx = extendTailwindMerge({
     theme: {
       text: [
         "body-lg", "body-md", "body-md-strong", "body-sm", "body-sm-strong",
-        "caption", "caption-strong", "caption-emphasis",
+        "caption", "caption-strong", "caption-emphasis", "eyebrow",
         "headline-emphasis", "title-sm-strong", "title-sm-emphasis", "micro-emphasis", "display-sm", "display-md", "display-lg", "title-md-strong", "title-lg-strong",
       ],
       radius: [
@@ -29,7 +29,7 @@ export const cx = extendTailwindMerge({
         "sidebar", "nav-selected",
       ],
       blur: ["enter", "enter-strong", "soft", "glow", "haze"],
-      ease: ["standard", "enter", "out", "default", "overshoot"],
+      ease: ["standard", "enter", "out", "exit", "default", "overshoot"],
       spacing: ["control-xs", "control-sm", "control-md", "icon-xs", "icon-sm", "icon-md"],
     },
     // Edge widths aren't a tailwind-merge theme key. Without these, `border-emphasis`

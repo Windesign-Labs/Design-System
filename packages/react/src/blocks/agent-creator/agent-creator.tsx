@@ -297,11 +297,11 @@ export function AgentCreator({
         sidebar ? "p-4" : "gap-4 p-5",
       )}
     >
-      {!sidebar && <span className="self-start font-mono text-caption uppercase text-fg-secondary">Preview</span>}
+      {!sidebar && <span className="self-start font-mono text-eyebrow uppercase text-fg-secondary">Preview</span>}
       <AgentAvatar color={config.color} shape={config.shape} expression={config.expression} speaking={voice.speaking} size={sidebar ? 80 : 96} />
       <div className="flex flex-col gap-1">
         <p className="font-display text-headline-emphasis text-fg">{name}</p>
-        {config.label?.trim() && <p className="font-mono text-caption uppercase text-fg-secondary">{config.label.trim()}</p>}
+        {config.label?.trim() && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{config.label.trim()}</p>}
         {!sidebar && <p className="text-body-sm text-fg-secondary">{config.description.trim() || "Describe what this agent does."}</p>}
       </div>
       <div className="flex flex-wrap justify-center gap-1.5">

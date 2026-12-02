@@ -248,7 +248,7 @@ export interface ColorAreaProps extends Omit<AriaColorAreaProps, "className"> {
 
 export function ColorArea({ className, ...props }: ColorAreaProps) {
   return (
-    <AriaColorArea {...props} className={cx("aspect-square w-full shrink-0 rounded-surface data-[disabled]:opacity-40", className)}>
+    <AriaColorArea {...props} className={cx("aspect-square w-full shrink-0 rounded-surface data-[disabled]:opacity-50", className)}>
       <ColorThumb className={THUMB} />
     </AriaColorArea>
   );

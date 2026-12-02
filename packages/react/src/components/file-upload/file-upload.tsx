@@ -192,7 +192,7 @@ export function FileUpload({
       }}
       className={cx(
         "group relative h-41 w-full shrink-0 rounded-surface outline-none",
-        "transition-colors duration-300 ease-out",
+        "transition-colors duration-(--ds-motion-duration-slow) ease-out",
         busy ? "bg-surface" : "cursor-pointer bg-sunken",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
@@ -235,7 +235,7 @@ export function FileUpload({
         )}
       >
         <div
-          className="h-full origin-left bg-accent-600 transition-[scale] duration-200 ease-linear motion-reduce:transition-none rtl:origin-right"
+          className="h-full origin-left bg-accent-600 transition-[scale] duration-(--ds-motion-duration-moderate) ease-linear motion-reduce:transition-none rtl:origin-right"
           style={{ scale: `${busy ? progress / 100 : 0} 1` }}
         />
       </div>
@@ -249,7 +249,7 @@ export function FileUpload({
       >
         <span className="t-stagger-line t-stagger-line--1 flex size-10 items-center justify-center rounded-control-md bg-file-upload-icon p-2.5">
           <RiUploadCloud2Line
-            className="size-6 shrink-0 text-file-upload-icon-fg transition-colors duration-150 ease group-hover:text-file-upload-icon-fg-hover"
+            className="size-6 shrink-0 text-file-upload-icon-fg transition-colors duration-(--ds-motion-duration-base) ease-out group-hover:text-file-upload-icon-fg-hover"
             aria-hidden
           />
         </span>

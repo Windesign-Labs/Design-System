@@ -100,7 +100,7 @@ type Customer = {
 };
 
 const PHOTO_PEOPLE: { name: string; avatar?: string }[] = [
-  { name: "John Clarkson" },
+  { name: "Jordan Lee" },
   { name: "Aspen Lubin" },
   { name: "Michael Ekstrom" },
   { name: "Kianna Vaccaro" },
@@ -211,7 +211,7 @@ function SortChevron({ dir }: { dir: false | "asc" | "desc" }) {
   return localize((
     <ChevronSortDown
       className={cx(
-        "size-6 shrink-0 transition-[transform,color] duration-150",
+        "size-6 shrink-0 transition-[transform,color] duration-(--ds-motion-duration-base)",
         dir === "asc" && "rotate-180",
         dir ? "text-fg-secondary" : "text-fg-tertiary",
       )}
@@ -261,7 +261,7 @@ function RowMoreMenu({ name }: { name: string }) {
           className={cx(
             "relative inline-flex size-8 shrink-0 items-center justify-center rounded-2lg",
             "border border-line bg-surface text-icon shadow-raised",
-            "transition-[background-color,border-color,box-shadow,color] duration-150 ease",
+            "transition-[background-color,border-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
             "hover:border-line-hover hover:bg-surface-hover",
             isOpen && "border-line-pressed bg-surface-pressed",
           )}
