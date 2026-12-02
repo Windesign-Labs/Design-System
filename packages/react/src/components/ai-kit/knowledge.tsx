@@ -8,6 +8,7 @@ import {
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
 import { Switch } from "../switch/switch";
+import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { cx } from "../../utils/cx";
 import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, type Tone } from "./shared";
 
@@ -180,13 +181,9 @@ export function ToolAccess({ tools: initial, onChange, className }: ToolAccessPr
             <span className="truncate text-body-sm-strong text-fg">{t.name}</span>
             {t.description && <span className="truncate text-caption text-fg-tertiary" title={t.description}>{t.description}</span>}
           </div>
-          <div role="radiogroup" aria-label={`${t.name} access`} aria-disabled={!t.connected} className={cx("flex rounded-control-sm bg-sunken p-0.5", EASE_COLOR, !t.connected && "pointer-events-none opacity-40")}>
-            {LEVELS.map((l) => (
-              <button key={l.id} type="button" role="radio" aria-checked={t.access === l.id} disabled={!t.connected} onClick={() => set(t.id, { access: l.id })} className={cx("cursor-pointer rounded-[calc(var(--radius-control-sm)-2px)] px-2 py-1 text-caption-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, t.access === l.id ? (l.id === "full" ? "bg-status-warning text-status-warning-fg" : "bg-surface text-fg shadow-raised") : "text-fg-tertiary hover:text-fg")}>
-                {l.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl aria-label={`${t.name} access`} isDisabled={!t.connected} selectedKeys={t.access === "off" ? [] : [t.access]} onSelectionChange={(k) => { const v = [...k][0]; if (v) set(t.id, { access: v as AccessLevel }); }}>
+            {LEVELS.map((l) => <SegmentedControlItem key={l.id} id={l.id}>{l.label}</SegmentedControlItem>)}
+          </SegmentedControl>
           <Switch size="sm" aria-label={`Connect ${t.name}`} isSelected={t.connected} onChange={(on) => set(t.id, { connected: on, access: on ? (t.access === "off" ? "read" : t.access) : t.access })} />
         </div>
       ))}

@@ -7,6 +7,7 @@ import {
 } from "@remixicon/react";
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
+import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { cx } from "../../utils/cx";
 import { EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH } from "./shared";
 
@@ -227,13 +228,13 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
       <div id={id} className={cx("grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-3 rounded-tile border border-line bg-sunken p-3">
-            <div role="tablist" aria-label="Reasoning" className="flex flex-wrap gap-1">
+            <SegmentedControl aria-label="Reasoning" className="max-w-full self-start overflow-x-auto" selectedKeys={[tab]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setTab(v as ThoughtTab); }}>
               {tabs.map(([k, label, n, Icon]) => (
-                <button key={k} type="button" role="tab" aria-selected={tab === k} tabIndex={open ? 0 : -1} onClick={() => setTab(k)} className={cx("flex cursor-pointer items-center gap-1.5 rounded-control-sm px-2.5 py-1 text-caption-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, tab === k ? "bg-surface text-fg shadow-raised" : "text-fg-tertiary hover:text-fg")}>
-                  <Icon className="size-3.5" aria-hidden />{label}<span className="tabular-nums text-fg-tertiary">{n}</span>
-                </button>
+                <SegmentedControlItem key={k} id={k} className="gap-1.5">
+                  <Icon className="size-3.5" aria-hidden />{label}<span className="tabular-nums opacity-60">{n}</span>
+                </SegmentedControlItem>
               ))}
-            </div>
+            </SegmentedControl>
             <div key={tab} role="tabpanel" className="animate-reveal">
               {tab === "plan" && <ol className="flex list-decimal flex-col gap-1 ps-5 text-body-sm text-fg-secondary">{plan.map((p) => <li key={p}>{p}</li>)}</ol>}
               {tab === "notes" && <ul className="flex flex-col gap-1.5 text-body-sm text-fg-secondary">{notes.map((n) => <li key={n} className="border-s-2 border-accent-600/30 ps-2.5">{n}</li>)}</ul>}

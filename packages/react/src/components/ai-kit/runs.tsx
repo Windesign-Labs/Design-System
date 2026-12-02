@@ -1,10 +1,11 @@
 "use client";
 // Agent operations: runs, their steps and their agents.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   RiArrowDownSLine, RiArrowRightSLine, RiCheckLine, RiErrorWarningFill, RiRobot2Line, RiTerminalBoxLine, RiToolsLine,
   RiChat3Line, RiTimeLine, RiUserLine,
 } from "@remixicon/react";
+import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { Spinner } from "../spinner/spinner";
 import { cx } from "../../utils/cx";
 import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, fmtMs, fmtTokens, fmtUsd, type Tone } from "./shared";
@@ -52,12 +53,6 @@ type InboxFilter = "all" | "needs-you" | "running" | "done";
  */
 export function RunInbox({ runs, onOpen, className }: RunInboxProps) {
   const [filter, setFilter] = useState<InboxFilter>("all");
-  const tabs = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<{ x: number; w: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = tabs.current?.querySelector<HTMLElement>(`[data-key="${filter}"]`);
-    if (el) setBox({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [filter]);
   const order: Record<RunStatus, number> = { "needs-you": 0, running: 1, queued: 2, failed: 3, done: 4 };
   const list = runs
     .filter((r) => filter === "all" || r.status === filter || (filter === "done" && r.status === "failed"))
@@ -70,15 +65,14 @@ export function RunInbox({ runs, onOpen, className }: RunInboxProps) {
       className={className}
       panelClassName="flex flex-col"
       action={
-        <div ref={tabs} role="tablist" aria-label="Filter runs" className="relative flex rounded-control-sm bg-sunken p-0.5">
-          {box && <span aria-hidden className={cx("absolute top-0.5 bottom-0.5 left-0 rounded-[calc(var(--radius-control-sm)-2px)] bg-surface shadow-raised", EASE_MOVE)} style={{ transform: `translateX(${box.x}px)`, width: box.w }} />}
+        <SegmentedControl aria-label="Filter runs" selectedKeys={[filter]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setFilter(v as InboxFilter); }}>
           {(["all", "needs-you", "running", "done"] as const).map((f) => (
-            <button key={f} type="button" role="tab" data-key={f} aria-selected={filter === f} onClick={() => setFilter(f)} className={cx("relative z-10 cursor-pointer rounded-[calc(var(--radius-control-sm)-2px)] px-2.5 py-1 text-caption-strong whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, filter === f ? "text-fg" : "text-fg-tertiary hover:text-fg")}>
+            <SegmentedControlItem key={f} id={f}>
               {f === "all" ? "All" : STATUS[f].label}
-              <span className="ms-1 tabular-nums text-fg-tertiary">{count(f)}</span>
-            </button>
+              <span className="ms-1 tabular-nums opacity-60">{count(f)}</span>
+            </SegmentedControlItem>
           ))}
-        </div>
+        </SegmentedControl>
       }
     >
       <ul className="flex flex-col divide-y divide-line" aria-label="Runs">
@@ -433,12 +427,6 @@ export interface RunConsoleProps {
  */
 export function RunConsole({ steps, log, data = [], defaultTab = "steps", className }: RunConsoleProps) {
   const [tab, setTab] = useState(defaultTab);
-  const bar = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<{ x: number; w: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = bar.current?.querySelector<HTMLElement>(`[data-key="${tab}"]`);
-    if (el) setBox({ x: el.offsetLeft, w: el.offsetWidth });
-  }, [tab]);
   const cols = Object.keys(data[0] ?? {});
   const failed = steps.some((s) => s.status === "error");
   const running = steps.some((s) => s.status === "running");
@@ -449,14 +437,11 @@ export function RunConsole({ steps, log, data = [], defaultTab = "steps", classN
       className={className}
       panelClassName="flex flex-col"
       action={
-        <div ref={bar} role="tablist" aria-label="Run views" className="relative flex gap-1">
-          {box && <span aria-hidden className={cx("absolute -bottom-2.5 left-0 h-0.5 rounded-full bg-accent-600", EASE_MOVE)} style={{ transform: `translateX(${box.x}px)`, width: box.w }} />}
-          {(["steps", "log", "data"] as const).map((t) => (
-            <button key={t} type="button" role="tab" data-key={t} aria-selected={tab === t} onClick={() => setTab(t)} className={cx("cursor-pointer rounded-item px-2 py-1 text-caption-strong capitalize focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, tab === t ? "text-fg" : "text-fg-tertiary hover:text-fg")}>
-              {t}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl aria-label="Run views" variant="plain" selectedKeys={[tab]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setTab(v as "steps" | "log" | "data"); }}>
+          <SegmentedControlItem id="steps">Steps</SegmentedControlItem>
+          <SegmentedControlItem id="log">Log</SegmentedControlItem>
+          <SegmentedControlItem id="data">Data</SegmentedControlItem>
+        </SegmentedControl>
       }
     >
       <div key={tab} className="max-h-72 min-h-40 animate-reveal overflow-auto">

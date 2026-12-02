@@ -7,6 +7,7 @@ import {
 } from "@remixicon/react";
 import { Button } from "../button/button";
 import { Spinner } from "../spinner/spinner";
+import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { cx } from "../../utils/cx";
 import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, fmtTokens, fmtUsd } from "./shared";
 
@@ -142,20 +143,11 @@ export function ModelSelect({ models = DEFAULT_MODELS, value, onChange, effort, 
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-line px-3 pt-3 pb-1">
         <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><RiFlashlightLine className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
-        <div role="radiogroup" aria-label="Thinking effort" className="ms-auto flex rounded-control-sm bg-muted p-0.5">
-          {(["low", "medium", "high"] as const).map((e) => (
-            <button
-              key={e}
-              type="button"
-              role="radio"
-              aria-checked={eff === e}
-              onClick={() => { setOwnEffort(e); onEffortChange?.(e); }}
-              className={cx("cursor-pointer rounded-[calc(var(--radius-control-sm)-2px)] px-2.5 py-1 text-caption-strong capitalize focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, eff === e ? "bg-surface text-fg shadow-raised" : "text-fg-tertiary hover:text-fg")}
-            >
-              {e}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl className="ms-auto" aria-label="Thinking effort" selectedKeys={[eff]} onSelectionChange={(k) => { const v = [...k][0] as Effort | undefined; if (v) { setOwnEffort(v); onEffortChange?.(v); } }}>
+          <SegmentedControlItem id="low">Low</SegmentedControlItem>
+          <SegmentedControlItem id="medium">Medium</SegmentedControlItem>
+          <SegmentedControlItem id="high">High</SegmentedControlItem>
+        </SegmentedControl>
       </div>
     </Frame>
   );

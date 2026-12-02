@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   ActivityPill, AgentHierarchy, AgentSwimlanes, ApprovalRequest, AutomationList, MemoryList, ModelSelect, PlanEditor,
@@ -83,7 +83,7 @@ describe("AI kit behaviour", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await user.click(screen.getByRole("tab", { name: /Edits/ }));
+    await user.click(screen.getByRole("radio", { name: /Edits/ }));
     expect(screen.getByText("report.md")).toBeInTheDocument();
   });
 
@@ -118,7 +118,7 @@ describe("AI kit behaviour", () => {
     const onChange = vi.fn();
     render(<ToolAccess tools={S.TOOLS} onChange={onChange} />);
     const group = screen.getByRole("radiogroup", { name: "CRM access" });
-    await user.click(group.querySelector('[role="radio"]:nth-child(2)')!);
+    await user.click(within(group).getByRole("radio", { name: "Write" }));
     expect(onChange.mock.lastCall![0].find((t: { id: string }) => t.id === "t2").access).toBe("write");
   });
 
