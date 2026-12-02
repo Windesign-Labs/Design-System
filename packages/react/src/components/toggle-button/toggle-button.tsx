@@ -39,7 +39,7 @@ export function ToggleButton({ icon: Icon, children, size = "md", className, ...
       {...props}
       className={composeRenderProps(className, (className) =>
         cx(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none press-motion",
+          "bui-toggle inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none press-motion",
           "data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
           "data-[selected]:bg-muted data-[selected]:text-fg data-[selected]:ring data-[selected]:ring-line-control data-[selected]:ring-inset",
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:data-[selected]:bg-surface-disabled",
@@ -65,7 +65,7 @@ export function ToggleButtonGroup({ className, ...props }: ToggleButtonGroupProp
     <AriaToggleButtonGroup
       {...props}
       className={cx(
-        "inline-flex gap-0.5 rounded-control-md border border-line-field bg-surface p-0.5",
+        "bui-toggle-group inline-flex gap-0.5 rounded-control-md border border-line-field bg-surface p-0.5",
         "data-[orientation=vertical]:flex-col",
         "[&>*]:rounded-control-sm",
         className,
