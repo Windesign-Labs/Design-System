@@ -206,3 +206,16 @@
 :where(:root:not([data-brand]), [data-brand="windesign"]) .group[data-hovered] > .bui-switch-track:not([data-selected]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
   background-color: var(--sw-off-hover);
 }
+
+/* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the
+   field answers the pointer before it is clicked. Eases in and out. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is([data-rac][class*="ring-line-field"][class*="rounded-control"]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  transition:
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ds-color-accent-600) 45%, var(--ds-color-border-field)), var(--ds-elevation-raised);
+}
