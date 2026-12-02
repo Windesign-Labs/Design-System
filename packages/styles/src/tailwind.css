@@ -131,6 +131,16 @@
   --shadow-raised: var(--ds-elevation-raised);
   --shadow-overlay: var(--ds-elevation-overlay);
 
+  /* Edges → border, ring, divide (the rule) and border-emphasis, ring-emphasis.
+     Two widths only: every resting edge is the rule, and the emphasis is kept
+     for a state (current, invalid, chosen) or a cut-out. Never border-2/ring-2. */
+  --default-border-width: var(--ds-border-width-rule);
+  --default-ring-width: var(--ds-border-width-rule);
+  --border-width-rule: var(--ds-border-width-rule);
+  --border-width-emphasis: var(--ds-border-width-emphasis);
+  --ring-width-rule: var(--ds-border-width-rule);
+  --ring-width-emphasis: var(--ds-border-width-emphasis);
+
   /* Sizes → h-control-md, size-icon-md … (the spacing namespace feeds sizing utilities) */
   --spacing-control-xs: var(--ds-size-control-xs);
   --spacing-control-sm: var(--ds-size-control-sm);

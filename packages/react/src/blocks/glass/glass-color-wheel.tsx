@@ -48,7 +48,7 @@ export function GlassColorWheel({ defaultValue = "hsl(205, 100%, 50%)", onChange
       <div className="relative" style={{ width: size, height: size }}>
         <ColorWheel aria-label={ariaLabel} value={color} onChange={update} outerRadius={size / 2} innerRadius={size * 0.32}>
           <ColorWheelTrack className="rounded-full" />
-          <ColorThumb className={cx("size-8 rounded-full border-2 border-glass-frost shadow-glass-lens", focusRing)} />
+          <ColorThumb className={cx("size-8 rounded-full border-emphasis border-glass-frost shadow-glass-lens", focusRing)} />
         </ColorWheel>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1">
           <ColorSwatch color={color} className="size-16 rounded-full shadow-glass-lens" />

@@ -227,7 +227,7 @@ export function Schedule({
                         aria-label={label}
                         onClick={() => onEventPress?.(event)}
                         className={cx(
-                          "absolute flex cursor-pointer flex-col overflow-hidden rounded-xs border-s-2 border-current px-1.5 py-1 text-start transition-[filter] hover:brightness-95",
+                          "absolute flex cursor-pointer flex-col overflow-hidden rounded-xs border-s-emphasis border-current px-1.5 py-1 text-start transition-[filter] hover:brightness-95",
                           TONE[event.tone ?? "blue"],
                           focusRingNative,
                         )}

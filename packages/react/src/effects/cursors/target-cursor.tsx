@@ -64,10 +64,10 @@ export function TargetCursor({ children, className }: TargetCursorProps) {
         animate={{ opacity: on ? 1 : 0, rotate: locked ? 0 : 45 }}
         className="pointer-events-none absolute top-0 left-0 z-50"
       >
-        <span className={cx(corner, "top-0 left-0 border-t-2 border-l-2")} />
-        <span className={cx(corner, "top-0 right-0 border-t-2 border-r-2")} />
-        <span className={cx(corner, "bottom-0 left-0 border-b-2 border-l-2")} />
-        <span className={cx(corner, "right-0 bottom-0 border-r-2 border-b-2")} />
+        <span className={cx(corner, "top-0 left-0 border-t-emphasis border-l-emphasis")} />
+        <span className={cx(corner, "top-0 right-0 border-t-emphasis border-r-emphasis")} />
+        <span className={cx(corner, "bottom-0 left-0 border-b-emphasis border-l-emphasis")} />
+        <span className={cx(corner, "right-0 bottom-0 border-r-emphasis border-b-emphasis")} />
         {!locked && <span className="absolute top-1/2 left-1/2 size-1 -translate-1/2 rounded-full bg-accent-500" />}
       </motion.span>
     </div>

@@ -71,7 +71,7 @@ const KINDS = [
 const DELTA_TONE = { lime: "text-status-success-text", rose: "text-status-danger-text", neutral: "text-fg-secondary" } as const;
 
 /** A short sample of a line, for the legend. */
-const LegendLine = ({ dashed = false }: { dashed?: boolean }) => <span aria-hidden className={cx("w-5 border-t-2", dashed ? "border-dashed border-line-control" : "border-fg")} />;
+const LegendLine = ({ dashed = false }: { dashed?: boolean }) => <span aria-hidden className={cx("w-5 border-t-emphasis", dashed ? "border-dashed border-line-control" : "border-fg")} />;
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
@@ -187,7 +187,7 @@ export function MetricChart({
               value={option.id}
               aria-label={option.label}
               className={({ isSelected }) =>
-                cx("flex min-w-36 flex-1 cursor-pointer flex-col gap-0.5 rounded-item bg-canvas p-2.5 ring-1 ring-inset transition-shadow", isSelected ? "ring-line-control" : "ring-transparent data-[hovered]:ring-line", focusRing)
+                cx("flex min-w-36 flex-1 cursor-pointer flex-col gap-0.5 rounded-item bg-canvas p-2.5 ring ring-inset transition-shadow", isSelected ? "ring-line-control" : "ring-transparent data-[hovered]:ring-line", focusRing)
               }
             >
               {({ isSelected }) => (

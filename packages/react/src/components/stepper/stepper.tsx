@@ -51,8 +51,8 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                   "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-caption-strong tabular-nums",
                   "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate)",
                   state === "done" && "bg-accent-600 text-on-action",
-                  state === "current" && "bg-surface text-accent-600 ring-2 ring-accent-600",
-                  state === "upcoming" && "bg-surface text-fg-secondary ring-1 ring-line-control",
+                  state === "current" && "bg-surface text-accent-600 ring-emphasis ring-accent-600",
+                  state === "upcoming" && "bg-surface text-fg-secondary ring ring-line-control",
                 )}
               >
                 {state === "done" ? <RiCheckLine className="size-4" /> : String(index + 1).padStart(2, "0")}

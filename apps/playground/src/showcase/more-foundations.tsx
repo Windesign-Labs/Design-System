@@ -166,7 +166,7 @@ const RADIUS_USE: Record<string, string> = {
 function RadiusRow({ name, variable, use, version }: { name: string; variable: string; use?: string; version: number }) {
   return (
     <div className="flex items-center gap-4 border-b border-line py-3 last:border-b-0">
-      <span className="size-12 shrink-0 border-2 border-accent-600 border-b-0 border-e-0" style={{ borderTopLeftRadius: `var(${variable})` }} />
+      <span className="size-12 shrink-0 border-emphasis border-accent-600 border-b-0 border-e-0" style={{ borderTopLeftRadius: `var(${variable})` }} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-mono text-body-sm text-fg">rounded-{name}</span>
         {use && <span className="text-body-sm text-fg-secondary">{use}</span>}
@@ -207,7 +207,7 @@ export function RadiusPreview() {
         const r = RADII.find((x) => x.name === name);
         return (
           <span key={name} className="flex flex-col items-center gap-2">
-            <span className="size-12 border-2 border-accent-600 border-b-0 border-e-0" style={{ borderTopLeftRadius: r ? `var(${r.variable})` : undefined }} />
+            <span className="size-12 border-emphasis border-accent-600 border-b-0 border-e-0" style={{ borderTopLeftRadius: r ? `var(${r.variable})` : undefined }} />
             <Mono>{name.replace("control-", "")}</Mono>
           </span>
         );

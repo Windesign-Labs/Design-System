@@ -684,7 +684,7 @@ function AvatarTooltips() {
             </span>
           }
         >
-          <button type="button" aria-label={p.name} className="rounded-full ring-2 ring-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          <button type="button" aria-label={p.name} className="rounded-full ring-emphasis ring-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
             <Avatar initials={p.initials} color={p.color} size="lg" />
           </button>
         </FollowTooltip>

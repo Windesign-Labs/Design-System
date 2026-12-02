@@ -36,14 +36,14 @@ export const FIELD_RULE = cx(
 export function fieldShell(state: FieldShellState, size: FieldSize = "md") {
   const focused = (state.isFocusWithin || state.isFocused) && !state.isDisabled;
   return cx(
-    "relative flex w-full items-center rounded-control-md bg-surface text-icon-tertiary ring-1 ring-inset ring-line-control",
+    "relative flex w-full items-center rounded-control-md bg-surface text-icon-tertiary ring ring-inset ring-line-control",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
     FIELD_RULE,
     size === "md" ? "min-h-control-md gap-1.5 px-2.5" : "min-h-control-sm gap-1 px-2",
     state.isHovered && !focused && !state.isDisabled && !state.isInvalid && "ring-line-control-hover",
     focused && !state.isInvalid && "ring-focus after:scale-x-100",
     state.isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
-    state.isInvalid && focused && "ring-2",
+    state.isInvalid && focused && "ring-emphasis",
     state.isDisabled && "cursor-not-allowed bg-field-disabled text-field-icon-disabled",
   );
 }

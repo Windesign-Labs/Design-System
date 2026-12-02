@@ -64,7 +64,7 @@ export function ScanLoader({ label = "Generating image", progress, done = false,
           <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
           <span aria-hidden className="animate-scan absolute inset-0">
             <span className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-b from-transparent to-accent-500/25" />
-            <span className="absolute inset-x-0 bottom-0 border-b-2 border-accent-500" />
+            <span className="absolute inset-x-0 bottom-0 border-b-emphasis border-accent-500" />
           </span>
           <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3 text-body-sm-strong">
             <ShimmerText>{label}…</ShimmerText>

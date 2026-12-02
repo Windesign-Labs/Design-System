@@ -105,7 +105,7 @@ const CURSOR_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <div className="relative flex items-center gap-3">
         <Button variant="secondary">Hover</Button>
-        <span className="absolute -top-2 -right-4 size-10 rounded-full border-2 border-accent-500 bg-accent-500/10" />
+        <span className="absolute -top-2 -right-4 size-10 rounded-full border-emphasis border-accent-500 bg-accent-500/10" />
       </div>
     ),
     demo: () => (
@@ -123,10 +123,10 @@ const CURSOR_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <div className="relative p-2">
         <Button variant="secondary">Locked on</Button>
-        <span className="absolute top-0 left-0 size-2.5 border-t-2 border-l-2 border-accent-500" />
-        <span className="absolute top-0 right-0 size-2.5 border-t-2 border-r-2 border-accent-500" />
-        <span className="absolute bottom-0 left-0 size-2.5 border-b-2 border-l-2 border-accent-500" />
-        <span className="absolute right-0 bottom-0 size-2.5 border-r-2 border-b-2 border-accent-500" />
+        <span className="absolute top-0 left-0 size-2.5 border-t-emphasis border-l-emphasis border-accent-500" />
+        <span className="absolute top-0 right-0 size-2.5 border-t-emphasis border-r-emphasis border-accent-500" />
+        <span className="absolute bottom-0 left-0 size-2.5 border-b-emphasis border-l-emphasis border-accent-500" />
+        <span className="absolute right-0 bottom-0 size-2.5 border-r-emphasis border-b-emphasis border-accent-500" />
       </div>
     ),
     demo: () => (
@@ -383,7 +383,7 @@ const PHYSICS_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <div className="flex flex-col items-center">
         <span className="h-16 w-2.5 rounded-full bg-accent-600" />
-        <span className="-mt-1 h-3 w-7 rounded-xs border-2 border-line-control bg-muted" />
+        <span className="-mt-1 h-3 w-7 rounded-xs border-emphasis border-line-control bg-muted" />
         <div className="w-28 overflow-hidden rounded-surface border border-line bg-surface shadow-overlay">
           <Art seed="badge" className="h-12" />
           <div className="p-2 text-caption-strong text-fg">Ada Morgan</div>

@@ -128,7 +128,7 @@ function ServerTile({ server }: { server: McpServer }) {
       <span
         aria-hidden
         className={cx(
-          "absolute -bottom-0.5 -start-0.5 size-2.5 rounded-full ring-2 ring-sunken",
+          "absolute -bottom-0.5 -start-0.5 size-2.5 rounded-full ring-emphasis ring-sunken",
           server.status === "connected" ? "bg-status-success-solid" : "bg-status-danger-solid",
         )}
       />

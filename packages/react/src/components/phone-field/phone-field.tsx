@@ -126,7 +126,7 @@ export function PhoneField({
           fieldShell({ isDisabled, isInvalid }, "md"),
           "ps-1",
           !isDisabled && "hover:not-focus-within:ring-line-control-hover",
-          !isDisabled && !isInvalid && "focus-within:ring-2 focus-within:ring-focus",
+          !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
         <Select

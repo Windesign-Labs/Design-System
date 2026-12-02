@@ -58,7 +58,7 @@ export function CodeBlock({ code, language, title, showLineNumbers = false, high
               <span
                 key={i}
                 className={cx(
-                  "block border-s-2 pe-4",
+                  "block border-s-emphasis pe-4",
                   highlighted.has(i + 1) ? "border-accent-600 bg-muted" : "border-transparent",
                   showLineNumbers ? "ps-2" : "ps-4",
                   wrap && "min-w-0",

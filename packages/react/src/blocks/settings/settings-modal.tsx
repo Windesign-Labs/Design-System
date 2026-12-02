@@ -226,7 +226,7 @@ export function SettingsModal({
           // by the inner scroller made the browser scroll-reveal it through
           // the panel too — shifting the whole modal content up with no way
           // back. clip forbids scrolling outright.
-          "overflow-clip rounded-3xl bg-canvas shadow-raised outline-none",
+          "overflow-clip rounded-3xl border border-line bg-canvas shadow-overlay outline-none",
         )}
       >
         {/* Nav rail — the board-team dropdown group/item recipe */}

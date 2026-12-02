@@ -119,6 +119,20 @@
       }
     }
   },
+  "border": {
+    "width": {
+      "rule": {
+        "$type": "dimension",
+        "$value": "{stroke.1}",
+        "$description": "Every resting edge: panels, controls, floating surfaces. Tailwind border, ring and divide default to it."
+      },
+      "emphasis": {
+        "$type": "dimension",
+        "$value": "{stroke.2}",
+        "$description": "A state, never a resting edge: current step, invalid field, chosen swatch, a cut-out round an avatar."
+      }
+    }
+  },
   "font": {
     "family": {
       "sans": {

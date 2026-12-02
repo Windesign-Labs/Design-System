@@ -76,7 +76,7 @@ export function ProjectBoard({ className }: TemplateProps) {
         <div className="flex items-center gap-3">
           <div className="flex -space-x-2">
             {Object.values(PEOPLE).map((p) => (
-              <Avatar key={p.name} size="sm" initials={p.initials} alt={p.name} className="ring-2 ring-canvas" />
+              <Avatar key={p.name} size="sm" initials={p.initials} alt={p.name} className="ring-emphasis ring-canvas" />
             ))}
           </div>
           <Button size="sm" leadingIcon={RiAddLine}>

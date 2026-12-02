@@ -17,7 +17,7 @@ export function Kbd({ className, ref, ...props }: KbdProps) {
     <kbd
       ref={ref}
       className={cx(
-        "inline-flex items-center justify-center rounded-control-xs border border-b-2 border-line-control bg-surface px-1 font-mono text-caption whitespace-nowrap text-fg-secondary",
+        "inline-flex items-center justify-center rounded-control-xs border border-b-emphasis border-line-control bg-surface px-1 font-mono text-caption whitespace-nowrap text-fg-secondary",
         className,
       )}
       {...props}

@@ -118,7 +118,7 @@ export function MultiSelect<T extends MultiSelectOption>({
           fieldShell({ isDisabled, isInvalid }, "md"),
           // The shell lights up whenever the input or a tag inside it has focus.
           !isDisabled && "hover:not-focus-within:ring-line-control-hover",
-          !isDisabled && !isInvalid && "focus-within:ring-2 focus-within:ring-focus",
+          !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.25">

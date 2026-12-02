@@ -94,7 +94,7 @@ export function AiImageGeneration({ className }: TemplateProps) {
                       aria-pressed={isSelected}
                       aria-label={`Variation ${i + 1} of “${g.prompt}”`}
                       onClick={() => setSelected({ id: g.id, index: i })}
-                      className={cx("rounded-xl transition-shadow", isSelected && "ring-2 ring-accent-500 ring-offset-2 ring-offset-canvas", focusRingNative)}
+                      className={cx("rounded-xl transition-shadow", isSelected && "ring-emphasis ring-accent-500 ring-offset-2 ring-offset-canvas", focusRingNative)}
                     >
                       <GeneratedImage prompt={variant(g, i)} aspect={g.aspect} progress={g.progress} />
                     </button>

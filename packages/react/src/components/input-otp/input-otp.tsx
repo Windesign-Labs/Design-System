@@ -183,8 +183,8 @@ export function InputOtp({
                 "border border-line-control",
                 "transition-[border-color] duration-(--ds-motion-duration-base) ease-out outline-none",
                 "hover:border-line-control-hover",
-                "focus-visible:border-focus focus-visible:border-b-2",
-                isInvalid && "border-line-danger border-b-2 text-icon-danger hover:border-line-danger",
+                "focus-visible:border-focus focus-visible:border-b-emphasis",
+                isInvalid && "border-line-danger border-b-emphasis text-icon-danger hover:border-line-danger",
                 isDisabled && "cursor-not-allowed bg-surface-disabled text-fg-tertiary",
               )}
             />

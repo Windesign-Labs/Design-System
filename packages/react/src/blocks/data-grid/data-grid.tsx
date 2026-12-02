@@ -560,7 +560,7 @@ export function DataGrid<T extends object>({
                           selectCell(r, c, event.shiftKey);
                         }} onPointerEnter={(event) => { if (event.pointerType === "mouse" && event.buttons === 1 && !editing) selectCell(r, c, true); }} onDoubleClick={() => startEditing(r, c)}>
                           {/* Keep the moving outline transparent so it never masks another cell's text. */}
-                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-line-pressed" />}
+                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-emphasis ring-inset ring-line-pressed" />}
                           {showEditor ? <div className="absolute inset-0.5 z-10"><GridEditor key={isEditing ? "editing" : "selected"} column={column} row={row} autoFocus={isEditing} onCommit={(text, move) => commitCell(row, column, text, move)} onCancel={() => { setEditing(null); setErrorMessage(""); gridRef.current?.focus({ preventScroll: true }); }} /></div> : <span className="relative z-10 truncate" title={String(row[column.key] ?? "")}>{column.format ? column.format(row[column.key]) : String(row[column.key] ?? "")}</span>}
                         </div>
                       );

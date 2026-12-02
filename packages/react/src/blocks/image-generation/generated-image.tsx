@@ -22,22 +22,27 @@ function hash(text: string) {
   return h >>> 0;
 }
 
-/** Background layers for a prompt: three soft blobs over a two-colour wash. */
+/**
+ * Background layers for a prompt: one chart colour, chosen by the prompt, lit
+ * from one side and shaded toward the other. Only that one hue appears, so
+ * each picture has a single, specific colour rather than a rainbow wash.
+ */
 export function promptArt(prompt: string) {
   let h = hash(prompt);
   const next = () => {
     h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
     return h / 4294967296;
   };
-  const hue = () => `var(--ds-color-chart-${1 + Math.floor(next() * 9)})`;
-  const blobs = Array.from({ length: 3 }, () => {
-    const x = Math.round(next() * 100);
-    const y = Math.round(next() * 100);
-    const size = 35 + Math.round(next() * 40);
-    return `radial-gradient(circle at ${x}% ${y}%, ${hue()} 0%, transparent ${size}%)`;
-  });
+  const color = `var(--ds-color-chart-${1 + Math.floor(next() * 9)})`;
+  const light = `color-mix(in srgb, ${color} 70%, var(--ds-color-white))`;
+  const shade = `color-mix(in srgb, ${color} 72%, var(--ds-color-black))`;
+  const x = Math.round(next() * 100);
+  const y = Math.round(next() * 60);
   const angle = Math.round(next() * 360);
-  return [...blobs, `linear-gradient(${angle}deg, ${hue()}, ${hue()})`].join(", ");
+  return [
+    `radial-gradient(circle at ${x}% ${y}%, ${light} 0%, transparent 60%)`,
+    `linear-gradient(${angle}deg, ${color}, ${shade})`,
+  ].join(", ");
 }
 
 export interface GeneratedImageProps {

@@ -72,7 +72,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
               className={cx(
                 "flex size-9 cursor-pointer items-center justify-center rounded-full shadow-hairline",
                 "transition-[transform,box-shadow] duration-(--ds-motion-duration-base) data-[hovered]:scale-105 data-[pressed]:scale-95 motion-reduce:transition-none",
-                "data-[selected]:ring-2 data-[selected]:ring-fg data-[selected]:ring-offset-2 data-[selected]:ring-offset-surface",
+                "data-[selected]:ring-emphasis data-[selected]:ring-fg data-[selected]:ring-offset-2 data-[selected]:ring-offset-surface",
                 focusRing,
               )}
             >
@@ -82,7 +82,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
         </RadioGroup>
 
         {showCustom && (
-          <span className={cx("rounded-control-md", !isPreset && "ring-2 ring-fg ring-offset-2 ring-offset-surface")}>
+          <span className={cx("rounded-control-md", !isPreset && "ring-emphasis ring-fg ring-offset-2 ring-offset-surface")}>
             <ColorPicker
               label="Custom"
               value={custom}

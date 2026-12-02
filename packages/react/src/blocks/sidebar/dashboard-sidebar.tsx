@@ -369,7 +369,7 @@ export function DashboardSidebar({
                 "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-300 ease-in-out",
                 FIELD_RULE,
                 searchActive
-                  ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring-1 ring-inset ring-focus after:scale-x-100"
+                  ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring ring-inset ring-focus after:scale-x-100"
                   : "w-9 gap-0 bg-muted px-2",
               )}
             >
@@ -453,7 +453,7 @@ export function DashboardSidebar({
             <div
               ref={searchFieldRef}
               className={cx(
-                "relative flex w-full items-center gap-2 rounded-control-md bg-surface py-2 pe-2.5 ps-2 ring-1 ring-inset ring-focus",
+                "relative flex w-full items-center gap-2 rounded-control-md bg-surface py-2 pe-2.5 ps-2 ring ring-inset ring-focus",
                 "transition-[background-color,box-shadow] duration-(--ds-motion-duration-base) ease-out",
                 FIELD_RULE,
                 "after:scale-x-100",

@@ -138,7 +138,7 @@ function SliderBase<T extends SliderValue>({
                         }
                         className={({ isDragging, isFocusVisible, isDisabled }) =>
                           cx(
-                            "bui-slider-thumb top-1/2 flex size-4.5 items-center justify-center rounded-full border-2 border-accent-600 bg-surface outline-none",
+                            "bui-slider-thumb top-1/2 flex size-4.5 items-center justify-center rounded-full border-emphasis border-accent-600 bg-surface outline-none",
                             "transition-[scale] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
                             isDragging && "z-20 scale-110",
                             isFocusVisible && "outline-2 outline-focus outline-offset-2",

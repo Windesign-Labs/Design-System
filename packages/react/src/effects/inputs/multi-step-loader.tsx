@@ -66,7 +66,7 @@ export function MultiStepLoader({ steps, current, interval = effectDuration.swee
                       <SpinnerGlyph size="md" />
                     </motion.span>
                   ) : (
-                    <motion.span key="waiting" className="size-4 rounded-full border-2 border-line-control" />
+                    <motion.span key="waiting" className="size-4 rounded-full border-emphasis border-line-control" />
                   )}
                 </AnimatePresence>
               </span>

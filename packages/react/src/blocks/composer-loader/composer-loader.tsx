@@ -208,7 +208,7 @@ export function ComposerLoader({
       {surface && (
         <span
           aria-hidden
-          className="absolute inset-0 bg-surface ring-1 ring-line ring-inset"
+          className="absolute inset-0 bg-surface ring ring-line ring-inset"
           style={{ borderRadius: cornerRadius }}
         />
       )}

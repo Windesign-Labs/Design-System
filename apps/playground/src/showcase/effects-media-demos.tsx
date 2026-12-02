@@ -216,7 +216,7 @@ const MEDIA_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <div className="relative h-36 w-56 overflow-hidden rounded-surface">
         <Art seed="map detail" />
-        <span className="absolute top-6 left-16 size-20 overflow-hidden rounded-full border-2 border-surface shadow-overlay">
+        <span className="absolute top-6 left-16 size-20 overflow-hidden rounded-full border-emphasis border-surface shadow-overlay">
           <Art seed="map detail" className="scale-200" />
         </span>
       </div>

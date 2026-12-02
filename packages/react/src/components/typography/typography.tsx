@@ -92,7 +92,7 @@ export interface BlockquoteProps {
 
 export function Blockquote({ children, cite, source, className }: BlockquoteProps) {
   return (
-    <figure className={cx("flex flex-col gap-3 border-s-2 border-accent-600 ps-5", className)}>
+    <figure className={cx("flex flex-col gap-3 border-s-emphasis border-accent-600 ps-5", className)}>
       <blockquote cite={source} className="text-title-md-strong text-pretty text-fg italic">
         {children}
       </blockquote>
@@ -124,7 +124,7 @@ export function Prose({ dropCap = false, className, ...props }: ProseProps) {
         "[&_code]:rounded-xs [&_code]:border [&_code]:border-line [&_code]:bg-sunken [&_code]:px-1 [&_code]:font-code [&_code]:text-body-sm",
         "[&_pre]:my-5 [&_pre]:overflow-auto [&_pre]:rounded-surface [&_pre]:border [&_pre]:border-line [&_pre]:bg-sunken [&_pre]:p-4",
         "[&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0",
-        "[&_blockquote]:my-6 [&_blockquote]:border-s-2 [&_blockquote]:border-accent-600 [&_blockquote]:ps-5 [&_blockquote]:text-title-sm-emphasis [&_blockquote]:italic",
+        "[&_blockquote]:my-6 [&_blockquote]:border-s-emphasis [&_blockquote]:border-accent-600 [&_blockquote]:ps-5 [&_blockquote]:text-title-sm-emphasis [&_blockquote]:italic",
         "[&_hr]:my-10 [&_hr]:border-line",
         "[&_figure]:my-6 [&_figcaption]:mt-2 [&_figcaption]:font-mono [&_figcaption]:text-caption [&_figcaption]:text-fg-secondary",
         "[&_a]:rounded-xs [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-focus",

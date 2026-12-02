@@ -32,6 +32,12 @@ export const cx = extendTailwindMerge({
       ease: ["standard", "enter", "out", "default", "overshoot"],
       spacing: ["control-xs", "control-sm", "control-md", "icon-xs", "icon-sm", "icon-md"],
     },
+    // Edge widths aren't a tailwind-merge theme key. Without these, `border-emphasis`
+    // reads as a border colour and silently drops `border-line`.
+    classGroups: {
+      "border-w": [{ border: ["rule", "emphasis"] }],
+      "ring-w": [{ ring: ["rule", "emphasis"] }],
+    },
   },
 });
 

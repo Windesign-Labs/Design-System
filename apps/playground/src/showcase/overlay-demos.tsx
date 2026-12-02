@@ -551,8 +551,8 @@ export const OVERLAY_ENTRIES: CatalogEntry[] = [
         <div className="flex w-56 flex-col overflow-hidden rounded-overlay border glass-panel shadow-overlay">
           <span className="border-b border-line px-3 py-2 font-display text-body-md-strong text-fg">Edit profile</span>
           <span className="flex flex-col gap-1.5 px-3 py-3">
-            <span className="h-6 rounded-control-sm ring-1 ring-line-control ring-inset" />
-            <span className="h-6 rounded-control-sm ring-1 ring-line-control ring-inset" />
+            <span className="h-6 rounded-control-sm ring ring-line-control ring-inset" />
+            <span className="h-6 rounded-control-sm ring ring-line-control ring-inset" />
           </span>
           <span className="flex justify-end gap-1.5 border-t border-line bg-sunken px-3 py-2">
             <span className="h-5 w-12 rounded-control-xs border border-line-control bg-surface" />
@@ -603,7 +603,7 @@ export const OVERLAY_ENTRIES: CatalogEntry[] = [
           <span className="flex flex-col gap-2 p-3">
             {["To do", "In progress", "Done"].map((s, i) => (
               <span key={s} className="flex items-center gap-1.5 text-caption text-fg">
-                <span className={`size-3 rounded-xs ${i < 2 ? "bg-accent-600" : "ring-1 ring-line-control"}`} />
+                <span className={`size-3 rounded-xs ${i < 2 ? "bg-accent-600" : "ring ring-line-control"}`} />
                 {s}
               </span>
             ))}
@@ -624,7 +624,7 @@ export const OVERLAY_ENTRIES: CatalogEntry[] = [
       <div className="flex flex-col items-center">
         <div className="flex w-52 flex-col gap-2 rounded-overlay border glass-panel p-3 shadow-overlay">
           <span className="text-body-sm-strong text-fg">Share “Q3 plan”</span>
-          <span className="h-6 rounded-control-sm ring-1 ring-line-control ring-inset" />
+          <span className="h-6 rounded-control-sm ring ring-line-control ring-inset" />
           <span className="h-6 w-24 rounded-control-sm border border-line-control" />
         </div>
         <svg aria-hidden width={14} height={8} viewBox="0 0 14 8" className="-mt-px fill-surface stroke-line">

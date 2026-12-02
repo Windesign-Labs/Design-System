@@ -42,7 +42,7 @@ export function Lens({ children, zoom = 2.2, size = 40, className }: LensProps) 
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="pointer-events-none absolute overflow-hidden rounded-full border-2 border-surface shadow-overlay"
+            className="pointer-events-none absolute overflow-hidden rounded-full border-emphasis border-surface shadow-overlay"
             style={{ left: at.x, top: at.y, width: diameter, height: diameter, translateX: "-50%", translateY: "-50%" }}
           >
             <div

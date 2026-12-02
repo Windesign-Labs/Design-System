@@ -54,7 +54,7 @@ export function BottomNavigation({ "aria-label": ariaLabel, items, currentId, on
               <span className="relative">
                 <Glyph aria-hidden className="size-5.5" />
                 {item.badge ? (
-                  <span aria-hidden className="absolute -end-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-600 px-1 font-mono text-micro-emphasis tabular-nums text-on-action ring-2 ring-surface">
+                  <span aria-hidden className="absolute -end-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-600 px-1 font-mono text-micro-emphasis tabular-nums text-on-action ring-emphasis ring-surface">
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
                 ) : null}

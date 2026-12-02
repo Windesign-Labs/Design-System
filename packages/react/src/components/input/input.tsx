@@ -134,7 +134,7 @@ const inputStyles = sortCx({
     "relative flex w-full items-center",
     "rounded-control-md",
     "bg-surface text-icon-tertiary",
-    "ring-1 ring-inset ring-line-control",
+    "ring ring-inset ring-line-control",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
     FIELD_RULE,
   ].join(" "),
@@ -206,7 +206,7 @@ export function InputBase({
             "bg-field-disabled text-field-icon-disabled",
           // Invalid
           isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
-          isInvalid && isFocusWithin && !isDisabled && "ring-2",
+          isInvalid && isFocusWithin && !isDisabled && "ring-emphasis",
           ctx.fieldClassName,
           fieldClassName,
         )

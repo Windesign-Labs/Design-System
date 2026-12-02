@@ -17,11 +17,11 @@ import { cx } from "../../utils/cx";
 export type TimelineTone = "neutral" | "accent" | "success" | "warning" | "danger";
 
 const DOT: Record<TimelineTone, string> = {
-  neutral: "bg-surface ring-2 ring-line-control",
-  accent: "bg-accent-600 ring-4 ring-surface",
-  success: "bg-status-success-solid ring-4 ring-surface",
-  warning: "bg-status-warning-solid ring-4 ring-surface",
-  danger: "bg-status-danger-solid ring-4 ring-surface",
+  neutral: "bg-surface ring ring-line-control",
+  accent: "bg-accent-600 ring-emphasis ring-surface",
+  success: "bg-status-success-solid ring-emphasis ring-surface",
+  warning: "bg-status-warning-solid ring-emphasis ring-surface",
+  danger: "bg-status-danger-solid ring-emphasis ring-surface",
 };
 
 const ICON: Record<TimelineTone, string> = {

@@ -32,7 +32,7 @@ function StatusIcon({ status }: { status: TaskStatus }) {
   if (status === "running") {
     return (
       <span aria-hidden className="relative flex size-5 items-center justify-center">
-        <span className="absolute inset-0 animate-spin rounded-full border-2 border-chart-track border-t-accent-500 motion-reduce:animate-none" />
+        <span className="absolute inset-0 animate-spin rounded-full border-emphasis border-chart-track border-t-accent-500 motion-reduce:animate-none" />
       </span>
     );
   }

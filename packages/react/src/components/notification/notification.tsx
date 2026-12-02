@@ -178,7 +178,7 @@ function NotificationAvatarVisual({
         <span
           aria-hidden
           className={cx(
-            "absolute end-0 bottom-0 size-3 rounded-full border-2 border-surface",
+            "absolute end-0 bottom-0 size-3 rounded-full border-emphasis border-surface",
             styles.presence[presence],
           )}
         />

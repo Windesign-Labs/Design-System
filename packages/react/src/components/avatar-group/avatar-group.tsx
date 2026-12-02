@@ -46,10 +46,10 @@ export function AvatarGroup({ "aria-label": ariaLabel, children, size = "md", ma
           key: avatar.key ?? i,
           size,
           role: avatar.props["aria-label"] ? "img" : undefined,
-          className: cx("ring-2 ring-surface", avatar.props.className),
+          className: cx("ring-emphasis ring-surface", avatar.props.className),
         }),
       )}
-      {rest > 0 && <Avatar size={size} role="img" aria-label={`${rest} more`} initials={`+${rest}`} className="ring-2 ring-surface tabular-nums" />}
+      {rest > 0 && <Avatar size={size} role="img" aria-label={`${rest} more`} initials={`+${rest}`} className="ring-emphasis ring-surface tabular-nums" />}
     </div>
   );
 }

@@ -143,9 +143,9 @@ export function MentionsInput({
         onKeyDown={onKeyDown}
         onBlur={() => setQuery(null)}
         className={cx(
-          "w-full resize-y rounded-2lg bg-surface px-3 py-2 text-body-md text-fg ring-1 ring-line-control ring-inset",
+          "w-full resize-y rounded-2lg bg-surface px-3 py-2 text-body-md text-fg ring ring-line-control ring-inset",
           "placeholder:text-fg-tertiary transition-[box-shadow] duration-(--ds-motion-duration-base) outline-none",
-          "hover:not-focus:ring-line-control-hover focus:ring-2 focus:ring-focus",
+          "hover:not-focus:ring-line-control-hover focus:ring-emphasis focus:ring-focus",
           "disabled:cursor-not-allowed disabled:bg-field-disabled disabled:text-field-fg-disabled",
         )}
       />

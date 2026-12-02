@@ -47,7 +47,7 @@ export function SmoothCursor({ children, className }: SmoothCursorProps) {
         animate={{ scale: mode === "ring" ? 1 : 0.35, opacity: custom ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 400, damping: 28 }}
         className={cx(
-          "pointer-events-none absolute top-0 left-0 z-50 size-10 rounded-full border-2 transition-colors",
+          "pointer-events-none absolute top-0 left-0 z-50 size-10 rounded-full border-emphasis transition-colors",
           mode === "ring" ? "border-accent-500 bg-accent-500/10" : "border-transparent bg-fg",
         )}
       />

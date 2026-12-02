@@ -42,7 +42,7 @@ export function ToggleButton({ icon: Icon, children, size = "md", className, ...
           "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none",
           "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-base)",
           "data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
-          "data-[selected]:bg-muted data-[selected]:text-fg data-[selected]:ring-1 data-[selected]:ring-line-control data-[selected]:ring-inset",
+          "data-[selected]:bg-muted data-[selected]:text-fg data-[selected]:ring data-[selected]:ring-line-control data-[selected]:ring-inset",
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:data-[selected]:bg-surface-disabled",
           s.box,
           iconOnly && s.square,

@@ -363,7 +363,7 @@ export function AgentCreator({
               <ChoiceRadio key={c} value={String(c)} label={COLOR_NAMES[c]!}>
                 {(selected) => (
                   <span
-                    className={cx("size-7 rounded-control-sm ring-offset-2 ring-offset-surface", selected && "ring-2 ring-fg")}
+                    className={cx("size-7 rounded-control-sm ring-offset-2 ring-offset-surface", selected && "ring-emphasis ring-fg")}
                     style={{ background: `var(--ds-color-chart-${c})` }}
                   />
                 )}

@@ -83,7 +83,7 @@ function Swatch({ token, version }: { token: ColorToken; version: number }) {
     <li className="flex items-center gap-3 rounded-xl p-1.5">
       <span
         aria-hidden
-        className="size-10 shrink-0 rounded-lg shadow-hairline ring-1 ring-line ring-inset"
+        className="size-10 shrink-0 rounded-lg shadow-hairline ring ring-line ring-inset"
         style={{ background: `var(${token.variable})` }}
       />
       <span className="flex min-w-0 flex-col">
@@ -190,7 +190,7 @@ export function ColorPreview() {
       {PREVIEW_ROWS.map((row, r) => (
         <div key={r} className={cx("flex gap-2", r === 1 && "translate-x-4")}>
           {row.map((v) => (
-            <span key={v} className="size-9 rounded-full shadow-hairline ring-1 ring-line ring-inset" style={{ background: `var(${v})` }} />
+            <span key={v} className="size-9 rounded-full shadow-hairline ring ring-line ring-inset" style={{ background: `var(${v})` }} />
           ))}
         </div>
       ))}

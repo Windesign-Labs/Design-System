@@ -63,7 +63,7 @@ export const DEFAULT_COLOR_SWATCHES = ["#1f1a17", "#7c6f64", "#c2410c", "#d97706
 
 // A paper ring with an ink hairline, no drop shadow; it grows while dragged.
 const THUMB = cx(
-  "size-4.5 rounded-full border-2 border-surface ring-1 ring-fg",
+  "size-4.5 rounded-full border-emphasis border-surface ring ring-fg",
   "transition-[width,height] duration-(--ds-motion-duration-fast) data-[dragging]:size-5.5",
   focusRing,
 );

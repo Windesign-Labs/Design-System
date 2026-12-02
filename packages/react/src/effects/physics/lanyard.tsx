@@ -132,7 +132,7 @@ export function Lanyard({ children, className }: LanyardProps) {
       </svg>
       <div ref={card} className="absolute top-0 left-0 w-44 origin-top cursor-grab touch-none select-none active:cursor-grabbing">
         {/* The clip that holds the badge to the strap. */}
-        <span aria-hidden className="mx-auto -mb-1 block h-4 w-8 rounded-xs border-2 border-line-control bg-muted" />
+        <span aria-hidden className="mx-auto -mb-1 block h-4 w-8 rounded-xs border-emphasis border-line-control bg-muted" />
         <div className="overflow-hidden rounded-surface border border-line bg-surface shadow-overlay">{children}</div>
       </div>
     </div>
