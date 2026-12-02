@@ -47,7 +47,7 @@ export function CompareSlider({ before, after, beforeLabel = "Before", afterLabe
               <SliderThumb
                 className={({ isFocusVisible, isDragging }) =>
                   cx(
-                    "top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-overlay transition-transform",
+                    "top-1/2 flex size-10 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-overlay transition-transform",
                     isDragging && "scale-110",
                     isFocusVisible && "outline-2 outline-offset-2 outline-focus",
                   )

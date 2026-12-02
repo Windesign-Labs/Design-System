@@ -84,7 +84,7 @@ export function ElasticSlider({ label, startIcon: Start, endIcon: End, className
                 </span>
                 <SliderThumb
                   className={({ isFocusVisible }) =>
-                    cx("top-1/2 size-5 -translate-y-1/2 rounded-full border border-line-control bg-surface shadow-slider-thumb", isFocusVisible && "outline-2 outline-offset-2 outline-focus")
+                    cx("top-1/2 size-5 rounded-full border border-line-control bg-surface shadow-slider-thumb", isFocusVisible && "outline-2 outline-offset-2 outline-focus")
                   }
                 />
               </>
