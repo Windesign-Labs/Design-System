@@ -17,6 +17,7 @@
 @import "./brands/windesign.css";
 @import "./brands/glass.css";
 @import "./brands/moon.css";
+@import "./shape-squircle.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant rtl (&:dir(rtl));

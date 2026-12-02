@@ -1,0 +1,82 @@
+/* Squircle shape (data-shape="squircle" on <html> or any wrapper): the
+   framed-card look across every component. Buttons and fields become soft
+   squircle pills, and rows, menus and cards take squircle corners like the
+   framed card. Without corner-shape support it falls back to
+   moderately larger plain corners. Circles (rounded-full: avatars, dots,
+   switch knobs) stay round. */
+[data-shape="squircle"] {
+  --ds-radius-hairline: 4px;
+  --ds-radius-control-xs: 6px;
+  --ds-radius-control-sm: 999px;
+  --ds-radius-control-md: 999px;
+  --ds-radius-item: 10px;
+  --ds-radius-tile: 8px;
+  --ds-radius-surface: 20px;
+  --ds-radius-overlay: 14px;
+  --ds-radius-panel: 20px;
+  --ds-radius-dialog: 20px;
+  --ds-radius-scale-xs: 6px;
+  --ds-radius-scale-sm: 8px;
+  --ds-radius-scale-md: 10px;
+  --ds-radius-scale-lg: 12px;
+  --ds-radius-scale-2lg: 16px;
+  --ds-radius-scale-xl: 16px;
+  --ds-radius-scale-2xl: 20px;
+  --ds-radius-scale-3xl: 24px;
+}
+
+@supports (corner-shape: squircle) {
+  [data-shape="squircle"] {
+    --ds-radius-hairline: 8px;
+    --ds-radius-control-xs: 16px;
+    --ds-radius-control-sm: 999px;
+    --ds-radius-control-md: 999px;
+    --ds-radius-item: 22px;
+    --ds-radius-tile: 18px;
+    --ds-radius-surface: 50px;
+    --ds-radius-overlay: 36px;
+    --ds-radius-panel: 50px;
+    --ds-radius-dialog: 50px;
+    --ds-radius-scale-xs: 14px;
+    --ds-radius-scale-sm: 18px;
+    --ds-radius-scale-md: 24px;
+    --ds-radius-scale-lg: 28px;
+    --ds-radius-scale-2lg: 34px;
+    --ds-radius-scale-xl: 34px;
+    --ds-radius-scale-2xl: 44px;
+    --ds-radius-scale-3xl: 50px;
+  }
+  [data-shape="squircle"] :where(*),
+  [data-shape="squircle"] :where(*)::before,
+  [data-shape="squircle"] :where(*)::after {
+    corner-shape: squircle;
+  }
+  /* Buttons, fields, chips and circles stay truly round: a squircle on a
+     pill reads as a plain rectangle with small corners. */
+  [data-shape="squircle"] :where(.rounded-full, .rounded-chip, .rounded-action, .rounded-control-md, .rounded-control-sm, [class*="rounded-control-md"], [class*="rounded-control-sm"]) {
+    corner-shape: round;
+  }
+}
+
+/* The Tailwind radius utilities read --radius-*, which resolve on :root; a
+   scoped wrapper re-points them so it takes the new values too. */
+[data-shape="squircle"] {
+  --radius-hairline: var(--ds-radius-hairline);
+  --radius-control-xs: var(--ds-radius-control-xs);
+  --radius-control-sm: var(--ds-radius-control-sm);
+  --radius-control-md: var(--ds-radius-control-md);
+  --radius-item: var(--ds-radius-item);
+  --radius-tile: var(--ds-radius-tile);
+  --radius-surface: var(--ds-radius-surface);
+  --radius-overlay: var(--ds-radius-overlay);
+  --radius-panel: var(--ds-radius-panel);
+  --radius-dialog: var(--ds-radius-dialog);
+  --radius-xs: var(--ds-radius-scale-xs);
+  --radius-sm: var(--ds-radius-scale-sm);
+  --radius-md: var(--ds-radius-scale-md);
+  --radius-lg: var(--ds-radius-scale-lg);
+  --radius-2lg: var(--ds-radius-scale-2lg);
+  --radius-xl: var(--ds-radius-scale-xl);
+  --radius-2xl: var(--ds-radius-scale-2xl);
+  --radius-3xl: var(--ds-radius-scale-3xl);
+}
