@@ -74,6 +74,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## DesignMe
+
+The AI kit (`packages/react/src/components/ai-kit/`) was written fresh for
+Windesign after studying the component catalogue of DesignMe
+(https://github.com/bydesignme/designme-dev), which is released under the MIT
+licence. Component names, code and styling are our own; no DesignMe source,
+photos or logos are included.
+
 ## Tailwind CSS
 
 `packages/tokens/src/primitives/color.json` is generated from Tailwind CSS's

@@ -336,3 +336,6 @@ export * from "./effects/physics/ballpit";
 export * from "./effects/physics/falling-text";
 export * from "./effects/physics/gravity-box";
 export * from "./effects/physics/lanyard";
+
+// AI kit: chat and agent-operations components, patterns studied from DesignMe (MIT, see THIRD_PARTY_NOTICES.md).
+export * from "./components/ai-kit";
