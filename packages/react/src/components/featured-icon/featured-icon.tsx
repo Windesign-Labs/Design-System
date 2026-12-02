@@ -78,8 +78,8 @@ export function FeaturedIcon({ icon: Icon, color = "brand", theme = "light", siz
   if (theme === "outline") {
     return (
       <span ref={ref} {...props} className={cx(styles.base, styles.outlineBox[size], styles.fg[color], className)}>
-        <span aria-hidden className="absolute inset-0 rounded-full border-emphasis border-current opacity-10" />
-        <span aria-hidden className="absolute inset-1.5 rounded-full border-emphasis border-current opacity-30" />
+        <span aria-hidden className="bui-featured-ring absolute inset-0 rounded-full border-emphasis border-current opacity-10" />
+        <span aria-hidden className="bui-featured-ring absolute inset-1.5 rounded-full border-emphasis border-current opacity-30" />
         <Icon aria-hidden className={cx("relative", styles.icon[size])} />
       </span>
     );
@@ -91,7 +91,7 @@ export function FeaturedIcon({ icon: Icon, color = "brand", theme = "light", siz
       className={cx(
         styles.base,
         styles.box[size],
-        theme === "light" ? cx("rounded-full", styles.light[color]) : cx("border border-line-field bg-surface shadow-raised", styles.modernRadius[size], styles.fg[color]),
+        theme === "light" ? cx("bui-featured-icon-light rounded-full", styles.light[color]) : cx("border border-line-field bg-surface shadow-raised", styles.modernRadius[size], styles.fg[color]),
         className,
       )}
     >

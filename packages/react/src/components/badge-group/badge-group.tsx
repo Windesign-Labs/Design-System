@@ -39,7 +39,7 @@ const styles = sortCx({
     warning: "bg-status-warning text-status-warning-text ring-status-warning-fg/25",
     danger: "bg-status-danger text-status-danger-text ring-status-danger-fg/25",
   },
-  badge: "rounded-full bg-surface px-2 py-0.5 shadow-raised ring ring-inset ring-current/20",
+  badge: "bui-badge-group-badge rounded-full bg-surface px-2 py-0.5 shadow-raised ring ring-inset ring-current/20",
   size: {
     sm: "gap-2 p-1 text-caption-strong",
     md: "gap-2 p-1 text-body-md-strong",
@@ -64,7 +64,7 @@ export function BadgeGroup({ badge, children, color = "brand", size = "md", alig
       {align === "trailing" && pill}
     </>
   );
-  const classes = cx("group/bg inline-flex w-max items-center rounded-full ring ring-inset", styles.root[color], styles.size[size], className);
+  const classes = cx("bui-badge-group group/bg inline-flex w-max items-center rounded-full ring ring-inset", styles.root[color], styles.size[size], className);
   if (!interactive) return <span className={classes}>{content}</span>;
   return (
     <AriaLink ref={ref} {...props} className={cx(classes, "cursor-pointer", focusRingNative)}>

@@ -1,59 +1,80 @@
-/* Squircle shape (data-shape="squircle" on <html> or any wrapper): the
-   framed-card look across every component. Buttons and fields become soft
-   squircle pills, and rows, menus and cards take squircle corners like the
-   framed card. Without corner-shape support it falls back to
-   moderately larger plain corners. Circles (rounded-full: avatars, dots,
-   switch knobs) stay round. */
+/* Card theme shape (data-shape="squircle" on <html> or any wrapper).
+
+   Corners are smooth squircles everywhere, but nothing small turns into a
+   full pill. The radius follows the element's height, so a short control
+   keeps a rectangle feel and only big surfaces get big corners:
+
+     height      squircle radius   plain fallback
+     ≤ 22px      9px               6px     chips, badges
+     24–28px     10px              6px     xs controls
+     32–36px     13–15px           8–9px   sm controls, rows
+     40px        17px              10px    md buttons, fields, textarea
+     44–56px     40% of size       25%     featured icons
+     menus       24px              12px
+     cards       36px              16px
+     dialogs     44px              20px
+
+   Rule of thumb: squircle radius ≈ 0.42 × height (round fallback ≈ 0.25 ×
+   height), always below half the height so it never becomes a pill. A squircle curve of radius r
+   reads like a round corner of about 0.6 r, so these look close to
+   Untitled UI's 6/8/12/16px corners, only smoother. A nested shape uses the
+   outer radius minus the gap between them.
+
+   Only true circles and thin bars (avatars, dots, radio, switch, slider,
+   progress) stay fully round. */
 [data-shape="squircle"] {
   --ds-radius-hairline: 4px;
+  --ds-radius-chip: 6px;
   --ds-radius-control-xs: 6px;
-  --ds-radius-control-sm: 999px;
-  --ds-radius-control-md: 999px;
-  --ds-radius-item: 10px;
+  --ds-radius-control-sm: 9px;
+  --ds-radius-control-md: 10px;
+  --ds-radius-item: 7px;
   --ds-radius-tile: 8px;
-  --ds-radius-surface: 20px;
-  --ds-radius-overlay: 14px;
-  --ds-radius-panel: 20px;
+  --ds-radius-overlay: 12px;
+  --ds-radius-surface: 16px;
+  --ds-radius-panel: 16px;
   --ds-radius-dialog: 20px;
-  --ds-radius-scale-xs: 6px;
-  --ds-radius-scale-sm: 8px;
-  --ds-radius-scale-md: 10px;
-  --ds-radius-scale-lg: 12px;
-  --ds-radius-scale-2lg: 16px;
-  --ds-radius-scale-xl: 16px;
-  --ds-radius-scale-2xl: 20px;
-  --ds-radius-scale-3xl: 24px;
+  --ds-radius-scale-xs: 4px;
+  --ds-radius-scale-sm: 6px;
+  --ds-radius-scale-md: 8px;
+  --ds-radius-scale-lg: 9px;
+  --ds-radius-scale-2lg: 12px;
+  --ds-radius-scale-xl: 14px;
+  --ds-radius-scale-2xl: 16px;
+  --ds-radius-scale-3xl: 20px;
+  --shape-icon: 25%;
 }
 
 @supports (corner-shape: squircle) {
   [data-shape="squircle"] {
-    --ds-radius-hairline: 8px;
-    --ds-radius-control-xs: 16px;
-    --ds-radius-control-sm: 999px;
-    --ds-radius-control-md: 999px;
-    --ds-radius-item: 22px;
-    --ds-radius-tile: 18px;
-    --ds-radius-surface: 50px;
-    --ds-radius-overlay: 36px;
-    --ds-radius-panel: 50px;
-    --ds-radius-dialog: 50px;
-    --ds-radius-scale-xs: 14px;
-    --ds-radius-scale-sm: 18px;
-    --ds-radius-scale-md: 24px;
-    --ds-radius-scale-lg: 28px;
-    --ds-radius-scale-2lg: 34px;
-    --ds-radius-scale-xl: 34px;
-    --ds-radius-scale-2xl: 44px;
-    --ds-radius-scale-3xl: 50px;
+    --ds-radius-hairline: 7px;
+    --ds-radius-chip: 9px;
+    --ds-radius-control-xs: 10px;
+    --ds-radius-control-sm: 15px;
+    --ds-radius-control-md: 17px;
+    --ds-radius-item: 13px;
+    --ds-radius-tile: 14px;
+    --ds-radius-overlay: 24px;
+    --ds-radius-surface: 36px;
+    --ds-radius-panel: 36px;
+    --ds-radius-dialog: 44px;
+    --ds-radius-scale-xs: 7px;
+    --ds-radius-scale-sm: 10px;
+    --ds-radius-scale-md: 14px;
+    --ds-radius-scale-lg: 17px;
+    --ds-radius-scale-2lg: 21px;
+    --ds-radius-scale-xl: 25px;
+    --ds-radius-scale-2xl: 30px;
+    --ds-radius-scale-3xl: 36px;
+    --shape-icon: 40%;
   }
   [data-shape="squircle"] :where(*),
   [data-shape="squircle"] :where(*)::before,
   [data-shape="squircle"] :where(*)::after {
     corner-shape: squircle;
   }
-  /* Buttons, fields, chips and circles stay truly round: a squircle on a
-     pill reads as a plain rectangle with small corners. */
-  [data-shape="squircle"] :where(.rounded-full, .rounded-chip, .rounded-action, .rounded-control-md, .rounded-control-sm, [class*="rounded-control-md"], [class*="rounded-control-sm"]) {
+  /* Circles and thin bars stay truly round. */
+  [data-shape="squircle"] :where(.rounded-full) {
     corner-shape: round;
   }
 }
@@ -62,6 +83,8 @@
    scoped wrapper re-points them so it takes the new values too. */
 [data-shape="squircle"] {
   --radius-hairline: var(--ds-radius-hairline);
+  --radius-chip: var(--ds-radius-chip);
+  --radius-action: var(--ds-radius-control-sm);
   --radius-control-xs: var(--ds-radius-control-xs);
   --radius-control-sm: var(--ds-radius-control-sm);
   --radius-control-md: var(--ds-radius-control-md);
@@ -79,4 +102,25 @@
   --radius-xl: var(--ds-radius-scale-xl);
   --radius-2xl: var(--ds-radius-scale-2xl);
   --radius-3xl: var(--ds-radius-scale-3xl);
+}
+
+/* Shapes that are pills by default but are not circles: they take the
+   height scale too. Square icons use a share of their size, so every icon
+   size keeps the same proportion. */
+[data-shape="squircle"] .bui-badge-group {
+  border-radius: calc(var(--ds-radius-control-sm) - 1px);
+  corner-shape: squircle;
+}
+[data-shape="squircle"] .bui-badge-group-badge {
+  border-radius: calc(var(--ds-radius-control-sm) - 5px);
+  corner-shape: squircle;
+}
+[data-shape="squircle"] :is(.bui-featured-icon-light, .bui-featured-ring) {
+  border-radius: var(--shape-icon);
+  corner-shape: squircle;
+}
+/* Segments sit 2–4px inside the track, so they get the track radius less
+   that gap. */
+[data-shape="squircle"] :is(.bui-segmented-thumb, .bui-segmented-item) {
+  border-radius: calc(var(--ds-radius-control-md) - 3px);
 }
