@@ -70,6 +70,19 @@
   & tbody tr:not(:last-child) {
     border-bottom-color: var(--ds-color-border-default);
   }
+  & :is(th, td).bui-table-select {
+    padding-inline-end: 0;
+  }
+  & :is(th, td).bui-table-select + :is(th, td) {
+    padding-inline-start: 0.75rem;
+  }
+  /* A selected row takes the grey hover fill instead of the accent margin rule. */
+  & tbody tr[data-selected] {
+    background-color: var(--ds-color-bg-sunken);
+  }
+  & tbody tr[data-selected] td:first-child {
+    box-shadow: none;
+  }
   &.bui-table-sticky th {
     border-bottom-color: transparent;
     background-color: var(--ds-color-bg-sunken);

@@ -707,6 +707,20 @@
   }
 }
 
+/* Table card: the checkbox column hugs its box, and the next column starts close to it. */
+@layer components {
+  .bui-table :is(th, td).bui-table-select {
+    width: 1px;
+    padding-inline-end: 0;
+  }
+  .bui-table :is(th, td).bui-table-select > * {
+    vertical-align: middle;
+  }
+  .bui-table :is(th, td).bui-table-select + :is(th, td) {
+    padding-inline-start: 0.75rem;
+  }
+}
+
 /* Sticky table header (Table stickyHeader). Collapsed borders don't travel
    with a sticky cell, so the ink rule under the header is drawn inside it,
    and the header takes the surface so rows don't show through. */

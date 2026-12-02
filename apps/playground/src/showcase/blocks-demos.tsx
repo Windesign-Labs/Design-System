@@ -8,6 +8,7 @@ import {
   DashboardSidebar,
   DataGridExample,
   DataTableExample,
+  TableCardExample,
   NotificationCenterDemo,
   OrdersChartCard,
   RevenueChartCard,
@@ -254,6 +255,18 @@ export const DataTablePreview = () => (
 export const DataTableDemo = () => (
   <div className="w-full">
     <DataTableExample />
+  </div>
+);
+
+export const TableCardPreview = () => (
+  <Fit width={1000}>
+    <TableCardExample />
+  </Fit>
+);
+
+export const TableCardDemo = () => (
+  <div className="w-full">
+    <TableCardExample />
   </div>
 );
 
