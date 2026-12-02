@@ -1,4 +1,4 @@
-/* Card theme shape (data-shape="squircle" on <html> or any wrapper).
+/* Cawar, the card theme shape (data-shape="cawar" on <html> or any wrapper).
 
    Corners are smooth squircles everywhere, but nothing small turns into a
    full pill. The radius follows the element's height, so a short control
@@ -22,7 +22,7 @@
 
    Only true circles and thin bars (avatars, dots, radio, switch, slider,
    progress) stay fully round. */
-[data-shape="squircle"] {
+[data-shape="cawar"] {
   --ds-radius-hairline: 4px;
   --ds-radius-chip: 6px;
   --ds-radius-control-xs: 6px;
@@ -46,7 +46,7 @@
 }
 
 @supports (corner-shape: squircle) {
-  [data-shape="squircle"] {
+  [data-shape="cawar"] {
     --ds-radius-hairline: 7px;
     --ds-radius-chip: 9px;
     --ds-radius-control-xs: 10px;
@@ -68,20 +68,20 @@
     --ds-radius-scale-3xl: 36px;
     --shape-icon: 40%;
   }
-  [data-shape="squircle"] :where(*),
-  [data-shape="squircle"] :where(*)::before,
-  [data-shape="squircle"] :where(*)::after {
+  [data-shape="cawar"] :where(*),
+  [data-shape="cawar"] :where(*)::before,
+  [data-shape="cawar"] :where(*)::after {
     corner-shape: squircle;
   }
   /* Circles and thin bars stay truly round. */
-  [data-shape="squircle"] :where(.rounded-full) {
+  [data-shape="cawar"] :where(.rounded-full) {
     corner-shape: round;
   }
 }
 
 /* The Tailwind radius utilities read --radius-*, which resolve on :root; a
    scoped wrapper re-points them so it takes the new values too. */
-[data-shape="squircle"] {
+[data-shape="cawar"] {
   --radius-hairline: var(--ds-radius-hairline);
   --radius-chip: var(--ds-radius-chip);
   --radius-action: var(--ds-radius-control-sm);
@@ -107,20 +107,20 @@
 /* Shapes that are pills by default but are not circles: they take the
    height scale too. Square icons use a share of their size, so every icon
    size keeps the same proportion. */
-[data-shape="squircle"] .bui-badge-group {
+[data-shape="cawar"] .bui-badge-group {
   border-radius: calc(var(--ds-radius-control-sm) - 1px);
   corner-shape: squircle;
 }
-[data-shape="squircle"] .bui-badge-group-badge {
+[data-shape="cawar"] .bui-badge-group-badge {
   border-radius: calc(var(--ds-radius-control-sm) - 5px);
   corner-shape: squircle;
 }
-[data-shape="squircle"] :is(.bui-featured-icon-light, .bui-featured-ring) {
+[data-shape="cawar"] :is(.bui-featured-icon-light, .bui-featured-ring) {
   border-radius: var(--shape-icon);
   corner-shape: squircle;
 }
 /* Segments sit 2–4px inside the track, so they get the track radius less
    that gap. */
-[data-shape="squircle"] :is(.bui-segmented-thumb, .bui-segmented-item) {
+[data-shape="cawar"] :is(.bui-segmented-thumb, .bui-segmented-item) {
   border-radius: calc(var(--ds-radius-control-md) - 3px);
 }
