@@ -1213,6 +1213,52 @@
       "$type": "color",
       "$value": "#fff"
     },
+    "cobalt": {
+      "50": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.011 263)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(94.5% 0.024 263)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(89.5% 0.05 263)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(82.0% 0.088 267)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(72.0% 0.143 267)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(63.0% 0.197 267)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "oklch(56.5% 0.238 267)"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(50.5% 0.26 267)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(43.0% 0.221 267)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(35.5% 0.169 267)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(26.0% 0.117 267)"
+      }
+    },
     "harbor": {
       "50": {
         "$type": "color",
@@ -1310,47 +1356,47 @@
     "accent": {
       "50": {
         "$type": "color",
-        "$value": "{color.harbor.50}"
+        "$value": "{color.cobalt.50}"
       },
       "100": {
         "$type": "color",
-        "$value": "{color.harbor.100}"
+        "$value": "{color.cobalt.100}"
       },
       "200": {
         "$type": "color",
-        "$value": "{color.harbor.200}"
+        "$value": "{color.cobalt.200}"
       },
       "300": {
         "$type": "color",
-        "$value": "{color.harbor.300}"
+        "$value": "{color.cobalt.300}"
       },
       "400": {
         "$type": "color",
-        "$value": "{color.harbor.400}"
+        "$value": "{color.cobalt.400}"
       },
       "500": {
         "$type": "color",
-        "$value": "{color.harbor.500}"
+        "$value": "{color.cobalt.500}"
       },
       "600": {
         "$type": "color",
-        "$value": "{color.harbor.600}"
+        "$value": "{color.cobalt.600}"
       },
       "700": {
         "$type": "color",
-        "$value": "{color.harbor.700}"
+        "$value": "{color.cobalt.700}"
       },
       "800": {
         "$type": "color",
-        "$value": "{color.harbor.800}"
+        "$value": "{color.cobalt.800}"
       },
       "900": {
         "$type": "color",
-        "$value": "{color.harbor.900}"
+        "$value": "{color.cobalt.900}"
       },
       "950": {
         "$type": "color",
-        "$value": "{color.harbor.950}"
+        "$value": "{color.cobalt.950}"
       }
     },
     "paper": {
