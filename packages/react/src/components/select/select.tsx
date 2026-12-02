@@ -109,7 +109,7 @@ export function Select<T extends object>({
       onOpenChange={(open) => allowOpenChange(open) && setIsOpen(open)}
       className={cx("group flex flex-col", className)}
     >
-      {({ isOpen }) => (
+      {({ isOpen, isInvalid }) => (
         <>
           <AriaButton
             ref={triggerRef}
@@ -120,7 +120,9 @@ export function Select<T extends object>({
               "data-[hovered]:ring-line-field-hover",
               (isOpen || undefined) && "ring-emphasis ring-focus",
               "data-[focus-visible]:ring-emphasis data-[focus-visible]:ring-focus",
-              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
+              // Invalid: a danger edge that thickens to 2px on focus or while open, like Input.
+              isInvalid && "ring-line-danger data-[hovered]:ring-line-danger data-[focus-visible]:ring-line-danger",
+              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary data-[disabled]:shadow-none",
               size === "sm" ? "min-h-control-sm gap-2 px-3 text-body-md" : "min-h-control-md gap-2 px-3 text-body-md",
               triggerClassName,
             )}
