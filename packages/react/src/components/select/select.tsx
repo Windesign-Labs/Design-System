@@ -15,7 +15,7 @@ import {
   SelectValue as AriaSelectValue,
 } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiSearchLine } from "@remixicon/react";
+import { RiCheckLine, RiSearchLine } from "@remixicon/react";
 import type {
   ListBoxItemProps as AriaListBoxItemProps,
   SelectProps as AriaSelectProps,
@@ -191,18 +191,20 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
         cx(
           MENU_ITEM,
           size === "sm" && "px-2 py-1.5",
-          state.isSelected
-            ? size === "sm" ? "text-body-sm-strong" : "text-body-md-strong"
-            : size === "sm" ? "text-body-sm" : "text-body-md",
           state.isFocused && MENU_ITEM_ACTIVE,
-          // The chosen option: a short accent rule in the row's margin.
+          // The chosen option: the hover fill and a trailing accent check.
           state.isSelected && MENU_ITEM_CHOSEN,
           state.isDisabled && "cursor-not-allowed text-fg-disabled",
           typeof className === "function" ? className(state) : className,
         )
       }
     >
-      {children}
+      {(state) => (
+        <>
+          <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+          {state.isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
+        </>
+      )}
     </AriaListBoxItem>
   );
 }

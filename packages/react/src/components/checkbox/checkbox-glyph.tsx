@@ -78,6 +78,7 @@ export function CheckboxGlyph({
           : hover ? "border-line-control-hover" : "border-line-control",
         isPressed && !isDisabled && "scale-90",
         isDisabled && "opacity-50",
+        isDisabled && !isMarked && "bg-muted",
         isFocusVisible && "outline-2 outline-focus outline-offset-2",
       )}
     >

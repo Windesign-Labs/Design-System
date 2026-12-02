@@ -108,3 +108,25 @@
     color: var(--ds-color-text-secondary);
   }
 }
+
+/* Disabled buttons: Untitled UI keeps the button's own colours at half
+   opacity rather than swapping to a grey fill. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-button-solid, .bui-button-secondary):not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+  opacity: 0.5;
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bg-action-primary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+  background-image: var(--ds-gradient-action-primary-default);
+  color: var(--ds-color-text-on-action);
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bg-action-danger:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+  background-image: var(--ds-gradient-action-danger-default);
+  color: var(--ds-color-text-on-action);
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-secondary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+  border-color: var(--ds-color-border-field);
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+}

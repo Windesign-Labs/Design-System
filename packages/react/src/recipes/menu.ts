@@ -31,14 +31,14 @@ export const MENU_ITEMS_CONTAINER = "flex w-full flex-col gap-0.5 outline-none";
 
 export const MENU_ITEM = [
   "relative flex min-h-control-sm w-full cursor-pointer items-center gap-2 rounded-item px-2.5 py-2 text-start",
-  "text-body-md text-fg outline-none transition-colors duration-(--ds-motion-duration-fast)",
+  "text-body-md-strong text-fg outline-none transition-colors duration-(--ds-motion-duration-fast)",
+  "data-[focus-visible]:ring-emphasis data-[focus-visible]:ring-inset data-[focus-visible]:ring-focus",
 ].join(" ");
 
 export const MENU_ITEM_ACTIVE = "bg-surface-hover";
 
-/** The chosen row: a short accent rule in its margin (as on the sidebar's current page). */
-export const MENU_ITEM_CHOSEN =
-  "bui-menu-chosen before:absolute before:inset-y-2 before:start-0.5 before:w-0.5 before:rounded-full before:bg-accent-600";
+/** The chosen row: the hover fill plus a trailing accent check (Untitled UI); Moon tints it instead. */
+export const MENU_ITEM_CHOSEN = "bui-menu-chosen bg-surface-hover";
 
 /** A group heading inside a menu panel, set like a running head. */
 export const MENU_GROUP_LABEL = "px-2 pt-2 pb-1 font-mono text-eyebrow uppercase text-fg-secondary";

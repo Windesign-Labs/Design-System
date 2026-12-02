@@ -176,6 +176,20 @@
   background-color: var(--moon-tint);
 }
 
+/* Moon marks hover with the tint, not an underline preview, and keeps the
+   selected label in the text colour. */
+[data-brand="moon"] .bui-tab::after {
+  display: none;
+}
+
+[data-brand="moon"] .bui-tab > span:first-child {
+  color: var(--ds-color-text-primary);
+}
+
+[data-brand="moon"] .bui-tab:not([data-selected]) > span:first-child {
+  color: var(--ds-color-text-secondary);
+}
+
 /* ── Segmented control ───────────────────────────────────────────────────
    A grey track with the choice on a white block, in the text colour. */
 [data-brand="moon"] .bui-segmented:where(.border) {
