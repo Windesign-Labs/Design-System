@@ -11,6 +11,7 @@ import { cx, sortCx } from "../../utils/cx";
  *   bold    py 2, text-body-md-strong, tabular figures — status and deltas
  *   subtle  py 4, text-body-md-strong, tabular figures — prices
  *   caption py 4, mono capitals — role tags, set like the site's chapter labels
+ *   compact py 1, text-caption-strong — status inside dense rows and cards
  *
  * Status pairs are semantic so the same component follows both Figma modes:
  *   lime    light 200/800 · dark 950 @ 60% / 500
@@ -25,8 +26,8 @@ import { cx, sortCx } from "../../utils/cx";
  *   soft    bg background/secondary/default text text/secondary
  */
 
-type ChipVariant = "bold" | "subtle" | "caption";
-type ChipColor = "orange" | "lime" | "rose" | "yellow" | "cyan" | "blue" | "purple" | "neutral" | "gray" | "soft";
+export type ChipVariant = "bold" | "subtle" | "caption" | "compact";
+export type ChipColor = "orange" | "lime" | "rose" | "yellow" | "cyan" | "blue" | "purple" | "neutral" | "gray" | "soft";
 
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: ChipVariant;
@@ -40,6 +41,7 @@ const styles = sortCx({
     bold: "py-0.5 text-body-md-strong",
     subtle: "py-1 text-body-md-strong",
     caption: "py-1 font-mono text-eyebrow uppercase",
+    compact: "px-1.5 py-px text-caption-strong",
   },
   color: {
     orange: "bg-tag-orange text-tag-orange-fg",

@@ -3,6 +3,8 @@
 // are Windesign's own. See THIRD_PARTY_NOTICES.md.
 import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import type { ChipColor } from "../badges/chip";
+import type { StatusDotColor } from "../status-dot/status-dot";
 
 export type Tone = "neutral" | "accent" | "success" | "warning" | "danger";
 
@@ -12,37 +14,9 @@ export const EASE_MOVE = "transition-[transform,width,height,opacity] duration-3
 /** A soft wash of the text colour, so a hover shows on any surface. */
 export const WASH = "hover:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_5%,transparent)]";
 
-const DOT: Record<Tone, string> = {
-  neutral: "bg-icon-tertiary",
-  accent: "bg-accent-600",
-  success: "bg-status-success-solid",
-  warning: "bg-status-warning-solid",
-  danger: "bg-status-danger-solid",
-};
-const CHIP: Record<Tone, string> = {
-  neutral: "bg-muted text-fg-secondary",
-  accent: "bg-accent-600/12 text-action-tertiary-fg",
-  success: "bg-status-success text-status-success-fg",
-  warning: "bg-status-warning text-status-warning-fg",
-  danger: "bg-status-danger text-status-danger-fg",
-};
-
-export function Dot({ tone = "neutral", pulse, className }: { tone?: Tone; pulse?: boolean; className?: string }) {
-  return (
-    <span aria-hidden className={cx("relative inline-flex size-2 shrink-0", className)}>
-      {pulse && <span className={cx("absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden", DOT[tone])} />}
-      <span className={cx("relative size-2 rounded-full", DOT[tone])} />
-    </span>
-  );
-}
-
-export function ToneChip({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
-  return (
-    <span className={cx("inline-flex max-w-full shrink-0 items-center gap-1.5 truncate rounded-chip px-1.5 py-0.5 text-caption-strong", CHIP[tone], className)}>
-      {children}
-    </span>
-  );
-}
+/** Tones map onto the base StatusDot and Chip; the kit draws neither itself. */
+export const TONE_DOT: Record<Tone, StatusDotColor> = { neutral: "gray", accent: "indigo", success: "green", warning: "yellow", danger: "red" };
+export const TONE_CHIP: Record<Tone, ChipColor> = { neutral: "neutral", accent: "blue", success: "lime", warning: "yellow", danger: "rose" };
 
 /** A labelled block in the Cawar framed look: title row in the shell, content in the panel. */
 export function Frame({

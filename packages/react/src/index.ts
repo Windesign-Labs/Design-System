@@ -26,6 +26,7 @@ export * from "./components/buttons/close-button";
 export * from "./components/buttons/icon-button";
 export * from "./components/buttons/link-button";
 export * from "./components/carousel/carousel";
+export * from "./components/citation/citation";
 export * from "./components/checkbox/checkbox";
 export * from "./components/checkbox/checkbox-card";
 export * from "./components/date-picker/meeting-scheduler";

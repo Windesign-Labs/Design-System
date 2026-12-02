@@ -8,9 +8,13 @@ import {
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
 import { Switch } from "../switch/switch";
+import { Input } from "../input/input";
+import { ProgressBar } from "../progress-bar/progress-bar";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
+import { Chip } from "../badges/chip";
+import { StatusDot } from "../status-dot/status-dot";
 import { cx } from "../../utils/cx";
-import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, type Tone } from "./shared";
+import {EASE_COLOR, EASE_MOVE, Frame, WASH, type Tone, TONE_CHIP, TONE_DOT } from "./shared";
 
 /* --------------------------------------------------------------- MemoryList */
 
@@ -48,12 +52,12 @@ export function MemoryList({ memories: initial, onChange, className }: MemoryLis
             <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-600" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               {editing === m.id ? (
-                <input autoFocus aria-label="Edit memory" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(m.id)} onKeyDown={(e) => { if (e.key === "Enter") save(m.id); if (e.key === "Escape") setEditing(null); }} className="rounded-control-sm border border-line-field bg-surface px-2 py-1 text-body-sm text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" />
+                <Input autoFocus size="sm" aria-label="Edit memory" value={draft} onChange={setDraft} onBlur={() => save(m.id)} onKeyDown={(e) => { if (e.key === "Enter") save(m.id); if (e.key === "Escape") setEditing(null); }} />
               ) : (
                 <p className="line-clamp-2 text-body-sm text-fg" title={m.text}>{m.text}</p>
               )}
               <span className="flex min-w-0 items-center gap-2 text-caption text-fg-tertiary">
-                {m.scope && <ToneChip tone={m.scope === "team" ? "accent" : "neutral"} className="py-0">{m.scope === "team" ? "Team" : "Personal"}</ToneChip>}
+                {m.scope && <Chip variant="compact" color={TONE_CHIP[m.scope === "team" ? "accent" : "neutral"]}>{m.scope === "team" ? "Team" : "Personal"}</Chip>}
                 {m.source && <span className="truncate">{m.source}</span>}
               </span>
             </div>
@@ -67,7 +71,7 @@ export function MemoryList({ memories: initial, onChange, className }: MemoryLis
       {removed && (
         <div role="status" className="m-1 flex animate-reveal items-center gap-2 rounded-item bg-sunken px-3 py-2 text-caption text-fg-secondary">
           <span className="min-w-0 flex-1 truncate">Forgot “{removed.text}”</span>
-          <button type="button" className="shrink-0 text-caption-strong text-action-tertiary-fg hover:underline" onClick={() => { commit([...items, removed]); setRemoved(null); }}>Undo</button>
+          <Button size="xs" variant="tertiary" onPress={() => { commit([...items, removed]); setRemoved(null); }}>Undo</Button>
         </div>
       )}
     </Frame>
@@ -119,9 +123,7 @@ export function SourceIndex({ sources, onAdd, onReindex, className }: SourceInde
                 <span className="flex min-w-0 items-center gap-1.5 text-caption text-status-danger-fg"><RiErrorWarningFill className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={s.error}>{s.error}</span></span>
               ) : (
                 <span className="flex items-center gap-2">
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={`${s.name} indexed`} aria-valuenow={s.indexed} aria-valuemin={0} aria-valuemax={100}>
-                    <span className={cx("block h-full rounded-full", EASE_MOVE, done ? "bg-status-success-solid" : "bg-accent-600")} style={{ width: `${Math.min(100, s.indexed)}%` }} />
-                  </span>
+                  <ProgressBar size="sm" className="flex-1" aria-label={`${s.name} indexed`} value={Math.min(100, s.indexed)} />
                   <span className="w-10 shrink-0 text-end text-caption tabular-nums text-fg-tertiary">{done ? <RiCheckLine className="ms-auto size-4 text-status-success-fg" aria-label="Ready" /> : `${Math.round(s.indexed)}%`}</span>
                 </span>
               )}
@@ -227,14 +229,14 @@ export function AutomationList({ automations: initial, onChange, onRunNow, class
     <Frame title={<span className="flex items-center gap-2"><RiCalendarScheduleLine className="size-4 text-icon-tertiary" aria-hidden />Scheduled runs</span>} meta={`${items.filter((a) => a.enabled).length} active`} className={className} panelClassName="flex flex-col divide-y divide-line">
       {items.map((a) => (
         <div key={a.id} className={cx("flex min-w-0 items-center gap-3 px-4 py-3", EASE_COLOR, !a.enabled && "opacity-60")}>
-          <Dot tone={a.enabled ? (a.last?.result === "failed" ? "danger" : "success") : "neutral"} />
+          <StatusDot color={TONE_DOT[a.enabled ? (a.last?.result === "failed" ? "danger" : "success") : "neutral"]} />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="truncate text-body-sm-strong text-fg" title={a.name}>{a.name}</span>
             <span className="truncate text-caption text-fg-tertiary">{a.schedule}{a.enabled && a.next ? ` · next ${a.next}` : ""}</span>
           </div>
           {a.last && (
             <span className="hidden min-w-0 flex-col items-end sm:flex" title={a.last.note}>
-              <ToneChip tone={LAST[a.last.result].tone} className="py-0">{LAST[a.last.result].label}</ToneChip>
+              <Chip variant="compact" color={TONE_CHIP[LAST[a.last.result].tone]}>{LAST[a.last.result].label}</Chip>
               <span className="text-caption text-fg-tertiary">{a.last.when}</span>
             </span>
           )}

@@ -8,8 +8,13 @@ import {
 import { Button } from "../button/button";
 import { Spinner } from "../spinner/spinner";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
+import { Chip } from "../badges/chip";
+import { StatusDot } from "../status-dot/status-dot";
+import { Meter } from "../meter/meter";
+import { RadioCard } from "../radio/radio-card";
+import { RadioGroup } from "../radio/radio";
 import { cx } from "../../utils/cx";
-import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, fmtTokens, fmtUsd } from "./shared";
+import {EASE_COLOR, EASE_MOVE, Frame, WASH, fmtTokens, fmtUsd, TONE_CHIP, TONE_DOT } from "./shared";
 
 /* ------------------------------------------------------------- ActivityPill */
 
@@ -33,6 +38,7 @@ const elapsed = (ms: number) => {
  * ActivityPill: one live line for what the agent is doing now. The line
  * cross-fades as the activity changes, and a timer counts while it runs.
  */
+// reuse-ok: a composite named for its job, built from base components.
 export function ActivityPill({ activity, state = "running", startedAt, className }: ActivityPillProps) {
   const [now, setNow] = useState(() => Date.now());
   const [label, setLabel] = useState(activity);
@@ -111,36 +117,31 @@ function Pips({ value, label, tone }: { value: number; label: string; tone: "acc
  * thinks. Each option shows its three ratings, so the trade-off is visible
  * before you choose.
  */
+// reuse-ok: a composite named for its job, built from base components.
 export function ModelSelect({ models = DEFAULT_MODELS, value, onChange, effort, onEffortChange, className }: ModelSelectProps) {
   const [own, setOwn] = useState(value ?? models[0]?.id ?? "");
   const [ownEffort, setOwnEffort] = useState<Effort>(effort ?? "medium");
   const cur = value ?? own;
   const eff = effort ?? ownEffort;
-  const name = useId();
   return (
     <Frame title="Model" meta="Pick by speed, quality and cost" className={className} panelClassName="flex flex-col gap-1 p-2">
-      <div role="radiogroup" aria-label="Model" className="flex flex-col gap-1">
-        {models.map((m) => {
-          const on = m.id === cur;
-          return (
-            <label key={m.id} className={cx("flex min-w-0 cursor-pointer items-center gap-3 rounded-item px-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus", EASE_COLOR, on ? "bg-accent-600/10" : WASH)}>
-              <input type="radio" name={name} value={m.id} checked={on} onChange={() => { setOwn(m.id); onChange?.(m.id); }} className="sr-only" />
-              <span className={cx("grid size-4 shrink-0 place-items-center rounded-full border", on ? "border-accent-600 bg-accent-600" : "border-line-field")} aria-hidden>
-                {on && <span className="size-1.5 rounded-full bg-surface" />}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-body-sm-strong text-fg">{m.name}</span>
-                {m.note && <span className="truncate text-caption text-fg-tertiary">{m.note}</span>}
-              </span>
-              <span className="hidden shrink-0 flex-col gap-0.5 sm:flex">
+      <RadioGroup aria-label="Model" value={cur} onChange={(v) => { setOwn(v); onChange?.(v); }} className="gap-1.5">
+        {models.map((m) => (
+          <RadioCard
+            key={m.id}
+            value={m.id}
+            title={m.name}
+            description={m.note}
+            extra={
+              <span className="hidden flex-col gap-0.5 sm:flex">
                 <Pips value={m.speed} label="Speed" tone="accent" />
                 <Pips value={m.quality} label="Quality" tone="accent" />
                 <Pips value={m.cost} label="Cost" tone="warning" />
               </span>
-            </label>
-          );
-        })}
-      </div>
+            }
+          />
+        ))}
+      </RadioGroup>
       <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-line px-3 pt-3 pb-1">
         <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><RiFlashlightLine className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
         <SegmentedControl className="ms-auto" aria-label="Thinking effort" selectedKeys={[eff]} onSelectionChange={(k) => { const v = [...k][0] as Effort | undefined; if (v) { setOwnEffort(v); onEffortChange?.(v); } }}>
@@ -186,7 +187,7 @@ export function ApprovalRequest({ actor = "The agent", action, target, scope = [
         <span className="min-w-0 truncate text-fg-secondary">
           {decision === "deny" ? "Denied" : decision === "once" ? "Allowed once" : "Always allowed"}: {action}{target ? ` · ${target}` : ""}
         </span>
-        <button type="button" onClick={() => setDecision(null)} className="ms-auto shrink-0 text-caption-strong text-action-tertiary-fg hover:underline">Undo</button>
+        <Button size="xs" variant="tertiary" className="ms-auto" onPress={() => setDecision(null)}>Undo</Button>
       </div>
     );
   }
@@ -199,7 +200,7 @@ export function ApprovalRequest({ actor = "The agent", action, target, scope = [
           <p className="text-body-md-strong text-fg">{actor} wants to {action}</p>
           {target && <p className="truncate font-mono text-caption text-fg-secondary" title={target}>{target}</p>}
         </div>
-        <ToneChip tone={riskTone}>{risk} risk</ToneChip>
+        <Chip variant="compact" color={TONE_CHIP[riskTone]}>{risk} risk</Chip>
       </div>
       {scope.length > 0 && (
         <ul className="flex flex-col gap-1.5 rounded-item bg-sunken px-3 py-2.5">
@@ -261,6 +262,7 @@ function useTween(target: number, ms = 400) {
  * SpendMeter: live credit and token spend against a cap. The bar turns amber
  * near the cap; at the cap the run pauses and offers to raise it.
  */
+// reuse-ok: a composite named for its job, built from base components.
 export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = true, onRaiseCap, onToggle, className }: SpendMeterProps) {
   const shown = useTween(spent);
   const pct = cap > 0 ? Math.min(100, (spent / cap) * 100) : 0;
@@ -283,13 +285,11 @@ export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = 
         <span className="text-display-sm tabular-nums text-fg">{fmtUsd(shown)}</span>
         <span className="truncate text-body-sm text-fg-tertiary">of {fmtUsd(cap)} cap</span>
         <span className="ms-auto flex shrink-0 items-center gap-1.5 text-caption text-fg-tertiary">
-          <Dot tone={live ? "success" : atCap ? "danger" : "warning"} pulse={live} />
+          <StatusDot color={TONE_DOT[live ? "success" : atCap ? "danger" : "warning"]} pulse={live} />
           {live ? "Live" : atCap ? "Stopped" : "Paused"}
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-muted" role="meter" aria-label="Spend against cap" aria-valuemin={0} aria-valuemax={cap} aria-valuenow={Number(spent.toFixed(3))}>
-        <div className={cx("h-full rounded-full", EASE_MOVE, tone === "danger" ? "bg-status-danger-solid" : tone === "warning" ? "bg-status-warning-solid" : "bg-accent-600")} style={{ width: `${pct}%` }} />
-      </div>
+      <Meter aria-label="Spend against cap" showValue={false} thresholds={null} tone={tone === "danger" ? "danger" : tone === "warning" ? "warning" : "neutral"} minValue={0} maxValue={cap} value={Math.min(cap, spent)} />
       <dl className="grid grid-cols-2 gap-2">
         {[{ k: "Tokens in", v: fmtTokens(tokensIn) }, { k: "Tokens out", v: fmtTokens(tokensOut) }].map((r) => (
           <div key={r.k} className="flex min-w-0 flex-col rounded-item bg-sunken px-3 py-2">

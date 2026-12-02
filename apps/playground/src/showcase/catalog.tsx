@@ -55,6 +55,7 @@ import {
   Slider,
   SocialButton,
   StatusDot,
+  Citation,
   Switch,
   SwitchCard,
   Tab,
@@ -877,6 +878,19 @@ const BASE_CATALOG: CatalogEntry[] = [
           <StatusDot color="indigo" /> Scheduled
         </span>
       </div>
+    ),
+  },
+
+  {
+    slug: "citation",
+    name: "Citation",
+    group: "Feedback",
+    summary: "A numbered chip in running text that links to a source.",
+    imports: ["Citation"],
+    preview: () => (
+      <p className="max-w-80 text-body-md text-fg">
+        Retention improves when users set a goal in week one<Citation n={1} href="#" title="Retention report" />, and a short checklist helps<Citation n={2} href="#" title="Onboarding guide" />.
+      </p>
     ),
   },
 

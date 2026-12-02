@@ -48,3 +48,26 @@ consumes them.
    `[data-brand="<brand>"]`. Components never branch on brand. Translucent
    surfaces use the `glass*` utilities: their tokens resolve to solid values in
    brands without glass, so those brands render exactly as they did.
+10. **Build nothing by hand. Reuse first, list before you build.**
+    - Before writing any control, look it up in
+      `tools/reuse-check/base-components.json` (every base component with a
+      one-line summary) and `packages/react/src/index.ts`. If one does the job,
+      use it, even when a quick `<button>` or `<input>` feels faster.
+    - If it almost fits, extend the base component (a new variant, size or
+      slot), not a copy in your block. Example: the AI kit needed a smaller
+      status label, so `Chip` got a `compact` variant.
+    - Only if nothing fits, add a new base component under
+      `packages/react/src/components/<name>/`: export it from `index.ts`,
+      add it to the playground catalog and to `base-components.json` with a
+      summary, and only then use it. Ask first whether an existing one is the
+      same type: a new toggle when `SegmentedControl` exists is a duplicate.
+    - Whole cards, panels and dashboards are composites, not base
+      components. They live in `blocks/` or a kit folder listed in `COMPOSITE`
+      in `tools/reuse-check/scan.mjs`, and are built only from base components.
+    - The checker runs with `npm test` (`packages/react/src/reuse-check.test.ts`).
+      It fails on raw `button`, `input`, `textarea` and `select`, hand-written
+      ARIA widgets (`role="tab"`, `"radio"`, `"switch"`, `"progressbar"`…),
+      look-alike local components (`…Chip`, `…Dot`, `…Toggle`), and base
+      folders not listed in `base-components.json`. See every finding with
+      `node tools/reuse-check/scan.mjs`. Legacy blocks have a baseline that
+      may only go down. A reviewed exception carries `// reuse-ok: <reason>`.

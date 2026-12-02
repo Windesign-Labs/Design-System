@@ -7,8 +7,12 @@ import {
 } from "@remixicon/react";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { Spinner } from "../spinner/spinner";
+import { Chip } from "../badges/chip";
+import { IconButton } from "../buttons/icon-button";
+import { List, ListItem } from "../list/list";
+import { StatusDot } from "../status-dot/status-dot";
 import { cx } from "../../utils/cx";
-import { Dot, EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH, fmtMs, fmtTokens, fmtUsd, type Tone } from "./shared";
+import {EASE_COLOR, EASE_MOVE, Frame, WASH, fmtMs, fmtTokens, fmtUsd, type Tone, TONE_CHIP, TONE_DOT } from "./shared";
 
 export type RunStatus = "needs-you" | "running" | "done" | "failed" | "queued";
 
@@ -24,7 +28,7 @@ function StatusIcon({ status }: { status: RunStatus }) {
   if (status === "running") return <Spinner size="sm" aria-hidden className="size-3.5" />;
   if (status === "done") return <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />;
   if (status === "failed") return <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden />;
-  return <Dot tone={STATUS[status].tone} pulse={status === "needs-you"} />;
+  return <StatusDot color={TONE_DOT[STATUS[status].tone]} pulse={status === "needs-you"} />;
 }
 
 /* ----------------------------------------------------------------- RunInbox */
@@ -75,22 +79,29 @@ export function RunInbox({ runs, onOpen, className }: RunInboxProps) {
         </SegmentedControl>
       }
     >
-      <ul className="flex flex-col divide-y divide-line" aria-label="Runs">
-        {list.length === 0 && <li className="px-4 py-10 text-center text-body-sm text-fg-tertiary">Nothing here.</li>}
-        {list.map((r) => (
-          <li key={r.id}>
-            <button type="button" onClick={() => onOpen?.(r.id)} className={cx("flex w-full min-w-0 cursor-pointer items-center gap-3 px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:ring-inset", EASE_COLOR, WASH)}>
-              <span className="grid size-5 shrink-0 place-items-center"><StatusIcon status={r.status} /></span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-body-sm-strong text-fg" title={r.title}>{r.title}</span>
-                <span className="truncate text-caption text-fg-tertiary" title={r.detail}>{r.agent}{r.detail ? ` · ${r.detail}` : ""}</span>
+      <List
+        aria-label="Runs"
+        framed={false}
+        items={list}
+        onAction={(key) => onOpen?.(String(key))}
+        renderEmptyState={() => <p className="px-4 py-10 text-center text-body-sm text-fg-tertiary">Nothing here.</p>}
+      >
+        {(r) => (
+          <ListItem
+            id={r.id}
+            textValue={r.title}
+            leading={<span className="grid size-5 place-items-center"><StatusIcon status={r.status} /></span>}
+            title={<span title={r.title}>{r.title}</span>}
+            description={`${r.agent}${r.detail ? ` · ${r.detail}` : ""}`}
+            trailing={
+              <span className="flex items-center gap-3">
+                <Chip variant="compact" color={TONE_CHIP[STATUS[r.status].tone]} className="max-sm:hidden">{STATUS[r.status].label}</Chip>
+                <span className="w-10 text-end text-caption tabular-nums text-fg-tertiary">{r.when}</span>
               </span>
-              <ToneChip tone={STATUS[r.status].tone} className="max-sm:hidden">{STATUS[r.status].label}</ToneChip>
-              <span className="w-14 shrink-0 text-end text-caption tabular-nums text-fg-tertiary">{r.when}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+            }
+          />
+        )}
+      </List>
     </Frame>
   );
 }
@@ -234,12 +245,10 @@ export function SpanWaterfall({ spans, className }: SpanWaterfallProps) {
             <div role="row" key={s.id} aria-level={depth + 1} className={cx("grid grid-cols-[minmax(0,15rem)_4.5rem_4rem_minmax(0,1fr)] items-center gap-3 px-4 py-1.5", EASE_COLOR, WASH)}>
               <span role="gridcell" className="flex min-w-0 items-center gap-1" style={{ paddingInlineStart: depth * 14 }}>
                 {kids ? (
-                  <button type="button" aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={() => toggle(s.id)} className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-chip text-icon-tertiary hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-                    <RiArrowRightSLine className={cx("size-4", EASE_MOVE, !closed.has(s.id) && "rotate-90")} aria-hidden />
-                  </button>
-                ) : <span className="size-5 shrink-0" />}
+                  <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={() => toggle(s.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", !closed.has(s.id) && "[&>svg]:rotate-90")} />
+                ) : <span className="size-control-sm shrink-0" />}
                 <span className={cx("truncate font-mono text-caption", s.error ? "text-status-danger-fg" : "text-fg")} title={s.name}>{s.name}</span>
-                {s.id === slowest && <ToneChip tone="warning" className="ms-1 px-1 py-0 text-micro-emphasis">slowest</ToneChip>}
+                {s.id === slowest && <Chip variant="compact" color={TONE_CHIP.warning} className="ms-1 text-micro-emphasis">slowest</Chip>}
               </span>
               <span role="gridcell" className="text-end text-caption tabular-nums text-fg-secondary">{fmtMs(s.duration)}</span>
               <span role="gridcell" className="text-end text-caption tabular-nums text-fg-tertiary">{s.tokens ? fmtTokens(s.tokens) : "–"}</span>
@@ -281,10 +290,8 @@ function AgentRow({ node, depth, open, onToggle }: { node: AgentNode; depth: num
     <li className="min-w-0">
       <div className={cx("flex min-w-0 items-center gap-2 rounded-item py-1.5 pe-2", EASE_COLOR, WASH)} style={{ paddingInlineStart: 8 + depth * 20 }}>
         {kids.length ? (
-          <button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-chip text-icon-tertiary hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-            <RiArrowRightSLine className={cx("size-4", EASE_MOVE, isOpen && "rotate-90")} aria-hidden />
-          </button>
-        ) : <span className="size-5 shrink-0" />}
+          <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", isOpen && "[&>svg]:rotate-90")} />
+        ) : <span className="size-control-sm shrink-0" />}
         <span className={cx("grid size-7 shrink-0 place-items-center rounded-item", depth === 0 ? "bg-accent-600 text-on-action" : "bg-accent-600/12 text-action-tertiary-fg")}><RiRobot2Line className="size-4" aria-hidden /></span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-body-sm-strong text-fg" title={node.name}>{node.name}</span>
@@ -451,7 +458,7 @@ export function RunConsole({ steps, log, data = [], defaultTab = "steps", classN
               <li key={s.id} className={cx("flex min-w-0 items-center gap-3 rounded-item px-2 py-2", EASE_COLOR, WASH)}>
                 <span className="w-5 shrink-0 text-end text-caption tabular-nums text-fg-tertiary">{i + 1}</span>
                 <span className="grid size-5 shrink-0 place-items-center">
-                  {s.status === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" /> : s.status === "ok" ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden /> : s.status === "error" ? <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden /> : <Dot />}
+                  {s.status === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" /> : s.status === "ok" ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden /> : s.status === "error" ? <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden /> : <StatusDot color="gray" />}
                 </span>
                 <span className={cx("min-w-0 flex-1 truncate text-body-sm", s.status === "queued" ? "text-fg-tertiary" : "text-fg")} title={s.label}>{s.label}</span>
                 <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{s.duration != null ? fmtMs(s.duration) : ""}</span>
@@ -527,15 +534,15 @@ export function ShellLog({ commands, stream = true, className }: ShellLogProps) 
           const open = !closed.has(i);
           return (
             <div key={i} className="min-w-0">
-              <button type="button" aria-expanded={open} onClick={() => toggle(i)} className={cx("flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-item px-2 py-1 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, WASH)}>
-                <RiArrowDownSLine className={cx("size-4 shrink-0 text-icon-tertiary", EASE_MOVE, !open && "-rotate-90")} aria-hidden />
+              <div className="flex w-full min-w-0 items-center gap-2 px-1 py-0.5">
+                <IconButton variant="ghost" size="sm" icon={RiArrowDownSLine} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} output of ${c.command}`} onClick={() => toggle(i)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", !open && "[&>svg]:-rotate-90")} />
                 <span className="shrink-0 text-action-tertiary-fg">$</span>
                 <span className="min-w-0 flex-1 truncate text-fg" title={c.command}>{c.command}</span>
                 {finished && c.exitCode != null ? (
-                  <span className={cx("shrink-0 rounded-chip px-1.5 text-micro-emphasis", c.exitCode === 0 ? "bg-status-success text-status-success-fg" : "bg-status-danger text-status-danger-fg")}>exit {c.exitCode}</span>
+                  <Chip variant="compact" color={c.exitCode === 0 ? "lime" : "rose"} className="font-mono">exit {c.exitCode}</Chip>
                 ) : !finished || c.exitCode == null ? <Spinner size="sm" aria-label="Running" className="size-3.5 shrink-0" /> : null}
                 {finished && c.duration != null && <span className="shrink-0 text-fg-tertiary">{fmtMs(c.duration)}</span>}
-              </button>
+              </div>
               {open && shown.length > 0 && (
                 <div className="ms-8 border-s border-line ps-3 pb-1 text-fg-secondary">
                   {shown.map((l, j) => <span key={j} className={cx("block break-all", i === lastIdx && "animate-reveal", /error|failed|✗/i.test(l) && "text-status-danger-fg")}>{l || " "}</span>)}

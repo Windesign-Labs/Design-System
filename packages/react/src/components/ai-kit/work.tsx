@@ -2,14 +2,18 @@
 // Agent operations: reviewing what the agent wrote, planned and thought.
 import { useId, useRef, useState, type ReactNode } from "react";
 import {
-  RiAddLine, RiArrowRightUpLine, RiCheckLine, RiCloseLine, RiDeleteBinLine, RiDraggable, RiFileTextLine,
+  RiAddLine, RiArrowDownSLine, RiCheckLine, RiCloseLine, RiDeleteBinLine, RiDraggable, RiFileTextLine,
   RiLightbulbLine, RiLink, RiPencilLine, RiPlayFill, RiSearchLine,
 } from "@remixicon/react";
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
+import { Badge } from "../badges/badge";
+import { Input } from "../input/input";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
+import { Chip } from "../badges/chip";
+import { StatusDot } from "../status-dot/status-dot";
 import { cx } from "../../utils/cx";
-import { EASE_COLOR, EASE_MOVE, Frame, ToneChip, WASH } from "./shared";
+import {EASE_COLOR, EASE_MOVE, Frame, WASH, TONE_CHIP, TONE_DOT } from "./shared";
 
 /* ----------------------------------------------------------------- TextDiff */
 
@@ -70,12 +74,8 @@ export function TextDiff({ parts, onResolve, className }: TextDiffProps) {
               {/* Floats above the change on hover or focus, so the copy reads cleanly and nothing reflows. */}
               <span className="pointer-events-none absolute start-0 bottom-full z-10 pb-1 opacity-0 transition-opacity duration-150 ease-in-out group-hover/diff:pointer-events-auto group-hover/diff:opacity-100 group-focus-within/diff:pointer-events-auto group-focus-within/diff:opacity-100 motion-reduce:transition-none">
                 <span className="flex items-center gap-0.5 rounded-control-sm border border-line bg-surface p-0.5 whitespace-nowrap shadow-overlay">
-                  <button type="button" aria-label={`Accept: ${p.after || "delete"}`} onClick={() => set(p.id, "accepted")} className={cx("flex cursor-pointer items-center gap-1 rounded-xs px-1.5 py-0.5 text-caption-strong text-status-success-fg focus-visible:outline-2 focus-visible:outline-focus", EASE_COLOR, "hover:bg-status-success")}>
-                    <RiCheckLine className="size-3.5" aria-hidden />Accept
-                  </button>
-                  <button type="button" aria-label={`Reject: ${p.after || "delete"}`} onClick={() => set(p.id, "rejected")} className={cx("flex cursor-pointer items-center gap-1 rounded-xs px-1.5 py-0.5 text-caption-strong text-status-danger-fg focus-visible:outline-2 focus-visible:outline-focus", EASE_COLOR, "hover:bg-status-danger")}>
-                    <RiCloseLine className="size-3.5" aria-hidden />Reject
-                  </button>
+                  <Button size="xs" variant="tertiary" leadingIcon={RiCheckLine} aria-label={`Accept: ${p.after || "delete"}`} onPress={() => set(p.id, "accepted")}>Accept</Button>
+                  <Button size="xs" variant="tertiary" leadingIcon={RiCloseLine} aria-label={`Reject: ${p.after || "delete"}`} onPress={() => set(p.id, "rejected")}>Reject</Button>
                   {p.reason && <span className="border-s border-line px-1.5 text-caption text-fg-tertiary">{p.reason}</span>}
                 </span>
               </span>
@@ -146,26 +146,27 @@ export function PlanEditor({ steps: initial, onRun, className }: PlanEditorProps
             onDragOver={(e) => { e.preventDefault(); if (drag && drag !== s.id) { const from = steps.findIndex((x) => x.id === drag); move(drag, i - from); } }}
             className={cx("group/step flex min-w-0 items-center gap-2 rounded-item px-2 py-1.5", EASE_COLOR, drag === s.id ? "bg-accent-600/10 opacity-70" : WASH)}
           >
-            <span
-              tabIndex={running ? -1 : 0}
-              role="button"
+            <IconButton
+              variant="ghost"
+              size="sm"
+              icon={RiDraggable}
+              disabled={running}
               aria-label={`Move step ${i + 1}. Use arrow up and down.`}
               onKeyDown={(e) => { if (e.key === "ArrowUp") { e.preventDefault(); move(s.id, -1); } if (e.key === "ArrowDown") { e.preventDefault(); move(s.id, 1); } }}
-              className="grid size-6 shrink-0 cursor-grab place-items-center rounded-chip text-icon-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              <RiDraggable className="size-4" aria-hidden />
-            </span>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-600/12 text-caption-strong tabular-nums text-action-tertiary-fg">{i + 1}</span>
+              className="cursor-grab"
+            />
+            <Badge color="neutral">{i + 1}</Badge>
             {editing === s.id ? (
-              <input
+              <Input
                 autoFocus
+                size="sm"
+                className="min-w-0 flex-1"
                 aria-label={`Step ${i + 1}`}
                 value={s.text}
-                onChange={(e) => update(s.id, e.target.value)}
+                onChange={(v) => update(s.id, v)}
                 onBlur={() => { setEditing(null); if (!s.text.trim()) setSteps((x) => x.filter((y) => y.id !== s.id)); }}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === "Escape") (e.target as HTMLInputElement).blur(); }}
                 placeholder="Describe the step"
-                className="min-w-0 flex-1 rounded-control-sm border border-line-field bg-surface px-2 py-1 text-body-sm text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               />
             ) : (
               <span className="min-w-0 flex-1 line-clamp-2 text-body-sm text-fg" title={s.text}>{s.text}</span>
@@ -180,9 +181,7 @@ export function PlanEditor({ steps: initial, onRun, className }: PlanEditorProps
         ))}
       </ol>
       {!running && (
-        <button type="button" onClick={add} className={cx("mt-1 flex cursor-pointer items-center gap-2 rounded-item px-2 py-2 text-body-sm-strong text-action-tertiary-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, WASH)}>
-          <RiAddLine className="size-4" aria-hidden />Add a step
-        </button>
+        <Button size="sm" variant="tertiary" leadingIcon={RiAddLine} onPress={add} className="mt-1 self-start">Add a step</Button>
       )}
     </Frame>
   );
@@ -219,12 +218,19 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
   const id = useId();
   return (
     <div className={cx("flex min-w-0 flex-col gap-2", className)}>
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className={cx("flex w-fit max-w-full cursor-pointer items-center gap-2 rounded-chip px-2 py-1 text-caption-strong text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", EASE_COLOR, WASH)}>
-        <RiLightbulbLine className="size-4 shrink-0 text-action-tertiary-fg" aria-hidden />
+      <Button
+        size="xs"
+        variant="tertiary"
+        aria-expanded={open}
+        aria-controls={id}
+        onPress={() => setOpen(!open)}
+        leadingIcon={RiLightbulbLine}
+        trailingIcon={RiArrowDownSLine}
+        className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-300", open && "[&>svg:last-child]:rotate-180")}
+      >
         <span className="truncate">{summary}</span>
         <span className="shrink-0 text-fg-tertiary max-sm:hidden">· {tabs.map((t) => `${t[2]} ${t[1].toLowerCase()}`).join(", ")}</span>
-        <RiArrowRightUpLine className={cx("size-3.5 shrink-0 text-icon-tertiary", EASE_MOVE, open && "rotate-90")} aria-hidden />
-      </button>
+      </Button>
       <div id={id} className={cx("grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-3 rounded-tile border border-line bg-sunken p-3">
@@ -235,7 +241,7 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
                 </SegmentedControlItem>
               ))}
             </SegmentedControl>
-            <div key={tab} role="tabpanel" className="animate-reveal">
+            <div key={tab} className="animate-reveal">
               {tab === "plan" && <ol className="flex list-decimal flex-col gap-1 ps-5 text-body-sm text-fg-secondary">{plan.map((p) => <li key={p}>{p}</li>)}</ol>}
               {tab === "notes" && <ul className="flex flex-col gap-1.5 text-body-sm text-fg-secondary">{notes.map((n) => <li key={n} className="border-s-2 border-accent-600/30 ps-2.5">{n}</li>)}</ul>}
               {tab === "sources" && (
@@ -294,7 +300,7 @@ export function TaskCards({ cards, onAction, className }: TaskCardsProps) {
         <article key={c.id} className="bui-card-framed flex min-w-0 animate-reveal flex-col border border-line bg-muted p-1 shadow-raised">
           <div className="bui-card-inset relative grid h-28 place-items-center overflow-hidden bg-sunken">
             {c.preview ?? <RiFileTextLine className="size-8 text-icon-tertiary" aria-hidden />}
-            {c.tag && <ToneChip tone={c.urgent ? "warning" : "neutral"} className="absolute start-2 top-2">{c.tag}</ToneChip>}
+            {c.tag && <Chip variant="compact" color={TONE_CHIP[c.urgent ? "warning" : "neutral"]} className="absolute start-2 top-2">{c.tag}</Chip>}
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1 px-3 pt-3">
             <h3 className="truncate text-body-sm-strong text-fg" title={c.title}>{c.title}</h3>
