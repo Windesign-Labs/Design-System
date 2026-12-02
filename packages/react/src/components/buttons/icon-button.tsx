@@ -22,6 +22,11 @@ import { directionalIconClass } from "../../utils/directional-icon";
 /** `md` / `sm` match Button; `medium` / `small` are kept as deprecated aliases. */
 type IconButtonSize = "md" | "sm" | "medium" | "small";
 
+/** `secondary` (default) is the outlined square; `ghost` has no box at rest
+ * and shows a soft wash of its own colour on hover, for row actions such as
+ * delete, close and more. */
+type IconButtonVariant = "secondary" | "ghost";
+
 type IconComponent = ComponentType<{
   className?: string;
   "aria-hidden"?: boolean | "true" | "false";
@@ -31,6 +36,7 @@ export interface IconButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   icon: IconComponent;
   size?: IconButtonSize;
+  variant?: IconButtonVariant;
   /** Accessible name — required since there is no visible label. */
   "aria-label": string;
   ref?: Ref<HTMLButtonElement>;
@@ -40,6 +46,7 @@ export interface IconLinkButtonProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children"> {
   icon: IconComponent;
   size?: IconButtonSize;
+  variant?: IconButtonVariant;
   /** Accessible name — required since there is no visible label. */
   "aria-label": string;
   ref?: Ref<HTMLAnchorElement>;
@@ -49,16 +56,28 @@ const normalizeSize = (size: IconButtonSize): "md" | "sm" => (size === "medium" 
 
 const styles = sortCx({
   base: [
-    // Same outline, hover and press as Button's secondary variant, so the two sit together.
-    "bui-button-secondary relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
-    "bg-surface text-icon",
-    "border border-line-field",
+    "bui-icon-button relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
     "select-none cursor-pointer press-motion",
     focusRingNative,
-    "hover:border-fg hover:text-fg",
-    "active:bg-surface-pressed active:border-fg",
-    "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:border-line disabled:text-icon-disabled",
   ].join(" "),
+  variant: {
+    // Same outline, hover and press as Button's secondary variant, so the two sit together.
+    secondary: [
+      "bui-button-secondary bg-surface text-icon border border-line-field",
+      "hover:border-fg hover:text-fg",
+      "active:bg-surface-pressed active:border-fg",
+      "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:border-line disabled:text-icon-disabled",
+    ].join(" "),
+    // No box at rest. On hover, 8% of the icon's own colour sits behind it, so
+    // it darkens a light surface and lightens a dark one and always shows.
+    ghost: [
+      "bui-icon-button-ghost border border-transparent bg-transparent text-icon-secondary",
+      "transition-[background-color,color] duration-200 ease-in-out motion-reduce:transition-none",
+      "hover:bg-[color-mix(in_oklch,currentColor_8%,transparent)] hover:text-fg",
+      "active:bg-[color-mix(in_oklch,currentColor_12%,transparent)]",
+      "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled",
+    ].join(" "),
+  },
   size: {
     md: "size-control-md",
     sm: "size-control-sm",
@@ -72,6 +91,7 @@ const styles = sortCx({
 export function IconButton({
   icon: Icon,
   size = "md",
+  variant = "secondary",
   className,
   type = "button",
   ref,
@@ -81,7 +101,7 @@ export function IconButton({
     <button
       ref={ref}
       type={type}
-      className={cx(styles.base, styles.size[normalizeSize(size)], className)}
+      className={cx(styles.base, styles.variant[variant], styles.size[normalizeSize(size)], className)}
       {...props}
     >
       <Icon className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Icon))} aria-hidden />
@@ -93,6 +113,7 @@ export function IconButton({
 export function IconLinkButton({
   icon: Icon,
   size = "md",
+  variant = "secondary",
   className,
   ref,
   ...props
@@ -100,7 +121,7 @@ export function IconLinkButton({
   return (
     <a
       ref={ref}
-      className={cx(styles.base, styles.size[normalizeSize(size)], className)}
+      className={cx(styles.base, styles.variant[variant], styles.size[normalizeSize(size)], className)}
       {...props}
     >
       <Icon className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Icon))} aria-hidden />

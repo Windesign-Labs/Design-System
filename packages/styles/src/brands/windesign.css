@@ -243,3 +243,34 @@
   --ds-color-status-danger-fg: var(--ds-color-red-400);
   --ds-color-status-danger-text: var(--ds-color-red-400);
 }
+
+/* Outlined icon buttons, date-picker triggers and the white social button:
+   on hover the edge stays put and the face fills one step, like the
+   secondary Button. Inking the edge to full text colour read as too loud. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)):hover:not(:disabled, [data-disabled]) {
+  border-color: var(--ds-color-border-field);
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
+  color: var(--ds-color-text-primary);
+}
+
+/* One hover fill for every outlined control: 5% of the text colour over the
+   surface. paper-50 alone vanished on a white panel; this darkens a light
+   surface and lightens a dark one by the same small step. */
+:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-secondary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-hovered]:not([data-pressed], [data-disabled]) {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
+}
+
+:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)):active:not(:disabled, [data-disabled]) {
+  border-color: var(--ds-color-border-field);
+  background-color: var(--ds-color-bg-surface-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
+    transition: none;
+  }
+}

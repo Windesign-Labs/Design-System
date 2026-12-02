@@ -118,7 +118,7 @@ const styles = sortCx({
     // Matches the system's secondary button: a paper outline that inks in on
     // hover, so it sits in a form beside a Button as one family.
     white: [
-      "bg-surface text-fg",
+      "bui-social-white bg-surface text-fg",
       "border border-line-field",
       "hover:border-fg",
       "active:bg-surface-pressed active:border-fg",

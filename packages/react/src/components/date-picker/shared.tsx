@@ -259,7 +259,7 @@ export function CalendarActions({ children }: { children: ReactNode }) {
 
 /** Trigger chrome shared by both pickers: calendar icon + value on a paper outline that inks in on hover. */
 export const triggerButtonClassName = cx(
-  "inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-field bg-surface p-2",
+  "bui-picker-trigger inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-field bg-surface p-2",
   "transition-[background-color,border-color] duration-(--ds-motion-duration-base)",
   "hover:border-fg",
   focusRingNative,
