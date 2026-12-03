@@ -166,6 +166,7 @@ export * from "./components/password-field/password-field";
 export * from "./components/checkbox/checkbox-group";
 export * from "./components/multi-select/multi-select";
 export * from "./components/date-field/date-field";
+export * from "./components/date-field/date-picker-field";
 export * from "./components/color-picker/color-picker";
 export * from "./components/rating/rating";
 export * from "./components/progress-bar/progress-bar";

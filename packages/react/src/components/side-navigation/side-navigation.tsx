@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { RiArrowRightSLine } from "@remixicon/react";
 import type { IconComponent } from "../button/button";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -9,8 +9,8 @@ import { cx } from "../../utils/cx";
 /**
  * SideNavigation: the vertical menu of an app or a docs site, in titled
  * sections, with groups that open to show nested pages. The current page is
- * set in ink with a terracotta rule and `aria-current="page"`, and the group
- * holding it starts open.
+ * set in ink on a raised tile with an accent rule and `aria-current="page"`,
+ * and the group holding it starts open. The tile slides from page to page.
  *
  * It's plain navigation (links and disclosure buttons in lists), so Tab moves
  * through it in reading order and screen readers announce the structure.
@@ -37,8 +37,11 @@ export interface SideNavigationProps {
   sections: SideNavSection[];
   /** The id of the current page. */
   currentId?: string;
-  /** Called when a link is followed, e.g. to close a mobile drawer. */
-  onNavigate?: (id: string) => void;
+  /**
+   * Called when a link is followed, e.g. to close a mobile drawer. A client-side
+   * router calls `event.preventDefault()` and navigates itself.
+   */
+  onNavigate?: (id: string, event: MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
 }
 
@@ -50,7 +53,7 @@ const ROW = cx(
   focusRingNative,
 );
 
-function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: (id: string) => void }) {
+function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
   const childrenId = useId();
   const [open, setOpen] = useState(() => contains(item, currentId) && item.id !== currentId);
   const Icon = item.icon;
@@ -93,21 +96,63 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
       <a
         href={item.href ?? "#"}
         aria-current={current ? "page" : undefined}
-        onClick={() => onNavigate?.(item.id)}
+        onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, current ? "bg-sunken text-body-md-strong text-fg" : "text-fg-secondary hover:bg-surface-hover hover:text-fg")}
+        className={cx(ROW, current ? "text-body-md-strong text-fg" : "text-fg-secondary hover:bg-surface-hover/55 hover:text-fg")}
       >
-        {current && <span aria-hidden className="absolute inset-y-1.5 start-0 w-0.5 rounded-full bg-accent-600" />}
         {body}
       </a>
     </li>
   );
 }
 
+type Box = { x: number; y: number; w: number; h: number };
+
 export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, onNavigate, className }: SideNavigationProps) {
   const id = useId();
+  const ref = useRef<HTMLElement>(null);
+  const [box, setBox] = useState<Box | null>(null);
+  const [ready, setReady] = useState(false);
+
+  // One highlight tile slides to the current link instead of each row swapping a fill.
+  useLayoutEffect(() => {
+    const nav = ref.current;
+    if (!nav) return;
+    const measure = () => {
+      const el = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!el || el.offsetParent === null) return setBox(null);
+      const navRect = nav.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      setBox({ x: r.left - navRect.left, y: r.top - navRect.top, w: r.width, h: r.height });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [currentId, sections]);
+
+  // Turn the slide on only after the first measure, so it doesn't fly in from the corner.
+  useLayoutEffect(() => {
+    if (!box || ready) return;
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, [box, ready]);
+
   return (
-    <nav aria-label={ariaLabel} className={cx("flex w-full flex-col gap-5", className)}>
+    <nav ref={ref} aria-label={ariaLabel} className={cx("relative isolate flex w-full flex-col gap-5", className)}>
+      {box && (
+        <span
+          aria-hidden
+          data-slot="highlight"
+          className={cx(
+            "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md border border-line bg-surface shadow-raised",
+            ready && "transition-[transform,width,height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+          )}
+          style={{ transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h }}
+        >
+          <span className="absolute inset-y-1.5 start-0 w-0.5 rounded-full bg-accent-600" />
+        </span>
+      )}
       {sections.map((section, i) => {
         const headingId = `${id}-section-${i}`;
         return (

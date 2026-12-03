@@ -179,9 +179,11 @@
   "date-field": {
     "components": [
       "DateField",
-      "TimeField"
+      "TimeField",
+      "DatePickerField",
+      "MonthField"
     ],
-    "summary": "DateField and TimeField: typed dates and times, one segment at a time (day, month, year; hour, minute, second, period)."
+    "summary": "DateField and TimeField: typed dates and times, one segment at a time (day, month, year; hour, minute, second, period). DatePickerField: a labelled form date you can type or pick from a calendar. MonthField: a labelled month-and-year picker (payroll runs, billing periods)."
   },
   "date-picker": {
     "components": [
@@ -495,7 +497,7 @@
     "components": [
       "SideNavigation"
     ],
-    "summary": "SideNavigation: the vertical menu of an app or a docs site, in titled sections, with groups that open to show nested pages."
+    "summary": "SideNavigation: the vertical menu of an app or a docs site, in titled sections, with groups that open to show nested pages; a highlight tile slides to the current page."
   },
   "skeleton": {
     "components": [
