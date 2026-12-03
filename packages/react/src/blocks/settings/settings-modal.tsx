@@ -208,7 +208,7 @@ export function SettingsModal({
           // Kept light on purpose: an 8px blur over the full 871×614 panel
           // forces a huge re-filter every frame of the scale-down, which is
           // what made the close stutter. 4px + GPU promotion stays smooth.
-          "transform-gpu transition-[opacity,transform,filter] duration-(--ds-motion-duration-slow) ease-[cubic-bezier(0.32,0.72,0,1)] will-change-[opacity,transform,filter]",
+          "transform-gpu transition-[opacity,transform,filter] duration-(--ds-motion-duration-slow) ease-sheet will-change-[opacity,transform,filter]",
           visible ? "scale-100 opacity-100 blur-0" : "scale-[0.85] opacity-0 blur-enter-strong",
         )}
       >

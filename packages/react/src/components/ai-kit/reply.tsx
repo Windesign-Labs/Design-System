@@ -117,7 +117,7 @@ export function VersionSwitcher({ versions, index, onIndexChange, onRegenerate, 
   };
   return (
     <div className={cx("flex flex-col gap-2", className)}>
-      <div aria-live="polite" className={cx("min-w-0 transition-[opacity,filter] duration-200 ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100 blur-0")}>
+      <div aria-live="polite" className={cx("min-w-0 transition-[opacity,filter] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100 blur-0")}>
         {versions[cur]}
       </div>
       <div className="flex items-center gap-1 text-caption text-fg-tertiary">
@@ -231,14 +231,14 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
         aria-controls={listId}
         onPress={() => setOpen(!open)}
         trailingIcon={RiArrowDownSLine}
-        className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-300", open && "[&>svg:last-child]:rotate-180")}
+        className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
         <AvatarGroup size="xs" aria-label="Source sites">
           {sources.slice(0, peek).map((s, i) => <Avatar key={`${s.domain}-${i}`} size="xs" color={hue(s.domain)} initials={initial(s.domain)} />)}
         </AvatarGroup>
         <span className="truncate">{sources.length} {sources.length === 1 ? "source" : "sources"}</span>
       </Button>
-      <div id={listId} className={cx("grid", "transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+      <div id={listId} className={cx("grid", "transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <ol className="flex min-h-0 flex-col gap-1 overflow-hidden" aria-label="Sources">
           {sources.map((s, i) => (
             <li key={`${s.title}-${i}`} className="min-w-0">

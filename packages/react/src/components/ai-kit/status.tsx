@@ -62,7 +62,7 @@ export function ActivityPill({ activity, state = "running", startedAt, className
   return (
     <div role="status" aria-live="polite" className={cx("inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-control-sm border border-line bg-surface ps-2.5 pe-3 shadow-raised", className)}>
       <span className="grid size-4 shrink-0 place-items-center">{icon}</span>
-      <span className={cx("min-w-0 truncate text-body-sm text-fg transition-[opacity,filter] duration-150 ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100")} title={label}>
+      <span className={cx("min-w-0 truncate text-body-sm text-fg transition-[opacity,filter] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100")} title={label}>
         {label}
       </span>
       {startedAt && <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{elapsed((state === "running" ? now : now) - startedAt)}</span>}

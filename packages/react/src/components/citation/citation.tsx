@@ -28,7 +28,7 @@ export function Citation({ n, title, className, ...props }: CitationProps) {
       {...props}
       className={cx(
         "bui-citation mx-0.5 inline-grid h-4 min-w-4 cursor-pointer place-items-center rounded-chip bg-accent-600/12 px-1 align-text-top text-micro-emphasis text-action-tertiary-fg no-underline",
-        "transition-colors duration-200 ease-in-out data-[hovered]:bg-accent-600/20 motion-reduce:transition-none",
+        "transition-colors duration-(--ds-motion-duration-moderate) ease-in-out data-[hovered]:bg-accent-600/20 motion-reduce:transition-none",
         focusRing,
         className,
       )}

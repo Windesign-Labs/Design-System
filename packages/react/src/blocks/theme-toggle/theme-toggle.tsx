@@ -17,6 +17,7 @@ export const THEME_STORAGE_KEY = "ds-theme";
 export const THEME_CHANGE_EVENT = "ds:theme-change";
 
 const THEME_TRANSITION_DURATION = 820;
+// motion-ok: the theme mask reveal is a one-off 820ms effect with its own curve, not an interface transition.
 const THEME_TRANSITION_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 const THEME_TRANSITION_STYLE_ID = "ds-theme-transition-style";
 

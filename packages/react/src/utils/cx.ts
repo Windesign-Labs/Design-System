@@ -29,7 +29,7 @@ export const cx = extendTailwindMerge({
         "sidebar", "nav-selected",
       ],
       blur: ["enter", "enter-strong", "soft", "glow", "haze"],
-      ease: ["standard", "enter", "out", "exit", "default", "overshoot"],
+      ease: ["standard", "enter", "out", "exit", "default", "overshoot", "glide", "sheet"],
       spacing: ["control-xs", "control-sm", "control-md", "icon-xs", "icon-sm", "icon-md"],
     },
     // Edge widths aren't a tailwind-merge theme key. Without these, `border-emphasis`

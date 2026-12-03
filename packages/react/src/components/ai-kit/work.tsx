@@ -72,7 +72,7 @@ export function TextDiff({ parts, onResolve, className }: TextDiffProps) {
               {p.before && <del className="rounded-xs bg-status-danger px-0.5 text-status-danger-fg decoration-1">{p.before}</del>}
               {p.after && <ins className="rounded-xs bg-status-success px-0.5 text-status-success-fg no-underline">{p.after}</ins>}
               {/* Floats above the change on hover or focus, so the copy reads cleanly and nothing reflows. */}
-              <span className="pointer-events-none absolute start-0 bottom-full z-10 pb-1 opacity-0 transition-opacity duration-150 ease-in-out group-hover/diff:pointer-events-auto group-hover/diff:opacity-100 group-focus-within/diff:pointer-events-auto group-focus-within/diff:opacity-100 motion-reduce:transition-none">
+              <span className="pointer-events-none absolute start-0 bottom-full z-10 pb-1 opacity-0 transition-opacity duration-(--ds-motion-duration-base) ease-in-out group-hover/diff:pointer-events-auto group-hover/diff:opacity-100 group-focus-within/diff:pointer-events-auto group-focus-within/diff:opacity-100 motion-reduce:transition-none">
                 <span className="flex items-center gap-0.5 rounded-control-sm border border-line bg-surface p-0.5 whitespace-nowrap shadow-overlay">
                   <Button size="xs" variant="tertiary" leadingIcon={RiCheckLine} aria-label={`Accept: ${p.after || "delete"}`} onPress={() => set(p.id, "accepted")}>Accept</Button>
                   <Button size="xs" variant="tertiary" leadingIcon={RiCloseLine} aria-label={`Reject: ${p.after || "delete"}`} onPress={() => set(p.id, "rejected")}>Reject</Button>
@@ -172,7 +172,7 @@ export function PlanEditor({ steps: initial, onRun, className }: PlanEditorProps
               <span className="min-w-0 flex-1 line-clamp-2 text-body-sm text-fg" title={s.text}>{s.text}</span>
             )}
             {!running && editing !== s.id && (
-              <span className="flex shrink-0 opacity-0 transition-opacity duration-200 ease-in-out group-hover/step:opacity-100 group-focus-within/step:opacity-100 max-sm:opacity-100">
+              <span className="flex shrink-0 opacity-0 transition-opacity duration-(--ds-motion-duration-moderate) ease-in-out group-hover/step:opacity-100 group-focus-within/step:opacity-100 max-sm:opacity-100">
                 <IconButton variant="ghost" size="sm" icon={RiPencilLine} aria-label={`Edit step ${i + 1}`} onClick={() => setEditing(s.id)} />
                 <IconButton variant="ghost" size="sm" icon={RiDeleteBinLine} aria-label={`Remove step ${i + 1}`} onClick={() => setSteps((x) => x.filter((y) => y.id !== s.id))} />
               </span>
@@ -226,12 +226,12 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
         onPress={() => setOpen(!open)}
         leadingIcon={RiLightbulbLine}
         trailingIcon={RiArrowDownSLine}
-        className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-300", open && "[&>svg:last-child]:rotate-180")}
+        className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
         <span className="truncate">{summary}</span>
         <span className="shrink-0 text-fg-tertiary max-sm:hidden">· {tabs.map((t) => `${t[2]} ${t[1].toLowerCase()}`).join(", ")}</span>
       </Button>
-      <div id={id} className={cx("grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+      <div id={id} className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-3 rounded-tile border border-line bg-sunken p-3">
             <SegmentedControl aria-label="Reasoning" className="max-w-full self-start overflow-x-auto" selectedKeys={[tab]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setTab(v as ThoughtTab); }}>

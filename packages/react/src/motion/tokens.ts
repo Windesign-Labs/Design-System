@@ -12,6 +12,10 @@ export const easing = {
   overshoot: [0.34, 1.2, 0.64, 1],
   /** motion.easing.exit — accelerating exits */
   exit: [0.4, 0, 1, 1],
+  /** motion.easing.glide — sliding selection highlights and expanding panels */
+  glide: [0.2, 0.8, 0.2, 1],
+  /** motion.easing.sheet — sheets and modals moving in from an edge */
+  sheet: [0.32, 0.72, 0, 1],
 } as const;
 
 /**
@@ -23,6 +27,8 @@ export const duration = {
   base: 0.15,
   moderate: 0.2,
   slow: 0.25,
+  /** motion.duration.move — highlights sliding, panels expanding, cross-fades */
+  move: 0.3,
 } as const;
 
 /**

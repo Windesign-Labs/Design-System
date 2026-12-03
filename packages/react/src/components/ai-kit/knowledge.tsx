@@ -61,7 +61,7 @@ export function MemoryList({ memories: initial, onChange, className }: MemoryLis
                 {m.source && <span className="truncate">{m.source}</span>}
               </span>
             </div>
-            <span className="flex shrink-0 opacity-0 transition-opacity duration-200 ease-in-out group-hover/mem:opacity-100 group-focus-within/mem:opacity-100 max-sm:opacity-100">
+            <span className="flex shrink-0 opacity-0 transition-opacity duration-(--ds-motion-duration-moderate) ease-in-out group-hover/mem:opacity-100 group-focus-within/mem:opacity-100 max-sm:opacity-100">
               <IconButton variant="ghost" size="sm" icon={RiPencilLine} aria-label="Edit memory" onClick={() => { setEditing(m.id); setDraft(m.text); }} />
               <IconButton variant="ghost" size="sm" icon={RiDeleteBinLine} aria-label="Forget this" onClick={() => remove(m)} />
             </span>

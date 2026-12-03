@@ -515,6 +515,11 @@
         "$value": "{duration.250}",
         "$description": "Footer summary slide-in"
       },
+      "move": {
+        "$type": "duration",
+        "$value": "{duration.300}",
+        "$description": "Selection highlights sliding, panels expanding, content cross-fades"
+      },
       "press-in": {
         "$type": "duration",
         "$value": "{duration.220}"
@@ -595,6 +600,16 @@
       "overshoot": {
         "$type": "cubicBezier",
         "$value": "{easing.overshoot}"
+      },
+      "glide": {
+        "$type": "cubicBezier",
+        "$value": "{easing.glide}",
+        "$description": "Sliding selection highlights and expanding panels: quick start, long soft landing"
+      },
+      "sheet": {
+        "$type": "cubicBezier",
+        "$value": "{easing.sheet}",
+        "$description": "Sheets and modals moving in from an edge"
       }
     },
     "blur": {

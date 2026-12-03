@@ -23,6 +23,7 @@ import type {
 import { useDirection } from "../../foundations/direction";
 import { MENU_ITEM_ACTIVE, MENU_ITEM_CHOSEN } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
+import { easing } from "../../motion/tokens";
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -312,7 +313,7 @@ function AnimatedTreeRow({ state, children }: { state: TreeState; children: Reac
       initial={reduceMotion ? false : { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -4, filter: "blur(4px)" }}
       animate={{ height: "auto", paddingTop: 1, paddingBottom: 1, opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
-      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [...easing.enter] }}
     >
       <TreeStateContext.Provider value={isPresent ? state : lastPresentState}>
         {children}

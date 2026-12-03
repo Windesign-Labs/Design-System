@@ -72,7 +72,7 @@ const styles = sortCx({
     // it darkens a light surface and lightens a dark one and always shows.
     ghost: [
       "bui-icon-button-ghost border border-transparent bg-transparent text-icon-secondary",
-      "transition-[background-color,color] duration-200 ease-in-out motion-reduce:transition-none",
+      "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none",
       "hover:bg-[color-mix(in_oklch,currentColor_8%,transparent)] hover:text-fg",
       "active:bg-[color-mix(in_oklch,currentColor_12%,transparent)]",
       "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-icon-disabled",

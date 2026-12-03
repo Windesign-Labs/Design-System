@@ -245,7 +245,7 @@ export function SpanWaterfall({ spans, className }: SpanWaterfallProps) {
             <div role="row" key={s.id} aria-level={depth + 1} className={cx("grid grid-cols-[minmax(0,15rem)_4.5rem_4rem_minmax(0,1fr)] items-center gap-3 px-4 py-1.5", EASE_COLOR, WASH)}>
               <span role="gridcell" className="flex min-w-0 items-center gap-1" style={{ paddingInlineStart: depth * 14 }}>
                 {kids ? (
-                  <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={() => toggle(s.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", !closed.has(s.id) && "[&>svg]:rotate-90")} />
+                  <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={() => toggle(s.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !closed.has(s.id) && "[&>svg]:rotate-90")} />
                 ) : <span className="size-control-sm shrink-0" />}
                 <span className={cx("truncate font-mono text-caption", s.error ? "text-status-danger-fg" : "text-fg")} title={s.name}>{s.name}</span>
                 {s.id === slowest && <Chip variant="compact" color={TONE_CHIP.warning} className="ms-1 text-micro-emphasis">slowest</Chip>}
@@ -290,7 +290,7 @@ function AgentRow({ node, depth, open, onToggle }: { node: AgentNode; depth: num
     <li className="min-w-0">
       <div className={cx("flex min-w-0 items-center gap-2 rounded-item py-1.5 pe-2", EASE_COLOR, WASH)} style={{ paddingInlineStart: 8 + depth * 20 }}>
         {kids.length ? (
-          <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", isOpen && "[&>svg]:rotate-90")} />
+          <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", isOpen && "[&>svg]:rotate-90")} />
         ) : <span className="size-control-sm shrink-0" />}
         <span className={cx("grid size-7 shrink-0 place-items-center rounded-item", depth === 0 ? "bg-accent-600 text-on-action" : "bg-accent-600/12 text-action-tertiary-fg")}><RiRobot2Line className="size-4" aria-hidden /></span>
         <span className="flex min-w-0 flex-1 flex-col">
@@ -301,7 +301,7 @@ function AgentRow({ node, depth, open, onToggle }: { node: AgentNode; depth: num
         <span className="w-16 shrink-0 text-end text-caption-strong tabular-nums text-fg" title={kids.length ? `Own ${fmtUsd(node.cost)}, branch ${fmtUsd(total)}` : undefined}>{fmtUsd(total)}</span>
       </div>
       {kids.length > 0 && (
-        <div className={cx("grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+        <div className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
           <ul className="relative min-h-0 overflow-hidden">
             <span aria-hidden className="absolute top-0 bottom-3 w-px bg-line" style={{ insetInlineStart: 18 + depth * 20 }} />
             {kids.map((c) => <AgentRow key={c.id} node={c} depth={depth + 1} open={open} onToggle={onToggle} />)}
@@ -535,7 +535,7 @@ export function ShellLog({ commands, stream = true, className }: ShellLogProps) 
           return (
             <div key={i} className="min-w-0">
               <div className="flex w-full min-w-0 items-center gap-2 px-1 py-0.5">
-                <IconButton variant="ghost" size="sm" icon={RiArrowDownSLine} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} output of ${c.command}`} onClick={() => toggle(i)} className={cx("[&>svg]:transition-transform [&>svg]:duration-300", !open && "[&>svg]:-rotate-90")} />
+                <IconButton variant="ghost" size="sm" icon={RiArrowDownSLine} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} output of ${c.command}`} onClick={() => toggle(i)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !open && "[&>svg]:-rotate-90")} />
                 <span className="shrink-0 text-action-tertiary-fg">$</span>
                 <span className="min-w-0 flex-1 truncate text-fg" title={c.command}>{c.command}</span>
                 {finished && c.exitCode != null ? (

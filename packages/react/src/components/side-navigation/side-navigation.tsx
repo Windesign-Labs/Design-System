@@ -146,7 +146,7 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
           data-slot="highlight"
           className={cx(
             "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md border border-line bg-surface shadow-raised",
-            ready && "transition-[transform,width,height] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+            ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
           )}
           style={{ transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h }}
         >

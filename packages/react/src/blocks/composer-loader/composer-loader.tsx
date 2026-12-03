@@ -220,7 +220,7 @@ export function ComposerLoader({
         style={{
           borderRadius: cornerRadius,
           opacity: active ? 1 : 0,
-          transition: "opacity 450ms ease-out",
+          transition: "opacity var(--ds-motion-duration-row-enter) var(--ds-motion-easing-out)",
           mixBlendMode: blend,
         }}
       >

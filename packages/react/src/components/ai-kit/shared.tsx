@@ -9,8 +9,8 @@ import type { StatusDotColor } from "../status-dot/status-dot";
 export type Tone = "neutral" | "accent" | "success" | "warning" | "danger";
 
 /** Colour eases between states; hover is a light wash, never an inked edge. */
-export const EASE_COLOR = "transition-[background-color,color,border-color,opacity] duration-200 ease-in-out motion-reduce:transition-none";
-export const EASE_MOVE = "transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none";
+export const EASE_COLOR = "transition-[background-color,color,border-color,opacity] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none";
+export const EASE_MOVE = "transition-[transform,width,height,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none";
 /** A soft wash of the text colour, so a hover shows on any surface. */
 export const WASH = "hover:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_5%,transparent)]";
 

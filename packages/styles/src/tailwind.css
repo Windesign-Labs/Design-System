@@ -408,6 +408,8 @@
   --ease-default: var(--ds-motion-easing-ease);
   --ease-overshoot: var(--ds-motion-easing-overshoot);
   --ease-exit: var(--ds-motion-easing-exit);
+  --ease-glide: var(--ds-motion-easing-glide);
+  --ease-sheet: var(--ds-motion-easing-sheet);
   --blur-enter: var(--ds-motion-blur-enter);
   --blur-soft: var(--ds-motion-blur-soft);
   --blur-glow: var(--ds-motion-blur-glow);
