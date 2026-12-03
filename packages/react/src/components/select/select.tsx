@@ -22,6 +22,7 @@ import type {
   SelectValueRenderProps as AriaSelectValueRenderProps,
 } from "react-aria-components";
 import { ChevronDownSmall } from "../../icons/chevrons";
+import { Label } from "../input/label";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_INPUT, fieldShell } from "../../recipes/field";
 import {
@@ -75,6 +76,8 @@ export interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, 
   isSearchable?: boolean;
   /** Placeholder for the search field. Default "Search". */
   searchPlaceholder?: string;
+  /** Visible label above the trigger, wired to it for assistive tech. Without it, pass `aria-label`. */
+  label?: ReactNode;
   /** Custom trigger content. Falls back to the selected item's own content. */
   renderValue?: ReactNode | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
   ref?: Ref<HTMLDivElement>;
@@ -88,6 +91,7 @@ export function Select<T extends object>({
   children,
   items,
   renderValue,
+  label,
   isSearchable = false,
   searchPlaceholder = "Search",
   ref,
@@ -107,10 +111,11 @@ export function Select<T extends object>({
       {...props}
       isOpen={isOpen}
       onOpenChange={(open) => allowOpenChange(open) && setIsOpen(open)}
-      className={cx("group flex flex-col", className)}
+      className={cx("group flex flex-col", label != null && "gap-1", className)}
     >
-      {({ isOpen, isInvalid }) => (
+      {({ isOpen, isInvalid, isRequired }) => (
         <>
+          {label != null && <Label isRequired={isRequired}>{label}</Label>}
           <AriaButton
             ref={triggerRef}
             className={cx(
