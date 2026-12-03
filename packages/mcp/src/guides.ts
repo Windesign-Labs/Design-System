@@ -5,6 +5,13 @@ export function loadRules(): string {
   return readFileSync(new URL("../content/rules.md", import.meta.url), "utf8");
 }
 
+export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component";
+
+/** One of the design-team rule files (content/team, copied from packages/react/rules at build time). */
+export function loadTeamRule(name: TeamRule): string {
+  return readFileSync(new URL(`../content/team/${name}.md`, import.meta.url), "utf8");
+}
+
 export type Framework = "vite" | "next";
 export type Method = "package" | "cli";
 

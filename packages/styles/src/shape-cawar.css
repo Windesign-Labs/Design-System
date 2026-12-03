@@ -154,3 +154,65 @@
     --frame-radius-sq: 20px;
   }
 }
+
+/* Radius option A, "standard": the rounder corners (squircle ≈ 0.42 × height,
+   round fallback ≈ 0.25 × height). Opt in with data-radius="standard" next to
+   data-shape="cawar". The intake (rules/intake.md) asks which one to use;
+   option B, smaller corners, is the default above. */
+[data-shape="cawar"][data-radius="standard"],
+[data-radius="standard"] [data-shape="cawar"] {
+  --ds-radius-hairline: 4px;
+  --ds-radius-chip: 6px;
+  --ds-radius-control-xs: 6px;
+  --ds-radius-control-sm: 9px;
+  --ds-radius-control-md: 10px;
+  --ds-radius-item: 7px;
+  --ds-radius-tile: 8px;
+  --ds-radius-overlay: 12px;
+  --ds-radius-surface: 16px;
+  --ds-radius-panel: 16px;
+  --ds-radius-dialog: 20px;
+  --ds-radius-scale-xs: 4px;
+  --ds-radius-scale-sm: 6px;
+  --ds-radius-scale-md: 8px;
+  --ds-radius-scale-lg: 9px;
+  --ds-radius-scale-2lg: 12px;
+  --ds-radius-scale-xl: 14px;
+  --ds-radius-scale-2xl: 16px;
+  --ds-radius-scale-3xl: 20px;
+  --shape-icon: 25%;
+  & .bui-card-framed { --frame-radius: 16px; --frame-radius-sq: 36px; }
+  & .bui-switch-track { border-radius: calc(var(--sw-h, 1.5rem) * 0.25); }
+  & .bui-switch-track .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.25); }
+}
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"][data-radius="standard"],
+  [data-radius="standard"] [data-shape="cawar"] {
+    --ds-radius-hairline: 7px;
+    --ds-radius-chip: 9px;
+    --ds-radius-control-xs: 10px;
+    --ds-radius-control-sm: 15px;
+    --ds-radius-control-md: 17px;
+    --ds-radius-item: 13px;
+    --ds-radius-tile: 14px;
+    --ds-radius-overlay: 24px;
+    --ds-radius-surface: 36px;
+    --ds-radius-panel: 36px;
+    --ds-radius-dialog: 44px;
+    --ds-radius-scale-xs: 7px;
+    --ds-radius-scale-sm: 10px;
+    --ds-radius-scale-md: 14px;
+    --ds-radius-scale-lg: 17px;
+    --ds-radius-scale-2lg: 21px;
+    --ds-radius-scale-xl: 25px;
+    --ds-radius-scale-2xl: 30px;
+    --ds-radius-scale-3xl: 36px;
+    --shape-icon: 40%;
+    & .bui-switch-track { border-radius: calc(var(--sw-h, 1.5rem) * 0.42); }
+    & .bui-switch-track .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.42); }
+  }
+}
+@media (max-width: 639px) {
+  [data-shape="cawar"][data-radius="standard"] .bui-card-framed,
+  [data-radius="standard"] [data-shape="cawar"] .bui-card-framed { --frame-radius: 14px; --frame-radius-sq: 30px; }
+}

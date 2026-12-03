@@ -4,13 +4,14 @@
 //   npx windesign-ds@latest init
 //   npx windesign-ds@latest add context-menu dynamic-island
 //   npx windesign-ds@latest list [search]
+//   npx windesign-ds@latest check <url>
 //
 // Each component arrives with the internal modules it needs (cx, focus-ring
 // recipes, motion tokens…), keeping their folder layout so their relative
 // imports work, and any npm packages it uses are installed. Styling still
 // comes from @windesign-ds/styles, which `init` sets up.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
@@ -45,7 +46,7 @@ const option = (name) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("-") ? argv[i + 1] : undefined;
 };
-const valued = new Set(["--cwd", "--path"]);
+const valued = new Set(["--cwd", "--path", "--pages", "--out", "--themes", "--widths"]);
 const positional = argv.filter((a, i) => !a.startsWith("-") && !valued.has(argv[i - 1]));
 const [command, ...names] = positional;
 const yes = flags.has("--yes") || flags.has("-y");
@@ -60,6 +61,8 @@ ${bold("Usage")}
   npx windesign-ds@latest init                 Set up styles and choose where components go
   npx windesign-ds@latest add <name...>        Copy components (and what they need) into your project
   npx windesign-ds@latest list [search]        Show what you can add
+  npx windesign-ds@latest intake               Answer (or re-answer) the project questions
+  npx windesign-ds@latest check <url>          Check a deployed site: overflow, hover, balance, themes
 
 ${bold("Options")}
   --path <dir>     Where components go (default: src/components/windesign)
@@ -67,6 +70,10 @@ ${bold("Options")}
   -o, --overwrite  Replace files you've changed without asking
   -y, --yes        Don't ask; use the defaults
   --dry-run        Show what would happen without changing anything
+  --pages <list>   check: comma-separated paths, e.g. /,/invoices
+  --themes <list>  check: light,dark (default both)
+  --widths <list>  check: 1440,390 (default both)
+  --out <dir>      check: where screenshots and report.json go (default windesign-check)
 
 ${bold("Examples")}
   npx windesign-ds@latest add context-menu
@@ -201,6 +208,22 @@ async function confirm(question, fallback) {
   return answer ? answer.startsWith("y") : fallback;
 }
 
+async function ask(question, fallback = "") {
+  if (!interactive) return fallback;
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const answer = (await rl.question(`${question}${fallback ? dim(` (${fallback})`) : ""} `)).trim();
+  rl.close();
+  return answer || fallback;
+}
+
+async function choose(question, options, fallback) {
+  if (!interactive) return fallback;
+  log(question);
+  options.forEach(([value, label], i) => log(`  ${cyan(String(i + 1))}. ${label}${value === fallback ? dim("  (default)") : ""}`));
+  const answer = await ask(dim("Pick a number"), String(options.findIndex(([v]) => v === fallback) + 1));
+  return options[Number(answer) - 1]?.[0] ?? fallback;
+}
+
 /* ── Config ─────────────────────────────────────────────────────────────── */
 
 const CONFIG = "windesign.json";
@@ -219,6 +242,100 @@ const CSS_CANDIDATES = [
 
 function loadConfig() {
   return readJson(join(cwd, CONFIG));
+}
+
+/* ── intake ─────────────────────────────────────────────────────────────── */
+
+// The questions every build starts with (rules/intake.md). Answers live in
+// windesign.json under "project", so they are asked once per project.
+const RADIUS = [
+  ["smaller", "B. Smaller corners: squircle ≈ 0.34 × height (button 14px, card 24px, dialog 30px). Best for dense tools."],
+  ["standard", "A. Standard: squircle ≈ 0.42 × height (button 17px, card 36px, dialog 44px). Softer, rounder."],
+];
+
+async function intake(existing = {}) {
+  const prev = existing.project ?? {};
+  if (prev.confirmed && command !== "intake") return prev;
+  if (!interactive) {
+    log(`${yellow("!")} Project questions not answered yet (no terminal, or --yes). Defaults saved with ${bold('"confirmed": false')}.`);
+    log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx windesign-ds intake")}.`);
+    return {
+      confirmed: false,
+      brandAssets: { has: false },
+      brand: "windesign",
+      customizations: [],
+      radius: "smaller",
+      themes: ["light", "dark"],
+      density: "dense",
+      ...prev,
+    };
+  }
+  log(`\n${bold("A few questions before anything is built")} ${dim("(saved in windesign.json; run `intake` to change them)")}\n`);
+  const has = await confirm(`${cyan("1.")} Do you have your own branding assets (logo, brand colour, fonts)?`, prev.brandAssets?.has ?? false);
+  const brandAssets = { has };
+  if (has) {
+    brandAssets.logo = await ask("   Logo file path (SVG preferred):", prev.brandAssets?.logo ?? "");
+    brandAssets.accent = await ask("   Main brand colour (hex):", prev.brandAssets?.accent ?? "");
+    brandAssets.fonts = await ask("   Fonts, if any:", prev.brandAssets?.fonts ?? "");
+  }
+  const brand = await choose(`${cyan("2.")} Which brand should it start from?`, [["windesign", "Windesign (Cobalt accent, Inter)"], ["moon", "Moon"], ["glass", "Glass"]], prev.brand ?? "windesign");
+  const custom = await ask(`${cyan("3.")} Any customizations? Components or looks to change, comma-separated (enter for none):`, (prev.customizations ?? []).join(", "));
+  log(dim("   See both radius options side by side on the components page before choosing: " + own.homepage));
+  const radius = await choose(`${cyan("4.")} Which corner radius?`, RADIUS, prev.radius ?? "smaller");
+  const themes = await choose(`${cyan("5.")} Themes?`, [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"]], (prev.themes ?? ["light", "dark"]).join(","));
+  const density = await choose(`${cyan("6.")} What kind of product is it?`, [["dense", "A dense work tool (tables, dashboards)"], ["comfortable", "A lighter consumer or marketing page"]], prev.density ?? "dense");
+  const deployUrl = await ask(`${cyan("7.")} Where will it be deployed? URL, for the check after each deploy (enter to skip):`, prev.deployUrl ?? "");
+  return {
+    confirmed: true,
+    brandAssets,
+    brand,
+    customizations: custom ? custom.split(",").map((c) => c.trim()).filter(Boolean) : [],
+    radius,
+    themes: themes.split(","),
+    density,
+    ...(deployUrl ? { deployUrl } : {}),
+  };
+}
+
+const AGENTS_START = "<!-- windesign-rules:start -->";
+const AGENTS_END = "<!-- windesign-rules:end -->";
+const AGENTS_BLOCK = `${AGENTS_START}
+## Windesign design system
+
+This project uses the Windesign design system. Before building any UI, follow
+the design-team rules in \`.windesign/rules/\` (start with README.md):
+
+1. **Ask first.** If \`windesign.json\` has no \`"project"\` answers, or
+   \`"confirmed": false\`, ask the person the intake questions
+   (\`.windesign/rules/intake.md\`): branding assets, customizations, corner
+   radius (show both options), themes, density. Save the answers there.
+2. **Reuse** components from Windesign; never hand-build a look-alike.
+3. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
+4. **After every deploy** run \`npx windesign-ds check <url>\` and fix every
+   failure (\`.windesign/rules/visual-qa.md\`).
+5. Work through the roles and gates in \`.windesign/rules/team.md\`.
+${AGENTS_END}`;
+
+/** Copies the rules into .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
+function installRules() {
+  const from = join(registryDir, "rules");
+  if (!existsSync(from)) return;
+  if (!dryRun) cpSync(from, join(cwd, ".windesign/rules"), { recursive: true });
+  for (const file of ["AGENTS.md", "CLAUDE.md"]) {
+    const path = join(cwd, file);
+    if (file === "CLAUDE.md" && !existsSync(path)) continue;
+    const text = existsSync(path) ? readFileSync(path, "utf8") : "";
+    const next = text.includes(AGENTS_START)
+      ? text.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), AGENTS_BLOCK)
+      : `${text}${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}${AGENTS_BLOCK}\n`;
+    if (!dryRun && next !== text) writeFileSync(path, next);
+  }
+  log(`${green("✓")} Design-team rules in ${bold(".windesign/rules")}, linked from AGENTS.md`);
+}
+
+function radiusHint(project) {
+  if (project.radius === "standard")
+    log(`${cyan("›")} Standard corners: put ${bold('data-radius="standard"')} next to ${bold('data-shape="cawar"')} on <html>.`);
 }
 
 /* ── init ───────────────────────────────────────────────────────────────── */
@@ -255,8 +372,11 @@ async function init({ quiet = false } = {}) {
     log(`${yellow("!")} Couldn't find your main CSS file. Add these lines to it, after @import "tailwindcss":\n\n  ${lines.join("\n  ")}\n`);
   }
 
-  const config = { path, ...(css ? { css } : {}) };
+  const projectAnswers = await intake(existing ?? {});
+  const config = { ...existing, path, ...(css ? { css } : {}), project: projectAnswers };
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
+  installRules();
+  radiusHint(projectAnswers);
   log(`${green("✓")} Components will go in ${bold(path)} ${dim(`(saved in ${CONFIG})`)}`);
   if (!quiet) log(`\nNext: ${cyan("npx windesign-ds@latest add button")}\n`);
   return config;
@@ -358,4 +478,29 @@ else if (!command || flags.has("--help") || flags.has("-h") || command === "help
 else if (command === "init") await init();
 else if (command === "add") await add();
 else if (command === "list" || command === "ls") list();
+else if (command === "intake") {
+  project();
+  const existing = loadConfig() ?? {};
+  const answers = await intake(existing);
+  if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
+  installRules();
+  radiusHint(answers);
+  log(`${green("✓")} Saved the answers in ${CONFIG}`);
+} else if (command === "check") {
+  const { check } = await import("./check.mjs");
+  const url = names[0] ?? loadConfig()?.project?.deployUrl;
+  if (!url) fail(`Give the deployed URL: ${cyan("npx windesign-ds check https://your-site.example")}`);
+  const code = await check({
+    url,
+    cwd,
+    pages: (option("pages") ?? "/").split(",").map((p) => p.trim()).filter(Boolean),
+    themes: (option("themes") ?? "light,dark").split(","),
+    widths: (option("widths") ?? "1440,390").split(",").map(Number),
+    out: resolve(cwd, option("out") ?? "windesign-check"),
+    ignore: loadConfig()?.check?.ignore ?? [],
+    log,
+    paint: { bold, dim, green, yellow, red, cyan },
+  });
+  process.exit(code);
+}
 else fail(`Unknown command "${command}".\n${HELP}`);

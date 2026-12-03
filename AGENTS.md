@@ -71,3 +71,18 @@ consumes them.
       folders not listed in `base-components.json`. See every finding with
       `node tools/reuse-check/scan.mjs`. Legacy blocks have a baseline that
       may only go down. A reviewed exception carries `// reuse-ok: <reason>`.
+11. **Work as the design team.** The rules in `packages/react/rules/` (shipped
+    in the npm package, served by the MCP's `start_project`,
+    `get_motion_rules` and `get_review_checklist`, and copied into projects by
+    `npx windesign-ds init`) apply to every build:
+    - **Ask first** (`intake.md`): branding assets, customizations, corner
+      radius (show both options), themes, density. No building until answered.
+    - **Roles and gates** (`team.md`): manager, product designer, motion
+      designer, content and accessibility reviewer, QA checker, in order.
+    - **Motion** (`motion.md`): durations and easings only from the motion
+      tokens, reduced motion on anything that moves. `npm test`
+      (`packages/react/src/motion-check.test.ts`) fails on raw values; see
+      every finding with `node tools/motion-check/scan.mjs`.
+    - **Check after every deploy** (`visual-qa.md`):
+      `npx windesign-ds check <url>`, zero failures.
+    - **New components** meet `new-component.md` before they are used.

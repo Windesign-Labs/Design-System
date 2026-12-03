@@ -44,7 +44,12 @@ test("init adds the theme to the CSS file and saves the config", () => {
     const r = run(dir, "init", "--yes");
     assert.equal(r.status, 0, r.stderr);
     assert.match(readFileSync(join(dir, "src/index.css"), "utf8"), /@import "tailwindcss";\n@import "@windesign-ds\/styles\/fonts\.css";\n@import "@windesign-ds\/styles\/tailwind\.css";/);
-    assert.deepEqual(JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")), { path: "src/components/windesign", css: "src/index.css" });
+    const config = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
+    assert.equal(config.path, "src/components/windesign");
+    assert.equal(config.css, "src/index.css");
+    // With --yes nobody answered the intake, so the defaults are marked unconfirmed for the next builder to ask.
+    assert.equal(config.project.confirmed, false);
+    assert.equal(config.project.radius, "smaller");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -84,6 +89,34 @@ test("names resolve by alias and by export, and unknown names suggest others", (
     const miss = run(dir, "add", "context-menuu", "--yes");
     assert.equal(miss.status, 1);
     assert.match(miss.stderr, /Did you mean: .*context-menu/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("init puts the design-team rules in the project and links them from AGENTS.md once", () => {
+  const dir = project();
+  try {
+    writeFileSync(join(dir, "CLAUDE.md"), "# My app\n");
+    assert.equal(run(dir, "init", "--yes").status, 0);
+    assert.equal(run(dir, "init", "--yes").status, 0);
+    for (const f of ["README.md", "intake.md", "team.md", "motion.md", "visual-qa.md", "new-component.md"])
+      assert.ok(existsSync(join(dir, ".windesign/rules", f)), f);
+    const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
+    assert.equal(agents.split("windesign-rules:start").length, 2, "block written once");
+    assert.match(agents, /intake questions/);
+    assert.match(readFileSync(join(dir, "CLAUDE.md"), "utf8"), /^# My app\n\n<!-- windesign-rules:start -->/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("check without a URL explains what it needs", () => {
+  const dir = project();
+  try {
+    const r = run(dir, "check");
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /deployed URL/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -173,6 +173,9 @@ for (const f of allFiles) {
   mkdirSync(dirname(join(out, "files", f)), { recursive: true });
   cpSync(join(srcRoot, f), join(out, "files", f));
 }
+// The design-team rules (intake, motion, visual QA…) travel with the CLI, so
+// `init` can put them in the project for whoever builds there next.
+cpSync(join(srcRoot, "../rules"), join(out, "rules"), { recursive: true });
 writeFileSync(
   join(out, "index.json"),
   `${JSON.stringify({ version: reactPkg.version, styles: { name: "@windesign-ds/styles", version: stylesVersion }, items, exports: exportsIndex }, null, 2)}\n`,

@@ -69,3 +69,14 @@ like the rest of the system, in every theme and brand.
 - For the `motion` library, take easing and springs from `easing` and
   `layoutSpring` in `@windesign-ds/react`, not inline bezier arrays.
 - Respect reduced motion: the components already do.
+- Durations and easings only from the motion tokens (`duration-(--ds-motion-duration-*)`,
+  `ease-standard`, `ease-enter`, `ease-glide`…); never `duration-300` or
+  `ease-[cubic-bezier(…)]`. The full rules are in `get_motion_rules`.
+
+## 7. Ask first, check after
+
+- Before building, call `start_project` and ask the person its intake
+  questions: branding assets, customizations, corner radius (show both
+  options), themes, density.
+- After every deploy, run `npx windesign-ds check <url>` and fix every failure
+  (`get_review_checklist`).
