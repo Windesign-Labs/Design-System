@@ -137,8 +137,8 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
       className={(state) =>
         cx(
           "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-1 pt-1 pb-2.5 whitespace-nowrap",
-          // Hover previews the selection: the underline appears under the hovered tab (Untitled UI).
-          "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent-600 after:opacity-0 after:transition-opacity after:duration-(--ds-motion-duration-fast)",
+          // Hover is a neutral preview: a grey line of the same 2px weight. Only the selected tab is accent.
+          "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-line-hover after:opacity-0 after:transition-opacity after:duration-(--ds-motion-duration-fast)",
           state.isHovered && !state.isSelected && !state.isDisabled && "after:opacity-100",
           "outline-none transition-colors duration-(--ds-motion-duration-base) ease-standard",
           "focus-visible:rounded-control-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
@@ -155,7 +155,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
               isSelected
                 ? "text-body-md-strong text-action-tertiary-fg"
                 : // Same weight as the selected tab, so labels don't shift width on selection.
-                  "text-body-md-strong text-fg-tertiary group-data-[hovered]/tab:text-action-tertiary-fg",
+                  "text-body-md-strong text-fg-tertiary transition-colors duration-(--ds-motion-duration-fast) group-data-[hovered]/tab:text-fg",
             )}
           >
             {Icon && <Icon className="size-4 shrink-0" aria-hidden />}

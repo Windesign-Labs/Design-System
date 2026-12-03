@@ -398,6 +398,15 @@ html[data-brand="glass"],
   padding-inline: 0.875rem;
 }
 
+/* Glass keeps the accent hover preview (the base tab now previews in neutral grey). */
+[data-brand="glass"] .bui-tab::after {
+  background-color: var(--ds-color-accent-600);
+}
+
+[data-brand="glass"] .bui-tab[data-hovered]:not([data-selected]) > span:first-child {
+  color: var(--ds-color-action-tertiary-fg);
+}
+
 [data-brand="glass"] .bui-tabs-indicator {
   inset-block: 0.25rem;
   height: auto;
