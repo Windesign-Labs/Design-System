@@ -716,6 +716,8 @@
   .bui-card-framed {
     --frame-radius: 20px;
     --frame-inset: 4px;
+    /* A squircle reads smaller than a round corner, so it is drawn larger. */
+    --frame-radius-sq: calc(var(--frame-radius) * 2.5);
     border-radius: var(--frame-radius);
   }
   .bui-card-framed .bui-card-panel {
@@ -739,11 +741,11 @@
   }
   @supports (corner-shape: squircle) {
     .bui-card-framed {
-      border-radius: calc(var(--frame-radius) * 2.5);
+      border-radius: var(--frame-radius-sq);
       corner-shape: squircle;
     }
     .bui-card-framed :is(.bui-card-panel, .bui-card-inset) {
-      border-radius: calc(var(--frame-radius) * 2.5 - var(--frame-inset) - 1px);
+      border-radius: calc(var(--frame-radius-sq) - var(--frame-inset) - 1px);
       corner-shape: squircle;
     }
   }
