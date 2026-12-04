@@ -6,9 +6,8 @@ A component is added to the system only when nothing existing does the job
 ## Design
 - [ ] Built on React Aria; states styled with its data attributes.
 - [ ] Colours, radius, spacing, text and shadows from tokens only.
-- [ ] Works in every brand (windesign, moon, glass) and both themes without
-      `dark:` classes or brand checks. Brand differences go in
-      `packages/styles/src/brands/<brand>.css`.
+- [ ] Works in the Smooth design theme in light and dark without `dark:`
+      classes.
 - [ ] Follows the Cawar radius rule and both radius options (no fixed
       `rounded-[…]`).
 

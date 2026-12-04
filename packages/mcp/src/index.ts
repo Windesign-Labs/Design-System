@@ -26,8 +26,8 @@ const server = new McpServer(
     {
         instructions:
             `Windesign is a React design system (@windesign-ds/react ${data.version}, ${data.components.length} components). ` +
-            "Before building anything, call start_project and ask the person its intake questions (branding assets, " +
-            "customizations, corner radius with examples of both options, themes, density); don't build until they answer, " +
+            "Before building anything, call start_project and ask the person its intake questions, starting with whether they want to revamp an existing product or create a new one, then branding assets, " +
+            "customizations, corner radius with examples of both options, themes, density; don't build until they answer, " +
             "and save the answers in windesign.json. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
@@ -168,7 +168,7 @@ server.registerTool(
             [
                 "# Start here",
                 "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
-                "2. Otherwise ask the person the intake questions below, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
+                "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
                 "3. Work through the roles and gates in the team section, in order.",
                 "",
                 loadTeamRule("intake"),

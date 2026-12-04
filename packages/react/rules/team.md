@@ -8,10 +8,11 @@ agent and let the manager hand work between them.
 ## Roles
 
 ### 1. Design manager (owner)
-- Runs the intake ([intake.md](intake.md)) and records the answers in
+- Runs the intake ([intake.md](intake.md)), always opening with "Do you want
+  to revamp an existing product, or create a new one for now?", and records the answers in
   `windesign.json`. Nothing is built before this.
 - Writes a short plan: the pages or screens, the components each one uses,
-  anything missing from the system, and which brand, radius and themes apply.
+  anything missing from the system, and which radius and light or dark modes apply.
 - Shows the person examples when a choice is visual (corner radius, density,
   accent) and lets them pick.
 - Hands work to each role, collects their results, and signs off only when

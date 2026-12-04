@@ -10,7 +10,7 @@ Read them in this order:
 | File | What it decides |
 |---|---|
 | [team.md](team.md) | Who does what: manager, designer, motion designer, content and accessibility reviewer, QA checker. The workflow and its gates. |
-| [intake.md](intake.md) | The questions asked **before every build**: brand assets, customizations, corner radius, themes, density. |
+| [intake.md](intake.md) | The questions asked **before every build**: revamp or new, brand assets, customizations, corner radius, light and dark, density. |
 | [motion.md](motion.md) | How everything moves: tokens, durations, easings, patterns, reduced motion. |
 | [visual-qa.md](visual-qa.md) | The check run **after every deploy**: balance, overflow, hover, radius, motion, themes, phones. |
 | [new-component.md](new-component.md) | The definition of done for a new component, with motion built in. |

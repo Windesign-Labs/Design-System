@@ -261,8 +261,8 @@ async function intake(existing = {}) {
     log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx windesign-ds intake")}.`);
     return {
       confirmed: false,
+      mode: undefined,
       brandAssets: { has: false },
-      brand: "windesign",
       customizations: [],
       radius: "smaller",
       themes: ["light", "dark"],
@@ -271,29 +271,54 @@ async function intake(existing = {}) {
     };
   }
   log(`\n${bold("A few questions before anything is built")} ${dim("(saved in windesign.json; run `intake` to change them)")}\n`);
-  const has = await confirm(`${cyan("1.")} Do you have your own branding assets (logo, brand colour, fonts)?`, prev.brandAssets?.has ?? false);
+  const mode = await choose(`${cyan("1.")} Do you want to revamp an existing product, or create a new one for now?`, [["revamp", "Revamp an existing product"], ["new", "Create a new one"]], prev.mode ?? "revamp");
+  let revamp;
+  if (mode === "revamp") revamp = await revampQuestions(prev.revamp ?? {});
+  const has = await confirm(`${cyan("2.")} Do you have your own branding assets (logo, brand colour, fonts)?`, prev.brandAssets?.has ?? false);
   const brandAssets = { has };
   if (has) {
     brandAssets.logo = await ask("   Logo file path (SVG preferred):", prev.brandAssets?.logo ?? "");
     brandAssets.accent = await ask("   Main brand colour (hex):", prev.brandAssets?.accent ?? "");
     brandAssets.fonts = await ask("   Fonts, if any:", prev.brandAssets?.fonts ?? "");
   }
-  const brand = await choose(`${cyan("2.")} Which brand should it start from?`, [["windesign", "Windesign (Cobalt accent, Inter)"], ["moon", "Moon"], ["glass", "Glass"]], prev.brand ?? "windesign");
   const custom = await ask(`${cyan("3.")} Any customizations? Components or looks to change, comma-separated (enter for none):`, (prev.customizations ?? []).join(", "));
   log(dim("   See both radius options side by side on the components page before choosing: " + own.homepage));
   const radius = await choose(`${cyan("4.")} Which corner radius?`, RADIUS, prev.radius ?? "smaller");
-  const themes = await choose(`${cyan("5.")} Themes?`, [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"]], (prev.themes ?? ["light", "dark"]).join(","));
+  const themes = await choose(`${cyan("5.")} Light and dark?`, [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"]], (prev.themes ?? ["light", "dark"]).join(","));
   const density = await choose(`${cyan("6.")} What kind of product is it?`, [["dense", "A dense work tool (tables, dashboards)"], ["comfortable", "A lighter consumer or marketing page"]], prev.density ?? "dense");
   const deployUrl = await ask(`${cyan("7.")} Where will it be deployed? URL, for the check after each deploy (enter to skip):`, prev.deployUrl ?? "");
   return {
     confirmed: true,
+    mode,
+    ...(revamp ? { revamp } : {}),
     brandAssets,
-    brand,
     customizations: custom ? custom.split(",").map((c) => c.trim()).filter(Boolean) : [],
     radius,
     themes: themes.split(","),
     density,
     ...(deployUrl ? { deployUrl } : {}),
+  };
+}
+
+/** The extra questions for revamping an existing product (rules/intake.md). */
+async function revampQuestions(prev) {
+  const pkg = readJson(join(cwd, "package.json")) ?? {};
+  const deps = installed(pkg);
+  const major = (name) => Number(String(installedVersion(name) ?? deps[name] ?? "").replace(/^[^\d]*/, "").split(".")[0]) || undefined;
+  const react = installedVersion("react") ?? deps.react;
+  const tailwind = installedVersion("tailwindcss") ?? deps.tailwindcss;
+  const upgradeFirst = (major("react") ?? 0) < 19 || (major("tailwindcss") ?? 0) < 4;
+  log(`\n   ${bold("Revamp")}: found React ${react ?? "not installed"} and Tailwind ${tailwind ?? "not installed"}.`);
+  if (upgradeFirst) log(`   ${yellow("!")} Windesign needs React 19 and Tailwind CSS 4, so the upgrade comes first in the plan.`);
+  const order = await ask("   Which pages first? All at once, or one at a time (name the first page):", prev.order ?? "one page at a time");
+  const keep = await ask("   What must not change? e.g. API and data, URLs, sign-in (comma-separated):", (prev.keep ?? []).join(", "));
+  const oldComponents = await choose("   Your own old components:", [["replace", "Replace with system components; add missing ones to the system"], ["keep-some", "Replace most, keep a few as they are"], ["keep", "Keep them for now"]], prev.oldComponents ?? "replace");
+  log(dim("   Tip: take screenshots of every page before changing it, to compare after.\n"));
+  return {
+    stack: { react: react ?? null, tailwindcss: tailwind ?? null, upgradeFirst },
+    order,
+    keep: keep ? keep.split(",").map((k) => k.trim()).filter(Boolean) : [],
+    oldComponents,
   };
 }
 
@@ -307,8 +332,10 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
 
 1. **Ask first.** If \`windesign.json\` has no \`"project"\` answers, or
    \`"confirmed": false\`, ask the person the intake questions
-   (\`.windesign/rules/intake.md\`): branding assets, customizations, corner
-   radius (show both options), themes, density. Save the answers there.
+   (\`.windesign/rules/intake.md\`), starting with "Do you want to revamp an
+   existing product, or create a new one for now?", then branding assets,
+   customizations, corner radius (show both options), light and dark, density. Save
+   the answers there.
 2. **Reuse** components from Windesign; never hand-build a look-alike.
 3. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
 4. **After every deploy** run \`npx windesign-ds check <url>\` and fix every
