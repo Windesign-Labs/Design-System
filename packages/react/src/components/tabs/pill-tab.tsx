@@ -1,6 +1,6 @@
 "use client";
 // The sliding-selection structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useDirection } from "../../foundations/direction";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";

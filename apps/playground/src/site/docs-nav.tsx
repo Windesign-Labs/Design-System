@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { SideNavigation, cx } from "@windesign-ds/react";
 import type { SideNavItem, SideNavSection } from "@windesign-ds/react";
 import type { Group } from "../showcase/catalog";
-import { BRAND_GROUPS, COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
+import { COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
 import type { Route } from "./routes";
 
 /**
@@ -33,7 +33,6 @@ export const DOC_SECTIONS: SideNavSection[] = [
     items: [{ id: "index", label: "All components", href: "#/components" }, ...COMPONENT_GROUPS.map(groupItem)],
   },
   { title: "Patterns", items: PATTERN_GROUPS.map(groupItem) },
-  { title: "Brands", items: BRAND_GROUPS.map(groupItem) },
 ];
 
 /** The sidebar id of the page a route shows. */

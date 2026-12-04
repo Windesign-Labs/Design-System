@@ -1,6 +1,6 @@
 "use client";
 // The provider layouts were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import type { FormEvent, ReactNode } from "react";
 import { useState } from "react";

@@ -1,6 +1,6 @@
 "use client";
 // Sizes, shapes and the track/card split were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import type { ReactNode, Ref } from "react";
 import { Switch as AriaSwitch } from "react-aria-components";

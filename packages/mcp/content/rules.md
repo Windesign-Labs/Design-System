@@ -2,7 +2,7 @@
 
 Rules for code that uses the Windesign design system (`@windesign-ds/react`
 and `@windesign-ds/styles`). Follow them so what you build looks and behaves
-like the rest of the system, in every theme and brand.
+like the rest of the system, in light and dark.
 
 ## 1. Use the components
 
@@ -12,7 +12,7 @@ like the rest of the system, in every theme and brand.
 - Import everything from `@windesign-ds/react`, or from the copied source if
   the project added components with `npx windesign-ds@latest add <name>`.
 - Wrap the app once in `<ThemeProvider defaultTheme="light">`. It applies the
-  theme, brand and accent and remembers them.
+  theme and accent and remembers them.
 
 ## 2. Colours only from the semantic utilities
 
@@ -25,7 +25,7 @@ like the rest of the system, in every theme and brand.
   listed by `get_tokens`.
 - `accent-50` … `accent-950` is the one colour ramp exposed directly, for
   interactive emphasis (checked controls, slider fill, selection). It follows
-  the brand.
+  the accent.
 - Never write hex, `rgb()`, `oklch()` or Tailwind palette classes like
   `bg-blue-500` or `text-gray-600`. The palette is removed; they won't work.
 - For charts, take series colours from `seriesColor(n)` and build cards on
@@ -46,12 +46,12 @@ like the rest of the system, in every theme and brand.
 - Allowed exceptions: `transition-[…]` property lists and `calc()` layout
   limits such as `max-w-[calc(100vw-32px)]`.
 
-## 4. Themes and brands come from tokens
+## 4. Light and dark come from tokens
 
 - Don't write `dark:` classes. Dark mode is `data-theme="dark"` on any
   element; the tokens change and the components follow.
-- Brands (`data-brand="moon"`, `data-brand="glass"`) restyle everything the
-  same way. Components never check the theme or brand.
+- There is one theme, the Smooth design theme, so there is no brand to set.
+  Components never check the theme.
 
 ## 5. Accessibility
 

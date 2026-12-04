@@ -1,8 +1,8 @@
-/* Tailwind v4 bridge for Windesign tokens.
+/* Tailwind v4 bridge for the Smooth design theme tokens.
  *
  * Use from an app stylesheet:
  *   @import "tailwindcss";
- *   @import "@windesign-ds/styles/fonts.css";   (optional: the brands' typefaces)
+ *   @import "@windesign-ds/styles/fonts.css";   (optional: the theme's typefaces)
  *   @import "@windesign-ds/styles/tailwind.css";
  *   @source "<path to>/node_modules/@windesign-ds/react/dist";
  *
@@ -14,9 +14,7 @@
 @import "@windesign-ds/tokens/css";
 @import "./base.css";
 @import "./utilities.css";
-@import "./brands/windesign.css";
-@import "./brands/glass.css";
-@import "./brands/moon.css";
+@import "./theme-smooth.css";
 @import "./shape-cawar.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -320,7 +318,7 @@
   --color-social-dark-pressed: var(--ds-component-social-dark-bg-pressed);
 
   /* Radius scale for component internals (prefer the role names above when one fits) */
-  /* The size names step up with the brand: gently in Windesign, topping out at 10px. */
+  /* The size names step up gently, topping out at 10px. */
   --radius-xs: var(--ds-radius-scale-xs);
   --radius-sm: var(--ds-radius-scale-sm);
   --radius-md: var(--ds-radius-scale-md);

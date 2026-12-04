@@ -1,5 +1,5 @@
 // The item API was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import { Link } from "../../foundations/link";
 import { Children, Fragment, isValidElement } from "react";
 import type { ComponentType, ReactElement, ReactNode, Ref } from "react";

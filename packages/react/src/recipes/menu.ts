@@ -1,5 +1,5 @@
 // The shared-recipe split was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 /**
  * Shared visual recipe for menu surfaces: Select, Dropdown, Menu, ComboBox
@@ -37,7 +37,7 @@ export const MENU_ITEM = [
 
 export const MENU_ITEM_ACTIVE = "bg-surface-hover";
 
-/** The chosen row: the hover fill plus a trailing accent check (Untitled UI); Moon tints it instead. */
+/** The chosen row: the hover fill plus a trailing accent check (Untitled UI). */
 export const MENU_ITEM_CHOSEN = "bui-menu-chosen bg-surface-hover";
 
 /** A group heading inside a menu panel, set like a running head. */

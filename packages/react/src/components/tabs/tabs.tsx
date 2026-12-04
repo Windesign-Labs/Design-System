@@ -1,6 +1,6 @@
 "use client";
 // The sliding-underline measurement was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import { useDirection } from "../../foundations/direction";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";

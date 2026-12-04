@@ -1,5 +1,5 @@
 // The provider set and brand handling were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { cx, sortCx } from "../../utils/cx";
 import { SOCIAL_COLOR_LOGOS } from "./social-color-logos";

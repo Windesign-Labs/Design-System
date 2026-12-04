@@ -1448,7 +1448,7 @@
         "$type": "color",
         "$value": "oklch(16.5% 0.013 260)"
       },
-      "$description": "Windesign neutrals: cool greys tinted towards blue. 950 is the ink in light and the page in dark. Moon and Glass re-point this ramp."
+      "$description": "Windesign neutrals: cool greys tinted towards blue. 950 is the ink in light and the page in dark."
     },
     "terracotta": {
       "50": {
@@ -1494,6 +1494,21 @@
       "950": {
         "$type": "color",
         "$value": "oklch(22% 0.056 34)"
+      }
+    },
+    "base": {
+      "$description": "Plain endpoints: fully transparent, white and black.",
+      "none": {
+        "$type": "color",
+        "$value": "#00000000"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000"
       }
     }
   }

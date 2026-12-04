@@ -1,5 +1,5 @@
 // The pending-range behaviour was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import { useMemo, useRef, useState } from "react";
 import { Button as AriaButton, Dialog, DialogTrigger, Popover, RangeCalendar, useLocale } from "react-aria-components";
 import {

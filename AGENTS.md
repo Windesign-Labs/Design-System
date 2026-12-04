@@ -15,7 +15,7 @@ consumes them.
    Tailwind's default palette is removed on purpose; never write hex, `rgb()`,
    `oklch()` or `bg-blue-500`-style classes. The one ramp exposed directly is
    `accent-50…950`, for interactive emphasis (checked controls, slider fill,
-   selection); it follows the brand when the accent is re-pointed.
+   selection); it follows the accent when it is re-pointed.
    Charts take series colours from `seriesColor(n)` / `SERIES_SWATCH` (the
    `color.chart.*` tokens) in `@windesign-ds/react`, and build cards on `ChartCard`.
 3. **No arbitrary design values.** No `p-[13px]`, `rounded-[7px]`,
@@ -42,12 +42,11 @@ consumes them.
    `npm test -w @windesign-ds/tokens`.
 8. **Register new text, radius, shadow or size names in
    `packages/react/src/utils/cx.ts`** so tailwind-merge doesn't drop them.
-9. **A brand restyles through tokens first.** When a brand needs a part to change
-   shape, which tokens can't do, give the part a `bui-*` class and put the rule
-   in `packages/styles/src/brands/<brand>.css`, scoped to
-   `[data-brand="<brand>"]`. Components never branch on brand. Translucent
-   surfaces use the `glass*` utilities: their tokens resolve to solid values in
-   brands without glass, so those brands render exactly as they did.
+9. **The theme restyles through tokens first.** There is one theme, the Smooth
+   design theme. When a part needs to change shape, which tokens can't do, give
+   the part a `bui-*` class and put the rule in
+   `packages/styles/src/theme-smooth.css`. Components never branch on theme.
+   Floating panels use the `glass-panel` utility, which is a solid surface.
 10. **Build nothing by hand. Reuse first, list before you build.**
     - Before writing any control, look it up in
       `tools/reuse-check/base-components.json` (every base component with a

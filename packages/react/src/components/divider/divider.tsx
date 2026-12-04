@@ -1,5 +1,5 @@
 // The three variants were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cx, sortCx } from "../../utils/cx";
 

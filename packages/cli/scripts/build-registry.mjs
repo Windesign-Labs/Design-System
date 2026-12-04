@@ -114,8 +114,8 @@ const closure = (entryFiles) => {
 const literal = (node) => (node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) ? node.text : undefined);
 const strings = (node) => (node && ts.isArrayLiteralExpression(node) ? node.elements.map(literal).filter(Boolean) : []);
 
-// Entries made through a helper (effect(), the brand files' entry()) get their group from it, not a literal.
-const fileGroup = (file) => (file.startsWith("effects-") ? "Pro" : file.startsWith("liquid-") || file.startsWith("glass-") ? "Glass" : file.startsWith("moon-") ? "Moon" : undefined);
+// Entries made through a helper (effect()) get their group from it, not a literal.
+const fileGroup = (file) => (file.startsWith("effects-") ? "Pro" : undefined);
 
 const entries = [];
 for (const file of readdirSync(showcase).filter((f) => f.endsWith(".tsx"))) {

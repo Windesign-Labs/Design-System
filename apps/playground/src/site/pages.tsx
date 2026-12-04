@@ -36,7 +36,7 @@ import { CATALOG, GROUPS } from "../showcase/catalog";
 import type { CatalogEntry, Group } from "../showcase/catalog";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { sourceUrl } from "./meta";
-import { BRAND_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug } from "./routes";
+import { PATTERN_GROUPS, entriesIn, groupSlug } from "./routes";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Parts                                   */
@@ -76,7 +76,6 @@ function Crumbs({ items }: { items: Crumb[] }) {
 function groupTrail(group: Group): Crumb[] {
   if (group === "Foundations") return [{ label: "Foundations", href: "#/section/foundations" }];
   if (PATTERN_GROUPS.includes(group)) return [{ label: "Patterns" }, { label: group, href: `#/section/${groupSlug(group)}` }];
-  if (BRAND_GROUPS.includes(group)) return [{ label: "Brands" }, { label: group, href: `#/section/${groupSlug(group)}` }];
   return [
     { label: "Components", href: "#/components" },
     { label: group, href: `#/section/${groupSlug(group)}` },
@@ -173,7 +172,7 @@ export function HeroSpecimen() {
         <Input label="Project name" defaultValue="Atlas redesign" />
         <div className="flex flex-col gap-2">
           <span className="text-body-sm-strong text-fg">Plan</span>
-          {/* Full width with even segments, so it lines up with the field above in every brand. */}
+          {/* Full width with even segments, so it lines up with the field above. */}
           <SegmentedControl aria-label="Plan" defaultSelectedKeys={["team"]} className="flex w-full">
             <SegmentedControlItem id="solo" className="flex-1">
               Solo
@@ -216,7 +215,7 @@ const STEPS: { title: string; text: string; file: string; language: string; code
   },
   {
     title: "Wrap the app",
-    text: "ThemeProvider applies the theme, brand and accent, and remembers each choice between visits.",
+    text: "ThemeProvider applies the theme and accent, and remembers each choice between visits.",
     file: "src/main.tsx",
     language: "tsx",
     code: `import { ThemeProvider } from "@windesign-ds/react";
@@ -285,13 +284,13 @@ const PRINCIPLES: { icon: IconComponent; title: string; text: string }[] = [
   },
   {
     icon: RiStackLine,
-    title: "Themes and brands remap tokens",
-    text: "Light, dark and each brand swap token values. Components never branch on theme or brand, so a new look needs no component changes.",
+    title: "Light and dark remap tokens",
+    text: "Light and dark swap token values. Components never branch on theme, so a new look needs no component changes.",
   },
   {
     icon: RiContrast2Line,
     title: "Contrast is tested",
-    text: "Every text and background pairing is listed and checked for contrast in each theme and brand as part of the token tests.",
+    text: "Every text and background pairing is listed and checked for contrast in light and dark as part of the token tests.",
   },
 ];
 
@@ -510,11 +509,11 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
             <h2 id="preview" className="scroll-mt-20 text-title-md-strong text-fg">
               Preview
             </h2>
-            {/* site-preview: frosted in the Glass brand (styles.css); exactly as before in the others. */}
+            {/* site-preview: the live preview frame. */}
             <div className="site-preview overflow-hidden rounded-surface border border-line">
               <div className="flex items-center gap-2 border-b border-line bg-sunken px-4 py-2.5 text-body-sm text-fg-secondary">
                 <RiPaletteLine aria-hidden className="size-4 shrink-0" />
-                Live and interactive. It follows the brand and theme set in the header.
+                Live and interactive. It follows the theme set in the header.
               </div>
               <div className={cx("flex min-h-96 items-center justify-center bg-surface", isTemplate ? "p-0" : "p-6 sm:p-10")}>
                 <Demo />

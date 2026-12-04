@@ -1,5 +1,5 @@
 // The non-modal popover handling was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 import { createContext, useContext, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
 import {

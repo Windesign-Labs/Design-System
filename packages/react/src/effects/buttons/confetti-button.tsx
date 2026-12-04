@@ -9,7 +9,7 @@ import { EFFECT_PALETTE, resolveColor } from "../shared";
  * Confetti for a moment worth celebrating: a finished onboarding, a first sale.
  *
  * `fireConfetti` throws a burst from a point on screen (the centre by default)
- * on a temporary canvas over the page, in the brand's effect colours and accent,
+ * on a temporary canvas over the page, in the theme's effect colours and accent,
  * then cleans up after itself. It does nothing under reduced motion, so pair it
  * with a message rather than letting it carry meaning. `ConfettiButton` fires
  * from its own centre when pressed.

@@ -1,6 +1,6 @@
 "use client";
 // The stacking and auto-dismiss behaviour were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useDirection } from "../../foundations/direction";
 import type {

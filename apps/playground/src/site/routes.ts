@@ -24,11 +24,8 @@ export const groupBySlug = (slug: string) => GROUPS.find((g) => groupSlug(g.name
 /** Larger pieces built from the components. */
 export const PATTERN_GROUPS: Group[] = ["Blocks", "Charts", "Templates"];
 
-/** Components made for one brand's look. */
-export const BRAND_GROUPS: Group[] = ["Moon"];
-
-/** The component chapters: everything that isn't a foundation, a pattern or a brand. */
-export const COMPONENT_GROUPS: Group[] = GROUPS.map((g) => g.name).filter((g) => g !== "Foundations" && !PATTERN_GROUPS.includes(g) && !BRAND_GROUPS.includes(g));
+/** The component chapters: everything that isn't a foundation or a pattern. */
+export const COMPONENT_GROUPS: Group[] = GROUPS.map((g) => g.name).filter((g) => g !== "Foundations" && !PATTERN_GROUPS.includes(g));
 
 /** The group a page belongs to, or "index" for the component contents. */
 export const routeGroup = (route: Route): Group | "index" | null =>
@@ -81,7 +78,7 @@ export function useRoute() {
 
 /**
  * Top navigation: only the three top-level parts. Everything inside them,
- * from Actions to Blocks, Charts and the brand sets, is in the sidebar.
+ * from Actions to Blocks, and Charts, is in the sidebar.
  */
 export const NAV: { label: string; href: string; matches: (route: Route) => boolean; /** Shown in the top bar only from xl, where there is room. */ wide?: boolean }[] = [
   { label: "Foundations", href: "#/section/foundations", matches: (r) => routeGroup(r) === "Foundations" },

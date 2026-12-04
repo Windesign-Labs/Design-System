@@ -62,7 +62,7 @@ const QUOTES = [
   ["“We shipped the redesign in a week.”", "Ada, Northwind"],
   ["“Dark mode was one line.”", "Kwame, Tidal"],
   ["“Our audit came back clean.”", "Lucía, Arbor"],
-  ["“The brand switch sold it.”", "Ravi, Helix"],
+  ["“The dark mode sold it.”", "Ravi, Helix"],
 ];
 
 function QuoteCard({ quote, by }: { quote: string; by: string }) {
@@ -248,15 +248,15 @@ const MEDIA_ENTRIES: CatalogEntry[] = [
 /* ────────────────────────────── Scroll and transitions ────────────────────────────── */
 
 const CHANGES = [
-  ["Moon brand", "A second brand with soft panels, and ten components of its own."],
-  ["Moon gets its own forms", "Pill switches, a straight tab underline and 40px controls, from Moon's own source."],
+  ["Smooth design theme", "One theme with soft squircle corners and framed cards."],
+  ["Motion rules", "Every transition uses the motion tokens, checked by a test."],
   ["Docs redesign", "A sidebar, breadcrumbs, a filter, and an On this page rail on every component."],
   ["Effects", "Seventy animated components, every one on tokens and still under reduced motion."],
 ];
 
 const TOUR = [
   { title: "Tokens first", description: "Every colour, radius, shadow and duration comes from one set of tokens.", visual: <Art seed="tokens first" /> },
-  { title: "Two brands", description: "Windesign and Moon restyle every component without a fork.", visual: <Art seed="two brands" /> },
+  { title: "Light and dark", description: "One theme restyles every component in both modes without a fork.", visual: <Art seed="two brands" /> },
   { title: "Light and dark", description: "Themes remap the same names, so nothing branches on theme.", visual: <Art seed="light and dark" /> },
   { title: "Built to be read", description: "React Aria behaviour, one focus ring, and checked contrast.", visual: <Art seed="built to be read" /> },
 ];
@@ -397,14 +397,14 @@ const SCROLL_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <p className="max-w-xs text-center text-title-md-strong">
         <span className="text-fg">One set of tokens, </span>
-        <span className="text-fg opacity-20">every brand and theme.</span>
+        <span className="text-fg opacity-20">light and dark.</span>
       </p>
     ),
     demo: () => (
       <ScrollBox>
         {(ref) => (
           <div className="flex flex-col gap-4 px-6 py-64">
-            <ScrollTextReveal scrollRef={ref} text="One set of tokens dresses every component, in every brand and both themes, without a single fork." />
+            <ScrollTextReveal scrollRef={ref} text="One set of tokens dresses every component, in light and dark, without a single fork." />
           </div>
         )}
       </ScrollBox>

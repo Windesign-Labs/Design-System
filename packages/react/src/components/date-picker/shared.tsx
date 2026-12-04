@@ -1,5 +1,5 @@
 // The shared date-picker chrome was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import { useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {

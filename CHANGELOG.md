@@ -3,6 +3,22 @@
 All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styles`,
 `@windesign-ds/react`, `@windesign-ds/mcp` and the `windesign-ds` CLI.
 
+## Unreleased
+
+### One theme: the Smooth design theme
+
+- The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon
+  blocks and the 27 Glass blocks, their tests and their docs pages.
+- The Windesign brand is now the only look, called the **Smooth design theme**.
+  Its CSS moved from `styles/src/brands/windesign.css` to
+  `styles/src/theme-smooth.css` and no longer checks `data-brand`.
+- `ThemeProvider` has no brand any more: `brand`, `setBrand`, `Brand`,
+  `BRANDS`, `DEFAULT_BRAND`, `applyBrand`, `defaultBrand`, `brandStorageKey`,
+  `onBrandChange` and `ThemeScope`'s `brand` prop are removed.
+- Tokens build only `light` and `dark` (no `brand-*.css`).
+- The docs site lost its brand switch; the landing page shows light and dark
+  instead.
+
 ## 0.2.0
 
 ### The Windesign brand is now Tonal teal

@@ -4,7 +4,7 @@ import { REPO_URL, VERSION } from "./meta";
 
 const NPM_URL = "https://www.npmjs.com/package/@windesign-ds/react";
 const INSTALL = "npm install @windesign-ds/react @windesign-ds/styles";
-import { BRAND_GROUPS, PATTERN_GROUPS, groupSlug } from "./routes";
+import { PATTERN_GROUPS, groupSlug } from "./routes";
 import { Wordmark } from "./site-header";
 import { SignInGate } from "./gated-code";
 
@@ -36,7 +36,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     ],
   },
   { title: "Patterns", links: PATTERN_GROUPS.map((g) => ({ label: g, href: `#/section/${groupSlug(g)}` })) },
-  { title: "Brands", links: BRAND_GROUPS.map((g) => ({ label: g, href: `#/section/${groupSlug(g)}` })) },
   { title: "Resources", links: RESOURCES },
 ];
 

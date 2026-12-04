@@ -1,7 +1,7 @@
 import { cx } from "../../utils/cx";
 
 /**
- * AuroraBackground: soft pools of the brand's effect colours drifting slowly
+ * AuroraBackground: soft pools of the theme's effect colours drifting slowly
  * behind a hero, like light through fog. It fills its positioned parent; put
  * content in a sibling above it. Decorative only; with reduced motion the pools
  * hold still.

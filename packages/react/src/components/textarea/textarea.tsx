@@ -1,6 +1,6 @@
 "use client";
 // The shell and auto-grow structure were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own (the same ledger field as Input).
+// The look and motion are our own (the same ledger field as Input).
 
 import {
   useContext,

@@ -97,7 +97,7 @@ export function setupGuide(framework: Framework, method: Method): string {
     "```",
     "",
     "TypeScript: set \"lib\" to ES2023 or newer in tsconfig.json (new Vite and Next.js projects already do).",
-    "Dark mode: data-theme=\"dark\" on <html> or any element. Brands: data-brand=\"moon\" or data-brand=\"glass\".",
+    "Dark mode: data-theme=\"dark\" on <html> or any element. Corners: data-shape=\"cawar\" on <html>.",
   ];
 
   return [`# Set up Windesign in a ${framework === "next" ? "Next.js" : "Vite"} app (${method === "package" ? "npm package" : "CLI, copied source"})`, "", ...install, "", ...styles, "", ...provider, "", ...use]

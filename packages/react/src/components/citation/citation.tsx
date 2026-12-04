@@ -1,5 +1,5 @@
 "use client";
-// The look is Windesign's own.
+// The look is our own.
 import { Link as AriaLink } from "react-aria-components";
 import type { LinkProps as AriaLinkProps } from "react-aria-components";
 import type { Ref } from "react";

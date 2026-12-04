@@ -109,7 +109,6 @@ import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-d
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
-import { MOON_ENTRIES } from "./moon-demos";
 import { NINE_ENTRIES } from "./nine-demos";
 import { GoogleSignInDemo } from "../site/google-auth";
 import { EFFECT_UI_ENTRIES } from "./effects-ui-demos";
@@ -191,9 +190,7 @@ export type Group =
   | "Dates"
   | "Blocks"
   | "Charts"
-  | "Templates"
-  | "Moon"
-  | "Glass";
+  | "Templates";
 
 export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Foundations", blurb: "The tokens everything is built on, and how theming works." },
@@ -210,7 +207,6 @@ export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
   { name: "Charts", blurb: "Data cards built on the chart palette." },
   { name: "Templates", blurb: "Whole screens assembled from the blocks and charts." },
-  { name: "Moon", blurb: "Ten complex components from the Moon design system. Switch the brand to Moon to see the whole system restyle." },
 ];
 
 export interface CatalogEntry {
@@ -1621,7 +1617,6 @@ export const CATALOG: CatalogEntry[] = [
   ...DATE_ENTRIES,
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
-  ...MOON_ENTRIES,
   ...PARITY_ENTRIES,
   ...EFFECT_UI_ENTRIES,
   ...EFFECT_MEDIA_ENTRIES,

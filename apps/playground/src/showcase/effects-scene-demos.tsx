@@ -64,7 +64,7 @@ const background = (slug: string, name: string, summary: string, imports: string
   });
 
 const BACKGROUND_ENTRIES: CatalogEntry[] = [
-  background("aurora-background", "Aurora Background", "Soft pools of the brand's effect colours drifting slowly behind a hero.", ["AuroraBackground"], ["Aurora", "Gradient background"], () => <AuroraBackground />, "Light through fog"),
+  background("aurora-background", "Aurora Background", "Soft pools of the theme's effect colours drifting slowly behind a hero.", ["AuroraBackground"], ["Aurora", "Gradient background"], () => <AuroraBackground />, "Light through fog"),
   background("flickering-grid", "Flickering Grid", "A field of tiny squares that blink on and off at random.", ["FlickeringGrid"], ["Dot grid", "Pixel grid"], () => <FlickeringGrid />, "Quiet enough for text"),
   background("retro-grid", "Retro Grid", "A floor of grid lines rolling toward you, out to the horizon.", ["RetroGrid"], ["Synthwave grid", "Perspective grid"], () => <RetroGrid tone="accent" />, "Synthwave, on tokens"),
   background("meteors", "Meteors", "Thin streaks of light falling diagonally across a panel.", ["Meteors"], ["Shooting lines"], () => <Meteors />, "A small flourish"),
@@ -325,7 +325,7 @@ const SPATIAL_ENTRIES: CatalogEntry[] = [
 
 /* ─────────────────────────────────── Physics ─────────────────────────────────── */
 
-const SKILLS = ["React", "Tokens", "Motion", "Aria", "Figma", "Charts", "Brands", "Moon", "Themes", "Tests", "Docs", "Blocks"];
+const SKILLS = ["React", "Tokens", "Motion", "Aria", "Figma", "Charts", "Themes", "Motion", "Squircles", "Tests", "Docs", "Blocks"];
 
 const SKILL_CHIPS = SKILLS.map((s, i) => (
   <Chip key={s} color={(["orange", "lime", "rose", "yellow", "cyan", "blue", "purple"] as const)[i % 7]} className="px-3 py-1.5">
@@ -359,7 +359,7 @@ const PHYSICS_ENTRIES: CatalogEntry[] = [
         <span className="inline-block translate-y-5 -rotate-6">move</span>
       </p>
     ),
-    demo: () => <FallingText className="w-full max-w-lg" text="Tokens make every brand and theme move together, without a single fork." highlight={["brand", "theme", "together"]} />,
+    demo: () => <FallingText className="w-full max-w-lg" text="Tokens make light and dark move together, without a single fork." highlight={["light", "dark", "together"]} />,
   }),
   effect({
     slug: "ballpit",

@@ -222,48 +222,6 @@ export * from "./blocks/composer/composer";
 export * from "./templates/calendar-template";
 export * from "./components/accent-picker/accent-picker";
 
-// Moon: ten complex components, built on tokens so they follow the brand switch.
-export * from "./blocks/moon/app-sidebar";
-export * from "./blocks/moon/auth-flow";
-export * from "./blocks/moon/date-time-range-picker";
-export * from "./blocks/moon/expandable-table";
-export * from "./blocks/moon/leaderboard";
-export * from "./blocks/moon/metric-chart";
-export * from "./blocks/moon/payment-fields";
-export * from "./blocks/moon/search-box";
-export * from "./blocks/moon/snap-sheet";
-export * from "./blocks/moon/tag-combobox";
-
-// Liquid Glass: ten complex components on the glass material. They need a brand
-// with real glass to show it, and fall back to solid surfaces everywhere else.
-export * from "./blocks/glass/control-center";
-export * from "./blocks/glass/glass-dock";
-export * from "./blocks/glass/glass-sheet";
-export * from "./blocks/glass/glass-tab-bar";
-export * from "./blocks/glass/glass-toolbar";
-export * from "./blocks/glass/liquid-glass";
-export * from "./blocks/glass/morph-menu";
-export * from "./blocks/glass/notification-stack";
-export * from "./blocks/glass/now-playing";
-export * from "./blocks/glass/spotlight-search";
-export * from "./blocks/glass/wheel-picker";
-export * from "./blocks/glass/camera-bar";
-export * from "./blocks/glass/frosted-card";
-export * from "./blocks/glass/glass-clock";
-export * from "./blocks/glass/glass-color-wheel";
-export * from "./blocks/glass/glass-dial";
-export * from "./blocks/glass/glass-metric-card";
-export * from "./blocks/glass/glass-sign-in";
-export * from "./blocks/glass/glass-widgets";
-export * from "./blocks/glass/lens-bar";
-export * from "./blocks/glass/liquid-button";
-export * from "./blocks/glass/liquid-light";
-export * from "./blocks/glass/liquid-orb";
-export * from "./blocks/glass/profile-deck";
-export * from "./blocks/glass/prompt-bar";
-export * from "./blocks/glass/swap-box";
-export * from "./blocks/glass/waveform-player";
-
 // Effects: creative and animated components, all on tokens and reduced-motion safe.
 export { EFFECT_PALETTE, useCalmMotion } from "./effects/shared";
 export * from "./effects/text/curved-text";

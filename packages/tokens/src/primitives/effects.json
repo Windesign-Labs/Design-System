@@ -188,5 +188,15 @@
       "$type": "number",
       "$value": "0.98"
     }
+  },
+  "backdrop": {
+    "none": {
+      "$type": "string",
+      "$value": "none"
+    },
+    "refraction-off": {
+      "$type": "string",
+      "$value": "0"
+    }
   }
 }

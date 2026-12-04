@@ -8,7 +8,7 @@ import { useCalmMotion } from "../shared";
 /**
  * VariableFontHover: letters thicken as the pointer nears them and thin out as
  * it leaves, using the variable font's weight axis, so a heading seems to swell
- * under the cursor. Every brand's fonts are variable, so it works in each.
+ * under the cursor. The theme's fonts are variable.
  *
  * Letters are updated straight on the DOM, so following the pointer never
  * re-renders. The heading's text is its accessible name; with reduced motion,

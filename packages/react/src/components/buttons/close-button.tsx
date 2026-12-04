@@ -1,5 +1,5 @@
 // The per-size glyph approach was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import type { ButtonHTMLAttributes, Ref } from "react";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx, sortCx } from "../../utils/cx";

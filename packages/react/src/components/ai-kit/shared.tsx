@@ -1,6 +1,6 @@
 // AI kit: chat and agent-operations blocks. The feature set was studied from
 // DesignMe (MIT, github.com/bydesignme/designme-dev); names, markup and styling
-// are Windesign's own. See THIRD_PARTY_NOTICES.md.
+// are our own. See THIRD_PARTY_NOTICES.md.
 import type { ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import type { ChipColor } from "../badges/chip";

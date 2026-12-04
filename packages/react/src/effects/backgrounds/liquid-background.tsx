@@ -5,7 +5,7 @@ import { cx } from "../../utils/cx";
 import { EFFECT_PALETTE, useCanvasEffect, usePointer } from "../shared";
 
 /**
- * LiquidBackground: blobs of the brand's effect colours swirling slowly into each
+ * LiquidBackground: blobs of the theme's effect colours swirling slowly into each
  * other like ink in water. One of them follows the pointer at a lazy distance,
  * so the colour gathers wherever you look. It fills its positioned parent;
  * decorative, and still with reduced motion.

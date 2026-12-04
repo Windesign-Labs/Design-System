@@ -528,7 +528,7 @@
       "regular": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "The glass material. Solid here; a brand with real glass makes it translucent."
+        "$description": "The glass material. Solid in the Smooth design theme."
       },
       "clear": {
         "$type": "color",
@@ -550,7 +550,7 @@
       },
       "dim": {
         "$type": "color",
-        "$value": "{color.ios.none}",
+        "$value": "{color.base.none}",
         "$description": "Dims a bright backdrop under clear glass."
       },
       "on-clear": {
@@ -564,7 +564,7 @@
       "panel": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "A pane that carries text. Solid here; a brand with real glass makes it translucent."
+        "$description": "A pane that carries text. Solid in the Smooth design theme."
       },
       "solid": {
         "$type": "color",
@@ -630,7 +630,7 @@
       "surface": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "A panel made of glass. Solid here; a brand with real glass makes it translucent."
+        "$description": "A panel made of glass. Solid in the Smooth design theme."
       },
       "wash-sky": {
         "$type": "color",

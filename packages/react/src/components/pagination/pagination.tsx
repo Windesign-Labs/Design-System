@@ -1,6 +1,6 @@
 "use client";
 // The page-window logic was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 

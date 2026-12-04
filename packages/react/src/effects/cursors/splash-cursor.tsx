@@ -7,7 +7,7 @@ import { EFFECT_PALETTE, useCanvasEffect } from "../shared";
 
 /**
  * SplashCursor: the pointer trails ink as it moves through the area, in the
- * brand's effect colours, and a click throws a splash. The ink spreads, softens
+ * theme's effect colours, and a click throws a splash. The ink spreads, softens
  * and fades on its own. It sits behind the content it wraps. Decorative:
  * hidden from assistive tech, mouse only, and off with reduced motion.
  */

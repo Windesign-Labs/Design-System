@@ -4,8 +4,8 @@ Accessible React components for the Windesign design system: form controls,
 overlays, navigation, data display, charts, blocks, full-screen templates and
 animated effects. Behaviour comes from [React Aria](https://react-spectrum.adobe.com/react-aria/),
 so keyboard and screen reader support are built in. Styling comes only from the
-system's tokens, through Tailwind CSS v4, and three brands (Windesign, Moon and
-Glass) each with light and dark themes.
+system's tokens, through Tailwind CSS v4, in one theme (the Smooth design
+theme) with light and dark modes.
 
 Browse every component live: https://galactic-deepskyblue-toad-85.hostingersite.com
 
@@ -52,11 +52,12 @@ export function SaveBar({ onSave }: { onSave: () => void }) {
 Components that need the browser carry `"use client"`, so they work in the
 Next.js App Router.
 
-## Themes and brands
+## Theme
 
-`ThemeProvider` sets `data-theme` (`light` / `dark`), `data-brand` (`moon`,
-`glass`, or none for Windesign) and the accent colour, and remembers each choice.
-Any element can carry `data-theme` or `data-brand` to restyle just its subtree.
+There is one theme, the Smooth design theme. `ThemeProvider` sets `data-theme`
+(`light` / `dark`) and the accent colour, and remembers each choice. Any element
+can carry `data-theme` to restyle just its subtree. Add `data-shape="cawar"`
+for squircle corners, and `data-radius="standard"` for the larger radius.
 
 ## Licence
 

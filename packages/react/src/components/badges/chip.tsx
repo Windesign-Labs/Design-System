@@ -5,7 +5,7 @@ import { cx, sortCx } from "../../utils/cx";
 
 /**
  * Coloured label chip (Untitled UI pill badge): a tinted pill, px 8, with a
- * hairline ring in its own colour in Windesign. Three emphasis
+ * hairline ring in its own colour. Three emphasis
  * levels:
  *
  *   bold    py 2, text-body-md-strong, tabular figures — status and deltas

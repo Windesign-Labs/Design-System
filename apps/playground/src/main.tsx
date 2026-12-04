@@ -7,10 +7,10 @@ import { createRoot } from "react-dom/client";
 import { App } from "./app";
 import { GoogleAuthProvider } from "./site/google-auth";
 
-// The site no longer offers the Glass brand; a visitor who picked it before lands on Windesign.
+// There is one theme now: forget a brand picked before.
 try {
-  if (localStorage.getItem("ds-brand") === "glass") localStorage.removeItem("ds-brand");
-  // Windesign went from teal to blue: a stored teal was the old default, so it follows.
+  localStorage.removeItem("ds-brand");
+  // The accent went from teal to blue: a stored teal was the old default, so it follows.
   if (localStorage.getItem("ds-accent") === "lagoon") localStorage.removeItem("ds-accent");
 } catch {
   // Storage can be unavailable (private mode); nothing was stored then.

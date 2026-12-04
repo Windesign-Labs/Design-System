@@ -1,6 +1,6 @@
 "use client";
 // The booking-panel structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";

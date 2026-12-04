@@ -1,4 +1,3 @@
-import { SITE_BRANDS } from "./meta";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -29,7 +28,7 @@ import {
   useTheme,
 } from "@windesign-ds/react";
 import { CodeBlock, SignInGate } from "./gated-code";
-import type { Brand, IconComponent } from "@windesign-ds/react";
+import type { IconComponent } from "@windesign-ds/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
 import { AccentSection } from "./accent-section";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
@@ -37,7 +36,7 @@ import { HeroSpecimen, NewChip, Page, Principles, QuickStart, SectionHeading } f
 
 /**
  * The home page: an animated hero, a bento of live components, every component
- * name on a marquee, the brand switch as a demo, the effects, the three ways to
+ * name on a marquee, light and dark as a demo, the effects, the three ways to
  * install, then the quick start. Everything on it is the system itself.
  */
 
@@ -136,8 +135,8 @@ const INSTALL = "npx windesign-ds@latest add dynamic-island";
 const HERO_STATS: { value: number; label: string }[] = [
   { value: CATALOG.length, label: "components" },
   { value: effectCount, label: "effects" },
-  { value: SITE_BRANDS.length, label: "brands" },
-  { value: SITE_BRANDS.length * 2, label: "themes" },
+  { value: 1, label: "theme" },
+  { value: 2, label: "modes" },
 ];
 
 /** The hero's numbers. AnimatedNumber counts each up from zero on first render. */
@@ -160,7 +159,7 @@ function Hero() {
   return (
     <section aria-labelledby="hero" className="relative isolate overflow-hidden border-b border-line">
       <LightRays className="-z-10 opacity-70" />
-      {/* A pool of the brand's accent behind the headline, then the rays fade out into the page. */}
+      {/* A pool of the accent behind the headline, then the rays fade out into the page. */}
       <div aria-hidden className="absolute inset-x-0 top-1/4 -z-10 mx-auto h-96 max-w-4xl bg-radial from-accent-500/15 to-transparent to-70% blur-glow" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-linear-to-b from-transparent to-canvas" />
 
@@ -173,19 +172,19 @@ function Hero() {
           )}
         >
           <NewChip />
-          Build with your AI tools: the Windesign MCP server
+          Build with your AI tools: the MCP server
           <RiArrowRightLine aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
         </a>
 
         <h1 id="hero" className="max-w-4xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
           The design system for{" "}
           <span className="block text-accent-600">
-            <RotatingText words={["dashboards", "AI products", "editorial sites", "every brand"]} interval={2600} />
+            <RotatingText words={["dashboards", "AI products", "editorial sites", "SaaS apps"]} interval={2600} />
           </span>
         </h1>
 
         <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
-          {CATALOG.length} accessible React components, charts, templates and effects on one set of tokens. Two brands, light and dark, any accent,
+          {CATALOG.length} accessible React components, charts, templates and effects on one set of tokens. One theme, light and dark, any accent,
           and not one component rewritten to switch.
         </p>
 
@@ -264,7 +263,7 @@ function Bento() {
         <SectionHeading
           id="live"
           title="Everything here is live"
-          description="Not screenshots. Each tile is the real component: click, type, drag. It follows the brand and theme you pick in the header."
+          description="Not screenshots. Each tile is the real component: click, type, drag. It follows the theme you pick in the header."
         />
       </Reveal>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
@@ -341,42 +340,39 @@ function ComponentMarquee() {
   );
 }
 
-/* ── 4. The brand switch, as the demo ────────────────────────────────────── */
+/* ── 4. Light and dark, as the demo ──────────────────────────────────────── */
 
-function BrandShowcase() {
-  const { brand, setBrand } = useTheme();
+function ThemeShowcase() {
+  const { resolvedTheme, setTheme } = useTheme();
   const control = useRef<HTMLDivElement>(null);
-  const current = SITE_BRANDS.find((b) => b.id === brand) ?? SITE_BRANDS[0]!;
   return (
-    <section aria-labelledby="brands" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section aria-labelledby="themes" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <Reveal className="flex flex-col gap-6 lg:col-span-5">
         <SectionHeading
-          id="brands"
-          title="One system. Two brands."
-          description="Windesign's harbour blue and Moon's soft panels. Switch here and watch the whole page change: same components, same code, new tokens."
+          id="themes"
+          title="One theme. Light and dark."
+          description="The Smooth design theme: soft squircle corners, framed cards and Cobalt accents. Switch here and watch the whole page change: same components, same code."
         />
         <div ref={control} className="flex flex-col gap-3">
           <SegmentedControl
-            aria-label="Brand"
-            selectedKeys={[brand]}
+            aria-label="Theme"
+            selectedKeys={[resolvedTheme]}
             onSelectionChange={(keys) => {
-              const next = [...keys][0] as Brand | undefined;
-              if (!next || next === brand) return;
+              const next = [...keys][0] as "light" | "dark" | undefined;
+              if (!next || next === resolvedTheme) return;
               const r = control.current?.getBoundingClientRect();
-              setBrand(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+              setTheme(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
             }}
             className="flex w-full"
           >
-            {SITE_BRANDS.map(({ id, label }) => (
-              <SegmentedControlItem key={id} id={id} className="flex-1">
-                {label}
-              </SegmentedControlItem>
-            ))}
+            <SegmentedControlItem id="light" className="flex-1">
+              Light
+            </SegmentedControlItem>
+            <SegmentedControlItem id="dark" className="flex-1">
+              Dark
+            </SegmentedControlItem>
           </SegmentedControl>
-          <p className="flex items-center gap-2 text-body-sm text-fg-secondary">
-            <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: current.accentColor }} />
-            {current.label}'s accent: {current.accentLabel}. Try dark mode too, from the header.
-          </p>
+          <p className="text-body-sm text-fg-secondary">Any accent works too: pick one on the Foundations page.</p>
         </div>
       </Reveal>
       <Reveal className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:col-span-7" delay={100}>
@@ -401,7 +397,7 @@ function Effects() {
         <SectionHeading
           id="effects"
           title={`${effectCount} effects, same tokens`}
-          description="Animated text, cards, backgrounds, cursors and physics, drawn in each brand's own colours. They pause off screen and hold still for reduced motion."
+          description="Animated text, cards, backgrounds, cursors and physics, drawn in the theme's own colours. They pause off screen and hold still for reduced motion."
           action={
             <LinkButton href="#/section/pro" variant="secondary" trailingIcon={RiSparkling2Line}>
               See them all
@@ -512,7 +508,7 @@ export function HomePage() {
       <Page className="gap-24 py-20 sm:gap-32 sm:py-24">
         <Bento />
         <ComponentMarquee />
-        <BrandShowcase />
+        <ThemeShowcase />
         <Effects />
         <WaysIn />
         <Reveal>

@@ -8,15 +8,15 @@ import { useReducedMotion } from "motion/react";
  * Plumbing for the effects in this folder.
  *
  * Canvas can't read CSS variables, so `resolveColor` turns a token reference into
- * the colour it resolves to *at that element*, in its theme and brand. Effects
- * re-resolve whenever the theme, brand or accent changes (`useThemeVersion`).
+ * the colour it resolves to *at that element*, in its theme. Effects
+ * re-resolve whenever the theme or accent changes (`useThemeVersion`).
  *
  * Every animated effect respects reduced motion: it draws one still frame, or
  * shows its end state, and stops. Loops also pause while off screen or in a
  * hidden tab, so a page full of effects costs nothing it isn't showing.
  */
 
-/** The decorative palette effects draw with (color.effect.1–5, set per brand and theme), then the accent. */
+/** The decorative palette effects draw with (color.effect.1–5, set per theme), then the accent. */
 export const EFFECT_PALETTE = [
   "var(--ds-color-effect-1)",
   "var(--ds-color-effect-2)",
@@ -44,13 +44,13 @@ export function resolveColor(el: Element, color: string): string {
   return value || color;
 }
 
-/** Bumps whenever the theme, brand or accent changes on the root. */
+/** Bumps whenever the theme or accent changes on the root. */
 export function useThemeVersion(): number {
   const [version, setVersion] = useState(0);
   useEffect(() => {
     if (typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(() => setVersion((v) => v + 1));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-brand", "style"] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
     return () => observer.disconnect();
   }, []);
   return version;
@@ -78,7 +78,7 @@ export interface CanvasFrame {
   time: number;
   /** Seconds since the last frame, capped so a backgrounded tab doesn't jump. */
   dt: number;
-  /** `colors`, resolved for the canvas's theme and brand. */
+  /** `colors`, resolved for the canvas's theme. */
   colors: string[];
   /** True on the single still frame drawn for reduced motion. */
   still: boolean;

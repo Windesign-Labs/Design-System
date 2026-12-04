@@ -1,5 +1,5 @@
 // The props API and icon-only typing were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 import type { ComponentType, ReactNode, Ref } from "react";
 import {
   Button as AriaButton,
@@ -22,11 +22,11 @@ import { cx } from "../../utils/cx";
  *   icon-only      square at the control height
  *
  *   primary    solid accent with a soft inner edge; hover deepens the fill
- *              (Untitled UI's skeuomorphic primary, see brands/windesign.css)
+ *              (Untitled UI's skeuomorphic primary, see theme-smooth.css)
  *   danger     solid red, deepening the same way
  *   secondary  white with the field border and an xs shadow; hover fills grey
  *   tertiary   quiet: no fill until hover tints it
- *   ink        always the text colour, in any brand or theme, for an action
+ *   ink        always the text colour, in light or dark, for an action
  *              that belongs with black-and-white selection rather than the accent
  *
  * Only the xs shadow on outlined buttons. A trailing icon (usually an arrow) steps forward on hover.

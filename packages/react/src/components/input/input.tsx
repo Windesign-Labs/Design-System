@@ -1,6 +1,6 @@
 "use client";
 // The TextField / InputBase architecture was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import {
   createContext,
@@ -139,7 +139,7 @@ const inputStyles = sortCx({
   ].join(" "),
 
   // Heights come from the control size tokens, so Input matches Button and the
-  // other fields in every brand (40/36 in Windesign, 40/32 in Moon).
+  // other fields (40/36).
   fieldSize: {
     medium: "min-h-control-md px-2",
     small: "min-h-control-sm px-1.5",

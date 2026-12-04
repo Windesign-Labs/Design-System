@@ -17,7 +17,7 @@ import { cx, focusRingNative } from "@windesign-ds/react";
 interface ColorToken {
   /** Utility name, e.g. "surface" → bg-surface / text-surface / border-surface. */
   name: string;
-  /** The underlying Windesign variable. */
+  /** The underlying token variable. */
   variable: string;
 }
 
@@ -33,7 +33,7 @@ const GROUPS: { title: string; blurb: string; test: (name: string) => boolean }[
   { title: "Borders and focus", blurb: "Use with border-* and outline-*.", test: (n) => /^(line|separator|focus)/.test(n) },
   { title: "Status", blurb: "Success, danger and info: tinted backgrounds, foregrounds, solids and text.", test: (n) => n.startsWith("status-") },
   { title: "Tags", blurb: "Category pills: each pairs a background with its foreground.", test: (n) => n.startsWith("tag-") },
-  { title: "Accent", blurb: "The one ramp exposed directly, for interactive emphasis. Follows the brand.", test: (n) => n.startsWith("accent-") },
+  { title: "Accent", blurb: "The one ramp exposed directly, for interactive emphasis. Follows the theme.", test: (n) => n.startsWith("accent-") },
   { title: "Charts", blurb: "Categorical series 1–9 with hover shades, plus track, cursor and neutral.", test: (n) => n.startsWith("chart-") },
 ];
 

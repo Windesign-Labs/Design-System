@@ -1,33 +1,32 @@
-/* Windesign (the default brand), on Untitled UI's component spec.
-   Scoped so a page or preview set to Moon or Glass never picks these up.
+/* The Smooth design theme, on Untitled UI's component spec.
    Untitled UI is MIT licensed; see THIRD_PARTY_NOTICES.md. */
 
 /* Solid buttons: the hover shade fades in (Untitled UI uses a quick linear
    colour change) instead of wicking up, and the button carries the
    skeuomorphic edge: a hairline inner ring, a 2px darker base and an xs drop. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-button-solid {
   box-shadow:
     inset 0 0 0 1px rgb(10 13 18 / 0.18),
     inset 0 -2px 0 0 rgb(10 13 18 / 0.05),
     0 1px 2px 0 rgb(10 13 18 / 0.05);
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))::before {
+.bui-button-solid::before {
   clip-path: none;
   opacity: 0;
   transition: opacity var(--ds-motion-duration-fast) linear;
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-hovered]:not([data-disabled])::before {
+.bui-button-solid[data-hovered]:not([data-disabled])::before {
   opacity: 1;
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+.bui-button-solid[data-disabled] {
   box-shadow: none;
 }
 
 /* The faint white rim along the top of a solid button. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-solid:not(:where([data-brand="moon"] *, [data-brand="glass"] *)):not([data-disabled])::after {
+.bui-button-solid:not([data-disabled])::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -38,13 +37,13 @@
 }
 
 /* Cards: Untitled UI's container is a 1px secondary border with an xs drop. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-card:not(:where([data-brand="moon"] *, [data-brand="glass"] *)):not(.bg-sunken) {
+.bui-card:not(.bg-sunken) {
   box-shadow: var(--ds-elevation-raised);
 }
 
 /* Tables: a grey header band in sentence case with small medium text, a
    light rule under it, roomier cells and secondary text for data. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-table:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-table {
   & th {
     padding: 0.75rem 1.5rem;
     font-family: var(--ds-font-family-sans);
@@ -103,13 +102,13 @@
 }
 
 /* Pill badges carry a hairline ring in their own colour (Untitled UI's 200 ring). */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-chip:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-chip {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
 }
 
 /* Alerts: one container for every tone (white, secondary border, xs drop);
    the tone lives in the icon only, as in Untitled UI. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-alert:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-alert {
   background-color: var(--ds-color-bg-surface);
   border-color: var(--ds-color-border-default);
   box-shadow: var(--ds-elevation-raised);
@@ -124,21 +123,21 @@
 
 /* Disabled buttons: Untitled UI keeps the button's own colours at half
    opacity rather than swapping to a grey fill. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-button-solid, .bui-button-secondary):not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+:is(.bui-button-solid, .bui-button-secondary)[data-disabled] {
   opacity: 0.5;
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bg-action-primary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+.bg-action-primary[data-disabled] {
   background-image: var(--ds-gradient-action-primary-default);
   color: var(--ds-color-text-on-action);
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bg-action-danger:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+.bg-action-danger[data-disabled] {
   background-image: var(--ds-gradient-action-danger-default);
   color: var(--ds-color-text-on-action);
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-secondary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-disabled] {
+.bui-button-secondary[data-disabled] {
   border-color: var(--ds-color-border-field);
   background-color: var(--ds-color-bg-surface);
   color: var(--ds-color-text-primary);
@@ -146,7 +145,7 @@
 
 /* Toggle buttons: the selected state matches the segmented control, a white
    tile with the field edge and xs shadow; a group is the same grey track. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-toggle-group:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-toggle-group {
   padding: 0.25rem;
   border-color: var(--ds-color-border-default);
   background-color: var(--ds-color-bg-sunken);
@@ -159,12 +158,12 @@
     color: var(--ds-color-text-secondary);
   }
 }
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-toggle:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-selected] {
+.bui-toggle[data-selected] {
   background-color: var(--ds-color-bg-surface);
   color: var(--ds-color-text-primary);
   box-shadow: inset 0 0 0 1px var(--ds-color-border-field), var(--ds-elevation-raised);
 }
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-toggle:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-selected][data-disabled] {
+.bui-toggle[data-selected][data-disabled] {
   opacity: 0.5;
 }
 
@@ -173,7 +172,7 @@
    theme; as in Untitled UI the knob's shadow draws the edge on white.
    Sizes follow Untitled UI: sm 36×20, md 44×24, lg 52×28; the knob sits
    2px inside and travels the track width less its height. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-switch-track:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.bui-switch-track {
   --sw-w: 2.75rem;
   --sw-h: 1.5rem;
   --sw-off: color-mix(in oklch, var(--ds-color-accent-600) 10%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
@@ -200,22 +199,22 @@
   &[data-selected] .bui-switch-knob { translate: calc(var(--sw-w) - var(--sw-h)) 0; }
   &[data-shape="rectangle"] .bui-switch-knob { border-radius: 0.25rem; }
 }
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is([dir="rtl"] .bui-switch-track, .bui-switch-track:dir(rtl))[data-selected]:not(:where([data-brand="moon"] *, [data-brand="glass"] *)) .bui-switch-knob {
+:is([dir="rtl"] .bui-switch-track, .bui-switch-track:dir(rtl))[data-selected] .bui-switch-knob {
   translate: calc(var(--sw-h) - var(--sw-w)) 0;
 }
-:where(:root:not([data-brand]), [data-brand="windesign"]) .group[data-hovered] > .bui-switch-track:not([data-selected]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+.group[data-hovered] > .bui-switch-track:not([data-selected]) {
   background-color: var(--sw-off-hover);
 }
 
 /* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the
    field answers the pointer before it is clicked. Eases in and out. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is([data-rac][class*="ring-line-field"][class*="rounded-control"]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+:is([data-rac][class*="ring-line-field"][class*="rounded-control"]) {
   transition:
     background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
 }
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+:is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]) {
   background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ds-color-accent-600) 45%, var(--ds-color-border-field)), var(--ds-elevation-raised);
 }
@@ -224,10 +223,8 @@
    shades). Danger and warning text and icons move one or two steps brighter
    so a small mark reads clearly, and the dark danger and warning tints use
    the bright 500 hue instead of a muddy 800, so they no longer look
-   blackish. Moon and Glass keep their own values. */
-:root:not([data-brand])[data-theme="light"],
-[data-brand="windesign"][data-theme="light"],
-:is(:root:not([data-brand]), [data-brand="windesign"]) [data-theme="light"]:not([data-brand], [data-brand="moon"] *, [data-brand="glass"] *) {
+   blackish. */
+[data-theme="light"] {
   --ds-color-status-success-text: var(--ds-color-green-700);
   --ds-color-status-warning-fg: var(--ds-color-amber-700);
   --ds-color-status-warning-text: var(--ds-color-amber-700);
@@ -235,9 +232,7 @@
   --ds-color-status-danger-text: var(--ds-color-red-600);
 }
 
-:root:not([data-brand])[data-theme="dark"],
-[data-brand="windesign"][data-theme="dark"],
-:is(:root:not([data-brand]), [data-brand="windesign"]) [data-theme="dark"]:not([data-brand], [data-brand="moon"] *, [data-brand="glass"] *) {
+[data-theme="dark"] {
   --ds-color-status-warning-bg: color-mix(in srgb, var(--ds-color-amber-500) 16%, transparent);
   --ds-color-status-danger-bg: color-mix(in srgb, var(--ds-color-red-500) 18%, transparent);
   --ds-color-status-danger-fg: var(--ds-color-red-400);
@@ -247,11 +242,11 @@
 /* Outlined icon buttons, date-picker triggers and the white social button:
    on hover the edge stays put and the face fills one step, like the
    secondary Button. Inking the edge to full text colour read as too loud. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)) {
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
   transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)):hover:not(:disabled, [data-disabled]) {
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):hover:not(:disabled, [data-disabled]) {
   border-color: var(--ds-color-border-field);
   background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
   color: var(--ds-color-text-primary);
@@ -260,17 +255,17 @@
 /* One hover fill for every outlined control: 5% of the text colour over the
    surface. paper-50 alone vanished on a white panel; this darkens a light
    surface and lightens a dark one by the same small step. */
-:where(:root:not([data-brand]), [data-brand="windesign"]) .bui-button-secondary:not(:where([data-brand="moon"] *, [data-brand="glass"] *))[data-hovered]:not([data-pressed], [data-disabled]) {
+.bui-button-secondary[data-hovered]:not([data-pressed], [data-disabled]) {
   background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
 }
 
-:where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):not(:where([data-brand="moon"] *, [data-brand="glass"] *)):active:not(:disabled, [data-disabled]) {
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):active:not(:disabled, [data-disabled]) {
   border-color: var(--ds-color-border-field);
   background-color: var(--ds-color-bg-surface-pressed);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(:root:not([data-brand]), [data-brand="windesign"]) :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
+  :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
     transition: none;
   }
 }

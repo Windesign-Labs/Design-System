@@ -1,6 +1,6 @@
 "use client";
 // Sizes and the group/dot split were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import type { ReactNode, Ref } from "react";
 import {
