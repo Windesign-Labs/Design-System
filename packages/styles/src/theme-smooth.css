@@ -60,6 +60,12 @@
     white-space: nowrap;
     color: var(--ds-color-text-secondary);
   }
+  /* Prose tables (docs, comparisons): cells wrap and align to the top. */
+  &.bui-table-wrap td {
+    white-space: normal;
+    vertical-align: top;
+    text-wrap: pretty;
+  }
   & :is(th, td):first-child {
     padding-inline-start: 1.5rem;
   }

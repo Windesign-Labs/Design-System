@@ -1,52 +1,67 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   RiArrowRightLine,
   RiArrowRightUpLine,
+  RiBox3Line,
+  RiChatCheckLine,
   RiCodeSSlashLine,
+  RiGithubFill,
+  RiQuestionAnswerLine,
   RiReactjsLine,
+  RiRobot2Line,
+  RiSearchEyeLine,
+  RiShapesLine,
   RiShieldCheckLine,
   RiTailwindCssFill,
-  RiBox3Line,
-  RiRobot2Line,
-  RiSparkling2Line,
   RiTerminalBoxLine,
 } from "@remixicon/react";
 import {
-  AnimatedNumber,
-  BorderBeam,
   Button,
+  Card,
+  CardHeader,
+  CardPanel,
+  Chip,
   CopyButton,
-  LightRays,
   LinkButton,
   Marquee,
-  RotatingText,
+  PillTab,
+  PillTabList,
   SegmentedControl,
   SegmentedControlItem,
   cx,
   focusRingNative,
   useTheme,
 } from "@windesign-ds/react";
-import { CodeBlock, SignInGate } from "./gated-code";
 import type { IconComponent } from "@windesign-ds/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
+import { InPreview } from "../showcase/fit-preview";
 import { AccentSection } from "./accent-section";
+import { AgentTeam } from "./agent-team";
+import { CodeBlock, SignInGate } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
-import { HeroSpecimen, NewChip, Page, Principles, QuickStart, SectionHeading } from "./pages";
+import { REPO_URL, SITE_NAME } from "./meta";
+import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
+import { FREE_COUNT, Faq, PRO_GROUPS, PlanGrid } from "./pricing";
 
 /**
- * The home page: an animated hero, a bento of live components, every component
- * name on a marquee, light and dark as a demo, the effects, the three ways to
- * install, then the quick start. Everything on it is the system itself.
+ * The home page. The hero is a wall of the real components with the headline
+ * in a framed card at its centre; under it, the page walks through what the
+ * library is: components to install, the design team of agents, the agent
+ * kit, templates, charts, the theme, the plans, the ways in and the questions.
+ * Everything on it is the system itself, in the framed card style.
  */
 
 const go = (hash: string) => () => {
   window.location.hash = hash;
 };
 
-/** The Pro group is the four original Pro components plus the effects. */
-const PRO_COMPONENTS = ["command-palette", "toast", "step-wizard", "stat-card"];
-const effectCount = CATALOG.filter((e) => e.group === "Pro" && !PRO_COMPONENTS.includes(e.slug)).length;
+const isPro = (slug: string) => {
+  const entry = findEntry(slug);
+  return entry ? PRO_GROUPS.includes(entry.group) : false;
+};
+
+const HOVER = "transition-[background-color,color,border-color] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none";
 
 /* ── Motion helpers ──────────────────────────────────────────────────────── */
 
@@ -84,45 +99,113 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
   );
 }
 
-/** A live catalogue demo in a tile, with its name linking to its page. */
-function Tile({
-  slug,
-  className,
-  beam = false,
-  demo = false,
-  fixed = false,
-}: {
-  slug: string;
-  className?: string;
-  beam?: boolean;
-  demo?: boolean;
-  /** In a fixed-height card: the demo fits the space above the name bar and clips, never pushing it out. */
-  fixed?: boolean;
-}) {
+/**
+ * A live catalogue demo in a framed card: the name row sits in the shell and
+ * links to the component's page, the demo sits in the inset panel.
+ */
+function Tile({ slug, className, demo = false, tall = false }: { slug: string; className?: string; demo?: boolean; /** A fixed, taller panel that clips: for blocks and charts. */ tall?: boolean }) {
   const entry = findEntry(slug);
   if (!entry) return null;
   const Render = demo ? (entry.demo ?? entry.preview) : entry.preview;
-  const body = (
-    <div className="flex h-full flex-col overflow-hidden rounded-surface border border-line bg-surface">
-      <div className={cx("flex flex-1 items-center justify-center p-5 sm:p-6", fixed ? "min-h-0 overflow-hidden" : "min-h-56")}>
-        <Render />
-      </div>
+  return (
+    <Card variant="framed" className={cx("h-full min-w-0", className)}>
       <a
         href={`#/components/${entry.slug}`}
-        className={cx(
-          "group flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-body-sm-strong text-fg transition-colors hover:bg-surface-hover",
-          focusRingNative,
-        )}
+        className={cx("group flex items-center justify-between gap-3 rounded-item px-3 py-2 text-body-sm-strong text-fg hover:bg-surface/55", HOVER, focusRingNative)}
       >
-        {entry.name}
-        <RiArrowRightUpLine aria-hidden className="size-4 text-icon-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="truncate" title={entry.name}>
+            {entry.name}
+          </span>
+          {isPro(slug) && (
+            <Chip variant="compact" color="blue">
+              Pro
+            </Chip>
+          )}
+        </span>
+        <RiArrowRightUpLine
+          aria-hidden
+          className="size-4 shrink-0 text-icon-secondary transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
       </a>
-    </div>
+      <CardPanel className={cx("flex items-center justify-center overflow-hidden p-5", tall ? "h-80 flex-none" : "min-h-56 flex-1")}>
+        <Render />
+      </CardPanel>
+    </Card>
   );
-  return <div className={cx("min-w-0", className)}>{beam ? <BorderBeam className="h-full rounded-surface">{body}</BorderBeam> : body}</div>;
 }
 
-/* ── 1. Hero ─────────────────────────────────────────────────────────────── */
+/* ── 1. Hero: a wall of components around the headline ───────────────────── */
+
+/** Six columns of real components. The middle ones sit behind the headline card. */
+const WALL: string[][] = [
+  ["stat-card", "switch-card", "line-chart", "avatar-group", "slider"],
+  ["donut-chart", "activity-rings", "segmented-control", "toast", "input-otp"],
+  ["calendar", "button", "tabs", "progress-circle", "meter"],
+  ["agent-thinking", "bar-list", "checkbox-card", "pagination"],
+  ["task-list", "date-picker", "rating", "radial-chart"],
+  ["revenue-chart", "notification", "select", "agent-progress"],
+];
+
+/** Which columns show at each width: two on a phone, up to six on a wide screen. */
+const COLUMN_SHOWN = ["", "", "max-sm:hidden", "max-lg:hidden", "max-xl:hidden", "max-2xl:hidden"];
+
+/**
+ * Draws a preview at a comfortable width, then scales it down to the tile, so
+ * a chart or a composer keeps its real layout however narrow the column is.
+ */
+function ScaledPreview({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const outer = box.current;
+    const inner = content.current;
+    if (!outer || !inner) return;
+    // offsetWidth and offsetHeight ignore the scale, so measuring can't feed back into itself.
+    const measure = () => setScale(Math.min(1, outer.clientWidth / Math.max(1, inner.offsetWidth), outer.clientHeight / Math.max(1, inner.offsetHeight)));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(outer);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="flex size-full items-center justify-center overflow-hidden">
+      <div ref={content} className="flex h-52 w-72 shrink-0 items-center justify-center" style={{ scale }}>
+        <InPreview.Provider value>{children}</InPreview.Provider>
+      </div>
+    </div>
+  );
+}
+
+/** One component in the wall: a small framed card. It's scenery, so it can't be focused or pressed. */
+function WallTile({ slug }: { slug: string }) {
+  const entry = findEntry(slug);
+  if (!entry) return null;
+  return (
+    <Card variant="framed" className="w-full shrink-0">
+      <p className="truncate px-3 py-1.5 text-caption text-fg-secondary">{entry.name}</p>
+      <CardPanel className="flex h-48 flex-none items-center justify-center overflow-hidden p-2">
+        <ScaledPreview>{entry.preview()}</ScaledPreview>
+      </CardPanel>
+    </Card>
+  );
+}
+
+function ComponentWall() {
+  return (
+    <div inert aria-hidden className="absolute inset-0 -z-10 grid grid-cols-2 gap-4 px-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+      {WALL.map((column, i) => (
+        <Marquee key={i} vertical reverse={i % 2 === 1} pauseOnHover={false} gap={4} speed={i % 2 === 0 ? 7 : 9} className={cx("h-full motion-reduce:overflow-hidden", COLUMN_SHOWN[i])}>
+          {column.map((slug) => (
+            <WallTile key={slug} slug={slug} />
+          ))}
+        </Marquee>
+      ))}
+    </div>
+  );
+}
 
 const TECH: { label: string; icon: IconComponent }[] = [
   { label: "React 19", icon: RiReactjsLine },
@@ -130,217 +213,280 @@ const TECH: { label: string; icon: IconComponent }[] = [
   { label: "React Aria", icon: RiShieldCheckLine },
   { label: "TypeScript", icon: RiCodeSSlashLine },
 ];
-const INSTALL = "npx windesign-ds@latest add dynamic-island";
-
-const HERO_STATS: { value: number; label: string }[] = [
-  { value: CATALOG.length, label: "components" },
-  { value: effectCount, label: "effects" },
-  { value: 1, label: "theme" },
-  { value: 2, label: "modes" },
-];
-
-/** The hero's numbers. AnimatedNumber counts each up from zero on first render. */
-function HeroStats() {
-  return (
-    <dl className="grid w-full max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-surface border border-line bg-line sm:grid-cols-4">
-      {HERO_STATS.map(({ value, label }) => (
-        <div key={label} className="flex flex-col items-center gap-0.5 bg-surface px-4 py-3">
-          <dt className="order-2 text-body-sm text-fg-secondary">{label}</dt>
-          <dd className="order-1 text-title-lg-strong text-fg">
-            <AnimatedNumber value={value} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
+const INSTALL = "npx windesign-ds@latest init";
 
 function Hero() {
   return (
-    <section aria-labelledby="hero" className="relative isolate overflow-hidden border-b border-line">
-      <LightRays className="-z-10 opacity-70" />
-      {/* A pool of the accent behind the headline, then the rays fade out into the page. */}
-      <div aria-hidden className="absolute inset-x-0 top-1/4 -z-10 mx-auto h-96 max-w-4xl bg-radial from-accent-500/15 to-transparent to-70% blur-glow" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-linear-to-b from-transparent to-canvas" />
+    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden border-b border-line py-16 sm:min-h-192">
+      <ComponentWall />
+      {/* The wall fades out towards the centre so the headline card reads, and into the page at the bottom. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-radial from-canvas from-15% via-canvas/60 via-40% to-transparent to-70% max-sm:bg-canvas/70 max-sm:bg-none" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-b from-transparent to-canvas" />
 
-      <Page className="items-center gap-8 py-20 text-center sm:py-28 lg:py-32">
-        <a
-          href="#/ai"
-          className={cx(
-            "group flex items-center gap-2 rounded-full border border-line bg-surface py-1 ps-1 pe-3 text-body-sm text-fg-secondary shadow-raised transition-colors hover:border-line-control hover:text-fg",
-            focusRingNative,
-          )}
-        >
-          <NewChip />
-          Build with your AI tools: the MCP server
-          <RiArrowRightLine aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
-        </a>
-
-        <h1 id="hero" className="max-w-4xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
-          The design system for{" "}
-          <span className="block text-accent-600">
-            <RotatingText words={["dashboards", "AI products", "editorial sites", "SaaS apps"]} interval={2600} />
-          </span>
-        </h1>
-
-        <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
-          {CATALOG.length} accessible React components, charts, templates and effects on one set of tokens. One theme, light and dark, any accent,
-          and not one component rewritten to switch.
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button size="md" trailingIcon={RiArrowRightLine} onPress={() => document.getElementById("ways-in")?.scrollIntoView({ behavior: "smooth" })}>
-            Get started
-          </Button>
-          <Button size="md" variant="secondary" onPress={go("#/components")}>
-            Browse components
-          </Button>
-        </div>
-
-        <SignInGate compact className="max-w-full">
-          <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5 shadow-raised">
-            <RiTerminalBoxLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
-            <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
-            <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
-          </div>
-        </SignInGate>
-
-        <HeroStats />
-
-        <ul aria-label="Built with" className="flex flex-wrap items-center justify-center gap-2">
-          <li className="text-body-sm text-fg-tertiary">Built with</li>
-          {TECH.map(({ label, icon: Icon }) => (
-            <li key={label} className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 ps-2 pe-3 text-body-sm text-fg-secondary">
-              <Icon aria-hidden className="size-4 text-icon-secondary" />
-              {label}
-            </li>
-          ))}
-        </ul>
+      <Page className="items-center">
+        <Card variant="framed" className="w-full max-w-3xl shadow-overlay">
+          <a href="#/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
+            <NewChip />
+            <span className="truncate">A design team of agents builds with you</span>
+            <RiArrowRightLine aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
+          </a>
+          <CardPanel className="flex flex-col items-center gap-6 px-5 py-10 text-center sm:px-10 sm:py-14">
+            <h1 id="hero" className="max-w-2xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
+              The <span className="whitespace-nowrap">all-in-one</span> <span className="text-accent-600">agentic</span> UI library
+            </h1>
+            <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">
+              {CATALOG.length} React components, charts, templates and agent blocks in one smooth theme. Your AI tool asks before it builds, uses the real
+              components, and checks the result after every deploy.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+                Start for free
+              </Button>
+              <Button size="md" variant="secondary" onPress={go("#/components")}>
+                Browse components
+              </Button>
+            </div>
+            <SignInGate compact className="max-w-full">
+              <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5">
+                <RiTerminalBoxLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
+                <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
+              </div>
+            </SignInGate>
+          </CardPanel>
+          <ul aria-label="Built with" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-3 py-2.5">
+            {TECH.map(({ label, icon: Icon }) => (
+              <li key={label} className="flex items-center gap-1.5 text-caption text-fg-secondary">
+                <Icon aria-hidden className="size-3.5 text-icon-secondary" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </Card>
       </Page>
     </section>
   );
 }
 
-/* ── 1b. Ticker of big live components ───────────────────────────────────── */
+/* ── 2. Install and browse ───────────────────────────────────────────────── */
 
-// Different from the bento's, so the page shows more of the system.
-const TICKER = [
-  "orders-chart",
-  "calendar",
-  "composer",
-  "notification-center",
-  "activity-rings",
-  "agent-thinking",
-  "task-list",
-  "contributions",
-  "line-chart",
-  "date-range-picker",
-];
-
-/**
- * Under the hero: large cards, each a working component, drifting past. It
- * pauses while hovered or focused, so anything in it can be used, and holds
- * still (scrollable by hand) for reduced motion.
- */
-function ComponentTicker() {
-  return (
-    <section aria-label="Live components" className="border-b border-line bg-sunken py-8 sm:py-10">
-      <Marquee pauseOnHover fade gap={5} speed={4}>
-        {TICKER.map((slug) => (
-          <Tile key={slug} slug={slug} fixed className="h-80 w-80 shrink-0 sm:w-96" />
-        ))}
-      </Marquee>
-    </section>
-  );
-}
-
-/* ── 2. Live bento ───────────────────────────────────────────────────────── */
-
-function Bento() {
+function Components() {
   return (
     <section aria-labelledby="live" className="flex flex-col gap-10">
       <Reveal>
         <SectionHeading
           id="live"
-          title="Everything here is live"
-          description="Not screenshots. Each tile is the real component: click, type, drag. It follows the theme you pick in the header."
+          title="Install live, working components"
+          description={`Not screenshots. Each card is the real component: click, type, drag. ${FREE_COUNT} of them are free.`}
+          action={
+            <LinkButton href="#/components" variant="secondary" trailingIcon={RiArrowRightLine}>
+              Browse all components
+            </LinkButton>
+          }
         />
       </Reveal>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
-        <Reveal className="md:col-span-3 lg:col-span-5">
-          <Tile slug="stat-card" className="h-full" />
+      <Reveal>
+        <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, "add button select date-picker")} />
+      </Reveal>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12">
+        <Reveal className="md:col-span-3 lg:col-span-7">
+          <Tile slug="meeting-scheduler" />
         </Reveal>
-        <Reveal className="md:col-span-3 lg:col-span-7" delay={80}>
-          <Tile slug="dynamic-island" className="h-full" beam />
+        <Reveal className="md:col-span-3 lg:col-span-5" delay={80}>
+          <Tile slug="stat-card" />
         </Reveal>
         <Reveal className="md:col-span-6 lg:col-span-8">
-          <Tile slug="revenue-chart" className="h-full" />
+          <Tile slug="data-table" />
         </Reveal>
         <Reveal className="md:col-span-3 lg:col-span-4" delay={80}>
-          <Tile slug="range-calendar" className="h-full" />
+          <Tile slug="range-calendar" />
         </Reveal>
         <Reveal className="md:col-span-3 lg:col-span-4">
-          <Tile slug="toast" className="h-full" />
+          <Tile slug="color-picker" />
         </Reveal>
         <Reveal className="md:col-span-3 lg:col-span-4" delay={80}>
-          <Tile slug="command-palette" className="h-full" />
+          <Tile slug="command-palette" />
         </Reveal>
         <Reveal className="md:col-span-3 lg:col-span-4" delay={160}>
-          <Tile slug="agent-progress" className="h-full" />
+          <Tile slug="file-upload" />
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* ── 3. Marquee of every component ───────────────────────────────────────── */
+/* ── 3. The design team of agents ────────────────────────────────────────── */
 
-function NameChip({ slug, name }: { slug: string; name: string }) {
-  return (
-    <a
-      href={`#/components/${slug}`}
-      className={cx(
-        "flex shrink-0 items-center rounded-full border border-line bg-surface px-4 py-2 text-body-md whitespace-nowrap text-fg-secondary transition-colors hover:border-line-control hover:text-fg",
-        focusRingNative,
-      )}
-    >
-      {name}
-    </a>
-  );
-}
+const TEAM_POINTS: { icon: IconComponent; title: string; text: string }[] = [
+  {
+    icon: RiQuestionAnswerLine,
+    title: "It asks first",
+    text: "Revamp or new? Your branding? Which corner radius? The design manager asks, shows examples, and saves your answers before anything is built.",
+  },
+  {
+    icon: RiShapesLine,
+    title: "It builds from the system",
+    text: "The product designer uses the real components only. A test fails the build on hand-made look-alikes and on motion that skips the tokens.",
+  },
+  {
+    icon: RiSearchEyeLine,
+    title: "It checks after every deploy",
+    text: "The QA checker opens the live site in light and dark, on desktop and phone, and tests overflow, hover, balance and contrast. Zero failures to ship.",
+  },
+];
 
-function ComponentMarquee() {
-  const half = Math.ceil(CATALOG.length / 2);
-  const rows = [CATALOG.slice(0, half), CATALOG.slice(half)];
+function Team() {
   return (
-    <section aria-labelledby="everything" className="flex flex-col gap-8">
+    <section aria-labelledby="team" className="flex flex-col gap-10">
       <Reveal>
         <SectionHeading
-          id="everything"
-          title={`${CATALOG.length} pieces, one language`}
-          description="Forms, overlays, navigation, data, charts, agent blocks, templates and effects. Hover a row to stop it; every name opens its page."
+          id="team"
+          title="A design team of agents, in your AI tool"
+          description="Rules and an MCP server that make Claude Code, Cursor or VS Code work like a small design team: a manager, a product designer, a motion designer, a reviewer and a QA checker, in order."
           action={
-            <LinkButton href="#/components" variant="secondary" trailingIcon={RiArrowRightLine}>
-              All components
+            <LinkButton href="#/docs/design-team" variant="secondary" trailingIcon={RiArrowRightLine}>
+              How the team works
             </LinkButton>
           }
         />
       </Reveal>
-      <div className="flex flex-col gap-3">
-        {rows.map((row, i) => (
-          // About 130 names a row: a long pass, so they drift rather than race.
-          <Marquee key={i} reverse={i === 1} pauseOnHover fade gap={3} speed={i === 0 ? 7 : 6}>
-            {row.map((entry) => (
-              <NameChip key={entry.slug} slug={entry.slug} name={entry.name} />
-            ))}
-          </Marquee>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {TEAM_POINTS.map(({ icon: Icon, title, text }, i) => (
+          <Reveal key={title} delay={i * 80}>
+            <div className="flex h-full flex-col gap-3 rounded-surface border border-line bg-surface p-5">
+              <span aria-hidden className="flex size-9 items-center justify-center rounded-control-md bg-muted text-icon">
+                <Icon className="size-4.5" />
+              </span>
+              <h3 className="text-body-md-strong text-fg">{title}</h3>
+              <p className="text-body-sm text-pretty text-fg-secondary">{text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="min-w-0">
+        <AgentTeam />
+      </Reveal>
+    </section>
+  );
+}
+
+/* ── 4. The agent kit ────────────────────────────────────────────────────── */
+
+const AGENT_KIT = ["composer", "task-list", "agent-progress", "questionnaire"];
+
+function AgentKit() {
+  return (
+    <section aria-labelledby="agent-kit" className="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="agent-kit"
+          title="Build your agent interface in an afternoon"
+          description="The parts every agent product needs: a composer, thinking and progress, task lists, web search and questions back to the person."
+          action={
+            <LinkButton href="#/section/blocks" variant="secondary" trailingIcon={RiArrowRightLine}>
+              See all blocks
+            </LinkButton>
+          }
+        />
+      </Reveal>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {AGENT_KIT.map((slug, i) => (
+          <Reveal key={slug} delay={(i % 2) * 80}>
+            <Tile slug={slug} tall />
+          </Reveal>
         ))}
       </div>
     </section>
   );
 }
 
-/* ── 4. Light and dark, as the demo ──────────────────────────────────────── */
+/* ── 5. Templates ────────────────────────────────────────────────────────── */
+
+const TEMPLATES = ["ai-chat", "multi-agent-chat", "home-dashboard", "finance-dashboard", "project-board", "calendar-template"];
+
+function Templates() {
+  const [slug, setSlug] = useState(TEMPLATES[0]!);
+  const entry = findEntry(slug);
+  return (
+    <section aria-labelledby="templates" className="flex flex-col gap-8">
+      <Reveal>
+        <SectionHeading
+          id="templates"
+          title="Whole screens, ready to ship"
+          description="Templates are full pages built from the blocks and charts. They fit whatever space they are given, from a phone to a wide monitor."
+          action={
+            <LinkButton href="#/section/templates" variant="secondary" trailingIcon={RiArrowRightLine}>
+              Browse all templates
+            </LinkButton>
+          }
+        />
+      </Reveal>
+      <Reveal className="flex flex-col gap-4">
+        {/* Six names don't fit a phone: the row scrolls sideways there. */}
+        <div className="scrollbar-thin -mx-1 overflow-x-auto px-1 py-1">
+          <PillTabList aria-label="Template">
+            {TEMPLATES.map((id) => (
+              <PillTab key={id} isSelected={slug === id} onSelect={() => setSlug(id)}>
+                {findEntry(id)?.name ?? id}
+              </PillTab>
+            ))}
+          </PillTabList>
+        </div>
+        {entry && (
+          <Card variant="framed">
+            <CardHeader
+              title={entry.name}
+              description={entry.summary}
+              action={
+                <Chip variant="compact" color="blue">
+                  Included with Pro
+                </Chip>
+              }
+            />
+            <CardPanel className="h-128 flex-none overflow-hidden sm:h-160">
+              {/* Keyed, so the new template fades in rather than swapping in place. */}
+              <div key={slug} className="size-full animate-reveal">
+                {(entry.demo ?? entry.preview)()}
+              </div>
+            </CardPanel>
+          </Card>
+        )}
+      </Reveal>
+    </section>
+  );
+}
+
+/* ── 6. Charts ───────────────────────────────────────────────────────────── */
+
+const CHARTS = ["revenue-chart", "funnel-chart", "heatmap-chart", "sankey-chart"];
+
+function Charts() {
+  return (
+    <section aria-labelledby="charts" className="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="charts"
+          title="Charts on one shell and one palette"
+          description="Chart cards with tooltips, legends and a written description of the data, in colours that hold up in light and dark."
+          action={
+            <LinkButton href="#/section/charts" variant="secondary" trailingIcon={RiArrowRightLine}>
+              Browse all charts
+            </LinkButton>
+          }
+        />
+      </Reveal>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {CHARTS.map((slug, i) => (
+          <Reveal key={slug} delay={(i % 2) * 80}>
+            <Tile slug={slug} tall />
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── 7. One theme ────────────────────────────────────────────────────────── */
 
 function ThemeShowcase() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -350,8 +496,8 @@ function ThemeShowcase() {
       <Reveal className="flex flex-col gap-6 lg:col-span-5">
         <SectionHeading
           id="themes"
-          title="One theme. Light and dark."
-          description="The Smooth design theme: soft squircle corners, framed cards and Cobalt accents. Switch here and watch the whole page change: same components, same code."
+          title="One smooth theme. Light and dark."
+          description="Squircle corners that follow the height of each control, framed cards and a Cobalt accent. Switch here and watch the whole page change: same components, same code."
         />
         <div ref={control} className="flex flex-col gap-3">
           <SegmentedControl
@@ -372,13 +518,15 @@ function ThemeShowcase() {
               Dark
             </SegmentedControlItem>
           </SegmentedControl>
-          <p className="text-body-sm text-fg-secondary">Any accent works too: pick one on the Foundations page.</p>
+          <LinkButton href="#/docs/theming" variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="self-start">
+            Corner radius, accent and tokens
+          </LinkButton>
         </div>
       </Reveal>
-      <Reveal className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:col-span-7" delay={100}>
+      <Reveal className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:col-span-7" delay={100}>
         <HeroSpecimen />
-        <div className="flex flex-col gap-5">
-          <Tile slug="stat-card" />
+        <div className="flex flex-col gap-4">
+          <Tile slug="switch-card" />
           <Tile slug="slide-to-confirm" />
         </div>
       </Reveal>
@@ -386,50 +534,46 @@ function ThemeShowcase() {
   );
 }
 
-/* ── 5. Effects ──────────────────────────────────────────────────────────── */
+/* ── 8. Pricing ──────────────────────────────────────────────────────────── */
 
-const EFFECTS = ["split-flap", "scramble-text", "magnetic", "orbiting-circles", "click-spark", "tilt-card"];
-
-function Effects() {
+function Pricing() {
   return (
-    <section aria-labelledby="effects" className="flex flex-col gap-10">
+    <section aria-labelledby="pricing" className="flex flex-col gap-10">
       <Reveal>
         <SectionHeading
-          id="effects"
-          title={`${effectCount} effects, same tokens`}
-          description="Animated text, cards, backgrounds, cursors and physics, drawn in the theme's own colours. They pause off screen and hold still for reduced motion."
+          id="pricing"
+          title="Buy once. Build forever."
+          description="Free to start, and the base library stays free. Pro is a one-time payment: no subscription and nothing that renews by itself."
           action={
-            <LinkButton href="#/section/pro" variant="secondary" trailingIcon={RiSparkling2Line}>
-              See them all
+            <LinkButton href="#/pricing" variant="secondary" trailingIcon={RiArrowRightLine}>
+              Compare plans
             </LinkButton>
           }
         />
       </Reveal>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {EFFECTS.map((slug, i) => (
-          <Reveal key={slug} delay={(i % 3) * 80}>
-            <Tile slug={slug} />
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <PlanGrid />
+      </Reveal>
     </section>
   );
 }
 
-/* ── 6. Three ways in ────────────────────────────────────────────────────── */
+/* ── 9. Three ways in ────────────────────────────────────────────────────── */
 
-const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode; link?: { label: string; href: string } }[] = [
+const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode; link: { label: string; href: string } }[] = [
   {
     title: "Install the package",
     icon: RiBox3Line,
     text: "Keep the components in node_modules and update them with a version bump.",
     body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />,
+    link: { label: "Installation", href: "#/docs/installation" },
   },
   {
     title: "Copy the source",
     icon: RiTerminalBoxLine,
     text: "Add one component, with the files it uses, as code you own and change.",
     body: <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, "add context-menu")} />,
+    link: { label: "CLI", href: "#/docs/cli" },
   },
   {
     title: "Hand it to your AI",
@@ -444,26 +588,26 @@ function WaysIn() {
   return (
     <section aria-labelledby="ways-in" className="flex flex-col gap-10">
       <Reveal>
-        <SectionHeading id="ways-in" title="Three ways in" description="Pick the one that fits the project. They're the same components and tokens underneath." />
+        <SectionHeading id="ways-in" title="Three ways in" description="Pick the one that fits the project. They are the same components and tokens underneath." />
       </Reveal>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {WAYS.map(({ title, icon: Icon, text, body, link }, i) => (
           <Reveal key={title} delay={i * 80}>
-            <div className="flex h-full flex-col gap-4 rounded-surface border border-line bg-surface p-6">
-              <span aria-hidden className="flex size-10 items-center justify-center rounded-control-md bg-muted text-icon">
-                <Icon className="size-5" />
-              </span>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-title-sm-strong text-fg">{title}</h3>
-                <p className="text-body-md text-fg-secondary">{text}</p>
+            <Card variant="framed" className="h-full">
+              <div className="flex items-center gap-3 px-3 py-2.5">
+                <span aria-hidden className="flex size-8 items-center justify-center rounded-control-sm bg-surface text-icon">
+                  <Icon className="size-4" />
+                </span>
+                <h3 className="text-body-md-strong text-fg">{title}</h3>
               </div>
-              <div className="mt-auto min-w-0">{body}</div>
-              {link && (
+              <CardPanel className="flex flex-1 flex-col gap-4 p-4">
+                <p className="text-body-sm text-pretty text-fg-secondary">{text}</p>
+                <div className="mt-auto min-w-0">{body}</div>
                 <LinkButton href={link.href} variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="self-start">
                   {link.label}
                 </LinkButton>
-              )}
-            </div>
+              </CardPanel>
+            </Card>
           </Reveal>
         ))}
       </div>
@@ -471,30 +615,88 @@ function WaysIn() {
   );
 }
 
-/* ── 7. Closing call to action ───────────────────────────────────────────── */
+/* ── 10. The free tier ───────────────────────────────────────────────────── */
+
+const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "CLI, MCP server and the design-team rules", "MIT licence, commercial use"];
+
+function FreeTier() {
+  return (
+    <Reveal>
+      <Card variant="framed" as="section" aria-labelledby="free">
+        <CardPanel className="grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            <h2 id="free" className="text-display-sm tracking-tight text-balance text-fg">
+              The free tier is real, and it is open source
+            </h2>
+            <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">
+              No account, no card and no key. Install it, read the source, change it and ship it in a commercial product.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+                Install for free
+              </Button>
+              <LinkButton href={REPO_URL} target="_blank" rel="noreferrer" variant="secondary" leadingIcon={RiGithubFill}>
+                Source on GitHub
+              </LinkButton>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-3 lg:col-span-5">
+            {FREE_POINTS.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-body-md text-fg">
+                <RiChatCheckLine aria-hidden className="mt-0.5 size-4.5 shrink-0 text-accent-600" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </CardPanel>
+      </Card>
+    </Reveal>
+  );
+}
+
+/* ── 11. Questions ───────────────────────────────────────────────────────── */
+
+function Questions() {
+  return (
+    <section aria-labelledby="faq" className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <Reveal className="flex flex-col items-start gap-4 lg:col-span-4">
+        <h2 id="faq" className="text-display-sm tracking-tight text-fg">
+          Questions
+        </h2>
+        <p className="text-body-lg text-pretty text-fg-secondary">The short answers. The docs have the long ones.</p>
+        <LinkButton href="#/docs/faq" variant="secondary" trailingIcon={RiArrowRightLine}>
+          All questions
+        </LinkButton>
+      </Reveal>
+      <Reveal className="min-w-0 lg:col-span-8" delay={80}>
+        <Faq limit={6} />
+      </Reveal>
+    </section>
+  );
+}
+
+/* ── 12. Closing call to action ──────────────────────────────────────────── */
 
 function Closing() {
   return (
-    <section aria-labelledby="closing" className="relative isolate overflow-hidden border-t border-line">
-      <LightRays className="-z-10 opacity-50" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-linear-to-t from-transparent to-canvas" />
-      <Page className="items-center gap-6 py-24 text-center sm:py-32">
-        <Reveal className="flex flex-col items-center gap-6">
+    <Reveal>
+      <Card variant="framed" as="section" aria-labelledby="closing">
+        <CardPanel className="flex flex-col items-center gap-6 px-6 py-16 text-center sm:py-20">
           <h2 id="closing" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg">
-            Start with one component. Keep the whole system.
+            Start building agentic interfaces with {SITE_NAME}
           </h2>
-          <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Free and MIT licensed, with the source on GitHub.</p>
+          <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole system, and the team that checks it.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/components")}>
-              Browse components
+            <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+              Start for free
             </Button>
-            <Button size="md" variant="secondary" onPress={go("#/ai")}>
-              Use with AI
+            <Button size="md" variant="secondary" onPress={go("#/pricing")}>
+              See the plans
             </Button>
           </div>
-        </Reveal>
-      </Page>
-    </section>
+        </CardPanel>
+      </Card>
+    </Reveal>
   );
 }
 
@@ -504,24 +706,22 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       <Hero />
-      <ComponentTicker />
       <Page className="gap-24 py-20 sm:gap-32 sm:py-24">
-        <Bento />
-        <ComponentMarquee />
+        <Components />
+        <Team />
+        <AgentKit />
+        <Templates />
+        <Charts />
         <ThemeShowcase />
-        <Effects />
-        <WaysIn />
-        <Reveal>
-          <QuickStart />
-        </Reveal>
-        <Reveal>
-          <Principles />
-        </Reveal>
         <Reveal>
           <AccentSection />
         </Reveal>
+        <Pricing />
+        <WaysIn />
+        <FreeTier />
+        <Questions />
+        <Closing />
       </Page>
-      <Closing />
     </div>
   );
 }

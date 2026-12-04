@@ -3,6 +3,8 @@ import { GROUPS } from "./showcase/catalog";
 import type { Group } from "./showcase/catalog";
 import { DocsSidebar } from "./site/docs-nav";
 import { AiPage } from "./site/ai-page";
+import { DocsPage } from "./site/docs";
+import { PricingPage } from "./site/pricing";
 import { HomePage } from "./site/landing";
 import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pages";
 import { COMPONENT_GROUPS, isDocsRoute, useRoute } from "./site/routes";
@@ -36,6 +38,8 @@ export function App() {
     page = <ContentsPage key={route.group} groups={[route.group]} crumbs={sectionCrumbs(route.group)} title={route.group} lead={lead} />;
   } else if (route.kind === "detail") page = <DetailPage key={route.entry.slug} entry={route.entry} />;
   else if (route.kind === "ai") page = <AiPage />;
+  else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;
+  else if (route.kind === "pricing") page = <PricingPage />;
   else page = <MissingPage path={route.path} />;
 
   return (

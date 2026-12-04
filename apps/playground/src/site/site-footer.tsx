@@ -1,6 +1,6 @@
 import { RiArrowUpLine, RiGithubFill, RiNpmjsFill } from "@remixicon/react";
 import { Button, CopyButton, IconLinkButton, Link } from "@windesign-ds/react";
-import { REPO_URL, VERSION } from "./meta";
+import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
 const NPM_URL = "https://www.npmjs.com/package/@windesign-ds/react";
 const INSTALL = "npm install @windesign-ds/react @windesign-ds/styles";
@@ -11,32 +11,49 @@ import { SignInGate } from "./gated-code";
 type FooterLink = { label: string; href: string; external?: boolean };
 
 const RESOURCES: FooterLink[] = [
+  { label: "Getting started", href: "#/docs" },
+  { label: "Installation", href: "#/docs/installation" },
+  { label: "CLI", href: "#/docs/cli" },
+  { label: "MCP server", href: "#/docs/mcp" },
   { label: "Use with AI", href: "#/ai" },
-  { label: "Source on GitHub", href: REPO_URL, external: true },
-  { label: "Rules for AI agents", href: `${REPO_URL}/blob/main/AGENTS.md`, external: true },
+  { label: "Theming", href: "#/docs/theming" },
 ];
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Foundations",
+    title: "Components",
     links: [
-      { label: "Overview", href: "#/section/foundations" },
-      { label: "Color", href: "#/components/color" },
-      { label: "Typography", href: "#/components/typography" },
-      { label: "Theming", href: "#/components/theming" },
+      { label: "Data Table", href: "#/components/data-table" },
+      { label: "Date Picker", href: "#/components/date-picker" },
+      { label: "Select", href: "#/components/select" },
+      { label: "File Upload", href: "#/components/file-upload" },
+      { label: "Command Palette", href: "#/components/command-palette" },
+      { label: "View all", href: "#/components" },
     ],
   },
   {
-    title: "Components",
+    title: "Agentic",
     links: [
-      { label: "All components", href: "#/components" },
-      { label: "Actions", href: "#/section/actions" },
-      { label: "Forms", href: "#/section/forms" },
-      { label: "Overlays", href: "#/section/overlays" },
+      { label: "The design team", href: "#/docs/design-team" },
+      { label: "Intake questions", href: "#/docs/intake" },
+      { label: "Visual check", href: "#/docs/visual-check" },
+      { label: "Composer", href: "#/components/composer" },
+      { label: "Agent Thinking", href: "#/components/agent-thinking" },
+      { label: "Task List", href: "#/components/task-list" },
     ],
   },
-  { title: "Patterns", links: PATTERN_GROUPS.map((g) => ({ label: g, href: `#/section/${groupSlug(g)}` })) },
+  { title: "Patterns", links: [...PATTERN_GROUPS.map((g) => ({ label: g, href: `#/section/${groupSlug(g)}` })), { label: "Foundations", href: "#/section/foundations" }, { label: "Motion", href: "#/docs/motion" }] },
   { title: "Resources", links: RESOURCES },
+  {
+    title: "Company",
+    links: [
+      { label: "Pricing", href: "#/pricing" },
+      { label: "Licence", href: "#/docs/license" },
+      { label: "FAQ", href: "#/docs/faq" },
+      { label: "Changelog", href: "#/docs/changelog" },
+      { label: "Source on GitHub", href: REPO_URL, external: true },
+    ],
+  },
 ];
 
 function FooterAnchor({ link }: { link: FooterLink }) {
@@ -61,7 +78,7 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
   const credit = (
     <p className="text-body-sm text-fg-secondary">
-      Windesign Design System · v{VERSION} · Built on React Aria and design tokens
+      {SITE_NAME} · v{VERSION} · Built on React Aria and design tokens
     </p>
   );
 
@@ -71,7 +88,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           {credit}
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {RESOURCES.map((link) => (
+            {RESOURCES.slice(0, 4).map((link) => (
               <li key={link.label}>
                 <FooterAnchor link={link} />
               </li>
@@ -86,7 +103,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 lg:grid-cols-12">
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
           <Wordmark showVersion={false} />
-          <p className="max-w-xs text-body-md text-fg-secondary">React components, blocks and templates on React Aria, styled only through design tokens.</p>
+          <p className="max-w-xs text-body-md text-fg-secondary">The all-in-one agentic UI library: components, a smooth theme, and a design team of agents that checks the result.</p>
           {/* The one line most people need, ready to copy. */}
           <SignInGate compact className="w-full max-w-sm">
             <div className="flex w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-3 pe-1.5">
@@ -117,7 +134,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="text-body-sm text-fg-secondary">
-            © {new Date().getFullYear()} Windesign · MIT licence · v{VERSION}
+            © {new Date().getFullYear()} {SITE_NAME} · v{VERSION}
           </p>
           <Button
             variant="tertiary"
@@ -135,7 +152,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           assistive tech. */}
       <svg aria-hidden viewBox="0 0 1000 150" className="mx-auto -mb-6 block w-full max-w-6xl px-5 text-line select-none sm:-mb-10 sm:px-8">
         <text x="500" y="135" textAnchor="middle" fontSize={190} className="fill-current font-display" style={{ letterSpacing: "-0.04em" }}>
-          Windesign
+          {SITE_NAME}
         </text>
       </svg>
     </footer>

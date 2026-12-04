@@ -16,7 +16,7 @@ import {
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";
-import { REPO_URL, VERSION } from "./meta";
+import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 import { NAV, entriesIn } from "./routes";
 import type { Route } from "./routes";
 
@@ -106,13 +106,12 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <a href="#/" aria-label="Windesign Design System home" className={cx("flex items-center gap-2.5 rounded-control-sm", focusRingNative)}>
+      <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <span aria-hidden className="flex size-7 items-center justify-center rounded-control-sm bg-accent-600 text-on-action">
           <RiShapesFill className="size-4" />
         </span>
         <span className="flex items-baseline gap-1.5">
-          <span className="text-body-md-strong whitespace-nowrap text-fg">Windesign</span>
-          <span className="hidden text-body-md whitespace-nowrap text-fg-secondary 2xl:inline">Design System</span>
+          <span className="text-body-md-strong whitespace-nowrap text-fg">{SITE_NAME}</span>
         </span>
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}

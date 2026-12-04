@@ -12,7 +12,7 @@ import { Link, LinkButton, PillTab, PillTabList } from "@windesign-ds/react";
 import { CodeBlock } from "./gated-code";
 import type { IconComponent } from "@windesign-ds/react";
 import { InstallCommand, cliCommand } from "./install-command";
-import { REPO_URL } from "./meta";
+import { REPO_URL, SITE_NAME } from "./meta";
 import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
@@ -77,11 +77,11 @@ const TOOLS: { name: string; icon: IconComponent; text: string }[] = [
   { name: "list_components", icon: RiBookOpenLine, text: "Every component, or one group: Forms, Overlays, Charts…" },
 ];
 
-const PROMPTS = [
-  "Add a settings page with a profile form and a theme switch, using Windesign.",
+const PROMPTS: string[] = [
+  `Add a settings page with a profile form and a theme switch, using ${SITE_NAME}.`,
   "Show monthly revenue in a card with a rolling number and a sparkline.",
-  "Replace this hand-made modal with Windesign's Dialog.",
-  "Which Windesign component fits a date range with presets?",
+  "Replace this hand-made modal with the system's Dialog.",
+  "Which component fits a date range with presets?",
 ];
 
 function ClientSetup() {
@@ -106,9 +106,9 @@ export function AiPage() {
   return (
     <Page className="gap-16 py-10 sm:gap-20 sm:py-14">
       <PageHeader
-        crumbs={[{ label: "Use with AI" }]}
-        title="Use Windesign with AI"
-        lead="Connect your AI coding tool to Windesign's MCP server and it builds with the real components, their props and the system's tokens, instead of guessing."
+        crumbs={[{ label: "Docs", href: "#/docs" }, { label: "Use with AI" }]}
+        title={`Use ${SITE_NAME} with AI`}
+        lead="Connect your AI coding tool to the MCP server and it builds with the real components, their props and the system's tokens, and doesn't guess."
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <LinkButton href="https://www.npmjs.com/package/@windesign-ds/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={RiExternalLinkLine}>
@@ -127,7 +127,7 @@ export function AiPage() {
         <SectionHeading
           id="ask"
           title="2. Ask as usual"
-          description="Mention Windesign and the tool looks components up before it writes code. For example:"
+          description={`Mention ${SITE_NAME} and the tool looks components up before it writes code. For example:`}
         />
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {PROMPTS.map((prompt) => (

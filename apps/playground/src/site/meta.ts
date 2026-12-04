@@ -1,6 +1,13 @@
 import pkg from "../../../../packages/react/package.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
+/**
+ * The product's working name, in one place. The final name isn't chosen yet:
+ * change it here and the header, footer, titles and docs follow.
+ */
+export const SITE_NAME = "Smart UI";
+export const SITE_TAGLINE = "The all-in-one agentic UI library";
+
 /** The public repository the site is built from. */
 export const REPO_URL = "https://github.com/Windesign-Labs/Design-System";
 
