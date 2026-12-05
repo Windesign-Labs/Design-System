@@ -74,10 +74,10 @@ p, h1, h2, h3 { margin: 0; }
 .seg .hl { --r: 12px; --rf: 7px; }
 .seg button svg { flex: none; display: block; }
 
-.main { min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 8px 32px; display: flex; flex-direction: column; gap: 16px; }
+.main { min-width: 0; min-height: 0; overflow-y: auto; padding: 0 8px 32px; display: flex; flex-direction: column; gap: 16px; }
 .main > * { flex: none; }
 /* The search stays in reach while the grid scrolls under it. */
-.search-bar { position: sticky; top: 0; z-index: 5; margin: -16px -8px -8px; padding: 16px 8px 8px; background: var(--canvas); }
+.search-bar { position: sticky; top: 0; z-index: 5; margin: 0 -8px -8px; padding: 16px 8px 8px; background: var(--canvas); }
 .field { position: relative; display: flex; align-items: center; height: 40px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); transition: box-shadow .2s ease-in-out, background-color .2s ease-in-out; }
 .field:hover:not(:focus-within) { box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent-600) 45%, var(--line-field)); background: color-mix(in oklch, var(--accent-600) 4%, var(--surface)); }
 .field:focus-within { box-shadow: inset 0 0 0 2px var(--accent-500); }
@@ -184,22 +184,9 @@ details.codebox summary { cursor: pointer; font-size: 13px; font-weight: 550; co
 details.codebox summary:hover { color: var(--text); }
 .cap { font-size: 12.5px; color: var(--text-3); margin: 12px 0 8px; }
 
-/* Animated icons, first six. The motion plays on hover and belongs to the parts of the drawing. */
-.an-ring { transform-origin: 12px 3px; } .an-turn, .an-beat { transform-origin: 12px 12px; } .an-lid { transform-origin: 4px 6.5px; }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-ring { animation: an-ring .9s cubic-bezier(.3, 0, .2, 1); }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-clap { animation: an-clap .9s cubic-bezier(.3, 0, .2, 1); }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-drop { animation: an-drop .7s cubic-bezier(.3, 0, .2, 1); }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-lid { animation: an-lid .8s cubic-bezier(.3, 0, .2, 1); }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-turn { animation: an-turn .8s cubic-bezier(.3, 0, .2, 1); }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-beat { animation: an-beat .8s ease-in-out; }
-:is(.cell:hover, .preview:hover, .preview.play, .tones button:hover, .g-spec:hover) .an-fly { animation: an-fly .8s cubic-bezier(.4, 0, .2, 1); }
-@keyframes an-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
-@keyframes an-clap { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-1.6px); } 35% { transform: translateX(1.4px); } 55% { transform: translateX(-.9px); } 75% { transform: translateX(.5px); } }
-@keyframes an-drop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-2.5px); } 65% { transform: translateY(1.5px); } 82% { transform: translateY(-.5px); } }
-@keyframes an-lid { 0%, 100% { transform: none; } 35%, 60% { transform: translateY(-1.75px) rotate(-12deg); } }
-@keyframes an-turn { from { transform: rotate(0); } to { transform: rotate(120deg); } }
-@keyframes an-beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.16); } 40% { transform: scale(.95); } 60% { transform: scale(1.1); } 80% { transform: scale(.98); } }
-@keyframes an-fly { 0% { transform: none; opacity: 1; } 40% { transform: translate(9px, -4px); opacity: 0; } 41% { transform: translate(-9px, 4px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* Animated icons. The motion plays on hover and belongs to the parts of the drawing.
+   The rules for each motion are written by the script below, from one table. */
+[class^="an-"] { transform-origin: var(--o, 12px 12px); }
 .nav button em { font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; color: var(--accent-text); background: color-mix(in oklch, var(--accent-600) 14%, transparent); padding: 2px 6px; margin-left: auto; --r: 7px; --rf: 5px; flex: none; }
 .nav button em + i { margin-left: 8px; }
 
@@ -355,24 +342,111 @@ function attrsOf(v) {
   if (a["stroke-width"]) a["stroke-width"] = String(state.stroke);
   return a;
 }
-// Which parts of a drawing move, by the order they were drawn in. "g" moves the whole icon.
-const ANIM = {
-  bell: { g: "an-ring", parts: { 2: "an-clap" } },
-  download: { parts: { 0: "an-drop", 1: "an-drop" } },
-  trash: { parts: { 1: "an-lid", 2: "an-lid" } },
-  settings: { g: "an-turn" },
-  heart: { g: "an-beat" },
-  send: { g: "an-fly" },
+// ---- Animated icons ----
+// Each motion: [duration, easing, keyframes]. A part gets one by class; --o is its pivot,
+// --dx/--dy the direction it travels, and animation-delay staggers the parts of one icon.
+const MOTION = {
+  ring: [".9s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}"],
+  clap: [".9s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:translateX(0)}15%{transform:translateX(-1.6px)}35%{transform:translateX(1.4px)}55%{transform:translateX(-.9px)}75%{transform:translateX(.5px)}"],
+  shake: [".7s", "ease-in-out", "0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}"],
+  go: [".7s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:none}35%{transform:translate(calc(var(--dx)*-1.2px),calc(var(--dy)*-1.2px))}65%{transform:translate(calc(var(--dx)*2.4px),calc(var(--dy)*2.4px))}84%{transform:translate(calc(var(--dx)*-.5px),calc(var(--dy)*-.5px))}"],
+  lid: [".8s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:none}35%,60%{transform:translateY(-1.75px) rotate(-12deg)}"],
+  lift: [".8s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:none}35%,60%{transform:translateY(-1.75px)}"],
+  turn: [".8s", "cubic-bezier(.3,0,.2,1)", "from{transform:rotate(0)}to{transform:rotate(var(--deg,120deg))}"],
+  beat: [".8s", "ease-in-out", "0%,100%{transform:scale(1)}20%{transform:scale(1.16)}40%{transform:scale(.95)}60%{transform:scale(1.1)}80%{transform:scale(.98)}"],
+  fly: [".8s", "cubic-bezier(.4,0,.2,1)", "0%{transform:none;opacity:1}40%{transform:translate(9px,-4px);opacity:0}41%{transform:translate(-9px,4px);opacity:0}100%{transform:none;opacity:1}"],
+  hop: [".7s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:none}30%{transform:translateY(-2.5px)}55%{transform:translateY(0)}72%{transform:translateY(-1px)}"],
+  twinkle: [".8s", "ease-in-out", "0%,100%{transform:none}35%{transform:scale(.8) rotate(-12deg)}65%{transform:scale(1.15) rotate(10deg)}"],
+  flash: [".7s", "ease-in-out", "0%,100%{opacity:1;transform:none}20%{opacity:.25}35%{opacity:1;transform:scale(1.1)}55%{opacity:.4}70%{opacity:1}"],
+  pop: [".6s", "cubic-bezier(.3,0,.2,1)", "0%{transform:scale(1)}30%{transform:scale(.55)}65%{transform:scale(1.22)}100%{transform:scale(1)}"],
+  build: [".5s", "cubic-bezier(.2,.8,.2,1)", "0%{opacity:0;transform:translateY(2.5px)}100%{opacity:1;transform:none}", "both"],
+  blink: [".9s", "ease-in-out", "0%,100%{opacity:1}35%{opacity:.2}", "both"],
+  slide: [".6s", "cubic-bezier(.3,0,.2,1)", "0%,100%{transform:none}45%{transform:translateX(2.5px)}"],
+  look: [".9s", "ease-in-out", "0%,100%{transform:none}30%{transform:translateX(-1.6px)}70%{transform:translateX(1.6px)}"],
+  draw: [".6s", "cubic-bezier(.3,0,.2,1)", "from{stroke-dashoffset:1}to{stroke-dashoffset:0}", "both"],
+  scan: ["1s", "ease-in-out", "0%,100%{transform:none}25%{transform:translate(1.5px,-1px)}50%{transform:translate(1.5px,1.5px)}75%{transform:translate(-1px,1px)}"],
 };
-const ANIMATED = "~animated";
+document.head.appendChild(Object.assign(document.createElement("style"), { textContent: Object.entries(MOTION).map(([k, [dur, ease, frames, fill]]) =>
+  `@keyframes an-${k}{${frames}}:is(.cell:hover,.preview:hover,.preview.play,.tones button:hover) .an-${k}{animation:an-${k} ${dur} ${ease} ${fill || ""}}`).join("") }));
+
+const W = (cls, extra) => ({ g: cls, ...extra });
+const each = (cls, from = 0, step = 70) => ({ parts: (i) => (i >= from ? { c: cls, delay: (i - from) * step } : null) });
+// Icons with their own choreography. Part numbers are the order the shapes were drawn in.
+const OWN = {
+  bell: { g: "ring", o: "12px 3px", parts: { 2: "clap" } },
+  download: { parts: { 0: "go", 1: "go" }, dir: [0, 1] }, upload: { parts: { 0: "go", 1: "go" }, dir: [0, -1] },
+  trash: { parts: { 1: "lid", 2: "lid" }, po: "4px 6.5px" },
+  settings: W("turn"), heart: W("beat"), send: W("fly"), search: W("scan"),
+  sun: { parts: (i) => (i ? { c: "turn" } : null), deg: "45deg" },
+  eye: { parts: { 1: "look" } }, lock: { parts: { 1: "lift" } }, mail: { parts: { 1: "hop" } },
+  check: W("draw"), "check-circle": { parts: { 1: "draw" } }, close: W("turn", { deg: "90deg" }), plus: W("turn", { deg: "90deg" }),
+  menu: each("slide", 0, 60), wifi: each("blink", 0, 110), signal: each("blink", 0, 90), volume: each("blink", 1, 120), loader: each("blink", 0, 70), "audio-bars": each("blink", 0, 70),
+  rocket: W("go", { dir: [0.6, -1] }), bolt: W("flash"), star: W("twinkle"), sparkle: W("twinkle"), sparkles: each("blink", 0, 140),
+  home: W("hop"), bookmark: W("hop"), flag: W("shake", { o: "5px 21px" }), pin: W("hop"), "map-pin": W("hop"), play: W("go", { dir: [1, 0] }),
+  phone: W("shake"), camera: W("pop"), mic: W("beat"), "thumbs-up": W("hop"), gift: W("shake"), key: W("shake"), compass: { parts: { 1: "shake" } },
+  refresh: W("turn", { deg: "180deg" }), repeat: W("turn", { deg: "180deg" }), "rotate-left": W("turn", { deg: "-90deg" }), "rotate-right": W("turn", { deg: "90deg" }),
+  undo: W("go", { dir: [-1, 0] }), redo: W("go", { dir: [1, 0] }), "log-in": W("go", { dir: [1, 0] }), "log-out": W("go", { dir: [1, 0] }), "external-link": W("go", { dir: [0.8, -0.8] }),
+  moon: W("shake"), cloud: W("go", { dir: [1, 0] }), droplet: W("hop"), wind: each("slide", 0, 90), bulb: W("flash"), fire: W("beat"), eraser: W("go", { dir: [-1, 0] }), edit: W("shake"),
+  copy: { parts: { 0: "go" }, dir: [0.6, 0.6] }, share: W("pop"), link: W("shake"), filter: W("hop"), sliders: each("slide", 0, 80), grid: each("blink", 0, 90), layers: each("build", 0, 110),
+};
+// Families that share one motion, by how the name starts.
+const FAMILY = [
+  [/^bell/, { g: "ring", o: "12px 3px" }], [/^heart/, W("beat")], [/^alarm/, W("shake")], [/^(settings|gear)/, W("turn")], [/^send/, W("fly")],
+  [/^(star|sparkle)/, W("twinkle")], [/^rocket/, W("go", { dir: [0.6, -1] })], [/^bolt/, W("flash")], [/^(refresh|sync)/, W("turn", { deg: "180deg" })],
+];
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const BADGES = /-(plus|check|minus|cancel)$/;
+const animCache = new Map();
+/** Rough box of one drawn part, from the end points of its commands. */
+function boxOf(d) {
+  const xs = [], ys = [];
+  for (const m of d.matchAll(/([MLCQA])([^MLCQAZ]*)/g)) {
+    const n = m[2].trim().split(/[\s,]+/).map(Number), step = { M: 2, L: 2, C: 6, Q: 4, A: 7 }[m[1]];
+    for (let i = 0; i + step <= n.length; i += step) { xs.push(n[i + step - 2]); ys.push(n[i + step - 1]); }
+  }
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+/** The motion for an icon, or null. Own choreography first, then families, arrows, charts, badges. */
+function animOf(name) {
+  if (animCache.has(name)) return animCache.get(name);
+  let a = OWN[name] || null;
+  // An icon that means "off" stays still.
+  if (!a && !/-off$/.test(name)) a = FAMILY.find(([re]) => re.test(name))?.[1] || null;
+  if (!a && /^(arrow|chevron|chevrons|corner)-/.test(name) && !/loop/.test(name)) {
+    const dir = name.split("-").filter((w) => DIRS[w]).reduce((v, w) => [v[0] + DIRS[w][0], v[1] + DIRS[w][1]], [0, 0]);
+    // A contained arrow moves inside its frame; a plain one moves whole.
+    if (dir[0] || dir[1]) a = /-(circle|square)$/.test(name) ? { parts: (i) => (i ? { c: "go" } : null), dir } : { g: "go", dir };
+  }
+  if (!a && ICONS[name]?.category === "Charts") a = each("build", 0, 70);
+  if (!a && BADGES.test(name)) a = { badge: true };
+  animCache.set(name, a);
+  return a;
+}
 /** The outline of an animated icon with each part as its own path, so parts can move on their own. */
 function animated(name, v, size) {
-  const a = ANIM[name], d = v.body.match(/^<path d="([^"]+)"\/>$/);
+  const a = animOf(name), d = v.body.match(/^<path d="([^"]+)"\/>$/);
   if (!a || !d || !v.attrs.stroke) return null;
   const at = Object.entries(attrsOf(v)).map(([k, x]) => ` ${k}="${x}"`).join("");
-  const parts = d[1].split(/(?=M)/).map((p, i) => `<path${a.parts?.[i] ? ` class="${a.parts[i]}"` : ""} d="${p}"/>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24"${at} style="overflow:visible"><g${a.g ? ` class="${a.g}"` : ""}>${parts}</g></svg>`;
+  const vars = (o) => [o.dir ? `--dx:${o.dir[0]};--dy:${o.dir[1]}` : "", o.deg ? `--deg:${o.deg}` : ""].filter(Boolean).join(";");
+  const subs = d[1].split(/(?=M)/);
+  let moved = 0;
+  const parts = subs.map((p, i) => {
+    let m = typeof a.parts === "function" ? a.parts(i) : a.parts?.[i] ? { c: a.parts[i] } : null;
+    if (a.badge) { const b = boxOf(p); if (b[0] >= 13.4 && b[1] >= 13.4) m = { c: "pop", o: "18px 18px" }; }
+    if (!m) return `<path d="${p}"/>`;
+    moved++;
+    const st = [m.o || a.po ? `--o:${m.o || a.po}` : "", m.delay ? `animation-delay:${Math.min(m.delay, 700)}ms` : "", m.c === "draw" ? "stroke-dasharray:1" : ""].filter(Boolean).join(";");
+    return `<path class="an-${m.c}"${m.c === "draw" ? ` pathLength="1"` : ""}${st ? ` style="${st}"` : ""} d="${p}"/>`;
+  }).join("");
+  if (!a.g && !moved) return null;
+  const gs = [a.o ? `--o:${a.o}` : "", vars(a), a.g === "draw" ? "stroke-dasharray:1" : ""].filter(Boolean).join(";");
+  const inner = a.g === "draw" ? subs.map((p) => `<path class="an-draw" pathLength="1" style="stroke-dasharray:1" d="${p}"/>`).join("") : parts;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24"${at} style="overflow:visible"><g${a.g && a.g !== "draw" ? ` class="an-${a.g}"` : ""}${gs ? ` style="${gs}"` : ""}>${inner}</g></svg>`;
 }
+/** True when the icon really moves: it has a motion and its outline is one path to split. */
+const moveCache = new Map();
+const moves = (name) => { if (!moveCache.has(name)) moveCache.set(name, !!animated(name, ICONS[name].rounded.stroke, 24)); return moveCache.get(name); };
+const ANIMATED = "~animated";
 const show = (name, v, size) => animated(name, v, size) || svgString(v, size);
 function svgString(v, size) {
   const a = Object.entries(attrsOf(v)).map(([k, x]) => ` ${k}="${x}"`).join("");
@@ -585,12 +659,12 @@ function draw() {
   const q = state.q.trim().toLowerCase();
   const hit = (n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)) || ICONS[n].category.toLowerCase().includes(q);
   const found = names.filter(hit);
-  const shown = found.filter((n) => !state.cat || (state.cat === ANIMATED ? ANIM[n] : ICONS[n].category === state.cat));
+  const shown = found.filter((n) => !state.cat || (state.cat === ANIMATED ? moves(n) : ICONS[n].category === state.cat));
   const per = {};
   for (const n of found) per[ICONS[n].category] = (per[ICONS[n].category] || 0) + 1;
   const CATEGORIES = [...new Set(names.map((n) => ICONS[n].category))].sort();
   choice("ctl-cat", [["", "All icons"], [ANIMATED, "Animated"], ...CATEGORIES.map((c) => [c, c])], "cat",
-    (value, label) => `${icon(value === ANIMATED ? first("animation", "sparkles") : CAT_ICON[value] || "circle")}<span class="truncate">${label}</span>${value === ANIMATED ? `<em class="r">Preview</em>` : ""}<i>${value === ANIMATED ? found.filter((n) => ANIM[n]).length : value ? per[value] || 0 : found.length}</i>`, "r-sm");
+    (value, label) => `${icon(value === ANIMATED ? first("animation", "sparkles") : CAT_ICON[value] || "circle")}<span class="truncate">${label}</span>${value === ANIMATED ? `<em class="r">Preview</em>` : ""}<i>${value === ANIMATED ? found.filter(moves).length : value ? per[value] || 0 : found.length}</i>`, "r-sm");
   choice("ctl-theme", [["light", "Light"], ["dark", "Dark"]], "theme", (v, l) => `${icon(v === "light" ? "sun" : "moon", 16)}<span>${l}</span>`);
   choice("ctl-corner", CORNERS, "corner");
   choice("ctl-tone", TONES, "tone", (tone) => show(state.name, ICONS[state.name][state.corner][tone], 24));
@@ -638,13 +712,13 @@ function draw() {
   if (pv.dataset.k !== state.name) { pv.dataset.k = state.name; pv.classList.remove("reveal"); void pv.offsetWidth; pv.classList.add("reveal"); }
   pv.classList.toggle("many", many);
   pv.innerHTML = many ? state.picked.slice(0, 7).map((n) => svgString(ICONS[n][state.corner][state.tone], 32)).join("") + (state.picked.length > 7 ? `<b>+${state.picked.length - 7}</b>` : state.picked[7] ? svgString(ICONS[state.picked[7]][state.corner][state.tone], 32) : "") : show(state.name, v, 96);
-  if (!many && ANIM[state.name] && pv.dataset.played !== state.name + state.tone) { pv.dataset.played = state.name + state.tone; pv.classList.remove("play"); void pv.offsetWidth; pv.classList.add("play"); setTimeout(() => pv.classList.remove("play"), 1000); }
+  if (!many && moves(state.name) && pv.dataset.played !== state.name + state.tone) { pv.dataset.played = state.name + state.tone; pv.classList.remove("play"); void pv.offsetWidth; pv.classList.add("play"); setTimeout(() => pv.classList.remove("play"), 1000); }
   $("insp-name").textContent = many ? `${state.picked.length} icons selected` : state.name;
   $("insp-name").title = many ? state.picked.join(", ") : state.name;
   $("insp-meta").textContent = many ? "Selection" : ICONS[state.name].category;
   $("code").textContent = codeFor(targets());
   const solidNote = state.tone === "solid" && state.stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting does not change them. " : "";
-  const animNote = ANIM[state.name] && !many ? (state.tone === "stroke" ? "This icon is animated: hover the preview to play it. The copied code is the still icon for now. " : "The animation is on the Stroke variant for now. ") : "";
+  const animNote = moves(state.name) && !many ? (state.tone === "stroke" ? "This icon is animated: hover the preview to play it. The copied code is the still icon for now. " : "The animation is on the Stroke variant for now. ") : "";
   $("note").textContent = animNote + solidNote + (NOTES[state.fw] || "");
   $("src-name").textContent = state.name;
   $("src").textContent = (SOURCES[state.name] || "Loading…").trim();
