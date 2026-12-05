@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { getLocalTimeZone, fromDate, startOfWeek, toCalendarDate, today } from "@internationalized/date";
 import type { CalendarDate } from "@internationalized/date";
 import { useLocale } from "react-aria-components";
@@ -61,9 +61,30 @@ export interface ScheduleProps {
   endHour?: number;
   onEventPress?: (event: ScheduleEvent) => void;
   onSlotPress?: (start: Date) => void;
+  /** Show Monday to Friday only in the week view. */
+  workWeek?: boolean;
+  /**
+   * Lets events be dragged to a new time or day (snapping to 15 minutes), or
+   * moved with Alt and the arrow keys. Called with the event's new start.
+   */
+  onEventMove?: (event: ScheduleEvent, start: Date) => void;
+  /** Proposed times, drawn as outlined blocks with Book and Other. */
+  suggestions?: ScheduleSuggestion[];
+  onSuggestion?: (suggestion: ScheduleSuggestion, choice: "book" | "other") => void;
+  /** Extra controls at the end of the header, e.g. "Find a time". */
+  headerActions?: ReactNode;
   "aria-label"?: string;
   className?: string;
 }
+
+export interface ScheduleSuggestion {
+  id: string;
+  start: Date;
+  end: Date;
+  label?: string;
+}
+
+const SNAP = 15;
 
 const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
 
@@ -105,9 +126,16 @@ export function Schedule({
   endHour = 19,
   onEventPress,
   onSlotPress,
+  workWeek = false,
+  onEventMove,
+  suggestions = [],
+  onSuggestion,
+  headerActions,
   "aria-label": ariaLabel = "Schedule",
   className,
 }: ScheduleProps) {
+  const [drag, setDrag] = useState<{ id: string; dMin: number; dDay: number } | null>(null);
+  const moved = useRef(false);
   const { locale } = useLocale();
   const tz = getLocalTimeZone();
   const [uncontrolledView, setUncontrolledView] = useState(defaultView);
@@ -127,9 +155,10 @@ export function Schedule({
 
   const days = useMemo(() => {
     if (view === "day") return [anchor];
-    const first = startOfWeek(anchor, locale);
-    return Array.from({ length: 7 }, (_, i) => first.add({ days: i }));
-  }, [anchor, view, locale]);
+    // A work week starts on Monday whatever the locale's first day is.
+    const first = workWeek ? startOfWeek(anchor, "en-GB") : startOfWeek(anchor, locale);
+    return Array.from({ length: workWeek ? 5 : 7 }, (_, i) => first.add({ days: i }));
+  }, [anchor, view, locale, workWeek]);
 
   const hours = Array.from({ length: endHour - startHour }, (_, i) => startHour + i);
   const span = (endHour - startHour) * 60;
@@ -155,6 +184,44 @@ export function Schedule({
     onSlotPress(start);
   };
 
+  const shifted = (e: { start: Date; end: Date }, dMin: number, dDay: number) => {
+    const start = new Date(e.start.getTime() + (dMin + dDay * 1440) * 60_000);
+    return { start, end: new Date(e.end.getTime() + (dMin + dDay * 1440) * 60_000) };
+  };
+
+  /** Pointer drag: vertical moves time, horizontal moves day. A press that doesn't move stays a click. */
+  const startDrag = (event: ScheduleEvent, e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!onEventMove || e.button !== 0) return;
+    const column = e.currentTarget.parentElement!;
+    const rect = column.getBoundingClientRect();
+    const x0 = e.clientX;
+    const y0 = e.clientY;
+    moved.current = false;
+    const move = (ev: PointerEvent) => {
+      const dMin = Math.round((((ev.clientY - y0) / rect.height) * span) / SNAP) * SNAP;
+      const dDay = view === "week" ? Math.round((ev.clientX - x0) / rect.width) : 0;
+      if (Math.abs(ev.clientY - y0) > 3 || Math.abs(ev.clientX - x0) > 3) moved.current = true;
+      last = { id: event.id, dMin, dDay };
+      setDrag(last);
+    };
+    let last: { id: string; dMin: number; dDay: number } | null = null;
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setDrag(null);
+      if (last && moved.current && (last.dMin || last.dDay)) onEventMove(event, shifted(event, last.dMin, last.dDay).start);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+  const keyMove = (event: ScheduleEvent, e: KeyboardEvent<HTMLButtonElement>) => {
+    if (!onEventMove || !e.altKey) return;
+    const d = { ArrowUp: [-SNAP, 0], ArrowDown: [SNAP, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    onEventMove(event, shifted(event, d[0]!, d[1]!).start);
+  };
+
   return (
     <section aria-label={ariaLabel} className={cx("flex flex-col overflow-hidden rounded-surface border border-line bg-surface", className)}>
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
@@ -174,10 +241,11 @@ export function Schedule({
             </ToggleButton>
           </ToggleButtonGroup>
         )}
+        {headerActions}
       </header>
 
       <div className="scrollbar-thin max-h-120 overflow-auto">
-        <div className={cx(view === "week" && "min-w-3xl")}>
+        <div className={cx(view === "week" && (workWeek ? "min-w-2xl" : "min-w-3xl"))}>
           {/* Day headings */}
           <div className="sticky top-0 z-20 grid border-b border-line bg-surface" style={{ gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0, 1fr))` }}>
             <span />
@@ -203,7 +271,10 @@ export function Schedule({
             </div>
             {days.map((day) => {
               const start = day.toDate(tz).getTime();
-              const dayEvents = events.filter((e) => e.start.getTime() < start + 86400000 && e.end.getTime() > start);
+              // While dragging, the event is drawn where it would land.
+              const placedEvents = events.map((e) => (drag?.id === e.id ? { ...e, ...shifted(e, drag.dMin, drag.dDay) } : e));
+              const dayEvents = placedEvents.filter((e) => e.start.getTime() < start + 86400000 && e.end.getTime() > start);
+              const daySuggestions = suggestions.filter((g) => g.start.getTime() < start + 86400000 && g.end.getTime() > start);
               const isToday = day.compare(todayDate) === 0;
               const nowOffset = minutesOf(now) - startHour * 60;
               return (
@@ -225,9 +296,17 @@ export function Schedule({
                         key={event.id}
                         type="button"
                         aria-label={label}
-                        onClick={() => onEventPress?.(event)}
+                        title={label}
+                        aria-keyshortcuts={onEventMove ? "Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight" : undefined}
+                        onClick={() => { if (!moved.current) onEventPress?.(events.find((x) => x.id === event.id)!); moved.current = false; }}
+                        onPointerDown={(e) => startDrag(events.find((x) => x.id === event.id)!, e)}
+                        onKeyDown={(e) => keyMove(events.find((x) => x.id === event.id)!, e)}
                         className={cx(
-                          "absolute flex cursor-pointer flex-col overflow-hidden rounded-xs border-s-emphasis border-current px-1.5 py-1 text-start transition-[filter] hover:brightness-95",
+                          "absolute flex cursor-pointer overflow-hidden rounded-xs border-s-emphasis border-current px-1.5 text-start transition-[filter,box-shadow] hover:brightness-95",
+                          // A short event (under 45 minutes) has room for one line: title, then time.
+                          bottom - top < 45 ? "items-center gap-1 py-0" : "flex-col py-1",
+                          onEventMove && "touch-none",
+                          drag?.id === event.id && "z-10 cursor-grabbing shadow-overlay",
                           TONE[event.tone ?? "blue"],
                           focusRingNative,
                         )}
@@ -238,9 +317,31 @@ export function Schedule({
                           width: `calc(${100 / columns}% - 4px)`,
                         }}
                       >
-                        <span className="truncate text-caption-strong">{event.title}</span>
-                        <span className="truncate text-caption">{timeFmt.format(event.start)}</span>
+                        <span className="min-w-0 truncate text-caption-strong">{event.title}</span>
+                        <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
                       </button>
+                    );
+                  })}
+                  {daySuggestions.map((g) => {
+                    const top = Math.max(0, minutesOf(g.start) - startHour * 60);
+                    const bottom = Math.min(span, minutesOf(g.end) - startHour * 60);
+                    return (
+                      <div
+                        key={g.id}
+                        role="group"
+                        aria-label={`Suggested: ${g.label ? `${g.label}, ` : ""}${timeFmt.format(g.start)} to ${timeFmt.format(g.end)}`}
+                        title={`${g.label ?? "Suggested"} ${timeFmt.format(g.start)}`}
+                        className="absolute inset-x-0.5 z-[5] flex animate-reveal flex-col justify-center gap-1 overflow-hidden rounded-xs border border-dashed border-accent-600 bg-accent-600/8 p-1"
+                        style={{ top: `${(top / span) * 100}%`, height: `calc(${((bottom - top) / span) * 100}% - 2px)` }}
+                      >
+                        {bottom - top >= 75 && <span className="truncate text-caption-strong text-accent-600">{g.label ?? "Suggested"} {timeFmt.format(g.start)}</span>}
+                        {onSuggestion && (
+                          <span className="flex flex-wrap gap-1">
+                            <Button size="xs" onPress={() => onSuggestion(g, "book")}>Book</Button>
+                            <Button size="xs" variant="tertiary" onPress={() => onSuggestion(g, "other")}>Other</Button>
+                          </span>
+                        )}
+                      </div>
                     );
                   })}
                   {isToday && nowOffset >= 0 && nowOffset <= span && (

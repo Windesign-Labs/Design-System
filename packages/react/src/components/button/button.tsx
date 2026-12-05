@@ -91,10 +91,13 @@ const styles = {
     xs: "size-icon-xs shrink-0",
   },
 
+  // The label may shrink when the button is capped (max-w-full), so a long
+  // label inside a <span className="truncate"> ends in an ellipsis instead of
+  // pushing the icons out of a centred box.
   label: {
-    md: "inline-flex shrink-0 items-center justify-center",
-    sm: "inline-flex shrink-0 items-center justify-center",
-    xs: "inline-flex shrink-0 items-center justify-center",
+    md: "inline-flex min-w-0 shrink items-center justify-center",
+    sm: "inline-flex min-w-0 shrink items-center justify-center",
+    xs: "inline-flex min-w-0 shrink items-center justify-center",
   },
 
   // A trailing arrow steps forward on hover.

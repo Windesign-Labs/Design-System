@@ -98,6 +98,25 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Agent UI: charts and dates
+
+- **New:** `PaceChart` (today so far against yesterday, with a dotted
+  projection for the rest of the period, a Now ring, legend keys that hide a
+  series, and a readout that follows the pointer or the arrow keys),
+  `HealthScore` (a counting ring, a verdict chip, a suggested next move that
+  runs with a spinner, and factor rows that open their detail), `PeriodStats`
+  (stat cards under one period switch, laid out by container width),
+  `MeetingCard` (a countdown chip, the morning's track with a now line, the
+  people coming and Join, live only while the meeting runs),
+  `SmartDatePicker` (type "next friday" or "in 2 weeks", quick picks and a
+  calendar) and `parseNaturalDate`.
+- **Schedule:** `workWeek`, drag or Alt+arrow to move an event (snaps to 15
+  minutes, `onEventMove`), dashed suggested slots with Book and Other
+  (`suggestions`, `onSuggestion`), a `headerActions` slot, and short events
+  on one line with the full name and time as a tooltip.
+- **Button:** the label can now shrink, so a capped button (`max-w-full`)
+  ends a long label in an ellipsis instead of pushing its icon out.
+
 ### Agent UI: agent status
 
 - **New:** `ContextMeter` (ring and percent; opens a stacked breakdown by

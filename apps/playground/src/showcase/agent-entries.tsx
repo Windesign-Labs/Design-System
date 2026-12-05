@@ -1,6 +1,7 @@
 import type { CatalogEntry } from "./catalog";
 import { KnowledgeSourcesDemo, RecurringJobsDemo, TeamMemoryDemo, ToolsConnectionsDemo } from "./agent-demos-ops";
 import { ApprovalQueueDemo, ContextMeterDemo, DelegationTreeDemo, ParallelAgentsDemo, RunCostDemo, RunTimelineDemo, StatusPillDemo, StepLoaderDemo, ThinkingStatesDemo, TraceViewDemo, JobToastDemo, ToastStackDemo, WebSearchDemo, ThinkingDemo, ReasoningTrailDemo } from "./agent-demos-status";
+import { EventCalendarDemo, HealthScoreDemo, MeetingCardDemo, PaceChartDemo, PeriodStatsDemo, SmartDatePickerDemo } from "./agent-demos-time";
 import { AskPaletteDemo, FileExplorerDemo, RunDrawerDemo, ToolRailDemo, ZoomBarDemo } from "./agent-demos";
 
 /**
@@ -248,5 +249,65 @@ export const AGENT_ENTRIES: CatalogEntry[] = [
     imports: ["ThoughtLog"],
     aliases: ["Reasoning", "Thought log", "Explain steps"],
     preview: () => <ReasoningTrailDemo />,
+  },
+  {
+    slug: "pace-chart",
+    isNew: true,
+    name: "Pace Chart",
+    group: "Agent UI",
+    summary: "Today against yesterday: the line runs to Now, a dotted projection to the end, and a readout that follows you.",
+    imports: ["PaceChart"],
+    aliases: ["Line chart today vs yesterday", "Projection chart", "Live metric"],
+    preview: () => <PaceChartDemo />,
+  },
+  {
+    slug: "health-score",
+    isNew: true,
+    name: "Health Score",
+    group: "Agent UI",
+    summary: "A score out of 100 with its verdict and factors; the agent's next move updates it.",
+    imports: ["HealthScore"],
+    aliases: ["Account health", "Customer health", "Score ring"],
+    preview: () => <HealthScoreDemo />,
+  },
+  {
+    slug: "period-stats",
+    isNew: true,
+    name: "Period Stat Cards",
+    group: "Agent UI",
+    summary: "Four stat cards with sparklines under a period switch that rolls every number.",
+    imports: ["PeriodStats", "StatCard"],
+    aliases: ["KPI cards", "Stat cards", "Metrics row"],
+    preview: () => <PeriodStatsDemo />,
+  },
+  {
+    slug: "meeting-card",
+    isNew: true,
+    name: "Meeting Card",
+    group: "Agent UI",
+    summary: "The next meeting: a countdown chip, the morning's track with time gone hatched, and Join.",
+    imports: ["MeetingCard"],
+    aliases: ["Next meeting", "Upcoming event", "Meeting status"],
+    preview: () => <MeetingCardDemo />,
+  },
+  {
+    slug: "smart-date-picker",
+    isNew: true,
+    name: "Smart Date Picker",
+    group: "Agent UI",
+    summary: "Say the date in words or pick it: next friday, in 2 weeks, or a quick pick.",
+    imports: ["SmartDatePicker", "parseNaturalDate"],
+    aliases: ["Natural language date", "Date picker", "Quick dates"],
+    preview: () => <SmartDatePickerDemo />,
+  },
+  {
+    slug: "event-calendar",
+    isNew: true,
+    name: "Event Calendar",
+    group: "Agent UI",
+    summary: "A work week: drag events, click to add, and let the agent find free slots to book.",
+    imports: ["Schedule"],
+    aliases: ["Week calendar", "Find a time", "Scheduling assistant"],
+    preview: () => <EventCalendarDemo />,
   },
 ];

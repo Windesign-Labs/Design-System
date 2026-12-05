@@ -7,3 +7,4 @@ export type { Tone as AiTone } from "./shared";
 export * from "./workspace";
 export * from "./signals";
 export * from "./crew";
+export * from "./insights";
