@@ -18,7 +18,7 @@
   --canvas: var(--paper-50); --surface: #fff; --muted: var(--paper-100); --sunken: var(--paper-50);
   --line: var(--paper-200); --line-field: var(--paper-300);
   --text: var(--paper-950); --text-2: var(--paper-700); --text-3: var(--paper-600); --accent-text: var(--accent-600);
-  --code-bg: var(--paper-950); --code-ink: var(--paper-100);
+  --code-bg: var(--paper-950); --code-ink: var(--paper-100); --danger: oklch(55% .2 25);
   --shadow: 0 1px 2px oklch(16.5% .013 260 / .08), 0 1px 1px oklch(16.5% .013 260 / .04);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --font: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
@@ -142,7 +142,53 @@ details.codebox summary { cursor: pointer; font-size: 13px; font-weight: 550; co
 details.codebox summary:hover { color: var(--text); }
 .cap { font-size: 12.5px; color: var(--text-3); margin: 12px 0 8px; }
 
+/* Guidelines view */
+.guide { display: none; grid-column: 2 / -1; min-height: 0; overflow-y: auto; padding: 16px 16px 48px 8px; }
+.app[data-view="guide"] .guide { display: block; }
+.app[data-view="guide"] .main, .app[data-view="guide"] .insp, .app[data-view="guide"] #ctl-cat { display: none; }
+.app:not([data-view="guide"]) #ctl-sec { display: none; }
+.guide-in { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.guide-top { padding: 8px 12px 4px; }
+.guide-top h1 { font-size: 26px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+.guide-top p { color: var(--text-2); margin-top: 6px; max-width: 68ch; font-size: 15px; }
+.guide .card { scroll-margin-top: 16px; }
+.guide .card-head { justify-content: space-between; }
+.guide .panel { padding: 20px; display: grid; gap: 20px; }
+.g-split { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.g-fig { background-color: var(--sunken); display: grid; place-items: center; padding: 16px; color: var(--text); min-width: 0; }
+.g-fig > svg { width: 100%; height: auto; max-width: 268px; display: block; }
+.g-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.g-spec { background-color: var(--sunken); padding: 20px 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--text); min-width: 0; }
+.g-spec svg { flex: none; }
+.g-spec b { font-weight: 600; font-size: 13.5px; display: block; }
+.g-spec span { font-size: 12.5px; color: var(--text-3); display: block; margin-top: 2px; }
+.g-plus { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text); }
+.g-plus em { font-style: normal; color: var(--text-3); font-size: 16px; }
+.g-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--text-2); max-width: 72ch; }
+.g-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; }
+.g-list li svg { margin-top: 1px; color: var(--accent-text); }
+.g-list.no li svg { color: var(--danger); }
+.g-list b, .g-text b { color: var(--text); font-weight: 600; }
+.g-text { color: var(--text-2); max-width: 72ch; }
+.g-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.g-two h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+.g-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.g-table th, .g-table td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.g-table th { font-weight: 550; color: var(--text-3); font-size: 12.5px; }
+.g-table tr:last-child td { border-bottom: 0; }
+.g-table td:first-child { color: var(--text); font-weight: 550; white-space: nowrap; }
+.g-table td { color: var(--text-2); }
+.g-scroll { overflow-x: auto; }
+.g-key { display: grid; gap: 12px; }
+.g-key div { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; color: var(--text-2); }
+.g-key i { width: 18px; height: 12px; margin-top: 4px; border-radius: 3px; }
+.g-key b { color: var(--text); font-weight: 600; }
+code.k { font: 12.5px/1.5 var(--mono); background: color-mix(in oklch, var(--text) 7%, transparent); padding: 1px 6px; border-radius: 6px; color: var(--text); white-space: nowrap; }
+.g-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-name { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; background-color: var(--sunken); color: var(--text); font: 12.5px/1 var(--mono); }
+
 @media (max-width: 1180px) {
+  .guide { overflow: visible; padding: 16px 8px 48px; }
   .app { grid-template-columns: 232px minmax(0, 1fr); height: auto; }
   .side { position: sticky; top: 0; height: 100vh; }
   .main, .insp { overflow: visible; }
@@ -155,7 +201,10 @@ details.codebox summary:hover { color: var(--text); }
   .side { position: static; height: auto; padding: 12px 8px 0; }
   .nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; flex: none; padding-bottom: 6px; }
   .nav button i { margin-left: 2px; }
-  .side .seg { display: none; }
+  #ctl-theme { display: none; }
+  .guide { grid-column: 1; grid-row: 2; padding: 12px 8px 40px; }
+  .guide .panel { padding: 14px; }
+  .g-split { grid-template-columns: minmax(0, 1fr); }
   .insp, .main { grid-column: 1; }
   .main { grid-row: 2; } .insp { grid-row: 3; padding: 0 8px 24px; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
@@ -167,7 +216,9 @@ details.codebox summary:hover { color: var(--text); }
 <div class="app">
   <aside class="side" aria-label="Categories">
     <div class="brand"><div class="brand-mark r" id="mark"></div><div class="truncate"><b>Windesign Icons</b><span id="total">Loading…</span></div></div>
+    <div class="seg r r-sm" id="ctl-view" aria-label="View"></div>
     <nav class="nav" id="ctl-cat"></nav>
+    <nav class="nav" id="ctl-sec" aria-label="Guideline sections"></nav>
     <div class="seg r r-sm" id="ctl-theme" aria-label="Theme"></div>
   </aside>
 
@@ -195,6 +246,8 @@ details.codebox summary:hover { color: var(--text); }
       </ul>
     </details>
   </main>
+
+  <main class="guide" id="guide" aria-label="Icon style guidelines"><div class="guide-in" id="guide-in"></div></main>
 
   <aside class="insp" aria-label="Selected icon">
     <section class="card r r-card">
@@ -237,7 +290,7 @@ let SOURCES = {};
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
-const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", px: 256, stroke: 1.5, color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
+const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", view: location.hash === "#guidelines" ? "guide" : "library", sec: "grid", px: 256, stroke: 1.5, color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
 
 const $ = (id) => document.getElementById(id);
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
@@ -366,6 +419,73 @@ function swatches() {
 }
 const colorCss = () => (state.color === "ink" ? "var(--text)" : state.color === "accent" ? "var(--accent-text)" : state.custom);
 
+
+// ---- Guidelines view: every figure is drawn from the same icon data as the library. ----
+const SECTIONS = [["grid", "Grid and live area", "grid"], ["stroke", "Stroke", "edit"], ["corners", "Corner styles", "shapes"], ["tones", "Tones", "image"], ["anatomy", "Anatomy of an icon", "code"], ["families", "Families", "user"], ["naming", "Naming", "file"], ["rules", "Do and avoid", "shield-check"]];
+const first = (...names) => names.find((n) => ICONS[n]) || Object.keys(ICONS)[0];
+function spec(name, corner = "rounded", tone = "stroke", size = 56, stroke) {
+  const v = ICONS[name][corner][tone];
+  const a = { ...v.attrs };
+  if (stroke && a["stroke-width"]) a["stroke-width"] = String(stroke);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24"${Object.entries(a).map(([k, x]) => ` ${k}="${x}"`).join("")}>${v.body}</svg>`;
+}
+function gridFigure(name) {
+  const v = ICONS[name].rounded.stroke;
+  const a = Object.entries(v.attrs).map(([k, x]) => ` ${k}="${x}"`).join("");
+  let lines = "";
+  for (let i = 0; i <= 24; i++) lines += `<path d="M${i} 0V24M0 ${i}H24" stroke-width="${i % 4 ? 0.02 : 0.05}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 25 25" role="img" aria-label="The 24 grid with the live area marked">
+    <rect width="24" height="24" fill="var(--surface)"/>
+    <path fill="var(--accent-500)" fill-opacity=".14" fill-rule="evenodd" d="M0 0H24V24H0ZM2.25 2.25V21.75H21.75V2.25Z"/>
+    <g fill="none" stroke="currentColor" opacity=".35">${lines}</g>
+    <rect x="2.25" y="2.25" width="19.5" height="19.5" fill="none" stroke="var(--accent-500)" stroke-width=".09" stroke-dasharray=".35 .25"/>
+    <path d="M12 0V24M0 12H24" fill="none" stroke="var(--accent-500)" stroke-width=".05" opacity=".7"/>
+    <g${a}>${v.body}</g></svg>`;
+}
+const li = (items, ok = true) => `<ul class="g-list${ok ? "" : " no"}">${items.map((t) => `<li>${icon(ok ? first("check") : first("cancel", "close", "ban", "minus"), 18)}<span>${t}</span></li>`).join("")}</ul>`;
+const card = (id, title, tag, body) => `<section class="card r r-card" id="sec-${id}"><div class="card-head"><h2 class="truncate">${title}</h2><span class="badge r r-chip">${tag}</span></div><div class="panel r r-inset">${body}</div></section>`;
+const tile = (svg, b, t) => `<div class="g-spec r r-in2">${svg}<div><b>${b}</b><span>${t}</span></div></div>`;
+let guideDone = false;
+function guide() {
+  if (guideDone) return;
+  guideDone = true;
+  const base = first("home", "mail"), line = first("arrow-right", "check"), n = Object.keys(ICONS).length;
+  const two = first("mail", "image", "folder");
+  const fam = [["bell", "bell-plus", "Badge", "A small mark in the corner: plus, check, minus, cancel, dot."], ["bell", "bell-off", "Slash", "A diagonal line for off. The name ends in -off."], ["user", "user-circle", "Container", "The base inside a circle or square. The name ends in -circle or -square."], ["file", "file-pdf", "Label", "Short text drawn in our own one-line letters."]].filter(([a, b]) => ICONS[a] && ICONS[b]);
+  const names = ["alarm-plus", "alert-circle", "bell-off", "file-pdf", "arrow-up-right", "user-check", "mail-arrow-down", "bar-chart"].filter((x) => ICONS[x]);
+  $("guide-in").innerHTML = `
+  <header class="guide-top"><h1>Icon style guidelines</h1><p>The rules every Windesign icon follows. Each icon is drawn once on these rules, and the generator turns it into three corner styles and four tones. All ${n.toLocaleString("en")} icons in the library are built this way.</p></header>
+  ${card("grid", "Grid and live area", "24 x 24", `<div class="g-split"><div class="g-fig r r-in2">${gridFigure(base)}</div><div class="g-key">
+      <div><i style="background:color-mix(in oklch, var(--accent-500) 22%, transparent)"></i><span><b>Padding.</b> The outer band stays empty. The edge of the stroke stops 1.5 from the frame on every side.</span></div>
+      <div><i style="border:1.5px dashed var(--accent-500)"></i><span><b>Live area.</b> Centre lines stay between 2.25 and 21.75. The build fails if a shape leaves this area.</span></div>
+      <div><i style="background:var(--accent-500);height:2px;margin-top:9px"></i><span><b>Centre.</b> The icon is balanced on the middle of the grid, by eye and not only by numbers.</span></div>
+      <p class="g-text">Every icon is drawn on a <b>24 by 24</b> grid. Coordinates sit on whole, half or quarter units, so lines stay crisp at small sizes.</p></div></div>`)}
+  ${card("stroke", "Stroke", "1.5 default", `<div class="g-row">${[[1, "1", "Light, for large sizes"], [1.5, "1.5", "Default"], [2, "2", "Bold, for small sizes"]].map(([w, b, t]) => tile(spec(base, "rounded", "stroke", 56, w), b, t)).join("")}</div>
+      <p class="g-text">Icons are drawn at <b>1.5</b>. The outline tones (stroke, duotone, twotone) can be set to 1 or 2 when used, and the shape does not change. <b>Solid</b> is baked at 1.5, so the stroke setting does not affect it.</p>`)}
+  ${card("corners", "Corner styles", "3 styles", `<div class="g-row">${[["rounded", "Rounded", "Full radius, smoothed"], ["standard", "Standard", "40% of the radius"], ["sharp", "Sharp", "No radius"]].map(([c, b, t]) => tile(spec(base, c, "stroke", 64), b, t)).join("")}</div>
+      <div class="g-scroll"><table class="g-table"><thead><tr><th>Style</th><th>Corner radius</th><th>Line ends</th><th>Joins</th></tr></thead><tbody>
+      <tr><td>Rounded</td><td>100% of the drawn radius, with corner smoothing</td><td>Round</td><td>Round</td></tr>
+      <tr><td>Standard</td><td>40% of the drawn radius, plain circular corners</td><td>Round</td><td>Round</td></tr>
+      <tr><td>Sharp</td><td>0</td><td>Square</td><td>Mitred</td></tr></tbody></table></div>
+      <p class="g-text">The radius is drawn once, for Rounded. The generator scales it for the other two. A curve that is part of the drawing, such as a shoulder or an arc, is marked <b>fixed</b> and stays the same in every style.</p>`)}
+  ${card("tones", "Tones", "4 tones", `<div class="g-row">${[["stroke", "Stroke", "Outline only"], ["duotone", "Duotone", "Body filled at 40%"], ["twotone", "Twotone", "Secondary shape at 40%"], ["solid", "Solid", "One filled shape"]].map(([t, b, d]) => tile(spec(two, "rounded", t, 56), b, d)).join("")}</div>
+      <div class="g-scroll"><table class="g-table"><thead><tr><th>Tone</th><th>How it is made</th></tr></thead><tbody>
+      <tr><td>Stroke</td><td>Every shape as an outline.</td></tr>
+      <tr><td>Duotone</td><td>The body shape is filled at 40% under the outline.</td></tr>
+      <tr><td>Twotone</td><td>The shape marked secondary is drawn at 40%. Without one, twotone equals stroke.</td></tr>
+      <tr><td>Solid</td><td>The body is filled and grown by half a stroke, so it matches the outline size. Details are cut out as real paths, with no masks.</td></tr></tbody></table></div>
+      <div class="g-row">${tile(spec(line, "rounded", "stroke", 48), "Line icon, outline", "Stroke 1.5")}${tile(spec(line, "rounded", "solid", 48), "Line icon, solid", "The same lines at 2.25")}</div>
+      <p class="g-text">An icon with no body, such as an arrow or a tick, is a <b>line icon</b>. Its duotone equals its stroke, and its solid is the same lines made heavier.</p>`)}
+  ${card("anatomy", "Anatomy of an icon", "Draw once", `<div class="g-two"><div><h3>Parts</h3>${li(["<b>Body.</b> The main closed shape. It is filled in duotone and solid.", "<b>Details.</b> Lines and dots on top of the body. In solid they are cut out of it.", "<b>Secondary shape.</b> The one part that fades in twotone.", "<b>Tone-only details.</b> A few icons show a different detail in solid, such as the door of the home icon."])}</div>
+      <div><h3>Shapes we draw with</h3>${li(["Rectangles, circles, lines and dots on the grid.", "Point paths, where each point carries its own corner radius.", "Free curves for forms a point list cannot describe, such as a heart or a cloud. These look the same in every corner style."])}</div></div>`)}
+  ${card("families", "Families", "Compose", `<div class="g-row">${fam.map(([a, b, t, d]) => `<div class="g-spec r r-in2"><div class="g-plus">${spec(a, "rounded", "stroke", 40)}<em>to</em>${spec(b, "rounded", "stroke", 40)}</div><div><b>${t}</b><span>${d}</span></div></div>`).join("")}</div>
+      <p class="g-text">A new meaning is made from an existing icon wherever possible. One line adds a badge, a slash, a container, a label or a scan frame to a base icon, and all twelve variants follow. This keeps related icons identical in size and weight.</p>`)}
+  ${card("naming", "Naming", "kebab-case", `<div class="g-names">${names.map((x) => `<span class="g-name r r-chip">${spec(x, "rounded", "stroke", 18)}${x}</span>`).join("")}</div>
+      ${li(["Lower case words joined by a hyphen.", "The object comes first and the modifier after it: <code class=\"k\">alarm-plus</code>, not plus-alarm.", "<code class=\"k\">-off</code> means the slashed version. <code class=\"k\">-circle</code> and <code class=\"k\">-square</code> mean a container.", "Short, plain names. Other names people search for are kept as tags, so search still finds the icon.", "Every icon belongs to exactly one category. The build fails if an icon has none."])}`)}
+  ${card("rules", "Do and avoid", "Checklist", `<div class="g-two"><div><h3>Do</h3>${li(["Draw every icon ourselves, from its name and meaning.", "Keep one clear body and as few details as the meaning needs.", "Use <code class=\"k\">currentColor</code>, so the icon takes the colour of the text around it.", "Mark an icon with no body as a line icon.", "Check all twelve variants before adding an icon, solid most of all."])}</div>
+      <div><h3>Avoid</h3>${li(["Copying or tracing paths from another icon library.", "Drawing brand or trademark logos.", "Letting any shape leave the live area.", "Masks, gradients or fixed colours inside an icon.", "A new drawing where a family of an existing icon would do."], false)}</div></div>`)}`;
+}
+let lastSec = null;
 let galleryKey = null;
 function draw() {
   const names = Object.keys(ICONS);
@@ -376,6 +496,16 @@ function draw() {
   root.style.setProperty("--icon-color", colorCss());
   $("total").textContent = `${names.length.toLocaleString("en")} icons, ${(names.length * 12).toLocaleString("en")} variants`;
   if (!$("mark").innerHTML) $("mark").innerHTML = icon("sparkle", 18, "solid");
+
+  document.querySelector(".app").dataset.view = state.view;
+  choice("ctl-view", [["library", "Library"], ["guide", "Guidelines"]], "view", (v, l) => `${icon(v === "library" ? "grid" : first("book", "book-open", "file-text", "file"), 16)}&nbsp; ${l}`);
+  choice("ctl-sec", SECTIONS.map(([v, l]) => [v, l]), "sec", (value, label) => `${icon(first(SECTIONS.find((x) => x[0] === value)[2], "circle"))}<span class="truncate">${label}</span>`, "r-sm");
+  if (state.view === "guide") {
+    guide();
+    if (location.hash !== "#guidelines") history.replaceState(null, "", "#guidelines");
+    if (lastSec !== null && lastSec !== state.sec) document.getElementById("sec-" + state.sec).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    lastSec = state.sec;
+  } else { lastSec = null; if (location.hash === "#guidelines") history.replaceState(null, "", location.pathname + location.search); }
 
   const q = state.q.trim().toLowerCase();
   const hit = (n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)) || ICONS[n].category.toLowerCase().includes(q);
