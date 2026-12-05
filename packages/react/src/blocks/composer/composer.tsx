@@ -66,7 +66,7 @@ export interface ComposerProps {
 }
 
 const ICON_BUTTON = cx(
-  "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-secondary",
+  "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary",
   "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
   focusRing,
 );
@@ -109,8 +109,8 @@ export function Composer({
 
   return (
     <form onSubmit={send} className={cx("flex w-full flex-col gap-2", className)}>
-      <ComposerLoader active={isWorking} radius={10} className="w-full">
-        <div className="flex flex-col gap-1.5 rounded-panel border border-line-field p-1.5 shadow-raised">
+      <ComposerLoader active={isWorking} radius="var(--radius-panel)" surface={false} className="w-full">
+        <div className="flex flex-col gap-1.5 rounded-panel border border-line-field bg-surface p-1.5 shadow-raised">
           {files.length > 0 && (
             <ul aria-label="Attached files" className="flex flex-wrap gap-1.5 px-1.5 pt-1">
               {files.map((file, i) => (
@@ -120,7 +120,7 @@ export function Composer({
                   <AriaButton
                     aria-label={`Remove ${file.name}`}
                     onPress={() => setFiles((list) => list.filter((_, j) => j !== i))}
-                    className={cx("flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-icon-secondary data-[hovered]:bg-muted data-[hovered]:text-fg", focusRing)}
+                    className={cx("flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-chip text-icon-secondary data-[hovered]:bg-muted data-[hovered]:text-fg", focusRing)}
                   >
                     <RiCloseLine aria-hidden className="size-3.5" />
                   </AriaButton>
@@ -177,7 +177,7 @@ export function Composer({
               <AriaButton
                 aria-label={`Model: ${modelLabel}`}
                 className={cx(
-                  "flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-body-sm-strong text-fg-secondary",
+                  "flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-control-sm px-2.5 text-body-sm-strong text-fg-secondary",
                   "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover data-[hovered]:text-fg",
                   focusRing,
                 )}
@@ -204,13 +204,13 @@ export function Composer({
                   setListening(next);
                   onVoiceChange(next);
                 }}
-                className="size-9 rounded-full px-0 data-[selected]:bg-accent-600 data-[selected]:text-on-action data-[selected]:ring-0"
+                className="size-9 rounded-control-sm px-0 data-[selected]:bg-accent-600 data-[selected]:text-on-action data-[selected]:ring-0"
               />
             )}
             {isWorking ? (
-              <Button type="button" iconOnly leadingIcon={RiStopFill} aria-label="Stop" variant="secondary" onPress={onStop} className="size-9 rounded-full p-0" />
+              <Button type="button" iconOnly leadingIcon={RiStopFill} aria-label="Stop" variant="secondary" onPress={onStop} className="size-9 rounded-control-sm p-0" />
             ) : (
-              <Button type="submit" iconOnly leadingIcon={RiArrowUpLine} aria-label="Send" isDisabled={!canSend} className="size-9 rounded-full p-0" />
+              <Button type="submit" iconOnly leadingIcon={RiArrowUpLine} aria-label="Send" isDisabled={!canSend} className="size-9 rounded-control-sm p-0" />
             )}
           </div>
         </div>

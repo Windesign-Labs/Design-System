@@ -3,7 +3,6 @@
   "blocks/settings/settings-modal.tsx": 1,
   "blocks/settings/settings-storage.tsx": 1,
   "blocks/settings/settings-tools.tsx": 1,
-  "blocks/sidebar/dashboard-sidebar.tsx": 1,
   "blocks/sidebar/dashboard-team-menu.tsx": 1,
   "blocks/sidebar/dashboard-user-menu.tsx": 1,
   "components/color-picker/color-picker.tsx": 1,

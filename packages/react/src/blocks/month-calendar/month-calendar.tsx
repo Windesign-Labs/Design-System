@@ -103,18 +103,18 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
           <Heading className="flex-1 text-title-sm-emphasis text-fg" />
           <AriaButton
             slot="previous"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-full text-icon-secondary data-[hovered]:bg-surface-hover", focusRing)}
+            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
           >
             <RiArrowLeftSLine aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
           <AriaButton
             slot="next"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-full text-icon-secondary data-[hovered]:bg-surface-hover", focusRing)}
+            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
           >
             <RiArrowRightSLine aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
         </header>
-        <CalendarGrid weekdayStyle="short" className="w-full table-fixed border-collapse">
+        <CalendarGrid weekdayStyle="short" className="w-full table-fixed border-collapse [&_td]:border-t [&_td]:border-line [&_td]:p-0.5">
           <CalendarGridHeader>
             {(day) => <CalendarHeaderCell className="pb-2 text-start text-caption-strong text-fg-secondary">{day}</CalendarHeaderCell>}
           </CalendarGridHeader>
@@ -126,7 +126,8 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
                   date={date}
                   className={({ isFocusVisible }) =>
                     cx(
-                      "group flex h-24 cursor-pointer flex-col gap-1 overflow-hidden border-t border-line p-1.5 outline-none transition-colors",
+                      "group flex h-24 cursor-pointer flex-col gap-1 overflow-hidden rounded-tile p-1.5 outline-none",
+                      "transition-colors duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                       "data-[hovered]:bg-surface-hover data-[selected]:bg-sunken data-[outside-month]:opacity-40",
                       isFocusVisible && focusRingInset,
                     )
@@ -136,7 +137,8 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
                     <>
                       <span
                         className={cx(
-                          "flex size-6 items-center justify-center rounded-full text-body-sm-strong tabular-nums",
+                          "flex size-6 items-center justify-center rounded-chip text-body-sm-strong tabular-nums",
+                          "transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
                           isToday ? "bg-action-primary text-on-action" : "text-fg group-data-[selected]:bg-strong",
                         )}
                       >

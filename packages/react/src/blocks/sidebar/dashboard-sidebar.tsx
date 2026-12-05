@@ -7,6 +7,7 @@ import { useTemplateCopy } from "../../foundations/template-copy";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ComponentType,
@@ -116,9 +117,9 @@ function NavItem({
         collapsed ? "w-9" : "w-full",
         // The current page: a paper row lifted off the sunken rail, marked by
         // a short accent rule in its margin (the same mark as a chosen Select option).
-        isSelected
-          ? "bg-surface before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600"
-          : "hover:bg-sunken-hover",
+        // The paper fill and accent rule of the current page are drawn by
+        // NavHighlight behind the rows, so they slide from row to row.
+        isSelected ? "bg-transparent" : "hover:bg-sunken-hover",
       )}
     >
       <span className="flex min-w-0 items-center gap-2">
@@ -140,6 +141,54 @@ function NavItem({
       {badge && <Collapsible collapsed={collapsed}>{badge}</Collapsible>}
     </a>
   ));
+}
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * The current page's fill: a paper tile with a short accent rule in its
+ * margin (the same mark as a chosen Select option). One tile behind all the
+ * rows, measured from the row marked `aria-current`, so choosing another page
+ * slides it there instead of switching fills. It only animates after the
+ * first measure, so it never flies in from the corner.
+ */
+function NavHighlight({ selected, collapsed }: { selected: string; collapsed: boolean }) {
+  // The marker always renders (hidden until measured) so it can find its
+  // own nav: a ref on the parent is not attached yet when this effect runs.
+  const self = useRef<HTMLSpanElement>(null);
+  const [box, setBox] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  const [ready, setReady] = useState(false);
+  useIsomorphicLayoutEffect(() => {
+    const el = self.current?.parentElement;
+    if (!el) return;
+    const measure = () => {
+      const row = el.querySelector<HTMLElement>('[aria-current="page"]');
+      setBox(row ? { top: row.offsetTop, left: row.offsetLeft, width: row.offsetWidth, height: row.offsetHeight } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.querySelectorAll("a").forEach((row) => ro.observe(row));
+    return () => ro.disconnect();
+  }, [selected, collapsed]);
+  useEffect(() => {
+    if (!box || ready) return;
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, [box, ready]);
+  return (
+    <span
+      ref={self}
+      aria-hidden
+      className={cx(
+        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface",
+        !box && "invisible",
+        "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600",
+        ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+      )}
+      style={box ? { transform: `translate(${box.left}px, ${box.top}px)`, width: box.width, height: box.height } : undefined}
+    />
+  );
 }
 
 /** A primary navigation row. Rows without an `href` are decoration only. */
@@ -513,7 +562,8 @@ export function DashboardSidebar({
               collapsed column is exactly as wide as a 36px item, so padding
               here pushes every item 2px right and the rail's own clip shaves
               that much off its selected fill and hover state. */}
-          <nav className={cx("flex w-full flex-col gap-1", !collapsed && "px-0.5")}>
+          <nav className={cx("relative flex w-full flex-col gap-1", !collapsed && "px-0.5")}>
+            <NavHighlight selected={selected} collapsed={collapsed} />
             <NavRows
               items={items}
               query={normalizedQuery}

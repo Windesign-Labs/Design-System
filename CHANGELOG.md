@@ -53,6 +53,18 @@ angle so they never flip mid-sweep.
   fix applies to variable pie, box plot, word cloud, Gantt and the agent
   creator's blink.
 
+### Composer, calendar and sidebar polish
+
+- **Composer:** one border, not two. `ComposerLoader` takes a CSS `radius`
+  (e.g. `var(--radius-panel)`) so its light follows the theme's corner, and
+  the composer draws a single field edge. The model button, the add, voice,
+  send and stop buttons use the control radius instead of full pills.
+- **MonthCalendar:** hovered and selected days are rounded tiles with the
+  tile radius (the week rules stay on the cells), the day number and the
+  month arrows use the system radius, and colour changes ease.
+- **DashboardSidebar:** the current page's fill slides from row to row
+  (300ms glide) instead of jumping.
+
 ### One theme: the Smooth design theme
 
 - The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon
