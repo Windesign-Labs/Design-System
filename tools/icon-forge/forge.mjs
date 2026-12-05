@@ -100,6 +100,32 @@ export function shapeD(shape, corner) {
 const visible = (shape, tone) =>
   !(shape.only && !shape.only.includes(tone)) && !(shape.not && shape.not.includes(tone));
 
+// ---- clear zones: a badge or a slash cuts the drawing underneath -------------
+const round = (d) => d.replace(/-?\d*\.\d+(e-?\d+)?/g, (m) => n(parseFloat(m)));
+function clearZone(glyph) {
+  let zone = null;
+  for (const z of glyph.clear || []) {
+    let item;
+    if (z.circle) item = new paper.Path.Circle(new paper.Point(z.circle[0], z.circle[1]), z.circle[2]);
+    else {
+      const [a, b, hw] = z.band;
+      const u = unit(sub(b, a)), nrm = [-u[1] * hw, u[0] * hw];
+      item = new paper.Path({ segments: [[a[0] + nrm[0], a[1] + nrm[1]], [b[0] + nrm[0], b[1] + nrm[1]], [b[0] - nrm[0], b[1] - nrm[1]], [a[0] - nrm[0], a[1] - nrm[1]]], closed: true });
+    }
+    zone = zone ? zone.unite(item) : item;
+  }
+  return zone;
+}
+/** Path data of the shapes, with the clear zone removed from all but the "over" shapes. */
+function cutD(shapes, corner, zone, filled) {
+  return shapes.map((s) => {
+    const d = shapeD(s, corner);
+    if (!zone || s.over) return d;
+    const cut = new paper.Path(d).subtract(zone, { trace: filled, insert: false });
+    return cut.isEmpty() ? "" : round(cut.pathData);
+  }).join("");
+}
+
 // ---- solid: real outlines, merged into one filled path ---------------------
 function toPaper(shape, corner, extend = 0) {
   if (shape.d) return new paper.Path(shape.d);
@@ -128,7 +154,8 @@ function solidD(glyph, corner) {
       cap: square ? "butt" : "round", join, limit: 8,
     });
   };
-  const shapes = glyph.shapes.filter((s) => visible(s, "solid"));
+  const all = glyph.shapes.filter((s) => visible(s, "solid"));
+  const shapes = all.filter((s) => !s.over);
   let acc = null;
   const add = (item) => { acc = acc ? acc.unite(item) : item; };
   for (const s of shapes) {
@@ -141,8 +168,13 @@ function solidD(glyph, corner) {
     if (s.solid !== "cut") continue;
     acc = acc.subtract(s.fill && !s.dot ? toPaper({ ...s, closed: true }, corner) : strokeOutline(s));
   }
-  // Round to the same precision as the stroke paths.
-  return acc.pathData.replace(/-?\d*\.\d+/g, (m) => n(parseFloat(m)));
+  // A badge or slash sits in its own clearing, drawn a little bolder.
+  const zone = clearZone(glyph);
+  if (zone) acc = acc.subtract(zone);
+  for (const s of all.filter((x) => x.over)) {
+    add(s.fill && !s.dot ? PaperOffset.offset(toPaper(s, corner), STROKE / 2, { join, limit: 8 }) : strokeOutline({ solidWidth: 2, ...s }));
+  }
+  return round(acc.pathData);
 }
 
 // ---- render ----------------------------------------------------------------
@@ -153,7 +185,8 @@ export function render(glyph, corner, tone) {
     return { attrs: { fill: "currentColor" }, body: `<path d="${solidD(glyph, corner)}"/>` };
   }
   const shapes = glyph.shapes.filter((s) => visible(s, tone));
-  const d = (list) => list.map((s) => shapeD(s, corner)).join("");
+  const zone = clearZone(glyph);
+  const d = (list, filled = false) => cutD(list, corner, zone, filled);
   const attrs = {
     fill: "none", stroke: "currentColor", "stroke-width": String(STROKE),
     "stroke-linecap": c.cap, "stroke-linejoin": c.join,
@@ -168,7 +201,7 @@ export function render(glyph, corner, tone) {
   } else {
     const bodies = shapes.filter((s) => s.fill && s.solid !== "cut");
     if (!bodies.length) return { attrs, body: `<path d="${d(shapes)}"/>` };
-    body = `<path fill="currentColor" stroke="none" opacity="${SECONDARY_OPACITY}" d="${d(bodies)}"/><path d="${d(shapes)}"/>`;
+    body = `<path fill="currentColor" stroke="none" opacity="${SECONDARY_OPACITY}" d="${d(bodies, true)}"/><path d="${d(shapes)}"/>`;
   }
   return { attrs, body };
 }
@@ -183,7 +216,7 @@ export function lint(glyph) {
   const out = [];
   const lo = 2 + STROKE / 2 - 0.5, hi = GRID - lo; // centre lines stay inside 2.25 .. 21.75
   for (const s of glyph.shapes) {
-    if (s.d || (s.only?.includes("solid") && s.solid === "cut")) continue;
+    if (s.d || s.over || (s.only?.includes("solid") && s.solid === "cut")) continue;
     const xs = s.circle
       ? [s.circle[0] - s.circle[2], s.circle[0] + s.circle[2], s.circle[1] - s.circle[2], s.circle[1] + s.circle[2]]
       : s.pts.flatMap((p) => [p[0], p[1]]);

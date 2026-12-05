@@ -2,14 +2,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as glyphs from "./glyphs/index.mjs";
+import { existsSync } from "node:fs";
+import glyphs from "./glyphs/all.mjs";
 import { CORNERS, TONES, lint, render, toSvg } from "./forge.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "out");
 const data = {};
 const problems = [];
-for (const glyph of Object.values(glyphs)) {
+for (const glyph of glyphs) {
+  try { render(glyph, "rounded", "solid"); } catch (e) { problems.push(`${glyph.name}: ${e.message}`); continue; }
   problems.push(...lint(glyph));
   data[glyph.name] = { tags: glyph.tags };
   for (const corner of Object.keys(CORNERS)) {
@@ -24,10 +26,14 @@ for (const glyph of Object.values(glyphs)) {
   }
 }
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-writeFileSync(join(out, "icons.json"), JSON.stringify(data));
-const sources = Object.fromEntries(Object.values(glyphs).map((g) => [g.name, readFileSync(join(here, "glyphs", `${g.name}.mjs`), "utf8")]));
-const page = readFileSync(join(here, "showcase.template.html"), "utf8")
-  .replace("/*ICONS*/null", () => JSON.stringify(data))
-  .replace("/*SOURCES*/null", () => JSON.stringify(sources).replace(/</g, "\\u003c"));
-writeFileSync(join(out, "showcase.html"), page);
+// One record per line, so a diff of the data stays readable.
+const lines = (rows) => "[\n" + rows.map((r) => JSON.stringify(r)).join(",\n") + "\n]\n";
+writeFileSync(join(out, "icons.json"), lines(glyphs.map((g) => ({ name: g.name, ...data[g.name] }))));
+const sources = Object.fromEntries(glyphs.map((g) => {
+  const file = join(here, "glyphs", `${g.name}.mjs`);
+  if (existsSync(file)) return [g.name, readFileSync(file, "utf8")];
+  return [g.name, g.made ? `// Not drawn by hand. Built from another icon:\n${g.made}` : `// From glyphs/pack.mjs\n${JSON.stringify({ name: g.name, kind: g.kind, shapes: g.shapes }, null, 1)}`];
+}));
+writeFileSync(join(out, "sources.json"), lines(Object.entries(sources)));
+writeFileSync(join(out, "index.html"), readFileSync(join(here, "showcase.template.html"), "utf8"));
 console.log(`${Object.keys(data).length} glyphs x ${Object.keys(CORNERS).length} corners x ${TONES.length} tones = ${Object.keys(data).length * 12} icons`);

@@ -129,7 +129,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
         <input id="q" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off">
         <span class="count" id="count"></span>
       </div>
-      <div class="tiles" id="gallery"></div>
+      <div class="tiles" id="gallery"><p class="empty">Loading icons…</p></div>
     </main>
     <aside class="inspector" aria-label="Selected icon">
       <div class="insp-top">
@@ -165,19 +165,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
         <li><b>Sharp.</b> No radius, square line ends, mitred joins. Curves that are part of the drawing stay curved.</li>
         <li><b>Duotone.</b> The body shape is filled at 40% under the outline.</li>
         <li><b>Twotone.</b> The shape marked secondary is drawn at 40%.</li>
+        <li><b>Families.</b> A badge (plus, check, lock, AI sparkle and more), a slash for off, or a circle or square container is added to any base icon by one line, and all twelve variants follow.</li>
         <li><b>Solid.</b> The body is filled and grown by half a stroke so it matches the outline size. Details are cut out of it as real paths, with no masks.</li>
       </ul>
     </div>
     <div>
-      <p class="cap">The complete source of <b id="src-name"></b>. This is all a new icon needs.</p>
+      <p class="cap">How <b id="src-name"></b> is made. A base icon is a few shapes; a badge, slash or container version is built from a base automatically.</p>
       <div class="code"><pre id="src" tabindex="0"></pre></div>
     </div>
   </section>
 </div>
 
 <script>
-const ICONS = /*ICONS*/null;
-const SOURCES = /*SOURCES*/null;
+let ICONS = {};
+let SOURCES = {};
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
@@ -251,6 +252,7 @@ function seg(id, options, key) {
   }
 }
 
+let galleryKey = null;
 function draw() {
   seg("ctl-size", [16, 20, 24, 32, 48].map((s) => [s, s + "px"]), "size");
   seg("ctl-stroke", [1, 1.5, 2].map((s) => [s, String(s)]), "stroke");
@@ -267,6 +269,12 @@ function draw() {
   const shown = names.filter((n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)));
   $("count").textContent = `${shown.length} of ${names.length} · ${state.corner} · ${state.tone}`;
   const g = $("gallery");
+  // The grid is rebuilt only when what it shows changes, not on every click.
+  const key = [q, state.corner, state.tone, state.stroke].join("|");
+  if (key === galleryKey) {
+    for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.name === state.name));
+  } else {
+  galleryKey = key;
   g.innerHTML = shown.length ? "" : `<p class="empty">No icon matches. Send the name in the thread and it gets drawn.</p>`;
   for (const name of shown) {
     const b = document.createElement("button");
@@ -274,8 +282,10 @@ function draw() {
     b.className = "cell tile";
     b.setAttribute("aria-pressed", String(state.name === name));
     b.innerHTML = svgString(ICONS[name][state.corner][state.tone], 24) + `<span>${name}</span>`;
+    b.dataset.name = name;
     b.addEventListener("click", () => { state.name = name; draw(); });
     g.appendChild(b);
+  }
   }
   const m = $("matrix");
   m.innerHTML = `<span></span>` + TONES.map(([, l]) => `<span class="col">${l}</span>`).join("");
@@ -312,7 +322,7 @@ function draw() {
   const solidNote = state.tone === "solid" && state.stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting does not change them. " : "";
   $("note").textContent = solidNote + (NOTES[state.fw] || "");
   $("src-name").textContent = state.name;
-  $("src").textContent = SOURCES[state.name].trim();
+  $("src").textContent = (SOURCES[state.name] || "Loading…").trim();
   $("copy").textContent = "Copy";
 }
 
@@ -381,7 +391,17 @@ $("export").addEventListener("click", async (e) => {
   }
 });
 $("q").addEventListener("input", (e) => { state.q = e.target.value; draw(); });
-draw();
+(async () => {
+  try {
+    const rows = await (await fetch("icons.json")).json();
+    for (const { name, ...rest } of rows) ICONS[name] = rest;
+    draw();
+    SOURCES = Object.fromEntries(await (await fetch("sources.json")).json());
+    draw();
+  } catch {
+    $("gallery").innerHTML = `<p class="empty">The icon data did not load. Reload the page to try again.</p>`;
+  }
+})();
 </script>
 </body>
 </html>
