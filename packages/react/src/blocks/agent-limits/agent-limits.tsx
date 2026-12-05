@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Label, Meter } from "react-aria-components";
 import { motion, useReducedMotion } from "motion/react";
-import { RiErrorWarningLine } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
 import { easing } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 
@@ -100,7 +100,7 @@ export function AgentLimits({ context, quotas = [], plan, warnAt = 0.8, contextA
         </ul>
         {contextLevel !== "ok" && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-sunken px-3 py-2">
-            <RiErrorWarningLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+            <AlertCircleIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
             <p className="flex-1 text-body-sm text-fg">
               {contextLevel === "full" ? "The context is full; older messages are being dropped." : "The context is nearly full. Compact it to keep going without losing the thread."}
             </p>

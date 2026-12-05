@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type HTMLAttributes, type ImgHTMLAttributes, type ReactNode } from "react";
-import { RiImageLine } from "@remixicon/react";
+import { ImageIcon } from "../../icons/generated/image";
 import { cx } from "../../utils/cx";
 
 /**
@@ -73,7 +73,7 @@ export function Image({ alt, ratio, fit = "cover", caption, figureLabel, frameCl
       <span aria-hidden className="absolute inset-0 animate-skeleton" />
     ) : status === "error" ? (
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-4 text-center text-body-sm text-fg-secondary">
-        <RiImageLine aria-hidden className="size-6 text-icon-tertiary" />
+        <ImageIcon aria-hidden className="size-6 text-icon-tertiary" />
         {alt && <span className="line-clamp-2">{alt}</span>}
       </span>
     ) : null;

@@ -3,7 +3,8 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button as AriaButton, Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "motion/react";
-import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CloseIcon } from "../../icons/generated/close";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -152,14 +153,14 @@ export function GlassSheet({
               <header className="flex items-center gap-3 px-3 pb-2">
                 <AriaButton slot="close" aria-label={closeLabel} onPress={() => onOpenChange(false)} className={cx(ROUND_BUTTON, "text-fg")}>
                   <GlassMaterial />
-                  <RiCloseLine aria-hidden className="size-5" />
+                  <CloseIcon aria-hidden className="size-5" />
                 </AriaButton>
                 <Heading slot="title" className="min-w-0 flex-1 truncate text-center text-body-md-strong text-fg">
                   {title}
                 </Heading>
                 {onConfirm ? (
                   <AriaButton aria-label={confirmLabel} onPress={onConfirm} className={cx(ROUND_BUTTON, "bg-accent-600 text-on-action")}>
-                    <RiCheckLine aria-hidden className="size-5" />
+                    <CheckIcon aria-hidden className="size-5" />
                   </AriaButton>
                 ) : (
                   <span aria-hidden className="size-11 shrink-0" />

@@ -12,7 +12,7 @@ import {
   startOfYear,
   today,
 } from "@internationalized/date";
-import { RiCalendarLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
 import { AnimatePresence, motion } from "motion/react";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -199,7 +199,7 @@ export function DateRangePicker({
       }}
     >
       <AriaButton ref={triggerRef} isDisabled={isDisabled} className={cx(triggerButtonClassName, className)}>
-        <RiCalendarLine className="size-icon-md shrink-0 text-icon" aria-hidden />
+        <CalendarIcon className="size-icon-md shrink-0 text-icon" aria-hidden />
         <span className="flex items-center justify-center whitespace-nowrap px-1 text-body-md-strong text-fg">
           {committedValue
             ? `${formatTriggerDate(committedValue.start, locale)} - ${formatTriggerDate(committedValue.end, locale)}`

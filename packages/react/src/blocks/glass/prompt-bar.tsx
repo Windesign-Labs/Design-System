@@ -2,7 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { Button as AriaButton, Input, TextField } from "react-aria-components";
-import { RiAddLine, RiArrowUpLine, RiMicLine, RiStopFill } from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { MicIcon } from "../../icons/generated/mic";
+import { PlusIcon } from "../../icons/generated/plus";
+import { StopSolidIcon } from "../../icons/generated/stop";
 import { FIELD_INPUT } from "../../recipes/field";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -51,7 +54,7 @@ export function PromptBar({ placeholder = "Ask anything", "aria-label": ariaLabe
     <form onSubmit={submit} className={cx("glass-thick flex h-14 w-full max-w-lg items-center gap-1 rounded-full px-2 text-fg", className)}>
       {onAttach && (
         <AriaButton aria-label="Attach" onPress={onAttach} className={ROUND}>
-          <RiAddLine aria-hidden className="size-5" />
+          <PlusIcon aria-hidden className="size-5" />
         </AriaButton>
       )}
       {listening ? (
@@ -71,12 +74,12 @@ export function PromptBar({ placeholder = "Ask anything", "aria-label": ariaLabe
       )}
       {onVoice && !message && (
         <AriaButton aria-label={listening ? "Stop listening" : "Speak"} aria-pressed={listening} onPress={() => listen(!listening)} className={ROUND}>
-          {listening ? <RiStopFill aria-hidden className="size-5" /> : <RiMicLine aria-hidden className="size-5" />}
+          {listening ? <StopSolidIcon aria-hidden className="size-5" /> : <MicIcon aria-hidden className="size-5" />}
         </AriaButton>
       )}
       {message && (
         <AriaButton type="submit" aria-label="Send" className={cx(ROUND, "bg-accent-600 text-on-action data-[hovered]:bg-accent-700")}>
-          <RiArrowUpLine aria-hidden className="size-5" />
+          <ArrowUpIcon aria-hidden className="size-5" />
         </AriaButton>
       )}
     </form>

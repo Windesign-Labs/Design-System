@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { Button as AriaButton, ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { motion, useReducedMotion } from "motion/react";
-import { RiCameraSwitchLine } from "@remixicon/react";
+import { CameraRefreshIcon } from "../../icons/generated/camera-refresh";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -69,7 +69,7 @@ export function CameraBar({ modes, defaultMode, onModeChange, onCapture, onFlip,
           <span aria-hidden className="size-14 rounded-full bg-fg shadow-glass-bevel" />
         </AriaButton>
         <AriaButton aria-label="Flip camera" onPress={onFlip} className={SIDE}>
-          <RiCameraSwitchLine aria-hidden className="size-6" />
+          <CameraRefreshIcon aria-hidden className="size-6" />
         </AriaButton>
       </div>
     </div>

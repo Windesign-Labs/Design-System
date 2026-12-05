@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { fromDate, getLocalTimeZone, toCalendarDate } from "@internationalized/date";
-import { RiAddLine } from "@remixicon/react";
+import { PlusIcon } from "../icons/generated/plus";
 import { MonthCalendar, type CalendarEvent, type EventCategory } from "../blocks/month-calendar/month-calendar";
 import { Button } from "../components/button/button";
 import { Calendar } from "../components/calendar/calendar";
@@ -113,7 +113,7 @@ export function CalendarTemplate({ className }: TemplateProps) {
   return (
     <TemplateRoot className={cx("@container/cal", className)}>
       <aside aria-label="Calendars" className="hidden w-84 shrink-0 flex-col gap-6 overflow-y-auto border-e border-line p-3 @3xl/cal:flex">
-        <Button leadingIcon={RiAddLine} onPress={newEventAtNextHour} className="self-start">
+        <Button leadingIcon={PlusIcon} onPress={newEventAtNextHour} className="self-start">
           New event
         </Button>
         <Calendar aria-label="Go to date" value={toCalendarDate(fromDate(date, tz))} onChange={(d) => setDate(d.toDate(tz))} className="w-full border-0 p-0" />
@@ -164,7 +164,7 @@ export function CalendarTemplate({ className }: TemplateProps) {
                 Day
               </ToggleButton>
             </ToggleButtonGroup>
-            <Button size="sm" leadingIcon={RiAddLine} onPress={newEventAtNextHour} className="@3xl/cal:hidden">
+            <Button size="sm" leadingIcon={PlusIcon} onPress={newEventAtNextHour} className="@3xl/cal:hidden">
               New event
             </Button>
           </>

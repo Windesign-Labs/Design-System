@@ -3,7 +3,9 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
-import { RiArrowGoBackLine, RiCloseLine, RiHeartLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { HeartIcon } from "../../icons/generated/heart";
+import { UndoIcon } from "../../icons/generated/undo";
 import { IconButton } from "../../components/buttons/icon-button";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { layoutSpring } from "../../motion/tokens";
@@ -89,13 +91,13 @@ export function SwipeDeck<T>({ items, getKey, getLabel, renderItem, onSwipe, lef
         {!top && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-surface border border-dashed border-line-control text-body-md text-fg-secondary">
             That's everything
-            <IconButton icon={RiArrowGoBackLine} size="small" aria-label="Start over" onClick={() => setIndex(0)} />
+            <IconButton icon={UndoIcon} size="small" aria-label="Start over" onClick={() => setIndex(0)} />
           </div>
         )}
       </div>
       <div className="flex gap-4">
-        <IconButton icon={RiCloseLine} aria-label={top ? `${leftLabel}: ${getLabel(top)}` : leftLabel} disabled={!top} onClick={() => swipe("left")} />
-        <IconButton icon={RiHeartLine} aria-label={top ? `${rightLabel}: ${getLabel(top)}` : rightLabel} disabled={!top} onClick={() => swipe("right")} />
+        <IconButton icon={CloseIcon} aria-label={top ? `${leftLabel}: ${getLabel(top)}` : leftLabel} disabled={!top} onClick={() => swipe("left")} />
+        <IconButton icon={HeartIcon} aria-label={top ? `${rightLabel}: ${getLabel(top)}` : rightLabel} disabled={!top} onClick={() => swipe("right")} />
       </div>
       <VisuallyHidden aria-live="polite">{top ? `${getLabel(top)}, ${index + 1} of ${items.length}` : "No cards left"}</VisuallyHidden>
     </div>

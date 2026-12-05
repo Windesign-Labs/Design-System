@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Button as AriaButton, Tag as AriaTag, TagGroup as AriaTagGroup, TagList, Text } from "react-aria-components";
 import type { TagGroupProps as AriaTagGroupProps, TagListProps, TagProps as AriaTagProps } from "react-aria-components";
-import { RiCloseLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
 import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_ERROR } from "../../recipes/field";
@@ -90,7 +90,7 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
                 "group-data-[selected]:text-on-action",
               )}
             >
-              <RiCloseLine aria-hidden className="size-3.5" />
+              <CloseIcon aria-hidden className="size-3.5" />
             </AriaButton>
           )}
         </>

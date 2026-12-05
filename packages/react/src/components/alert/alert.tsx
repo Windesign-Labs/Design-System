@@ -1,7 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiCheckboxCircleLine, RiCloseLine, RiErrorWarningLine, RiInformationLine, RiAlertLine } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { AlertTriangleIcon } from "../../icons/generated/alert-triangle";
+import { CheckCircleIcon } from "../../icons/generated/check-circle";
+import { CloseIcon } from "../../icons/generated/close";
+import { InfoCircleIcon } from "../../icons/generated/info-circle";
 import type { IconComponent } from "../button/button";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -20,11 +24,11 @@ import { cx } from "../../utils/cx";
 export type AlertTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 const TONE: Record<AlertTone, { box: string; accent: string; icon: IconComponent }> = {
-  neutral: { box: "bg-sunken border-line", accent: "text-fg", icon: RiInformationLine },
-  info: { box: "bg-status-info border-transparent", accent: "text-status-info-text", icon: RiInformationLine },
-  success: { box: "bg-status-success border-transparent", accent: "text-status-success-text", icon: RiCheckboxCircleLine },
-  warning: { box: "bg-status-warning border-transparent", accent: "text-status-warning-text", icon: RiAlertLine },
-  danger: { box: "bg-status-danger border-transparent", accent: "text-status-danger-text", icon: RiErrorWarningLine },
+  neutral: { box: "bg-sunken border-line", accent: "text-fg", icon: InfoCircleIcon },
+  info: { box: "bg-status-info border-transparent", accent: "text-status-info-text", icon: InfoCircleIcon },
+  success: { box: "bg-status-success border-transparent", accent: "text-status-success-text", icon: CheckCircleIcon },
+  warning: { box: "bg-status-warning border-transparent", accent: "text-status-warning-text", icon: AlertTriangleIcon },
+  danger: { box: "bg-status-danger border-transparent", accent: "text-status-danger-text", icon: AlertCircleIcon },
 };
 
 export interface AlertProps {
@@ -65,7 +69,7 @@ export function Alert({ tone = "neutral", title, children, icon, actions, onDism
             focusRingNative,
           )}
         >
-          <RiCloseLine aria-hidden className="size-4" />
+          <CloseIcon aria-hidden className="size-4" />
         </button>
       )}
     </div>

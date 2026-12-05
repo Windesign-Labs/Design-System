@@ -2,7 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import { Button as AriaButton, Slider, SliderThumb, SliderTrack, ToggleButton } from "react-aria-components";
-import { RiPauseFill, RiPlayFill, RiSkipForwardFill } from "@remixicon/react";
+import { PauseSolidIcon } from "../../icons/generated/pause";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { SkipForwardSolidIcon } from "../../icons/generated/skip-forward";
 import type { IconComponent } from "../../components/button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -96,7 +98,7 @@ function TallSlider({ config, className }: { config: ControlSliderConfig; classN
 
 function MediaTile({ media, className }: { media: ControlCenterMedia; className?: string }) {
   const [playing, setPlaying] = useState(false);
-  const Icon = playing ? RiPauseFill : RiPlayFill;
+  const Icon = playing ? PauseSolidIcon : PlaySolidIcon;
   return (
     <LiquidGlass variant="clear" className={cx("flex flex-col justify-between gap-2 rounded-panel p-3 text-on-glass", className)}>
       <div className="flex min-w-0 items-center gap-2">
@@ -111,7 +113,7 @@ function MediaTile({ media, className }: { media: ControlCenterMedia; className?
           <Icon aria-hidden className="size-7" />
         </AriaButton>
         <AriaButton aria-label="Next" className={cx("flex size-11 cursor-pointer items-center justify-center rounded-full transition-[scale] data-[pressed]:scale-90 motion-reduce:transition-none", focusRing)}>
-          <RiSkipForwardFill aria-hidden className="size-6" />
+          <SkipForwardSolidIcon aria-hidden className="size-6" />
         </AriaButton>
       </div>
     </LiquidGlass>

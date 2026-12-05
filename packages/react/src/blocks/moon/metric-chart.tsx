@@ -13,7 +13,9 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "react-aria-components";
-import { RiArrowDownSLine, RiBarChartLine, RiLineChartLine } from "@remixicon/react";
+import { BarChartIcon } from "../../icons/generated/bar-chart";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { LineChartIcon } from "../../icons/generated/line-chart";
 import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartCard, ChartTooltip, chartColors, describeChange, format, quietAxis, seriesColor } from "../../charts/shared/chart-card";
 import { focusRing } from "../../recipes/focus-ring";
@@ -64,8 +66,8 @@ export interface MetricChartProps {
 }
 
 const KINDS = [
-  { id: "line", label: "Line chart", icon: RiLineChartLine },
-  { id: "bar", label: "Bar chart", icon: RiBarChartLine },
+  { id: "line", label: "Line chart", icon: LineChartIcon },
+  { id: "bar", label: "Bar chart", icon: BarChartIcon },
 ] as const;
 
 const DELTA_TONE = { lime: "text-status-success-text", rose: "text-status-danger-text", neutral: "text-fg-secondary" } as const;
@@ -119,7 +121,7 @@ export function MetricChart({
         <Select aria-label="Period" value={periodId} onChange={(key) => setPeriodId(String(key))}>
           <AriaButton className={cx("flex cursor-pointer items-center gap-1 rounded-control-xs text-body-sm text-fg", focusRing)}>
             <SelectValue />
-            <RiArrowDownSLine aria-hidden className="size-4" />
+            <ChevronDownIcon aria-hidden className="size-4" />
           </AriaButton>
           <AriaPopover className={cx(MENU_POPOVER_SURFACE, "min-w-40 p-1")}>
             <ListBox items={periods} className={cx(MENU_ITEMS_CONTAINER, "outline-none")}>

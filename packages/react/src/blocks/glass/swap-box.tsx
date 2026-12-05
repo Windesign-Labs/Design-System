@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button as AriaButton, Input, Label, NumberField } from "react-aria-components";
 import { motion, useReducedMotion } from "motion/react";
-import { RiArrowUpDownLine } from "@remixicon/react";
+import { SwapVerticalIcon } from "../../icons/generated/swap-vertical";
 import type { IconComponent } from "../../components/button/button";
 import { easing } from "../../motion/tokens";
 import { FIELD_INPUT } from "../../recipes/field";
@@ -94,7 +94,7 @@ export function SwapBox({ from, to, rate, defaultAmount = 1, onSwap, actionLabel
           className={cx("glass-panel absolute start-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border text-fg shadow-glass-lens rtl:translate-x-1/2", focusRing)}
         >
           <motion.span animate={{ rotate: flipped ? 180 : 0 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.3, ease: easing.overshoot }}>
-            <RiArrowUpDownLine aria-hidden className="size-5" />
+            <SwapVerticalIcon aria-hidden className="size-5" />
           </motion.span>
         </AriaButton>
       </div>

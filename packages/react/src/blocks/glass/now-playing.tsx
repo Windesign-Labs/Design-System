@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { Button as AriaButton, Slider, SliderThumb, SliderTrack } from "react-aria-components";
 import { motion, useReducedMotion } from "motion/react";
-import { RiPauseFill, RiPlayFill, RiSkipBackFill, RiSkipForwardFill, RiVolumeDownFill, RiVolumeUpFill } from "@remixicon/react";
+import { PauseSolidIcon } from "../../icons/generated/pause";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { SkipBackSolidIcon } from "../../icons/generated/skip-back";
+import { SkipForwardSolidIcon } from "../../icons/generated/skip-forward";
+import { VolumeSolidIcon } from "../../icons/generated/volume";
+import { VolumeLowSolidIcon } from "../../icons/generated/volume-low";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -83,7 +88,7 @@ export function NowPlaying({ queue, variant = "full", defaultIndex = 0, defaultP
     setPlaying(!playing);
     onPlayingChange?.(!playing);
   };
-  const PlayIcon = playing ? RiPauseFill : RiPlayFill;
+  const PlayIcon = playing ? PauseSolidIcon : PlaySolidIcon;
 
   if (variant === "mini") {
     return (
@@ -97,7 +102,7 @@ export function NowPlaying({ queue, variant = "full", defaultIndex = 0, defaultP
           <PlayIcon aria-hidden className="size-6" />
         </AriaButton>
         <AriaButton aria-label="Next track" onPress={() => go(index + 1)} className={cx(ROUND, "size-11 shrink-0")}>
-          <RiSkipForwardFill aria-hidden className="size-5" />
+          <SkipForwardSolidIcon aria-hidden className="size-5" />
         </AriaButton>
       </LiquidGlass>
     );
@@ -154,18 +159,18 @@ export function NowPlaying({ queue, variant = "full", defaultIndex = 0, defaultP
 
         <div className="flex items-center justify-center gap-6">
           <AriaButton aria-label="Previous track" onPress={() => go(index - 1)} className={cx(ROUND, "size-14")}>
-            <RiSkipBackFill aria-hidden className="size-8" />
+            <SkipBackSolidIcon aria-hidden className="size-8" />
           </AriaButton>
           <AriaButton aria-label={playing ? "Pause" : "Play"} onPress={toggle} className={cx(ROUND, "size-16")}>
             <PlayIcon aria-hidden className="size-11" />
           </AriaButton>
           <AriaButton aria-label="Next track" onPress={() => go(index + 1)} className={cx(ROUND, "size-14")}>
-            <RiSkipForwardFill aria-hidden className="size-8" />
+            <SkipForwardSolidIcon aria-hidden className="size-8" />
           </AriaButton>
         </div>
 
         <div className="flex items-center gap-3 text-on-glass-secondary">
-          <RiVolumeDownFill aria-hidden className="size-5 shrink-0" />
+          <VolumeLowSolidIcon aria-hidden className="size-5 shrink-0" />
           <Slider aria-label="Volume" value={volume} onChange={(value) => setVolume(value as number)} className="min-w-0 flex-1">
             <SliderTrack className="relative flex h-6 cursor-pointer items-center">
               {({ state }) => (
@@ -178,7 +183,7 @@ export function NowPlaying({ queue, variant = "full", defaultIndex = 0, defaultP
               )}
             </SliderTrack>
           </Slider>
-          <RiVolumeUpFill aria-hidden className="size-5 shrink-0" />
+          <VolumeSolidIcon aria-hidden className="size-5 shrink-0" />
         </div>
       </section>
     </GlassBackdrop>

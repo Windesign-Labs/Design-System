@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button as AriaButton, Slider, SliderThumb, SliderTrack } from "react-aria-components";
-import { RiPauseFill, RiPlayFill, RiSkipBackFill, RiSkipForwardFill } from "@remixicon/react";
+import { PauseSolidIcon } from "../../icons/generated/pause";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { SkipBackSolidIcon } from "../../icons/generated/skip-back";
+import { SkipForwardSolidIcon } from "../../icons/generated/skip-forward";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 import { promptArt } from "../image-generation/generated-image";
@@ -85,13 +88,13 @@ export function WaveformPlayer({ track, peaks, defaultPlaying = false, onPreviou
         <span className="w-12 text-caption tabular-nums text-fg-secondary">{formatTrackTime(position)}</span>
         <div className="flex items-center gap-1">
           <AriaButton aria-label="Previous" onPress={onPrevious} className={cx(ROUND, "size-10")}>
-            <RiSkipBackFill aria-hidden className="size-5" />
+            <SkipBackSolidIcon aria-hidden className="size-5" />
           </AriaButton>
           <AriaButton aria-label={playing ? "Pause" : "Play"} onPress={() => setPlaying((on) => !on)} className={cx(ROUND, "glass-thick size-12")}>
-            {playing ? <RiPauseFill aria-hidden className="size-6" /> : <RiPlayFill aria-hidden className="size-6" />}
+            {playing ? <PauseSolidIcon aria-hidden className="size-6" /> : <PlaySolidIcon aria-hidden className="size-6" />}
           </AriaButton>
           <AriaButton aria-label="Next" onPress={onNext} className={cx(ROUND, "size-10")}>
-            <RiSkipForwardFill aria-hidden className="size-5" />
+            <SkipForwardSolidIcon aria-hidden className="size-5" />
           </AriaButton>
         </div>
         <span className="w-12 text-end text-caption tabular-nums text-fg-secondary">-{formatTrackTime(track.duration - position)}</span>

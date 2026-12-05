@@ -6,11 +6,12 @@ import pack3 from "./pack3.mjs";
 import pack4 from "./pack4.mjs";
 import pack5 from "./pack5.mjs";
 import pack6 from "./pack6.mjs";
+import pack7 from "./pack7.mjs";
 import charts from "./charts.mjs";
 import { MARKS, badge, badgeWith, labelled, contained, slashed, scaled } from "../compose.mjs";
 import { line, path } from "../forge.mjs";
 
-export const drawn = [...Object.values(single), ...pack, ...pack2, ...pack3, ...pack4, ...pack5, ...pack6, ...charts];
+export const drawn = [...Object.values(single), ...pack, ...pack2, ...pack3, ...pack4, ...pack5, ...pack6, ...pack7, ...charts];
 const base = Object.fromEntries(drawn.map((g) => [g.name, g]));
 const [bx, by] = [18, 18];
 const diag = (sx) => [line([bx + 2.5 * sx, by - 2.5], [bx - 2.5 * sx, by + 2.5]), path([[bx - 2.5 * sx, by - 1.25], [bx - 2.5 * sx, by + 2.5, 0.4], [bx + 1.25 * sx, by + 2.5]])];
@@ -31,6 +32,7 @@ const BADGES = {
   calendar: ["clock"], token: ["refresh", "check"], tokens: ["alert"], shield: ["lock"], bus: ["bolt"], car: ["bolt"], "gauge-chart": ["clock"],
 };
 const WITH = [
+  ["file", "video"], ["shield", "star"], ["message", "video"],
   ["ac-unit", "sun", "ac-heat"], ["ac-unit", "leaf", "ac-leaf"], ["ac-unit", "droplet", "ac-water"], ["cloud", "bot"], ["database", "hexagon", "database-vector"],
   ["truck", "trash"], ["cloud", "server"], ["code", "translate"], ["globe", "sitemap", "globe-network"], ["file", "music"], ["folder", "cloud"],
   ["folder", "git-branch", "folder-git"], ["message", "bot"], ["map", "map-pin", "map-location"], ["lock", "link"], ["shield", "bug"], ["user", "bot"],

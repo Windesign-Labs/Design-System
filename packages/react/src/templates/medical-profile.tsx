@@ -1,6 +1,9 @@
 "use client";
 
-import { RiDropLine, RiHeartPulseLine, RiLungsLine, RiTempHotLine } from "@remixicon/react";
+import { DropletIcon } from "../icons/generated/droplet";
+import { HeartPulseIcon } from "../icons/generated/heart-pulse";
+import { LungsIcon } from "../icons/generated/lungs";
+import { ThermometerIcon } from "../icons/generated/thermometer";
 import { Avatar } from "../components/avatar/avatar";
 import { Button } from "../components/button/button";
 import { Notification } from "../components/notification/notification";
@@ -61,10 +64,10 @@ export function MedicalProfile({ className }: TemplateProps) {
         </section>
 
         <div className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
-          <StatCard label="Resting heart rate" icon={RiHeartPulseLine} value={62} change={-0.06} invertTrend comparison="bpm, vs 2 weeks ago" data={HEART_RATE.map((d) => d.value)} />
-          <StatCard label="Blood pressure" icon={RiDropLine} value={128} change={-0.04} invertTrend comparison="systolic mmHg" />
-          <StatCard label="Oxygen saturation" icon={RiLungsLine} value={0.97} format={{ style: "percent" }} change={0} comparison="SpO₂" />
-          <StatCard label="Temperature" icon={RiTempHotLine} value={36.8} format={{ maximumFractionDigits: 1 }} comparison="°C, this morning" />
+          <StatCard label="Resting heart rate" icon={HeartPulseIcon} value={62} change={-0.06} invertTrend comparison="bpm, vs 2 weeks ago" data={HEART_RATE.map((d) => d.value)} />
+          <StatCard label="Blood pressure" icon={DropletIcon} value={128} change={-0.04} invertTrend comparison="systolic mmHg" />
+          <StatCard label="Oxygen saturation" icon={LungsIcon} value={0.97} format={{ style: "percent" }} change={0} comparison="SpO₂" />
+          <StatCard label="Temperature" icon={ThermometerIcon} value={36.8} format={{ maximumFractionDigits: 1 }} comparison="°C, this morning" />
         </div>
 
         <div className="grid gap-4 @4xl:grid-cols-2">

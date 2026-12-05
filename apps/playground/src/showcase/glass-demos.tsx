@@ -1,46 +1,5 @@
 import { useContext, useRef, useState, type ReactNode } from "react";
-import {
-  RiAddLine,
-  RiAirplayFill,
-  RiApps2Line,
-  RiArrowLeftSLine,
-  RiBluetoothFill,
-  RiBookmarkLine,
-  RiCalculatorLine,
-  RiCalendar2Line,
-  RiCameraLine,
-  RiChat3Fill,
-  RiCompass3Fill,
-  RiDeleteBinLine,
-  RiEditLine,
-  RiFileCopyLine,
-  RiFileTextLine,
-  RiFlashlightLine,
-  RiFolder3Fill,
-  RiFolderLine,
-  RiGlobalFill,
-  RiHeartLine,
-  RiHome5Fill,
-  RiImageFill,
-  RiMailFill,
-  RiMapPin2Fill,
-  RiMoonClearFill,
-  RiMoreFill,
-  RiMusic2Fill,
-  RiPencilFill,
-  RiPlaneFill,
-  RiPlayCircleFill,
-  RiSearch2Line,
-  RiSendPlaneFill,
-  RiSettings3Fill,
-  RiShareForwardLine,
-  RiSignalTowerFill,
-  RiSunLine,
-  RiTerminalBoxLine,
-  RiUser3Fill,
-  RiVolumeUpLine,
-  RiWifiFill,
-} from "@remixicon/react";
+import { AirplaneSolidIcon, AirplaySolidIcon, BluetoothSolidIcon, BoltIcon, BookmarkIcon, CalculatorIcon, CalendarIcon, CameraIcon, ChatSolidIcon, ChevronLeftIcon, CompassSolidIcon, CopyIcon, EditIcon, EditSolidIcon, FileTextIcon, FolderIcon, FolderSolidIcon, GlobeSolidIcon, GridIcon, HeartIcon, HomeSolidIcon, ImageSolidIcon, MailSolidIcon, MapPin2SolidIcon, MoonSolidIcon, MoreHorizontalIcon, MusicSolidIcon, PlayCircleSolidIcon, PlusIcon, SearchIcon, SendSolidIcon, SettingsSolidIcon, ShareIcon, SignalTowerSolidIcon, SunIcon, TerminalIcon, TrashIcon, UserSolidIcon, VolumeIcon, WifiSolidIcon } from "@windesign-ds/react";
 import {
   Button,
   ControlCenter,
@@ -130,10 +89,10 @@ const QUEUE: NowPlayingTrack[] = [
 // ─── Tab bar ───────────────────────────────────────────────────────────────
 
 const TABS: GlassTab[] = [
-  { id: "home", label: "Home", icon: RiHome5Fill },
-  { id: "explore", label: "Explore", icon: RiCompass3Fill },
-  { id: "library", label: "Library", icon: RiPlayCircleFill, badge: 3 },
-  { id: "you", label: "You", icon: RiUser3Fill },
+  { id: "home", label: "Home", icon: HomeSolidIcon },
+  { id: "explore", label: "Explore", icon: CompassSolidIcon },
+  { id: "library", label: "Library", icon: PlayCircleSolidIcon, badge: 3 },
+  { id: "you", label: "You", icon: UserSolidIcon },
 ];
 
 function TabBarDemo() {
@@ -161,17 +120,17 @@ function TabBarDemo() {
 
 function ToolbarDemo() {
   const [liked, setLiked] = useState(false);
-  const leading: GlassToolbarGroup[] = [{ id: "back", actions: [{ id: "back", label: "Back", icon: RiArrowLeftSLine, onPress: () => toast.show("Back") }] }];
+  const leading: GlassToolbarGroup[] = [{ id: "back", actions: [{ id: "back", label: "Back", icon: ChevronLeftIcon, onPress: () => toast.show("Back") }] }];
   const trailing: GlassToolbarGroup[] = [
     {
       id: "item",
       actions: [
-        { id: "like", label: "Like", icon: RiHeartLine, isSelected: liked, onSelectedChange: setLiked },
-        { id: "save", label: "Save", icon: RiBookmarkLine, onPress: () => toast.show("Saved") },
-        { id: "share", label: "Share", icon: RiShareForwardLine, onPress: () => toast.show("Shared") },
+        { id: "like", label: "Like", icon: HeartIcon, isSelected: liked, onSelectedChange: setLiked },
+        { id: "save", label: "Save", icon: BookmarkIcon, onPress: () => toast.show("Saved") },
+        { id: "share", label: "Share", icon: ShareIcon, onPress: () => toast.show("Shared") },
       ],
     },
-    { id: "edit", actions: [{ id: "edit", label: "Edit", icon: RiEditLine, onPress: () => toast.show("Edit"), isProminent: true }] },
+    { id: "edit", actions: [{ id: "edit", label: "Edit", icon: EditIcon, onPress: () => toast.show("Edit"), isProminent: true }] },
   ];
   return (
     <div className="relative h-120 w-full overflow-hidden rounded-panel bg-canvas">
@@ -191,23 +150,23 @@ const MENU: MorphMenuSection[] = [
   {
     id: "main",
     items: [
-      { id: "new", label: "New note", icon: RiAddLine, shortcut: "⌘N" },
-      { id: "copy", label: "Duplicate", icon: RiFileCopyLine, shortcut: "⌘D" },
-      { id: "move", label: "Move to folder", icon: RiFolderLine },
+      { id: "new", label: "New note", icon: PlusIcon, shortcut: "⌘N" },
+      { id: "copy", label: "Duplicate", icon: CopyIcon, shortcut: "⌘D" },
+      { id: "move", label: "Move to folder", icon: FolderIcon },
     ],
   },
-  { id: "danger", items: [{ id: "delete", label: "Delete", icon: RiDeleteBinLine, isDestructive: true }] },
+  { id: "danger", items: [{ id: "delete", label: "Delete", icon: TrashIcon, isDestructive: true }] },
 ];
 
 const MorphMenuDemo = () => (
   <Wallpaper name="coral reef">
     <div className="flex w-full max-w-md items-start justify-between gap-4">
       <MorphMenu aria-label="Note actions" sections={MENU} onAction={(id) => toast.show(id)}>
-        <RiAddLine aria-hidden className="size-5" />
+        <PlusIcon aria-hidden className="size-5" />
         New
       </MorphMenu>
       <MorphMenu aria-label="More" align="end" sections={MENU} onAction={(id) => toast.show(id)} className="w-11 px-0">
-        <RiMoreFill aria-hidden className="size-5" />
+        <MoreHorizontalIcon aria-hidden className="size-5" />
       </MorphMenu>
     </div>
   </Wallpaper>
@@ -240,19 +199,19 @@ const ControlCenterDemo = () => (
   <GlassBackdrop image={promptArt("sunset ridge")} className="flex w-full justify-center rounded-panel p-4 sm:p-8">
     <ControlCenter
       connectivity={[
-        { id: "airplane", label: "Airplane mode", icon: RiPlaneFill },
-        { id: "cellular", label: "Mobile data", icon: RiSignalTowerFill, defaultSelected: true },
-        { id: "wifi", label: "Wi-Fi", icon: RiWifiFill, defaultSelected: true },
-        { id: "bluetooth", label: "Bluetooth", icon: RiBluetoothFill, defaultSelected: true },
+        { id: "airplane", label: "Airplane mode", icon: AirplaneSolidIcon },
+        { id: "cellular", label: "Mobile data", icon: SignalTowerSolidIcon, defaultSelected: true },
+        { id: "wifi", label: "Wi-Fi", icon: WifiSolidIcon, defaultSelected: true },
+        { id: "bluetooth", label: "Bluetooth", icon: BluetoothSolidIcon, defaultSelected: true },
       ]}
       media={{ title: "Slow Tide", artist: "Mira Okafor", artwork: promptArt("Slow Tide") }}
-      focus={{ id: "focus", label: "Focus", detail: "Do not disturb", icon: RiMoonClearFill }}
+      focus={{ id: "focus", label: "Focus", detail: "Do not disturb", icon: MoonSolidIcon }}
       shortcuts={[
-        { id: "torch", label: "Torch", icon: RiFlashlightLine },
-        { id: "camera", label: "Camera", icon: RiCameraLine },
+        { id: "torch", label: "Torch", icon: BoltIcon },
+        { id: "camera", label: "Camera", icon: CameraIcon },
       ]}
-      brightness={{ label: "Brightness", icon: RiSunLine, defaultValue: 65 }}
-      volume={{ label: "Volume", icon: RiVolumeUpLine, defaultValue: 40 }}
+      brightness={{ label: "Brightness", icon: SunIcon, defaultValue: 65 }}
+      volume={{ label: "Volume", icon: VolumeIcon, defaultValue: 40 }}
     />
   </GlassBackdrop>
 );
@@ -271,11 +230,11 @@ const NowPlayingDemo = () => (
 // ─── Notifications ─────────────────────────────────────────────────────────
 
 const NOTIFICATIONS: StackNotification[] = [
-  { id: "m1", app: "Messages", icon: RiChat3Fill, title: "Mira Okafor", body: "The photos from the harbour came out so well.", time: "now" },
-  { id: "m2", app: "Messages", icon: RiChat3Fill, title: "Jonas Lind", body: "Are we still on for Thursday?", time: "4m" },
-  { id: "m3", app: "Messages", icon: RiChat3Fill, title: "Priya Raman", body: "Sent you the draft.", time: "12m" },
-  { id: "c1", app: "Calendar", icon: RiCalendar2Line, title: "Design review", body: "Starts in 15 minutes in Room 4.", time: "9:45" },
-  { id: "e1", app: "Mail", icon: RiMailFill, title: "Your invoice is ready", body: "Invoice INV-2041 for November is ready to view.", time: "8:02" },
+  { id: "m1", app: "Messages", icon: ChatSolidIcon, title: "Mira Okafor", body: "The photos from the harbour came out so well.", time: "now" },
+  { id: "m2", app: "Messages", icon: ChatSolidIcon, title: "Jonas Lind", body: "Are we still on for Thursday?", time: "4m" },
+  { id: "m3", app: "Messages", icon: ChatSolidIcon, title: "Priya Raman", body: "Sent you the draft.", time: "12m" },
+  { id: "c1", app: "Calendar", icon: CalendarIcon, title: "Design review", body: "Starts in 15 minutes in Room 4.", time: "9:45" },
+  { id: "e1", app: "Mail", icon: MailSolidIcon, title: "Your invoice is ready", body: "Invoice INV-2041 for November is ready to view.", time: "8:02" },
 ];
 
 const NotificationsDemo = () => (
@@ -289,18 +248,18 @@ const NotificationsDemo = () => (
 const tile = (a: number, b: number) => `linear-gradient(160deg, var(--ds-color-chart-${a}), var(--ds-color-chart-${b}))`;
 
 const DOCK: DockItem[] = [
-  { id: "files", label: "Files", icon: RiFolder3Fill, tile: tile(1, 5), isRunning: true },
-  { id: "browser", label: "Browser", icon: RiGlobalFill, tile: tile(2, 1), isRunning: true },
-  { id: "mail", label: "Mail", icon: RiMailFill, tile: tile(1, 2), badge: 2 },
-  { id: "maps", label: "Maps", icon: RiMapPin2Fill, tile: tile(6, 2) },
-  { id: "photos", label: "Photos", icon: RiImageFill, tile: tile(4, 3) },
-  { id: "music", label: "Music", icon: RiMusic2Fill, tile: tile(4, 8), isRunning: true },
-  { id: "notes", label: "Notes", icon: RiPencilFill, tile: tile(3, 9) },
+  { id: "files", label: "Files", icon: FolderSolidIcon, tile: tile(1, 5), isRunning: true },
+  { id: "browser", label: "Browser", icon: GlobeSolidIcon, tile: tile(2, 1), isRunning: true },
+  { id: "mail", label: "Mail", icon: MailSolidIcon, tile: tile(1, 2), badge: 2 },
+  { id: "maps", label: "Maps", icon: MapPin2SolidIcon, tile: tile(6, 2) },
+  { id: "photos", label: "Photos", icon: ImageSolidIcon, tile: tile(4, 3) },
+  { id: "music", label: "Music", icon: MusicSolidIcon, tile: tile(4, 8), isRunning: true },
+  { id: "notes", label: "Notes", icon: EditSolidIcon, tile: tile(3, 9) },
 ];
 
 const DockDemo = () => (
   <Wallpaper name="high desert" className="items-end">
-    <GlassDock items={DOCK} trailing={[{ id: "settings", label: "Settings", icon: RiSettings3Fill, tile: tile(7, 7) }]} onSelect={(id) => toast.show(id)} />
+    <GlassDock items={DOCK} trailing={[{ id: "settings", label: "Settings", icon: SettingsSolidIcon, tile: tile(7, 7) }]} onSelect={(id) => toast.show(id)} />
   </Wallpaper>
 );
 
@@ -312,9 +271,9 @@ const SEARCHABLE: (SpotlightGroup & { category: string })[] = [
     category: "apps",
     label: "Apps",
     results: [
-      { id: "a-mail", title: "Mail", subtitle: "Application", icon: RiMailFill },
-      { id: "a-maps", title: "Maps", subtitle: "Application", icon: RiMapPin2Fill },
-      { id: "a-music", title: "Music", subtitle: "Application", icon: RiMusic2Fill },
+      { id: "a-mail", title: "Mail", subtitle: "Application", icon: MailSolidIcon },
+      { id: "a-maps", title: "Maps", subtitle: "Application", icon: MapPin2SolidIcon },
+      { id: "a-music", title: "Music", subtitle: "Application", icon: MusicSolidIcon },
     ],
   },
   {
@@ -322,8 +281,8 @@ const SEARCHABLE: (SpotlightGroup & { category: string })[] = [
     category: "files",
     label: "Files",
     results: [
-      { id: "f-brief", title: "Marketing brief.pdf", subtitle: "Documents", icon: RiFileTextLine },
-      { id: "f-mood", title: "Moodboard", subtitle: "Design", icon: RiFolderLine },
+      { id: "f-brief", title: "Marketing brief.pdf", subtitle: "Documents", icon: FileTextIcon },
+      { id: "f-mood", title: "Moodboard", subtitle: "Design", icon: FolderIcon },
     ],
   },
   {
@@ -331,8 +290,8 @@ const SEARCHABLE: (SpotlightGroup & { category: string })[] = [
     category: "actions",
     label: "Actions",
     results: [
-      { id: "x-mail", title: "Send a new email", subtitle: "Mail", icon: RiSendPlaneFill },
-      { id: "x-term", title: "Run a shortcut", subtitle: "Shortcuts", icon: RiTerminalBoxLine },
+      { id: "x-mail", title: "Send a new email", subtitle: "Mail", icon: SendSolidIcon },
+      { id: "x-term", title: "Run a shortcut", subtitle: "Shortcuts", icon: TerminalIcon },
     ],
   },
 ];
@@ -357,9 +316,9 @@ const SpotlightDemo = () => (
       aria-label="Search everything"
       placeholder="Search"
       categories={[
-        { id: "apps", label: "Apps", icon: RiApps2Line },
-        { id: "files", label: "Files", icon: RiFileTextLine },
-        { id: "actions", label: "Actions", icon: RiSearch2Line },
+        { id: "apps", label: "Apps", icon: GridIcon },
+        { id: "files", label: "Files", icon: FileTextIcon },
+        { id: "actions", label: "Actions", icon: SearchIcon },
       ]}
       onSearch={findEverywhere}
       onSelect={(result) => toast.show(`Opened ${result.title}`)}

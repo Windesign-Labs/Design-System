@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiArrowLeftLine, RiCheckLine } from "@remixicon/react";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
+import { CheckIcon } from "../../icons/generated/check";
 import { Button } from "../../components/button/button";
 import { LinkButton } from "../../components/buttons/link-button";
 import { Divider } from "../../components/divider/divider";
@@ -235,7 +236,7 @@ export function AuthFlow({
         <Button type="submit" isPending={busy} className="mt-1 h-14 w-full rounded-overlay">
           Send reset link
         </Button>
-        <Button variant="tertiary" leadingIcon={RiArrowLeftLine} onPress={() => go("signin")} className="w-full">
+        <Button variant="tertiary" leadingIcon={ArrowLeftIcon} onPress={() => go("signin")} className="w-full">
           Back to sign in
         </Button>
       </form>
@@ -292,7 +293,7 @@ export function AuthFlow({
     body = (
       <div className="flex justify-center py-2">
         <span className="flex size-12 items-center justify-center rounded-full bg-action-tertiary text-action-tertiary-fg">
-          <RiCheckLine aria-hidden className="size-6" />
+          <CheckIcon aria-hidden className="size-6" />
         </span>
       </div>
     );

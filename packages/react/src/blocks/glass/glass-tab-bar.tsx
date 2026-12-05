@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Button as AriaButton, Tab, TabList, Tabs } from "react-aria-components";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { RiSearchLine } from "@remixicon/react";
+import { SearchIcon } from "../../icons/generated/search";
 import type { IconComponent } from "../../components/button/button";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
@@ -173,7 +173,7 @@ export function GlassTabBar({
               className={cx("glass-rim relative isolate flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full text-fg transition-transform data-[pressed]:scale-95 motion-reduce:transition-none", focusRing)}
             >
               <GlassMaterial refract />
-              <RiSearchLine aria-hidden className="size-6" />
+              <SearchIcon aria-hidden className="size-6" />
             </AriaButton>
           )}
         </div>

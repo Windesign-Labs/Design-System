@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button as AriaButton, Input, TextField } from "react-aria-components";
-import { RiPencilLine } from "@remixicon/react";
+import { EditIcon } from "../../icons/generated/edit";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_ERROR } from "../../recipes/field";
 import { cx } from "../../utils/cx";
@@ -140,7 +140,7 @@ export function EditableText({
       )}
     >
       <span className={cx("truncate", value ? "text-fg" : "text-fg-tertiary", textClassName)}>{value || placeholder}</span>
-      {!isDisabled && <RiPencilLine aria-hidden className="size-3.5 shrink-0 text-icon-tertiary opacity-0 transition-opacity group-data-[hovered]:opacity-100 group-data-[focus-visible]:opacity-100" />}
+      {!isDisabled && <EditIcon aria-hidden className="size-3.5 shrink-0 text-icon-tertiary opacity-0 transition-opacity group-data-[hovered]:opacity-100 group-data-[focus-visible]:opacity-100" />}
     </AriaButton>
   );
 }

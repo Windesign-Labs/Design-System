@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MotionGlobalConfig } from "motion/react";
-import { RiCameraLine, RiMailLine } from "@remixicon/react";
+import { CameraIcon } from "../icons/generated/camera";
+import { MailIcon } from "../icons/generated/mail";
 import { AuroraBackground } from "./backgrounds/aurora-background";
 import { BackgroundBeams } from "./backgrounds/background-beams";
 import { DitherBackground } from "./backgrounds/dither-background";
@@ -252,7 +253,7 @@ describe("navigation", () => {
   it("FanMenu opens its actions, and Escape closes them", async () => {
     const user = userEvent.setup();
     const onAction = vi.fn();
-    render(<FanMenu actions={[{ id: "photo", label: "Take photo", icon: RiCameraLine, onAction }]} />);
+    render(<FanMenu actions={[{ id: "photo", label: "Take photo", icon: CameraIcon, onAction }]} />);
     const trigger = screen.getByRole("button", { name: "Quick actions" });
     await user.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -310,7 +311,7 @@ describe("inputs and AI", () => {
   it("HaloInput, MultiStepLoader, ScanLoader and Terminal expose their state", () => {
     render(
       <>
-        <HaloInput label="Ask anything" icon={RiMailLine} />
+        <HaloInput label="Ask anything" icon={MailIcon} />
         <MultiStepLoader steps={["Reading", "Writing"]} current={1} />
         <ScanLoader progress={0.4} />
         <Terminal lines={[{ kind: "command", text: "npm test" }]} />

@@ -48,3 +48,24 @@ consumes them.
    `[data-brand="<brand>"]`. Components never branch on brand. Translucent
    surfaces use the `glass*` utilities: their tokens resolve to solid values in
    brands without glass, so those brands render exactly as they did.
+10. **Icons are the Windesign set, and only that.** Import `XIcon`,
+    `XDuotoneIcon`, `XTwotoneIcon` or `XSolidIcon` from `@windesign-ds/react`
+    (inside `packages/react`, from `src/icons`). Never add another icon
+    library, paste an SVG from one, or draw a brand logo. The names are in
+    `packages/react/src/icons/names.json`. Line is the default; use solid for
+    the selected or active state.
+    When a design, screenshot or wireframe needs icons:
+    1. List the icons it needs by meaning, in kebab-case (`user-lock`,
+       `invoice`, `bell-off`).
+    2. Run `npm run icons:need -- <names>`. It says which are in the set,
+       which exist under another name, which can be composed from existing
+       icons, and which have to be drawn.
+    3. Run it again with `--add` to compose the ones it can, then
+       `npm run icons` to build them.
+    4. For one that has to be drawn, add a glyph in `tools/icon-forge/glyphs`
+       following the rules in `tools/icon-forge/README.md` (24 grid, 1.5
+       stroke, live area 2.25 to 21.75, one body, our own drawing), then
+       `npm run icons`. The build fails if the glyph breaks a rule. Look at
+       all twelve variants before using it.
+    Files in `packages/react/src/icons/generated` are written by the forge;
+    never edit them by hand.

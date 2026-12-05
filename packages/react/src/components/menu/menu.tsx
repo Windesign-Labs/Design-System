@@ -14,7 +14,8 @@ import {
   Text,
 } from "react-aria-components";
 import type { MenuItemProps as AriaMenuItemProps, MenuProps as AriaMenuProps, MenuSectionProps as AriaMenuSectionProps, PopoverProps } from "react-aria-components";
-import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../button/button";
 import { MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
@@ -133,7 +134,7 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
         <>
           {selectionMode !== "none" && (
             <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center text-accent-600">
-              {isSelected && <RiCheckLine className="size-4" />}
+              {isSelected && <CheckIcon className="size-4" />}
             </span>
           )}
           {Icon && <Icon aria-hidden className={cx("mt-0.5 size-4 shrink-0", variant === "danger" ? "text-icon-danger" : "text-icon-secondary group-data-[focused]:text-fg")} />}
@@ -148,7 +149,7 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
             )}
           </span>
           {shortcut && <Keyboard className="ms-4 shrink-0 self-center font-mono text-caption tracking-wide text-fg-secondary">{shortcut}</Keyboard>}
-          {hasSubmenu && <RiArrowRightSLine aria-hidden className="size-4 shrink-0 self-center text-icon-secondary rtl:rotate-180" />}
+          {hasSubmenu && <ChevronRightIcon aria-hidden className="size-4 shrink-0 self-center text-icon-secondary rtl:rotate-180" />}
         </>
       )}
     </AriaMenuItem>

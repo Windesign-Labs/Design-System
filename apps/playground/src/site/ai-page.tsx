@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-  RiBookOpenLine,
-  RiExternalLinkLine,
-  RiListCheck2,
-  RiPaletteLine,
-  RiSearchLine,
-  RiShapesLine,
-  RiTerminalBoxLine,
-} from "@remixicon/react";
+import { BookOpenIcon, ExternalLinkIcon, ListCheckIcon, PaletteIcon, SearchIcon, ShapesIcon, TerminalIcon } from "@windesign-ds/react";
 import { Link, LinkButton, PillTab, PillTabList } from "@windesign-ds/react";
 import { CodeBlock } from "./gated-code";
 import type { IconComponent } from "@windesign-ds/react";
@@ -69,12 +61,12 @@ const CLIENTS = [
 ] as const;
 
 const TOOLS: { name: string; icon: IconComponent; text: string }[] = [
-  { name: "search_components", icon: RiSearchLine, text: "Finds components by what they do: “rolling number”, “date range”, “file upload”." },
-  { name: "get_component", icon: RiShapesLine, text: "One component's import, props with types, a working example and how to add it." },
-  { name: "get_tokens", icon: RiPaletteLine, text: "The classes that exist: semantic colours, text styles, radius roles, shadows." },
-  { name: "get_rules", icon: RiListCheck2, text: "The rules that keep code on the system: no hex, no arbitrary values, no dark:." },
-  { name: "get_setup", icon: RiTerminalBoxLine, text: "Setup for Vite or Next.js, with the package or the CLI." },
-  { name: "list_components", icon: RiBookOpenLine, text: "Every component, or one group: Forms, Overlays, Charts…" },
+  { name: "search_components", icon: SearchIcon, text: "Finds components by what they do: “rolling number”, “date range”, “file upload”." },
+  { name: "get_component", icon: ShapesIcon, text: "One component's import, props with types, a working example and how to add it." },
+  { name: "get_tokens", icon: PaletteIcon, text: "The classes that exist: semantic colours, text styles, radius roles, shadows." },
+  { name: "get_rules", icon: ListCheckIcon, text: "The rules that keep code on the system: no hex, no arbitrary values, no dark:." },
+  { name: "get_setup", icon: TerminalIcon, text: "Setup for Vite or Next.js, with the package or the CLI." },
+  { name: "list_components", icon: BookOpenIcon, text: "Every component, or one group: Forms, Overlays, Charts…" },
 ];
 
 const PROMPTS = [
@@ -111,7 +103,7 @@ export function AiPage() {
         lead="Connect your AI coding tool to Windesign's MCP server and it builds with the real components, their props and the system's tokens, instead of guessing."
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <LinkButton href="https://www.npmjs.com/package/@windesign-ds/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={RiExternalLinkLine}>
+          <LinkButton href="https://www.npmjs.com/package/@windesign-ds/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={ExternalLinkIcon}>
             @windesign-ds/mcp on npm
           </LinkButton>
           <span className="text-body-sm text-fg-secondary">Runs on your computer through npx. Nothing to host, no account.</span>

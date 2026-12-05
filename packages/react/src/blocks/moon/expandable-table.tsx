@@ -3,7 +3,10 @@
 import { Fragment, useId, useMemo, useState, type ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiArrowDownLine, RiArrowDownSLine, RiArrowUpLine, RiExpandUpDownLine } from "@remixicon/react";
+import { ArrowDownIcon } from "../../icons/generated/arrow-down";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { ChevronsUpDownIcon } from "../../icons/generated/chevrons-up-down";
 import { Checkbox } from "../../components/checkbox/checkbox";
 import { Pagination } from "../../components/pagination/pagination";
 import { focusRing } from "../../recipes/focus-ring";
@@ -146,7 +149,7 @@ export function ExpandableTable<T>({
               )}
               {columns.map((column) => {
                 const active = sort?.key === column.key;
-                const SortIcon = !active ? RiExpandUpDownLine : sort.direction === "ascending" ? RiArrowUpLine : RiArrowDownLine;
+                const SortIcon = !active ? ChevronsUpDownIcon : sort.direction === "ascending" ? ArrowUpIcon : ArrowDownIcon;
                 return (
                   <th key={column.key} scope="col" aria-sort={active ? sort.direction : column.sortValue ? "none" : undefined} className={column.align === "end" ? "text-end" : "text-start"}>
                     {column.sortValue ? (
@@ -190,7 +193,7 @@ export function ExpandableTable<T>({
                             onPress={() => setOpen((set) => toggleIn(set, id, !set.has(id)))}
                             className={cx("flex size-7 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors data-[hovered]:bg-muted data-[hovered]:text-fg", focusRing)}
                           >
-                            <RiArrowDownSLine aria-hidden className={cx("size-5 transition-transform duration-(--ds-motion-duration-base) motion-reduce:transition-none", isOpen && "rotate-180")} />
+                            <ChevronDownIcon aria-hidden className={cx("size-5 transition-transform duration-(--ds-motion-duration-base) motion-reduce:transition-none", isOpen && "rotate-180")} />
                           </AriaButton>
                         </td>
                       )}

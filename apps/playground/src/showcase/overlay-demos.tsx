@@ -1,27 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import {
-  RiAlignCenter,
-  RiAlignLeft,
-  RiAlignRight,
-  RiBarChartBoxLine,
-  RiBold,
-  RiDeleteBinLine,
-  RiFileCopyLine,
-  RiFileTextLine,
-  RiFilter3Line,
-  RiItalic,
-  RiLinkM,
-  RiMailLine,
-  RiPencilLine,
-  RiPushpinLine,
-  RiShareLine,
-  RiTeamLine,
-  RiUnderline,
-  RiWallet3Line,
-  RiZoomInLine,
-  RiZoomOutLine,
-} from "@remixicon/react";
+import { BoldIcon, CopyIcon, EditIcon, FileChartIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@windesign-ds/react";
 import {
   AlertDialog,
   Avatar,
@@ -162,7 +141,7 @@ function AlertDialogDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <DialogTrigger>
-        <Button variant="danger" leadingIcon={RiDeleteBinLine}>
+        <Button variant="danger" leadingIcon={TrashIcon}>
           Delete project
         </Button>
         <AlertDialog
@@ -194,7 +173,7 @@ function DrawerDemo() {
         <Radio value="bottom">Bottom</Radio>
       </RadioGroup>
       <DialogTrigger>
-        <Button leadingIcon={RiFilter3Line}>Filters</Button>
+        <Button leadingIcon={FilterIcon}>Filters</Button>
         <Drawer placement={placement} size={placement === "bottom" ? "md" : "sm"}>
           <Dialog
             title="Filters"
@@ -227,14 +206,14 @@ function DrawerDemo() {
 function PopoverDemo() {
   return (
     <PopoverTrigger>
-      <Button variant="secondary" leadingIcon={RiShareLine}>
+      <Button variant="secondary" leadingIcon={ShareIcon}>
         Share
       </Button>
       <Popover title="Share “Q3 plan”" placement="bottom">
         <div className="flex w-64 flex-col gap-3">
-          <Input aria-label="Invite by email" placeholder="name@company.com" leadingIcon={RiMailLine} />
+          <Input aria-label="Invite by email" placeholder="name@company.com" leadingIcon={MailIcon} />
           <Switch defaultSelected>Anyone with the link can view</Switch>
-          <Button variant="secondary" leadingIcon={RiLinkM} onPress={() => toast.success("Link copied")}>
+          <Button variant="secondary" leadingIcon={LinkIcon} onPress={() => toast.success("Link copied")}>
             Copy link
           </Button>
         </div>
@@ -287,17 +266,17 @@ function HoverCardDemo() {
 function FileMenu({ onAction }: { onAction: (key: string) => void }) {
   return (
     <Menu aria-label="File actions" onAction={(key) => onAction(String(key))}>
-      <MenuItem id="open" icon={RiFileTextLine} shortcut="↵">
+      <MenuItem id="open" icon={FileTextIcon} shortcut="↵">
         Open
       </MenuItem>
-      <MenuItem id="rename" icon={RiPencilLine} shortcut="F2">
+      <MenuItem id="rename" icon={EditIcon} shortcut="F2">
         Rename
       </MenuItem>
-      <MenuItem id="duplicate" icon={RiFileCopyLine} shortcut="⌘D">
+      <MenuItem id="duplicate" icon={CopyIcon} shortcut="⌘D">
         Duplicate
       </MenuItem>
       <MenuSeparator />
-      <MenuItem id="delete" icon={RiDeleteBinLine} variant="danger" shortcut="⌫">
+      <MenuItem id="delete" icon={TrashIcon} variant="danger" shortcut="⌫">
         Move to trash
       </MenuItem>
     </Menu>
@@ -310,7 +289,7 @@ function ContextMenuDemo() {
       {["Quarterly report.pdf", "Brand guide.fig"].map((name) => (
         <ContextMenu key={name}>
           <ContextMenuArea aria-label={name} className="flex flex-col items-center gap-2 rounded-surface border border-line bg-surface p-5 text-center">
-            <RiFileTextLine aria-hidden className="size-8 text-icon-secondary" />
+            <FileTextIcon aria-hidden className="size-8 text-icon-secondary" />
             <span className="text-body-sm-strong text-fg">{name}</span>
             <span className="text-caption text-fg-secondary">Right-click, long-press or Shift+F10</span>
           </ContextMenuArea>
@@ -338,24 +317,24 @@ function MenuDemo() {
             </MenuItem>
           </MenuSection>
           <MenuSeparator />
-          <MenuItem id="Duplicate" icon={RiFileCopyLine} description="Copies every layer">
+          <MenuItem id="Duplicate" icon={CopyIcon} description="Copies every layer">
             Duplicate
           </MenuItem>
           <SubmenuTrigger>
-            <MenuItem id="share" icon={RiShareLine}>
+            <MenuItem id="share" icon={ShareIcon}>
               Share
             </MenuItem>
             <Menu onAction={(key) => toast.show(`Shared by ${String(key)}`)}>
-              <MenuItem id="email" icon={RiMailLine}>
+              <MenuItem id="email" icon={MailIcon}>
                 Email
               </MenuItem>
-              <MenuItem id="link" icon={RiLinkM}>
+              <MenuItem id="link" icon={LinkIcon}>
                 Copy link
               </MenuItem>
             </Menu>
           </SubmenuTrigger>
           <MenuSeparator />
-          <MenuItem id="Deleted" icon={RiDeleteBinLine} variant="danger">
+          <MenuItem id="Deleted" icon={TrashIcon} variant="danger">
             Delete
           </MenuItem>
         </Menu>
@@ -419,10 +398,10 @@ function MenubarDemo() {
       </MenubarMenu>
       <MenubarMenu label="View">
         <Menu onAction={run}>
-          <MenuItem id="Zoom in" shortcut="⌘+" icon={RiZoomInLine}>
+          <MenuItem id="Zoom in" shortcut="⌘+" icon={ZoomInIcon}>
             Zoom in
           </MenuItem>
-          <MenuItem id="Zoom out" shortcut="⌘−" icon={RiZoomOutLine}>
+          <MenuItem id="Zoom out" shortcut="⌘−" icon={ZoomOutIcon}>
             Zoom out
           </MenuItem>
         </Menu>
@@ -443,19 +422,19 @@ function ToolbarDemo() {
   return (
     <Toolbar aria-label="Text formatting">
       <ToggleButtonGroup aria-label="Style" selectionMode="multiple" defaultSelectedKeys={["bold"]}>
-        <ToggleButton id="bold" icon={RiBold} aria-label="Bold" size="sm" />
-        <ToggleButton id="italic" icon={RiItalic} aria-label="Italic" size="sm" />
-        <ToggleButton id="underline" icon={RiUnderline} aria-label="Underline" size="sm" />
+        <ToggleButton id="bold" icon={BoldIcon} aria-label="Bold" size="sm" />
+        <ToggleButton id="italic" icon={ItalicIcon} aria-label="Italic" size="sm" />
+        <ToggleButton id="underline" icon={UnderlineIcon} aria-label="Underline" size="sm" />
       </ToggleButtonGroup>
       <ToolbarSeparator />
       <ToggleButtonGroup aria-label="Alignment" selectionMode="single" disallowEmptySelection selectedKeys={align} onSelectionChange={setAlign}>
-        <ToggleButton id="left" icon={RiAlignLeft} aria-label="Align left" size="sm" />
-        <ToggleButton id="center" icon={RiAlignCenter} aria-label="Align centre" size="sm" />
-        <ToggleButton id="right" icon={RiAlignRight} aria-label="Align right" size="sm" />
+        <ToggleButton id="left" icon={TextAlignLeftIcon} aria-label="Align left" size="sm" />
+        <ToggleButton id="center" icon={TextAlignCenterIcon} aria-label="Align centre" size="sm" />
+        <ToggleButton id="right" icon={TextAlignRightIcon} aria-label="Align right" size="sm" />
       </ToggleButtonGroup>
       <ToolbarSeparator />
       <ToolbarGroup aria-label="Insert">
-        <Button variant="tertiary" size="sm" leadingIcon={RiLinkM}>
+        <Button variant="tertiary" size="sm" leadingIcon={LinkIcon}>
           Link
         </Button>
       </ToolbarGroup>
@@ -467,10 +446,10 @@ function ToggleButtonDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <ToggleButton icon={RiPushpinLine} defaultSelected>
+        <ToggleButton icon={PinIcon} defaultSelected>
           Pinned
         </ToggleButton>
-        <ToggleButton icon={RiBold} aria-label="Bold" />
+        <ToggleButton icon={BoldIcon} aria-label="Bold" />
         <ToggleButton isDisabled>Disabled</ToggleButton>
       </div>
       <ToggleButtonGroup aria-label="Range" selectionMode="single" disallowEmptySelection defaultSelectedKeys={["week"]}>
@@ -496,10 +475,10 @@ function NavigationMenuDemo() {
           Overview
         </NavigationMenuLink>
         <NavigationMenuItem label="Products" footer={<a href="#/components/navigation-menu" className="text-fg underline underline-offset-4">See every product →</a>}>
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiBarChartBoxLine} title="Analytics" description="Dashboards that read like a broadsheet." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiWallet3Line} title="Billing" description="Invoices, plans and receipts." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiTeamLine} title="Teams" description="Seats, roles and reviews." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiFileTextLine} title="Docs" description="Guides and the API reference." />
+          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={FileChartIcon} title="Analytics" description="Dashboards that read like a broadsheet." />
+          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={WalletIcon} title="Billing" description="Invoices, plans and receipts." />
+          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={UsersIcon} title="Teams" description="Seats, roles and reviews." />
+          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={FileTextIcon} title="Docs" description="Guides and the API reference." />
         </NavigationMenuItem>
         <NavigationMenuItem label="Company" columns={1}>
           <NavigationMenuPanelLink href="#/components/navigation-menu" title="About" description="Who makes this and why." />
@@ -630,7 +609,7 @@ export const OVERLAY_ENTRIES: CatalogEntry[] = [
         <svg aria-hidden width={14} height={8} viewBox="0 0 14 8" className="-mt-px fill-surface stroke-line">
           <path d="M0 0 L7 7 L14 0" />
         </svg>
-        <Button variant="secondary" size="sm" leadingIcon={RiShareLine} className="mt-1">
+        <Button variant="secondary" size="sm" leadingIcon={ShareIcon} className="mt-1">
           Share
         </Button>
       </div>
@@ -666,7 +645,7 @@ export const OVERLAY_ENTRIES: CatalogEntry[] = [
     preview: () => (
       <div className="relative h-44 w-64">
         <div className="absolute start-0 top-0 flex w-40 flex-col items-center gap-1 rounded-surface border border-line bg-surface p-4">
-          <RiFileTextLine aria-hidden className="size-7 text-icon-secondary" />
+          <FileTextIcon aria-hidden className="size-7 text-icon-secondary" />
           <span className="text-caption-strong text-fg">Report.pdf</span>
         </div>
         <MockMenu

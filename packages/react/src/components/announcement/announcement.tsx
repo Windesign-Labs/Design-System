@@ -5,7 +5,7 @@
 import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RiShieldStarFill } from "@remixicon/react";
+import { ShieldStarSolidIcon } from "../../icons/generated/shield-star";
 import { Button } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
 import { cx, sortCx } from "../../utils/cx";
@@ -17,7 +17,7 @@ import { cx, sortCx } from "../../utils/cx";
  *
  *   card            flex-col, gap 12, p 12, rounded-surface, hairline border, no shadow
  *   ├─ content      flex-col, gap 4
- *   │  ├─ icon      20×20, accent (RiShieldStarFill by default)
+ *   │  ├─ icon      20×20, accent (ShieldStarSolidIcon by default)
  *   │  ├─ close     CloseButton size="xs" (absolute, top-right)
  *   │  └─ text      flex-col, gap 2
  *   │     ├─ title  display face, text-body-md-strong, fg
@@ -32,8 +32,8 @@ import { cx, sortCx } from "../../utils/cx";
  * Dismissal is self-managed: clicking the close button fades the card out
  * with a small lift via `motion/react`, then unmounts and fires the
  * optional `onClose` callback. The leading `icon` defaults to the shield used
- * in the frame; pass any Remix Icon component reference (`RiSparklingFill`,
- * not `<RiSparklingFill />`).
+ * in the frame; pass any Windesign icon component reference (`SparkleSolidIcon`,
+ * not `<SparkleSolidIcon />`).
  *
  * `introDelay` opts into a matching entrance: a fade, rising 8px into
  * place, after the given delay (seconds).
@@ -91,7 +91,7 @@ const styles = sortCx({
 export function Announcement({
   title,
   description,
-  icon: Icon = RiShieldStarFill,
+  icon: Icon = ShieldStarSolidIcon,
   actionLabel,
   onAction,
   dismissible = false,

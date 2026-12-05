@@ -1,14 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  RiCheckLine,
-  RiFileCopyLine,
-  RiFolderOpenLine,
-  RiGitCommitLine,
-  RiInboxLine,
-  RiMoreLine,
-  RiSearchLine,
-  RiUploadCloud2Line,
-} from "@remixicon/react";
+import { CheckIcon, CloudArrowUpIcon, CopyIcon, FolderOpenIcon, GitCommitIcon, InboxIcon, MoreHorizontalIcon, SearchIcon } from "@windesign-ds/react";
 import {
   Accordion,
   AccordionItem,
@@ -155,13 +146,13 @@ function EmptyStateDemo() {
   return (
     <div className="grid w-full max-w-3xl gap-4 md:grid-cols-2">
       <EmptyState
-        icon={RiInboxLine}
+        icon={InboxIcon}
         title="No projects yet"
         description="Projects hold your boards, docs and their history. Start one, or import from a file."
         actions={
           <>
             <Button onPress={() => toast.success("Project created")}>New project</Button>
-            <Button variant="secondary" leadingIcon={RiUploadCloud2Line}>
+            <Button variant="secondary" leadingIcon={CloudArrowUpIcon}>
               Import
             </Button>
           </>
@@ -169,7 +160,7 @@ function EmptyStateDemo() {
         variant="ruled"
       />
       <EmptyState
-        icon={RiSearchLine}
+        icon={SearchIcon}
         size="sm"
         title="Nothing matches “brutalist”"
         description="Try fewer words, or clear the filters."
@@ -264,7 +255,7 @@ function DescriptionListDemo() {
         <DescriptionItem
           term="Tracking"
           action={
-            <Button size="xs" variant="tertiary" leadingIcon={RiFileCopyLine} onPress={() => toast.success("Copied")}>
+            <Button size="xs" variant="tertiary" leadingIcon={CopyIcon} onPress={() => toast.success("Copied")}>
               Copy
             </Button>
           }
@@ -287,8 +278,8 @@ function TimelineDemo() {
       <TimelineItem title="Riley approved the corner scale" time="2h ago" dateTime="2026-11-02T09:40" avatar={<Avatar size="xs" initials="RC" color="blue" />}>
         “4px for controls, 6 for surfaces. Ship it.”
       </TimelineItem>
-      <TimelineItem title="Build passed" time="3h ago" tone="success" icon={RiCheckLine} />
-      <TimelineItem title="Sam pushed 3 commits to main" time="3h ago" icon={RiGitCommitLine}>
+      <TimelineItem title="Build passed" time="3h ago" tone="success" icon={CheckIcon} />
+      <TimelineItem title="Sam pushed 3 commits to main" time="3h ago" icon={GitCommitIcon}>
         Re-theme tokens, add the warning status, fix the chart legend.
       </TimelineItem>
       <TimelineItem title="Contrast check flagged chart 8" time="Yesterday" tone="warning" />
@@ -329,7 +320,7 @@ function CardDemo() {
         </CardFooter>
       </Card>
       <Card variant="sunken">
-        <CardHeader title="Team plan" description="For studios up to 10 people." action={<Button size="sm" variant="tertiary" iconOnly leadingIcon={RiMoreLine} aria-label="More" />} />
+        <CardHeader title="Team plan" description="For studios up to 10 people." action={<Button size="sm" variant="tertiary" iconOnly leadingIcon={MoreHorizontalIcon} aria-label="More" />} />
         <CardContent>
           <p className="font-display text-display-sm text-fg">
             €48<span className="text-body-md text-fg-secondary"> / month</span>
@@ -384,7 +375,7 @@ function ResizableDemo({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-col gap-1 p-3 text-body-sm text-fg-secondary">
           {["tokens/", "styles/", "react/", "playground/"].map((f) => (
             <span key={f} className="flex items-center gap-1.5">
-              <RiFolderOpenLine aria-hidden className="size-4 text-icon-tertiary" />
+              <FolderOpenIcon aria-hidden className="size-4 text-icon-tertiary" />
               {f}
             </span>
           ))}
@@ -513,7 +504,7 @@ export const FEEDBACK_ENTRIES: CatalogEntry[] = [
     group: "Feedback",
     summary: "What to show when there's nothing yet, and how to get started.",
     imports: ["EmptyState"],
-    preview: () => <EmptyState icon={RiInboxLine} size="sm" title="No projects yet" actions={<Button size="sm">New project</Button>} />,
+    preview: () => <EmptyState icon={InboxIcon} size="sm" title="No projects yet" actions={<Button size="sm">New project</Button>} />,
     demo: () => <EmptyStateDemo />,
   },
   {

@@ -5,7 +5,8 @@
 import { useTemplateCopy } from "../../foundations/template-copy";
 
 import { useEffect, useRef, useState } from "react";
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
 import { Button } from "../button/button";
 import { cx } from "../../utils/cx";
 
@@ -117,7 +118,7 @@ export function Pagination({
         variant="secondary"
         size="sm"
         iconOnly={isCompact}
-        leadingIcon={RiArrowLeftLine}
+        leadingIcon={ArrowLeftIcon}
         aria-label={previousLabel}
         isDisabled={page <= 1}
         onPress={() => onChange(page - 1)}
@@ -161,8 +162,8 @@ export function Pagination({
         variant="secondary"
         size="sm"
         iconOnly={isCompact}
-        leadingIcon={isCompact ? RiArrowRightLine : undefined}
-        trailingIcon={isCompact ? undefined : RiArrowRightLine}
+        leadingIcon={isCompact ? ArrowRightIcon : undefined}
+        trailingIcon={isCompact ? undefined : ArrowRightIcon}
         aria-label={nextLabel}
         isDisabled={page >= totalPages}
         onPress={() => onChange(page + 1)}

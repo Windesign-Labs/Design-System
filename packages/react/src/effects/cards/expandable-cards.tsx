@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { LayoutGroup, motion } from "motion/react";
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
-import { RiCloseLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
 import { IconButton } from "../../components/buttons/icon-button";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -89,7 +89,7 @@ export function ExpandableCards({ items, className }: ExpandableCardsProps) {
                         {active.title}
                       </motion.span>
                     </Heading>
-                    <IconButton icon={RiCloseLine} size="small" aria-label="Close" onClick={() => setActive(null)} />
+                    <IconButton icon={CloseIcon} size="small" aria-label="Close" onClick={() => setActive(null)} />
                   </div>
                   <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-body-md text-fg-secondary">
                     {active.content}

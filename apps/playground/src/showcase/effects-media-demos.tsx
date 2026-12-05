@@ -1,15 +1,5 @@
 import { useState } from "react";
-import {
-  RiCalendarLine,
-  RiCameraLine,
-  RiChat3Line,
-  RiMailLine,
-  RiMapPin2Line,
-  RiMusic2Line,
-  RiSettings3Line,
-  RiShoppingBag3Line,
-  RiWallet3Line,
-} from "@remixicon/react";
+import { BagIcon, CalendarIcon, CameraIcon, ChatIcon, MailIcon, MapPin2Icon, MusicIcon, SettingsIcon, WalletIcon } from "@windesign-ds/react";
 import {
   AnimatedList,
   AppFolder,
@@ -87,15 +77,15 @@ const COVERS = ["Midnight", "Coastline", "Afterglow", "Paper Moon", "Static", "L
 }));
 
 const APPS: { id: string; label: string; icon: IconComponent; seed: string }[] = [
-  { id: "mail", label: "Mail", icon: RiMailLine, seed: "mail" },
-  { id: "calendar", label: "Calendar", icon: RiCalendarLine, seed: "calendar" },
-  { id: "camera", label: "Camera", icon: RiCameraLine, seed: "camera" },
-  { id: "music", label: "Music", icon: RiMusic2Line, seed: "music" },
-  { id: "maps", label: "Maps", icon: RiMapPin2Line, seed: "maps" },
-  { id: "wallet", label: "Wallet", icon: RiWallet3Line, seed: "wallet" },
-  { id: "chat", label: "Messages", icon: RiChat3Line, seed: "chat" },
-  { id: "shop", label: "Store", icon: RiShoppingBag3Line, seed: "shop" },
-  { id: "settings", label: "Settings", icon: RiSettings3Line, seed: "settings" },
+  { id: "mail", label: "Mail", icon: MailIcon, seed: "mail" },
+  { id: "calendar", label: "Calendar", icon: CalendarIcon, seed: "calendar" },
+  { id: "camera", label: "Camera", icon: CameraIcon, seed: "camera" },
+  { id: "music", label: "Music", icon: MusicIcon, seed: "music" },
+  { id: "maps", label: "Maps", icon: MapPin2Icon, seed: "maps" },
+  { id: "wallet", label: "Wallet", icon: WalletIcon, seed: "wallet" },
+  { id: "chat", label: "Messages", icon: ChatIcon, seed: "chat" },
+  { id: "shop", label: "Store", icon: BagIcon, seed: "shop" },
+  { id: "settings", label: "Settings", icon: SettingsIcon, seed: "settings" },
 ];
 
 const folderApps = APPS.map(({ icon: Icon, seed, ...app }) => ({

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
-import { RiCheckLine, RiRestartLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { RefreshIcon } from "../../icons/generated/refresh";
 import { Button } from "../button/button";
 import { ColorPicker } from "../color-picker/color-picker";
 import { ACCENT_PRESETS, BRANDS, DEFAULT_ACCENT, contrastWithWhite, useTheme, type TransitionOrigin } from "../../foundations/theme";
@@ -76,7 +77,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
                 focusRing,
               )}
             >
-              {({ isSelected }) => (isSelected ? <RiCheckLine aria-hidden className="size-4.5 text-on-action" /> : null)}
+              {({ isSelected }) => (isSelected ? <CheckIcon aria-hidden className="size-4.5 text-on-action" /> : null)}
             </Radio>
           ))}
         </RadioGroup>
@@ -98,7 +99,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
         )}
 
         {showReset && (
-          <Button variant="tertiary" size="sm" leadingIcon={RiRestartLine} isDisabled={accent === DEFAULT_ACCENT} onPress={() => setAccent(DEFAULT_ACCENT, origin())}>
+          <Button variant="tertiary" size="sm" leadingIcon={RefreshIcon} isDisabled={accent === DEFAULT_ACCENT} onPress={() => setAccent(DEFAULT_ACCENT, origin())}>
             Reset
           </Button>
         )}

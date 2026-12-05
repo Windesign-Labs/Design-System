@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
-import { RiStarFill, RiStarLine } from "@remixicon/react";
+import { StarIcon, StarSolidIcon } from "../../icons/generated/star";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldLabel } from "../form/form";
@@ -86,9 +86,9 @@ export function Rating({
               )}
             >
               {score <= shown ? (
-                <RiStarFill aria-hidden className={cx(STAR[size], "text-accent-600 group-data-[disabled]:text-fg-disabled", hovered !== null && "text-accent-500")} />
+                <StarSolidIcon aria-hidden className={cx(STAR[size], "text-accent-600 group-data-[disabled]:text-fg-disabled", hovered !== null && "text-accent-500")} />
               ) : (
-                <RiStarLine aria-hidden className={cx(STAR[size], "text-line-control group-data-[disabled]:text-fg-disabled")} />
+                <StarIcon aria-hidden className={cx(STAR[size], "text-line-control group-data-[disabled]:text-fg-disabled")} />
               )}
             </Radio>
           ))}
@@ -124,13 +124,13 @@ export function RatingValue({ value, max = 5, size = "sm", showValue = true, cou
       <span aria-hidden className="relative inline-flex">
         <span className="flex text-line-control">
           {Array.from({ length: max }, (_, i) => (
-            <RiStarFill key={i} className={STAR[size]} />
+            <StarSolidIcon key={i} className={STAR[size]} />
           ))}
         </span>
         {/* The filled stars, clipped to the score. */}
         <span className="absolute inset-y-0 start-0 flex overflow-hidden text-accent-600" style={{ width: `${(clamped / max) * 100}%` }}>
           {Array.from({ length: max }, (_, i) => (
-            <RiStarFill key={i} className={cx(STAR[size], "shrink-0")} />
+            <StarSolidIcon key={i} className={cx(STAR[size], "shrink-0")} />
           ))}
         </span>
       </span>

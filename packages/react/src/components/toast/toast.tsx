@@ -9,7 +9,10 @@ import { mergeProps, useFocusRing, useFocusWithin, useHover, useToast, useToastR
 import { useToastQueue } from "react-stately";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import type { PanInfo, Transition } from "motion/react";
-import { RiCheckboxCircleFill, RiErrorWarningFill, RiInformationFill, RiLoader4Line } from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { CheckCircleSolidIcon } from "../../icons/generated/check-circle";
+import { InfoCircleSolidIcon } from "../../icons/generated/info-circle";
+import { LoaderIcon } from "../../icons/generated/loader";
 import { Button } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
 import type { IconComponent } from "../button/button";
@@ -125,10 +128,10 @@ const POSITION: Record<ToasterPosition, string> = {
 };
 
 const VARIANT_ICON: Record<Exclude<ToastVariant, "neutral">, { icon: IconComponent; className: string }> = {
-  success: { icon: RiCheckboxCircleFill, className: "text-status-success-text" },
-  error: { icon: RiErrorWarningFill, className: "text-status-danger-solid" },
-  info: { icon: RiInformationFill, className: "text-status-info-fg" },
-  loading: { icon: RiLoader4Line, className: "animate-spin text-icon-secondary motion-reduce:animate-none" },
+  success: { icon: CheckCircleSolidIcon, className: "text-status-success-text" },
+  error: { icon: AlertCircleSolidIcon, className: "text-status-danger-solid" },
+  info: { icon: InfoCircleSolidIcon, className: "text-status-info-fg" },
+  loading: { icon: LoaderIcon, className: "animate-spin text-icon-secondary motion-reduce:animate-none" },
 };
 
 /** Gap between toasts when fanned out, and how far each one peeks out of the resting stack (px). */

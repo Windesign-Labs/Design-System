@@ -10,17 +10,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  RiDeleteBin6Line,
-  RiDownload2Line,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMore2Fill,
-  RiSearchLine,
-  RiFileExcel2Fill,
-  RiFileTextFill,
-  RiFileVideoFill,
-} from "@remixicon/react";
+import { CopyIcon } from "../../icons/generated/copy";
+import { DownloadIcon } from "../../icons/generated/download";
+import { EditIcon } from "../../icons/generated/edit";
+import { FileTextSolidIcon } from "../../icons/generated/file-text";
+import { FileVideoSolidIcon } from "../../icons/generated/file-video";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { SearchIcon } from "../../icons/generated/search";
+import { SpreadsheetSolidIcon } from "../../icons/generated/spreadsheet";
+import { TrashIcon } from "../../icons/generated/trash";
 import { Focusable } from "react-aria-components";
 import { Chip } from "../../components/badges/chip";
 import { IconButton } from "../../components/buttons/icon-button";
@@ -76,10 +74,10 @@ import { cx } from "../../utils/cx";
 
 type FileKind = "document" | "spreadsheet" | "video";
 
-const FILE_ICONS: Record<FileKind, { icon: typeof RiFileTextFill; className: string }> = {
-  document: { icon: RiFileTextFill, className: "bg-tag-blue text-tag-blue-fg" },
-  spreadsheet: { icon: RiFileExcel2Fill, className: "bg-tag-lime text-tag-lime-fg" },
-  video: { icon: RiFileVideoFill, className: "bg-tag-purple text-tag-purple-fg" },
+const FILE_ICONS: Record<FileKind, { icon: typeof FileTextSolidIcon; className: string }> = {
+  document: { icon: FileTextSolidIcon, className: "bg-tag-blue text-tag-blue-fg" },
+  spreadsheet: { icon: SpreadsheetSolidIcon, className: "bg-tag-lime text-tag-lime-fg" },
+  video: { icon: FileVideoSolidIcon, className: "bg-tag-purple text-tag-purple-fg" },
 };
 
 const KIND_LABELS: Record<FileKind, string> = {
@@ -218,7 +216,7 @@ function SortableHeader({
   ));
 }
 
-function RowActionButton({ icon, label }: { icon: typeof RiDeleteBin6Line; label: string }) {
+function RowActionButton({ icon, label }: { icon: typeof TrashIcon; label: string }) {
   const localize = useTemplateCopy();
   return localize((
     <TooltipTrigger delay={200}>
@@ -231,9 +229,9 @@ function RowActionButton({ icon, label }: { icon: typeof RiDeleteBin6Line; label
 }
 
 const MORE_MENU_ACTIONS = [
-  { icon: RiDownload2Line, label: "Download file" },
-  { icon: RiEditLine, label: "Rename" },
-  { icon: RiFileCopyLine, label: "Copy link" },
+  { icon: DownloadIcon, label: "Download file" },
+  { icon: EditIcon, label: "Rename" },
+  { icon: CopyIcon, label: "Copy link" },
 ] as const;
 
 /** The "⋮" action: tooltip on hover, contextual menu on click — same recipe
@@ -255,7 +253,7 @@ function RowMoreMenu({ name }: { name: string }) {
             isOpen && "border-line-pressed bg-surface-pressed",
           )}
         >
-          <RiMore2Fill className="size-4 shrink-0" aria-hidden />
+          <MoreVerticalIcon className="size-4 shrink-0" aria-hidden />
         </DropdownTrigger>
         <Tooltip size="md">More actions</Tooltip>
       </TooltipTrigger>
@@ -504,7 +502,7 @@ export function SettingsStorage() {
             <InputBase
               aria-label="Search files"
               placeholder="Search"
-              leadingIcon={RiSearchLine}
+              leadingIcon={SearchIcon}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -575,7 +573,7 @@ export function SettingsStorage() {
                     </div>
                     <div className="flex w-29 shrink-0 items-center justify-end gap-2.5 px-3 py-2.5">
                       <span onClick={() => deleteFile(file.id)}>
-                        <RowActionButton icon={RiDeleteBin6Line} label="Delete file" />
+                        <RowActionButton icon={TrashIcon} label="Delete file" />
                       </span>
                       <RowMoreMenu name={file.name} />
                     </div>

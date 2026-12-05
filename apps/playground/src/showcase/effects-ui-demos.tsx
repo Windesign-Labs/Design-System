@@ -1,19 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiCameraLine,
-  RiCodeSSlashLine,
-  RiFileTextLine,
-  RiFlashlightLine,
-  RiMicLine,
-  RiPhoneFill,
-  RiSearchLine,
-  RiSparkling2Line,
-  RiTimerLine,
-  RiUploadCloud2Line,
-  RiVolumeDownLine,
-  RiVolumeUpLine,
-} from "@remixicon/react";
+import { BoltIcon, CameraIcon, CloudArrowUpIcon, CodeIcon, FileTextIcon, MicIcon, PhoneSolidIcon, PlusIcon, SearchIcon, SparklesIcon, TimerIcon, VolumeIcon, VolumeLowIcon } from "@windesign-ds/react";
 import {
   AnimatedNumber,
   Avatar,
@@ -232,13 +218,13 @@ const TEXT_ENTRIES: CatalogEntry[] = [
     aliases: ["Circular text", "Spinning text", "Text along path"],
     preview: () => (
       <CurvedText text="Windesign · Design System · Since 2026 · " size="sm">
-        <RiSparkling2Line aria-hidden className="size-6 text-accent-600" />
+        <SparklesIcon aria-hidden className="size-6 text-accent-600" />
       </CurvedText>
     ),
     demo: () => (
       <div className="flex items-center gap-10">
         <CurvedText text="Windesign · Design System · Since 2026 · " size="md">
-          <RiSparkling2Line aria-hidden className="size-8 text-accent-600" />
+          <SparklesIcon aria-hidden className="size-8 text-accent-600" />
         </CurvedText>
         <CurvedText text="Scroll to explore · Scroll to explore · " size="lg" spin={false}>
           <span className="text-title-lg-strong text-fg">↓</span>
@@ -327,7 +313,7 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
           <Button size="md">Get started</Button>
         </Magnetic>
         <Magnetic strength={0.6}>
-          <IconButton icon={RiAddLine} aria-label="New" />
+          <IconButton icon={PlusIcon} aria-label="New" />
         </Magnetic>
       </div>
     ),
@@ -380,8 +366,8 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
     summary: "A slider that stretches like rubber when dragged past either end.",
     imports: ["ElasticSlider"],
     aliases: ["Rubber band slider", "Volume slider"],
-    preview: () => <ElasticSlider aria-label="Volume" defaultValue={60} startIcon={RiVolumeDownLine} endIcon={RiVolumeUpLine} />,
-    demo: () => <ElasticSlider label="Volume" defaultValue={60} startIcon={RiVolumeDownLine} endIcon={RiVolumeUpLine} />,
+    preview: () => <ElasticSlider aria-label="Volume" defaultValue={60} startIcon={VolumeLowIcon} endIcon={VolumeIcon} />,
+    demo: () => <ElasticSlider label="Volume" defaultValue={60} startIcon={VolumeLowIcon} endIcon={VolumeIcon} />,
   }),
 ];
 
@@ -394,7 +380,7 @@ function BeamDemo() {
       <BorderBeam isActive={on} className="w-72">
         <div className="flex flex-col gap-1 rounded-surface border border-line bg-surface p-5">
           <span className="flex items-center gap-2 text-body-md-strong text-fg">
-            <RiSparkling2Line aria-hidden className="size-4 text-accent-600" /> Research agent
+            <SparklesIcon aria-hidden className="size-4 text-accent-600" /> Research agent
           </span>
           {on ? <ShimmerText className="text-body-sm">Reading 12 sources…</ShimmerText> : <span className="text-body-sm text-fg-secondary">Paused</span>}
         </div>
@@ -407,9 +393,9 @@ function BeamDemo() {
 }
 
 const FEATURES = [
-  { title: "Tokens", text: "Every colour, radius and shadow comes from one source.", icon: RiCodeSSlashLine },
-  { title: "Brands", text: "Switch the whole look without touching components.", icon: RiSparkling2Line },
-  { title: "Access", text: "React Aria behaviour and one focus ring everywhere.", icon: RiFlashlightLine },
+  { title: "Tokens", text: "Every colour, radius and shadow comes from one source.", icon: CodeIcon },
+  { title: "Brands", text: "Switch the whole look without touching components.", icon: SparklesIcon },
+  { title: "Access", text: "React Aria behaviour and one focus ring everywhere.", icon: BoltIcon },
 ];
 
 const STORIES = [
@@ -429,14 +415,14 @@ function IslandContent({ mode }: { mode: IslandMode }) {
   if (mode === "timer")
     return (
       <span className="flex w-full items-center justify-between text-body-sm-strong">
-        <RiTimerLine aria-hidden className="size-4 text-accent-400" />
+        <TimerIcon aria-hidden className="size-4 text-accent-400" />
         <span className="tabular-nums">04:59</span>
       </span>
     );
   if (mode === "upload")
     return (
       <span className="flex w-full items-center gap-2 text-body-sm-strong">
-        <RiUploadCloud2Line aria-hidden className="size-4 text-accent-400" />
+        <CloudArrowUpIcon aria-hidden className="size-4 text-accent-400" />
         <span className="flex-1 truncate">Uploading brand-kit.zip</span>
         <span className="tabular-nums opacity-70">72%</span>
       </span>
@@ -452,10 +438,10 @@ function IslandContent({ mode }: { mode: IslandMode }) {
       </div>
       <div className="flex justify-end gap-2">
         <span className="flex size-9 items-center justify-center rounded-full bg-status-danger-solid text-on-action">
-          <RiPhoneFill aria-hidden className="size-4 rotate-135" />
+          <PhoneSolidIcon aria-hidden className="size-4 rotate-135" />
         </span>
         <span className="flex size-9 items-center justify-center rounded-full bg-status-success-solid text-on-action">
-          <RiPhoneFill aria-hidden className="size-4" />
+          <PhoneSolidIcon aria-hidden className="size-4" />
         </span>
       </div>
     </div>
@@ -694,9 +680,9 @@ function AvatarTooltips() {
 }
 
 const FAN_ACTIONS = [
-  { id: "note", label: "New note", icon: RiFileTextLine, onAction: () => {} },
-  { id: "photo", label: "Take photo", icon: RiCameraLine, onAction: () => {} },
-  { id: "voice", label: "Voice memo", icon: RiMicLine, onAction: () => {} },
+  { id: "note", label: "New note", icon: FileTextIcon, onAction: () => {} },
+  { id: "photo", label: "Take photo", icon: CameraIcon, onAction: () => {} },
+  { id: "voice", label: "Voice memo", icon: MicIcon, onAction: () => {} },
 ];
 
 function MegaLinks({ links }: { links: [string, string][] }) {
@@ -923,8 +909,8 @@ const INPUT_ENTRIES: CatalogEntry[] = [
     summary: "A field ringed by a turning halo of effect colours that wakes on focus.",
     imports: ["HaloInput"],
     aliases: ["Glow input", "Gooey input", "AI input"],
-    preview: () => <HaloInput aria-label="Search" placeholder="Search everything…" icon={RiSearchLine} className="w-72" />,
-    demo: () => <HaloInput label="Ask anything" description="Focus the field to light the halo." placeholder="What should we build today?" icon={RiSparkling2Line} />,
+    preview: () => <HaloInput aria-label="Search" placeholder="Search everything…" icon={SearchIcon} className="w-72" />,
+    demo: () => <HaloInput label="Ask anything" description="Focus the field to light the halo." placeholder="What should we build today?" icon={SparklesIcon} />,
   }),
   effect({
     slug: "multi-step-loader",

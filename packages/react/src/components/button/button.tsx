@@ -48,7 +48,7 @@ export type IconComponent = ComponentType<{
 interface CommonProps extends Omit<AriaButtonProps, "children"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Pass the icon component itself (`RiAddLine`), not an element, so the button controls its size. */
+  /** Pass the icon component itself (`PlusIcon`), not an element, so the button controls its size. */
   leadingIcon?: IconComponent;
   trailingIcon?: IconComponent;
   ref?: Ref<HTMLButtonElement>;

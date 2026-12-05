@@ -15,7 +15,9 @@ import {
   Popover as AriaPopover,
 } from "react-aria-components";
 import type { Key } from "react-aria-components";
-import { RiCloseLine, RiHistoryLine, RiSearchLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { HistoryIcon } from "../../icons/generated/history";
+import { SearchIcon } from "../../icons/generated/search";
 import type { IconComponent } from "../../components/button/button";
 import { Spinner } from "../../components/spinner/spinner";
 import { FIELD_BUTTON, FIELD_INPUT } from "../../recipes/field";
@@ -219,7 +221,7 @@ export function SearchBox({
           )
         }
       >
-        <RiSearchLine aria-hidden className="size-5 shrink-0" />
+        <SearchIcon aria-hidden className="size-5 shrink-0" />
         <Input
           placeholder={placeholder}
           onKeyDown={(event) => {
@@ -235,7 +237,7 @@ export function SearchBox({
         {loading && <Spinner size="sm" aria-label="Searching" />}
         {query && (
           <AriaButton slot={null} aria-label="Clear search" onPress={() => setQuery("")} className={FIELD_BUTTON}>
-            <RiCloseLine aria-hidden className="size-4" />
+            <CloseIcon aria-hidden className="size-4" />
           </AriaButton>
         )}
       </Group>
@@ -289,7 +291,7 @@ export function SearchBox({
                     cx("flex h-9 cursor-pointer items-center gap-2 rounded-item px-1 text-body-sm text-fg outline-none transition-colors", (isFocused || isHovered) && "bg-muted")
                   }
                 >
-                  <RiHistoryLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                  <HistoryIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
                   <span className="min-w-0 flex-1 truncate">{entry}</span>
                   {onRemoveRecent && (
                     // A plain button on purpose: an option selects on pointer-up even when the

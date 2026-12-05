@@ -16,7 +16,8 @@ import {
 } from "react-aria-components";
 import type { Key } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiAddLine, RiCloseLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { PlusIcon } from "../../icons/generated/plus";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_ERROR, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
@@ -140,7 +141,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                   >
                     <span className="truncate">{item.label}</span>
                     <AriaButton slot="remove" isDisabled={isDisabled} className="flex size-4.5 cursor-pointer items-center justify-center rounded-xs text-icon-secondary data-[hovered]:bg-muted data-[hovered]:text-fg">
-                      <RiCloseLine aria-hidden className="size-3" />
+                      <CloseIcon aria-hidden className="size-3" />
                     </AriaButton>
                   </AriaTag>
                 )}
@@ -196,7 +197,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                   >
                     {item.id === CREATE_KEY ? (
                       <>
-                        <RiAddLine aria-hidden className="size-4 shrink-0 text-accent-600" />
+                        <PlusIcon aria-hidden className="size-4 shrink-0 text-accent-600" />
                         <span className="truncate">Create “{item.label}”</span>
                       </>
                     ) : (

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CopyIcon } from "../../icons/generated/copy";
 import { Button, type ButtonSize, type ButtonVariant } from "../button/button";
 
 /**
@@ -67,9 +68,9 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
   return (
     <>
       {iconOnly ? (
-        <Button variant={variant} size={size} iconOnly leadingIcon={copied ? RiCheckLine : RiFileCopyLine} aria-label={name} onPress={copy} className={className} />
+        <Button variant={variant} size={size} iconOnly leadingIcon={copied ? CheckIcon : CopyIcon} aria-label={name} onPress={copy} className={className} />
       ) : (
-        <Button variant={variant} size={size} leadingIcon={copied ? RiCheckLine : RiFileCopyLine} onPress={copy} className={className}>
+        <Button variant={variant} size={size} leadingIcon={copied ? CheckIcon : CopyIcon} onPress={copy} className={className}>
           {name}
         </Button>
       )}

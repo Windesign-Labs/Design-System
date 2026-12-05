@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { RiArrowRightSLine } from "@remixicon/react";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../button/button";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -77,7 +77,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
           className={cx(ROW, "cursor-pointer text-fg-secondary hover:bg-surface-hover hover:text-fg", holdsCurrent && !open && "text-fg")}
         >
           {body}
-          <RiArrowRightSLine aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
+          <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
         </button>
         <ul id={childrenId} hidden={!open} className="mt-0.5 flex flex-col gap-0.5">
           {item.items.map((child) => (

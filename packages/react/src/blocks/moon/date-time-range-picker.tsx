@@ -17,7 +17,8 @@ import {
 } from "react-aria-components";
 import type { RangeCalendarProps, RangeValue } from "react-aria-components";
 import { useDateFormatter } from "react-aria";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { Button } from "../../components/button/button";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
 import { focusRing } from "../../recipes/focus-ring";
@@ -227,10 +228,10 @@ export function DateTimeRangePicker({
             className="relative min-w-0 flex-1"
           >
             <AriaButton slot="previous" className={cx(NAV_BUTTON, "start-0")}>
-              <RiArrowLeftSLine aria-hidden className="size-6 rtl:-scale-x-100" />
+              <ChevronLeftIcon aria-hidden className="size-6 rtl:-scale-x-100" />
             </AriaButton>
             <AriaButton slot="next" className={cx(NAV_BUTTON, "end-0")}>
-              <RiArrowRightSLine aria-hidden className="size-6 rtl:-scale-x-100" />
+              <ChevronRightIcon aria-hidden className="size-6 rtl:-scale-x-100" />
             </AriaButton>
             <div className="flex gap-6">
               <div className="min-w-0 flex-1">

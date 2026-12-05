@@ -5,7 +5,10 @@
 import { useContext, useState } from "react";
 import type { ComponentProps, ComponentType, ContextType, KeyboardEventHandler, ReactNode, Ref } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
-import { RiArrowRightSLine, RiFileLine, RiFolder3Line, RiFolderOpenLine } from "@remixicon/react";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
+import { FileIcon } from "../../icons/generated/file";
+import { FolderIcon } from "../../icons/generated/folder";
+import { FolderOpenIcon } from "../../icons/generated/folder-open";
 import {
   Button as AriaButton,
   CollectionRendererContext,
@@ -167,7 +170,7 @@ export function TreeViewItem<T extends object = object>({
           const Icon = icon === null ? null : (
             isExpanded && expandedIcon
               ? expandedIcon
-              : icon ?? (hasChildItems ? (isExpanded ? RiFolderOpenLine : RiFolder3Line) : RiFileLine)
+              : icon ?? (hasChildItems ? (isExpanded ? FolderOpenIcon : FolderIcon) : FileIcon)
           );
 
           return (
@@ -180,7 +183,7 @@ export function TreeViewItem<T extends object = object>({
                     isDisabled={isDisabled}
                     className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-tertiary transition-colors hover:text-icon data-[focus-visible]:outline-2 data-[focus-visible]:outline-focus"
                   >
-                    <RiArrowRightSLine
+                    <ChevronRightIcon
                       aria-hidden
                       className={cx(
                         "size-4 opacity-50 transition-transform duration-150 motion-reduce:transition-none",

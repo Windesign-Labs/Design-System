@@ -2,7 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
-import { RiArrowDownSLine, RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../../components/button/button";
 import { Menu, MenuItem, MenuTrigger } from "../../components/menu/menu";
 import { Tooltip, TooltipTrigger } from "../../components/tooltip/tooltip";
@@ -75,7 +77,7 @@ function RowContent({ item, collapsed, open }: { item: AppSidebarItem; collapsed
         <>
           <span className="min-w-0 flex-1 truncate text-start">{item.label}</span>
           {item.badge !== undefined && <span className="shrink-0 text-caption tabular-nums text-fg-secondary">{item.badge}</span>}
-          {open !== undefined && <RiArrowDownSLine aria-hidden className={cx("size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) motion-reduce:transition-none", open && "rotate-180")} />}
+          {open !== undefined && <ChevronDownIcon aria-hidden className={cx("size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) motion-reduce:transition-none", open && "rotate-180")} />}
         </>
       )}
     </>
@@ -170,7 +172,7 @@ export function AppSidebar({
     onCollapsedChange?.(!collapsed);
   };
   const slot = (content: AppSidebarProps["header"]) => (typeof content === "function" ? content({ collapsed }) : content);
-  const Chevron = collapsed ? RiArrowRightSLine : RiArrowLeftSLine;
+  const Chevron = collapsed ? ChevronRightIcon : ChevronLeftIcon;
 
   return (
     <aside

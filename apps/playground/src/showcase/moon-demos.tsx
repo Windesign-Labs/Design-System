@@ -1,23 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Time, getLocalTimeZone, today } from "@internationalized/date";
-import {
-  RiBankCardLine,
-  RiBarChartBoxLine,
-  RiBookOpenLine,
-  RiCompass3Line,
-  RiCustomerService2Line,
-  RiFileList3Line,
-  RiFlashlightLine,
-  RiGroupLine,
-  RiHome5Line,
-  RiMoonClearLine,
-  RiQuestionLine,
-  RiRocketLine,
-  RiSettings3Line,
-  RiStarLine,
-  RiUserLine,
-  RiWalletLine,
-} from "@remixicon/react";
+import { BoltIcon, BookOpenIcon, CompassIcon, CreditCardIcon, FileChartIcon, FileTextIcon, HeadphonesIcon, HomeIcon, MoonIcon, QuestionCircleIcon, RocketIcon, SettingsIcon, StarIcon, UserIcon, UsersIcon, WalletIcon } from "@windesign-ds/react";
 import {
   AppSidebar,
   AuthFlow,
@@ -190,28 +173,28 @@ const SIDEBAR: AppSidebarSection[] = [
   {
     id: "main",
     items: [
-      { id: "home", label: "Home", icon: RiHome5Line },
-      { id: "discover", label: "Discover", icon: RiCompass3Line, badge: "New" },
+      { id: "home", label: "Home", icon: HomeIcon },
+      { id: "discover", label: "Discover", icon: CompassIcon, badge: "New" },
       {
         id: "reports",
         label: "Reports",
-        icon: RiBarChartBoxLine,
+        icon: FileChartIcon,
         items: [
           { id: "reports-revenue", label: "Revenue" },
           { id: "reports-players", label: "Players" },
           { id: "reports-refunds", label: "Refunds" },
         ],
       },
-      { id: "wallet", label: "Wallet", icon: RiWalletLine },
+      { id: "wallet", label: "Wallet", icon: WalletIcon },
     ],
   },
   {
     id: "workspace",
     label: "Workspace",
     items: [
-      { id: "team", label: "Team", icon: RiGroupLine, badge: 12 },
-      { id: "guides", label: "Guides", icon: RiBookOpenLine },
-      { id: "settings", label: "Settings", icon: RiSettings3Line },
+      { id: "team", label: "Team", icon: UsersIcon, badge: 12 },
+      { id: "guides", label: "Guides", icon: BookOpenIcon },
+      { id: "settings", label: "Settings", icon: SettingsIcon },
     ],
   },
 ];
@@ -227,7 +210,7 @@ function AppSidebarDemo() {
         onSelect={setSelected}
         header={({ collapsed }) => (
           <div className="flex h-10 items-center gap-2 px-1.5 text-body-md-strong text-fg">
-            <RiMoonClearLine aria-hidden className="size-6 shrink-0 text-accent-600" />
+            <MoonIcon aria-hidden className="size-6 shrink-0 text-accent-600" />
             {!collapsed && "Northwind"}
           </div>
         )}
@@ -336,25 +319,25 @@ const SEARCHABLE: SearchResultGroup[] = [
     id: "pages",
     label: "Pages",
     results: [
-      { id: "billing", title: "Billing", description: "Invoices and payment methods", icon: RiBankCardLine },
-      { id: "reports", title: "Reports", description: "Revenue, players and refunds", icon: RiFileList3Line },
-      { id: "support", title: "Support", description: "Open a ticket with the team", icon: RiCustomerService2Line },
+      { id: "billing", title: "Billing", description: "Invoices and payment methods", icon: CreditCardIcon },
+      { id: "reports", title: "Reports", description: "Revenue, players and refunds", icon: FileTextIcon },
+      { id: "support", title: "Support", description: "Open a ticket with the team", icon: HeadphonesIcon },
     ],
   },
   {
     id: "people",
     label: "People",
-    results: PLAYERS.slice(0, 6).map((name) => ({ id: `person-${name}`, title: name, description: "Member", icon: RiUserLine })),
+    results: PLAYERS.slice(0, 6).map((name) => ({ id: `person-${name}`, title: name, description: "Member", icon: UserIcon })),
   },
 ];
 
 const TOPICS: SearchSuggestion[] = [
-  { id: "start", label: "Getting started", icon: RiFlashlightLine },
-  { id: "features", label: "Our features", icon: RiStarLine },
-  { id: "billing", label: "Billing", icon: RiFileList3Line },
-  { id: "payments", label: "Payments", icon: RiWalletLine },
-  { id: "basics", label: "Learn the basics", icon: RiRocketLine },
-  { id: "other", label: "Other", icon: RiQuestionLine },
+  { id: "start", label: "Getting started", icon: BoltIcon },
+  { id: "features", label: "Our features", icon: StarIcon },
+  { id: "billing", label: "Billing", icon: FileTextIcon },
+  { id: "payments", label: "Payments", icon: WalletIcon },
+  { id: "basics", label: "Learn the basics", icon: RocketIcon },
+  { id: "other", label: "Other", icon: QuestionCircleIcon },
 ];
 
 /** Stands in for a request, so the loading state and stale answers are real. */

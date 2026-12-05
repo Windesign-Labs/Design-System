@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { Button as AriaButton, Calendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell, Heading } from "react-aria-components";
 import type { CalendarDate, DateValue } from "@internationalized/date";
 import { getLocalTimeZone, isSameDay, parseDate, today } from "@internationalized/date";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { Button } from "../../components/button/button";
 import { focusRing, focusRingInset } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -105,13 +106,13 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
             slot="previous"
             className={cx("flex size-8 cursor-pointer items-center justify-center rounded-full text-icon-secondary data-[hovered]:bg-surface-hover", focusRing)}
           >
-            <RiArrowLeftSLine aria-hidden className="size-5 rtl:rotate-180" />
+            <ChevronLeftIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
           <AriaButton
             slot="next"
             className={cx("flex size-8 cursor-pointer items-center justify-center rounded-full text-icon-secondary data-[hovered]:bg-surface-hover", focusRing)}
           >
-            <RiArrowRightSLine aria-hidden className="size-5 rtl:rotate-180" />
+            <ChevronRightIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
         </header>
         <CalendarGrid weekdayStyle="short" className="w-full table-fixed border-collapse">

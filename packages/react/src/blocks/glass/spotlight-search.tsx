@@ -16,7 +16,9 @@ import {
   ToggleButtonGroup,
 } from "react-aria-components";
 import type { Key } from "react-aria-components";
-import { RiCloseLine, RiCornerDownLeftLine, RiSearchLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { CornerDownLeftIcon } from "../../icons/generated/corner-down-left";
+import { SearchIcon } from "../../icons/generated/search";
 import type { IconComponent } from "../../components/button/button";
 import { Spinner } from "../../components/spinner/spinner";
 import { FIELD_INPUT } from "../../recipes/field";
@@ -145,13 +147,13 @@ export function SpotlightSearch({
       <CaptureState into={combo} />
       <div ref={shell}>
         <LiquidGlass refract className="flex h-14 items-center gap-2 rounded-full ps-4 pe-2 text-fg">
-          <RiSearchLine aria-hidden className="size-5 shrink-0 text-icon-secondary" />
+          <SearchIcon aria-hidden className="size-5 shrink-0 text-icon-secondary" />
           {chosen && ChosenIcon && (
             <span className="flex h-8 shrink-0 items-center gap-1 rounded-full bg-glass-lens ps-2.5 pe-1 text-body-sm text-fg">
               <ChosenIcon aria-hidden className="size-4" />
               {chosen.label}
               <AriaButton slot={null} aria-label={`Remove ${chosen.label} filter`} onPress={() => setCategory(undefined)} className={cx("flex size-6 cursor-pointer items-center justify-center rounded-full", focusRing)}>
-                <RiCloseLine aria-hidden className="size-3.5" />
+                <CloseIcon aria-hidden className="size-3.5" />
               </AriaButton>
             </span>
           )}
@@ -216,7 +218,7 @@ export function SpotlightSearch({
                                 <span className="block truncate text-body-md">{result.title}</span>
                                 {result.subtitle && <span className={cx("block truncate text-caption", !isFocused && "text-fg-secondary")}>{result.subtitle}</span>}
                               </span>
-                              {isFocused && <RiCornerDownLeftLine aria-hidden className="size-4 shrink-0" />}
+                              {isFocused && <CornerDownLeftIcon aria-hidden className="size-4 shrink-0" />}
                             </>
                           )}
                         </ListBoxItem>

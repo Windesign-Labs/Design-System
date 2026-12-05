@@ -2,7 +2,12 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MotionGlobalConfig } from "motion/react";
 import { vi } from "vitest";
-import { RiHome5Fill, RiMailFill, RiMicFill, RiSunFill, RiUser3Fill, RiWindyLine } from "@remixicon/react";
+import { HomeSolidIcon } from "../../icons/generated/home";
+import { MailSolidIcon } from "../../icons/generated/mail";
+import { MicSolidIcon } from "../../icons/generated/mic";
+import { SunSolidIcon } from "../../icons/generated/sun";
+import { UserSolidIcon } from "../../icons/generated/user";
+import { WindIcon } from "../../icons/generated/wind";
 import { CameraBar } from "./camera-bar";
 import { FrostedCard } from "./frosted-card";
 import { GlassClock, clockDigits, litSegments } from "./glass-clock";
@@ -79,18 +84,18 @@ describe("LiquidButton", () => {
 
 describe("LiquidOrb", () => {
   it("only reports a pressed state when it has one", () => {
-    const { rerender } = render(<LiquidOrb icon={RiMicFill} aria-label="Speak" />);
+    const { rerender } = render(<LiquidOrb icon={MicSolidIcon} aria-label="Speak" />);
     expect(screen.getByRole("button", { name: "Speak" })).not.toHaveAttribute("aria-pressed");
-    rerender(<LiquidOrb icon={RiMicFill} aria-label="Speak" isActive />);
+    rerender(<LiquidOrb icon={MicSolidIcon} aria-label="Speak" isActive />);
     expect(screen.getByRole("button", { name: "Speak" })).toHaveAttribute("aria-pressed", "true");
   });
 });
 
 describe("LensBar", () => {
   const items = [
-    { id: "home", label: "Home", icon: RiHome5Fill },
-    { id: "mail", label: "Mail", icon: RiMailFill },
-    { id: "you", label: "You", icon: RiUser3Fill },
+    { id: "home", label: "Home", icon: HomeSolidIcon },
+    { id: "mail", label: "Mail", icon: MailSolidIcon },
+    { id: "you", label: "You", icon: UserSolidIcon },
   ];
 
   it("starts on the first item and keeps every item named when its label is hidden", () => {
@@ -169,7 +174,7 @@ describe("GlassMetricCard", () => {
 
 describe("widgets", () => {
   it("names the weather by place and labels each stat", () => {
-    render(<WeatherWidget place="Toronto" temperature={21} condition="Clear" icon={RiSunFill} high={24} low={15} stats={[{ id: "wind", label: "Wind", value: "6 km/h", icon: RiWindyLine }]} />);
+    render(<WeatherWidget place="Toronto" temperature={21} condition="Clear" icon={SunSolidIcon} high={24} low={15} stats={[{ id: "wind", label: "Wind", value: "6 km/h", icon: WindIcon }]} />);
     const region = screen.getByRole("region", { name: "Weather in Toronto" });
     expect(within(region).getByText("21°")).toBeInTheDocument();
     expect(within(region).getByRole("term")).toHaveTextContent("Wind");

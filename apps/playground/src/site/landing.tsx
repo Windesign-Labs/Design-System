@@ -1,18 +1,7 @@
 import { SITE_BRANDS } from "./meta";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  RiArrowRightLine,
-  RiArrowRightUpLine,
-  RiCodeSSlashLine,
-  RiReactjsLine,
-  RiShieldCheckLine,
-  RiTailwindCssFill,
-  RiBox3Line,
-  RiRobot2Line,
-  RiSparkling2Line,
-  RiTerminalBoxLine,
-} from "@remixicon/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BotIcon, BoxIcon, CodeIcon, ShieldCheckIcon, SparklesIcon, TerminalIcon, WindSolidIcon } from "@windesign-ds/react";
 import {
   AnimatedNumber,
   BorderBeam,
@@ -116,7 +105,7 @@ function Tile({
         )}
       >
         {entry.name}
-        <RiArrowRightUpLine aria-hidden className="size-4 text-icon-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRightIcon aria-hidden className="size-4 text-icon-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </div>
   );
@@ -126,10 +115,10 @@ function Tile({
 /* ── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 const TECH: { label: string; icon: IconComponent }[] = [
-  { label: "React 19", icon: RiReactjsLine },
-  { label: "Tailwind CSS v4", icon: RiTailwindCssFill },
-  { label: "React Aria", icon: RiShieldCheckLine },
-  { label: "TypeScript", icon: RiCodeSSlashLine },
+  { label: "React 19", icon: AtomIcon },
+  { label: "Tailwind CSS v4", icon: WindSolidIcon },
+  { label: "React Aria", icon: ShieldCheckIcon },
+  { label: "TypeScript", icon: CodeIcon },
 ];
 const INSTALL = "npx windesign-ds@latest add dynamic-island";
 
@@ -174,7 +163,7 @@ function Hero() {
         >
           <NewChip />
           Build with your AI tools: the Windesign MCP server
-          <RiArrowRightLine aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
+          <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
         </a>
 
         <h1 id="hero" className="max-w-4xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
@@ -190,7 +179,7 @@ function Hero() {
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">
-          <Button size="md" trailingIcon={RiArrowRightLine} onPress={() => document.getElementById("ways-in")?.scrollIntoView({ behavior: "smooth" })}>
+          <Button size="md" trailingIcon={ArrowRightIcon} onPress={() => document.getElementById("ways-in")?.scrollIntoView({ behavior: "smooth" })}>
             Get started
           </Button>
           <Button size="md" variant="secondary" onPress={go("#/components")}>
@@ -200,7 +189,7 @@ function Hero() {
 
         <SignInGate compact className="max-w-full">
           <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5 shadow-raised">
-            <RiTerminalBoxLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+            <TerminalIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
             <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
             <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
           </div>
@@ -321,7 +310,7 @@ function ComponentMarquee() {
           title={`${CATALOG.length} pieces, one language`}
           description="Forms, overlays, navigation, data, charts, agent blocks, templates and effects. Hover a row to stop it; every name opens its page."
           action={
-            <LinkButton href="#/components" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/components" variant="secondary" trailingIcon={ArrowRightIcon}>
               All components
             </LinkButton>
           }
@@ -403,7 +392,7 @@ function Effects() {
           title={`${effectCount} effects, same tokens`}
           description="Animated text, cards, backgrounds, cursors and physics, drawn in each brand's own colours. They pause off screen and hold still for reduced motion."
           action={
-            <LinkButton href="#/section/pro" variant="secondary" trailingIcon={RiSparkling2Line}>
+            <LinkButton href="#/section/pro" variant="secondary" trailingIcon={SparklesIcon}>
               See them all
             </LinkButton>
           }
@@ -425,19 +414,19 @@ function Effects() {
 const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode; link?: { label: string; href: string } }[] = [
   {
     title: "Install the package",
-    icon: RiBox3Line,
+    icon: BoxIcon,
     text: "Keep the components in node_modules and update them with a version bump.",
     body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />,
   },
   {
     title: "Copy the source",
-    icon: RiTerminalBoxLine,
+    icon: TerminalIcon,
     text: "Add one component, with the files it uses, as code you own and change.",
     body: <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, "add context-menu")} />,
   },
   {
     title: "Hand it to your AI",
-    icon: RiRobot2Line,
+    icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
     body: <CodeBlock code="claude mcp add windesign -- npx -y @windesign-ds/mcp" language="bash" />,
     link: { label: "Set up your AI tool", href: "#/ai" },
@@ -463,7 +452,7 @@ function WaysIn() {
               </div>
               <div className="mt-auto min-w-0">{body}</div>
               {link && (
-                <LinkButton href={link.href} variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="self-start">
+                <LinkButton href={link.href} variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="self-start">
                   {link.label}
                 </LinkButton>
               )}
@@ -489,7 +478,7 @@ function Closing() {
           </h2>
           <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Free and MIT licensed, with the source on GitHub.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/components")}>
+            <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/components")}>
               Browse components
             </Button>
             <Button size="md" variant="secondary" onPress={go("#/ai")}>

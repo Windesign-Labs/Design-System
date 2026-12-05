@@ -1,7 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiArrowRightLine, RiFlightTakeoffLine, RiPlaneFill } from "@remixicon/react";
+import { AirplaneSolidIcon } from "../../icons/generated/airplane";
+import { AirplaneTakeoffIcon } from "../../icons/generated/airplane-takeoff";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
 import type { IconComponent } from "../../components/button/button";
 import { cx } from "../../utils/cx";
 import { glowStyle, type GlowTone } from "./liquid-light";
@@ -96,7 +98,7 @@ export function FlightWidget({ flight, status, from, to, progress, className }: 
     <section aria-label={`Flight ${flight} from ${from.code} to ${to.code}`} className={cx("glass-panel glass-slab flex w-full max-w-sm flex-col gap-4 rounded-panel border p-5", className)}>
       <header className="flex items-center justify-between gap-3">
         <h3 className="flex items-center gap-1.5 text-body-sm-strong text-fg">
-          <RiFlightTakeoffLine aria-hidden className="size-4" />
+          <AirplaneTakeoffIcon aria-hidden className="size-4" />
           {flight}
         </h3>
         <p className="text-body-sm text-fg-secondary">{status}</p>
@@ -109,7 +111,7 @@ export function FlightWidget({ flight, status, from, to, progress, className }: 
         <div role="progressbar" aria-label="Flight progress" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="relative h-6 min-w-0 flex-1">
           <span aria-hidden className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-fg/20" />
           <span aria-hidden className="absolute start-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-accent-600" style={{ width: `${percent}%` }} />
-          <RiPlaneFill aria-hidden className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rotate-90 text-fg rtl:translate-x-1/2 rtl:-rotate-90" style={{ insetInlineStart: `${percent}%` }} />
+          <AirplaneSolidIcon aria-hidden className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rotate-90 text-fg rtl:translate-x-1/2 rtl:-rotate-90" style={{ insetInlineStart: `${percent}%` }} />
         </div>
         <div className="text-end">
           <p className="text-title-lg-strong text-fg">{to.code}</p>
@@ -119,7 +121,7 @@ export function FlightWidget({ flight, status, from, to, progress, className }: 
       {(from.city || to.city) && (
         <p className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
           {from.city}
-          <RiArrowRightLine aria-label="to" className="size-3.5 rtl:rotate-180" />
+          <ArrowRightIcon aria-label="to" className="size-3.5 rtl:rotate-180" />
           {to.city}
         </p>
       )}

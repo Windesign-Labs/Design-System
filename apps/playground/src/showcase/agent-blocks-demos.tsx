@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { RiAddLine, RiRestartLine } from "@remixicon/react";
+import { PlusIcon, RefreshIcon } from "@windesign-ds/react";
 import {
   AgentCreator,
   AgentProgress,
@@ -78,7 +78,7 @@ export function ComposerPanelDemo() {
           timer.current = setTimeout(() => setBusy(false), 2600);
         }}
       />
-      <Button size="sm" variant="tertiary" leadingIcon={RiAddLine} onPress={() => attachments.add(SAMPLE_FILES)} className="self-start">
+      <Button size="sm" variant="tertiary" leadingIcon={PlusIcon} onPress={() => attachments.add(SAMPLE_FILES)} className="self-start">
         Add sample files
       </Button>
     </div>
@@ -126,7 +126,7 @@ export function ComposerAttachmentsDemo() {
           onAllUploaded={() => toast.success("All files uploaded")}
           onSubmit={() => setFiles([])}
         />
-        <Button size="sm" variant="secondary" leadingIcon={RiAddLine} onPress={queueSamples} className="self-start">
+        <Button size="sm" variant="secondary" leadingIcon={PlusIcon} onPress={queueSamples} className="self-start">
           Attach three files
         </Button>
       </section>
@@ -192,7 +192,7 @@ export function WebSearchDemo() {
       <Button
         size="sm"
         variant="secondary"
-        leadingIcon={RiRestartLine}
+        leadingIcon={RefreshIcon}
         className="self-start"
         onPress={() => {
           setSteps([]);
@@ -239,7 +239,7 @@ export function TaskListDemo() {
       <Button
         size="sm"
         variant="secondary"
-        leadingIcon={RiRestartLine}
+        leadingIcon={RefreshIcon}
         className="self-start"
         onPress={() => {
           setTasks([]);
@@ -432,7 +432,7 @@ export function AgentProgressDemo() {
         <Button
           size="sm"
           variant="secondary"
-          leadingIcon={RiRestartLine}
+          leadingIcon={RefreshIcon}
           onPress={() => {
             setFinished(false);
             setRun((r) => r + 1);

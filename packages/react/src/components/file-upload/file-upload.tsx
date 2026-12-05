@@ -5,12 +5,10 @@
 import { useTemplateCopy } from "../../foundations/template-copy";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  RiFileExcel2Line,
-  RiFileImageLine,
-  RiFileTextLine,
-  RiUploadCloud2Line,
-} from "@remixicon/react";
+import { CloudArrowUpIcon } from "../../icons/generated/cloud-arrow-up";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { ImageIcon } from "../../icons/generated/image";
+import { SpreadsheetIcon } from "../../icons/generated/spreadsheet";
 import { cx } from "../../utils/cx";
 
 /**
@@ -59,10 +57,10 @@ function extensionFor(fileName: string) {
 function DefaultFileIcon({ file }: { file: File }) {
   const extension = extensionFor(file.name);
   const Icon = extension === "xlsx"
-    ? RiFileExcel2Line
+    ? SpreadsheetIcon
     : ["jpg", "jpeg", "png"].includes(extension)
-      ? RiFileImageLine
-      : RiFileTextLine;
+      ? ImageIcon
+      : FileTextIcon;
 
   return <Icon className="size-6 shrink-0 text-icon-secondary" aria-hidden />;
 }
@@ -248,7 +246,7 @@ export function FileUpload({
         )}
       >
         <span className="t-stagger-line t-stagger-line--1 flex size-10 items-center justify-center rounded-control-md bg-file-upload-icon p-2.5">
-          <RiUploadCloud2Line
+          <CloudArrowUpIcon
             className="size-6 shrink-0 text-file-upload-icon-fg transition-colors duration-150 ease group-hover:text-file-upload-icon-fg-hover"
             aria-hidden
           />

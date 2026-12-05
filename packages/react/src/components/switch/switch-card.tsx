@@ -29,7 +29,7 @@ type IconComponent = ComponentType<{
 export interface SwitchCardProps extends Omit<AriaSwitchProps, "children"> {
   title: ReactNode;
   description?: ReactNode;
-  /** Optional 24×24 leading icon — pass a Remix Icon component (`RiMailLine`, not `<RiMailLine />`). */
+  /** Optional 24×24 leading icon — pass a Windesign icon component (`MailIcon`, not `<MailIcon />`). */
   icon?: IconComponent;
   size?: SwitchSize;
   shape?: SwitchShape;

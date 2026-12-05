@@ -2,7 +2,9 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiArrowDownSLine, RiArrowUpSLine, RiSubtractLine } from "@remixicon/react";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { ChevronUpIcon } from "../../icons/generated/chevron-up";
+import { MinusIcon } from "../../icons/generated/minus";
 import { Avatar } from "../../components/avatar/avatar";
 import { Button } from "../../components/button/button";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
@@ -67,13 +69,13 @@ function Movement({ change = 0 }: { change?: number }) {
   if (change === 0) {
     return (
       <span className="flex w-9 shrink-0 items-center justify-end text-fg-tertiary">
-        <RiSubtractLine aria-hidden className="size-4" />
+        <MinusIcon aria-hidden className="size-4" />
         <span className="sr-only">No change</span>
       </span>
     );
   }
   const up = change > 0;
-  const Icon = up ? RiArrowUpSLine : RiArrowDownSLine;
+  const Icon = up ? ChevronUpIcon : ChevronDownIcon;
   return (
     <span className={cx("flex w-9 shrink-0 items-center justify-end text-caption tabular-nums", up ? "text-status-success-text" : "text-status-danger-text")}>
       <Icon aria-hidden className="size-4" />

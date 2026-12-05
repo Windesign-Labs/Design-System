@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { Button as AriaButton, Group, Input, SearchField as AriaSearchField } from "react-aria-components";
 import type { SearchFieldProps as AriaSearchFieldProps } from "react-aria-components";
-import { RiCloseLine, RiSearchLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { SearchIcon } from "../../icons/generated/search";
 import { FIELD_BUTTON, FIELD_INPUT, fieldShell, type FieldSize } from "../../recipes/field";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldError, FieldLabel } from "../form/form";
@@ -28,10 +29,10 @@ export function SearchField({ label, description, errorMessage, placeholder = "S
     <AriaSearchField {...props} className={cx("group flex w-full flex-col gap-1", className)}>
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={(state) => fieldShell(state, size)}>
-        <RiSearchLine aria-hidden className="size-4 shrink-0" />
+        <SearchIcon aria-hidden className="size-4 shrink-0" />
         <Input placeholder={placeholder} className={cx(FIELD_INPUT, "[&::-webkit-search-cancel-button]:hidden")} />
         <AriaButton className={cx(FIELD_BUTTON, "-me-1 group-data-[empty]:invisible")}>
-          <RiCloseLine aria-hidden className="size-4" />
+          <CloseIcon aria-hidden className="size-4" />
         </AriaButton>
       </Group>
       {description && <FieldDescription>{description}</FieldDescription>}

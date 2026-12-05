@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiContractUpDownLine, RiExpandUpDownLine } from "@remixicon/react";
+import { ChevronsDownUpIcon } from "../../icons/generated/chevrons-down-up";
+import { ChevronsUpDownIcon } from "../../icons/generated/chevrons-up-down";
 import { easing, layoutSpring } from "../../motion/tokens";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -125,7 +126,7 @@ export function AgentProgress({
           )}
         >
           {collapsed && <span className="truncate font-display text-body-md text-fg italic">{done ? "All steps completed" : current}</span>}
-          {collapsed ? <RiExpandUpDownLine aria-hidden className="size-4 shrink-0" /> : <RiContractUpDownLine aria-hidden className="size-4 shrink-0" />}
+          {collapsed ? <ChevronsUpDownIcon aria-hidden className="size-4 shrink-0" /> : <ChevronsDownUpIcon aria-hidden className="size-4 shrink-0" />}
         </button>
       </header>
 

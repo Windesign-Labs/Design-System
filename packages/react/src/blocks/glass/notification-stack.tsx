@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type PanInfo } from "motion/react";
-import { RiCloseLine, RiNotification3Line } from "@remixicon/react";
+import { BellIcon } from "../../icons/generated/bell";
+import { CloseIcon } from "../../icons/generated/close";
 import type { IconComponent } from "../../components/button/button";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
@@ -53,7 +54,7 @@ interface CardProps {
 
 function Card({ notification, more, onPress, onDismiss }: CardProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const Icon = notification.icon ?? RiNotification3Line;
+  const Icon = notification.icon ?? BellIcon;
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -800) onDismiss();
@@ -97,7 +98,7 @@ function Card({ notification, more, onPress, onDismiss }: CardProps) {
             focusRing,
           )}
         >
-          <RiCloseLine aria-hidden className="size-4" />
+          <CloseIcon aria-hidden className="size-4" />
         </AriaButton>
       </LiquidGlass>
     </motion.div>

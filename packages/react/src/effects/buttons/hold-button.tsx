@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { effectDuration } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
@@ -60,7 +60,7 @@ export function HoldButton({ children, onConfirm, tone = "danger", duration = ef
 
   const label = done ? (
     <>
-      <RiCheckLine aria-hidden className="size-4" />
+      <CheckIcon aria-hidden className="size-4" />
       {confirmedLabel}
     </>
   ) : (

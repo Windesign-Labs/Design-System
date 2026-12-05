@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Link as AriaLink, composeRenderProps } from "react-aria-components";
 import type { LinkProps as AriaLinkProps } from "react-aria-components";
-import { RiArrowRightUpLine } from "@remixicon/react";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -56,7 +56,7 @@ export function Link({ variant = "inline", isExternal = false, className, childr
       {children}
       {isExternal && (
         <>
-          <RiArrowRightUpLine aria-hidden className="size-3.5 shrink-0 self-center text-accent-600 rtl:-scale-x-100" />
+          <ArrowUpRightIcon aria-hidden className="size-3.5 shrink-0 self-center text-accent-600 rtl:-scale-x-100" />
           <span className="sr-only"> (opens in a new tab)</span>
         </>
       )}

@@ -4,8 +4,32 @@ Draw an icon once, get it in every Windesign style.
 
 ```
 npm install        # once, inside tools/icon-forge
-npm run build      # writes out/svg/<corner>/<tone>/<name>.svg, out/icons.json, out/showcase.html
+npm run icons      # categories, out/ (SVG, icons.json, the library page) and the React icons
+npm run build      # out/ only
 ```
+
+`npm run icons` also works from the repository root. It writes one file per
+icon to `packages/react/src/icons/generated`, each with four components:
+`MailIcon`, `MailDuotoneIcon`, `MailTwotoneIcon` and `MailSolidIcon`. They are
+exported from `@windesign-ds/react`, and a bundler keeps only the ones used.
+`node react.mjs --corner standard` (or `sharp`) emits another corner style.
+
+## When a design needs an icon
+
+```
+npm run icons:need -- user-lock invoice bell-off dragon     # from the root
+npm run icons:need -- --from names.txt --add
+```
+
+For each name it answers one of four things: it is in the set, it is in the
+set under another name, it can be composed from icons that exist
+(`base-off`, `base-circle`, `base-square`, `base-<mark>`, `base-<other icon>`),
+or it has to be drawn. `--add` writes the composable ones to
+`glyphs/requested.json`; `npm run icons` then builds all twelve variants and the
+React components. An icon that has to be drawn is added as a glyph, as below.
+
+`replace-remix.mjs` moved the components off Remix Icon. It holds the name
+map and can be run again on code that still imports `@remixicon/react`.
 
 ## The system
 
@@ -45,7 +69,7 @@ icons a set needs, never a source of paths.
 
 ## Where the icons live
 
-- `glyphs/*.mjs` (one file each) and `glyphs/pack.mjs` to `pack6.mjs`: hand-drawn base icons, one line per icon.
+- `glyphs/*.mjs` (one file each) and `glyphs/pack.mjs` to `pack7.mjs`: hand-drawn base icons, one line per icon.
 - `glyphs/charts.mjs`: one icon for every chart card in `packages/react/src/charts`, named after the chart folder.
 - `glyphs/families.mjs`, `glyphs/families2.mjs`: icons composed from bases (badge, slash, container, label, scan, convert).
 - `glyphs/kit.mjs`: short names and helpers shared by the pack files.

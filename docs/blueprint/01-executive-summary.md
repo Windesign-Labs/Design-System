@@ -7,7 +7,7 @@
 | Aspect | What I found |
 |---|---|
 | Scope | ~85 items: 31 base components, 19 blocks, 19 chart cards, 10 full-page templates, and two foundation pages (Color, Typography). The site's own counts vary between pages. |
-| Stack | React (Next.js docs site), **Tailwind CSS v4** (tokens in `@theme`), **React Aria Components** for behavior, Remix Icon, Inter and JetBrains Mono |
+| Stack | React (Next.js docs site), **Tailwind CSS v4** (tokens in `@theme`), **React Aria Components** for behavior, the Windesign icon set (tools/icon-forge), Inter and JetBrains Mono |
 | Distribution | Copy-in source, like shadcn/ui: `npx boardui init` sets up dependencies, tokens, global styles, the `cx` helper and agent rules. `npx boardui add button` copies source files into your repo. There is no runtime package. |
 | Design source | "Figma first". Component source comments cite Figma node IDs and reproduce Figma measurements 1:1. |
 | Tokens | "400+" by the site's count. I extracted 604 theme variables, 194 semantic light tokens and 163 dark overrides. |

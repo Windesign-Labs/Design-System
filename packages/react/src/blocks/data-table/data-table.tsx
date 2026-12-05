@@ -4,16 +4,14 @@
 import { useTemplateCopy } from "../../foundations/template-copy";
 
 import { useMemo, useState } from "react";
-import {
-  RiArchiveLine,
-  RiDeleteBin6Line,
-  RiDownload2Line,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMore2Fill,
-  RiSearchLine,
-  RiUserLine,
-} from "@remixicon/react";
+import { ArchiveIcon } from "../../icons/generated/archive";
+import { CopyIcon } from "../../icons/generated/copy";
+import { DownloadIcon } from "../../icons/generated/download";
+import { EditIcon } from "../../icons/generated/edit";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { SearchIcon } from "../../icons/generated/search";
+import { TrashIcon } from "../../icons/generated/trash";
+import { UserIcon } from "../../icons/generated/user";
 import { Focusable } from "react-aria-components";
 import {
   flexRender,
@@ -226,7 +224,7 @@ function RowActionButton({
   icon,
   label,
 }: {
-  icon: typeof RiEditLine;
+  icon: typeof EditIcon;
   label: string;
 }) {
   const localize = useTemplateCopy();
@@ -241,10 +239,10 @@ function RowActionButton({
 }
 
 const MORE_MENU_ACTIONS = [
-  { icon: RiUserLine, label: "View profile" },
-  { icon: RiFileCopyLine, label: "Duplicate row" },
-  { icon: RiDownload2Line, label: "Download invoice" },
-  { icon: RiArchiveLine, label: "Archive customer" },
+  { icon: UserIcon, label: "View profile" },
+  { icon: CopyIcon, label: "Duplicate row" },
+  { icon: DownloadIcon, label: "Download invoice" },
+  { icon: ArchiveIcon, label: "Archive customer" },
 ] as const;
 
 /** The "⋮" action: tooltip on hover, contextual dropdown menu on click. The
@@ -266,7 +264,7 @@ function RowMoreMenu({ name }: { name: string }) {
             isOpen && "border-line-pressed bg-surface-pressed",
           )}
         >
-          <RiMore2Fill className="size-4 shrink-0" aria-hidden />
+          <MoreVerticalIcon className="size-4 shrink-0" aria-hidden />
         </DropdownTrigger>
         <Tooltip size="md">More actions</Tooltip>
       </TooltipTrigger>
@@ -381,8 +379,8 @@ export function DataTableExample({
         header: "Actions",
         cell: ({ row }) => localize((
           <div className="flex items-center justify-end gap-2.5">
-            <RowActionButton icon={RiDeleteBin6Line} label="Delete" />
-            <RowActionButton icon={RiEditLine} label="Edit" />
+            <RowActionButton icon={TrashIcon} label="Delete" />
+            <RowActionButton icon={EditIcon} label="Edit" />
             <RowMoreMenu name={row.original.name} />
           </div>
         )),
@@ -492,7 +490,7 @@ export function DataTableExample({
           <InputBase
             aria-label="Search customers"
             placeholder="Search"
-            leadingIcon={RiSearchLine}
+            leadingIcon={SearchIcon}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

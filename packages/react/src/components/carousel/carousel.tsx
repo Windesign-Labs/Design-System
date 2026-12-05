@@ -14,7 +14,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { IconButton } from "../buttons/icon-button";
 import { useDirection } from "../../foundations/direction";
 import { inlineScrollOffset, scrollOffsetForItem } from "../../utils/scroll-direction";
@@ -181,14 +182,14 @@ export function Carousel({
       {showArrows && count > 0 ? (
         <div className="flex items-center justify-end gap-2">
           <IconButton
-            icon={RiArrowLeftSLine}
+            icon={ChevronLeftIcon}
             size="small"
             aria-label="Previous slide"
             disabled={atStart}
             onClick={() => scrollToIndex(active - 1)}
           />
           <IconButton
-            icon={RiArrowRightSLine}
+            icon={ChevronRightIcon}
             size="small"
             aria-label="Next slide"
             disabled={atEnd}

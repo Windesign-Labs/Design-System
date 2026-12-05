@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { RiMapPin2Line, RiUserFollowLine, RiUserAddLine } from "@remixicon/react";
+import { MapPin2Icon } from "../icons/generated/map-pin-2";
+import { UserCheckIcon } from "../icons/generated/user-check";
+import { UserPlusIcon } from "../icons/generated/user-plus";
 import { Avatar } from "../components/avatar/avatar";
 import { Button } from "../components/button/button";
 import { BarListCard } from "../charts/bar-list/bar-list-card";
@@ -76,7 +78,7 @@ export function AiProfile({ className }: TemplateProps) {
             </div>
             <p className="text-body-md text-fg-secondary">Product designer. Builds small agents that clear the boring parts of the week.</p>
             <span className="flex items-center gap-1 text-body-sm text-fg-secondary">
-              <RiMapPin2Line aria-hidden className="size-4" /> Lisbon
+              <MapPin2Icon aria-hidden className="size-4" /> Lisbon
             </span>
           </div>
           <dl className="flex gap-6">
@@ -90,7 +92,7 @@ export function AiProfile({ className }: TemplateProps) {
           <Button
             size="sm"
             variant={following ? "secondary" : "primary"}
-            leadingIcon={following ? RiUserFollowLine : RiUserAddLine}
+            leadingIcon={following ? UserCheckIcon : UserPlusIcon}
             aria-pressed={following}
             onPress={() => setFollowing((f) => !f)}
           >

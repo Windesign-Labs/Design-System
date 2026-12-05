@@ -3,7 +3,9 @@
 import { useId, useState } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiArrowRightSLine, RiGlobalLine, RiSearchLine } from "@remixicon/react";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
+import { GlobeIcon } from "../../icons/generated/globe";
+import { SearchIcon } from "../../icons/generated/search";
 import { easing } from "../../motion/tokens";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -64,7 +66,7 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
         className={cx("flex w-full cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 py-3 text-start", focusRing)}
       >
         <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-icon-secondary">
-          <RiGlobalLine className="size-4" />
+          <GlobeIcon className="size-4" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className={cx("text-body-md-strong", searching ? "text-shimmer" : "text-fg")}>{searching ? "Searching the web…" : "Searched the web"}</span>
@@ -72,7 +74,7 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
             {steps.length} {steps.length === 1 ? "search" : "searches"} · {sourceCount} {sourceCount === 1 ? "source" : "sources"}
           </span>
         </span>
-        <RiArrowRightSLine aria-hidden className={cx("size-5 shrink-0 text-icon-secondary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", expanded && "rotate-90 rtl:-rotate-90")} />
+        <ChevronRightIcon aria-hidden className={cx("size-5 shrink-0 text-icon-secondary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", expanded && "rotate-90 rtl:-rotate-90")} />
       </AriaButton>
 
       <AnimatePresence initial={false}>
@@ -89,7 +91,7 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
               {steps.map((step, s) => (
                 <li key={`${s}-${step.query}`} className="flex flex-col gap-2">
                   <p className="flex items-center gap-2 text-body-sm-strong text-fg">
-                    <RiSearchLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                    <SearchIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
                     <span className="truncate">“{step.query}”</span>
                   </p>
                   <ul className="flex flex-wrap gap-1.5 ps-6">

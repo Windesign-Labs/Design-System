@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button as AriaButton, ToggleButton, Toolbar } from "react-aria-components";
-import { RiMoreLine } from "@remixicon/react";
+import { MoreHorizontalIcon } from "../../icons/generated/more-horizontal";
 import type { IconComponent } from "../../components/button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -151,7 +151,7 @@ export function GlassToolbar({ "aria-label": ariaLabel, leading = [], title, tra
                 }}
                 className="px-0"
               >
-                <RiMoreLine aria-hidden className="size-5" />
+                <MoreHorizontalIcon aria-hidden className="size-5" />
               </MorphMenu>
             )}
             {prominent.length > 0 && <ActionGroup group={{ id: "prominent", actions: prominent }} />}

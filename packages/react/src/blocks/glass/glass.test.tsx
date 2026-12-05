@@ -2,7 +2,11 @@ import { act, fireEvent, render, renderHook, screen, waitFor, within } from "@te
 import userEvent from "@testing-library/user-event";
 import { MotionGlobalConfig } from "motion/react";
 import { useRef, useState } from "react";
-import { RiHome5Fill, RiMailFill, RiSunLine, RiUser3Fill, RiWifiFill } from "@remixicon/react";
+import { HomeSolidIcon } from "../../icons/generated/home";
+import { MailSolidIcon } from "../../icons/generated/mail";
+import { SunIcon } from "../../icons/generated/sun";
+import { UserSolidIcon } from "../../icons/generated/user";
+import { WifiSolidIcon } from "../../icons/generated/wifi";
 import { ThemeProvider, useTheme } from "../../foundations/theme";
 import { ControlCenter } from "./control-center";
 import { GlassDock, dockIconSize, fittedDockSize } from "./glass-dock";
@@ -89,9 +93,9 @@ describe("LiquidGlass", () => {
 
 describe("GlassTabBar", () => {
   const tabs = [
-    { id: "home", label: "Home", icon: RiHome5Fill },
-    { id: "mail", label: "Mail", icon: RiMailFill, badge: 3 },
-    { id: "you", label: "You", icon: RiUser3Fill },
+    { id: "home", label: "Home", icon: HomeSolidIcon },
+    { id: "mail", label: "Mail", icon: MailSolidIcon, badge: 3 },
+    { id: "you", label: "You", icon: UserSolidIcon },
   ];
 
   it("selects a tab", async () => {
@@ -152,8 +156,8 @@ describe("GlassToolbar", () => {
           aria-label="Actions"
           title="Photo"
           foldWidth={0}
-          leading={[{ id: "a", actions: [{ id: "save", label: "Save", icon: RiHome5Fill, onPress: onSave }] }]}
-          trailing={[{ id: "b", actions: [{ id: "like", label: "Like", icon: RiMailFill, isSelected: liked, onSelectedChange: setLiked }] }]}
+          leading={[{ id: "a", actions: [{ id: "save", label: "Save", icon: HomeSolidIcon, onPress: onSave }] }]}
+          trailing={[{ id: "b", actions: [{ id: "like", label: "Like", icon: MailSolidIcon, isSelected: liked, onSelectedChange: setLiked }] }]}
         />
       );
     }
@@ -175,7 +179,7 @@ describe("GlassToolbar when narrow", () => {
       <GlassToolbar
         aria-label="Actions"
         foldWidth={9999}
-        trailing={[{ id: "a", actions: [{ id: "save", label: "Save", icon: RiHome5Fill, onPress: onSave }, { id: "edit", label: "Edit", icon: RiMailFill, isProminent: true }] }]}
+        trailing={[{ id: "a", actions: [{ id: "save", label: "Save", icon: HomeSolidIcon, onPress: onSave }, { id: "edit", label: "Edit", icon: MailSolidIcon, isProminent: true }] }]}
       />,
     );
     expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
@@ -235,9 +239,9 @@ describe("ControlCenter", () => {
     render(
       <ControlCenter
         onToggle={onToggle}
-        connectivity={[{ id: "wifi", label: "Wi-Fi", icon: RiWifiFill, defaultSelected: true }]}
-        focus={{ id: "focus", label: "Focus", icon: RiHome5Fill }}
-        brightness={{ label: "Brightness", icon: RiSunLine, defaultValue: 50, onChange }}
+        connectivity={[{ id: "wifi", label: "Wi-Fi", icon: WifiSolidIcon, defaultSelected: true }]}
+        focus={{ id: "focus", label: "Focus", icon: HomeSolidIcon }}
+        brightness={{ label: "Brightness", icon: SunIcon, defaultValue: 50, onChange }}
       />,
     );
     await user.click(screen.getByRole("button", { name: "Wi-Fi" }));
@@ -361,8 +365,8 @@ describe("NotificationStack", () => {
 
 describe("GlassDock", () => {
   const items = [
-    { id: "mail", label: "Mail", icon: RiMailFill, isRunning: true },
-    { id: "home", label: "Home", icon: RiHome5Fill },
+    { id: "mail", label: "Mail", icon: MailSolidIcon, isRunning: true },
+    { id: "home", label: "Home", icon: HomeSolidIcon },
   ];
 
   it("swells near the pointer and stays flat beyond its reach", () => {
@@ -383,7 +387,7 @@ describe("GlassDock", () => {
   it("is one toolbar, and says what's running", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<GlassDock items={items} trailing={[{ id: "bin", label: "Bin", icon: RiUser3Fill }]} onSelect={onSelect} />);
+    render(<GlassDock items={items} trailing={[{ id: "bin", label: "Bin", icon: UserSolidIcon }]} onSelect={onSelect} />);
     expect(screen.getByRole("toolbar", { name: "Dock" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Mail, running" }));
     expect(onSelect).toHaveBeenCalledWith("mail");
@@ -393,7 +397,7 @@ describe("GlassDock", () => {
 
 describe("SpotlightSearch", () => {
   const groups: SpotlightGroup[] = [{ id: "apps", label: "Apps", results: [{ id: "mail", title: "Mail", subtitle: "Application" }] }];
-  const categories = [{ id: "apps", label: "Apps", icon: RiHome5Fill }];
+  const categories = [{ id: "apps", label: "Apps", icon: HomeSolidIcon }];
 
   it("searches, shows groups, and opens a result", async () => {
     const user = userEvent.setup();

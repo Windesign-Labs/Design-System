@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RiBankCardLine, RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CreditCardIcon } from "../../icons/generated/credit-card";
 import { cx } from "../../utils/cx";
 import { JoinedField, JoinedFields } from "./joined-field";
 
@@ -152,7 +153,7 @@ export function PaymentFields({ defaultValue, onChange, hideName = false, now, l
           inputMode="numeric"
           value={formatCardNumber(number, brand)}
           error={numberError}
-          trailing={numberValid ? <RiCheckLine aria-hidden className="size-5 text-status-success-text" /> : <RiBankCardLine aria-hidden className="size-5" />}
+          trailing={numberValid ? <CheckIcon aria-hidden className="size-5 text-status-success-text" /> : <CreditCardIcon aria-hidden className="size-5" />}
           onChange={(value) => {
             const digits = value.replace(/\D/g, "").slice(0, expectedLength(detectCardBrand(value.replace(/\D/g, ""))));
             setNumber(digits);

@@ -5,7 +5,10 @@ import { useTemplateCopy } from "../../foundations/template-copy";
 
 import { useRef, useState, type ComponentProps } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { RiCalendarLine, RiExternalLinkLine, RiLogoutCircleLine, RiMailLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { ExternalLinkIcon } from "../../icons/generated/external-link";
+import { LogOutIcon } from "../../icons/generated/log-out";
+import { MailIcon } from "../../icons/generated/mail";
 import { Button } from "../../components/button/button";
 import { DatePicker } from "../../components/date-picker/date-picker";
 import { Input } from "../../components/input/input";
@@ -89,7 +92,7 @@ export function SettingsProfile({ onSaved }: { onSaved?: () => void } = {}) {
           <SavableInput
             aria-label="Email"
             type="email"
-            leadingIcon={RiMailLine}
+            leadingIcon={MailIcon}
             initialValue="alex@example.com"
             onSaved={onSaved}
           />
@@ -112,7 +115,7 @@ export function SettingsProfile({ onSaved }: { onSaved?: () => void } = {}) {
               "focus-visible:outline-2 focus-visible:outline-focus",
             ].join(" ")}
           >
-            <RiCalendarLine className="size-4.5 shrink-0 text-icon" aria-hidden />
+            <CalendarIcon className="size-4.5 shrink-0 text-icon" aria-hidden />
             <span className="px-0.5 text-body-md whitespace-nowrap text-fg">
               {formatBirthDate(birthDate)}
             </span>
@@ -130,7 +133,7 @@ export function SettingsProfile({ onSaved }: { onSaved?: () => void } = {}) {
 
       <SettingsCard>
         <SettingsRow label="Account">
-          <Button variant="secondary" size="sm" leadingIcon={RiExternalLinkLine}>
+          <Button variant="secondary" size="sm" leadingIcon={ExternalLinkIcon}>
             Manage
           </Button>
         </SettingsRow>
@@ -148,7 +151,7 @@ export function SettingsProfile({ onSaved }: { onSaved?: () => void } = {}) {
           <SettingsValueField muted>593e2611-b9e3-44e2-1289-ab3f9d21</SettingsValueField>
         </SettingsRow>
         <SettingsRow label="Log out from all devices">
-          <Button variant="secondary" size="sm" leadingIcon={RiLogoutCircleLine}>
+          <Button variant="secondary" size="sm" leadingIcon={LogOutIcon}>
             Logout
           </Button>
         </SettingsRow>

@@ -14,7 +14,7 @@ import {
   Text,
 } from "react-aria-components";
 import type { ComboBoxProps as AriaComboBoxProps, ListBoxItemProps, ListBoxSectionProps, ValidationResult } from "react-aria-components";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
 import type { IconComponent } from "../button/button";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { FIELD_BUTTON, FIELD_INPUT, fieldShell, type FieldSize } from "../../recipes/field";
@@ -124,7 +124,7 @@ export function ComboBoxItem({ children, description, icon: Icon, className, tex
               </Text>
             )}
           </span>
-          <RiCheckLine aria-hidden className={cx("mt-0.5 size-4 shrink-0 text-accent-600", !isSelected && "invisible")} />
+          <CheckIcon aria-hidden className={cx("mt-0.5 size-4 shrink-0 text-accent-600", !isSelected && "invisible")} />
         </>
       )}
     </ListBoxItem>

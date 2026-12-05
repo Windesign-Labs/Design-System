@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
 import { SpinnerGlyph } from "../../components/spinner/spinner";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { easing, effectDuration } from "../../motion/tokens";
@@ -59,7 +59,7 @@ export function MultiStepLoader({ steps, current, interval = effectDuration.swee
                       exit={{ opacity: 0 }}
                       className="flex size-6 items-center justify-center rounded-full bg-accent-600 text-on-action"
                     >
-                      <RiCheckLine aria-hidden className="size-4" />
+                      <CheckIcon aria-hidden className="size-4" />
                     </motion.span>
                   ) : state === "current" ? (
                     <motion.span key="current" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex text-accent-600">

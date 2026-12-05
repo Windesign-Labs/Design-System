@@ -1,20 +1,5 @@
 import { useState, type ReactNode } from "react";
-import {
-  RiAddLine,
-  RiArrowUpLine,
-  RiBitCoinLine,
-  RiCalendar2Line,
-  RiCloudLine,
-  RiCompass3Fill,
-  RiDropLine,
-  RiHome5Fill,
-  RiMailFill,
-  RiMicFill,
-  RiSunFill,
-  RiUser3Fill,
-  RiWalletLine,
-  RiWindyLine,
-} from "@remixicon/react";
+import { ArrowUpIcon, CalendarIcon, CloudIcon, CoinsIcon, CompassSolidIcon, DropletIcon, HomeSolidIcon, MailSolidIcon, MicSolidIcon, PlusIcon, SunSolidIcon, UserSolidIcon, WalletIcon, WindIcon } from "@windesign-ds/react";
 import {
   Button,
   CameraBar,
@@ -96,10 +81,10 @@ function OnScene({ scene, children }: { scene: GlassScene; children: ReactNode }
 // ─── Sample data ───────────────────────────────────────────────────────────
 
 const BAR_ITEMS: LensBarItem[] = [
-  { id: "home", label: "Home", icon: RiHome5Fill },
-  { id: "explore", label: "Explore", icon: RiCompass3Fill },
-  { id: "messages", label: "Inbox", icon: RiMailFill },
-  { id: "you", label: "You", icon: RiUser3Fill },
+  { id: "home", label: "Home", icon: HomeSolidIcon },
+  { id: "explore", label: "Explore", icon: CompassSolidIcon },
+  { id: "messages", label: "Inbox", icon: MailSolidIcon },
+  { id: "you", label: "You", icon: UserSolidIcon },
 ];
 
 const PEOPLE: DeckProfile[] = [
@@ -121,11 +106,11 @@ const TRACK = { title: "Tidewater", artist: "The Low Hours", duration: 214 };
 
 function VoiceOrb() {
   const [listening, setListening] = useState(false);
-  return <LiquidOrb icon={RiMicFill} tone="iris" iris aria-label={listening ? "Stop listening" : "Start listening"} isActive={listening} onPress={() => setListening((on) => !on)} />;
+  return <LiquidOrb icon={MicSolidIcon} tone="iris" iris aria-label={listening ? "Stop listening" : "Start listening"} isActive={listening} onPress={() => setListening((on) => !on)} />;
 }
 
 const CalendarButton = () => (
-  <LiquidButton size="lg" icon={RiCalendar2Line} iconTile tone="sun" eyebrow="Add to">
+  <LiquidButton size="lg" icon={CalendarIcon} iconTile tone="sun" eyebrow="Add to">
     My Calendar
   </LiquidButton>
 );
@@ -144,13 +129,13 @@ const Weather = () => (
     day="Today"
     temperature={21}
     condition="Mostly clear"
-    icon={RiSunFill}
+    icon={SunSolidIcon}
     high={24}
     low={15}
     stats={[
-      { id: "wind", label: "Wind", value: "6 km/h", icon: RiWindyLine },
-      { id: "cloud", label: "Cloud", value: "45%", icon: RiCloudLine },
-      { id: "rain", label: "Rain", value: "12%", icon: RiDropLine },
+      { id: "wind", label: "Wind", value: "6 km/h", icon: WindIcon },
+      { id: "cloud", label: "Cloud", value: "45%", icon: CloudIcon },
+      { id: "rain", label: "Rain", value: "12%", icon: DropletIcon },
     ]}
   />
 );
@@ -160,8 +145,8 @@ const Deck = () => <ProfileDeck aria-label="Team" profiles={PEOPLE} />;
 const Player = () => <WaveformPlayer track={TRACK} />;
 const Swap = () => (
   <SwapBox
-    from={{ id: "btc", symbol: "BTC", icon: RiBitCoinLine }}
-    to={{ id: "usd", symbol: "USD", icon: RiWalletLine }}
+    from={{ id: "btc", symbol: "BTC", icon: CoinsIcon }}
+    to={{ id: "usd", symbol: "USD", icon: WalletIcon }}
     rate={68420}
     defaultAmount={0.25}
     onSwap={({ amount, pay, received, receive }) => toast.show(`${amount} ${pay.symbol} for ${received.toLocaleString()} ${receive.symbol}`)}
@@ -207,8 +192,8 @@ export const LIQUID_ENTRIES: CatalogEntry[] = [
         <ViewInGlass />
         <div className="grid w-full gap-4 md:grid-cols-3">
           <Stage scene="paper"><CalendarButton /></Stage>
-          <Stage scene="mist"><LiquidButton variant="glow" tone="sky" size="lg" icon={RiArrowUpLine}>Upload</LiquidButton></Stage>
-          <Stage scene="orchid"><LiquidButton variant="glass" icon={RiAddLine}>New button</LiquidButton></Stage>
+          <Stage scene="mist"><LiquidButton variant="glow" tone="sky" size="lg" icon={ArrowUpIcon}>Upload</LiquidButton></Stage>
+          <Stage scene="orchid"><LiquidButton variant="glass" icon={PlusIcon}>New button</LiquidButton></Stage>
         </div>
       </div>
     ),
@@ -224,7 +209,7 @@ export const LIQUID_ENTRIES: CatalogEntry[] = [
         <ViewInGlass />
         <div className="grid w-full gap-4 md:grid-cols-2">
           <Stage scene="mist"><VoiceOrb /></Stage>
-          <Stage scene="paper"><LiquidOrb icon={RiSunFill} tone="sun" aria-label="Brightness" /></Stage>
+          <Stage scene="paper"><LiquidOrb icon={SunSolidIcon} tone="sun" aria-label="Brightness" /></Stage>
         </div>
       </div>
     ),

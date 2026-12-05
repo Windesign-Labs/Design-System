@@ -18,7 +18,7 @@ import {
   useFilter,
 } from "react-aria-components";
 import type { AutocompleteProps, Key, MenuItemProps } from "react-aria-components";
-import { RiSearchLine } from "@remixicon/react";
+import { SearchIcon } from "../../icons/generated/search";
 import { motion, useReducedMotion } from "motion/react";
 import type { IconComponent } from "../button/button";
 import { Kbd } from "../kbd/kbd";
@@ -95,7 +95,7 @@ export function CommandMenu({
       <PaletteContext.Provider value={{ highlightId, reduceMotion }}>
         <Autocomplete filter={filter} inputValue={query} onInputChange={setQuery}>
           <SearchField aria-label="Search commands" autoFocus={autoFocus} className="flex shrink-0 items-center gap-2.5 border-b border-line px-4">
-            <RiSearchLine aria-hidden className="size-5 shrink-0 text-icon-secondary" />
+            <SearchIcon aria-hidden className="size-5 shrink-0 text-icon-secondary" />
             {/* Focus never leaves this field (items use virtual focus), so the
                 caret and the highlighted row stand in for a focus ring. */}
             <Input

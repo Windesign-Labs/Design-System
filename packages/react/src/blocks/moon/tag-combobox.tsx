@@ -15,7 +15,8 @@ import {
   Popover as AriaPopover,
   Text,
 } from "react-aria-components";
-import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CloseIcon } from "../../icons/generated/close";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -94,7 +95,7 @@ export function TagCombobox({ label, groups, selectedKeys, defaultSelectedKeys =
             className={cx("flex h-6 shrink-0 cursor-pointer items-center gap-0.5 rounded-control-xs bg-fg ps-1.5 pe-1 text-caption-strong tabular-nums text-canvas", focusRingNative)}
           >
             {chosen.length}
-            <RiCloseLine aria-hidden className="size-3.5" />
+            <CloseIcon aria-hidden className="size-3.5" />
           </AriaButton>
         )}
         <Input placeholder={placeholder} className={FIELD_INPUT} />
@@ -134,7 +135,7 @@ export function TagCombobox({ label, groups, selectedKeys, defaultSelectedKeys =
                             isSelected ? "border-accent-600 bg-accent-600 text-on-action" : "border-line-control",
                           )}
                         >
-                          {isSelected && <RiCheckLine className="size-4" />}
+                          {isSelected && <CheckIcon className="size-4" />}
                         </span>
                       </>
                     )}

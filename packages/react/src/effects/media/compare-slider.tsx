@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
-import { RiArrowLeftRightLine } from "@remixicon/react";
+import { SwapHorizontalIcon } from "../../icons/generated/swap-horizontal";
 import { cx } from "../../utils/cx";
 
 /**
@@ -53,7 +53,7 @@ export function CompareSlider({ before, after, beforeLabel = "Before", afterLabe
                   )
                 }
               >
-                <RiArrowLeftRightLine aria-hidden className="size-5" />
+                <SwapHorizontalIcon aria-hidden className="size-5" />
               </SliderThumb>
             </SliderTrack>
           </>

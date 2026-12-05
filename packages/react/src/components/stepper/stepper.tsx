@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -55,7 +55,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                   state === "upcoming" && "bg-surface text-fg-secondary ring ring-line-control",
                 )}
               >
-                {state === "done" ? <RiCheckLine className="size-4" /> : String(index + 1).padStart(2, "0")}
+                {state === "done" ? <CheckIcon className="size-4" /> : String(index + 1).padStart(2, "0")}
               </span>
               <span className={cx("flex min-w-0 flex-col gap-0.5", vertical ? "pt-1.5" : "pt-1.5 sm:pt-0")}>
                 <span className={cx("text-body-md-strong", state === "upcoming" ? "text-fg-secondary" : "text-fg")}>

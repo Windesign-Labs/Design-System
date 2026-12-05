@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Label, Radio, RadioGroup } from "react-aria-components";
 import { motion, useReducedMotion } from "motion/react";
-import { RiPlayFill, RiSparkling2Line, RiStopFill } from "@remixicon/react";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { SparklesIcon } from "../../icons/generated/sparkles";
+import { StopSolidIcon } from "../../icons/generated/stop";
 import { Button } from "../../components/button/button";
 import { CloseButton } from "../../components/buttons/close-button";
 import { Input } from "../../components/input/input";
@@ -314,7 +316,7 @@ export function AgentCreator({
       <Button
         size="sm"
         variant="secondary"
-        leadingIcon={voice.speaking ? RiStopFill : RiPlayFill}
+        leadingIcon={voice.speaking ? StopSolidIcon : PlaySolidIcon}
         isDisabled={config.voice === "none"}
         onPress={() =>
           voice.speaking
@@ -468,7 +470,7 @@ export function AgentCreator({
         </div>
 
         <div className={cx("flex justify-end pt-1", sidebar && "sticky bottom-0 -mx-4 -mb-4 border-t border-line bg-surface p-4")}>
-          <Button type="submit" leadingIcon={RiSparkling2Line}>
+          <Button type="submit" leadingIcon={SparklesIcon}>
             {submitLabel}
           </Button>
         </div>
