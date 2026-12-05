@@ -50,3 +50,4 @@ icons a set needs, never a source of paths.
 - `glyphs/families.mjs`, `glyphs/families2.mjs`: icons composed from bases (badge, slash, container, label, scan, convert).
 - `glyphs/kit.mjs`: short names and helpers shared by the pack files.
 - `coverage.mjs` checks a reference name list against the build. Brand and trademark logos are never drawn.
+- `glyphs/categories.json`: one category per icon. `node categorize.mjs <coverage-report.md>` rebuilds it; the build fails if an icon has none.
