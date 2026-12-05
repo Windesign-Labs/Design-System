@@ -98,6 +98,29 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Agent UI: conversation
+
+- **New:** `LiveAnswer` (a question answered live: waiting, thinking with
+  stepping status lines, then the reply streams in word by word with numbered
+  citations; once done, the sources, reply actions and follow-up chips fade
+  in, and a chip asks a new turn), `ReplyText` (shows what a new version
+  changed and lights each word while it is read aloud), `changedWords`, and
+  `AttachmentTray` (drop zone, kind badges, a progress ring and a wash that
+  fills the row while a file uploads, what was found, the limits; variants
+  default, composer and context budget). `ATTACHMENT_KINDS` is now exported.
+- **Composer:** `modes` (Ask, Edit, Plan), `targets` (a "Work on" menu) and
+  `frames` (attach canvas frames from the + menu); the message carries
+  `mode`, `target` and `frames` when they are used.
+- **ReplyActions:** a version pager (`version`), `reasons` and `onFeedback`
+  (a thumbs down opens a small sheet asking what missed), and a controlled
+  `speaking`.
+- **VersionSwitcher:** `isGenerating` holds the place with skeleton lines,
+  and `copyText` adds a copy button.
+- **StreamingReply:** `unit="word"`, `onDone` and `bare`.
+- **ModelSelect:** `figures` behind each rating on hover, `unavailable` and
+  `fallback` (says why the model can't take the request and offers another),
+  and `variant="menu"` for a composer.
+
 ### Agent UI: charts and dates
 
 - **New:** `PaceChart` (today so far against yesterday, with a dotted

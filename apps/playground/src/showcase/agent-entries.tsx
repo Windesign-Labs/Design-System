@@ -2,6 +2,7 @@ import type { CatalogEntry } from "./catalog";
 import { KnowledgeSourcesDemo, RecurringJobsDemo, TeamMemoryDemo, ToolsConnectionsDemo } from "./agent-demos-ops";
 import { ApprovalQueueDemo, ContextMeterDemo, DelegationTreeDemo, ParallelAgentsDemo, RunCostDemo, RunTimelineDemo, StatusPillDemo, StepLoaderDemo, ThinkingStatesDemo, TraceViewDemo, JobToastDemo, ToastStackDemo, WebSearchDemo, ThinkingDemo, ReasoningTrailDemo } from "./agent-demos-status";
 import { EventCalendarDemo, HealthScoreDemo, MeetingCardDemo, PaceChartDemo, PeriodStatsDemo, SmartDatePickerDemo } from "./agent-demos-time";
+import { AnswerActionsDemo, AttachmentTrayDemo, ComposerDemo, FeedbackSheetDemo, LiveAnswerDemo, ModelPickerDemo, ResponseVersionsDemo } from "./agent-demos-chat";
 import { AskPaletteDemo, FileExplorerDemo, RunDrawerDemo, ToolRailDemo, ZoomBarDemo } from "./agent-demos";
 
 /**
@@ -10,6 +11,76 @@ import { AskPaletteDemo, FileExplorerDemo, RunDrawerDemo, ToolRailDemo, ZoomBarD
  * plays a short scripted run; Replay starts it again.
  */
 export const AGENT_ENTRIES: CatalogEntry[] = [
+  {
+    slug: "live-answer",
+    isNew: true,
+    name: "Live Answer",
+    group: "Agent UI",
+    summary: "A question answered live: waiting, thinking, then the reply streams in with numbered citations, actions and follow-ups.",
+    imports: ["LiveAnswer", "StreamingReply", "SourcePile"],
+    aliases: ["Streaming answer", "Chat turn", "AI response"],
+    preview: () => <LiveAnswerDemo />,
+  },
+  {
+    slug: "agent-composer",
+    isNew: true,
+    name: "Agent Composer",
+    group: "Agent UI",
+    summary: "The message box for an agent: pick what to work on and the mode, attach files and frames, dictate.",
+    imports: ["Composer"],
+    aliases: ["Prompt input", "Chat input", "Ask edit plan"],
+    preview: () => <ComposerDemo />,
+  },
+  {
+    slug: "answer-action-bar",
+    isNew: true,
+    name: "Answer Action Bar",
+    group: "Agent UI",
+    summary: "Copy, regenerate with a version pager, rate and read aloud; a thumbs down asks why.",
+    imports: ["ReplyActions", "ReplyText", "changedWords"],
+    aliases: ["Reply actions", "Message actions", "Read aloud"],
+    preview: () => <AnswerActionsDemo />,
+  },
+  {
+    slug: "response-versions",
+    isNew: true,
+    name: "Response Versions",
+    group: "Agent UI",
+    summary: "Page through regenerated versions; every version is kept and copyable.",
+    imports: ["VersionSwitcher"],
+    aliases: ["Regenerate", "Version pager", "Alternate answers"],
+    preview: () => <ResponseVersionsDemo />,
+  },
+  {
+    slug: "model-picker",
+    isNew: true,
+    name: "Model Picker",
+    group: "Agent UI",
+    summary: "Pick a model by speed, quality and cost, set thinking effort, and get a way out when it can't take the request.",
+    imports: ["ModelSelect"],
+    aliases: ["Model select", "Model switcher", "Thinking effort"],
+    preview: () => <ModelPickerDemo />,
+  },
+  {
+    slug: "attachment-tray",
+    isNew: true,
+    name: "Attachment Tray",
+    group: "Agent UI",
+    summary: "Files going to the agent: drop, upload with a progress wash, see what was found, and stay inside the limits.",
+    imports: ["AttachmentTray"],
+    aliases: ["File attachments", "Upload list", "Context budget"],
+    preview: () => <AttachmentTrayDemo />,
+  },
+  {
+    slug: "feedback-sheet",
+    isNew: true,
+    name: "Feedback Sheet",
+    group: "Agent UI",
+    summary: "Rate a reply; a thumbs down opens quick reasons and a note.",
+    imports: ["ReplyFeedback"],
+    aliases: ["Thumbs feedback", "Rate response", "Report answer"],
+    preview: () => <FeedbackSheetDemo />,
+  },
   {
     slug: "tool-rail",
     isNew: true,

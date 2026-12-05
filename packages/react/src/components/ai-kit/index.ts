@@ -8,3 +8,4 @@ export * from "./workspace";
 export * from "./signals";
 export * from "./crew";
 export * from "./insights";
+export * from "./conversation";

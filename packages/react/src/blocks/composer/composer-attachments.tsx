@@ -54,7 +54,8 @@ export interface ComposerAttachment {
   error?: string;
 }
 
-const KIND: Record<AttachmentKind, { icon: IconComponent; tile: string }> = {
+/** Icon and colour tile for each attachment kind. */
+export const ATTACHMENT_KINDS: Record<AttachmentKind, { icon: IconComponent; tile: string }> = {
   image: { icon: RiImageLine, tile: "bg-tag-purple text-tag-purple-fg" },
   document: { icon: RiFileTextLine, tile: "bg-tag-blue text-tag-blue-fg" },
   code: { icon: RiCodeSSlashLine, tile: "bg-tag-cyan text-tag-cyan-fg" },
@@ -105,7 +106,7 @@ function statusText(item: ComposerAttachment) {
 /** One file chip. */
 export function ComposerAttachmentTile({ attachment: item, onRemove, className }: ComposerAttachmentTileProps) {
   const kind = item.kind ?? attachmentKind(item.name);
-  const { icon: Icon, tile } = KIND[kind];
+  const { icon: Icon, tile } = ATTACHMENT_KINDS[kind];
   const uploading = item.progress !== undefined && item.progress > 0 && !item.error;
   return (
     <div className={cx("group relative flex w-52 shrink-0 items-center gap-2.5 overflow-hidden rounded-control-md border border-line bg-surface p-2 pe-8", className)}>

@@ -158,6 +158,7 @@ export * from "./charts/candlestick-chart/candlestick-chart-card";
 // Blocks: original agent and productivity blocks designed for this system.
 export * from "./blocks/composer/composer-panel";
 export * from "./blocks/composer/composer-attachments";
+export * from "./blocks/composer/attachment-tray";
 export * from "./blocks/web-search/web-search";
 export * from "./blocks/task-list/task-list";
 export * from "./blocks/agent-limits/agent-limits";

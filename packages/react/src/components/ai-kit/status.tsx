@@ -2,7 +2,7 @@
 // Chat blocks: what the agent is doing, which model runs it, what it may do and what it costs.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
-  RiCheckLine, RiCloseLine, RiErrorWarningFill, RiFlashlightLine, RiLockLine, RiPauseFill, RiPlayFill,
+  RiArrowDownSLine, RiCheckLine, RiCloseLine, RiErrorWarningFill, RiErrorWarningLine, RiFlashlightLine, RiLockLine, RiPauseFill, RiPlayFill,
   RiShieldKeyholeLine, RiSparkling2Line,
 } from "@remixicon/react";
 import { Button } from "../button/button";
@@ -14,6 +14,7 @@ import { Meter } from "../meter/meter";
 import { Switch } from "../switch/switch";
 import { RadioCard } from "../radio/radio-card";
 import { RadioGroup } from "../radio/radio";
+import { Popover, PopoverTrigger } from "../popover/popover";
 import { cx } from "../../utils/cx";
 import {EASE_COLOR, EASE_MOVE, Frame, WASH, fmtTokens, fmtUsd, TONE_CHIP, TONE_DOT } from "./shared";
 
@@ -123,6 +124,12 @@ export interface ModelOption {
   speed: number;
   quality: number;
   cost: number;
+  /** The figures behind each rating, shown on hover, e.g. { speed: "~140 tokens/s" }. */
+  figures?: { speed?: string; quality?: string; cost?: string };
+  /** Why this model can't take the current request, e.g. "Can't read images". */
+  unavailable?: string;
+  /** The model to offer instead when it can't. */
+  fallback?: string;
 }
 
 export type Effort = "low" | "medium" | "high";
@@ -133,66 +140,111 @@ export interface ModelSelectProps {
   onChange?: (id: string) => void;
   effort?: Effort;
   onEffortChange?: (e: Effort) => void;
+  /** "card" (default) shows the list in a framed card; "menu" folds it behind a button, for a composer. */
+  variant?: "card" | "menu";
   className?: string;
 }
 
 const DEFAULT_MODELS: ModelOption[] = [
-  { id: "swift", name: "Swift", note: "Quick answers and edits", speed: 5, quality: 3, cost: 1 },
-  { id: "balanced", name: "Balanced", note: "Everyday work", speed: 4, quality: 4, cost: 2 },
-  { id: "deep", name: "Deep", note: "Hard problems and long tasks", speed: 2, quality: 5, cost: 4 },
+  { id: "swift", name: "Swift", note: "Quick answers and edits", speed: 5, quality: 3, cost: 1, figures: { speed: "~180 tokens/s", quality: "Good for short tasks", cost: "$0.40 per 1M tokens" } },
+  { id: "balanced", name: "Balanced", note: "Everyday work", speed: 4, quality: 4, cost: 2, figures: { speed: "~110 tokens/s", quality: "Strong on most tasks", cost: "$3 per 1M tokens" } },
+  { id: "deep", name: "Deep", note: "Hard problems and long tasks", speed: 2, quality: 5, cost: 4, figures: { speed: "~45 tokens/s", quality: "Best on hard reasoning", cost: "$15 per 1M tokens" } },
 ];
 
-function Pips({ value, label, tone }: { value: number; label: string; tone: "accent" | "warning" }) {
+/** A five-step meter; the figure behind it fades in on hover or focus of its row. */
+function Pips({ value, label, tone, figure }: { value: number; label: string; tone: "accent" | "warning"; figure?: string }) {
   return (
-    <span className="flex items-center gap-1.5" aria-label={`${label} ${value} of 5`}>
+    <span className="group/pips relative flex items-center gap-1.5" aria-label={`${label} ${value} of 5${figure ? `, ${figure}` : ""}`}>
       <span className="w-12 text-caption text-fg-tertiary">{label}</span>
-      <span className="flex gap-0.5" aria-hidden>
+      <span className="flex gap-0.5 transition-opacity duration-(--ds-motion-duration-fast) ease-in-out group-hover/models:opacity-0 motion-reduce:transition-none" aria-hidden>
         {[1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={cx("h-1.5 w-2.5 rounded-full", i <= value ? (tone === "accent" ? "bg-accent-600" : "bg-status-warning-solid") : "bg-muted")} />
+          <span key={i} className={cx("h-1.5 w-2.5 rounded-full transition-colors duration-(--ds-motion-duration-move)", i <= value ? (tone === "accent" ? "bg-accent-600" : "bg-status-warning-solid") : "bg-muted")} />
         ))}
       </span>
+      {figure && (
+        <span aria-hidden className="absolute start-13.5 truncate text-caption tabular-nums text-fg-secondary opacity-0 transition-opacity duration-(--ds-motion-duration-fast) ease-in-out group-hover/models:opacity-100 motion-reduce:transition-none">
+          {figure}
+        </span>
+      )}
     </span>
+  );
+}
+
+function ModelList({ models, cur, eff, pick, setEffort }: { models: ModelOption[]; cur: string; eff: Effort; pick: (id: string) => void; setEffort: (e: Effort) => void }) {
+  const current = models.find((m) => m.id === cur);
+  const fallback = current?.unavailable ? models.find((m) => m.id === current.fallback && !m.unavailable) : undefined;
+  return (
+    <>
+      <RadioGroup aria-label="Model" value={cur} onChange={pick} className="gap-1.5">
+        {models.map((m) => (
+          <RadioCard
+            key={m.id}
+            value={m.id}
+            title={m.name}
+            description={m.unavailable ? <span className="text-status-warning-text">{m.unavailable}</span> : m.note}
+            className="group/models"
+            extra={
+              <span className="hidden w-44 flex-col gap-0.5 sm:flex">
+                <Pips value={m.speed} label="Speed" tone="accent" figure={m.figures?.speed} />
+                <Pips value={m.quality} label="Quality" tone="accent" figure={m.figures?.quality} />
+                <Pips value={m.cost} label="Cost" tone="warning" figure={m.figures?.cost} />
+              </span>
+            }
+          />
+        ))}
+      </RadioGroup>
+      {current?.unavailable && (
+        <div role="status" className="mx-1 mt-1 flex animate-reveal flex-wrap items-center gap-2 rounded-item bg-status-warning px-3 py-2 text-body-sm">
+          <span className="min-w-48 flex-1 text-fg">
+            <RiErrorWarningLine className="me-1.5 inline size-4 align-[-3px] text-status-warning-fg" aria-hidden />{current.name} can't take this request. {current.unavailable}.</span>
+          {fallback && <Button size="xs" variant="secondary" className="ms-auto" onPress={() => pick(fallback.id)}>Use {fallback.name}</Button>}
+        </div>
+      )}
+      <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-line px-3 pt-3 pb-1">
+        <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><RiFlashlightLine className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
+        <SegmentedControl className="ms-auto" aria-label="Thinking effort" selectedKeys={[eff]} onSelectionChange={(k) => { const v = [...k][0] as Effort | undefined; if (v) setEffort(v); }}>
+          <SegmentedControlItem id="low">Low</SegmentedControlItem>
+          <SegmentedControlItem id="medium">Medium</SegmentedControlItem>
+          <SegmentedControlItem id="high">High</SegmentedControlItem>
+        </SegmentedControl>
+      </div>
+    </>
   );
 }
 
 /**
  * ModelSelect: pick a model by speed, quality and cost, and set how hard it
  * thinks. Each option shows its three ratings, so the trade-off is visible
- * before you choose.
+ * before you choose; hovering a model shows the figures behind them. When
+ * the picked model can't take the request, it says why and offers another.
  */
 // reuse-ok: a composite named for its job, built from base components.
-export function ModelSelect({ models = DEFAULT_MODELS, value, onChange, effort, onEffortChange, className }: ModelSelectProps) {
+export function ModelSelect({ models = DEFAULT_MODELS, value, onChange, effort, onEffortChange, variant = "card", className }: ModelSelectProps) {
   const [own, setOwn] = useState(value ?? models[0]?.id ?? "");
   const [ownEffort, setOwnEffort] = useState<Effort>(effort ?? "medium");
   const cur = value ?? own;
   const eff = effort ?? ownEffort;
+  const pick = (v: string) => { setOwn(v); onChange?.(v); };
+  const setEffort = (v: Effort) => { setOwnEffort(v); onEffortChange?.(v); };
+  const list = <ModelList models={models} cur={cur} eff={eff} pick={pick} setEffort={setEffort} />;
+  if (variant === "menu") {
+    const m = models.find((x) => x.id === cur);
+    return (
+      <PopoverTrigger>
+        <Button size="sm" variant="tertiary" trailingIcon={RiArrowDownSLine} aria-label={`Model: ${m?.name ?? cur}, ${eff} effort`} className={cx("max-w-full", className)}>
+          {m?.unavailable && <RiErrorWarningLine className="size-4 text-status-warning-fg" aria-hidden />}
+          <span className="truncate">{m?.name ?? cur}</span>
+          <span className="ms-1 text-fg-tertiary">· {eff}</span>
+        </Button>
+        <Popover aria-label="Model" placement="top start" showArrow={false} className="w-[min(30rem,calc(100vw-24px))]">
+          <div className="-m-2 flex flex-col gap-1">{list}</div>
+        </Popover>
+      </PopoverTrigger>
+    );
+  }
   return (
     <Frame title="Model" meta="Pick by speed, quality and cost" className={className} panelClassName="flex flex-col gap-1 p-2">
-      <RadioGroup aria-label="Model" value={cur} onChange={(v) => { setOwn(v); onChange?.(v); }} className="gap-1.5">
-        {models.map((m) => (
-          <RadioCard
-            key={m.id}
-            value={m.id}
-            title={m.name}
-            description={m.note}
-            extra={
-              <span className="hidden flex-col gap-0.5 sm:flex">
-                <Pips value={m.speed} label="Speed" tone="accent" />
-                <Pips value={m.quality} label="Quality" tone="accent" />
-                <Pips value={m.cost} label="Cost" tone="warning" />
-              </span>
-            }
-          />
-        ))}
-      </RadioGroup>
-      <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-line px-3 pt-3 pb-1">
-        <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><RiFlashlightLine className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
-        <SegmentedControl className="ms-auto" aria-label="Thinking effort" selectedKeys={[eff]} onSelectionChange={(k) => { const v = [...k][0] as Effort | undefined; if (v) { setOwnEffort(v); onEffortChange?.(v); } }}>
-          <SegmentedControlItem id="low">Low</SegmentedControlItem>
-          <SegmentedControlItem id="medium">Medium</SegmentedControlItem>
-          <SegmentedControlItem id="high">High</SegmentedControlItem>
-        </SegmentedControl>
-      </div>
+      {list}
     </Frame>
   );
 }
