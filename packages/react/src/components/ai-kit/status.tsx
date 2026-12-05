@@ -1,6 +1,6 @@
 "use client";
 // Chat blocks: what the agent is doing, which model runs it, what it may do and what it costs.
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   RiCheckLine, RiCloseLine, RiErrorWarningFill, RiFlashlightLine, RiLockLine, RiPauseFill, RiPlayFill,
   RiShieldKeyholeLine, RiSparkling2Line,
@@ -11,6 +11,7 @@ import { SegmentedControl, SegmentedControlItem } from "../segmented-control/seg
 import { Chip } from "../badges/chip";
 import { StatusDot } from "../status-dot/status-dot";
 import { Meter } from "../meter/meter";
+import { Switch } from "../switch/switch";
 import { RadioCard } from "../radio/radio-card";
 import { RadioGroup } from "../radio/radio";
 import { cx } from "../../utils/cx";
@@ -26,6 +27,10 @@ export interface ActivityPillProps {
   state?: ActivityState;
   /** When the run started; shows a live elapsed timer. */
   startedAt?: number;
+  /** "pill" hugs its words and resizes as they change; "bar" spans its row with a live line under it. */
+  variant?: "pill" | "bar";
+  /** A button that rides along, e.g. Stop or View. */
+  action?: ReactNode;
   className?: string;
 }
 
@@ -36,13 +41,17 @@ const elapsed = (ms: number) => {
 
 /**
  * ActivityPill: one live line for what the agent is doing now. The line
- * cross-fades as the activity changes, and a timer counts while it runs.
+ * cross-fades as the activity changes and the pill eases to the new width;
+ * a timer counts while it runs and it can carry a button. The Bar variant
+ * spans its row with a live line along the bottom.
  */
 // reuse-ok: a composite named for its job, built from base components.
-export function ActivityPill({ activity, state = "running", startedAt, className }: ActivityPillProps) {
+export function ActivityPill({ activity, state = "running", startedAt, variant = "pill", action, className }: ActivityPillProps) {
   const [now, setNow] = useState(() => Date.now());
   const [label, setLabel] = useState(activity);
   const [fade, setFade] = useState(false);
+  const measure = useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = useState<number | null>(null);
   useEffect(() => {
     if (state !== "running" || !startedAt) return;
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -54,18 +63,52 @@ export function ActivityPill({ activity, state = "running", startedAt, className
     const t = window.setTimeout(() => { setLabel(activity); setFade(false); }, 160);
     return () => window.clearTimeout(t);
   }, [activity, label]);
+  // The pill eases to the width of the next line, measured off-screen.
+  useLayoutEffect(() => {
+    const el = measure.current;
+    if (variant !== "pill" || !el) return;
+    // Round up: a box a fraction narrower than its text shows an ellipsis.
+    const fit = () => setWidth(Math.ceil(el.getBoundingClientRect().width) + 1);
+    fit();
+    // Fonts can arrive after the first measure; follow the measured line.
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activity, variant]);
   const icon =
     state === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" />
     : state === "done" ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />
     : state === "error" ? <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden />
     : <RiPauseFill className="size-4 text-status-warning-fg" aria-hidden />;
+  const bar = variant === "bar";
   return (
-    <div role="status" aria-live="polite" className={cx("inline-flex h-8 max-w-full min-w-0 items-center gap-2 rounded-control-sm border border-line bg-surface ps-2.5 pe-3 shadow-raised", className)}>
+    <div
+      role="status"
+      aria-live="polite"
+      className={cx(
+        "relative flex min-w-0 items-center gap-2 overflow-hidden border border-line bg-surface shadow-raised",
+        bar ? "h-10 w-full rounded-control-md ps-3 pe-2" : "inline-flex h-8 max-w-full rounded-control-sm ps-2.5 pe-3",
+        action && !bar && "pe-1",
+        className,
+      )}
+    >
       <span className="grid size-4 shrink-0 place-items-center">{icon}</span>
-      <span className={cx("min-w-0 truncate text-body-sm text-fg transition-[opacity,filter] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100")} title={label}>
-        {label}
+      <span
+        className={cx("relative min-w-0 overflow-hidden", bar ? "flex-1" : "transition-[width] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none")}
+        style={!bar && width != null ? { width } : undefined}
+      >
+        {!bar && <span ref={measure} aria-hidden className="invisible absolute whitespace-nowrap text-body-sm">{activity}</span>}
+        <span className={cx("block truncate text-body-sm text-fg transition-[opacity,filter] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none", fade ? "opacity-0 blur-[2px]" : "opacity-100")} title={label}>
+          {label}
+        </span>
       </span>
-      {startedAt && <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{elapsed((state === "running" ? now : now) - startedAt)}</span>}
+      {startedAt && <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{elapsed(now - startedAt)}</span>}
+      {action && <span className="flex shrink-0 items-center">{action}</span>}
+      {bar && state === "running" && (
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden bg-accent-600/15">
+          <span className="block h-full w-1/3 animate-progress-indeterminate rounded-full bg-accent-600" />
+        </span>
+      )}
     </div>
   );
 }
@@ -234,6 +277,11 @@ export interface SpendMeterProps {
   running?: boolean;
   onRaiseCap?: () => void;
   onToggle?: (running: boolean) => void;
+  /** Tool calls made so far; shown beside the token counts. */
+  toolCalls?: number;
+  /** Show a "Pause at the cap" switch with this value. */
+  pauseAtCap?: boolean;
+  onPauseAtCapChange?: (on: boolean) => void;
   className?: string;
 }
 
@@ -263,10 +311,10 @@ function useTween(target: number, ms = 400) {
  * near the cap; at the cap the run pauses and offers to raise it.
  */
 // reuse-ok: a composite named for its job, built from base components.
-export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = true, onRaiseCap, onToggle, className }: SpendMeterProps) {
+export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = true, onRaiseCap, onToggle, toolCalls, pauseAtCap, onPauseAtCapChange, className }: SpendMeterProps) {
   const shown = useTween(spent);
   const pct = cap > 0 ? Math.min(100, (spent / cap) * 100) : 0;
-  const atCap = spent >= cap;
+  const atCap = spent >= cap && pauseAtCap !== false;
   const live = running && !atCap;
   const tone = atCap ? "danger" : pct >= 80 ? "warning" : "accent";
   return (
@@ -290,16 +338,21 @@ export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = 
         </span>
       </div>
       <Meter aria-label="Spend against cap" showValue={false} thresholds={null} tone={tone === "danger" ? "danger" : tone === "warning" ? "warning" : "neutral"} minValue={0} maxValue={cap} value={Math.min(cap, spent)} />
-      <dl className="grid grid-cols-2 gap-2">
-        {[{ k: "Tokens in", v: fmtTokens(tokensIn) }, { k: "Tokens out", v: fmtTokens(tokensOut) }].map((r) => (
+      <dl className={cx("grid gap-2", toolCalls != null ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2")}>
+        {[{ k: "Tokens in", v: fmtTokens(tokensIn) }, { k: "Tokens out", v: fmtTokens(tokensOut) }, ...(toolCalls != null ? [{ k: "Tool calls", v: String(toolCalls) }] : [])].map((r) => (
           <div key={r.k} className="flex min-w-0 flex-col rounded-item bg-sunken px-3 py-2">
             <dt className="truncate text-caption text-fg-tertiary">{r.k}</dt>
-            <dd className="text-body-md-strong tabular-nums text-fg">{r.v}</dd>
+            <dd key={r.v} className="animate-number-fade text-body-md-strong tabular-nums text-fg">{r.v}</dd>
           </div>
         ))}
       </dl>
+      {onPauseAtCapChange && (
+        <Switch size="sm" isSelected={pauseAtCap !== false} onChange={onPauseAtCapChange}>
+          Pause runs at the cap
+        </Switch>
+      )}
       {atCap && (
-        <p className="flex items-center gap-2 text-caption text-status-danger-fg">
+        <p className="flex animate-reveal items-center gap-2 text-caption text-status-danger-fg">
           <RiSparkling2Line className="size-4 shrink-0" aria-hidden />
           The run is paused so it can't spend more than you set.
         </p>

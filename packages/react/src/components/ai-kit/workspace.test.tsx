@@ -107,3 +107,59 @@ describe("Agent operations", () => {
     expect(await screen.findByText("Succeeded")).toBeInTheDocument();
   });
 });
+
+describe("Agent status", () => {
+  it("StepLoader shows the step, the count and opens its list", async () => {
+    const { StepLoader } = await import("./signals");
+    const user = userEvent.setup();
+    render(<StepLoader steps={["Read", "Search", "Write"]} current={1} />);
+    expect(screen.getAllByText("Search")[0]).toBeInTheDocument();
+    expect(screen.getByText("2/3")).toBeInTheDocument();
+    const head = screen.getByRole("button", { expanded: false });
+    await user.click(head);
+    expect(head).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("ThinkingSteps sums up when every step is done", async () => {
+    const { ThinkingSteps } = await import("./signals");
+    render(<ThinkingSteps summary="All done" steps={[{ id: "a", label: "Read", status: "done" }, { id: "b", label: "Write", status: "done" }]} />);
+    expect(screen.getByText("All done")).toBeInTheDocument();
+  });
+
+  it("JobToast offers the fix when there is a problem", async () => {
+    const { JobToast } = await import("./signals");
+    const user = userEvent.setup();
+    const onFix = vi.fn();
+    render(<JobToast state="problem" title="Export" detail="Two charts are empty" fix={{ label: "Leave them out", onFix }} />);
+    await user.click(screen.getByRole("button", { name: "Leave them out" }));
+    expect(onFix).toHaveBeenCalled();
+  });
+
+  it("ParallelAgents says who handed what to whom", async () => {
+    const { ParallelAgents } = await import("./crew");
+    render(
+      <ParallelAgents
+        agents={[{ id: "a", name: "Researcher", doing: "Reading", steps: 2, done: 2, status: "done" }, { id: "b", name: "Writer", doing: "Drafting", steps: 2, done: 0, status: "running" }]}
+        handoffs={[{ from: "a", to: "b", what: "the notes" }]}
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Researcher handed the notes to Writer");
+  });
+
+  it("RunInbox groups runs and approves one", async () => {
+    const { RunInbox } = await import("./runs");
+    const user = userEvent.setup();
+    const onApprove = vi.fn();
+    render(<RunInbox layout="groups" onApprove={onApprove} runs={[{ id: "1", title: "Send offer", agent: "Outreach", status: "needs-you", when: "2m" }, { id: "2", title: "Tag tickets", agent: "Support", status: "done", when: "5m" }]} />);
+    expect(screen.getByRole("region", { name: "Needs you" })).toHaveTextContent("Send offer");
+    expect(screen.getByRole("region", { name: "Done" })).toHaveTextContent("Tag tickets");
+    await user.click(screen.getByRole("button", { name: "Approve" }));
+    expect(onApprove).toHaveBeenCalledWith("1");
+  });
+
+  it("SpanWaterfall marks a slow tool span", async () => {
+    const { SpanWaterfall } = await import("./runs");
+    render(<SpanWaterfall slowMs={500} spans={[{ id: "r", name: "root", start: 0, duration: 2000, kind: "agent" }, { id: "t", parent: "r", name: "crm.lookup", start: 0, duration: 1500, kind: "tool" }]} />);
+    expect(screen.getByText("slow")).toBeInTheDocument();
+  });
+});

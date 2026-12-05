@@ -1,6 +1,6 @@
 "use client";
 // Agent operations: reviewing what the agent wrote, planned and thought.
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   RiAddLine, RiArrowDownSLine, RiCheckLine, RiCloseLine, RiDeleteBinLine, RiDraggable, RiFileTextLine,
   RiLightbulbLine, RiLink, RiPencilLine, RiPlayFill, RiSearchLine,
@@ -197,6 +197,10 @@ export interface ThoughtLogProps {
   /** How long it thought, e.g. "Thought for 14s". */
   summary?: string;
   defaultOpen?: boolean;
+  /** When reasoning began (Date.now()). With no `finishedAt` the head shimmers "Reasoning" and counts. */
+  startedAt?: number;
+  /** When it finished; the head then says "Reasoned for Ns". */
+  finishedAt?: number;
   className?: string;
 }
 
@@ -206,8 +210,17 @@ type ThoughtTab = "plan" | "notes" | "sources" | "edits";
  * ThoughtLog: what the agent planned, noticed, read and changed, folded
  * behind a one-line summary after it finishes thinking.
  */
-export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], summary = "Thought it through", defaultOpen = false, className }: ThoughtLogProps) {
+export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], summary, defaultOpen = false, startedAt, finishedAt, className }: ThoughtLogProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const thinking = startedAt != null && finishedAt == null;
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!thinking) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [thinking]);
+  const secs = startedAt != null ? Math.max(0, Math.round(((finishedAt ?? now) - startedAt) / 1000)) : 0;
+  const head = summary ?? (thinking ? "Reasoning" : startedAt != null ? `Reasoned for ${secs}s` : "Thought it through");
   const tabs = ([
     ["plan", "Plan", plan.length, RiLightbulbLine],
     ["notes", "Notes", notes.length, RiPencilLine],
@@ -228,8 +241,9 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
         trailingIcon={RiArrowDownSLine}
         className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
-        <span className="truncate">{summary}</span>
-        <span className="shrink-0 text-fg-tertiary max-sm:hidden">· {tabs.map((t) => `${t[2]} ${t[1].toLowerCase()}`).join(", ")}</span>
+        <span key={thinking ? "on" : "off"} className={cx("animate-reveal truncate", thinking && "text-shimmer")}>{head}</span>
+        {thinking && <span className="ms-1 shrink-0 tabular-nums text-fg-tertiary">{secs}s</span>}
+        <span className="ms-1 shrink-0 text-fg-tertiary max-sm:hidden">· {tabs.map((t) => `${t[2]} ${t[1].toLowerCase()}`).join(", ")}</span>
       </Button>
       <div id={id} className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="min-h-0 overflow-hidden">

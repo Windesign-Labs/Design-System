@@ -98,6 +98,38 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Agent UI: agent status
+
+- **New:** `ContextMeter` (ring and percent; opens a stacked breakdown by
+  files, tool output, conversation and instructions, with Compact),
+  `StepLoader` with `LoaderMark` (Radar, Dots, Ring, Bars),
+  `ThinkingIndicator` with `ThinkingMark` (Orbit, Morph, Scan, Stream,
+  Matrix, Stack), `ThinkingSteps` (a line that turns green step by step,
+  amber while a step retries, then folds), `JobToast` (a background job
+  that works, hits a problem with a fix, then closes on a draining
+  countdown) and `ParallelAgents` (agents on a relay line; a hand-off light
+  runs between them and the crossed stretch stays lit; Crew variant).
+- **ActivityPill:** eases to the width of each new line, takes an `action`
+  button, and has a `bar` variant with a live line along the bottom.
+- **SpendMeter:** `toolCalls`, and a "Pause runs at the cap" switch.
+- **RunInbox:** `layout="groups"` stacks Needs you, Running and Done with
+  Approve, Retry and live clocks; rows glide to their new group.
+- **StepTimeline:** a live `now` playhead (bars grow, the active step
+  shimmers), an App kind, and retries.
+- **SpanWaterfall:** span kinds with counts in the shell, tree guides, a
+  `now` playhead, `slowMs` to mark slow tool spans amber, and a details row
+  on click.
+- **AgentHierarchy:** an accent band that slides to the running agent,
+  spend in the head, and `variant` "cost" (a bar per row) or "map" (nested
+  blocks sized by spend).
+- **WebSearch:** results and time per search, re-asked empty searches,
+  pages marked read, skimmed or skipped with reasons, a site stack in the
+  head, and `lit` rows for the page an answer cites.
+- **ThoughtLog:** `startedAt` and `finishedAt` give a running "Reasoning"
+  clock, then "Reasoned for Ns".
+- `useFlip` glides rows to their new place; new keyframes `animate-morph`,
+  `animate-stream`, `animate-blink`, `animate-stack` and `animate-sweep`.
+
 ### One theme: the Smooth design theme
 
 - The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon

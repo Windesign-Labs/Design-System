@@ -4,6 +4,8 @@
 // pickers and switches so every selection in it glides the same way.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type DependencyList } from "react";
 import { cx } from "../../utils/cx";
+import { animate } from "motion/react";
+import { easing } from "../../motion/tokens";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -63,4 +65,31 @@ export function SlideHighlight({ box, ready, className, style }: { box: SlideBox
       style={{ transform: `translate(${box.left}px, ${box.top}px)`, width: box.width, height: box.height, ...style }}
     />
   );
+}
+
+/**
+ * Rows that change place glide to it instead of jumping (FLIP). Mark each
+ * row with `data-flip-id`; call with what changes the order. Under reduced
+ * motion rows move at once.
+ */
+export function useFlip<T extends HTMLElement = HTMLDivElement>(deps: DependencyList) {
+  const ref = useRef<T>(null);
+  const last = useRef(new Map<string, number>());
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const next = new Map<string, number>();
+    el.querySelectorAll<HTMLElement>("[data-flip-id]").forEach((row) => {
+      const id = row.dataset.flipId!;
+      const top = row.getBoundingClientRect().top;
+      next.set(id, top);
+      const before = last.current.get(id);
+      if (reduce || before == null || Math.abs(before - top) < 1) return;
+      animate(row, { y: [before - top, 0] }, { duration: 0.42, ease: easing.glide });
+    });
+    last.current = next;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return ref;
 }
