@@ -1,0 +1,8 @@
+{
+  "name": "@windesign-ds/icon-forge",
+  "private": true,
+  "type": "module",
+  "description": "Generates every Windesign icon variant (3 corners x 4 tones) from one glyph source.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "paper": "^0.12.18", "paperjs-offset": "^1.0.8" }
+}
