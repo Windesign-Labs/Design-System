@@ -67,11 +67,12 @@ p, h1, h2, h3 { margin: 0; }
 .nav button[aria-pressed="true"] { color: var(--text); font-weight: 600; background: none; }
 .nav button[aria-pressed="true"] svg { color: var(--accent-text); }
 .seg { position: relative; display: flex; background: color-mix(in oklch, var(--text) 6%, transparent); padding: 3px; gap: 2px; }
-.seg button { position: relative; flex: 1; height: 30px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-weight: 550; font-size: 13px; color: var(--text-2); white-space: nowrap; transition: color .2s ease-in-out; --r: 12px; --rf: 7px; }
+.seg button { position: relative; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; line-height: 1; height: 30px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-weight: 550; font-size: 13px; color: var(--text-2); white-space: nowrap; transition: color .2s ease-in-out; --r: 12px; --rf: 7px; }
 .seg button[aria-pressed="true"] { color: var(--text); }
 .seg button, .tones button { transition: color .2s ease-in-out, background-color .2s ease-in-out; }
 @media (hover: hover) { .seg button:not([aria-pressed="true"]):hover, .tones button:not([aria-pressed="true"]):hover { color: var(--text); background-color: color-mix(in oklch, var(--text) 7%, transparent); } }
 .seg .hl { --r: 12px; --rf: 7px; }
+.seg button svg { flex: none; display: block; }
 
 .main { min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 8px 32px; display: flex; flex-direction: column; gap: 16px; }
 .main > * { flex: none; }
@@ -89,6 +90,42 @@ p, h1, h2, h3 { margin: 0; }
 .badge { font-size: 12px; font-weight: 550; color: var(--text-2); background: color-mix(in oklch, var(--text) 7%, transparent); padding: 2px 8px; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
 .panel { background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 4px; padding: 8px; }
+.cell { position: relative; min-width: 0; }
+.cell .tile { width: 100%; }
+.tile-act { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; --r: 11px; --rf: 7px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--text-2); background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); opacity: 0; transform: translateY(2px); transition: opacity .2s ease-in-out, transform .2s ease-in-out, color .2s ease-in-out, background-color .2s ease-in-out; }
+.cell:hover .tile-act, .tile-act:focus-visible, .tile-act[data-done] { opacity: 1; transform: none; }
+.tile-act:hover { color: var(--text); background: color-mix(in oklch, var(--text) 6%, var(--surface)); }
+.tile-act[data-done] { color: var(--accent-text); }
+@media (hover: none) { .tile-act { opacity: 1; transform: none; } }
+.tick { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; --r: 8px; --rf: 5px; display: none; place-items: center; pointer-events: none; color: #fff; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-field); transition: background-color .2s ease-in-out, box-shadow .2s ease-in-out; }
+.tick svg { opacity: 0; transition: opacity .15s ease-in-out; }
+[data-select] .tick { display: grid; }
+[data-select] .tile-act { display: none; }
+.cell[data-picked] .tick { background: var(--accent-600); box-shadow: none; }
+.cell[data-picked] .tick svg { opacity: 1; }
+.cell[data-picked] .tile { background: color-mix(in oklch, var(--accent-600) 9%, transparent); }
+.head-act { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+[hidden] { display: none !important; }
+.btn.btn-sm { height: 32px; padding: 0 12px 0 10px; font-size: 13px; gap: 6px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); --r: 13px; --rf: 8px; font-weight: 550; }
+.btn.btn-sm:hover { background: color-mix(in oklch, var(--text) 5%, var(--surface)); }
+.btn.btn-sm[aria-pressed="true"] { background: var(--accent-600); color: #fff; box-shadow: none; }
+.btn.btn-sm[aria-pressed="true"]:hover { background: var(--accent-700); }
+.btn.btn-ghost { background: none; box-shadow: none; color: var(--text-2); padding: 0 10px; }
+.btn.btn-ghost:hover { background: color-mix(in oklch, currentColor 8%, transparent); }
+.btn svg { flex: none; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acts .btn { width: 100%; padding: 0 10px; min-width: 0; }
+.acts .btn-secondary { height: 40px; font-size: 14px; }
+.fmts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: color-mix(in oklch, var(--text) 6%, transparent); padding: 3px; }
+.fmts button { position: relative; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 8px 0 6px; border: 0; background: none; cursor: pointer; color: var(--text-2); font-size: 12.5px; font-weight: 550; min-width: 0; transition: color .2s ease-in-out, background-color .2s ease-in-out; --r: 13px; --rf: 8px; }
+.fmts button[aria-pressed="true"] { color: var(--text); }
+@media (hover: hover) { .fmts button:not([aria-pressed="true"]):hover { color: var(--text); background-color: color-mix(in oklch, var(--text) 7%, transparent); } }
+.fmts .hl { --r: 13px; --rf: 8px; }
+.mono { width: 24px; height: 24px; flex: none; display: grid; place-items: center; font: 600 10px/1 var(--mono); letter-spacing: -.02em; color: var(--text-2); background: color-mix(in oklch, var(--text) 9%, transparent); --r: 9px; --rf: 6px; transition: background-color .2s ease-in-out, color .2s ease-in-out; }
+.fmts button[aria-pressed="true"] .mono { background: var(--accent-600); color: #fff; }
+.preview.many { grid-template-columns: repeat(4, 40px); gap: 8px; place-content: center; }
+.preview.many svg { width: 32px; height: 32px; }
+.preview.many b { font: 600 13px/1 var(--font); color: var(--text-2); }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 104px; padding: 12px 8px 10px; border: 0; background: none; cursor: pointer; color: var(--icon-color); min-width: 0; }
 .tile svg { width: var(--icon-size); height: var(--icon-size); flex: none; }
 .tile span { font-size: 12px; color: var(--text-3); max-width: 100%; transition: color .2s ease-in-out; }
@@ -228,7 +265,7 @@ code.k { font: 12.5px/1.5 var(--mono); background: color-mix(in oklch, var(--tex
       <input id="q" type="search" placeholder="Search 1,300 icons by name, tag or category" aria-label="Search icons" autocomplete="off">
     </label>
     <section class="card r r-card">
-      <div class="card-head"><h2 class="truncate" id="grid-title">All icons</h2><span class="badge r r-chip" id="count"></span></div>
+      <div class="card-head"><h2 class="truncate" id="grid-title">All icons</h2><span class="badge r r-chip" id="count"></span><div class="head-act"><button class="btn btn-sm btn-ghost r" id="clear" type="button" hidden>Clear</button><button class="btn btn-sm r" id="select" type="button" aria-pressed="false"></button></div></div>
       <div class="panel r r-inset"><div class="tiles" id="gallery"></div></div>
     </section>
     <details class="about">
@@ -257,21 +294,12 @@ code.k { font: 12.5px/1.5 var(--mono); background: color-mix(in oklch, var(--tex
         <div class="stack"><span class="lab">Variant<em id="tone-name"></em></span><div class="tones r r-md" id="ctl-tone"></div></div>
         <div class="stack"><span class="lab">Corners</span><div class="seg r r-sm" id="ctl-corner"></div></div>
         <div class="row"><span class="lab">Colour</span><div class="swatches" id="ctl-color"></div></div>
-        <div class="row"><label for="ctl-fw">Format</label><span class="field r r-md" style="width:176px"><select id="ctl-fw"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
+        <div class="stack"><span class="lab">Format<em id="fw-name"></em></span><div class="fmts r r-md" id="ctl-fw"></div></div>
         <div class="two">
           <div class="stack"><label class="lab" for="ctl-size">Size</label><span class="field r r-md"><select id="ctl-size"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
           <div class="stack"><label class="lab" for="ctl-stroke">Stroke</label><span class="field r r-md"><select id="ctl-stroke"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
         </div>
-        <button class="btn btn-primary r r-md" id="copy" type="button">Copy</button>
-        <div class="stack" id="export" hidden>
-          <span class="lab">Download</span>
-          <div class="dl-row">
-            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="svg">SVG</button>
-            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="png">PNG</button>
-            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="webp">WebP</button>
-            <span class="field r r-sm"><select id="ctl-px" aria-label="PNG and WebP size in pixels"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span>
-          </div>
-        </div>
+        <div class="acts"><button class="btn btn-primary r r-md" id="copy" type="button"></button><button class="btn btn-secondary r r-md" id="download" type="button"></button></div>
         <p class="note" id="dl-note" role="status"></p>
         <p class="note" id="note"></p>
         <details class="codebox" open>
@@ -290,7 +318,7 @@ let SOURCES = {};
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
-const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", view: location.hash === "#guidelines" ? "guide" : "library", sec: "grid", px: 256, stroke: 1.5, color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
+const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", view: location.hash === "#guidelines" ? "guide" : "library", sec: "grid", stroke: 1.5, select: false, picked: [], color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
 
 const $ = (id) => document.getElementById(id);
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
@@ -348,6 +376,7 @@ const NOTES = {
 };
 
 const CAT_ICON = { "": "grid", AI: "sparkle", Alerts: "bell", Appliances: "refrigerator", Arrows: "arrow-right", "Buildings & Home": "home", Charts: "bar-chart", Communication: "mail", Development: "code", Devices: "laptop", Editing: "edit", "Files & Folders": "file", Food: "coffee", General: "shapes", Maths: "divide", Media: "image", Medical: "stethoscope", Money: "dollar", Navigation: "map-pin", Security: "shield-check", Sports: "dumbbell", Time: "clock", Transport: "car", Users: "user", "Weather & Nature": "sun" };
+const MONO = { SVG: "&lt;/&gt;", React: "Re", "React Native": "RN", Vue: "Vu", Svelte: "Sv", Angular: "Ng", Astro: "As", Flutter: "Fl", Swift: "Sw" };
 const SWATCHES = [["ink", "Ink", "var(--text)"], ["accent", "Cobalt", "var(--accent-600)"]];
 const icon = (name, size = 18, tone = "stroke") => (ICONS[name] ? svgString(ICONS[name].rounded[tone], size) : "");
 
@@ -498,7 +527,7 @@ function draw() {
   if (!$("mark").innerHTML) $("mark").innerHTML = icon("sparkle", 18, "solid");
 
   document.querySelector(".app").dataset.view = state.view;
-  choice("ctl-view", [["library", "Library"], ["guide", "Guidelines"]], "view", (v, l) => `${icon(v === "library" ? "grid" : first("book", "book-open", "file-text", "file"), 16)}&nbsp; ${l}`);
+  choice("ctl-view", [["library", "Library"], ["guide", "Guidelines"]], "view", (v, l) => `${icon(v === "library" ? "grid" : first("book-open", "book", "file-text", "file"), 16)}<span>${l}</span>`);
   choice("ctl-sec", SECTIONS.map(([v, l]) => [v, l]), "sec", (value, label) => `${icon(first(SECTIONS.find((x) => x[0] === value)[2], "circle"))}<span class="truncate">${label}</span>`, "r-sm");
   if (state.view === "guide") {
     guide();
@@ -516,15 +545,15 @@ function draw() {
   const CATEGORIES = [...new Set(names.map((n) => ICONS[n].category))].sort();
   choice("ctl-cat", [["", "All icons"], ...CATEGORIES.map((c) => [c, c])], "cat",
     (value, label) => `${icon(CAT_ICON[value] || "circle")}<span class="truncate">${label}</span><i>${value ? per[value] || 0 : found.length}</i>`, "r-sm");
-  choice("ctl-theme", [["light", "Light"], ["dark", "Dark"]], "theme", (v, l) => `${icon(v === "light" ? "sun" : "moon", 16)}&nbsp; ${l}`);
+  choice("ctl-theme", [["light", "Light"], ["dark", "Dark"]], "theme", (v, l) => `${icon(v === "light" ? "sun" : "moon", 16)}<span>${l}</span>`);
   choice("ctl-corner", CORNERS, "corner");
   choice("ctl-tone", TONES, "tone", (tone) => svgString(ICONS[state.name][state.corner][tone], 24));
   $("tone-name").textContent = TONES.find(([t]) => t === state.tone)[1];
   swatches();
-  select("ctl-fw", FRAMEWORKS.map((f) => [f, f]), "fw");
+  choice("ctl-fw", FRAMEWORKS.map((f) => [f, f]), "fw", (v, l) => `<i class="mono r">${MONO[v]}</i><span class="truncate">${l === "React Native" ? "Native" : l}</span>`);
+  $("fw-name").textContent = state.fw;
   select("ctl-size", [16, 20, 24, 32, 48].map((s) => [s, s + "px"]), "size", Number);
   select("ctl-stroke", [1, 1.5, 2].map((s) => [s, s + "px"]), "stroke", Number);
-  select("ctl-px", [64, 128, 256, 512, 1024].map((s) => [s, s + "px"]), "px", Number);
 
   $("grid-title").textContent = (state.cat || "All icons") + (q ? ` matching "${state.q.trim()}"` : "");
   $("grid-title").title = $("grid-title").textContent;
@@ -533,112 +562,140 @@ function draw() {
   // The grid is rebuilt only when what it shows changes, not on every click.
   const key = [q, state.cat, state.corner, state.tone, state.stroke].join("|");
   if (key === galleryKey) {
-    for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.name === state.name));
+    for (const c of g.children) { const b = c.firstChild; if (!b || !b.dataset) continue; b.setAttribute("aria-pressed", String(!state.select && b.dataset.name === state.name)); c.toggleAttribute("data-picked", state.select && state.picked.includes(b.dataset.name)); }
   } else {
     galleryKey = key;
     g.classList.remove("reveal");
     g.innerHTML = shown.length ? "" : `<p class="empty"><b>No icon matches</b>Try another word, or send the name in the thread and it gets drawn.</p>`;
     const frag = document.createDocumentFragment();
     for (const name of shown) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tile r r-tile wash";
-      b.title = name;
-      b.setAttribute("aria-pressed", String(state.name === name));
-      b.innerHTML = svgString(ICONS[name][state.corner][state.tone], 24) + `<span class="truncate">${name}</span>`;
-      b.dataset.name = name;
-      frag.appendChild(b);
+      const c = document.createElement("div");
+      c.className = "cell";
+      if (state.select && state.picked.includes(name)) c.dataset.picked = "";
+      // The full name shows as a tooltip only where the label is cut short.
+      c.innerHTML = `<button type="button" class="tile r r-tile wash" data-name="${name}" aria-pressed="${!state.select && state.name === name}"${name.length > 15 ? ` title="${name}"` : ""}>${svgString(ICONS[name][state.corner][state.tone], 24)}<span class="truncate">${name}</span></button><i class="tick r">${TICK}</i><button type="button" class="tile-act r" data-copy="${name}" aria-label="Copy ${name} as SVG" title="Copy SVG">${COPY}</button>`;
+      frag.appendChild(c);
     }
     g.appendChild(frag);
     void g.offsetWidth;
     g.classList.add("reveal");
   }
 
+  g.toggleAttribute("data-select", state.select);
+  const many = state.select && state.picked.length > 0;
+  $("select").setAttribute("aria-pressed", String(state.select));
+  $("select").innerHTML = state.select ? `${icon("check", 16)}<span>Done</span>` : `${icon(first("check-square", "checkbox", "check-circle"), 16)}<span>Select</span>`;
+  $("clear").hidden = !many;
+  if (state.select) $("count").textContent = `${state.picked.length} selected`;
   const v = ICONS[state.name][state.corner][state.tone];
   const pv = $("preview");
   if (pv.dataset.k !== state.name) { pv.dataset.k = state.name; pv.classList.remove("reveal"); void pv.offsetWidth; pv.classList.add("reveal"); }
-  pv.innerHTML = svgString(v, 96);
-  $("insp-name").textContent = state.name;
-  $("insp-name").title = state.name;
-  $("insp-meta").textContent = ICONS[state.name].category;
-  $("code").textContent = snippet(state.fw);
+  pv.classList.toggle("many", many);
+  pv.innerHTML = many ? state.picked.slice(0, 7).map((n) => svgString(ICONS[n][state.corner][state.tone], 32)).join("") + (state.picked.length > 7 ? `<b>+${state.picked.length - 7}</b>` : state.picked[7] ? svgString(ICONS[state.picked[7]][state.corner][state.tone], 32) : "") : svgString(v, 96);
+  $("insp-name").textContent = many ? `${state.picked.length} icons selected` : state.name;
+  $("insp-name").title = many ? state.picked.join(", ") : state.name;
+  $("insp-meta").textContent = many ? "Selection" : ICONS[state.name].category;
+  $("code").textContent = codeFor(targets());
   const solidNote = state.tone === "solid" && state.stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting does not change them. " : "";
   $("note").textContent = solidNote + (NOTES[state.fw] || "");
   $("src-name").textContent = state.name;
   $("src").textContent = (SOURCES[state.name] || "Loading…").trim();
-  $("copy").textContent = `Copy ${state.fw}`;
+  const what = state.fw === "SVG" ? "SVG" : "code";
+  if (!$("copy").dataset.busy) $("copy").innerHTML = `${COPY}<span class="truncate">Copy ${what}</span>`;
+  $("download").innerHTML = `${icon("download", 18)}<span class="truncate">${many && state.picked.length > 1 ? "Download ZIP" : "Download SVG"}</span>`;
+  $("download").title = many && state.picked.length > 1 ? `Download ${state.picked.length} SVG files in one ZIP` : "Download the SVG file";
 }
-$("gallery").addEventListener("click", (e) => {
+const COPY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="3.5"/><path d="M15.5 8.5V7A3.5 3.5 0 0 0 12 3.500H7A3.500 3.500 0 0 0 3.500 7V12A3.500 3.500 0 0 0 7 15.500H8.500"/></svg>`;
+const TICK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500L10 17.500L19 7"/></svg>`;
+const targets = () => (state.select && state.picked.length ? state.picked : [state.name]);
+/** The code for every chosen icon in the chosen format, one after another. */
+function codeFor(names) {
+  const keep = state.name;
+  const out = names.map((n) => { state.name = n; return snippet(state.fw); });
+  state.name = keep;
+  return out.join("\n\n");
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const t = document.createElement("textarea");
+    t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    t.remove(); return ok;
+  }
+}
+$("gallery").addEventListener("click", async (e) => {
+  const act = e.target.closest("button.tile-act");
+  if (act) {
+    const n = act.dataset.copy;
+    const ok = await copyText(svgString(ICONS[n][state.corner][state.tone], 24));
+    act.dataset.done = "1";
+    act.innerHTML = ok ? TICK.replace(/14/g, "16") : COPY;
+    act.title = ok ? "Copied" : "Copy did not work";
+    setTimeout(() => { delete act.dataset.done; act.innerHTML = COPY; act.title = "Copy SVG"; }, 1400);
+    return;
+  }
   const b = e.target.closest("button.tile");
-  if (b) { state.name = b.dataset.name; draw(); }
+  if (!b) return;
+  const n = b.dataset.name;
+  if (state.select) state.picked = state.picked.includes(n) ? state.picked.filter((x) => x !== n) : [...state.picked, n];
+  state.name = n;
+  draw();
 });
+$("select").addEventListener("click", () => { state.select = !state.select; if (!state.select) state.picked = []; draw(); });
+$("clear").addEventListener("click", () => { state.picked = []; draw(); });
 $("gallery").innerHTML = Array.from({ length: 48 }, () => `<div class="skel r r-tile"></div>`).join("");
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
 });
 $("copy").addEventListener("click", async () => {
   const btn = $("copy");
-  try {
-    await navigator.clipboard.writeText($("code").textContent);
-    btn.textContent = "Copied";
-    setTimeout(() => { btn.textContent = `Copy ${state.fw}`; }, 1400);
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents($("code"));
-    const s = getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
-    btn.textContent = "Selected, press Ctrl+C";
-  }
+  const ok = await copyText(codeFor(targets()));
+  btn.dataset.busy = "1";
+  btn.innerHTML = ok ? `${TICK.replace(/14/g, "18")}<span>Copied</span>` : `<span>Copy did not work</span>`;
+  setTimeout(() => { delete btn.dataset.busy; draw(); }, 1400);
 });
-// Export. PNG and WebP are drawn from the same SVG on a transparent canvas.
-const exportColor = () => (state.color === "accent" ? "#2745f5" : state.color === "custom" ? state.custom : "#000000");
-function rasterise(svg, px, type) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = c.height = px;
-      c.getContext("2d").drawImage(img, 0, 0, px, px);
-      c.toBlob((b) => (b && b.type === type ? resolve(b) : reject(new Error("format"))), type, 1);
-    };
-    img.onerror = () => reject(new Error("render"));
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  });
+// A ZIP with the files stored as they are, so no library is needed.
+function zip(files) {
+  const enc = new TextEncoder(), table = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = (u) => { let c = -1; for (const b of u) c = table[(c ^ b) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+  const parts = [], central = []; let offset = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const l = new DataView(new ArrayBuffer(30)); l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint32(14, c, true); l.setUint32(18, d.length, true); l.setUint32(22, d.length, true); l.setUint16(26, n.length, true);
+    const e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(8, 0x0800, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, n.length, true); e.setUint32(42, offset, true);
+    parts.push(l, n, d); central.push(e, n); offset += 30 + n.length + d.length;
+  }
+  const size = central.reduce((a, x) => a + x.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end], { type: "application/zip" });
 }
 let downloads = null;
 (async () => {
   try { downloads = await window.claude?.use("downloads"); } catch { downloads = null; }
-  if (downloads) $("export").hidden = false;
-  else $("dl-note").textContent = "Downloads are not available in this view. Copy the SVG from the code box instead.";
 })();
-$("export").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button.dl");
-  if (!btn || !downloads) return;
-  const fmt = btn.dataset.fmt;
+async function save(filename, data, type) {
+  if (downloads) return downloads.save({ filename, data });
+  // Outside the Claude app a normal browser download works.
+  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+$("download").addEventListener("click", async () => {
   const note = $("dl-note");
-  const v = ICONS[state.name][state.corner][state.tone];
-  const base = `wd-${state.name}-${state.corner}-${state.tone}`;
+  const names = targets();
+  const fileOf = (n) => [`wd-${n}-${state.corner}-${state.tone}.svg`, svgString(ICONS[n][state.corner][state.tone], 24) + "\n"];
   try {
-    let data, filename;
-    if (fmt === "svg") {
-      data = svgString(v, 24) + "\n";
-      filename = `${base}.svg`;
-    } else {
-      const svg = svgString(v, state.px).replace(/currentColor/g, exportColor());
-      data = await rasterise(svg, state.px, fmt === "png" ? "image/png" : "image/webp");
-      filename = `${base}-${state.px}.${fmt}`;
-    }
-    await downloads.save({ filename, data });
+    let filename;
+    if (names.length === 1) { const [f, d] = fileOf(names[0]); filename = f; await save(f, d, "image/svg+xml"); }
+    else { filename = `windesign-icons-${names.length}.zip`; await save(filename, zip(names.map(fileOf))); }
     note.textContent = `Saved ${filename}.`;
   } catch (err) {
     const code = err && err.code;
     note.textContent =
       code === "declined" ? "Download cancelled."
       : code === "rate_limited" ? "One download at a time. Try again in a moment."
-      : err && err.message === "format" ? "This browser cannot make WebP. Use PNG instead."
-      : code === "host_unavailable" ? "This app cannot save files. Open the page in a browser to download."
-      : "The download did not go through. Copy the SVG from the code box instead.";
+      : "The download did not go through. Use Copy SVG instead.";
   }
 });
 $("q").addEventListener("input", (e) => { state.q = e.target.value; draw(); });
