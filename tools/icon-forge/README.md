@@ -42,3 +42,11 @@ not marked `kind: "line"`.
 
 All glyphs are our own drawings. Other libraries are references for which
 icons a set needs, never a source of paths.
+
+## Where the icons live
+
+- `glyphs/*.mjs` (one file each) and `glyphs/pack.mjs` to `pack6.mjs`: hand-drawn base icons, one line per icon.
+- `glyphs/charts.mjs`: one icon for every chart card in `packages/react/src/charts`, named after the chart folder.
+- `glyphs/families.mjs`, `glyphs/families2.mjs`: icons composed from bases (badge, slash, container, label, scan, convert).
+- `glyphs/kit.mjs`: short names and helpers shared by the pack files.
+- `coverage.mjs` checks a reference name list against the build. Brand and trademark logos are never drawn.

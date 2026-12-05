@@ -93,3 +93,87 @@ export function contained(shape, base, name = `${base.name}-${shape}`, k = 0.56)
   const inner = scaled(base.shapes, k).map((s) => ({ ...s, fill: s.dot ? s.fill : false, tone: "secondary", solid: "cut", solidWidth: undefined }));
   return { name, tags: [...base.tags, shape, base.name], made: `contained("${shape}", ${base.name})`, shapes: [box, ...inner] };
 }
+
+// ---- turning, flipping, renaming --------------------------------------------
+function moved(shapes, fn, paperFn) {
+  return shapes.map((s) => {
+    if (s.d) { const p = new paper.CompoundPath(s.d); paperFn(p); return { ...s, d: p.pathData }; }
+    if (s.circle) { const [x, y] = fn(s.circle); return { ...s, circle: [x, y, s.circle[2]] }; }
+    return { ...s, pts: s.pts.map((p) => [...fn(p), p[2] || 0, p[3]]) };
+  });
+}
+const C0 = new paper.Point(12, 12);
+/** Shapes turned clockwise by deg around the centre of the grid. */
+export function rotated(shapes, deg) {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return moved(shapes, (p) => [12 + (p[0] - 12) * c - (p[1] - 12) * s, 12 + (p[0] - 12) * s + (p[1] - 12) * c], (p) => p.rotate(deg, C0));
+}
+/** Shapes flipped left to right. Point order is reversed so corners keep their rounding. */
+export const mirrored = (shapes) => moved(shapes, (p) => [24 - p[0], p[1]], (p) => p.scale(-1, 1, C0));
+export const flipped = (shapes) => moved(shapes, (p) => [p[0], 24 - p[1]], (p) => p.scale(1, -1, C0));
+/** The same icon with shapes changed by fn, under a new name. */
+export const derived = (base, name, fn, tags = []) => ({ ...base, name, tags: [...base.tags, ...tags, base.name], made: `${fn.name || "same"}(${base.name})`, shapes: fn(base.shapes) });
+export const same = (s) => s;
+
+// ---- a small one-line alphabet for labels (PDF, 4K, H1) ---------------------
+const FONT = {
+  A: [[[0, 6], [2, 0], [4, 6]], [[0.8, 4], [3.2, 4]]],
+  B: [[[0, 3], [2.6, 3, 1.4], [2.6, 0, 1.4], [0, 0], [0, 6], [2.9, 6, 1.5], [2.9, 3, 1.5], [0, 3]]],
+  C: [[[4, 0], [0, 0, 1.8], [0, 6, 1.8], [4, 6]]],
+  D: [[[0, 0], [4, 0, 2.6], [4, 6, 2.6], [0, 6], [0, 0]]],
+  F: [[[4, 0], [0, 0], [0, 6]], [[0, 3], [3, 3]]],
+  G: [[[4, 0], [0, 0, 1.8], [0, 6, 1.8], [4, 6, 1], [4, 3.2], [2.2, 3.2]]],
+  H: [[[0, 0], [0, 6]], [[4, 0], [4, 6]], [[0, 3], [4, 3]]],
+  I: [[[2, 0], [2, 6]]],
+  J: [[[4, 0], [4, 6, 1.8], [0, 6, 1.8], [0, 4.2]]],
+  K: [[[0, 0], [0, 6]], [[4, 0], [0, 3.4]], [[1.5, 2.4], [4, 6]]],
+  L: [[[0, 0], [0, 6], [4, 6]]],
+  M: [[[0, 6], [0, 0], [2, 3.2], [4, 0], [4, 6]]],
+  N: [[[0, 6], [0, 0], [4, 6], [4, 0]]],
+  P: [[[0, 6], [0, 0], [4, 0, 1.7], [4, 3.4, 1.7], [0, 3.4]]],
+  Q: [[[0, 0, 1.9], [4, 0, 1.9], [4, 6, 1.9], [0, 6, 1.9], [0, 0, 1.9]], [[2.6, 4.4], [4.2, 6.3]]],
+  R: [[[0, 6], [0, 0], [4, 0, 1.7], [4, 3.4, 1.7], [0, 3.4]], [[2, 3.4], [4, 6]]],
+  S: [[[4, 0], [0, 0, 1.6], [0, 3, 1.6], [4, 3, 1.6], [4, 6, 1.6], [0, 6]]],
+  T: [[[0, 0], [4, 0]], [[2, 0], [2, 6]]],
+  V: [[[0, 0], [2, 6], [4, 0]]],
+  X: [[[0, 0], [4, 6]], [[4, 0], [0, 6]]],
+  Z: [[[0, 0], [4, 0], [0, 6], [4, 6]]],
+  0: [[[2, 0], [4, 0, 1.9], [4, 6, 1.9], [0, 6, 1.9], [0, 0, 1.9], [2, 0]]],
+  1: [[[0.8, 1.4], [2.4, 0], [2.4, 6]]],
+  2: [[[0, 0], [4, 0, 1.6], [4, 2.8, 1.6], [0, 6], [4, 6]]],
+  3: [[[0, 0], [4, 0, 1.5], [4, 3, 1.5], [1.5, 3]], [[1.5, 3], [4, 3, 1.5], [4, 6, 1.5], [0, 6]]],
+  4: [[[3, 6], [3, 0], [0, 4.2], [4, 4.2]]],
+  5: [[[4, 0], [0, 0], [0, 2.6], [4, 2.6, 1.7], [4, 6, 1.7], [0, 6]]],
+  6: [[[4, 0], [0, 0, 1.8], [0, 6, 1.7], [4, 6, 1.7], [4, 3, 1.7], [0, 3]]],
+};
+/** Text as line shapes, centred on (cx, cy), with capital height h. */
+export function label(text, cx, cy, h, opts = {}) {
+  const k = h / 6, w = 4 * k, gap = Math.max(1.6, h * 0.3);
+  const total = text.length * w + (text.length - 1) * gap;
+  const out = [];
+  [...text].forEach((ch, i) => {
+    const x0 = cx - total / 2 + i * (w + gap), y0 = cy - h / 2;
+    for (const stroke of FONT[ch]) out.push(path(stroke.map(([x, y, r]) => [x0 + x * k, y0 + y * k, (r || 0) * k, true]), opts));
+  });
+  return out;
+}
+
+/** A small copy of another icon as the corner badge. */
+export function badgeWith(base, other, name = `${base.name}-${other.name}`, k = 0.4) {
+  const mark = scaled(other.shapes.filter((s) => !s.only), k, [12, 12], BADGE).map((s) => ({ ...s, over: true, tone: undefined, solid: undefined, solidWidth: undefined, not: undefined }));
+  return { name, kind: base.kind, tags: [...base.tags, other.name, base.name], made: `badgeWith(${base.name}, ${other.name})`, shapes: [...base.shapes, ...mark], clear: [{ circle: [BADGE[0], BADGE[1], 6] }] };
+}
+/** A band cleared across an icon with a label in it, e.g. the PDF on a file. */
+export function labelled(base, text, name, y = 16.5, h = 4.4) {
+  return { name, kind: base.kind, tags: [...base.tags, text.toLowerCase(), "format", base.name], made: `labelled(${base.name}, "${text}")`, shapes: [...base.shapes, ...label(text, 12, y, h, { over: true, solidWidth: 1.5 })], clear: [{ band: [[0.5, y], [23.5, y], h / 2 + 1.5] }] };
+}
+Object.assign(MARKS, {
+  play: [path([[bx - 2, by - 3, 0.5], [bx + 3.25, by, 0.5], [bx - 2, by + 3, 0.5]], { closed: true, fill: true })],
+  pause: [line([bx - 1.6, by - 2.75], [bx - 1.6, by + 2.75]), line([bx + 1.6, by - 2.75], [bx + 1.6, by + 2.75])],
+  user: [circle(bx, by - 1.75, 1.6), raw(`M${bx - 3} ${by + 3.5}A3 3 0 0 1 ${bx + 3} ${by + 3.5}`)],
+  dot: [circle(bx, by, 2.25, { fill: true })],
+  snooze: [path([[bx - 2.5, by - 2.75], [bx + 2.5, by - 2.75], [bx - 2.5, by + 2.75], [bx + 2.5, by + 2.75]])],
+  clock: [circle(bx, by, 3.5), path([[bx, by - 1.75], [bx, by, 0.2], [bx + 1.5, by + 0.9]])],
+  chart: [line([bx - 2.75, by + 3], [bx - 2.75, by]), line([bx, by + 3], [bx, by - 3]), line([bx + 2.75, by + 3], [bx + 2.75, by - 1])],
+  slash: [line([bx - 2.75, by + 2.75], [bx + 2.75, by - 2.75])],
+});

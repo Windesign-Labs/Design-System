@@ -1,0 +1,305 @@
+// Fourth batch of base icons: files, food, general, media, medical, money,
+// navigation, security, sports, time, users, weather.
+import { C, D, L, P, W, R, S, SC, SCF, F, FS, CF, CFS, ring, sq, card, arc, poly, star, maker, label, rotated, mirrored, flipped, scaled } from "./kit.mjs";
+import pack from "./pack.mjs";
+import * as one from "./index.mjs";
+const old = Object.fromEntries([...Object.values(one), ...pack].map((x) => [x.name, x]));
+const { out, g, ln } = maker();
+const r2 = (n) => Math.round(n * 100) / 100;
+const at = (cx, cy, r, a) => [r2(cx + r * Math.cos((a * Math.PI) / 180)), r2(cy + r * Math.sin((a * Math.PI) / 180))];
+const sector = (cx, cy, r, a0, a1, o) => W(`M${cx} ${cy}L${at(cx, cy, r, a0).join(" ")}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${at(cx, cy, r, a1).join(" ")}Z`, o);
+const fileBody = () => old.file.shapes[0];
+
+// Files
+g("folder-open", ["directory", "files", "browse"], [P([[2.75, 17], [2.75, 4.25, 3], [9.25, 4.25, 1.5], [11.75, 7.25, 1.5], [19, 7.25, 3], [19, 10.5]], S), P([[5.5, 10.5, 1.5], [21.25, 10.5, 1.5], [18.75, 19.75, 2.5], [2.75, 19.75, 2]], CF)]);
+g("invoice", ["bill", "receipt", "payment"], [old.receipt.shapes[0], L([12, 6.5], [12, 13.5], SC), W("M14 8.25C13.5 7.6 12.8 7.5 12 7.5C10.9 7.5 10 8.1 10 9C10 11 14 9.5 14 11.5C14 12.4 13.1 12.75 12 12.75C11.1 12.75 10.4 12.5 10 12", SC), L([9, 16.25], [15, 16.25], SC)]);
+ln("paperclip-vertical", ["attach", "attachment"], [scaled(rotated(old.paperclip.shapes, -45), 0.85)]);
+g("file-medical", ["health", "record", "report"], [old.file.shapes, L([12, 11.5], [12, 17], SC), L([9.25, 14.25], [14.75, 14.25], SC)]);
+g("images", ["photos", "gallery", "pictures"], [R(2.75, 6.5, 15, 14.75, 3.5, F), C(7.5, 11.5, 1.25, SCF), P([[3.5, 18], [8, 14, 1], [11, 16.5, 1], [13.5, 14.5, 1], [17, 17.5]], SC), P([[7.5, 2.75], [21.25, 2.75, 3.5], [21.25, 16.5]], S)]);
+g("contract", ["agreement", "sign", "smart contract"], [old.file.shapes, W("M8.5 16.5C9.5 14 10.5 14 11 15.5C11.5 17 12.5 17 13 15.5C13.5 14.5 14.5 15 15.5 16", SC), L([8.5, 11.5], [12, 11.5], SC)]);
+
+// Food
+g("beer", ["drink", "mug", "pub"], [P([[5, 5], [16, 5], [15, 21, 2.5], [6, 21, 2.5]], CF), L([4, 5], [17, 5]), W("M15.8 9H18A2.5 2.5 0 0 1 20.5 11.5V14A2.5 2.5 0 0 1 18 16.5H15.4", S), L([8.75, 9.5], [8.75, 16.5], SC), L([12.25, 9.5], [12.25, 16.5], SC)]);
+const bottle = [P([[10, 2.75, 0.75], [14, 2.75, 0.75], [14, 7, 0.5], [16.5, 11, 2], [16.5, 21.25, 2.5], [7.5, 21.25, 2.5], [7.5, 11, 2], [10, 7, 0.5]], CF), L([7.5, 14.5], [16.5, 14.5], SC)];
+g("bottle", ["milk", "drink", "water"], [bottle]);
+g("bottle-glass", ["milk", "drink", "glass"], [scaled(bottle, 1, [12, 12], [8, 12]), P([[14.5, 12.5, 0.5], [21, 12.5, 0.5], [20.25, 21.25, 1.5], [15.25, 21.25, 1.5]], CFS)]);
+g("burger", ["food", "fast food", "hamburger"], [W("M3.5 10A8.5 6.5 0 0 1 20.5 10Z", F), L([2.75, 13.5], [21.25, 13.5], S), R(4, 17, 16, 4, 2, F)]);
+g("cake", ["birthday", "celebrate", "dessert"], [R(3.5, 11.5, 17, 9.5, 3, F), W("M3.5 15.5C5.5 17.5 7.5 17.5 9.2 15.5C10.5 17.5 13.5 17.5 14.8 15.5C16.5 17.5 18.5 17.5 20.5 15.5", SC), L([12, 6.5], [12, 11.5]), L([12, 3], [12, 3.75], S)]);
+g("carton", ["milk", "juice", "pack"], [P([[7, 7.5], [17, 7.5], [17, 21.25, 2.5], [7, 21.25, 2.5]], CF), P([[7, 7.5], [9.5, 2.75, 0.5], [14.5, 2.75, 0.5], [17, 7.5]]), L([7, 13], [17, 13], SC)]);
+g("chef-hat", ["cook", "kitchen", "restaurant"], [W("M7 14.5A4.5 4.5 0 0 1 6.5 5.7A5.75 5.75 0 0 1 17.5 5.7A4.5 4.5 0 0 1 17 14.5V20.75H7Z", F), L([7, 17], [17, 17], SC)]);
+g("chocolate", ["candy", "sweet", "bar"], [R(5, 2.75, 14, 18.5, 2.5, F), L([12, 2.75], [12, 14], SC), L([5, 8.5], [19, 8.5], SC), L([5, 14], [19, 14], SC)]);
+g("coffee-to-go", ["cup", "takeaway", "drink"], [P([[6, 7.5], [18, 7.5], [16.5, 21.25, 2.5], [7.5, 21.25, 2.5]], CF), R(4.5, 4, 15, 3.5, 1.25, F), L([6.6, 12.5], [17.4, 12.5], SC), L([7.1, 16.5], [16.9, 16.5], SC)]);
+g("cookie", ["biscuit", "snack", "privacy"], [ring(), D(9, 9, SC), D(14.5, 8, SC), D(15.5, 14, SC), D(10, 15, SC), D(12.25, 11.75, SC)]);
+const egg = () => W("M12 2.75C8.5 2.75 5 8.5 5 13.5A7 7 0 0 0 19 13.5C19 8.5 15.5 2.75 12 2.75Z", F);
+g("egg", ["food", "breakfast"], [egg()]);
+g("egg-boiled", ["food", "breakfast", "yolk"], [egg(), C(12, 14, 3, SC)]);
+g("egg-cracked", ["food", "broken", "hatch"], [egg(), P([[5.5, 11.5], [8.5, 13.5, 0.2], [11, 11, 0.2], [13.5, 13.5, 0.2], [16, 11, 0.2], [18.5, 12.5]], SC)]);
+g("fish", ["seafood", "animal", "food"], [W("M3 12C5 8 8.5 6.5 11.5 6.5C14.5 6.5 17 9 17.5 12C17 15 14.5 17.5 11.5 17.5C8.5 17.5 5 16 3 12Z", F), P([[17.5, 12, 0.3], [21.25, 7.5, 0.5], [21.25, 16.5, 0.5]], { closed: true, ...S }), D(7.5, 11, SC)]);
+g("menu-book", ["restaurant", "food", "menu"], [R(4.5, 2.75, 15, 18.5, 3, F), L([10, 7], [10, 13], SC), L([14, 7], [14, 13], SC), L([9, 16.5], [15, 16.5], SC)]);
+ln("fork-knife", ["restaurant", "eat", "cutlery"], [L([7, 3], [7, 21]), P([[4.5, 3], [4.5, 8, 2.5], [9.5, 8, 2.5], [9.5, 3]]), W("M16.5 21V3C19 5 19.5 9 19.5 13H16.5", S)]);
+g("martini", ["cocktail", "drink", "bar"], [P([[3.5, 4, 1], [20.5, 4, 1], [12, 13, 1]], CF), L([12, 13], [12, 20.5]), L([8, 20.75], [16, 20.75], S)]);
+g("pizza", ["food", "slice", "fast food"], [W("M3.75 6.5C9 3.25 15 3.25 20.25 6.5L12 21.25Z", F), D(10, 9, SC), D(14, 10.5, SC), D(11.5, 14, SC)]);
+g("popcorn", ["cinema", "snack", "movie"], [P([[5.5, 10], [18.5, 10], [16.5, 21.25, 2], [7.5, 21.25, 2]], CF), W("M5.5 10A3 3 0 0 1 8.5 5.5A3.5 3.5 0 0 1 15.5 5.5A3 3 0 0 1 18.5 10", S), L([10, 10], [10.5, 21.25], SC), L([14, 10], [13.5, 21.25], SC)]);
+g("pumpkin", ["halloween", "vegetable", "autumn"], [W("M12 6.5C6.5 6.5 3 9.5 3 13.5C3 17.5 6.5 20.5 12 20.5C17.5 20.5 21 17.5 21 13.5C21 9.5 17.5 6.5 12 6.5Z", F), W("M12 6.5C9.5 9 9.5 18 12 20.5C14.5 18 14.5 9 12 6.5", SC), W("M12 6.5C12 4.5 13 3.25 14.5 3", S)]);
+const wine = () => [W("M7 3.25H17C17 3.25 17.75 6 17.75 8.5A5.75 5.75 0 0 1 6.25 8.5C6.25 6 7 3.25 7 3.25Z", F), L([12, 14.25], [12, 20.5]), L([8, 20.75], [16, 20.75], S)];
+g("wine-glass", ["drink", "bar", "empty"], [wine()]);
+g("wine-glass-filled", ["drink", "bar", "wine"], [wine(), L([6.5, 8.5], [17.5, 8.5], SC)]);
+g("wine-glass-broken", ["drink", "fragile", "cracked"], [wine(), P([[12, 3.25], [10.5, 6.5, 0.2], [13, 8.5, 0.2], [11.5, 11]], SC)]);
+
+// Faces
+const eyes = () => [D(9, 10, SC), D(15, 10, SC)];
+const smile = () => W("M8.25 14.25C10.2 16.9 13.8 16.9 15.75 14.25", SC), frown = () => W("M8.25 16.25C10.2 13.6 13.8 13.6 15.75 16.25", SC);
+const brows = () => [L([7.5, 7.5], [10, 8.75], SC), L([16.5, 7.5], [14, 8.75], SC)];
+const face = (name, tags, parts) => g(name, [...tags, "emoji", "mood"], [ring(), parts]);
+face("face-angry", ["mad", "upset"], [brows(), D(9, 11, SC), D(15, 11, SC), frown()]);
+face("face-evil", ["devil", "mischief"], [brows(), D(9, 11, SC), D(15, 11, SC), smile()]);
+face("face-no-eyes", ["blank"], [smile()]);
+face("face-no-mouth", ["silent", "speechless"], [eyes()]);
+face("face-old", ["glasses", "senior"], [C(8.5, 10.5, 2, SC), C(15.5, 10.5, 2, SC), L([10.5, 10.5], [13.5, 10.5], SC), L([9.5, 16], [14.5, 16], SC)]);
+face("face-disappointed", ["sad", "let down"], [W("M7.75 9.75C8.5 10.65 9.5 10.65 10.25 9.75", SC), W("M13.75 9.75C14.5 10.65 15.5 10.65 16.25 9.75", SC), frown()]);
+face("face-upside-down", ["silly", "sarcasm"], [flipped([...eyes(), smile()])]);
+face("face-wink", ["flirt", "joke"], [D(9, 10, SC), L([14, 10], [16, 10], SC), smile()]);
+face("face-wink-tongue", ["playful", "joke"], [D(9, 10, SC), L([14, 10], [16, 10], SC), L([8.5, 14.5], [15.5, 14.5], SC), W("M11 14.5V16.5A1.5 1.5 0 0 0 14 16.5V14.5", SC)]);
+
+// General
+const orbit = [W("M2.75 12C2.75 9.8 6.9 8 12 8C17.1 8 21.25 9.8 21.25 12C21.25 14.2 17.1 16 12 16C6.9 16 2.75 14.2 2.75 12Z")];
+ln("atom", ["science", "physics", "react"], [C(12, 12, 1.25), rotated(orbit, 60), rotated(orbit, 120).map((s) => ({ ...s, ...S })), orbit.map((s) => ({ ...s, ...S }))]);
+g("backpack", ["bag", "school", "travel"], [R(4.5, 6, 15, 15.25, 4.5, F), P([[9, 6], [9, 2.75, 1.5], [15, 2.75, 1.5], [15, 6]]), R(8, 13, 8, 4.5, 1.25, SC)]);
+const sack = () => [W("M9 6.5C5.5 9 4 12.5 4 15.5C4 19 6.5 21.25 12 21.25C17.5 21.25 20 19 20 15.5C20 12.5 18.5 9 15 6.5Z", F), P([[9, 6.5], [7.5, 2.75, 0.5], [16.5, 2.75, 0.5], [15, 6.5]])];
+g("sack", ["bag", "pouch", "loot"], [sack()]);
+g("money-bag", ["dollar", "wealth", "funds"], [sack(), L([12, 10], [12, 18], SC), W("M14 12C13.5 11.3 12.8 11.25 12 11.25C10.9 11.25 10 11.8 10 12.7C10 14.7 14 13.3 14 15.3C14 16.2 13.1 16.75 12 16.75C11.1 16.75 10.4 16.5 10 16", SC)]);
+ln("scales", ["law", "justice", "balance"], [L([12, 3], [12, 20.5]), L([5, 6.5], [19, 6.5]), L([7, 20.75], [17, 20.75], S), W("M2.5 13.5L5 6.5L7.5 13.5A2.5 2.5 0 0 1 2.5 13.5Z", S), W("M16.5 13.5L19 6.5L21.5 13.5A2.5 2.5 0 0 1 16.5 13.5Z", S)]);
+g("balloon", ["party", "celebrate", "birthday"], [W("M12 2.75A6.75 6.75 0 0 0 5.25 9.5C5.25 13.5 9 17 12 17C15 17 18.75 13.5 18.75 9.5A6.75 6.75 0 0 0 12 2.75Z", F), W("M12 17C12 18.5 10.5 19 11 20C11.3 20.6 12 21 12.5 21.25", S)]);
+ln("menu-4", ["hamburger", "navigation", "lines"], [[4.5, 9.5, 14.5, 19.5].map((y, i) => L([3.5, y], [20.5, y], i % 2 ? S : {}))]);
+ln("menu-2", ["hamburger", "navigation", "lines"], [L([3.5, 8.5], [20.5, 8.5]), L([3.5, 15.5], [20.5, 15.5], S)]);
+g("campfire", ["fire", "camp", "outdoor"], [W("M12 2.75C12 6 16.5 7.5 16.5 11.5A4.5 4.5 0 0 1 7.5 11.5C7.5 9.5 8.75 8.5 9.5 7C10.5 7.5 12 5.5 12 2.75Z", F), L([4, 17.5], [20, 21.25], S), L([20, 17.5], [4, 21.25], S)]);
+g("candle", ["light", "flame", "wax"], [R(8, 10, 8, 11.25, 2, F), L([12, 7.5], [12, 10]), W("M12 2.75C13.5 4.5 13.75 5.75 12 7.5C10.25 5.75 10.5 4.5 12 2.75Z", S)]);
+g("cards", ["stack", "deck", "play"], [R(7.5, 6, 11, 15.25, 2.5, F), P([[7.5, 17], [4, 16.25, 1.5], [6, 3.25, 2], [15.5, 4.75, 2], [15.3, 6]], S)]);
+g("cat", ["pet", "animal", "kitten"], [W("M4 4L8 7.5C10.5 6.5 13.5 6.5 16 7.5L20 4V13C20 17.5 16.5 20.75 12 20.75C7.5 20.75 4 17.5 4 13Z", F), D(9, 12.5, SC), D(15, 12.5, SC), P([[11, 15.5], [12, 16.5, 0.2], [13, 15.5]], SC)]);
+g("dog", ["pet", "animal", "puppy"], [W("M5 5.5C3.5 7.5 3 11 4.5 13.5L6 11.5V14C6 18 8.5 20.75 12 20.75C15.5 20.75 18 18 18 14V11.5L19.5 13.5C21 11 20.5 7.5 19 5.5C17 3.5 7 3.5 5 5.5Z", F), D(9.5, 11.5, SC), D(14.5, 11.5, SC), L([11, 15.5], [13, 15.5], SC)]);
+g("certificate", ["diploma", "award", "license"], [R(2.5, 4, 19, 13, 3, F), L([6.5, 8.5], [12, 8.5], SC), L([6.5, 12], [10, 12], SC), C(16, 10.5, 2.25, SC), P([[14.5, 17], [14.5, 21.25], [16, 20, 0.3], [17.5, 21.25], [17.5, 17]], S)]);
+ln("check-circle-broken", ["done", "progress", "task"], [arc(12, 12, 9.25, -40, 285), P([[8.5, 11.5], [11.5, 14.5, 0.5], [20.5, 4.5]])]);
+ln("check-double", ["read", "done", "delivered"], [P([[2.75, 12.5], [7, 16.75, 0.5], [15.5, 7.25]]), P([[11.5, 15.25], [13, 16.75, 0.5], [21.25, 7.25]], S)]);
+ln("check-square-broken", ["done", "task", "todo"], [P([[20.5, 12], [20.5, 20.5, 4.5], [3.5, 20.5, 4.5], [3.5, 3.5, 4.5], [14.5, 3.5]], S), P([[8, 11.5], [11.5, 15, 0.5], [20.5, 5]])]);
+ln("circle-dashed", ["backlog", "pending", "draft"], [Array.from({ length: 8 }, (_, i) => arc(12, 12, 9.25, i * 45 + 8, i * 45 + 37))]);
+ln("circle-dotted", ["pending", "placeholder"], [Array.from({ length: 12 }, (_, i) => D(...at(12, 12, 9.25, i * 30)))]);
+g("circle-half", ["contrast", "half", "progress"], [C(12, 12, 9.25), W("M12 2.75A9.25 9.25 0 0 1 12 21.25Z", F)]);
+const quad = (shapes) => [0, 90, 180, 270].flatMap((d) => rotated(shapes, d));
+ln("square-dashed", ["selection", "placeholder", "marquee"], [quad([P([[3.5, 7.5], [3.5, 3.5, 3], [7.5, 3.5]]), L([10.5, 3.5], [13.5, 3.5], S)])]);
+ln("square-dotted", ["selection", "placeholder"], [quad([3.5, 7.75, 12, 16.25].map((x) => D(x, 3.5)))]);
+g("square-slash", ["command", "disabled", "slash"], [sq(), L([7.5, 16.5], [16.5, 7.5], SC)]);
+g("trash-2", ["delete", "remove", "bin"], [P([[5.5, 6.5], [18.5, 6.5], [17.5, 21.25, 3.5], [6.5, 21.25, 3.5]], CF), L([3.5, 6.5], [20.5, 6.5]), L([9.5, 3], [14.5, 3]), L([12, 11], [12, 16.5], SC)]);
+ln("download-bar", ["save", "import", "arrow"], [L([12, 3.5], [12, 15.5]), P([[7, 10.5], [12, 15.5, 0.75], [17, 10.5]]), L([4.5, 20.5], [19.5, 20.5], S)]);
+ln("upload-bar", ["export", "send", "arrow"], [L([12, 20.5], [12, 8.5]), P([[7, 13.5], [12, 8.5, 0.75], [17, 13.5]]), L([4.5, 3.5], [19.5, 3.5], S)]);
+g("easel", ["canvas", "art", "board"], [R(3.5, 3.5, 17, 11.5, 2.5, F), L([8.5, 15], [6, 21.25], S), L([15.5, 15], [18, 21.25], S), L([12, 15], [12, 18.5], S)]);
+ln("filter-lines", ["sort", "refine", "funnel"], [L([3.5, 6.5], [20.5, 6.5]), L([6.5, 12], [17.5, 12]), L([9.5, 17.5], [14.5, 17.5], S)]);
+ln("sliders-vertical", ["filter", "settings", "adjust"], [rotated(old.sliders.shapes, 90)]);
+g("fireplace", ["fire", "home", "warm"], [R(2.75, 3, 18.5, 3.5, 1, F), P([[4.5, 6.5, 0.5], [19.5, 6.5, 0.5], [19.5, 21.25, 0.5], [4.5, 21.25, 0.5]], CF), P([[8.5, 21.25], [8.5, 12, 3.5, true], [15.5, 12, 3.5, true], [15.5, 21.25]], SC)]);
+g("ghost", ["spooky", "halloween", "empty"], [P([[4.5, 21, 0.5], [4.5, 3, 7.5, true], [19.5, 3, 7.5, true], [19.5, 21, 0.5], [17, 18.5, 0.75], [14.5, 21, 0.75], [12, 18.5, 0.75], [9.5, 21, 0.75], [7, 18.5, 0.75]], CF), D(9.5, 10, SC), D(14.5, 10, SC)]);
+g("grid-3x3", ["table", "cells", "layout"], [sq(), L([9, 3], [9, 21], SC), L([15, 3], [15, 21], SC), L([3, 9], [21, 9], SC), L([3, 15], [21, 15], SC)]);
+g("grid-dots", ["apps", "launcher", "menu"], [[5, 12, 19].flatMap((y) => [5, 12, 19].map((x) => C(x, y, 1.5, (x + y) % 14 ? F : FS)))]);
+g("dashboard", ["layout", "widgets", "panels"], [R(3, 3, 7.5, 18, 2.5, F), R(13.5, 3, 7.5, 7.5, 2.5, FS), R(13.5, 13.5, 7.5, 7.5, 2.5, F)]);
+g("dashboard-2", ["layout", "widgets", "panels"], [R(3, 3, 18, 7.5, 2.5, F), R(3, 13.5, 7.5, 7.5, 2.5, FS), R(13.5, 13.5, 7.5, 7.5, 2.5, F)]);
+g("bento", ["layout", "grid", "tiles"], [R(3, 3, 10.5, 7.5, 2.5, F), R(16.5, 3, 4.5, 7.5, 2, FS), R(3, 13.5, 4.5, 7.5, 2, FS), R(10.5, 13.5, 10.5, 7.5, 2.5, F)]);
+g("grid-circle", ["layout", "widgets", "apps"], [R(3, 3, 7.5, 7.5, 2.5, F), R(13.5, 3, 7.5, 7.5, 2.5, FS), R(3, 13.5, 7.5, 7.5, 2.5, FS), C(17.25, 17.25, 3.75, F)]);
+g("hammer", ["tool", "build", "fix"], [R(8, 3.5, 12.5, 5.5, 1.5, F), P([[10.5, 9, 0.3], [13.5, 9, 0.3], [13.5, 20.5, 1.5], [10.5, 20.5, 1.5]], CFS), W("M8 4.5C6 4.5 4.5 5.5 3.5 7.5", S)]);
+g("hand", ["stop", "raise", "high five"], [W("M7.5 12V6A1.5 1.5 0 0 1 10.5 6V4.5A1.5 1.5 0 0 1 13.5 4.5V6A1.5 1.5 0 0 1 16.5 6V8A1.5 1.5 0 0 1 19.5 8V14.5C19.5 18.5 16.5 21.25 13 21.25C10.5 21.25 8.5 20 7 17.5L4.3 13A1.5 1.5 0 0 1 7 11.6Z", F), L([10.5, 6], [10.5, 11], SC), L([13.5, 6], [13.5, 11], SC), L([16.5, 8], [16.5, 11], SC)]);
+const pointer = [W("M9.5 11.5V4.5A1.75 1.75 0 0 1 13 4.5V10L17.6 10.9C18.9 11.2 19.75 12.3 19.75 13.6V15.5C19.75 18.7 17.2 21.25 14 21.25H12.5C10.5 21.25 8.9 20.3 7.9 18.6L5.2 14.2A1.6 1.6 0 0 1 7.9 12.5L9.5 14.5Z", F)];
+g("hand-pointer", ["click", "cursor", "touch"], [pointer]);
+g("hand-tap", ["touch", "press", "gesture"], [scaled(pointer, 0.85, [12, 12], [12, 13.75]), arc(11.4, 7.75, 4.9, 200, 340, S)]);
+const small = () => scaled(pointer, 0.78, [12, 12], [12, 14.5]);
+const aL = [L([3, 5], [8, 5], S), P([[5.5, 2.75], [3, 5, 0.3], [5.5, 7.25]], S)];
+g("swipe", ["gesture", "drag", "touch"], [small(), aL, mirrored(aL)]);
+g("swipe-left", ["gesture", "drag", "touch"], [small(), L([3, 5], [15, 5], S), aL[1]]);
+g("swipe-right", ["gesture", "drag", "touch"], [small(), mirrored([L([3, 5], [15, 5], S), aL[1]])]);
+g("heart-broken", ["breakup", "dislike", "sad"], [old.heart.shapes, P([[12, 6.1], [10.5, 9.5, 0.2], [13.5, 11.5, 0.2], [11.5, 15]], SC)]);
+const bowl = () => W("M3.5 15.5C5.5 19 8.5 20.75 12 20.75C15.5 20.75 18.5 19 20.5 15.5", S);
+g("heart-hand", ["support", "care", "charity"], [scaled(old.heart.shapes, 0.55, [12, 12.4], [12, 8.5]), bowl()]);
+g("donation", ["money", "charity", "give"], [C(12, 8, 5, F), L([12, 6], [12, 10], SC), bowl()]);
+const branch = [W("M8 20.5C4.5 17.5 3 13.5 4 8.5C4.3 6.5 5 5 6 3.5"), L([4, 12], [6.75, 11], S), L([4.75, 16], [7.5, 14.5], S), L([4.6, 8], [7, 7.75], S)];
+ln("laurel", ["award", "winner", "honour"], [branch, mirrored(branch)]);
+g("flask-round", ["lab", "science", "chemistry"], [W("M9.5 3.25V8.6A7 7 0 1 0 14.5 8.6V3.25Z", F), L([8, 3.25], [16, 3.25]), L([5.5, 15], [18.5, 15], SC)]);
+const stack = [R(3, 3, 18, 10.5, 2.5, F), R(3, 16.5, 18, 4.5, 1.75, FS)];
+for (const [n, d] of [["down", 0], ["left", 90], ["up", 180], ["right", 270]]) g(`layout-stack-${n}`, ["layout", "panel", "split"], [rotated(stack, d)]);
+const cols2 = [R(3, 3, 7.5, 18, 2.5, F), R(13.5, 3, 7.5, 18, 2.5, FS)];
+g("columns", ["layout", "split", "two"], [cols2]);
+g("rows", ["layout", "split", "two"], [rotated(cols2, 90)]);
+g("library", ["books", "shelf", "collection"], [R(3, 3.5, 4, 17, 1.25, F), R(9, 6, 4, 14.5, 1.25, FS), P([[15, 7.5, 1], [18.5, 6.5, 1], [21.5, 19.5, 1], [18, 20.5, 1]], CF)]);
+ln("checklist", ["todo", "tasks", "checkbox"], [R(3, 3.5, 5.5, 5.5, 1.5), L([12, 6.25], [20.5, 6.25]), P([[3, 16.5], [5, 18.5, 0.4], [8.5, 14.5]]), L([12, 17], [20.5, 17], S)]);
+ln("list-checks", ["todo", "tasks", "done"], [P([[3, 6], [5, 8, 0.4], [8.5, 4]]), L([12, 6.25], [20.5, 6.25]), P([[3, 17], [5, 19, 0.4], [8.5, 15]], S), L([12, 17.25], [20.5, 17.25], S)]);
+ln("sort-descending", ["order", "sort", "list"], [L([3.5, 6], [13, 6]), L([3.5, 12], [10, 12]), L([3.5, 18], [7, 18], S), L([17.5, 5], [17.5, 19]), P([[14.5, 16], [17.5, 19, 0.5], [20.5, 16]])]);
+ln("list-long", ["items", "rows", "dense"], [[4.5, 9.5, 14.5, 19.5].map((y) => [D(4, y, S), L([8, y], [20.5, y])])]);
+ln("list-short", ["items", "rows", "compact"], [[8.5, 15.5].map((y) => [D(4, y, S), L([8, y], [20.5, y])])]);
+ln("list-ordered", ["numbered", "steps", "list"], [label("1", 4.5, 6, 4.5, S), label("2", 4.5, 17.5, 4.5, S), L([9.5, 6], [20.5, 6]), L([9.5, 12], [20.5, 12]), L([9.5, 18], [20.5, 18])]);
+ln("sort-alpha", ["alphabetical", "order", "a to z"], [label("A", 6.5, 7, 6), label("Z", 6.5, 17, 6, S), L([16.5, 4.5], [16.5, 19.5]), P([[13.5, 16.5], [16.5, 19.5, 0.5], [19.5, 16.5]])]);
+ln("text-wrap", ["wrap", "line break", "paragraph"], [L([3.5, 5.5], [20.5, 5.5]), P([[3.5, 12], [17.5, 12, 3.25], [17.5, 18.5, 3.25], [12.5, 18.5]]), P([[14.5, 16], [12, 18.5, 0.3], [14.5, 21]]), L([3.5, 18.5], [8, 18.5], S)]);
+ln("log-in-left", ["sign in", "enter"], [mirrored(old["log-in"].shapes)]);
+ln("log-out-left", ["sign out", "exit"], [mirrored(old["log-out"].shapes)]);
+g("microscope", ["lab", "science", "research"], [P([[9.5, 3.5, 1], [13, 3.5, 1], [13, 11.5, 1], [9.5, 11.5, 1]], CF), W("M13 7.5A6.5 6.5 0 0 1 15 17.5H8", S), L([11.25, 11.5], [11.25, 14.25]), L([7.5, 14.25], [14, 14.25]), L([5, 21], [19, 21])]);
+g("party-popper", ["celebrate", "confetti", "congrats"], [P([[3.5, 20.5, 1], [8.5, 8, 1], [16, 15.5, 1]], CF), L([13, 3], [13, 5.5], S), D(18, 5.5, S), L([18.5, 10.5], [21, 10], S), W("M14.5 9.5C15 7.5 16.5 7 18 7.5", S), D(20, 15.5, S)]);
+g("paw", ["pet", "animal", "footprint"], [W("M12 12C9 12 6.5 15 6.5 17.5C6.5 19.5 8 20.75 9.75 20.25C11.25 19.8 12.75 19.8 14.25 20.25C16 20.75 17.5 19.5 17.5 17.5C17.5 15 15 12 12 12Z", F), C(5.25, 10.5, 1.75, FS), C(9.25, 6, 1.9, FS), C(14.75, 6, 1.9, FS), C(18.75, 10.5, 1.75, FS)]);
+g("pin-slant", ["pinned", "stick"], [scaled(rotated(old.pin.shapes, 45), 0.95)]);
+g("planet", ["space", "saturn", "ring"], [C(12, 12, 6, F), W("M6.5 9.6C3.5 10.6 2 12 2.75 13.5C3.75 15.5 9.5 15 15 12.5C20 10.25 22.5 7.5 21 6.25C20.25 5.6 18.75 5.75 17 6.5", S)]);
+g("status-progress", ["in progress", "status", "task"], [C(12, 12, 9.25), sector(12, 12, 5.5, -90, 90, F)]);
+g("status-review", ["in review", "status", "task"], [C(12, 12, 9.25), sector(12, 12, 5.5, -90, 180, F)]);
+g("queue", ["next", "playlist", "pending"], [R(3, 3.5, 18, 7, 2.5, F), L([3.5, 15], [20.5, 15], S), L([3.5, 19.5], [14, 19.5], S)]);
+g("screwdriver", ["tool", "fix", "repair"], [P([[14, 3.5, 1.5], [20.5, 10, 1.5], [17, 13.5, 1.5], [10.5, 7, 1.5]], CF), L([12.25, 11.75], [3.75, 20.25], S)]);
+g("zoom-out", ["magnify", "smaller", "search"], [old["zoom-in"].shapes.filter((_, i) => i !== 2)]);
+g("settings-2", ["gear", "nut", "preferences"], [P(poly(12, 12, 9.75, 6, 2), CF), C(12, 12, 3, SCF)]);
+g("shapes", ["geometry", "objects", "elements"], [P([[7.5, 3, 1], [12.25, 10.5, 1], [2.75, 10.5, 1]], CF), C(17.25, 7, 3.75, FS), R(8.25, 13.5, 7.5, 7.5, 2, F)]);
+ln("share-2", ["export", "send", "upload"], [L([12, 3.5], [12, 14.5]), P([[7.5, 8], [12, 3.5, 0.75], [16.5, 8]]), P([[8, 11], [4.5, 11, 3], [4.5, 20.5, 3], [19.5, 20.5, 3], [19.5, 11, 3], [16, 11]], S)]);
+const sbar = () => L([9, 3.5], [9, 20.5], SC);
+const sbClose = [card(), sbar(), P([[16, 9.5], [13.5, 12, 0.3], [16, 14.5]], SC)], sbOpen = [card(), sbar(), P([[14, 9.5], [16.5, 12, 0.3], [14, 14.5]], SC)];
+const sbDot = [card(), ...[7, 10.33, 13.67, 17].map((y) => D(9, y, SC))];
+g("sidebar-left-close", ["panel", "collapse", "hide"], [sbClose]);
+g("sidebar-left-open", ["panel", "expand", "show"], [sbOpen]);
+g("sidebar-left-dotted", ["panel", "hidden", "placeholder"], [sbDot]);
+g("sidebar-right-close", ["panel", "collapse", "hide"], [mirrored(sbClose)]);
+g("sidebar-right-open", ["panel", "expand", "show"], [mirrored(sbOpen)]);
+g("sidebar-right-dotted", ["panel", "hidden", "placeholder"], [mirrored(sbDot)]);
+g("sidebar-menu", ["panel", "navigation", "links"], [card(), sbar(), L([5, 8], [6.25, 8], SC), L([5, 11.5], [6.25, 11.5], SC)]);
+g("sidebar-nav", ["layout", "navigation bar", "app shell"], [card(), L([2.5, 9], [21.5, 9], SC), L([9, 9], [9, 20.5], SC)]);
+g("spotlight", ["stage", "focus", "highlight"], [P([[4, 3, 1], [10, 3, 1], [11.5, 8, 1], [5.5, 10, 1]], CF), L([6.5, 10], [3.5, 21], S), L([11, 8.5], [20.5, 21], S), L([3.5, 21.25], [20.5, 21.25], S)]);
+const sp = star(12, 12.75, 9.6, 4.4, 5, 0.6);
+g("star-half", ["rating", "half", "review"], [P(sp, { closed: true }), P([0, 5, 6, 7, 8, 9].map((i) => sp[i]), CF)]);
+g("subtask", ["child", "nested", "task"], [P([[5, 4], [5, 13.25, 3], [11.5, 13.25]], S), R(11.5, 9.5, 9.5, 7.5, 2, F)]);
+g("t-shirt", ["clothes", "apparel", "merch"], [P([[8.5, 3, 1], [15.5, 3, 1], [21.25, 7, 1], [19, 11, 1], [17, 10, 0.5], [17, 21, 2], [7, 21, 2], [7, 10, 0.5], [5, 11, 1], [2.75, 7, 1]], CF), W("M9.5 3.2A2.5 2.5 0 0 0 14.5 3.2", SC)]);
+g("tent", ["camp", "outdoor", "shelter"], [P([[12, 3.5, 1], [21.25, 20.5, 1.5], [2.75, 20.5, 1.5]], CF), P([[9, 20.5], [12, 14, 0.5], [15, 20.5]], SC)]);
+g("ticket-one", ["coupon", "pass", "single"], [old.ticket.shapes, label("1", 8.5, 12, 6, SC)]);
+ln("tools", ["repair", "settings", "maintenance"], [C(6, 6, 2.75), L([8, 8], [20, 20]), L([20.5, 3.5], [10, 14], S), L([7.5, 16.5], [4, 20], S)]);
+ln("translate", ["language", "localize", "i18n"], [label("A", 16.5, 15, 8), L([3, 6], [12, 6]), L([7.5, 3.5], [7.5, 6]), W("M10.5 6C10 9.5 7.5 12.5 3.5 14", S), W("M5 9.5C6 11.5 8 13.5 11 14.5", S)]);
+g("ufo", ["alien", "space", "spaceship"], [W("M2.75 12.5C2.75 10.8 6.9 9.5 12 9.5C17.1 9.5 21.25 10.8 21.25 12.5C21.25 14.2 17.1 15.5 12 15.5C6.9 15.5 2.75 14.2 2.75 12.5Z", F), W("M7.5 9.9V9A4.5 4.5 0 0 1 16.5 9V9.9"), L([8, 18], [6.5, 21], S), L([12, 18.5], [12, 21.25], S), L([16, 18], [17.5, 21], S)]);
+g("badge-check", ["verified", "approved", "trusted"], [P(star(12, 12, 9.75, 8.1, 10, 1.2), CF), P([[8.25, 12.25], [10.75, 14.75, 0.4], [15.75, 9.25]], SC)]);
+ln("not-equal", ["math", "different", "unequal"], [L([5, 9], [19, 9]), L([5, 15], [19, 15]), L([15.5, 4.5], [8.5, 19.5], S)]);
+ln("math", ["calculate", "operators", "arithmetic"], [L([4, 7.5], [10, 7.5]), L([7, 4.5], [7, 10.5]), L([14, 7.5], [20, 7.5], S), L([4.75, 14.25], [9.25, 18.75], S), L([9.25, 14.25], [4.75, 18.75], S), L([14, 15], [20, 15]), L([14, 18.5], [20, 18.5])]);
+
+// Media
+g("airplay", ["cast", "screen", "stream"], [P([[7, 17], [2.75, 17, 3], [2.75, 3.5, 3], [21.25, 3.5, 3], [21.25, 17, 3], [17, 17]], S), P([[12, 13.5, 1], [17, 20.5, 1], [7, 20.5, 1]], CF)]);
+ln("cast", ["screen", "stream", "tv"], [P([[2.75, 8.5], [2.75, 4, 3], [21.25, 4, 3], [21.25, 20, 3], [13.5, 20]], S), W("M2.75 12.5A7.5 7.5 0 0 1 10.25 20"), W("M2.75 16.25A3.75 3.75 0 0 1 6.5 20"), D(3.25, 19.75)]);
+g("animation", ["motion", "keyframes", "move"], [C(15, 12, 6.25, F), arc(11.5, 12, 6.25, 115, 245, S), arc(9, 12, 6.25, 125, 235, S)]);
+g("motion", ["animation", "speed", "move"], [R(9, 6, 12, 12, 3, F), L([2.75, 8.5], [6, 8.5], S), L([4.5, 12], [6, 12], S), L([2.75, 15.5], [6, 15.5], S)]);
+ln("waveform", ["audio", "sound", "voice"], [[2, 5, 3.5, 8, 4.5, 6, 2.5].map((h, i) => L([3.5 + i * 2.83, 12 - h], [3.5 + i * 2.83, 12 + h], i % 2 ? {} : S))]);
+g("carousel", ["slider", "gallery", "slides"], [R(6.5, 4.5, 11, 15, 2.5, F), L([3, 7.5], [3, 16.5], S), L([21, 7.5], [21, 16.5], S)]);
+const tile = () => R(2.5, 5, 19, 14, 3.5, F);
+g("gif", ["animation", "image", "media"], [tile(), label("GIF", 12, 12, 5, SC)]);
+const back10 = [arc(12, 13, 8.25, -125, 215), P([[9.5, 2.75], [6.75, 6, 0.3], [10.5, 7.25]])];
+ln("rewind-10", ["skip back", "seconds", "media"], [back10, label("10", 12, 13.25, 5, S)]);
+ln("forward-10", ["skip ahead", "seconds", "media"], [mirrored(back10), label("10", 12, 13.25, 5, S)]);
+g("speed-1x", ["playback", "rate", "media"], [R(2.5, 6, 19, 12, 4, F), label("1X", 12, 12, 5, SC)]);
+g("mic-2", ["microphone", "karaoke", "sing"], [C(15.5, 8.5, 5, F), L([12, 5], [19, 12], SC), L([11.5, 12.5], [4.5, 19.5], S)]);
+g("image-portrait", ["photo", "portrait", "person"], [R(5, 2.75, 14, 18.5, 3.5, F), C(12, 9.5, 2.5, SC), W("M7.5 18C8.3 15.5 10 14.5 12 14.5C14 14.5 15.7 15.5 16.5 18", SC)]);
+ln("playlist", ["music", "queue", "songs"], [L([3.5, 6], [14, 6]), L([3.5, 11], [14, 11]), L([3.5, 16], [9.5, 16], S), L([18.5, 5], [18.5, 16.5]), C(16.25, 17, 2.25), W("M18.5 5C19.5 6.5 20.5 7 21.25 7.5", S)]);
+g("podcast", ["audio", "broadcast", "show"], [C(12, 10, 2.5, F), arc(12, 10, 6, -200, 20, S), arc(12, 10, 9, -195, 15, S), L([12, 14.5], [12, 21.25])]);
+ln("repeat-one", ["loop", "single", "media"], [old.repeat.shapes, label("1", 12, 12, 5, S)]);
+for (const t of ["4K", "HD", "HQ"]) g(`quality-${t.toLowerCase()}`, ["resolution", "video", "quality"], [tile(), label(t, 12, 12, 5.5, SC)]);
+g("sticker", ["emoji", "label", "peel"], [W("M12 2.75A9.25 9.25 0 0 0 12 21.25L21.25 12A9.25 9.25 0 0 0 12 2.75Z", F), W("M12 21.25C12 16 16 12 21.25 12", SC), D(9, 9.5, SC), D(14, 9.5, SC)]);
+g("stop-square", ["media", "end"], [sq(), R(8.5, 8.5, 7, 7, 1.5, SCF)]);
+
+// Medical
+g("bone", ["skeleton", "dog", "health"], [W("M6.2 13.6A2.75 2.75 0 1 0 4.9 18.1A2.75 2.75 0 1 0 9.4 16.8L16.8 9.4A2.75 2.75 0 1 0 18.1 4.9A2.75 2.75 0 1 0 13.6 6.2Z", F)]);
+g("soap", ["bottle", "sanitizer", "wash"], [R(6.5, 10, 11, 11.25, 3, F), L([11.5, 10], [11.5, 6]), P([[11.5, 6], [11.5, 3.5, 0.5], [16.5, 3.5, 1], [16.5, 5.5]]), L([9.5, 15.5], [14.5, 15.5], SC)]);
+const lobe = [W("M12 5.5A3.25 3.25 0 0 0 6 5.75A3.5 3.5 0 0 0 3.75 11A3.75 3.75 0 0 0 5.5 17A3.5 3.5 0 0 0 12 18.5Z", F)];
+g("brain", ["mind", "think", "intelligence"], [lobe, mirrored(lobe)]);
+g("first-aid", ["medical", "kit", "emergency"], [R(2.5, 6.5, 19, 14, 3.5, F), P([[9, 6.5], [9, 3, 1.5], [15, 3, 1.5], [15, 6.5]]), L([12, 10.5], [12, 16.5], SC), L([9, 13.5], [15, 13.5], SC)]);
+g("head-side", ["profile", "mind", "person"], [W("M12.5 3.25A7.75 7.75 0 0 0 5 14.5V20.75H14V18H16A2 2 0 0 0 18 16V13.5L20 12.5L18 9.5A7.25 7.25 0 0 0 12.5 3.25Z", F)]);
+g("face-mask", ["medical", "covid", "protect"], [P([[4, 8.5, 1.5], [12, 6, 1.5], [20, 8.5, 1.5], [20, 15, 3], [12, 18.5, 2], [4, 15, 3]], CF), L([9, 11], [15, 11], SC), L([9, 14], [15, 14], SC), W("M4 9.5C2.5 9.5 2.5 14 4 14.5", S), W("M20 9.5C21.5 9.5 21.5 14 20 14.5", S)]);
+g("pills", ["medicine", "tablets", "pharmacy"], [scaled(old.pill.shapes, 0.62, [12, 12], [8.5, 9]), C(16.5, 16.5, 4, FS), L([13.75, 16.5], [19.25, 16.5], SC)]);
+const life = Array.from({ length: 6 }, (_, k) => { const a = 60 * k - 90, d = at(0, 0, 1, a), p = at(0, 0, 1, a + 90); return [[12 + 9.25 * d[0] - 2.25 * p[0], 12 + 9.25 * d[1] - 2.25 * p[1], 0.75], [12 + 9.25 * d[0] + 2.25 * p[0], 12 + 9.25 * d[1] + 2.25 * p[1], 0.75], [...at(12, 12, 4.5, a + 30), 0.3]]; }).flat();
+g("star-of-life", ["emergency", "ambulance", "medical"], [P(life, CF)]);
+ln("stethoscope", ["doctor", "health", "checkup"], [W("M5 3.5V8.5A4.5 4.5 0 0 0 14 8.5V3.5"), W("M9.5 13V15.5A5 5 0 0 0 19.5 15.5V13.5", S), C(19.5, 11, 2.25)]);
+g("syringe", ["injection", "vaccine", "needle"], [P([[13, 6, 0.75], [18, 11, 0.75], [11, 18, 0.75], [6, 13, 0.75]], CF), L([15.5, 8.5], [19.5, 4.5]), L([17.5, 2.75], [21.25, 6.5]), L([8.5, 15.5], [3, 21], S), L([11.5, 10.5], [13, 12], SC)]);
+ln("wheelchair", ["accessibility", "disabled", "access"], [C(10, 4.5, 1.75), P([[10, 7.5], [10, 13.5, 0.5], [16, 13.5, 0.5], [18.5, 19], [20.5, 18]]), arc(10, 16, 5, 40, 250, S), L([10, 10.5], [15, 10.5], S)]);
+ln("rx", ["prescription", "pharmacy", "medicine"], [label("R", 9, 10.5, 11), L([11, 13.5], [18.5, 21]), L([18.5, 14.5], [13, 21], S)]);
+
+// Money
+ln("franc", ["currency", "money", "swiss"], [label("F", 12.5, 12, 15), L([4.5, 16], [12, 16], S)]);
+ln("ruble", ["currency", "money", "russia"], [P([[8, 20.5], [8, 3.5], [13.5, 3.5, 4.25, true], [13.5, 12, 4.25, true], [5, 12]]), L([5, 16], [13.5, 16], S)]);
+g("piggy-bank", ["savings", "money", "save"], [W("M4 12.5C4 9 7.5 6.5 12 6.5C13.5 6.5 14.5 6.75 15.5 7.2L18.5 5.5V9C19.5 9.8 20 10.75 20.25 11.5H21.5V15.5H20C19.5 16.5 18.75 17.3 18 17.8V20.5H15V18.75C14 19 13 19 12 19C11 19 10 19 9 18.75V20.5H6V17.5C4.75 16.25 4 14.5 4 12.5Z", F), D(16, 11.5, SC), L([9.5, 9.75], [13, 9.75], SC)]);
+g("safe", ["vault", "locker", "secure"], [sq(), C(11, 12, 3.5, SC), L([17, 10], [17, 14], SC)]);
+
+// Navigation
+g("map-pin-2", ["location", "marker", "place"], [C(12, 8, 5.25, F), L([12, 13.25], [12, 21.25]), D(12, 8, SC)]);
+const ground = () => W("M7.5 16.5C5 17 3.5 17.9 3.5 19C3.5 20.2 7.3 21.25 12 21.25C16.7 21.25 20.5 20.2 20.5 19C20.5 17.9 19 17 16.5 16.5", S);
+g("map-pin-2-area", ["location", "zone", "radius"], [C(12, 7.5, 4.75, F), L([12, 12.25], [12, 18]), ground()]);
+g("map-pin-area", ["location", "zone", "radius"], [scaled(old["map-pin"].shapes, 0.8, [12, 12], [12, 10.25]), ground()]);
+g("map-pin-user", ["location", "person", "nearby"], [old["map-pin"].shapes[0], C(12, 8.25, 1.75, SCF), W("M9 13.5C9.5 12 10.6 11.5 12 11.5C13.4 11.5 14.5 12 15 13.5", SC)]);
+g("treasure-map", ["map", "x marks", "quest"], [old.map.shapes[0], L([10.5, 10], [13.5, 13], SC), L([13.5, 10], [10.5, 13], SC), D(6.5, 13.5, SC), D(17.5, 9.5, SC)]);
+g("navigation-horizontal", ["direction", "gps", "arrow"], [scaled(rotated(old.navigation.shapes, 45), 0.8)]);
+g("parking", ["car park", "sign", "p"], [sq(), P([[9.5, 17], [9.5, 7.5], [13, 7.5, 2.75, true], [13, 13, 2.75, true], [9.5, 13]], SC)]);
+g("traffic-cone", ["construction", "warning", "road"], [P([[10, 3.5, 1], [14, 3.5, 1], [18, 17.5, 0.5], [6, 17.5, 0.5]], CF), L([3.5, 20.5], [20.5, 20.5]), L([8.5, 9], [15.5, 9], SC), L([7.25, 13.5], [16.75, 13.5], SC)]);
+
+// Security
+g("cctv", ["camera", "surveillance", "security"], [R(4.5, 5, 14, 7, 2, F), P([[18.5, 6.5], [21.25, 6.5, 0.5], [21.25, 10.5, 0.5], [18.5, 10.5]], S), D(8, 8.5, SC), P([[9, 12], [9, 17.5, 2], [3.5, 17.5]], S), L([3.5, 14.5], [3.5, 20.5])]);
+ln("face-id-sad", ["scan", "failed", "biometric"], [old.scan.shapes.slice(0, 4), D(9, 9.5), D(15, 9.5), L([12, 9.5], [12, 12.5], S), W("M9 16C10.5 14.5 13.5 14.5 15 16")]);
+ln("fingerprint", ["biometric", "touch id", "identity"], [W("M5 9A8 8 0 0 1 19 9"), W("M7.5 19C6.5 16.5 6.5 14 6.5 12A5.5 5.5 0 0 1 17.5 12C17.5 14.5 17.75 16.5 18.5 18.5", S), W("M10 20.5C9.5 18 9.5 15 9.5 12A2.5 2.5 0 0 1 14.5 12C14.5 15.5 15 18.5 15.75 20.5"), L([12, 12], [12, 16.5], S)]);
+g("incognito", ["private", "spy", "anonymous"], [W("M5.5 10L7.5 4.5H16.5L18.5 10Z", F), L([2.75, 10], [21.25, 10]), C(7.5, 16.5, 3, S), C(16.5, 16.5, 3, S), W("M10.5 16.5C11.5 15.5 12.5 15.5 13.5 16.5", S)]);
+const key2 = [C(7.5, 12, 4.75, F), D(6.75, 12, SC), L([12.25, 12], [21.25, 12]), L([17, 12], [17, 15.5], S), L([20.5, 12], [20.5, 14.5], S)];
+g("key-2", ["password", "access", "unlock"], [key2]);
+g("key-2-right", ["password", "access", "unlock"], [mirrored(key2)]);
+g("key-2-slant", ["password", "access", "unlock"], [scaled(rotated(key2, -45), 0.85)]);
+g("key-2-slant-up", ["password", "access", "unlock"], [scaled(rotated(key2, 135), 0.85)]);
+const keyH = scaled(rotated(old.key.shapes, 45), 0.8);
+ln("key-horizontal", ["password", "access", "secret"], [keyH]);
+ln("key-horizontal-left", ["password", "access", "secret"], [mirrored(keyH)]);
+
+// Sports
+g("basketball", ["ball", "sport", "nba"], [ring(), L([12, 2.75], [12, 21.25], SC), L([2.75, 12], [21.25, 12], SC), W("M5.5 5.5C8.5 8.5 8.5 15.5 5.5 18.5", SC), W("M18.5 5.5C15.5 8.5 15.5 15.5 18.5 18.5", SC)]);
+g("cricket-ball", ["ball", "sport", "cricket"], [ring(), W("M9 3.25C6.5 8.5 6.5 15.5 9 20.75", SC), W("M15 3.25C17.5 8.5 17.5 15.5 15 20.75", SC)]);
+g("football", ["ball", "sport", "rugby"], [W("M4 20C3 14 5 8.5 8.5 6C12 3.5 17 3 20 4C21 10 19 15.5 15.5 18C12 20.5 7 21 4 20Z", F), L([9, 15], [15, 9], SC), L([10.5, 11.5], [12.5, 13.5], SC)]);
+g("soccer-ball", ["ball", "sport", "football"], [ring(), P(poly(12, 12, 3.5, 5, 0.5), { closed: true, ...SC }), ...[0, 1, 2, 3, 4].map((i) => L(at(12, 12, 3.5, 72 * i - 90), at(12, 12, 9.25, 72 * i - 90), SC))]);
+g("tennis-ball", ["ball", "sport", "tennis"], [ring(), W("M5.5 5.5C9.5 8.5 9.5 15.5 5.5 18.5", SC), W("M18.5 5.5C14.5 8.5 14.5 15.5 18.5 18.5", SC)]);
+g("biceps", ["muscle", "strong", "gym"], [W("M4 18.5C4 14 6 12 8 11L7 5.5C7 4 8 3.25 9.5 3.25H11.5V7L10.5 8.5C13 8.5 14.5 10 15 12C18 11.5 20.5 13.5 20.5 16.5C20.5 19 18.5 20.75 15.5 20.75H7C5 20.75 4 20 4 18.5Z", F), W("M10.5 14.5C11.5 12.5 13.5 12 15 12", SC)]);
+g("dumbbell", ["gym", "weights", "fitness"], [L([8.5, 12], [15.5, 12]), R(5, 6.5, 3.5, 11, 1.25, F), R(15.5, 6.5, 3.5, 11, 1.25, F), L([2.75, 9.5], [2.75, 14.5], S), L([21.25, 9.5], [21.25, 14.5], S)]);
+const run = () => [C(14.5, 4.5, 1.75), P([[8, 9.5], [12, 7.5, 0.5], [14.5, 10, 0.5], [17.5, 10.5]]), L([12, 7.5], [11, 13]), P([[11, 13], [14, 15.5, 0.5], [13.5, 20.5]]), P([[11, 13], [8.5, 16.5, 0.5], [5, 17]], S)];
+const walk = () => [C(12.5, 4.5, 1.75), L([12, 8], [11.5, 14]), P([[9, 11.5], [12, 8, 0.5], [15, 11.5]]), P([[11.5, 14], [14, 17, 0.5], [14.5, 20.5]]), L([11.5, 14], [8.5, 20.5], S)];
+const speed = () => [L([2.75, 6], [6, 6], S), L([2.75, 11], [5, 11], S)];
+ln("run", ["fitness", "exercise", "jog"], [run()]);
+ln("run-fast", ["fitness", "sprint", "speed"], [run(), speed()]);
+ln("walk", ["fitness", "pedestrian", "steps"], [walk()]);
+ln("walk-fast", ["fitness", "brisk", "speed"], [walk(), speed()]);
+ln("swim", ["fitness", "pool", "water"], [C(16.5, 8.5, 1.75), P([[4, 12.5], [10, 9, 0.5], [14, 12.5]]), W("M2.75 17C4.5 15.5 6 15.5 7.5 17C9 18.5 10.5 18.5 12 17C13.5 15.5 15 15.5 16.5 17C18 18.5 19.5 18.5 21.25 17", S)]);
+ln("weight-lifting", ["gym", "barbell", "fitness"], [C(12, 7.5, 1.75), L([3.5, 4], [20.5, 4]), L([5.5, 2.75], [5.5, 5.25], S), L([18.5, 2.75], [18.5, 5.25], S), P([[7.5, 4], [10, 10.5, 0.5], [14, 10.5, 0.5], [16.5, 4]]), L([12, 10.5], [12, 15]), P([[8.5, 20.5], [12, 15, 0.5], [15.5, 20.5]], S)]);
+ln("recline", ["rest", "relax", "lounge"], [C(6, 7, 1.75), P([[4.5, 11], [9, 16, 0.5], [15, 16, 0.5], [20.5, 20.5]]), L([3, 20.5], [12, 20.5], S)]);
+ln("yoga", ["meditate", "fitness", "calm"], [C(12, 5, 1.75), L([12, 8.5], [12, 14]), P([[5, 10.5], [12, 9, 0.3], [19, 10.5]]), P([[4, 19], [12, 14, 0.5], [20, 19]]), L([4, 19], [20, 19], S)]);
+ln("slide", ["playground", "kids", "park"], [L([5, 3.5], [5, 20.5]), L([10, 3.5], [10, 20.5]), L([5, 8], [10, 8], S), L([5, 13], [10, 13], S), W("M10 6C15 6 15 19.5 21 19.5")]);
+g("tennis-racket", ["sport", "tennis", "racquet"], [C(14.5, 9, 6, F), L([10.25, 13.25], [4, 19.5]), L([14.5, 3], [14.5, 15], SC), L([8.5, 9], [20.5, 9], SC)]);
+g("whistle", ["referee", "coach", "sport"], [C(9, 13.5, 5.75, F), P([[9, 7.75], [20.5, 7.75, 1], [20.5, 11.5, 1], [14.5, 11.5]]), D(9, 13.5, SC), L([6, 3], [7, 5.5], S), L([10.5, 2.75], [10.5, 5], S)]);
+
+// Time
+const cal = old.calendar.shapes;
+g("calendar-event", ["date", "appointment", "schedule"], [cal, R(13.5, 14, 4, 4, 1, SCF)]);
+g("calendar-days", ["date", "month", "schedule"], [cal, D(8, 14, SC), D(12, 14, SC), D(16, 14, SC), D(8, 17.5, SC), D(12, 17.5, SC)]);
+g("calendar-range", ["date", "period", "from to"], [cal, L([7.5, 15.5], [16.5, 15.5], SC)]);
+
+// Users
+g("users-2", ["pair", "people", "couple"], [C(7, 8, 3.25, FS), P([[2.75, 20.5, 1.5], [2.75, 14.25, 4, true], [11.25, 14.25, 4, true], [11.25, 20.5, 1.5]], CF), C(17, 8, 3.25, FS), P([[12.75, 20.5, 1.5], [12.75, 14.25, 4, true], [21.25, 14.25, 4, true], [21.25, 20.5, 1.5]], CF)]);
+g("users-3", ["team", "community", "group"], [C(12, 8, 3.25, FS), P([[7, 20.5, 1.5], [7, 14, 4.5, true], [17, 14, 4.5, true], [17, 20.5, 1.5]], CF), C(5, 9.5, 2, S), C(19, 9.5, 2, S), W("M2.75 19C2.75 16.5 3.5 15 5 14.5", S), W("M21.25 19C21.25 16.5 20.5 15 19 14.5", S)]);
+g("id-badge", ["identity", "pass", "lanyard"], [R(5, 5, 14, 16.25, 3.5, F), R(9.5, 2.75, 5, 4.5, 1.25), C(12, 12, 2.25, SCF), L([9, 17], [15, 17], SC)]);
+const person = [C(12, 4.75, 2.25, FS), P([[8, 8.5, 1.5], [16, 8.5, 1.5], [16, 15, 1], [14.5, 15, 0.5], [14.5, 21.25, 1], [9.5, 21.25, 1], [9.5, 15, 0.5], [8, 15, 1]], CF)];
+const dress = [C(12, 4.75, 2.25, FS), P([[10, 8.5, 1], [14, 8.5, 1], [17.5, 17, 1], [14, 17, 0.5], [14, 21.25, 1], [10, 21.25, 1], [10, 17, 0.5], [6.5, 17, 1]], CF)];
+const pair = (a, b) => [scaled(a, 0.72, [12, 12], [7.25, 12]), scaled(b, 0.72, [12, 12], [16.75, 12])];
+g("person", ["man", "male", "people"], [person]);
+g("person-dress", ["woman", "female", "people"], [dress]);
+g("people-man-man", ["men", "couple", "people"], [pair(person, person)]);
+g("people-man-woman", ["couple", "people", "restroom"], [pair(person, dress)]);
+g("people-woman-woman", ["women", "couple", "people"], [pair(dress, dress)]);
+ln("user-circle-dotted", ["avatar", "placeholder", "invite"], [Array.from({ length: 12 }, (_, i) => D(...at(12, 12, 9.25, i * 30), S)), C(12, 9.5, 2.5), W("M7.5 17C8.3 14.9 10 14 12 14C14 14 15.7 14.9 16.5 17")]);
+g("user-graduate", ["student", "education", "alumni"], [P([[12, 2.75, 0.5], [18.5, 5.25, 0.5], [12, 7.75, 0.5], [5.5, 5.25, 0.5]], CFS), W("M8.5 7.5V9A3.5 3.5 0 0 0 15.5 9V7.5", S), P([[4.5, 21.25, 1.9], [4.5, 15, 5, true], [19.5, 15, 5, true], [19.5, 21.25, 1.9]], CF)]);
+g("user-rectangle", ["profile", "portrait", "avatar"], [R(4, 2.75, 16, 18.5, 4, F), C(12, 9.5, 2.5, SCF), W("M7.5 17.5C8.3 15.4 10 14.5 12 14.5C14 14.5 15.7 15.4 16.5 17.5", SC)]);
+g("user-voice", ["speaking", "talk", "announce"], [scaled(old.user.shapes, 0.85, [12, 12], [9.5, 12.5]), W("M18 8A4.5 4.5 0 0 1 18 14", S), W("M19.25 5.5A8 8 0 0 1 19.25 16.5", S)]);
+
+// Weather and nature
+g("beach-umbrella", ["holiday", "summer", "vacation"], [W("M3 12A9 9 0 0 1 21 12Z", F), L([12, 12], [12, 20.5]), L([7, 20.75], [17, 20.75], S)]);
+const lowCloud = () => scaled(old.cloud.shapes, 0.75, [12, 12], [10.25, 15]);
+g("cloud-sun", ["weather", "partly cloudy", "day"], [lowCloud(), C(17.5, 7.25, 2.75, FS), L([17.5, 2.4], [17.5, 3], S), L([21, 3.75], [20.6, 4.15], S), L([14, 3.75], [14.4, 4.15], S)]);
+g("cloud-moon", ["weather", "night", "cloudy"], [lowCloud(), scaled(old.moon.shapes, 0.36, [12, 12], [17.25, 6.75]).map((s) => ({ ...s, tone: "secondary" }))]);
+g("cloud-wind", ["weather", "windy", "breeze"], [scaled(old.cloud.shapes, 0.75, [12, 12], [12, 8.75]), L([3.5, 17.5], [15, 17.5], S), L([8, 21], [20.5, 21], S)]);
+g("pine-tree", ["tree", "forest", "nature"], [P([[12, 2.75, 1], [18.5, 12, 1], [15.5, 12, 0.3], [20, 18, 1], [4, 18, 1], [8.5, 12, 0.3], [5.5, 12, 1]], CF), L([12, 18], [12, 21.5], S)]);
+g("plant", ["pot", "grow", "nature"], [P([[7, 14.5, 0.75], [17, 14.5, 0.75], [16, 21.25, 2], [8, 21.25, 2]], CF), L([12, 14.5], [12, 8]), W("M12 10C12 7 10 5 6.5 5C6.5 8 8.5 10 12 10Z", S), W("M12 8C12 5 14 3 17.5 3C17.5 6 15.5 8 12 8Z", S)]);
+ln("sunset", ["evening", "dusk", "weather"], [W("M5.5 17A6.5 6.5 0 0 1 18.5 17"), L([2.75, 17], [21.25, 17]), L([12, 3], [12, 8], S), P([[9.5, 5.5], [12, 8, 0.4], [14.5, 5.5]], S), L([4.6, 8.1], [6.4, 9.9], S), L([19.4, 8.1], [17.6, 9.9], S), L([7, 20.5], [17, 20.5], S)]);
+const drop = old.droplet.shapes;
+g("droplets", ["water", "rain", "humidity"], [scaled(drop, 0.62, [12, 12], [8.5, 10]), scaled(drop, 0.45, [12, 12], [17, 15.5]).map((s) => ({ ...s, tone: "secondary" }))]);
+g("droplets-3", ["water", "rain", "humidity"], [scaled(drop, 0.5, [12, 12], [12, 8]), scaled(drop, 0.42, [12, 12], [6.5, 16]).map((s) => ({ ...s, tone: "secondary" })), scaled(drop, 0.42, [12, 12], [17.5, 16]).map((s) => ({ ...s, tone: "secondary" }))]);
+g("token", ["coin", "crypto", "credit"], [ring(), P(poly(12, 12, 4.75, 6, 1), { closed: true, ...SC })]);
+
+export default out;
