@@ -25,7 +25,7 @@ for (const glyph of Object.values(glyphs)) {
 }
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 writeFileSync(join(out, "icons.json"), JSON.stringify(data));
-const sources = Object.fromEntries(Object.keys(glyphs).map((k) => [k, readFileSync(join(here, "glyphs", `${k}.mjs`), "utf8")]));
+const sources = Object.fromEntries(Object.values(glyphs).map((g) => [g.name, readFileSync(join(here, "glyphs", `${g.name}.mjs`), "utf8")]));
 const page = readFileSync(join(here, "showcase.template.html"), "utf8")
   .replace("/*ICONS*/null", () => JSON.stringify(data))
   .replace("/*SOURCES*/null", () => JSON.stringify(sources).replace(/</g, "\\u003c"));
