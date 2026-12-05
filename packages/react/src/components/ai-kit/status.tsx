@@ -15,6 +15,8 @@ import { Switch } from "../switch/switch";
 import { RadioCard } from "../radio/radio-card";
 import { RadioGroup } from "../radio/radio";
 import { Popover, PopoverTrigger } from "../popover/popover";
+import { Checkbox } from "../checkbox/checkbox";
+import { Select, SelectItem } from "../select/select";
 import { cx } from "../../utils/cx";
 import {EASE_COLOR, EASE_MOVE, Frame, WASH, fmtTokens, fmtUsd, TONE_CHIP, TONE_DOT } from "./shared";
 
@@ -264,15 +266,94 @@ export interface ApprovalRequestProps {
   scope?: string[];
   risk?: "low" | "medium" | "high";
   onDecide?: (d: ApprovalDecision) => void;
+  /**
+   * Scopes to tick. Giving `scopes` or `durations` turns the card into a
+   * gate: tick what to allow, pick for how long, then Allow or Decline.
+   */
+  scopes?: { id: string; label: string; defaultOn?: boolean; required?: boolean }[];
+  /** How long the permission lasts, e.g. Just this once, 1 hour, Today. The first is the default. */
+  durations?: { id: string; label: string }[];
+  onAllow?: (grant: { scopes: string[]; duration?: string }) => void;
+  onDecline?: () => void;
+  /** Called when an allowed permission is revoked from the folded line. */
+  onRevoke?: () => void;
   className?: string;
+}
+
+function PermissionGate({ actor = "The agent", action, target, risk = "medium", scopes = [], durations = [], onAllow, onDecline, onRevoke, className }: ApprovalRequestProps) {
+  const [ticked, setTicked] = useState<string[]>(() => scopes.filter((x) => x.defaultOn || x.required).map((x) => x.id));
+  const [duration, setDuration] = useState(durations[0]?.id);
+  const [result, setResult] = useState<"allowed" | "declined" | "revoked" | null>(null);
+  const riskTone = risk === "high" ? "danger" : risk === "medium" ? "warning" : "success";
+  const durationLabel = durations.find((d) => d.id === duration)?.label;
+  if (result) {
+    return (
+      <div role="status" className={cx("flex min-w-0 animate-reveal flex-wrap items-center gap-2 rounded-control-md border border-line bg-surface px-3 py-2 text-body-sm", className)}>
+        {result === "allowed" ? <RiCheckLine className="size-4 shrink-0 text-status-success-fg" aria-hidden /> : <RiCloseLine className="size-4 shrink-0 text-status-danger-fg" aria-hidden />}
+        <span key={result} className="min-w-0 flex-1 animate-reveal truncate text-fg-secondary">
+          {result === "allowed" ? `Allowed: ${action}` : result === "revoked" ? `Revoked: ${action}` : `Declined: ${action}`}
+          {result === "allowed" && scopes.length ? ` · ${ticked.length} of ${scopes.length} scopes` : ""}
+          {result === "allowed" && durationLabel ? ` · ${durationLabel.toLowerCase()}` : ""}
+        </span>
+        {result === "allowed" ? (
+          <Button size="xs" variant="tertiary" onPress={() => { setResult("revoked"); onRevoke?.(); }}>Revoke</Button>
+        ) : (
+          <Button size="xs" variant="tertiary" onPress={() => setResult(null)}>{result === "revoked" ? "Allow again" : "Undo"}</Button>
+        )}
+      </div>
+    );
+  }
+  return (
+    <Frame label="Permission request" className={className} panelClassName="flex flex-col gap-4 p-4">
+      <div className="flex min-w-0 items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><RiShieldKeyholeLine className="size-5" aria-hidden /></span>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <p className="text-body-md-strong text-fg">{actor} wants to {action}</p>
+          {target && <p className="truncate font-mono text-caption text-fg-secondary" title={target}>{target}</p>}
+          <Chip variant="compact" color={TONE_CHIP[riskTone]} className="self-start sm:hidden">{risk} risk</Chip>
+        </div>
+        <Chip variant="compact" color={TONE_CHIP[riskTone]} className="max-sm:hidden">{risk} risk</Chip>
+      </div>
+      {scopes.length > 0 && (
+        <div role="group" aria-label="What to allow" className="flex flex-col gap-2 rounded-item bg-sunken px-3 py-2.5">
+          {scopes.map((x) => (
+            <Checkbox
+              key={x.id}
+              size="sm"
+              isDisabled={x.required}
+              isSelected={ticked.includes(x.id)}
+              onChange={(on) => setTicked((t) => (on ? [...t, x.id] : t.filter((y) => y !== x.id)))}
+            >
+              <span className="text-body-sm text-fg-secondary">{x.label}{x.required && <span className="text-fg-tertiary"> (needed)</span>}</span>
+            </Checkbox>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {durations.length > 0 && (
+          <Select aria-label="For how long" size="sm" selectedKey={duration} onSelectionChange={(k) => setDuration(String(k))} className="me-auto w-40">
+            {durations.map((d) => <SelectItem key={d.id} id={d.id}>{d.label}</SelectItem>)}
+          </Select>
+        )}
+        <Button variant="tertiary" size="sm" onPress={() => { setResult("declined"); onDecline?.(); }}>Decline</Button>
+        <Button size="sm" isDisabled={scopes.length > 0 && ticked.length === 0} onPress={() => { setResult("allowed"); onAllow?.({ scopes: ticked, duration }); }}>Allow</Button>
+      </div>
+    </Frame>
+  );
 }
 
 /**
  * ApprovalRequest: the agent asks before it touches something new. Deny,
  * allow once, or always allow; the card then folds into a line that records
- * the answer.
+ * the answer. With `scopes` or `durations` it becomes a permission gate:
+ * tick what to allow and for how long; once allowed, the line can revoke it.
  */
-export function ApprovalRequest({ actor = "The agent", action, target, scope = [], risk = "medium", onDecide, className }: ApprovalRequestProps) {
+export function ApprovalRequest(props: ApprovalRequestProps) {
+  if (props.scopes?.length || props.durations?.length) return <PermissionGate {...props} />;
+  return <ApprovalCard {...props} />;
+}
+
+function ApprovalCard({ actor = "The agent", action, target, scope = [], risk = "medium", onDecide, className }: ApprovalRequestProps) {
   const [decision, setDecision] = useState<ApprovalDecision | null>(null);
   const decide = (d: ApprovalDecision) => { setDecision(d); onDecide?.(d); };
   if (decision) {

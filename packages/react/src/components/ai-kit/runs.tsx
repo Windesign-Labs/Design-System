@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   RiArrowDownSLine, RiArrowRightSLine, RiCheckLine, RiErrorWarningFill, RiRobot2Line, RiTerminalBoxLine, RiToolsLine,
-  RiChat3Line, RiTimeLine, RiUserLine, RiWindowLine,
+  RiChat3Line, RiTimeLine, RiUserLine, RiWindowLine, RiStopFill, RiFileCopyLine,
 } from "@remixicon/react";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { Spinner } from "../spinner/spinner";
@@ -750,6 +750,12 @@ export interface ShellLogProps {
   commands: ShellCommand[];
   /** Reveal output lines one by one (every 90ms) for the last command. */
   stream?: boolean;
+  /** The working folder, shown in the head. */
+  cwd?: string;
+  /** Shows Stop while a command runs. */
+  onStop?: () => void;
+  /** Output longer than this folds to its last 4 lines. Default 5. */
+  foldAfter?: number;
   className?: string;
 }
 
@@ -758,7 +764,9 @@ export interface ShellLogProps {
  * in. Each command folds; the exit code shows as a green or red chip, and the
  * view keeps to the bottom while new lines arrive.
  */
-export function ShellLog({ commands, stream = true, className }: ShellLogProps) {
+export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, className }: ShellLogProps) {
+  const [expanded, setExpanded] = useState<Set<number>>(new Set());
+  const [copied, setCopied] = useState(false);
   const lastIdx = commands.length - 1;
   const last = commands[lastIdx];
   const [lines, setLines] = useState(stream ? 0 : (last?.output.length ?? 0));
@@ -773,8 +781,37 @@ export function ShellLog({ commands, stream = true, className }: ShellLogProps) 
   }, [stream, last]);
   useEffect(() => { end.current?.scrollIntoView?.({ block: "nearest" }); }, [lines]);
   const toggle = (i: number) => setClosed((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  const lastDone = !last || (lines >= last.output.length && last.exitCode != null);
+  const failed = commands.some((c, i) => (i !== lastIdx || lastDone) && c.exitCode != null && c.exitCode !== 0);
+  const state = !lastDone ? "Running" : failed ? "Failed" : "Done";
+  const copy = async () => {
+    const all = commands.map((c) => [`$ ${c.command}`, ...c.output].join("\n")).join("\n");
+    try { await navigator.clipboard?.writeText(all); } catch { /* clipboard may be blocked */ }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
   return (
-    <Frame title={<span className="flex items-center gap-2"><RiTerminalBoxLine className="size-4 text-icon-tertiary" aria-hidden />Terminal</span>} meta={`${commands.length} commands`} className={className} panelClassName="max-h-80 overflow-auto bg-[color-mix(in_oklch,var(--ds-color-text-primary)_3%,var(--ds-color-bg-surface))]">
+    <Frame
+      title={<span className="flex items-center gap-2"><RiTerminalBoxLine className="size-4 text-icon-tertiary" aria-hidden />Terminal</span>}
+      meta={
+        <span className="flex min-w-0 items-center gap-1.5">
+          {cwd && <span className="min-w-0 truncate font-mono" title={cwd}>{cwd}</span>}
+          {cwd && <span aria-hidden>·</span>}
+          <span key={state} className={cx("flex shrink-0 animate-reveal items-center gap-1", state === "Failed" ? "text-status-danger-text" : state === "Done" ? "text-status-success-text" : "text-accent-600")} aria-live="polite">
+            <StatusDot color={state === "Failed" ? TONE_DOT.danger : state === "Done" ? TONE_DOT.success : TONE_DOT.accent} pulse={state === "Running"} />
+            {state}
+          </span>
+        </span>
+      }
+      action={
+        <span className="flex items-center gap-1">
+          {onStop && !lastDone && <Button size="xs" variant="secondary" leadingIcon={RiStopFill} onPress={onStop}>Stop</Button>}
+          <IconButton variant="ghost" size="sm" icon={copied ? RiCheckLine : RiFileCopyLine} aria-label={copied ? "Copied" : "Copy output"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
+        </span>
+      }
+      className={className}
+      panelClassName="max-h-80 overflow-auto bg-[color-mix(in_oklch,var(--ds-color-text-primary)_3%,var(--ds-color-bg-surface))]"
+    >
       <div className="flex flex-col p-2 font-mono text-caption leading-5" role="log" aria-live="polite">
         {commands.map((c, i) => {
           const shown = i === lastIdx ? c.output.slice(0, lines) : c.output;
@@ -787,15 +824,27 @@ export function ShellLog({ commands, stream = true, className }: ShellLogProps) 
                 <span className="shrink-0 text-action-tertiary-fg">$</span>
                 <span className="min-w-0 flex-1 truncate text-fg" title={c.command}>{c.command}</span>
                 {finished && c.exitCode != null ? (
-                  <Chip variant="compact" color={c.exitCode === 0 ? "lime" : "rose"} className="font-mono">exit {c.exitCode}</Chip>
+                  c.exitCode === 0
+                    ? <RiCheckLine className="size-4 shrink-0 animate-reveal text-status-success-fg" aria-label="Exit 0" />
+                    : <Chip variant="compact" color="rose" className="animate-reveal font-mono">exit {c.exitCode}</Chip>
                 ) : !finished || c.exitCode == null ? <Spinner size="sm" aria-label="Running" className="size-3.5 shrink-0" /> : null}
                 {finished && c.duration != null && <span className="shrink-0 text-fg-tertiary">{fmtMs(c.duration)}</span>}
               </div>
-              {open && shown.length > 0 && (
-                <div className="ms-8 border-s border-line ps-3 pb-1 text-fg-secondary">
-                  {shown.map((l, j) => <span key={j} className={cx("block break-all", i === lastIdx && "animate-reveal", /error|failed|✗/i.test(l) && "text-status-danger-fg")}>{l || " "}</span>)}
-                </div>
-              )}
+              {open && shown.length > 0 && (() => {
+                // Long output folds to its last 4 lines behind "Show N more lines".
+                const fold = shown.length > foldAfter && !expanded.has(i);
+                const hidden = fold ? shown.length - 4 : 0;
+                return (
+                  <div className="ms-8 border-s border-line ps-3 pb-1 text-fg-secondary">
+                    {fold && (
+                      <Button size="xs" variant="tertiary" className="-ms-2 my-0.5 font-sans" onPress={() => setExpanded((e) => new Set(e).add(i))}>
+                        Show {hidden} more {hidden === 1 ? "line" : "lines"}
+                      </Button>
+                    )}
+                    {shown.slice(hidden).map((l, j) => <span key={j + hidden} className={cx("block break-all", i === lastIdx && "animate-reveal", /✗|\bfail(ed|ure)?\b|(?<!\b0 )\berrors?\b/i.test(l) && "text-status-danger-fg")}>{l || " "}</span>)}
+                  </div>
+                );
+              })()}
             </div>
           );
         })}

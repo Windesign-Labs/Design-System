@@ -11,7 +11,8 @@ import { Skeleton } from "../skeleton/skeleton";
 import { IconButton, IconLinkButton } from "../buttons/icon-button";
 import { Avatar } from "../avatar/avatar";
 import { AvatarGroup } from "../avatar-group/avatar-group";
-import { Citation } from "../citation/citation";
+import { Citation, CitationCard } from "../citation/citation";
+import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { Tag, TagGroup } from "../tag-group/tag-group";
 import { Textarea } from "../textarea/textarea";
 import { ToggleButton, ToggleButtonGroup } from "../toggle-button/toggle-button";
@@ -359,8 +360,14 @@ export interface ReplySource {
   /** Shown as the site; also gives the initial in the stacked badge. */
   domain: string;
   url?: string;
-  /** The passage the reply relied on, shown when the row opens. */
+  /** The passage the reply relied on, shown when the row opens and in the citation card. */
   quote?: string;
+  /** Words in the passage to highlight in the citation card. */
+  highlight?: string[];
+  /** What kind of source, e.g. "Web", "Docs", "Data". The open list filters by it. */
+  kind?: string;
+  /** How much the answer drew on it, 0 to 1. Shown as a bar in the open list. */
+  contribution?: number;
 }
 
 export interface SourcePileProps {
@@ -383,7 +390,10 @@ const initial = (domain: string) => domain.replace(/^www\./, "").charAt(0).toUpp
 export function SourcePile({ sources, peek = 4, defaultOpen = false, className }: SourcePileProps) {
   const [open, setOpen] = useState(defaultOpen);
   const [quote, setQuote] = useState<number | null>(null);
+  const [kind, setKind] = useState("all");
   const listId = useId();
+  const kinds = [...new Set(sources.map((x) => x.kind).filter((k): k is string => Boolean(k)))];
+  const showContribution = sources.some((x) => x.contribution != null);
   return (
     <div className={cx("flex min-w-0 flex-col gap-2", className)}>
       <Button
@@ -401,16 +411,31 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
         <span className="truncate">{sources.length} {sources.length === 1 ? "source" : "sources"}</span>
       </Button>
       <div id={listId} className={cx("grid", "transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-        <ol className="flex min-h-0 flex-col gap-1 overflow-hidden" aria-label="Sources">
-          {sources.map((s, i) => (
-            <li key={`${s.title}-${i}`} className="min-w-0">
+        <div className="flex min-h-0 flex-col gap-2 overflow-hidden">
+        {kinds.length > 1 && (
+          <SegmentedControl aria-label="Filter sources" selectedKeys={[kind]} onSelectionChange={(k) => setKind(String([...k][0] ?? "all"))} className="self-start">
+            <SegmentedControlItem id="all">All</SegmentedControlItem>
+            {kinds.map((k) => <SegmentedControlItem key={k} id={k}>{k}</SegmentedControlItem>)}
+          </SegmentedControl>
+        )}
+        <ol className="flex flex-col gap-1" aria-label="Sources">
+          {sources.map((s, i) => kind !== "all" && s.kind !== kind ? null : (
+            <li key={`${s.title}-${i}`} className="min-w-0 animate-reveal">
               <div className="flex w-full min-w-0 items-center gap-2.5 rounded-item px-2 py-1.5">
                 <span className="w-4 shrink-0 text-end text-caption tabular-nums text-fg-tertiary">{i + 1}</span>
                 <Avatar size="xs" color={hue(s.domain)} initials={initial(s.domain)} />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-body-sm text-fg" title={s.title}>{s.title}</span>
-                  <span className="truncate text-caption text-fg-tertiary">{s.domain}</span>
+                  <span className="truncate text-caption text-fg-tertiary">{s.domain}{s.kind ? ` · ${s.kind}` : ""}</span>
                 </span>
+                {showContribution && s.contribution != null && (
+                  <span className="flex shrink-0 items-center gap-1.5" title={`Used for ${Math.round(s.contribution * 100)}% of the answer`}>
+                    <span className="h-1.5 w-12 overflow-hidden rounded-full bg-sunken max-sm:hidden" aria-hidden>
+                      <span className="block h-full rounded-full bg-accent-600 transition-[width] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none" style={{ width: open ? `${s.contribution * 100}%` : "0%" }} />
+                    </span>
+                    <span className="w-8 text-end text-caption tabular-nums text-fg-secondary">{Math.round(s.contribution * 100)}%</span>
+                  </span>
+                )}
                 {s.quote && <IconButton variant="ghost" size="sm" icon={RiDoubleQuotesL} tabIndex={open ? 0 : -1} aria-expanded={quote === i} aria-label={`${quote === i ? "Hide" : "Show"} the passage from ${s.title}`} onClick={() => setQuote(quote === i ? null : i)} />}
                 {s.url && <IconLinkButton href={s.url} target="_blank" rel="noreferrer" size="sm" variant="ghost" icon={RiArrowRightUpLine} tabIndex={open ? 0 : -1} aria-label={`Open ${s.title}`} />}
               </div>
@@ -420,6 +445,7 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </div>
   );
@@ -487,9 +513,8 @@ export function StreamingReply({ text, sources = [], suggestions = [], onSuggest
           if (!m) return <span key={i} className={unit === "word" ? "animate-reveal" : undefined}>{p}</span>;
           const n = Number(m[1]);
           const src = sources[n - 1];
-          return (
-            <Citation key={i} n={n} href={src?.url ?? `#source-${n}`} title={src ? `${src.title} · ${src.domain}` : undefined} className="animate-reveal" />
-          );
+          if (src) return <CitationCard key={i} n={n} source={{ site: src.domain, title: src.title, passage: src.quote, highlight: src.highlight, url: src.url }} className="animate-reveal" />;
+          return <Citation key={i} n={n} href={`#source-${n}`} className="animate-reveal" />;
         })}
         {!done && <span aria-hidden className="ms-0.5 inline-block h-4 w-0.5 animate-pulse bg-accent-600 align-[-2px] motion-reduce:animate-none" />}
       </p>

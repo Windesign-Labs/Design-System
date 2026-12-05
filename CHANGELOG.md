@@ -98,6 +98,30 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Agent UI: review and sources
+
+- **New:** `DecisionPrompt` (the agent's multiple-choice questions one at a
+  time, with Other, a summary to change any answer, and a getting-going
+  line), `CitationCard` (a citation chip that opens the site, title and exact
+  passage with key words highlighted, on hover, focus or tap) and
+  `PointerPreview` (a mini screen where a pointer glides to a button and
+  presses it).
+- **PlanEditor:** skip a step, Approve and run, then the plan runs through
+  in place (`current` or `stepMs`); on phones the step actions sit in a menu.
+- **ApprovalRequest:** `scopes` to tick, `durations`, `onAllow`, `onDecline`
+  and `onRevoke`: a permission gate whose folded line can revoke it.
+- **TaskCards:** `pointer` previews, `layout="row"` (one scrolling row that
+  moves on), and done cards fade out before the grid closes up.
+- **TextDiff:** click (or Enter) a change to open its accept and reject
+  toolbar; `unsure` edits are marked in amber and say why.
+- **ShellLog:** `cwd`, a Running, Done or Failed state, Stop (`onStop`),
+  Copy, a check for exit 0, and output longer than `foldAfter` folds to its
+  last 4 lines behind "Show N more lines".
+- **SourcePile:** sources take `kind` (the open list filters by it) and
+  `contribution` (a bar and percent per source); `StreamingReply` citations
+  open a `CitationCard` when the source has a passage.
+- **HoverCard:** `openOnTap`, so touch can open it.
+
 ### Agent UI: conversation
 
 - **New:** `LiveAnswer` (a question answered live: waiting, thinking with

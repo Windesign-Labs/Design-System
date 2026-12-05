@@ -54,6 +54,7 @@ describe("AI kit behaviour", () => {
   it("TextDiff rejecting one change keeps the original words", async () => {
     const user = userEvent.setup();
     render(<TextDiff parts={["A ", { id: "x", before: "old", after: "new" }]} />);
+    await user.click(screen.getByRole("button", { name: "Change: old to new" }));
     await user.click(screen.getByRole("button", { name: "Reject: new" }));
     expect(screen.getByText("old")).toBeInTheDocument();
     expect(screen.getByText("All reviewed")).toBeInTheDocument();
@@ -65,8 +66,10 @@ describe("AI kit behaviour", () => {
     render(<PlanEditor steps={S.PLAN} onRun={onRun} />);
     screen.getByRole("button", { name: /Move step 2/ }).focus();
     await user.keyboard("{ArrowUp}");
-    await user.click(screen.getByRole("button", { name: "Run plan" }));
-    expect(onRun.mock.calls[0]![0].map((s: { id: string }) => s.id)).toEqual(["p2", "p1", "p3", "p4"]);
+    await user.click(screen.getByRole("button", { name: "Skip step 4" }));
+    await user.click(screen.getByRole("button", { name: "Approve and run" }));
+    expect(onRun.mock.calls[0]![0].map((s: { id: string }) => s.id)).toEqual(["p2", "p1", "p3"]);
+    expect(screen.getByText("Step 1 of 3")).toBeInTheDocument();
   });
 
   it("PlanEditor removes a step", async () => {
@@ -93,7 +96,7 @@ describe("AI kit behaviour", () => {
     render(<TaskCards cards={S.TASKS.slice(0, 1)} onAction={onAction} />);
     await user.click(screen.getByRole("button", { name: "Review draft" }));
     expect(onAction).toHaveBeenCalledWith("k1");
-    expect(screen.getByText("Nothing is waiting on you.")).toBeInTheDocument();
+    expect(await screen.findByText("Nothing is waiting on you.")).toBeInTheDocument();
   });
 
   it("MemoryList forgets a memory and brings it back with Undo", async () => {
