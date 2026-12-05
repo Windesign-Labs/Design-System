@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FileExplorer, RunDrawer, ToolRail, ZoomBar, type FileNode, type RunDrawerStep } from "./workspace";
 
@@ -62,5 +62,48 @@ describe("Workspace kit", () => {
     expect(toggle).toBeChecked();
     await waitFor(() => expect(screen.queryByText("button.tsx")).not.toBeInTheDocument());
     expect(screen.getByText("card.tsx")).toBeInTheDocument();
+  });
+});
+
+describe("Agent operations", () => {
+  it("MemoryList filters by kind", async () => {
+    const { MemoryList } = await import("./knowledge");
+    const user = userEvent.setup();
+    render(<MemoryList memories={[{ id: "1", text: "Reports on Monday", kind: "process" }, { id: "2", text: "Prices in euros", kind: "fact" }]} />);
+    await user.click(screen.getByRole("radio", { name: "Fact" }));
+    expect(screen.queryByText("Reports on Monday")).not.toBeInTheDocument();
+    expect(screen.getByText("Prices in euros")).toBeInTheDocument();
+  });
+
+  it("ToolAccess switches permission and reconnects a failed tool", async () => {
+    const { ToolAccess } = await import("./knowledge");
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<ToolAccess onChange={onChange} tools={[{ id: "m", name: "Mail", connected: true, access: "read", permission: "ask" }, { id: "c", name: "CRM", connected: true, access: "read", permission: "allow", failed: true }]} />);
+    await user.click(screen.getAllByRole("radio", { name: "Allow" })[0]!);
+    expect(onChange.mock.lastCall?.[0][0].permission).toBe("allow");
+    await user.click(screen.getByRole("button", { name: /reconnect/i }));
+    expect(onChange.mock.lastCall?.[0][1].failed).toBe(false);
+  });
+
+  it("SourceIndex shows a failed source's fix", async () => {
+    const { SourceIndex } = await import("./knowledge");
+    const user = userEvent.setup();
+    const onFix = vi.fn();
+    render(<SourceIndex onFix={onFix} sources={[{ id: "s", name: "Scans.pdf", kind: "file", indexed: 0, error: "No text", fix: "Turn on OCR" }, { id: "q", name: "Contracts", kind: "folder", indexed: 0, status: "queued" }]} />);
+    expect(screen.getByText("Queued")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Turn on OCR" }));
+    expect(onFix).toHaveBeenCalledWith("s");
+  });
+
+  it("AutomationList runs a job now and shows the result", async () => {
+    const { AutomationList } = await import("./knowledge");
+    const user = userEvent.setup();
+    let done!: (v: boolean) => void;
+    render(<AutomationList onRunNow={() => new Promise<boolean>((r) => { done = r; })} automations={[{ id: "a", name: "Summary", schedule: "Every day at 9:00", enabled: true }]} />);
+    await user.click(screen.getByRole("button", { name: "Run now" }));
+    expect(screen.getByText("Running")).toBeInTheDocument();
+    await act(async () => done(true));
+    expect(await screen.findByText("Succeeded")).toBeInTheDocument();
   });
 });

@@ -1,4 +1,5 @@
 import type { CatalogEntry } from "./catalog";
+import { KnowledgeSourcesDemo, RecurringJobsDemo, TeamMemoryDemo, ToolsConnectionsDemo } from "./agent-demos-ops";
 import { AskPaletteDemo, FileExplorerDemo, RunDrawerDemo, ToolRailDemo, ZoomBarDemo } from "./agent-demos";
 
 /**
@@ -56,5 +57,45 @@ export const AGENT_ENTRIES: CatalogEntry[] = [
     imports: ["FileExplorer"],
     aliases: ["File tree", "Changed files", "Diff tree"],
     preview: () => <FileExplorerDemo />,
+  },
+  {
+    slug: "team-memory",
+    isNew: true,
+    name: "Team Memory",
+    group: "Agent UI",
+    summary: "What the agent remembers, by kind and source: edit or forget any of it.",
+    imports: ["MemoryList"],
+    aliases: ["Agent memory", "Memories", "Knowledge notes"],
+    preview: () => <TeamMemoryDemo />,
+  },
+  {
+    slug: "tools-and-connections",
+    isNew: true,
+    name: "Tools and Connections",
+    group: "Agent UI",
+    summary: "Off, Ask or Allow for each tool the agent can reach, with test and reconnect.",
+    imports: ["ToolAccess"],
+    aliases: ["Integrations", "Connectors", "Permissions"],
+    preview: () => <ToolsConnectionsDemo />,
+  },
+  {
+    slug: "knowledge-sources",
+    isNew: true,
+    name: "Knowledge Sources",
+    group: "Agent UI",
+    summary: "Files, sites and folders the agent reads: queued, indexing, ready or failed with a fix.",
+    imports: ["SourceIndex"],
+    aliases: ["Knowledge base", "Indexing", "Data sources"],
+    preview: () => <KnowledgeSourcesDemo />,
+  },
+  {
+    slug: "recurring-jobs",
+    isNew: true,
+    name: "Recurring Jobs",
+    group: "Agent UI",
+    summary: "Work the agent does on a schedule: run now, pause, fix a failure or add a new one.",
+    imports: ["AutomationList"],
+    aliases: ["Automations", "Schedules", "Cron jobs"],
+    preview: () => <RecurringJobsDemo />,
   },
 ];

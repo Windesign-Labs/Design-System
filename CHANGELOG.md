@@ -84,6 +84,17 @@ interactions rebuilt on our own components (each page has a Replay demo).
   "Only changed" switch.
 - **CommandMenu:** new `onAsk` and `askLabel`. With them, the last row hands
   whatever was typed to the agent.
+- **MemoryList:** memories can carry a `kind` (filter by it in the shell),
+  a `from` mark and `isNew`; a memory that arrives later shimmers in with a
+  New tag. On phones, edit and forget sit in one menu.
+- **ToolAccess:** set `permission` for the Off / Ask / Allow switch, with
+  Test, Reconnect for a `failed` tool, and a Connect menu from `available`.
+- **SourceIndex:** queued, indexing (with a count), ready (with last sync)
+  and failed (with a `fix` button); Re-sync and Remove from a row menu.
+- **AutomationList:** Run now shows the run and its result; a failed run
+  says why with a `fix`; `allowCreate` adds New schedule (every day,
+  Mondays or custom days, at a time).
+- `Frame` takes a `toolbar` row for filters in the shell.
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 

@@ -27,6 +27,7 @@ export function Frame({
   className,
   panelClassName,
   label,
+  toolbar,
 }: {
   title?: ReactNode;
   meta?: ReactNode;
@@ -35,6 +36,8 @@ export function Frame({
   className?: string;
   panelClassName?: string;
   label?: string;
+  /** Filters or legends: a row in the shell, under the title. */
+  toolbar?: ReactNode;
 }) {
   return (
     <section aria-label={label} className={cx("bui-card-framed flex min-w-0 flex-col overflow-hidden border border-line bg-muted p-1 text-fg shadow-raised", className)}>
@@ -48,6 +51,7 @@ export function Frame({
           {action}
         </header>
       )}
+      {toolbar && <div className="flex min-w-0 items-center gap-2 overflow-x-auto px-2 pb-2">{toolbar}</div>}
       <div className={cx("bui-card-panel relative min-w-0 flex-1 overflow-hidden border border-line bg-surface", panelClassName)}>{children}</div>
     </section>
   );
