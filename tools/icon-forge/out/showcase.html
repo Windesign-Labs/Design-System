@@ -86,6 +86,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .code { position: relative; background: var(--code-bg); border-radius: 12px; }
 .code pre { margin: 0; padding: 14px; padding-top: 44px; overflow: auto; max-height: 360px; color: var(--code-ink); font: 12.5px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy { position: absolute; top: 8px; right: 8px; font: 600 12.5px var(--font-body); color: #fff; background: #2456e6; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.export { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.export > span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.export button.dl { font: 600 12.5px var(--font-body); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.export button.dl:hover { background: var(--accent-soft); border-color: var(--accent); }
+.export button.dl[disabled] { opacity: .5; cursor: default; }
 .note { font-size: 13px; color: var(--muted); }
 .how { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .how ul { margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 60ch; }
@@ -137,6 +142,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
       <div class="matrix" id="matrix"></div>
       <div class="tabs" id="tabs" role="tablist" aria-label="Framework"></div>
       <div class="code"><button class="copy" id="copy" type="button">Copy</button><pre id="code" tabindex="0"></pre></div>
+      <div class="export" id="export" hidden>
+        <span>Download</span>
+        <button class="dl" type="button" data-fmt="svg">SVG</button>
+        <button class="dl" type="button" data-fmt="png">PNG</button>
+        <button class="dl" type="button" data-fmt="webp">WebP</button>
+        <div class="seg" id="ctl-px" aria-label="PNG and WebP size"></div>
+      </div>
+      <p class="note" id="dl-note" role="status"></p>
       <p class="note" id="note"></p>
     </aside>
   </div>
@@ -168,7 +181,7 @@ const SOURCES = {"alert-circle":"import { circle, dot, line, path, raw, rect } f
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
-const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", stroke: 1.5, color: "ink", fw: "React" };
+const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", px: 256, stroke: 1.5, color: "ink", fw: "React" };
 
 const $ = (id) => document.getElementById(id);
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
@@ -245,6 +258,7 @@ function draw() {
   document.documentElement.style.setProperty("--icon-size", state.size + "px");
   document.documentElement.style.setProperty("--icon-color", state.color === "accent" ? "var(--accent)" : "var(--ink)");
 
+  seg("ctl-px", [64, 128, 256, 512, 1024].map((s) => [s, String(s)]), "px");
   seg("ctl-corner", CORNERS, "corner");
   seg("ctl-tone", TONES, "tone");
   const names = Object.keys(ICONS);
@@ -314,6 +328,56 @@ $("copy").addEventListener("click", async () => {
     s.removeAllRanges();
     s.addRange(r);
     btn.textContent = "Selected, press Ctrl+C";
+  }
+});
+// Export. PNG and WebP are drawn from the same SVG on a transparent canvas.
+const exportColor = () => (state.color === "accent" ? "#2456e6" : "#000000");
+function rasterise(svg, px, type) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = px;
+      c.getContext("2d").drawImage(img, 0, 0, px, px);
+      c.toBlob((b) => (b && b.type === type ? resolve(b) : reject(new Error("format"))), type, 1);
+    };
+    img.onerror = () => reject(new Error("render"));
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+let downloads = null;
+(async () => {
+  try { downloads = await window.claude?.use("downloads"); } catch { downloads = null; }
+  if (downloads) $("export").hidden = false;
+  else $("dl-note").textContent = "Downloads are not available in this view. Copy the SVG from the code box instead.";
+})();
+$("export").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button.dl");
+  if (!btn || !downloads) return;
+  const fmt = btn.dataset.fmt;
+  const note = $("dl-note");
+  const v = ICONS[state.name][state.corner][state.tone];
+  const base = `wd-${state.name}-${state.corner}-${state.tone}`;
+  try {
+    let data, filename;
+    if (fmt === "svg") {
+      data = svgString(v, 24) + "\n";
+      filename = `${base}.svg`;
+    } else {
+      const svg = svgString(v, state.px).replace(/currentColor/g, exportColor());
+      data = await rasterise(svg, state.px, fmt === "png" ? "image/png" : "image/webp");
+      filename = `${base}-${state.px}.${fmt}`;
+    }
+    await downloads.save({ filename, data });
+    note.textContent = `Saved ${filename}.`;
+  } catch (err) {
+    const code = err && err.code;
+    note.textContent =
+      code === "declined" ? "Download cancelled."
+      : code === "rate_limited" ? "One download at a time. Try again in a moment."
+      : err && err.message === "format" ? "This browser cannot make WebP. Use PNG instead."
+      : code === "host_unavailable" ? "This app cannot save files. Open the page in a browser to download."
+      : "The download did not go through. Copy the SVG from the code box instead.";
   }
 });
 $("q").addEventListener("input", (e) => { state.q = e.target.value; draw(); });
