@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { InPreview } from "./fit-preview";
 import { RiFileTextLine, RiGitBranchLine, RiMailLine, RiPencilLine, RiRestartLine, RiSparkling2Line, RiUserLine, RiHashtag } from "@remixicon/react";
 import {
   Button,
@@ -46,6 +47,14 @@ export function useReplayClock(total: number, tick = 100) {
 
 /** The stage every agent demo sits on, with Replay in its corner like a player. */
 export function Stage({ children, onReplay, className = "", minHeight = 320 }: { children: ReactNode; onReplay?: () => void; className?: string; minHeight?: number }) {
+  // In a card the demo plays by itself: no Replay, no inner panel, and only the room the component needs.
+  if (useContext(InPreview)) {
+    return (
+      <div className={`relative flex w-full items-center justify-center ${className}`} style={{ minHeight: Math.max(0, minHeight - 120) }}>
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={`relative flex w-full items-center justify-center rounded-panel bg-sunken p-6 pt-12 sm:p-10 ${className}`} style={{ minHeight }}>
       {onReplay && (

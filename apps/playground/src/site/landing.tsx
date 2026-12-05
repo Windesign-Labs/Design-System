@@ -35,7 +35,7 @@ import {
 } from "@windesign-ds/react";
 import type { IconComponent } from "@windesign-ds/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
-import { InPreview } from "../showcase/fit-preview";
+import { InPreview, PreviewWindow } from "../showcase/fit-preview";
 import { AccentSection } from "./accent-section";
 import { AgentTeam } from "./agent-team";
 import { CodeBlock, SignInGate } from "./gated-code";
@@ -103,7 +103,7 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
  * A live catalogue demo in a framed card: the name row sits in the shell and
  * links to the component's page, the demo sits in the inset panel.
  */
-function Tile({ slug, className, demo = false, tall = false }: { slug: string; className?: string; demo?: boolean; /** A fixed, taller panel that clips: for blocks and charts. */ tall?: boolean }) {
+function Tile({ slug, className, demo = false, tall = false }: { slug: string; className?: string; demo?: boolean; /** Blocks and charts: shown whole in a preview window. */ tall?: boolean }) {
   const entry = findEntry(slug);
   if (!entry) return null;
   const Render = demo ? (entry.demo ?? entry.preview) : entry.preview;
@@ -128,8 +128,15 @@ function Tile({ slug, className, demo = false, tall = false }: { slug: string; c
           className="size-4 shrink-0 text-icon-secondary transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
         />
       </a>
-      <CardPanel className={cx("flex items-center justify-center overflow-hidden p-5", tall ? "h-80 flex-none" : "min-h-56 flex-1")}>
-        <Render />
+      <CardPanel className={cx("flex flex-1 items-center justify-center overflow-hidden p-5", tall ? "min-h-80" : "min-h-56")}>
+        {tall ? (
+          // Charts and blocks show whole: the window takes their height instead of a fixed crop.
+          <PreviewWindow maxHeight={560}>
+            <Render />
+          </PreviewWindow>
+        ) : (
+          <Render />
+        )}
       </CardPanel>
     </Card>
   );

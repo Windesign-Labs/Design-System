@@ -33,6 +33,7 @@ import {
 import { CodeBlock } from "./gated-code";
 import type { IconComponent } from "@windesign-ds/react";
 import { CATALOG, GROUPS } from "../showcase/catalog";
+import { PreviewWindow } from "../showcase/fit-preview";
 import type { CatalogEntry, Group } from "../showcase/catalog";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { sourceUrl } from "./meta";
@@ -118,7 +119,7 @@ export const NewChip = () => (
  * One entry as a card: the live preview on top, then its name and summary.
  * The name's link stretches over the whole card; the preview itself is inert.
  */
-function EntryCard({ entry, tall = false }: { entry: CatalogEntry; tall?: boolean }) {
+function EntryCard({ entry, size = "small" }: { entry: CatalogEntry; size?: "small" | "wide" | "page" }) {
   return (
     <article
       className={cx(
@@ -127,8 +128,11 @@ function EntryCard({ entry, tall = false }: { entry: CatalogEntry; tall?: boolea
         "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-focus",
       )}
     >
-      <div inert className={cx("relative flex items-center justify-center overflow-hidden p-5", tall ? "h-80" : "h-52")}>
-        {entry.preview()}
+      {/* The whole component, never cropped: the window takes its height and only scales a very tall one down. */}
+      <div inert className={cx("relative flex flex-1 items-center justify-center p-5", size === "small" ? "min-h-52" : "min-h-64")}>
+        <PreviewWindow maxHeight={size === "small" ? 260 : size === "page" ? 420 : 520}>
+          {entry.preview()}
+        </PreviewWindow>
       </div>
       <div className="flex flex-col gap-1 border-t border-line px-4 py-3.5">
         <span className="flex items-center justify-between gap-3">
@@ -150,7 +154,7 @@ function CardGrid({ group, entries }: { group: Group; entries: CatalogEntry[] })
     // grid-cols-1 is minmax(0, 1fr): a wide preview is clipped by its card instead of widening the page on phones.
     <div className={cx("grid grid-cols-1 gap-5", WIDE.includes(group) ? "lg:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3")}>
       {entries.map((entry) => (
-        <EntryCard key={entry.slug} entry={entry} tall={group === "Templates"} />
+        <EntryCard key={entry.slug} entry={entry} size={group === "Templates" ? "page" : WIDE.includes(group) ? "wide" : "small"} />
       ))}
     </div>
   );
