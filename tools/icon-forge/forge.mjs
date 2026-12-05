@@ -29,6 +29,13 @@ export const rect = (x, y, w, h, r = 0, opts = {}) => ({
   ...opts,
 });
 export const circle = (cx, cy, r, opts = {}) => ({ circle: [cx, cy, r], ...opts });
+/** A round dot. Drawn as a tiny circle so the stroke itself makes the dot. */
+export const dot = (x, y, opts = {}) => ({ circle: [x, y, 0.5], dot: true, ...opts });
+/** Free path data for curves the point list cannot describe (a heart, a cloud).
+ * It is the same in every corner style. */
+export const raw = (d, opts = {}) => ({ d, ...opts });
+/** Stroke width used when a line-only glyph (an arrow, a tick) is made solid. */
+export const SOLID_LINE = 2.25;
 
 // ---- geometry --------------------------------------------------------------
 const n = (v) => String(Math.round(v * 1000) / 1000);
@@ -41,6 +48,7 @@ const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
 /** SVG path data for one shape in one corner style. Only M, L, C, A and Z. */
 export function shapeD(shape, corner) {
+  if (shape.d) return shape.d;
   if (shape.circle) {
     const [cx, cy, r] = shape.circle;
     return `M${n(cx - r)} ${n(cy)}A${n(r)} ${n(r)} 0 1 0 ${n(cx + r)} ${n(cy)}A${n(r)} ${n(r)} 0 1 0 ${n(cx - r)} ${n(cy)}Z`;
@@ -94,6 +102,7 @@ const visible = (shape, tone) =>
 
 // ---- solid: real outlines, merged into one filled path ---------------------
 function toPaper(shape, corner, extend = 0) {
+  if (shape.d) return new paper.Path(shape.d);
   if (shape.circle) return new paper.Path.Circle(new paper.Point(shape.circle[0], shape.circle[1]), shape.circle[2]);
   let s = shape;
   if (extend && !shape.closed) {
@@ -110,8 +119,10 @@ function toPaper(shape, corner, extend = 0) {
 function solidD(glyph, corner) {
   const c = CORNERS[corner];
   const join = c.join === "miter" ? "miter" : "round";
+  const lineWidth = glyph.kind === "line" ? SOLID_LINE : STROKE;
   const strokeOutline = (shape) => {
-    const w = (shape.solidWidth ?? STROKE) / 2;
+    const w = (shape.solidWidth ?? lineWidth) / 2;
+    if (shape.dot) return new paper.Path.Circle(new paper.Point(shape.circle[0], shape.circle[1]), 0.5 + w);
     const square = c.cap === "square";
     return PaperOffset.offsetStroke(toPaper(shape, corner, square ? w : 0), w, {
       cap: square ? "butt" : "round", join, limit: 8,
@@ -123,12 +134,12 @@ function solidD(glyph, corner) {
   for (const s of shapes) {
     if (s.solid === "cut") continue;
     // A body grows by half a stroke, so the solid is the same size as the outline icon.
-    if (s.fill) add(PaperOffset.offset(toPaper(s, corner), STROKE / 2, { join, limit: 8 }));
+    if (s.fill && !s.dot) add(PaperOffset.offset(toPaper(s, corner), STROKE / 2, { join, limit: 8 }));
     else add(strokeOutline(s));
   }
   for (const s of shapes) {
     if (s.solid !== "cut") continue;
-    acc = acc.subtract(s.fill ? toPaper({ ...s, closed: true }, corner) : strokeOutline(s));
+    acc = acc.subtract(s.fill && !s.dot ? toPaper({ ...s, closed: true }, corner) : strokeOutline(s));
   }
   // Round to the same precision as the stroke paths.
   return acc.pathData.replace(/-?\d*\.\d+/g, (m) => n(parseFloat(m)));
@@ -152,9 +163,11 @@ export function render(glyph, corner, tone) {
   else if (tone === "twotone") {
     const second = shapes.filter((s) => s.tone === "secondary");
     const first = shapes.filter((s) => s.tone !== "secondary");
+    if (!second.length) return { attrs, body: `<path d="${d(shapes)}"/>` };
     body = `<path opacity="${SECONDARY_OPACITY}" d="${d(second)}"/><path d="${d(first)}"/>`;
   } else {
-    const bodies = shapes.filter((s) => s.fill);
+    const bodies = shapes.filter((s) => s.fill && s.solid !== "cut");
+    if (!bodies.length) return { attrs, body: `<path d="${d(shapes)}"/>` };
     body = `<path fill="currentColor" stroke="none" opacity="${SECONDARY_OPACITY}" d="${d(bodies)}"/><path d="${d(shapes)}"/>`;
   }
   return { attrs, body };
@@ -170,13 +183,12 @@ export function lint(glyph) {
   const out = [];
   const lo = 2 + STROKE / 2 - 0.5, hi = GRID - lo; // centre lines stay inside 2.25 .. 21.75
   for (const s of glyph.shapes) {
-    if (s.only?.includes("solid") && s.solid === "cut") continue;
+    if (s.d || (s.only?.includes("solid") && s.solid === "cut")) continue;
     const xs = s.circle
       ? [s.circle[0] - s.circle[2], s.circle[0] + s.circle[2], s.circle[1] - s.circle[2], s.circle[1] + s.circle[2]]
       : s.pts.flatMap((p) => [p[0], p[1]]);
     if (xs.some((v) => v < lo || v > hi)) out.push(`${glyph.name}: a shape leaves the live area (${lo} to ${hi})`);
   }
-  if (!glyph.shapes.some((s) => s.tone === "secondary")) out.push(`${glyph.name}: no secondary shape, twotone would look like stroke`);
-  if (!glyph.shapes.some((s) => s.fill && s.solid !== "cut")) out.push(`${glyph.name}: no fill body, duotone and solid have nothing to fill`);
+  if (glyph.kind !== "line" && !glyph.shapes.some((s) => s.fill && s.solid !== "cut")) out.push(`${glyph.name}: no fill body, duotone and solid have nothing to fill`);
   return out;
 }

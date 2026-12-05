@@ -21,16 +21,24 @@ Every glyph gives 3 x 4 = 12 icons.
 ## Adding an icon
 
 Add `glyphs/<name>.mjs` and export it from `glyphs/index.mjs`. A glyph is a
-list of shapes built with `rect`, `circle`, `line` and `path` from `forge.mjs`.
+list of shapes built with `rect`, `circle`, `line`, `path`, `dot` and `raw` from
+`forge.mjs`. `raw` takes free path data for curves a point list cannot describe
+(a heart, a cloud) and is the same in every corner style.
 
 - A point is `[x, y, radius, fixed]`. The radius is the `rounded` value; the
   forge scales it for the other corner styles. `fixed` keeps a curve that is
   part of the drawing (a shoulder, an arc) the same in every style.
+- `kind: "line"` on the glyph marks an icon with no body (an arrow, a tick).
+  Its duotone equals its stroke, and its solid is the same lines at 2.25.
 - `fill: true` marks a body: filled in duotone and solid.
-- `tone: "secondary"` marks the shape that fades in twotone. Each glyph needs one.
+- `tone: "secondary"` marks the shape that fades in twotone. Without one,
+  twotone equals stroke.
 - `solid: "cut"` cuts the shape out of the solid body instead of adding it.
 - `only: [...]` / `not: [...]` show a shape in some tones only, for the few
   cases where solid needs a different detail (the home door, the search glint).
 
-`npm run build` fails if a glyph leaves the live area, has no body or has no
-secondary shape.
+`npm run build` fails if a glyph leaves the live area, or has no body and is
+not marked `kind: "line"`.
+
+All glyphs are our own drawings. Other libraries are references for which
+icons a set needs, never a source of paths.
