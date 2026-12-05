@@ -114,6 +114,7 @@ export function ColumnChartCard({
             const radius: [number, number, number, number] = mode === "grouped" || isTop ? (bar ? [0, r, r, 0] : [r, r, 0, 0]) : [0, 0, 0, 0];
             return (
               <Bar
+                activeBar
                 key={s.key}
                 dataKey={s.key}
                 name={s.label}

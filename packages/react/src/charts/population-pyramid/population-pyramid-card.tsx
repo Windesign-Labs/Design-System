@@ -79,8 +79,8 @@ export function PopulationPyramidCard({ data = POPULATION_DATA, title = "Populat
           <YAxis type="category" dataKey="label" {...quietAxis} width={48} />
           <ReferenceLine x={0} stroke={chartColors.comparison} />
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={() => null} />
-          <Bar dataKey="left" stackId="s" hide={state.isHidden("left")} fill={seriesColor(1)} fillOpacity={state.opacity("left")} radius={[6, 0, 0, 6]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
-          <Bar dataKey="right" stackId="s" hide={state.isHidden("right")} fill={seriesColor(3)} fillOpacity={state.opacity("right")} radius={[0, 6, 6, 0]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+          <Bar activeBar dataKey="left" stackId="s" hide={state.isHidden("left")} fill={seriesColor(1)} fillOpacity={state.opacity("left")} radius={[6, 0, 0, 6]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+          <Bar activeBar dataKey="right" stackId="s" hide={state.isHidden("right")} fill={seriesColor(3)} fillOpacity={state.opacity("right")} radius={[0, 6, 6, 0]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

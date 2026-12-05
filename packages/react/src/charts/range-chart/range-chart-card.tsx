@@ -85,7 +85,7 @@ export function RangeChartCard({ data = RANGE_DATA, title = "Temperature range",
           {shape === "area" ? (
             <Area key="area" dataKey="range" type="monotone" stroke={seriesColor(color)} strokeOpacity={0.5} fill={seriesColor(color)} fillOpacity={0.25} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} activeDot={false} />
           ) : (
-            <Bar key="bar" dataKey="range" fill={seriesColor(color)} fillOpacity={0.55} radius={6} barSize={14} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+            <Bar activeBar key="bar" dataKey="range" fill={seriesColor(color)} fillOpacity={0.55} radius={6} barSize={14} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
           )}
           <Line
             dataKey="average"

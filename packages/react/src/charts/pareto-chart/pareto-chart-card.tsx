@@ -80,7 +80,7 @@ export function ParetoChartCard({ data = PARETO_DATA, title = "Tickets by reason
           <YAxis yAxisId="share" orientation="right" {...quietAxis} width={44} domain={[0, 1]} tickFormatter={(v: number) => format.percent(v)} />
           <ReferenceLine yAxisId="share" y={threshold} stroke={chartColors.neutral} strokeDasharray="5 5" />
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={() => null} />
-          <Bar yAxisId="count" dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS}>
+          <Bar activeBar yAxisId="count" dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS}>
             {rows.map((r, i) => (
               <Cell key={r.label} fill={seriesColor(2)} fillOpacity={i < vital ? 1 : 0.4} />
             ))}

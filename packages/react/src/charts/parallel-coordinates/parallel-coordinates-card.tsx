@@ -108,7 +108,7 @@ export function ParallelCoordinatesCard({ data = PARALLEL_DATA, axes = PARALLEL_
                   className="cursor-default"
                   initial={m.reduce ? false : { pathLength: 0 }}
                   animate={{ pathLength: 1, opacity: on ? 0.9 : 0.12 }}
-                  transition={m.enter(k, 0.05)}
+                  transition={m.enterHover(k, 0.05)}
                   onMouseEnter={() => setActive(d.label)}
                 />
               );

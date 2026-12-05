@@ -88,8 +88,9 @@ export function ItemChartCard({ data = ITEM_DATA, title = "Seats by party", clas
                   cy={p.y}
                   r={layout.dot}
                   fill={seriesColor(d.i + 1)}
-                  initial={m.reduce ? false : { opacity: 0, scale: 0 }}
-                  animate={{ opacity: state.opacity(d.label), scale: 1 }}
+                  opacity={state.opacity(d.label)}
+                  initial={m.reduce ? false : { scale: 0 }}
+                  animate={{ scale: 1 }}
                   transition={m.reduce ? { duration: 0 } : { ...m.move, delay: (k / layout.points.length) * 0.6 }}
                   onMouseEnter={() => state.setHovered(d.label)}
                   onMouseLeave={() => state.setHovered(null)}

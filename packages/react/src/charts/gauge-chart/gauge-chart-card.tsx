@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ChartCard, ChartToggle, chartColors, seriesColor } from "../shared/chart-card";
-import { arcPath, polar, useChartMotion, useElementSize } from "../shared/chart-kit";
+import { arcPath, polar, svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
  * Gauge: one reading on a dial, with coloured bands for the good, watch and
@@ -98,7 +98,7 @@ export function GaugeChartCard({
                   );
                 })}
                 <motion.g
-                  style={{ transformOrigin: `${c}px ${c}px` }}
+                  style={svgOrigin(c, c)}
                   initial={m.reduce ? false : { rotate: START }}
                   animate={{ rotate: angle(value) }}
                   transition={m.reduce ? { duration: 0 } : { type: "spring", stiffness: 70, damping: 11 }}
@@ -114,7 +114,7 @@ export function GaugeChartCard({
                 <motion.path
                   d={arcPath(c, c, r - 26, r, START, angle(value))}
                   fill={band ? TONE[band.tone] : seriesColor(1)}
-                  style={{ transformOrigin: `${c}px ${c}px` }}
+                  style={svgOrigin(c, c)}
                   initial={m.reduce ? false : { opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={m.enter()}

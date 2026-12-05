@@ -121,7 +121,7 @@ export function PolarChartCard({ data = POLAR_DATA, directions = POLAR_DIRECTION
                         fill={seriesColor(s.i + 1)}
                         initial={false}
                         animate={{ opacity: dim ? 0.3 : 1 }}
-                        transition={m.move}
+                        transition={m.hover}
                       />
                     );
                   })}

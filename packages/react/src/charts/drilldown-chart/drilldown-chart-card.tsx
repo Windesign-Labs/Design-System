@@ -87,7 +87,7 @@ export function DrilldownChartCard({ data = DRILLDOWN_DATA, title = "Browser sha
               <XAxis dataKey="label" {...quietAxis} tickMargin={10} />
               <YAxis {...quietAxis} width={40} tickFormatter={(v: number) => `${v}${unit}`} />
               <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={(props) => <ChartTooltip {...props} formatValue={f} />} />
-              <Bar dataKey="value" name={parent?.label ?? "Share"} radius={[8, 8, 0, 0]} maxBarSize={56} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} onClick={(_, i) => drill(i)}>
+              <Bar activeBar dataKey="value" name={parent?.label ?? "Share"} radius={[8, 8, 0, 0]} maxBarSize={56} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} onClick={(_, i) => drill(i)}>
                 {rows.map((r, i) => (
                   <Cell
                     key={r.label}

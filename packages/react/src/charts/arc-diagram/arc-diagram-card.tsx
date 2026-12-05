@@ -68,7 +68,7 @@ export function ArcDiagramCard({ data = ARC_DATA, title = "Weekly services", cla
                   strokeLinecap="round"
                   initial={m.reduce ? false : { pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: on ? 0.7 : 0.08 }}
-                  transition={m.enter(i, 0.05)}
+                  transition={m.enterHover(i, 0.05)}
                 />
               );
             })}

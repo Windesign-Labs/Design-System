@@ -98,6 +98,7 @@ export function ComboChartCard({
             )}
           />
           <Bar
+            activeBar
             yAxisId="count"
             dataKey="count"
             name={countLabel}

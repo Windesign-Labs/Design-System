@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ChartCard, seriesActiveColor } from "../shared/chart-card";
-import { useChartMotion, useElementSize } from "../shared/chart-kit";
+import { svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
  * Word Cloud: words sized by how often they come up, packed around the
@@ -91,10 +91,10 @@ export function WordCloudCard({ data = WORD_CLOUD_DATA, title = "What customers 
                 textAnchor="middle"
                 dominantBaseline="central"
                 fill={seriesActiveColor((w.i % 5) + 1)}
-                style={{ fontSize: w.size, fontWeight: 600, transformOrigin: `${w.x}px ${w.y}px`, cursor: "default" }}
+                style={{ fontSize: w.size, fontWeight: 600, cursor: "default", ...svgOrigin(w.x, w.y) }}
                 initial={m.reduce ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: active === null || active === w.text ? 1 : 0.3, scale: 1 }}
-                transition={m.enter(w.i, 0.025)}
+                transition={m.reduce ? { duration: 0 } : { ...m.enter(w.i, 0.025), opacity: m.hover }}
                 onMouseEnter={() => setActive(w.text)}
               >
                 {w.text}

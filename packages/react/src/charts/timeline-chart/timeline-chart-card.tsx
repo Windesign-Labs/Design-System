@@ -68,7 +68,7 @@ export function TimelineChartCard({ data = TIMELINE_DATA, title = "Company miles
                 style={{ left: x, top: up ? 0 : mid - 6, height: mid + 6, justifyContent: up ? "flex-start" : "flex-end", flexDirection: up ? "column" : "column-reverse" }}
                 initial={m.reduce ? false : { opacity: 0, y: up ? -8 : 8 }}
                 animate={{ opacity: active === null || active === i ? 1 : 0.4, y: 0 }}
-                transition={m.enter(i + 2, 0.08)}
+                transition={m.enterHover(i + 2, 0.08)}
                 onMouseEnter={() => setActive(i)}
               >
                 <div className="flex w-full flex-col items-center gap-0.5 rounded-xl bg-surface px-2 py-1.5 text-center shadow-hairline">

@@ -135,7 +135,7 @@ export function NetworkGraphCard({ data = NETWORK_DATA, title = "Service map", c
                   strokeWidth={on ? 2 : 1}
                   initial={m.reduce ? false : { x1: width / 2, y1: HEIGHT / 2, x2: width / 2, y2: HEIGHT / 2, opacity: 0 }}
                   animate={{ x1: p.x, y1: p.y, x2: q.x, y2: q.y, opacity: active === null || on ? 1 : 0.25 }}
-                  transition={m.enter()}
+                  transition={m.enterHover()}
                 />
               );
             })}
@@ -147,7 +147,7 @@ export function NetworkGraphCard({ data = NETWORK_DATA, title = "Service map", c
                   key={n.id}
                   initial={m.reduce ? false : { x: width / 2, y: HEIGHT / 2, opacity: 0 }}
                   animate={{ x: p.x, y: p.y, opacity: active === null || near.has(i) ? 1 : 0.3 }}
-                  transition={m.enter(i, 0.02)}
+                  transition={m.enterHover(i, 0.02)}
                   onMouseEnter={() => setActive(i)}
                 >
                   <circle r={r} fill={seriesColor(n.group + 1)} stroke={chartColors.surface} strokeWidth={2} />

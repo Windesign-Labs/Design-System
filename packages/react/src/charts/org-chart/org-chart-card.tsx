@@ -136,7 +136,7 @@ export function OrgChartCard({ data = ORG_DATA, title = "Leadership team", class
                 style={{ left: pos.x, top: pos.y, width: NODE_W, height: NODE_H }}
                 initial={m.reduce ? false : { opacity: 0, y: -8 }}
                 animate={{ opacity: active === null || line.has(p.id) ? 1 : 0.45, y: 0 }}
-                transition={m.enter(pos.depth, 0.18)}
+                transition={m.enterHover(pos.depth, 0.18)}
                 onMouseEnter={() => setActive(p.id)}
               >
                 <Avatar size="sm" initials={initials(p.name)} color={(["blue", "lime", "pink", "neutral"] as const)[i % 4]} />

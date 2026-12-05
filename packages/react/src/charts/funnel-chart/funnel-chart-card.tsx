@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChartToggle, ChartCard, format, seriesColor } from "../shared/chart-card";
 import { easing } from "../../motion/tokens";
+import { CHART_HOVER } from "../shared/chart-kit";
 
 /**
  * Funnel Chart: people moving through ordered stages, left to right. Each
@@ -103,7 +104,7 @@ export function FunnelChartCard({ data = FUNNEL_DATA, title = "Checkout funnel",
                       fill={seriesColor(color)}
                       initial={reduceMotion ? false : { opacity: 0 }}
                       animate={{ opacity: dim ? 0.08 : 0.2 }}
-                      transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.25 + i * 0.1 }}
+                      transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.25 + i * 0.1, opacity: reduceMotion ? { duration: 0 } : CHART_HOVER }}
                     />
                   )}
                   <motion.rect
@@ -113,7 +114,7 @@ export function FunnelChartCard({ data = FUNNEL_DATA, title = "Checkout funnel",
                     fill={seriesColor(color)}
                     initial={reduceMotion ? false : { y: PLOT_HEIGHT / 2, height: 0 }}
                     animate={{ y, height, opacity: dim ? 0.45 : 1 }}
-                    transition={{ duration: 0.7, delay: reduceMotion ? 0 : i * 0.1, ease: easing.enter }}
+                    transition={{ duration: 0.7, delay: reduceMotion ? 0 : i * 0.1, ease: easing.enter, opacity: reduceMotion ? { duration: 0 } : CHART_HOVER }}
                   />
                 </g>
               );

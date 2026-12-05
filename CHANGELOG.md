@@ -36,6 +36,23 @@ hovering a series fades the others, `SeriesLegend` switches series on and off,
 and nothing moves under reduced motion. `AnimatedArc` tweens ring segments by
 angle so they never flip mid-sweep.
 
+### Charts: quick hover highlight everywhere
+
+- Hovering a part of any chart now highlights it at once: the rest fade back
+  over the base duration (150ms) with the standard ease and no delay, even on
+  charts whose entry is staggered. `CHART_HOVER` and `useChartMotion().hover`,
+  `enterHover` and `moveHover` give the hover its own timing.
+- Bar charts (recharts) dim the other bars when a column is hovered, and
+  scatter points, radial bars, radar shapes, `BarListCard`, `StageBarsCard`
+  and `BarRaceChartCard` rows get the same spotlight (CSS in `base.css`, with
+  the `bui-chart-rows` class for row lists).
+- Colour and opacity changes on chart SVG ease instead of switching suddenly,
+  and stop under reduced motion.
+- **Fix:** the `GaugeChartCard` needle now turns round the hub. `svgOrigin()`
+  sets motion's `originX`/`originY` with `transformBox: "view-box"`; the same
+  fix applies to variable pie, box plot, word cloud, Gantt and the agent
+  creator's blink.
+
 ### One theme: the Smooth design theme
 
 - The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon

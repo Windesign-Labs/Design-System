@@ -25,6 +25,12 @@ export const CHART_ENTER_MS = effectDuration.reveal * 1000;
 export const CHART_ENTER = { duration: effectDuration.reveal, ease: easing.enter } as const;
 /** State changes after entry: highlight, re-layout, swaps. */
 export const CHART_MOVE = { duration: duration.move, ease: easing.glide } as const;
+/**
+ * Highlighting a part on hover: quick and never delayed, so the part answers
+ * the pointer at once and still eases. Use it for opacity and colour changes,
+ * even on elements whose entry is staggered.
+ */
+export const CHART_HOVER = { duration: duration.base, ease: easing.standard, delay: 0 } as const;
 /** Opacity of a series that is not the one being looked at. */
 export const DIM_OPACITY = 0.2;
 
@@ -37,12 +43,26 @@ export function useChartMotion() {
       /** Delay-staggered entry for item `i`. */
       enter: (i = 0, step = 0.06) => (reduce ? { duration: 0 } : { ...CHART_ENTER, delay: i * step }),
       move: reduce ? { duration: 0 } : CHART_MOVE,
+      hover: reduce ? { duration: 0 } : CHART_HOVER,
+      /** Entry for item `i`, with opacity (the hover highlight) on the quick hover timing. */
+      enterHover: (i = 0, step = 0.06) => (reduce ? { duration: 0 } : { ...CHART_ENTER, delay: i * step, opacity: CHART_HOVER }),
+      /** A move, with opacity on the quick hover timing. */
+      moveHover: reduce ? { duration: 0 } : { ...CHART_MOVE, opacity: CHART_HOVER },
       /** For recharts' `isAnimationActive`. */
       animate: !reduce,
     }),
     [reduce],
   );
 }
+
+/**
+ * Transform origin for a `motion` SVG element in the chart's own coordinates.
+ * Without `transformBox: "view-box"` the browser measures the origin from the
+ * element's own box, and motion writes its own `transform-origin` from
+ * `originX`/`originY` (50% by default), so both are set here or rotations and
+ * scales pivot in the wrong place.
+ */
+export const svgOrigin = (x: number, y: number) => ({ transformBox: "view-box" as const, originX: `${x}px`, originY: `${y}px` });
 
 /** Width (and height) of an element, kept current with a ResizeObserver. */
 export function useElementSize<T extends HTMLElement = HTMLDivElement>(): [RefObject<T | null>, { width: number; height: number }] {

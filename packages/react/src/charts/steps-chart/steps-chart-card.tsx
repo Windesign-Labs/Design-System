@@ -92,7 +92,7 @@ export function StepsChartCard({ data: all = STEPS_DATA, goal = 10000, title = "
           <YAxis {...quietAxis} width={36} tickCount={4} tickFormatter={format.compact} />
           <Tooltip cursor={false} content={(props) => <ChartTooltip {...props} formatValue={(v) => `${format.number(v)} ${unit}`} />} />
           <ReferenceLine y={goal} stroke={chartColors.neutral} strokeDasharray="5 5" strokeWidth={1.5} />
-          <Bar dataKey="value" name="Steps" radius={[6, 6, 6, 6]} maxBarSize={20} animationDuration={500}>
+          <Bar activeBar dataKey="value" name="Steps" radius={[6, 6, 6, 6]} maxBarSize={20} animationDuration={500}>
             {data.map((d, i) => (
               <Cell
                 key={i}

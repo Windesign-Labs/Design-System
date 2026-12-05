@@ -46,7 +46,7 @@ export function StageBarsCard({ data = STAGE_DATA, title = "Hiring pipeline", cl
       plotClassName="h-auto"
       className={className}
     >
-      <ol className="flex flex-col gap-2.5 pb-1">
+      <ol className="bui-chart-rows flex flex-col gap-2.5 pb-1">
         {data.map((stage, i) => {
           const prev = data[i - 1];
           return (

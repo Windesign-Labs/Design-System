@@ -95,7 +95,7 @@ export function PyramidChartCard({ data = PYRAMID_DATA, title = "Sales pipeline"
                     fill={seriesColor(i + 1)}
                     initial={m.reduce ? false : { opacity: 0, y: -12 }}
                     animate={{ opacity: active === null || active === i ? 1 : 0.35, y: 0 }}
-                    transition={m.enter(k, 0.08)}
+                    transition={m.enterHover(k, 0.08)}
                   />
                   <line x1={cx + (a + b) / 2 + 4} x2={labelX - 4} y1={(y0 + y1) / 2} y2={(y0 + y1) / 2} stroke="var(--ds-color-border-default)" />
                   <text x={labelX} y={(y0 + y1) / 2} dominantBaseline="middle" className="fill-fg-secondary text-caption-strong">

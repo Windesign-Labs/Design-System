@@ -95,7 +95,7 @@ export function DependencyWheelCard({ data = DEPENDENCY_DATA, title = "Paths bet
                   fill={seriesColor(rb.color)}
                   initial={m.reduce ? false : { opacity: 0 }}
                   animate={{ opacity: on ? 0.55 : 0.06 }}
-                  transition={m.reduce ? { duration: 0 } : { ...m.move, delay: 0.4 + i * 0.03 }}
+                  transition={m.reduce ? { duration: 0 } : { ...m.hover, delay: 0 }}
                 />
               );
             })}

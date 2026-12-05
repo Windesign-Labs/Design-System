@@ -63,7 +63,7 @@ export function MultiAxisChartCard({ data = MULTI_AXIS_DATA, title = "Weather by
           <YAxis yAxisId="temp" orientation="right" {...quietAxis} width={36} tick={tick(2)} tickFormatter={(v: number) => `${v}°`} hide={state.isHidden("temp")} />
           <YAxis yAxisId="pressure" orientation="right" {...quietAxis} width={44} domain={[1000, 1025]} tick={tick(4)} hide={state.isHidden("pressure")} />
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={(props) => <ChartTooltip {...props} formatValue={(v) => String(v)} />} />
-          <Bar yAxisId="rain" dataKey="rain" name="Rainfall" hide={state.isHidden("rain")} fill={seriesColor(1)} fillOpacity={state.opacity("rain") * 0.85} radius={[6, 6, 0, 0]} maxBarSize={28} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+          <Bar activeBar yAxisId="rain" dataKey="rain" name="Rainfall" hide={state.isHidden("rain")} fill={seriesColor(1)} fillOpacity={state.opacity("rain") * 0.85} radius={[6, 6, 0, 0]} maxBarSize={28} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
           <Line yAxisId="temp" dataKey="temp" name="Temperature" type="monotone" hide={state.isHidden("temp")} stroke={seriesActiveColor(2)} strokeOpacity={state.opacity("temp")} strokeWidth={2.5} dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
           <Line yAxisId="pressure" dataKey="pressure" name="Pressure" type="monotone" hide={state.isHidden("pressure")} stroke={seriesActiveColor(4)} strokeOpacity={state.opacity("pressure")} strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
         </ComposedChart>

@@ -136,7 +136,7 @@ export function CandlestickChartCard({ data = CANDLESTICK_DATA, title = "Share p
               {style === "line" ? (
                 <Line dataKey="close" type="monotone" stroke={seriesActiveColor(1)} strokeWidth={2} dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
               ) : (
-                <Bar dataKey="range" shape={shape} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+                <Bar activeBar dataKey="range" shape={shape} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
               )}
             </ComposedChart>
           </ResponsiveContainer>
@@ -147,7 +147,7 @@ export function CandlestickChartCard({ data = CANDLESTICK_DATA, title = "Share p
               <XAxis dataKey="label" {...quietAxis} tickMargin={6} minTickGap={40} />
               <YAxis {...quietAxis} width={44} orientation="right" tickFormatter={format.compact} tickCount={2} />
               <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={() => null} />
-              <Bar dataKey="volume" isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS}>
+              <Bar activeBar dataKey="volume" isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS}>
                 {view.map((d) => (
                   <Cell key={d.label} fill={d.close >= d.open ? UP : DOWN} fillOpacity={0.45} />
                 ))}

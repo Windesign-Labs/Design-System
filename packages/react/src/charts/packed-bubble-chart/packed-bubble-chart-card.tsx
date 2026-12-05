@@ -142,7 +142,7 @@ export function PackedBubbleChartCard({ data = PACKED_BUBBLE_DATA, title = "Emis
                   key={it.label}
                   initial={m.reduce ? false : { x: width / 2, y: HEIGHT / 2, scale: 0, opacity: 0 }}
                   animate={{ x: c.x, y: c.y, scale: 1, opacity: dim ? 0.3 : 1 }}
-                  transition={m.reduce ? { duration: 0 } : { ...m.move, delay: i * 0.015 }}
+                  transition={m.reduce ? { duration: 0 } : { ...m.move, delay: i * 0.015, opacity: m.hover }}
                   onMouseEnter={() => setActive(it.label)}
                 >
                   <circle r={c.r} fill={seriesColor(it.gi + 1)} fillOpacity={0.85} />

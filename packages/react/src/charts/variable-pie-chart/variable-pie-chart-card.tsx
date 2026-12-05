@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ChartCard, SERIES_SWATCH, format, seriesColor } from "../shared/chart-card";
-import { arcPath, useChartMotion, useElementSize } from "../shared/chart-kit";
+import { arcPath, svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
  * Variable Pie: each slice's angle is one measure and its reach another. Here
@@ -74,10 +74,10 @@ export function VariablePieChartCard({ data = VARIABLE_PIE_DATA, title = "Area a
                   key={d.label}
                   d={arcPath(c, c, inner, outer, start + 0.6, start + sweep - 0.6)}
                   fill={seriesColor(i + 1)}
-                  style={{ transformOrigin: `${c}px ${c}px` }}
+                  style={svgOrigin(c, c)}
                   initial={m.reduce ? false : { scale: 0.2, opacity: 0 }}
-                  animate={{ scale: active === i ? 1.04 : 1, opacity: active === null || active === i ? 1 : 0.35 }}
-                  transition={m.enter(i, 0.08)}
+                  animate={{ scale: active === i ? 1.05 : 1, opacity: active === null || active === i ? 1 : 0.35 }}
+                  transition={m.reduce ? { duration: 0 } : { ...m.enter(i, 0.08), opacity: m.hover }}
                   onMouseEnter={() => setActive(i)}
                 />
               );

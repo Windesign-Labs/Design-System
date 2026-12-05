@@ -80,7 +80,7 @@ export function DumbbellChartCard({ data = DUMBBELL_DATA, title = "First respons
               const y = i * ROW + ROW / 2;
               const good = lowerIsBetter ? d.after <= d.before : d.after >= d.before;
               return (
-                <motion.g key={d.label} onMouseEnter={() => setActive(i)} animate={{ opacity: active === null || active === i ? 1 : 0.35 }} transition={m.move}>
+                <motion.g key={d.label} onMouseEnter={() => setActive(i)} animate={{ opacity: active === null || active === i ? 1 : 0.35 }} transition={m.hover}>
                   <rect x={0} width={width} y={y - ROW / 2} height={ROW} fill="transparent" />
                   <text x={0} y={y} dominantBaseline="middle" className="fill-fg-secondary text-caption-strong">
                     {d.label}

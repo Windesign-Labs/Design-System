@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ChartCard, ChartToggle, chartColors, seriesActiveColor, seriesColor } from "../shared/chart-card";
-import { niceTicks, useChartMotion, useElementSize } from "../shared/chart-kit";
+import { niceTicks, svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
  * Box Plot: how values spread in each group. The box runs from the lower to
@@ -87,10 +87,10 @@ export function BoxPlotChartCard({ data = BOX_PLOT_DATA, title = "Page load by r
               const dim = active !== null && active !== i ? 0.35 : 1;
               const stroke = seriesActiveColor(color);
               return (
-                <motion.g key={d.label} onMouseEnter={() => setActive(i)} animate={{ opacity: dim }} transition={m.move} style={{ transformOrigin: `${cx}px ${y(med)}px` }}>
+                <motion.g key={d.label} onMouseEnter={() => setActive(i)} animate={{ opacity: dim }} transition={m.hover}>
                   <rect x={cx - slot / 2} width={slot} y={0} height={HEIGHT - 24} fill="transparent" />
                   {view === "box" ? (
-                    <motion.g key="box" style={{ transformOrigin: `${cx}px ${y(med)}px` }} initial={m.reduce ? false : { scaleY: 0, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} transition={m.enter(i)}>
+                    <motion.g key="box" style={svgOrigin(cx, y(med))} initial={m.reduce ? false : { scaleY: 0, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} transition={m.enter(i)}>
                       <line x1={cx} x2={cx} y1={y(hi)} y2={y(q3)} stroke={stroke} strokeWidth={1.5} />
                       <line x1={cx} x2={cx} y1={y(q1)} y2={y(lo)} stroke={stroke} strokeWidth={1.5} />
                       <line x1={cx - bw / 4} x2={cx + bw / 4} y1={y(hi)} y2={y(hi)} stroke={stroke} strokeWidth={1.5} />
@@ -102,7 +102,7 @@ export function BoxPlotChartCard({ data = BOX_PLOT_DATA, title = "Page load by r
                       ))}
                     </motion.g>
                   ) : (
-                    <motion.g key="error" style={{ transformOrigin: `${cx}px ${y(d.mean)}px` }} initial={m.reduce ? false : { scaleY: 0, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} transition={m.enter(i)}>
+                    <motion.g key="error" style={svgOrigin(cx, y(d.mean))} initial={m.reduce ? false : { scaleY: 0, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} transition={m.enter(i)}>
                       <line x1={cx} x2={cx} y1={y(d.mean + d.error)} y2={y(d.mean - d.error)} stroke={stroke} strokeWidth={1.5} />
                       <line x1={cx - 8} x2={cx + 8} y1={y(d.mean + d.error)} y2={y(d.mean + d.error)} stroke={stroke} strokeWidth={1.5} />
                       <line x1={cx - 8} x2={cx + 8} y1={y(d.mean - d.error)} y2={y(d.mean - d.error)} stroke={stroke} strokeWidth={1.5} />

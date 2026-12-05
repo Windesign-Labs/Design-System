@@ -138,7 +138,7 @@ export function TreemapChartCard({ data = TREEMAP_DATA, title = "Cloud spend", f
                 opacity: active === null || active === key ? 1 - c.rank * 0.45 : 0.3,
                 scale: 1,
               }}
-              transition={m.reduce ? { duration: 0 } : { ...m.move, delay: open === null ? i * 0.02 : 0 }}
+              transition={m.reduce ? { duration: 0 } : { ...m.move, delay: open === null ? i * 0.02 : 0, opacity: m.hover }}
               onMouseEnter={() => setActive(key)}
               onFocus={() => setActive(key)}
               onClick={() => open === null && setOpen(c.gi)}

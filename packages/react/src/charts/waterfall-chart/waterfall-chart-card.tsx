@@ -120,7 +120,7 @@ export function WaterfallChartCard({ data = WATERFALL_DATA, title = "Recurring r
                     fill={TONE[st.kind]}
                     initial={m.reduce ? false : { y: st.kind === "down" ? yTop : y(st.from), height: 0 }}
                     animate={{ y: yTop, height: h, opacity: active === null || active === i ? 1 : 0.4 }}
-                    transition={m.enter(i, 0.08)}
+                    transition={m.enterHover(i, 0.08)}
                   />
                   {slot > 46 && (
                     <text x={cx} y={HEIGHT - 6} textAnchor="middle" className="fill-fg-secondary text-caption">

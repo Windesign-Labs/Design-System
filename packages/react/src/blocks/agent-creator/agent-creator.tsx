@@ -136,7 +136,7 @@ export function AgentAvatar({ color, shape = "circle", expression = "calm", spea
 
       {/* Eyes, blinking every few seconds. */}
       <motion.g
-        style={{ transformOrigin: "48px 44px" }}
+        style={{ transformBox: "view-box", originX: "48px", originY: "44px" }}
         animate={reduceMotion ? undefined : { scaleY: [1, 1, 0.1, 1] }}
         transition={{ duration: 4, times: [0, 0.92, 0.96, 1], repeat: Infinity }}
         fill={paper}

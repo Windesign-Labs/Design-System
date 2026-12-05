@@ -83,7 +83,7 @@ export function HistogramChartCard({ data = HISTOGRAM_DATA, title = "Response ti
           <XAxis dataKey="label" {...quietAxis} tickMargin={10} interval="preserveStartEnd" minTickGap={24} />
           <YAxis {...quietAxis} width={36} />
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={(props) => <ChartTooltip {...props} formatValue={(v) => String(Math.round(v))} />} />
-          <Bar dataKey="count" name="Requests" fill={seriesColor(color)} radius={[4, 4, 0, 0]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+          <Bar activeBar dataKey="count" name="Requests" fill={seriesColor(color)} radius={[4, 4, 0, 0]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
           {curve && <Line dataKey="normal" name="Normal" type="monotone" stroke={seriesActiveColor(7)} strokeWidth={2.25} dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />}
         </ComposedChart>
       </ResponsiveContainer>

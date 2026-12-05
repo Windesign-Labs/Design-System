@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ChartCard, SERIES_SWATCH, seriesColor } from "../shared/chart-card";
-import { useChartMotion, useElementSize } from "../shared/chart-kit";
+import { svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
  * Gantt Chart: tasks as bars across a calendar, grouped by workstream, with
@@ -137,7 +137,7 @@ export function GanttChartCard({ data = GANTT_DATA, start = GANTT_START, today =
                       height={16}
                       rx={3}
                       fill={seriesColor(gi + 1)}
-                      style={{ transformOrigin: `${x(t.start)}px ${y + 11}px` }}
+                      style={svgOrigin(x(t.start), y + 11)}
                       initial={m.reduce ? { rotate: 45 } : { rotate: 45, scale: 0 }}
                       animate={{ rotate: 45, scale: 1 }}
                       transition={m.enter(i, 0.06)}

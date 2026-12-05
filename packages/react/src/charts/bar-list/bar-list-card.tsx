@@ -75,7 +75,7 @@ export function BarListCard({ data = BAR_LIST_DATA, title = "Top sources", barCl
       plotClassName="h-auto"
       className={className}
     >
-      <ol className="flex flex-col gap-1.5 pb-1">
+      <ol className="bui-chart-rows flex flex-col gap-1.5 pb-1">
         {rows.map((row, i) => (
           <li key={`${tab}-${row.label}`} className="relative flex h-9 items-center justify-between gap-4 overflow-hidden rounded-lg px-3">
             <motion.span

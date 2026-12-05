@@ -117,7 +117,7 @@ export function SunburstChartCard({ data = SUNBURST_DATA, title = "Headcount", u
                   strokeWidth={1.5}
                   initial={false}
                   animate={{ opacity: dim ? 0.3 : n.depth <= 1 ? 1 : 1 - (n.depth - 1) * 0.22 }}
-                  transition={m.move}
+                  transition={m.hover}
                   onMouseEnter={() => setActive(n.id)}
                   onClick={() => {
                     if (n.depth === 0) setPath((p) => p.slice(0, -1));

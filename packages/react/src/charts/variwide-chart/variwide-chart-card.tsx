@@ -90,7 +90,7 @@ export function VariwideChartCard({ data = VARIWIDE_DATA, title = "Revenue per p
                     fill={seriesColor(i + 1)}
                     initial={m.reduce ? false : { y: PLOT, height: 0 }}
                     animate={{ y: PLOT - h, height: h, opacity: active === null || active === i ? 1 : 0.35 }}
-                    transition={m.enter(i)}
+                    transition={m.enterHover(i)}
                   />
                   {w > 44 && (
                     <text x={left + w / 2} y={PLOT + 18} textAnchor="middle" className="fill-fg-secondary text-caption">

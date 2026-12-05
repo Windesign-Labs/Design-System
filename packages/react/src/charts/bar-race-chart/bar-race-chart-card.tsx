@@ -104,7 +104,7 @@ export function BarRaceChartCard({ data = RACE_DATA, frames = RACE_FRAMES, title
       }
       className={className}
     >
-      <ol className="flex flex-col gap-1.5" aria-hidden>
+      <ol className="bui-chart-rows flex flex-col gap-1.5" aria-hidden>
         {ranked.map((s) => (
           <motion.li key={s.label} layout={!m.reduce} transition={m.move} className="flex items-center gap-3">
             <span className="w-16 shrink-0 truncate text-body-sm-strong text-fg-secondary">{s.label}</span>

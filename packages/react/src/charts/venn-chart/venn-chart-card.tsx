@@ -80,7 +80,7 @@ export function VennChartCard({ data = VENN_DATA, title = "Users by product surf
                 strokeWidth={1.5}
                 initial={m.reduce ? false : { cx: cx + (p.x - cx) * 2.4, cy: cy + (p.y - cy) * 2.4, opacity: 0 }}
                 animate={{ cx: p.x, cy: p.y, opacity: 1, fillOpacity: active === null ? 0.28 : active === i ? 0.5 : 0.08 }}
-                transition={m.enter(i, 0.1)}
+                transition={m.reduce ? { duration: 0 } : { ...m.enter(i, 0.1), fillOpacity: m.hover }}
                 onMouseEnter={() => setActive(i)}
               />
             ))}
