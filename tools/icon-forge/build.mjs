@@ -38,4 +38,6 @@ const sources = Object.fromEntries(glyphs.map((g) => {
 }));
 writeFileSync(join(out, "sources.json"), lines(Object.entries(sources)));
 writeFileSync(join(out, "index.html"), readFileSync(join(here, "showcase.template.html"), "utf8"));
+mkdirSync(join(out, "fonts"), { recursive: true });
+for (const f of ["inter-latin.woff2", "inter-latin-ext.woff2", "jetbrains-mono-latin.woff2"]) writeFileSync(join(out, "fonts", f), readFileSync(join(here, "fonts", f)));
 console.log(`${Object.keys(data).length} glyphs x ${Object.keys(CORNERS).length} corners x ${TONES.length} tones = ${Object.keys(data).length * 12} icons`);
