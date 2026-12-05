@@ -169,6 +169,13 @@
   color: var(--ds-color-text-primary);
   box-shadow: inset 0 0 0 1px var(--ds-color-border-field), var(--ds-elevation-raised);
 }
+/* A group whose selection is drawn by one sliding tile (ToolRail): the
+   buttons themselves stay clear so the tile can glide between them. */
+.bui-toggle-slide .bui-toggle[data-selected] {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--ds-color-accent-600);
+}
 .bui-toggle[data-selected][data-disabled] {
   opacity: 0.5;
 }

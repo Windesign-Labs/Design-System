@@ -65,6 +65,28 @@ angle so they never flip mid-sweep.
 - **DashboardSidebar:** the current page's fill slides from row to row
   (300ms glide) instead of jumping.
 
+### Agent UI: workspace pieces
+
+A new "Agent UI" group in the catalog, the first batch of the agent-tool
+interactions rebuilt on our own components (each page has a Replay demo).
+
+- **ToolRail:** a vertical canvas tool rail. One accent tile slides between
+  tools, every tool has a tooltip with its shortcut, and the letters pick a
+  tool while the rail has focus.
+- **ZoomBar:** undo, redo, zoom out, the level (click to reset to 100%,
+  the number fades as it changes), zoom in and fit.
+- **RunDrawer:** a workflow's run in a resizable drawer: state chip, time,
+  tokens and cost, Stop, and Steps (a timeline with nested model and tool
+  calls), Log and Data tabs. It folds, follows the live run, and stacks its
+  head on narrow screens.
+- **FileExplorer:** the project tree with M, A and D marks on files the
+  agent changed, a dot on folders that hold changes, a filter box and an
+  "Only changed" switch.
+- **CommandMenu:** new `onAsk` and `askLabel`. With them, the last row hands
+  whatever was typed to the agent.
+- `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
+  the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
+
 ### One theme: the Smooth design theme
 
 - The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon

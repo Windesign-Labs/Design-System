@@ -14,7 +14,7 @@ import { Page, PageHeader, SectionHeading } from "./pages";
  * yet: the paid buttons say so.
  */
 
-export const PRO_GROUPS: Group[] = ["Pro", "Blocks", "Charts", "Templates"];
+export const PRO_GROUPS: Group[] = ["Pro", "Blocks", "Agent UI", "Charts", "Templates"];
 const count = (group: Group) => CATALOG.filter((entry) => entry.group === group).length;
 export const FREE_COUNT = CATALOG.filter((entry) => !PRO_GROUPS.includes(entry.group) && entry.group !== "Foundations").length;
 export const PRO_COUNT = CATALOG.filter((entry) => PRO_GROUPS.includes(entry.group)).length;

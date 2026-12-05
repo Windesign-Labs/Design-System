@@ -110,6 +110,7 @@ import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
 import { MORE_CHART_ENTRIES } from "./chart-entries";
+import { AGENT_ENTRIES } from "./agent-entries";
 import { NINE_ENTRIES } from "./nine-demos";
 import { GoogleSignInDemo } from "../site/google-auth";
 import { EFFECT_UI_ENTRIES } from "./effects-ui-demos";
@@ -190,6 +191,7 @@ export type Group =
   | "Layout"
   | "Dates"
   | "Blocks"
+  | "Agent UI"
   | "Charts"
   | "Templates";
 
@@ -206,6 +208,7 @@ export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Layout", blurb: "Panels, sections and regions that hold the rest." },
   { name: "Dates", blurb: "Picking days, ranges and meeting slots." },
   { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
+  { name: "Agent UI", blurb: "Chat, agent status, review, sources and workspace pieces for agent-powered products." },
   { name: "Charts", blurb: "Data cards built on the chart palette." },
   { name: "Templates", blurb: "Whole screens assembled from the blocks and charts." },
 ];
@@ -1619,6 +1622,7 @@ export const CATALOG: CatalogEntry[] = [
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
   ...MORE_CHART_ENTRIES,
+  ...AGENT_ENTRIES,
   ...PARITY_ENTRIES,
   ...EFFECT_UI_ENTRIES,
   ...EFFECT_MEDIA_ENTRIES,

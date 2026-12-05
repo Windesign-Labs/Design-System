@@ -143,7 +143,7 @@ function EntryCard({ entry, tall = false }: { entry: CatalogEntry; tall?: boolea
   );
 }
 
-const WIDE: Group[] = ["Blocks", "Charts", "Templates"];
+const WIDE: Group[] = ["Blocks", "Agent UI", "Charts", "Templates"];
 
 function CardGrid({ group, entries }: { group: Group; entries: CatalogEntry[] }) {
   return (

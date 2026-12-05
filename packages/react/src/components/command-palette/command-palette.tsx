@@ -18,7 +18,7 @@ import {
   useFilter,
 } from "react-aria-components";
 import type { AutocompleteProps, Key, MenuItemProps } from "react-aria-components";
-import { RiSearchLine } from "@remixicon/react";
+import { RiSearchLine, RiSparkling2Line } from "@remixicon/react";
 import { motion, useReducedMotion } from "motion/react";
 import type { IconComponent } from "../button/button";
 import { Kbd } from "../kbd/kbd";
@@ -43,6 +43,9 @@ interface PaletteContextValue {
 
 const PaletteContext = createContext<PaletteContextValue | null>(null);
 
+/** The key of the "Ask the agent" row, kept apart from the caller's keys. */
+const ASK_KEY = "__bui-ask-agent";
+
 type Filter = NonNullable<AutocompleteProps<object>["filter"]>;
 
 export interface CommandMenuProps {
@@ -59,6 +62,14 @@ export interface CommandMenuProps {
   autoFocus?: boolean;
   /** Show Esc hints; on when the menu sits in something Esc closes. */
   showCloseHint?: boolean;
+  /**
+   * Hand what was typed to an agent. Once anything is typed, a last row,
+   * "Ask the agent", stays under the matches (or alone when nothing matches)
+   * and calls this with the text.
+   */
+  onAsk?: (query: string) => void;
+  /** The ask row's label. Defaults to "Ask the agent". */
+  askLabel?: string;
   children: ReactNode;
   className?: string;
 }
@@ -75,6 +86,8 @@ export function CommandMenu({
   hideFooter = false,
   autoFocus,
   showCloseHint = false,
+  onAsk,
+  askLabel = "Ask the agent",
   children,
   className,
 }: CommandMenuProps) {
@@ -85,6 +98,7 @@ export function CommandMenu({
 
   // Match the label first, then any keywords the item declares.
   const filter: Filter = (textValue, inputValue, node) => {
+    if (node.key === ASK_KEY) return true;
     if (contains(textValue, inputValue)) return true;
     const keywords = (node.props as Record<string, unknown> | undefined)?.["data-keywords"];
     return typeof keywords === "string" && contains(keywords, inputValue);
@@ -115,7 +129,7 @@ export function CommandMenu({
           <motion.div layoutScroll className="min-h-0 flex-1 overflow-y-auto">
             <Menu
               aria-label={ariaLabel}
-              onAction={onAction}
+              onAction={(key) => (key === ASK_KEY ? onAsk?.(query.trim()) : onAction?.(key))}
               renderEmptyState={() =>
                 renderEmptyState ? (
                   renderEmptyState(query)
@@ -129,6 +143,13 @@ export function CommandMenu({
               className="flex flex-col p-2 outline-none"
             >
               {children}
+              {onAsk && query.trim() && (
+                <MenuSection aria-label={askLabel} className="mt-1 border-t border-line pt-1">
+                  <CommandItem id={ASK_KEY} icon={RiSparkling2Line} textValue={query} description={askLabel}>
+                    <span className="truncate">{query.trim()}</span>
+                  </CommandItem>
+                </MenuSection>
+              )}
             </Menu>
           </motion.div>
         </Autocomplete>
