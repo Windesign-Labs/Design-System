@@ -74,26 +74,38 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## DesignMe
+
+The AI kit (`packages/react/src/components/ai-kit/`) was written fresh for
+Windesign after studying the component catalogue of DesignMe
+(https://github.com/bydesignme/designme-dev), which is released under the MIT
+licence. Component names, code and styling are our own; no DesignMe source,
+photos or logos are included.
+
 ## Tailwind CSS
 
 `packages/tokens/src/primitives/color.json` is generated from Tailwind CSS's
 default palette (MIT License, © Tailwind Labs, Inc.) by
 `packages/tokens/scripts/sync-tailwind-palette.mjs`.
 
-## Moon Design System
+## Untitled UI
 
-The Moon brand takes its colour values, shadows, typeface choice and component
-measurements from Moon Design System (https://github.com/coingaming/moon-design,
-MIT License): `packages/tokens/src/primitives/moon.json`,
-`packages/tokens/src/brands/moon/*.json` and `packages/styles/src/brands/moon.css`.
-No Moon component code is included; the components are this repository's own,
-restyled through those tokens. "Moon" names the design language it follows and
-doesn't imply endorsement by its authors.
+Windesign's component spec (sizes, radii, borders, shadows, field focus,
+table, tabs and badge treatments) follows the Untitled UI React kit
+(https://github.com/untitleduico/react), used under the MIT License below.
+These files are adapted from it:
+
+| This repository | Untitled UI source |
+|---|---|
+| `packages/react/src/components/featured-icon/featured-icon.tsx` | `components/foundations/featured-icon/featured-icon.tsx` |
+| `packages/react/src/components/badge-group/badge-group.tsx` | `components/base/badges/badge-groups.tsx` |
+| `packages/react/src/components/pagination-dots/pagination-dots.tsx` | `components/application/pagination/pagination-dot.tsx`, `pagination-line.tsx` |
+| `packages/styles/src/brands/windesign.css`, and the Windesign values in `packages/tokens/src/semantic/*.json` and `primitives/effects.json` | `styles/theme.css`, `components/base/**` |
 
 ```
 MIT License
 
-Copyright (c) 2024 Yolo Group
+Copyright (c) 2025 Untitled UI
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

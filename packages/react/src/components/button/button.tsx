@@ -1,34 +1,35 @@
 // The props API and icon-only typing were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 import type { ComponentType, ReactNode, Ref } from "react";
 import {
   Button as AriaButton,
   composeRenderProps,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
+import { RiLoader4Line } from "@remixicon/react";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
 /**
- * Button, set flat on the paper.
+ * Button, on the Untitled UI button spec.
  *
  *                  md (default)        sm                  xs
- *   height         control-md (36)     control-sm (32)     control-xs (24)
- *   padding        px 12               px 10               px 8
- *   gap            6                   6                   4
+ *   height         control-md (40)     control-sm (36)     control-xs (24)
+ *   padding        px 14               px 12               px 8
+ *   gap            4                   4                   4
  *   icon           20                  18                  14
  *   text           body-md-strong      body-md-strong      caption-emphasis
  *   icon-only      square at the control height
  *
- *   primary    flat ink (the accent in dark); the hover shade wicks up from
- *              the bottom edge (see bg-action-primary)
- *   danger     flat red, deepening the same way
- *   secondary  a paper outline that inks in to full ink on hover
- *   tertiary   quiet: accent text, no fill until hover tints it
- *   ink        always the text colour, in any brand or theme, for an action
+ *   primary    solid accent with a soft inner edge; hover deepens the fill
+ *              (Untitled UI's skeuomorphic primary, see theme-smooth.css)
+ *   danger     solid red, deepening the same way
+ *   secondary  white with the field border and an xs shadow; hover fills grey
+ *   tertiary   quiet: no fill until hover tints it
+ *   ink        always the text colour, in light or dark, for an action
  *              that belongs with black-and-white selection rather than the accent
  *
- * No drop shadows. A trailing icon (usually an arrow) steps forward on hover.
+ * Only the xs shadow on outlined buttons. A trailing icon (usually an arrow) steps forward on hover.
  *
  * Built on React Aria's Button, so state styling uses its data attributes
  * (`data-hovered`, `data-pressed`, `data-disabled`, `data-focus-visible`)
@@ -69,12 +70,12 @@ const styles = {
     "group/button inline-flex items-center justify-center overflow-hidden whitespace-nowrap",
     "cursor-pointer select-none font-sans press-motion",
     focusRing,
-    "data-[disabled]:cursor-not-allowed",
+    "data-[disabled]:cursor-not-allowed data-[pending]:cursor-progress",
   ].join(" "),
 
   size: {
-    md: "bui-button-md h-control-md gap-1.5 rounded-control-md px-3 text-body-md-strong",
-    sm: "h-control-sm gap-1.5 rounded-control-sm px-2.5 text-body-md-strong",
+    md: "bui-button-md h-control-md gap-1 rounded-control-md px-3.5 text-body-md-strong",
+    sm: "h-control-sm gap-1 rounded-control-sm px-3 text-body-md-strong",
     xs: "h-control-xs gap-1 rounded-control-xs px-2 text-caption-emphasis",
   },
 
@@ -90,10 +91,13 @@ const styles = {
     xs: "size-icon-xs shrink-0",
   },
 
+  // The label may shrink when the button is capped (max-w-full), so a long
+  // label inside a <span className="truncate"> ends in an ellipsis instead of
+  // pushing the icons out of a centred box.
   label: {
-    md: "inline-flex shrink-0 items-center justify-center",
-    sm: "inline-flex shrink-0 items-center justify-center",
-    xs: "inline-flex shrink-0 items-center justify-center",
+    md: "inline-flex min-w-0 shrink items-center justify-center",
+    sm: "inline-flex min-w-0 shrink items-center justify-center",
+    xs: "inline-flex min-w-0 shrink items-center justify-center",
   },
 
   // A trailing arrow steps forward on hover.
@@ -105,9 +109,9 @@ const styles = {
     danger: "bui-button-solid bg-action-danger text-on-action data-[disabled]:text-action-danger-fg-disabled",
     ink: "bg-fg text-canvas transition-colors data-[hovered]:bg-fg-secondary data-[pressed]:bg-fg-secondary data-[disabled]:bg-muted data-[disabled]:text-fg-disabled",
     secondary: [
-      "bui-button-secondary border border-line-control bg-surface text-fg",
-      "data-[hovered]:border-fg data-[pressed]:border-fg data-[pressed]:bg-surface-pressed",
-      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary",
+      "bui-button-secondary border border-line-field bg-surface text-fg shadow-raised",
+      "transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-surface-hover data-[pressed]:bg-surface-pressed",
+      "data-[disabled]:border-line data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
     ].join(" "),
     tertiary: [
       "bg-transparent text-action-tertiary-fg",
@@ -136,7 +140,13 @@ export function Button(props: ButtonProps) {
         cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], className),
       )}
     >
-      {Leading ? <Leading className={styles.icon[size]} aria-hidden /> : null}
+      {/* Pending (isPending): React Aria blocks further presses and announces the
+          state; the leading slot shows a spinner so the label stays readable. */}
+      {rest.isPending ? (
+        <RiLoader4Line className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
+      ) : Leading ? (
+        <Leading className={styles.icon[size]} aria-hidden />
+      ) : null}
       {!iconOnly && children != null ? <span className={styles.label[size]}>{children}</span> : null}
       {!iconOnly && Trailing ? <Trailing className={cx(styles.icon[size], styles.trailing)} aria-hidden /> : null}
     </AriaButton>

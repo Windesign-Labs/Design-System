@@ -1,6 +1,6 @@
 "use client";
 // Sizes and the shared-glyph split were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion below are Windesign's own.
+// The look and motion below are our own.
 import { useRef } from "react";
 import { cx } from "../../utils/cx";
 
@@ -78,6 +78,7 @@ export function CheckboxGlyph({
           : hover ? "border-line-control-hover" : "border-line-control",
         isPressed && !isDisabled && "scale-90",
         isDisabled && "opacity-50",
+        isDisabled && !isMarked && "bg-muted",
         isFocusVisible && "outline-2 outline-focus outline-offset-2",
       )}
     >

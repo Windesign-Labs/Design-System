@@ -1,6 +1,6 @@
 "use client";
 // The view-transition plumbing was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own (a crisp reveal circle, an ink thumb).
+// The look is our own (a crisp reveal circle, an ink thumb).
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 
@@ -17,6 +17,7 @@ export const THEME_STORAGE_KEY = "ds-theme";
 export const THEME_CHANGE_EVENT = "ds:theme-change";
 
 const THEME_TRANSITION_DURATION = 820;
+// motion-ok: the theme mask reveal is a one-off 820ms effect with its own curve, not an interface transition.
 const THEME_TRANSITION_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 const THEME_TRANSITION_STYLE_ID = "ds-theme-transition-style";
 
@@ -63,12 +64,12 @@ function installThemeTransitionStyle(
       mask-image: ${mask};
       -webkit-mask-repeat: no-repeat;
       mask-repeat: no-repeat;
-      animation: boardui-theme-mask-reveal ${duration}ms ${THEME_TRANSITION_EASING} both;
+      animation: ds-theme-mask-reveal ${duration}ms ${THEME_TRANSITION_EASING} both;
       transform-origin: ${x}px ${y}px;
       will-change: -webkit-mask-size, -webkit-mask-position, mask-size, mask-position;
     }
 
-    @keyframes boardui-theme-mask-reveal {
+    @keyframes ds-theme-mask-reveal {
       from {
         -webkit-mask-position: ${x}px ${y}px;
         mask-position: ${x}px ${y}px;
@@ -318,7 +319,7 @@ export function ThemeToggle({
                 "relative z-10 grid size-8 cursor-pointer place-items-center rounded-control-sm outline-none",
                 glass && "size-7 sm:size-8",
                 small && "size-6",
-                "transition-colors duration-150 ease",
+                "transition-colors duration-(--ds-motion-duration-base) ease-out",
                 "focus-visible:outline-2 focus-visible:outline-focus",
                 glass
                   ? selected
@@ -360,7 +361,7 @@ export function ThemeToggle({
         }}
         className={cx(
           "flex size-9 cursor-pointer items-center justify-center rounded-control-md",
-          "text-icon-secondary transition-colors duration-150 ease",
+          "text-icon-secondary transition-colors duration-(--ds-motion-duration-base) ease-out",
           "hover:bg-sunken-hover hover:text-icon",
           "focus-visible:outline-2 focus-visible:outline-focus",
           className,
@@ -391,7 +392,7 @@ export function ThemeToggle({
       className={({ isFocusVisible }) =>
         cx(
           "flex w-full cursor-pointer items-center justify-between rounded-control-md p-2",
-          "transition-colors duration-150 ease hover:bg-sunken-hover",
+          "transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-sunken-hover",
           isFocusVisible && "outline-2 -outline-offset-2 outline-focus",
           className,
         )

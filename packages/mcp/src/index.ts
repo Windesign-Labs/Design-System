@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { loadData } from "./data.js";
 import { DOCS, componentDetails, componentLine, tokenList } from "./format.js";
-import { loadRules, setupGuide } from "./guides.js";
+import { loadTeamRule, loadRules, setupGuide } from "./guides.js";
 import { findComponent, search, suggest } from "./search.js";
 
 /*
@@ -26,9 +26,13 @@ const server = new McpServer(
     {
         instructions:
             `Windesign is a React design system (@windesign-ds/react ${data.version}, ${data.components.length} components). ` +
+            "Before building anything, call start_project and ask the person its intake questions, starting with whether they want to revamp an existing product or create a new one, then branding assets, " +
+            "customizations, corner radius with examples of both options, themes, density; don't build until they answer, " +
+            "and save the answers in windesign.json. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
-            "Use get_setup if the project doesn't have Windesign yet.",
+            "Use get_setup if the project doesn't have Windesign yet. Every transition follows get_motion_rules. " +
+            "After every deploy, run get_review_checklist's check (npx windesign-ds check <url>) and fix every failure.",
     },
 );
 
@@ -148,6 +152,56 @@ server.registerTool(
     async ({ framework, method }) => text(setupGuide(framework, method ?? "package")),
 );
 
+server.registerTool(
+    "start_project",
+    {
+        title: "Start a project: intake and team",
+        description:
+            "Call this first, before building any Windesign UI. Returns the intake questions to ask the person (branding " +
+            "assets, customizations, corner radius, themes, density, deploy target) and the design-team roles and gates " +
+            "to work through. Ask the questions in chat and wait for answers; if windesign.json already has " +
+            '"project" answers with "confirmed": true, use those instead of asking again.',
+        annotations: readOnly,
+    },
+    async () =>
+        text(
+            [
+                "# Start here",
+                "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
+                "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
+                "3. Work through the roles and gates in the team section, in order.",
+                "",
+                loadTeamRule("intake"),
+                "",
+                loadTeamRule("team"),
+            ].join("\n"),
+        ),
+);
+
+server.registerTool(
+    "get_motion_rules",
+    {
+        title: "Get the motion rules",
+        description:
+            "How everything in Windesign moves: duration and easing tokens, the patterns (hover, sliding selection, " +
+            "cross-fades, skeletons, overlays, expanding panels) and reduced motion. Read before adding any transition or new component.",
+        annotations: readOnly,
+    },
+    async () => text(loadTeamRule("motion")),
+);
+
+server.registerTool(
+    "get_review_checklist",
+    {
+        title: "Get the review checklist",
+        description:
+            "The checks before sign-off: the visual QA run after every deploy (npx windesign-ds check <url>: overflow, " +
+            "clipped text, hover, concentric corners, balance, dark theme) and the definition of done for a new component.",
+        annotations: readOnly,
+    },
+    async () => text(`${loadTeamRule("visual-qa")}\n\n${loadTeamRule("new-component")}`),
+);
+
 // 3. Resources: documents the app (or the user) can attach as context.
 
 server.registerResource(
@@ -181,7 +235,7 @@ server.registerPrompt(
                     type: "text" as const,
                     text:
                         `Build this with the Windesign design system: ${task}\n\n` +
-                        "First read the rules below. Then use search_components and get_component to pick existing components " +
+                        "First call start_project and ask the person its intake questions; wait for the answers. Then read the rules below, use search_components and get_component to pick existing components " +
                         "(don't rebuild controls), get_tokens for classes, and get_setup if the project isn't set up yet.\n\n" +
                         rules,
                 },

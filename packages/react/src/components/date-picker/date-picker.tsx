@@ -1,5 +1,5 @@
 // The popover wiring was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { Calendar, Dialog, Popover, useLocale } from "react-aria-components";

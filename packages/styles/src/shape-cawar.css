@@ -1,0 +1,218 @@
+/* Cawar, the card theme shape (data-shape="cawar" on <html> or any wrapper).
+
+   Corners are smooth squircles everywhere, but nothing small turns into a
+   full pill. The radius follows the element's height, so a short control
+   keeps a rectangle feel and only big surfaces get big corners:
+
+     height      squircle radius   plain fallback
+     ≤ 22px      8px               5px     chips, badges
+     24–28px     8px               5px     xs controls
+     32–36px     12px              7px     sm controls, rows
+     40px        14px              8px     md buttons, fields, textarea
+     44–56px     32% of size       22%     featured icons
+     menus       18px              10px
+     cards       24px              12px
+     dialogs     30px              16px
+
+   Rule of thumb: squircle radius ≈ 0.34 × height (round fallback ≈ 0.2 ×
+   height), always well below half the height so it never becomes a pill.
+   Big surfaces stay calm: cards 24, dialogs 30. A nested shape uses the
+   outer radius minus the gap between them.
+
+   Only true circles and thin bars (avatars, dots, radio, switch, slider,
+   progress) stay fully round. */
+[data-shape="cawar"] {
+  --ds-radius-hairline: 4px;
+  --ds-radius-chip: 5px;
+  --ds-radius-control-xs: 5px;
+  --ds-radius-control-sm: 7px;
+  --ds-radius-control-md: 8px;
+  --ds-radius-item: 6px;
+  --ds-radius-tile: 7px;
+  --ds-radius-overlay: 10px;
+  --ds-radius-surface: 12px;
+  --ds-radius-panel: 12px;
+  --ds-radius-dialog: 16px;
+  --ds-radius-scale-xs: 4px;
+  --ds-radius-scale-sm: 5px;
+  --ds-radius-scale-md: 6px;
+  --ds-radius-scale-lg: 7px;
+  --ds-radius-scale-2lg: 9px;
+  --ds-radius-scale-xl: 10px;
+  --ds-radius-scale-2xl: 12px;
+  --ds-radius-scale-3xl: 16px;
+  --shape-icon: 22%;
+}
+
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"] {
+    --ds-radius-hairline: 6px;
+    --ds-radius-chip: 8px;
+    --ds-radius-control-xs: 8px;
+    --ds-radius-control-sm: 12px;
+    --ds-radius-control-md: 14px;
+    --ds-radius-item: 10px;
+    --ds-radius-tile: 12px;
+    --ds-radius-overlay: 18px;
+    --ds-radius-surface: 24px;
+    --ds-radius-panel: 24px;
+    --ds-radius-dialog: 30px;
+    --ds-radius-scale-xs: 6px;
+    --ds-radius-scale-sm: 8px;
+    --ds-radius-scale-md: 11px;
+    --ds-radius-scale-lg: 14px;
+    --ds-radius-scale-2lg: 16px;
+    --ds-radius-scale-xl: 18px;
+    --ds-radius-scale-2xl: 22px;
+    --ds-radius-scale-3xl: 24px;
+    --shape-icon: 32%;
+  }
+  [data-shape="cawar"] :where(*),
+  [data-shape="cawar"] :where(*)::before,
+  [data-shape="cawar"] :where(*)::after {
+    corner-shape: squircle;
+  }
+  /* Circles and thin bars stay truly round. */
+  [data-shape="cawar"] :where(.rounded-full) {
+    corner-shape: round;
+  }
+}
+
+/* The Tailwind radius utilities read --radius-*, which resolve on :root; a
+   scoped wrapper re-points them so it takes the new values too. */
+[data-shape="cawar"] {
+  --radius-hairline: var(--ds-radius-hairline);
+  --radius-chip: var(--ds-radius-chip);
+  --radius-action: var(--ds-radius-control-sm);
+  --radius-control-xs: var(--ds-radius-control-xs);
+  --radius-control-sm: var(--ds-radius-control-sm);
+  --radius-control-md: var(--ds-radius-control-md);
+  --radius-item: var(--ds-radius-item);
+  --radius-tile: var(--ds-radius-tile);
+  --radius-surface: var(--ds-radius-surface);
+  --radius-overlay: var(--ds-radius-overlay);
+  --radius-panel: var(--ds-radius-panel);
+  --radius-dialog: var(--ds-radius-dialog);
+  --radius-xs: var(--ds-radius-scale-xs);
+  --radius-sm: var(--ds-radius-scale-sm);
+  --radius-md: var(--ds-radius-scale-md);
+  --radius-lg: var(--ds-radius-scale-lg);
+  --radius-2lg: var(--ds-radius-scale-2lg);
+  --radius-xl: var(--ds-radius-scale-xl);
+  --radius-2xl: var(--ds-radius-scale-2xl);
+  --radius-3xl: var(--ds-radius-scale-3xl);
+}
+
+/* Shapes that are pills by default but are not circles: they take the
+   height scale too. Square icons use a share of their size, so every icon
+   size keeps the same proportion. */
+[data-shape="cawar"] .bui-badge-group {
+  border-radius: calc(var(--ds-radius-control-sm) - 1px);
+  corner-shape: squircle;
+}
+[data-shape="cawar"] .bui-badge-group-badge {
+  border-radius: calc(var(--ds-radius-control-sm) - 5px);
+  corner-shape: squircle;
+}
+[data-shape="cawar"] :is(.bui-featured-icon-light, .bui-featured-ring) {
+  border-radius: var(--shape-icon);
+  corner-shape: squircle;
+}
+/* Segments sit 2–4px inside the track, so they get the track radius less
+   that gap. */
+[data-shape="cawar"] :is(.bui-segmented-thumb, .bui-segmented-item) {
+  border-radius: calc(var(--ds-radius-control-md) - 3px);
+}
+
+/* Switch: a squircle tile, not a pill. Track radius is 0.34 × height and
+   the knob 0.34 × its own size (round fallback 0.2 ×), the same height
+   rule as every other control. */
+[data-shape="cawar"] .bui-switch-track {
+  border-radius: calc(var(--sw-h, 1.5rem) * 0.2);
+  & .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.2rem) * 0.2); }
+}
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"] .bui-switch-track {
+    border-radius: calc(var(--sw-h, 1.5rem) * 0.34);
+    corner-shape: squircle;
+    & .bui-switch-knob {
+      border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.34);
+      corner-shape: squircle;
+    }
+  }
+}
+
+/* Framed cards follow the Cawar card radius: 24px squircle (12px round),
+   20px (10px) on phones. The panel inside stays concentric. */
+[data-shape="cawar"] .bui-card-framed {
+  --frame-radius: 12px;
+  --frame-radius-sq: 24px;
+}
+@media (max-width: 639px) {
+  [data-shape="cawar"] .bui-card-framed {
+    --frame-radius: 10px;
+    --frame-radius-sq: 20px;
+  }
+}
+
+/* Radius option A, "standard": the rounder corners (squircle ≈ 0.42 × height,
+   round fallback ≈ 0.25 × height). Opt in with data-radius="standard" next to
+   data-shape="cawar". The intake (rules/intake.md) asks which one to use;
+   option B, smaller corners, is the default above. */
+[data-shape="cawar"][data-radius="standard"],
+[data-radius="standard"] [data-shape="cawar"] {
+  --ds-radius-hairline: 4px;
+  --ds-radius-chip: 6px;
+  --ds-radius-control-xs: 6px;
+  --ds-radius-control-sm: 9px;
+  --ds-radius-control-md: 10px;
+  --ds-radius-item: 7px;
+  --ds-radius-tile: 8px;
+  --ds-radius-overlay: 12px;
+  --ds-radius-surface: 16px;
+  --ds-radius-panel: 16px;
+  --ds-radius-dialog: 20px;
+  --ds-radius-scale-xs: 4px;
+  --ds-radius-scale-sm: 6px;
+  --ds-radius-scale-md: 8px;
+  --ds-radius-scale-lg: 9px;
+  --ds-radius-scale-2lg: 12px;
+  --ds-radius-scale-xl: 14px;
+  --ds-radius-scale-2xl: 16px;
+  --ds-radius-scale-3xl: 20px;
+  --shape-icon: 25%;
+  & .bui-card-framed { --frame-radius: 16px; --frame-radius-sq: 36px; }
+  & .bui-switch-track { border-radius: calc(var(--sw-h, 1.5rem) * 0.25); }
+  & .bui-switch-track .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.25); }
+}
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"][data-radius="standard"],
+  [data-radius="standard"] [data-shape="cawar"] {
+    --ds-radius-hairline: 7px;
+    --ds-radius-chip: 9px;
+    --ds-radius-control-xs: 10px;
+    --ds-radius-control-sm: 15px;
+    --ds-radius-control-md: 17px;
+    --ds-radius-item: 13px;
+    --ds-radius-tile: 14px;
+    --ds-radius-overlay: 24px;
+    --ds-radius-surface: 36px;
+    --ds-radius-panel: 36px;
+    --ds-radius-dialog: 44px;
+    --ds-radius-scale-xs: 7px;
+    --ds-radius-scale-sm: 10px;
+    --ds-radius-scale-md: 14px;
+    --ds-radius-scale-lg: 17px;
+    --ds-radius-scale-2lg: 21px;
+    --ds-radius-scale-xl: 25px;
+    --ds-radius-scale-2xl: 30px;
+    --ds-radius-scale-3xl: 36px;
+    --shape-icon: 40%;
+    & .bui-switch-track { border-radius: calc(var(--sw-h, 1.5rem) * 0.42); }
+    & .bui-switch-track .bui-switch-knob { border-radius: calc((var(--sw-h, 1.5rem) - 0.25rem) * 0.42); }
+  }
+}
+@media (max-width: 639px) {
+  [data-shape="cawar"][data-radius="standard"] .bui-card-framed,
+  [data-radius="standard"] [data-shape="cawar"] .bui-card-framed { --frame-radius: 14px; --frame-radius-sq: 30px; }
+}

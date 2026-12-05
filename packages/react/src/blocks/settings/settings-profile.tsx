@@ -108,7 +108,7 @@ export function SettingsProfile({ onSaved }: { onSaved?: () => void } = {}) {
             className={[
               "flex h-8 w-50.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-lg px-2",
               "border border-line bg-surface shadow-raised",
-              "transition-colors duration-150 ease hover:bg-surface-hover",
+              "transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-surface-hover",
               "focus-visible:outline-2 focus-visible:outline-focus",
             ].join(" ")}
           >

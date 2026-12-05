@@ -18,7 +18,7 @@ import { RiCheckLine } from "@remixicon/react";
 import type { IconComponent } from "../button/button";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { FIELD_BUTTON, FIELD_INPUT, fieldShell, type FieldSize } from "../../recipes/field";
-import { MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
+import { MENU_GROUP_LABEL, MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldError, FieldLabel } from "../form/form";
 
@@ -77,7 +77,7 @@ export function ComboBox<T extends object>({
       {description && <FieldDescription>{description}</FieldDescription>}
       <FieldError>{errorMessage}</FieldError>
       {/* Anchored to the whole field (not just the input) and as wide as it. */}
-      <Popover triggerRef={groupRef} style={{}} offset={4} className={cx(MENU_POPOVER_SURFACE, "w-(--trigger-width) p-1.5")}>
+      <Popover triggerRef={groupRef} style={{}} offset={4} className={cx(MENU_POPOVER_SURFACE, "w-(--trigger-width)")}>
         <ListBox
           className={cx(MENU_ITEMS_CONTAINER, "max-h-72 overflow-auto")}
           renderEmptyState={() => <p className="px-2 py-3 text-center text-body-sm text-fg-secondary">{emptyState}</p>}
@@ -104,8 +104,8 @@ export function ComboBoxItem({ children, description, icon: Icon, className, tex
       className={(state) =>
         cx(
           MENU_ITEM,
-          "items-start py-1.75 text-body-md-strong",
-          state.isFocused && "bg-surface-hover",
+          "items-start",
+          state.isFocused && MENU_ITEM_ACTIVE,
           state.isDisabled && "cursor-not-allowed text-fg-disabled",
           typeof className === "function" ? className(state) : className,
         )
@@ -139,7 +139,7 @@ export interface ComboBoxSectionProps<T extends object> extends Omit<ListBoxSect
 export function ComboBoxSection<T extends object>({ title, children, className, ...props }: ComboBoxSectionProps<T>) {
   return (
     <ListBoxSection {...props} className={cx("flex flex-col gap-0.5", className)}>
-      {title && <Header className="px-2 pt-2 pb-1 font-mono text-caption tracking-wide text-fg-secondary uppercase">{title}</Header>}
+      {title && <Header className={MENU_GROUP_LABEL}>{title}</Header>}
       {children}
     </ListBoxSection>
   );

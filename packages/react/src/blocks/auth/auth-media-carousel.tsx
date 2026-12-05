@@ -1,6 +1,6 @@
 "use client";
 // The slot this fills was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The transition is Windesign's own.
+// The transition is our own.
 
 import { useEffect, useState } from "react";
 import { cx } from "../../utils/cx";

@@ -125,7 +125,7 @@ export function PhoneField({
         className={cx(
           fieldShell({ isDisabled, isInvalid }, "md"),
           "ps-1",
-          !isDisabled && "hover:not-focus-within:ring-line-control-hover",
+          !isDisabled && "hover:not-focus-within:ring-line-field-hover",
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
@@ -155,7 +155,7 @@ export function PhoneField({
             </SelectValue>
             <ChevronDownSmall aria-hidden className="size-3.5 text-fg-secondary" />
           </AriaButton>
-          <Popover triggerRef={shellRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-72 p-1.5")}>
+          <Popover triggerRef={shellRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-72")}>
             <ListBox items={sorted} className={cx(MENU_ITEMS_CONTAINER, "max-h-64 overflow-auto")}>
               {(c) => (
                 <ListBoxItem

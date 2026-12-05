@@ -36,26 +36,6 @@ describe("theme coverage", () => {
   });
 });
 
-describe.each(["moon", "glass"])("the %s brand", (brand) => {
-  const brandLight = flatten(readJson(`../src/brands/${brand}/theme.light.json`));
-  const brandDark = flatten(readJson(`../src/brands/${brand}/theme.dark.json`));
-  const brandBase = flatten(readJson(`../src/brands/${brand}/base.json`));
-  const known = new Set(Object.keys({ ...light, ...base, ...flatten(readJson("../src/primitives/color.json")) }));
-
-  // A dark override with no light one (or the reverse) would leak the other brand's value.
-  it("overrides every token in both themes, bar the roles only dark needs", () => {
-    const lightOnly = Object.keys(brandLight).filter((path) => !(path in brandDark));
-    expect(lightOnly).toEqual([]);
-  });
-
-  it.each(Object.keys({ ...brandLight, ...brandDark, ...brandBase }))("%s overrides a token that exists", (path) => {
-    expect(known.has(path)).toBe(true);
-  });
-
-  it.each(Object.entries({ ...brandLight, ...brandDark, ...brandBase }))("%s references a primitive", (_, value) => {
-    expect(String(value)).toMatch(/{[a-z0-9.-]+}/);
-  });
-});
 
 describe("component colors", () => {
   // Component shadows may carry raw shadow geometry, but every color must come from a primitive.

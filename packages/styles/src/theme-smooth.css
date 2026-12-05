@@ -1,0 +1,284 @@
+/* The Smooth design theme, on Untitled UI's component spec.
+   Untitled UI is MIT licensed; see THIRD_PARTY_NOTICES.md. */
+
+/* Solid buttons: the hover shade fades in (Untitled UI uses a quick linear
+   colour change) instead of wicking up, and the button carries the
+   skeuomorphic edge: a hairline inner ring, a 2px darker base and an xs drop. */
+.bui-button-solid {
+  box-shadow:
+    inset 0 0 0 1px rgb(10 13 18 / 0.18),
+    inset 0 -2px 0 0 rgb(10 13 18 / 0.05),
+    0 1px 2px 0 rgb(10 13 18 / 0.05);
+}
+
+.bui-button-solid::before {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity var(--ds-motion-duration-fast) linear;
+}
+
+.bui-button-solid[data-hovered]:not([data-disabled])::before {
+  opacity: 1;
+}
+
+.bui-button-solid[data-disabled] {
+  box-shadow: none;
+}
+
+/* The faint white rim along the top of a solid button. */
+.bui-button-solid:not([data-disabled])::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+
+/* Cards: Untitled UI's container is a 1px secondary border with an xs drop. */
+.bui-card:not(.bg-sunken) {
+  box-shadow: var(--ds-elevation-raised);
+}
+
+/* Tables: a grey header band in sentence case with small medium text, a
+   light rule under it, roomier cells and secondary text for data. */
+.bui-table {
+  & th {
+    padding: 0.75rem 1.5rem;
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-text-caption-strong-size);
+    line-height: var(--ds-text-caption-strong-line-height);
+    font-weight: var(--ds-text-caption-strong-weight);
+    text-transform: none;
+    color: var(--ds-color-text-tertiary);
+    background-color: var(--ds-color-bg-sunken);
+    border-bottom: 1px solid var(--ds-color-border-default);
+  }
+  & td {
+    padding: 1rem 1.5rem;
+    white-space: nowrap;
+    color: var(--ds-color-text-secondary);
+  }
+  /* Prose tables (docs, comparisons): cells wrap and align to the top. */
+  &.bui-table-wrap td {
+    white-space: normal;
+    vertical-align: top;
+    text-wrap: pretty;
+  }
+  & :is(th, td):first-child {
+    padding-inline-start: 1.5rem;
+  }
+  & :is(th, td):last-child {
+    padding-inline-end: 1.5rem;
+  }
+  & tbody tr:not(:last-child) {
+    border-bottom-color: var(--ds-color-border-default);
+  }
+  & :is(th, td).bui-table-select {
+    padding-inline-end: 0;
+  }
+  & :is(th, td).bui-table-select + :is(th, td) {
+    padding-inline-start: 0.75rem;
+  }
+  /* A selected row takes the grey hover fill instead of the accent margin rule. */
+  & tbody tr[data-selected] {
+    background-color: var(--ds-color-bg-sunken);
+  }
+  & tbody tr[data-selected] td:first-child {
+    box-shadow: none;
+  }
+  &.bui-table-sticky th {
+    border-bottom-color: transparent;
+    background-color: var(--ds-color-bg-sunken);
+    box-shadow: inset 0 -1px 0 var(--ds-color-border-default);
+  }
+  &.bui-table-sm th {
+    padding: 0.5rem 1rem;
+  }
+  &.bui-table-sm td {
+    padding: 0.625rem 1rem;
+  }
+  &.bui-table-sm :is(th, td):first-child {
+    padding-inline-start: 1rem;
+  }
+  &.bui-table-sm :is(th, td):last-child {
+    padding-inline-end: 1rem;
+  }
+}
+
+/* Pill badges carry a hairline ring in their own colour (Untitled UI's 200 ring). */
+.bui-chip {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Alerts: one container for every tone (white, secondary border, xs drop);
+   the tone lives in the icon only, as in Untitled UI. */
+.bui-alert {
+  background-color: var(--ds-color-bg-surface);
+  border-color: var(--ds-color-border-default);
+  box-shadow: var(--ds-elevation-raised);
+
+  & .bui-alert-title {
+    color: var(--ds-color-text-primary);
+  }
+  & .bui-alert-body {
+    color: var(--ds-color-text-secondary);
+  }
+}
+
+/* Disabled buttons: Untitled UI keeps the button's own colours at half
+   opacity rather than swapping to a grey fill. */
+:is(.bui-button-solid, .bui-button-secondary)[data-disabled] {
+  opacity: 0.5;
+}
+
+.bg-action-primary[data-disabled] {
+  background-image: var(--ds-gradient-action-primary-default);
+  color: var(--ds-color-text-on-action);
+}
+
+.bg-action-danger[data-disabled] {
+  background-image: var(--ds-gradient-action-danger-default);
+  color: var(--ds-color-text-on-action);
+}
+
+.bui-button-secondary[data-disabled] {
+  border-color: var(--ds-color-border-field);
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+}
+
+/* Toggle buttons: the selected state matches the segmented control, a white
+   tile with the field edge and xs shadow; a group is the same grey track. */
+.bui-toggle-group {
+  padding: 0.25rem;
+  border-color: var(--ds-color-border-default);
+  background-color: var(--ds-color-bg-sunken);
+  & > .bui-toggle {
+    border-radius: var(--ds-radius-item);
+    color: var(--ds-color-text-tertiary);
+  }
+  & > .bui-toggle[data-hovered]:not([data-selected]) {
+    background-color: transparent;
+    color: var(--ds-color-text-secondary);
+  }
+}
+.bui-toggle[data-selected] {
+  background-color: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--ds-color-border-field), var(--ds-elevation-raised);
+}
+/* A group whose selection is drawn by one sliding tile (ToolRail): the
+   buttons themselves stay clear so the tile can glide between them. */
+.bui-toggle-slide .bui-toggle[data-selected] {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--ds-color-accent-600);
+}
+.bui-toggle[data-selected][data-disabled] {
+  opacity: 0.5;
+}
+
+/* Switch: a solid track with a white knob, no tick (Untitled UI's toggle).
+   Off is a light grey with a little Cobalt mixed in, so it sits with the
+   theme; as in Untitled UI the knob's shadow draws the edge on white.
+   Sizes follow Untitled UI: sm 36×20, md 44×24, lg 52×28; the knob sits
+   2px inside and travels the track width less its height. */
+.bui-switch-track {
+  --sw-w: 2.75rem;
+  --sw-h: 1.5rem;
+  --sw-off: color-mix(in oklch, var(--ds-color-accent-600) 10%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  --sw-off-hover: color-mix(in oklch, var(--ds-color-accent-600) 18%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  width: var(--sw-w);
+  height: var(--sw-h);
+  border-width: 0;
+  background-color: var(--sw-off);
+  transition: background-color var(--ds-motion-duration-fast) ease;
+  &[data-size="sm"] { --sw-w: 2.25rem; --sw-h: 1.25rem; }
+  &[data-size="lg"] { --sw-w: 3.25rem; --sw-h: 1.75rem; }
+  &[data-shape="rectangle"] { border-radius: 0.375rem; }
+  & .bui-switch-tick { display: none; }
+  & .bui-switch-knob {
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: auto;
+    height: calc(var(--sw-h) - 0.25rem);
+    aspect-ratio: 1;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgb(16 24 40 / 0.18), 0 1px 2px rgb(16 24 40 / 0.1);
+    --tw-ring-shadow: 0 0 #0000;
+  }
+  &[data-selected] .bui-switch-knob { translate: calc(var(--sw-w) - var(--sw-h)) 0; }
+  &[data-shape="rectangle"] .bui-switch-knob { border-radius: 0.25rem; }
+}
+:is([dir="rtl"] .bui-switch-track, .bui-switch-track:dir(rtl))[data-selected] .bui-switch-knob {
+  translate: calc(var(--sw-h) - var(--sw-w)) 0;
+}
+.group[data-hovered] > .bui-switch-track:not([data-selected]) {
+  background-color: var(--sw-off-hover);
+}
+
+/* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the
+   field answers the pointer before it is clicked. Eases in and out. */
+:is([data-rac][class*="ring-line-field"][class*="rounded-control"]) {
+  transition:
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+:is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]) {
+  background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ds-color-accent-600) 45%, var(--ds-color-border-field)), var(--ds-elevation-raised);
+}
+
+/* Status colours. Success text matches the success icon (one green, not two
+   shades). Danger and warning text and icons move one or two steps brighter
+   so a small mark reads clearly, and the dark danger and warning tints use
+   the bright 500 hue instead of a muddy 800, so they no longer look
+   blackish. */
+[data-theme="light"] {
+  --ds-color-status-success-text: var(--ds-color-green-700);
+  --ds-color-status-warning-fg: var(--ds-color-amber-700);
+  --ds-color-status-warning-text: var(--ds-color-amber-700);
+  --ds-color-status-danger-fg: var(--ds-color-red-600);
+  --ds-color-status-danger-text: var(--ds-color-red-600);
+}
+
+[data-theme="dark"] {
+  --ds-color-status-warning-bg: color-mix(in srgb, var(--ds-color-amber-500) 16%, transparent);
+  --ds-color-status-danger-bg: color-mix(in srgb, var(--ds-color-red-500) 18%, transparent);
+  --ds-color-status-danger-fg: var(--ds-color-red-400);
+  --ds-color-status-danger-text: var(--ds-color-red-400);
+}
+
+/* Outlined icon buttons, date-picker triggers and the white social button:
+   on hover the edge stays put and the face fills one step, like the
+   secondary Button. Inking the edge to full text colour read as too loud. */
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
+  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):hover:not(:disabled, [data-disabled]) {
+  border-color: var(--ds-color-border-field);
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
+  color: var(--ds-color-text-primary);
+}
+
+/* One hover fill for every outlined control: 5% of the text colour over the
+   surface. paper-50 alone vanished on a white panel; this darkens a light
+   surface and lightens a dark one by the same small step. */
+.bui-button-secondary[data-hovered]:not([data-pressed], [data-disabled]) {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, var(--ds-color-bg-surface));
+}
+
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):active:not(:disabled, [data-disabled]) {
+  border-color: var(--ds-color-border-field);
+  background-color: var(--ds-color-bg-surface-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
+    transition: none;
+  }
+}

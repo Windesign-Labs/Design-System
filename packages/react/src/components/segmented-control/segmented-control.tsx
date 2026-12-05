@@ -1,7 +1,9 @@
 "use client";
 // The sliding-thumb measurement was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
+import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
+import type { IconComponent } from "../button/button";
 import { useDirection } from "../../foundations/direction";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
@@ -96,7 +98,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       className={(state) =>
         cx(
           "bui-segmented relative inline-flex items-start gap-0.5 rounded-control-md",
-          variant === "solid" && "border border-line bg-surface p-0.5",
+          variant === "solid" && "border border-line bg-sunken p-1",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -104,7 +106,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       {variant === "solid" && thumb && (
         <span
           aria-hidden
-          className="bui-segmented-thumb pointer-events-none absolute left-0 top-0 rounded-control-sm bg-fg transition-[transform,width,height] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
+          className="bui-segmented-thumb pointer-events-none absolute left-0 top-0 rounded-item bg-surface shadow-raised ring ring-inset ring-line-field transition-[transform,width,height] duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none"
           style={{
             transform: `translate(${thumb.left}px, ${thumb.top}px)`,
             width: thumb.width,
@@ -119,28 +121,37 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
 
 export interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
   children?: ReactNode;
+  /** An icon before the label, or on its own for an icon-only option. */
+  icon?: IconComponent;
+  /** A tooltip after a short pause. An icon-only option uses it as its name. */
+  tooltip?: string;
   ref?: Ref<HTMLButtonElement>;
 }
 
 export function SegmentedControlItem({
   className,
   children,
+  icon: Icon,
+  tooltip,
   ref,
   ...props
 }: SegmentedControlItemProps) {
   const variant = useContext(SegmentedVariantContext);
-  return (
+  const iconOnly = Icon && children == null;
+  const item = (
     <AriaToggleButton
       ref={ref}
+      aria-label={iconOnly ? tooltip : undefined}
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-control-sm px-2.5 py-1 text-center whitespace-nowrap",
+          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap",
+          iconOnly ? "px-2.5" : "px-3",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           state.isSelected
-            ? cx("text-body-md-strong", variant === "solid" ? "text-canvas" : "text-fg")
-            : "text-body-md text-fg-secondary hover:text-fg",
+            ? "text-body-md-strong text-fg"
+            : "text-body-md-strong text-fg-tertiary hover:text-fg-secondary",
           // Plain segments mark the choice with a short accent rule.
           variant === "plain" &&
             "after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent-600 after:transition-[scale] after:duration-(--ds-motion-duration-moderate)",
@@ -150,7 +161,15 @@ export function SegmentedControlItem({
         )
       }
     >
+      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", !iconOnly && "me-1.5")} />}
       {children}
     </AriaToggleButton>
+  );
+  if (!tooltip) return item;
+  return (
+    <TooltipTrigger delay={600}>
+      {item}
+      <Tooltip>{tooltip}</Tooltip>
+    </TooltipTrigger>
   );
 }

@@ -26,6 +26,21 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 | `init` | Installs `@windesign-ds/styles`, adds its theme to your main CSS file, and saves where components go in `windesign.json`. `add` runs it for you the first time. |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
+| `intake` | Asks the project questions every build starts with: branding assets, customizations, corner radius, themes, density, deploy URL. `init` asks them too. Answers are saved in `windesign.json` under `project`. |
+| `check <url>` | The visual check after every deploy: opens each page in light and dark, at 1440 and 390 wide, and fails on sideways scroll, clipped text, text touching edges, invisible, loud or instant hovers, non-concentric corners, unbalanced card rows, bright fills in dark, empty pickers and console errors. Needs Playwright. |
+
+## The design-team rules
+
+`init` copies the design-team rules into `.windesign/rules/` and links them
+from `AGENTS.md` (and `CLAUDE.md`, if you have one), so any person or AI agent
+building in the project next follows them: ask the intake questions first,
+reuse components, move with the motion tokens, and run `check` after every
+deploy. With `--yes`, or without a terminal, the answers are saved as defaults
+with `"confirmed": false`, and the next builder must ask them.
+
+```sh
+npx windesign-ds@latest check https://your-site.example --pages /,/invoices,/settings
+```
 
 A name is a component's page name (`context-menu`, `dynamic-island`), another
 name it's known by (`modal`), or any single export (`AnimatedNumber`).

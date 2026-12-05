@@ -17,17 +17,17 @@
       },
       "md": {
         "$type": "dimension",
-        "$value": "{radius.10}"
+        "$value": "{radius.8}"
       }
     },
     "item": {
       "$type": "dimension",
-      "$value": "{radius.8}",
+      "$value": "{radius.6}",
       "$description": "Day cells, small selectable items"
     },
     "tile": {
       "$type": "dimension",
-      "$value": "{radius.8}",
+      "$value": "{radius.6}",
       "$description": "Small icon tiles (20px and under)"
     },
     "chip": {
@@ -36,17 +36,17 @@
     },
     "surface": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.12}",
       "$description": "Cards and month panels"
     },
     "overlay": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.8}",
       "$description": "Menus, listboxes"
     },
     "panel": {
       "$type": "dimension",
-      "$value": "{radius.20}",
+      "$value": "{radius.16}",
       "$description": "Large popovers and dialogs"
     },
     "action": {
@@ -87,6 +87,11 @@
         "$type": "dimension",
         "$value": "{radius.20}"
       }
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Modal dialogs and drawers (Untitled UI rounded-2xl)"
     }
   },
   "size": {
@@ -97,11 +102,11 @@
       },
       "sm": {
         "$type": "dimension",
-        "$value": "{size.32}"
+        "$value": "{size.36}"
       },
       "md": {
         "$type": "dimension",
-        "$value": "{size.36}"
+        "$value": "{size.40}"
       }
     },
     "icon": {
@@ -301,6 +306,25 @@
         "$value": "{font.tracking.caption}"
       }
     },
+    "eyebrow": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.16}"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}"
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.tracking.eyebrow}",
+        "$description": "The running head above a group: set in the mono face, in capitals. One role instead of copied caption + tracking classes."
+      }
+    },
     "headline-emphasis": {
       "size": {
         "$type": "dimension",
@@ -491,6 +515,11 @@
         "$value": "{duration.250}",
         "$description": "Footer summary slide-in"
       },
+      "move": {
+        "$type": "duration",
+        "$value": "{duration.300}",
+        "$description": "Selection highlights sliding, panels expanding, content cross-fades"
+      },
       "press-in": {
         "$type": "duration",
         "$value": "{duration.220}"
@@ -559,6 +588,11 @@
         "$type": "cubicBezier",
         "$value": "{easing.decelerate}"
       },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{easing.accelerate}",
+        "$description": "Accelerating exits: a panel or sheet leaving the screen speeds away rather than easing to a stop."
+      },
       "ease": {
         "$type": "cubicBezier",
         "$value": "{easing.ease}"
@@ -566,6 +600,16 @@
       "overshoot": {
         "$type": "cubicBezier",
         "$value": "{easing.overshoot}"
+      },
+      "glide": {
+        "$type": "cubicBezier",
+        "$value": "{easing.glide}",
+        "$description": "Sliding selection highlights and expanding panels: quick start, long soft landing"
+      },
+      "sheet": {
+        "$type": "cubicBezier",
+        "$value": "{easing.sheet}",
+        "$description": "Sheets and modals moving in from an edge"
       }
     },
     "blur": {

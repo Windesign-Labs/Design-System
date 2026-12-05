@@ -147,7 +147,7 @@ function ServerMenu({ name }: { name: string }) {
         aria-label={`Actions for ${name}`}
         className={cx(
           "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md",
-          "text-icon-secondary outline-none transition-colors duration-150 ease",
+          "text-icon-secondary outline-none transition-colors duration-(--ds-motion-duration-base) ease-out",
           "hover:bg-sunken-hover focus-visible:outline-2 focus-visible:outline-focus",
           isOpen && "bg-sunken-hover",
         )}
@@ -176,7 +176,7 @@ function InlineAction({ children, onClick }: { children: ReactNode; onClick?: ()
       onClick={onClick}
       className={cx(
         "cursor-pointer rounded-sm text-body-sm whitespace-nowrap text-fg-tertiary",
-        "outline-none transition-colors duration-150 ease",
+        "outline-none transition-colors duration-(--ds-motion-duration-base) ease-out",
         "hover:text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus",
       )}
     >
@@ -208,7 +208,7 @@ function ServerRow({ server }: { server: McpServer }) {
                   onClick={() => setExpanded((v) => !v)}
                   className={cx(
                     "flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-xs",
-                    "text-icon-tertiary outline-none transition-colors duration-150 ease",
+                    "text-icon-tertiary outline-none transition-colors duration-(--ds-motion-duration-base) ease-out",
                     "hover:text-icon-secondary focus-visible:outline-2 focus-visible:outline-focus",
                   )}
                 >
@@ -232,7 +232,7 @@ function ServerRow({ server }: { server: McpServer }) {
       {server.tools && (
         <div
           className={cx(
-            "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+            "grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-slow) ease-out",
             expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
           )}
         >
@@ -264,7 +264,7 @@ function NewServerRow() {
       <span
         className={cx(
           "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted",
-          "transition-colors duration-150 ease group-hover:bg-muted-hover",
+          "transition-colors duration-(--ds-motion-duration-base) ease-out group-hover:bg-muted-hover",
         )}
       >
         <RiAddLine className="size-5 shrink-0 text-icon-secondary" aria-hidden />
@@ -348,7 +348,7 @@ export function SettingsTools() {
           <div className="flex flex-col items-center gap-1 text-center">
             <p className="text-body-md-strong text-fg">No Team MCP Servers</p>
             <p className="max-w-90 text-body-sm text-fg-secondary">
-              Configure MCP servers in the dashboard to make them available in BoardUI on desktop
+              Configure MCP servers in the dashboard to make them available in the desktop app
               and in the cloud.
             </p>
           </div>

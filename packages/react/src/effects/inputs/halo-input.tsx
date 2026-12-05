@@ -7,7 +7,7 @@ import type { IconComponent } from "../../components/button/button";
 import { cx } from "../../utils/cx";
 
 /**
- * HaloInput: a text field ringed by a slowly turning halo of the brand's glow
+ * HaloInput: a text field ringed by a slowly turning halo of the theme's glow
  * colours, which wakes when the field has focus. Use it for the one field on a
  * page that matters most, like a prompt or a search. It's a React Aria text
  * field, with its label and description wired up. With reduced motion the halo

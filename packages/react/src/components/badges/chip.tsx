@@ -1,15 +1,17 @@
 // The colour set was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look follows Untitled UI's pill badge (MIT).
 import type { HTMLAttributes, Ref } from "react";
 import { cx, sortCx } from "../../utils/cx";
 
 /**
- * Coloured label chip: a flat tag on the chip radius, px 6. Three emphasis
+ * Coloured label chip (Untitled UI pill badge): a tinted pill, px 8, with a
+ * hairline ring in its own colour. Three emphasis
  * levels:
  *
  *   bold    py 2, text-body-md-strong, tabular figures — status and deltas
  *   subtle  py 4, text-body-md-strong, tabular figures — prices
  *   caption py 4, mono capitals — role tags, set like the site's chapter labels
+ *   compact py 1, text-caption-strong — status inside dense rows and cards
  *
  * Status pairs are semantic so the same component follows both Figma modes:
  *   lime    light 200/800 · dark 950 @ 60% / 500
@@ -24,8 +26,8 @@ import { cx, sortCx } from "../../utils/cx";
  *   soft    bg background/secondary/default text text/secondary
  */
 
-type ChipVariant = "bold" | "subtle" | "caption";
-type ChipColor = "orange" | "lime" | "rose" | "yellow" | "cyan" | "blue" | "purple" | "neutral" | "gray" | "soft";
+export type ChipVariant = "bold" | "subtle" | "caption" | "compact";
+export type ChipColor = "orange" | "lime" | "rose" | "yellow" | "cyan" | "blue" | "purple" | "neutral" | "gray" | "soft";
 
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: ChipVariant;
@@ -34,11 +36,12 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const styles = sortCx({
-  base: "inline-flex items-center justify-center rounded-chip px-1.5 whitespace-nowrap tabular-nums",
+  base: "bui-chip inline-flex items-center justify-center rounded-chip px-2 whitespace-nowrap tabular-nums",
   variant: {
     bold: "py-0.5 text-body-md-strong",
     subtle: "py-1 text-body-md-strong",
-    caption: "py-1 font-mono text-caption uppercase",
+    caption: "py-1 font-mono text-eyebrow uppercase",
+    compact: "px-1.5 py-px text-caption-strong",
   },
   color: {
     orange: "bg-tag-orange text-tag-orange-fg",

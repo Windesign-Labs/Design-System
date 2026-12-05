@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RiCheckboxCircleLine, RiCloseLine, RiErrorWarningLine, RiInformationLine, RiAlertLine } from "@remixicon/react";
+import { RiAlertFill, RiCheckboxCircleFill, RiErrorWarningFill, RiInformationFill } from "@remixicon/react";
+import { CloseButton } from "../buttons/close-button";
 import type { IconComponent } from "../button/button";
-import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
 /**
@@ -19,12 +19,13 @@ import { cx } from "../../utils/cx";
 
 export type AlertTone = "neutral" | "info" | "success" | "warning" | "danger";
 
-const TONE: Record<AlertTone, { box: string; accent: string; icon: IconComponent }> = {
-  neutral: { box: "bg-sunken border-line", accent: "text-fg", icon: RiInformationLine },
-  info: { box: "bg-status-info border-transparent", accent: "text-status-info-text", icon: RiInformationLine },
-  success: { box: "bg-status-success border-transparent", accent: "text-status-success-text", icon: RiCheckboxCircleLine },
-  warning: { box: "bg-status-warning border-transparent", accent: "text-status-warning-text", icon: RiAlertLine },
-  danger: { box: "bg-status-danger border-transparent", accent: "text-status-danger-text", icon: RiErrorWarningLine },
+const TONE: Record<AlertTone, { box: string; accent: string; iconColor: string; icon: IconComponent }> = {
+  // Same filled glyphs and `fg` icon colours as Toast and Notification; the title takes the `text` role.
+  neutral: { box: "bg-sunken border-line", accent: "text-fg", iconColor: "text-icon-secondary", icon: RiInformationFill },
+  info: { box: "bg-status-info border-transparent", accent: "text-status-info-text", iconColor: "text-status-info-fg", icon: RiInformationFill },
+  success: { box: "bg-status-success border-transparent", accent: "text-status-success-text", iconColor: "text-status-success-fg", icon: RiCheckboxCircleFill },
+  warning: { box: "bg-status-warning border-transparent", accent: "text-status-warning-text", iconColor: "text-status-warning-fg", icon: RiAlertFill },
+  danger: { box: "bg-status-danger border-transparent", accent: "text-status-danger-text", iconColor: "text-status-danger-fg", icon: RiErrorWarningFill },
 };
 
 export interface AlertProps {
@@ -49,24 +50,14 @@ export function Alert({ tone = "neutral", title, children, icon, actions, onDism
       role={announce === "assertive" ? "alert" : announce === "polite" ? "status" : undefined}
       className={cx("bui-alert relative flex gap-3 rounded-surface border p-4", t.box, className)}
     >
-      {Icon && <Icon aria-hidden className={cx("mt-px size-5 shrink-0", t.accent)} />}
+      {Icon && <Icon aria-hidden className={cx("mt-px size-5 shrink-0", t.iconColor)} />}
       <div className={cx("flex min-w-0 flex-1 flex-col gap-1", onDismiss && "pe-6")}>
-        {title && <p className={cx("text-body-md-strong", t.accent)}>{title}</p>}
-        {children && <div className="text-body-md text-pretty text-fg">{children}</div>}
+        {title && <p className={cx("bui-alert-title text-body-md-strong", t.accent)}>{title}</p>}
+        {children && <div className="bui-alert-body text-body-md text-pretty text-fg">{children}</div>}
         {actions && <div className="mt-2 flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
       {onDismiss && (
-        <button
-          type="button"
-          aria-label="Dismiss"
-          onClick={onDismiss}
-          className={cx(
-            "absolute end-2.5 top-2.5 flex size-7 cursor-pointer items-center justify-center rounded-control-sm text-fg-secondary transition-colors hover:bg-surface-hover hover:text-fg",
-            focusRingNative,
-          )}
-        >
-          <RiCloseLine aria-hidden className="size-4" />
-        </button>
+        <CloseButton size="sm" aria-label="Dismiss" onClick={onDismiss} className="absolute end-3 top-3" />
       )}
     </div>
   );

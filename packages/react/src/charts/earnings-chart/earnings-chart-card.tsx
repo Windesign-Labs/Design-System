@@ -65,8 +65,8 @@ export function EarningsChartCard({ data = EARNINGS_DATA, title = "Payouts", cla
           <XAxis dataKey="label" {...quietAxis} tickMargin={10} />
           <YAxis {...quietAxis} width={44} tickCount={4} tickFormatter={(v: number) => `$${format.compact(v)}`} />
           <Tooltip cursor={{ fill: chartColors.track, opacity: 0.5 }} content={(props) => <ChartTooltip {...props} formatValue={format.money} />} />
-          <Bar dataKey="previous" name="Last year" fill={chartColors.neutral} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
-          <Bar dataKey="current" name="This year" fill={seriesColor(5)} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
+          <Bar activeBar dataKey="previous" name="Last year" fill={chartColors.neutral} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
+          <Bar activeBar dataKey="current" name="This year" fill={seriesColor(5)} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

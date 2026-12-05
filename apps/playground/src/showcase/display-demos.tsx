@@ -400,7 +400,7 @@ function ResizableDemo({ compact = false }: { compact?: boolean }) {
         ) : (
           <ResizablePanels orientation="vertical" className="h-full">
             <ResizablePanel label="Source" defaultSize={65} minSize={25}>
-              <pre className="p-4 font-mono text-caption text-fg">{`--ds-radius-control-md: 10px;\n--ds-radius-surface: 16px;\n--ds-color-accent-600: harbor;`}</pre>
+              <pre className="p-4 font-mono text-caption text-fg">{`--ds-radius-control-md: 10px;\n--ds-radius-surface: 16px;\n--ds-color-accent-600: cobalt;`}</pre>
             </ResizablePanel>
             <ResizablePanel label="Console" minSize={20}>
               <p className="p-4 font-mono text-caption text-fg-secondary">✓ 598 token tests passed</p>

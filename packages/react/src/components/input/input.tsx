@@ -1,6 +1,6 @@
 "use client";
 // The TextField / InputBase architecture was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import {
   createContext,
@@ -22,7 +22,6 @@ import type {
 import { Label } from "./label";
 import { HintText } from "./hint-text";
 import { cx, sortCx } from "../../utils/cx";
-import { FIELD_RULE } from "../../recipes/field";
 
 /**
  * Architecture (mirrors the Untitled UI / React Aria pattern):
@@ -50,7 +49,8 @@ import { FIELD_RULE } from "../../recipes/field";
  * invalid.
  */
 
-export type InputSize = "medium" | "small";
+/** `md` / `sm` match Button; `medium` / `small` are kept as aliases. */
+export type InputSize = "md" | "sm" | "medium" | "small";
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -134,20 +134,25 @@ const inputStyles = sortCx({
     "relative flex w-full items-center",
     "rounded-control-md",
     "bg-surface text-icon-tertiary",
-    "ring ring-inset ring-line-control",
+    "shadow-raised ring ring-inset ring-line-field",
     "transition-[background-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
-    FIELD_RULE,
   ].join(" "),
 
+  // Heights come from the control size tokens, so Input matches Button and the
+  // other fields (40/36).
   fieldSize: {
-    medium: "p-2",                // 8px all sides → h auto = 36
-    small:  "h-8 px-1.5 py-2",    // 32 / 6 / 8
+    medium: "min-h-control-md px-2",
+    small: "min-h-control-sm px-1.5",
+    md: "min-h-control-md px-2",
+    sm: "min-h-control-sm px-1.5",
   },
 
   // When a leadingAddon is present (Phone basic): tighten left padding.
   fieldWithAddonSize: {
-    medium: "h-9 ps-1 pe-2 py-2", // 36 / 4 / 8 / 8
-    small:  "h-8 ps-1 pe-1.5 py-2",
+    medium: "min-h-control-md ps-1 pe-2",
+    small: "min-h-control-sm ps-1 pe-1.5",
+    md: "min-h-control-md ps-1 pe-2",
+    sm: "min-h-control-sm ps-1 pe-1.5",
   },
 
   content: "flex w-full items-center gap-2 min-w-0",
@@ -195,17 +200,17 @@ export function InputBase({
             !isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-line-control-hover",
+            "ring-line-field-hover",
           // Focus wins over hover
           isFocusWithin &&
             !isDisabled &&
             !isInvalid &&
-            "ring-focus after:scale-x-100",
+            "ring-emphasis ring-focus",
           // Disabled
           isDisabled &&
-            "bg-field-disabled text-field-icon-disabled",
+            "bg-field-disabled text-field-icon-disabled shadow-none",
           // Invalid
-          isInvalid && "ring-line-danger text-icon-danger after:scale-x-100 after:bg-line-danger",
+          isInvalid && "ring-line-danger text-icon-danger",
           isInvalid && isFocusWithin && !isDisabled && "ring-emphasis",
           ctx.fieldClassName,
           fieldClassName,
@@ -217,7 +222,7 @@ export function InputBase({
           {hasAddon ? (
             leadingAddon
           ) : Leading ? (
-            <Leading className={inputStyles.icon} aria-hidden />
+            <Leading className={cx(inputStyles.icon, "ms-1 me-1 text-icon-tertiary")} aria-hidden />
           ) : null}
           <AriaInput
             ref={ref}

@@ -1,39 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-shape="cawar">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Windesign · Accessible React design system</title>
+    <title>Smart UI · The all-in-one agentic UI library</title>
     <meta
       name="description"
-      content="Accessible React components, charts, templates and effects on one set of tokens. Two brands, light and dark. Install with npm, copy the source with the CLI, or build with AI through MCP."
+      content="Accessible React components, charts, templates and effects on one set of tokens. One theme, light and dark. Install with npm, copy the source with the CLI, or build with AI through MCP."
     />
-    <!-- The browser's own chrome in the page colour (Windesign's tide 100 and 950). -->
+    <!-- The browser's own chrome in the page colour (tide 100 and 950). -->
     <meta name="theme-color" content="#e8f4f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#081010" media="(prefers-color-scheme: dark)" />
     <!-- What a shared link shows. Share images need an absolute URL. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Windesign" />
-    <meta property="og:title" content="Windesign · Accessible React design system" />
-    <meta property="og:description" content="Accessible React components, charts, templates and effects on one set of tokens. Two brands, light and dark." />
+    <meta property="og:site_name" content="Smart UI" />
+    <meta property="og:title" content="Smart UI · The all-in-one agentic UI library" />
+    <meta property="og:description" content="Accessible React components, charts, templates and effects on one set of tokens. One theme, light and dark." />
     <meta property="og:image" content="https://galactic-deepskyblue-toad-85.hostingersite.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Windesign: accessible React components, one set of tokens" />
+    <meta property="og:image:alt" content="Smart UI: accessible React components, one set of tokens" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- The header's logo mark. SVG where it's supported, the .ico for the rest, the PNG for home screens. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Apply the stored theme, accent and brand before first paint, so none flash.
-         Mirrors applyAccent and applyBrand in @windesign-ds/react (foundations/theme.tsx). -->
+    <!-- Apply the stored theme and accent before first paint, so none flash.
+         Mirrors applyAccent in @windesign-ds/react (foundations/theme.tsx). -->
     <script>
       try {
         var root = document.documentElement;
         // Light unless dark was chosen: the site has no "follow the OS" option.
         root.dataset.theme = localStorage.getItem("ds-theme") === "dark" ? "dark" : "light";
-        var brand = localStorage.getItem("ds-brand");
-        if (brand === "moon") root.dataset.brand = brand;
         var a = localStorage.getItem("ds-accent");
         var presets = { lagoon: ["lagoon", 0], terracotta: ["terracotta", 0], red: ["red", 0], orange: ["orange", 100], emerald: ["emerald", 100], teal: ["teal", 100], blue: ["blue", 0], purple: ["purple", 0], fuchsia: ["fuchsia", 0] };
         var mix = { 50: "white 92%", 100: "white 84%", 200: "white 68%", 300: "white 50%", 400: "white 32%", 500: "white 16%", 600: "", 700: "black 16%", 800: "black 32%", 900: "black 48%", 950: "black 62%" };

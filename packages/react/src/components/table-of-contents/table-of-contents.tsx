@@ -80,7 +80,7 @@ export function TableOfContents({ items: given, containerRef, selector = "h2[id]
 
   return (
     <nav aria-label={title} className={cx("flex flex-col gap-3", className)}>
-      <p className="font-mono text-caption tracking-wide text-fg-secondary uppercase">{title}</p>
+      <p className="font-mono text-eyebrow uppercase text-fg-secondary">{title}</p>
       <ol className="flex flex-col border-s border-line">
         {items.map((item) => {
           const current = item.id === active;

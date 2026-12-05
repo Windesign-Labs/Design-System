@@ -64,12 +64,12 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
       {...props}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={(state) => cx(
-        "group inline-flex max-w-full cursor-default items-center gap-1 rounded-chip border border-line-control bg-surface text-fg",
+        "group inline-flex max-w-full cursor-default items-center gap-1 rounded-chip border border-line-field bg-surface text-fg",
         "transition-[background-color,border-color,color] duration-(--ds-motion-duration-base)",
         "group-data-[size=md]/tags:h-7 group-data-[size=md]/tags:px-2 group-data-[size=md]/tags:text-body-sm-strong",
         "group-data-[size=sm]/tags:h-6 group-data-[size=sm]/tags:px-1.5 group-data-[size=sm]/tags:text-caption-strong",
         state.selectionMode !== "none" && "cursor-pointer",
-        "data-[hovered]:border-line-control-hover data-[hovered]:bg-surface-hover",
+        "data-[hovered]:border-line-field-hover data-[hovered]:bg-surface-hover",
         "data-[selected]:border-accent-600 data-[selected]:bg-accent-600 data-[selected]:text-on-action",
         "data-[disabled]:cursor-not-allowed data-[disabled]:border-line data-[disabled]:text-fg-disabled",
         "data-[allows-removing]:pe-0.5",
@@ -85,7 +85,8 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
             <AriaButton
               slot="remove"
               className={cx(
-                "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-xs text-icon-secondary",
+                // Remove: 20px visible, 24px hit area; same as MultiSelect's.
+                "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
                 "transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-muted data-[hovered]:text-fg",
                 "group-data-[selected]:text-on-action",
               )}

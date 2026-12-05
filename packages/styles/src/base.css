@@ -29,7 +29,7 @@
     color: var(--ds-color-text-primary);
   }
 
-  /* Display and title styles are set in the brand's display face; everything else in the UI sans.
+  /* Display and title styles are set in the display face; everything else in the UI sans.
      Matching on the style names keeps components free of font choices. */
   :where([class*="text-display-"], [class*="text-title-"]) {
     font-family: var(--ds-font-family-display);
@@ -63,4 +63,42 @@
       color: HighlightText;
     }
   }
+}
+
+/* Charts: every highlight eases, quickly and with no delay. Hovering a series,
+   slice, bar or node fades the rest; recharts and hand-drawn SVG both set
+   opacity, fill or stroke on hover, and this makes each of those a 150ms ease
+   instead of a jump. Elements that `motion` animates carry an inline opacity
+   and keep their own transition, so they are left out. */
+.bui-chart-card :is(path, rect, circle, ellipse, line, polyline, polygon, text, g):not([style*="opacity"]) {
+  transition-property: opacity, fill-opacity, stroke-opacity, fill, stroke, stroke-width;
+  transition-duration: var(--ds-motion-duration-base);
+  transition-timing-function: var(--ds-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-chart-card :is(path, rect, circle, ellipse, line, polyline, polygon, text, g) {
+    transition: none;
+  }
+}
+
+/* Bar charts: the bars under the pointer stay full and the rest fade back,
+   eased on the quick hover timing by the rule above. */
+.bui-chart-card .recharts-surface:has(.recharts-active-bar) .recharts-inactive-bar {
+  opacity: 0.4;
+}
+
+/* The same spotlight for points, radial bars, radar shapes and row lists:
+   the part under the pointer stays, its siblings fade back. */
+.bui-chart-card .recharts-surface:has(.recharts-scatter-symbol:hover) .recharts-scatter-symbol:not(:hover),
+.bui-chart-card .recharts-surface:has(.recharts-radial-bar-sectors .recharts-shape:hover) .recharts-radial-bar-sectors .recharts-shape:not(:hover),
+.bui-chart-card .recharts-surface:has(.recharts-radar-polygon:hover) .recharts-radar:not(:has(:hover)),
+.bui-chart-rows:has(> li:hover) > li:not(:hover) {
+  opacity: 0.4;
+}
+.bui-chart-rows > li {
+  transition: opacity var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-chart-rows > li { transition: none; }
 }

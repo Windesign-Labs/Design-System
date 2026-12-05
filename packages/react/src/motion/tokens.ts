@@ -10,6 +10,25 @@ export const easing = {
   standard: [0.4, 0, 0.2, 1],
   /** motion.easing.overshoot — small settle past the target */
   overshoot: [0.34, 1.2, 0.64, 1],
+  /** motion.easing.exit — accelerating exits */
+  exit: [0.4, 0, 1, 1],
+  /** motion.easing.glide — sliding selection highlights and expanding panels */
+  glide: [0.2, 0.8, 0.2, 1],
+  /** motion.easing.sheet — sheets and modals moving in from an edge */
+  sheet: [0.32, 0.72, 0, 1],
+} as const;
+
+/**
+ * Interface durations in seconds (motion.duration.* in @windesign-ds/tokens),
+ * for `motion` transitions that sit beside CSS ones. `tokens.test.ts` checks them.
+ */
+export const duration = {
+  fast: 0.1,
+  base: 0.15,
+  moderate: 0.2,
+  slow: 0.25,
+  /** motion.duration.move — highlights sliding, panels expanding, cross-fades */
+  move: 0.3,
 } as const;
 
 /**

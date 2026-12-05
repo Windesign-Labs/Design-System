@@ -1,5 +1,5 @@
 // The group structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import type {
   ButtonHTMLAttributes,
   ComponentType,
@@ -26,7 +26,9 @@ import { directionalIconClass } from "../../utils/directional-icon";
  * animated thumb, see SegmentedControl instead.
  */
 
-type ButtonGroupSize = "medium" | "small";
+/** `md` / `sm` match Button; `medium` / `small` are kept as deprecated aliases. */
+type ButtonGroupSize = "md" | "sm" | "medium" | "small";
+const normalizeSize = (size: ButtonGroupSize): "md" | "sm" => (size === "medium" ? "md" : size === "small" ? "sm" : size);
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -36,7 +38,7 @@ type IconComponent = ComponentType<{
 const styles = sortCx({
   group: [
     "inline-flex items-stretch isolate",
-    "rounded-control-md border border-line-control bg-surface",
+    "bui-control rounded-control-md border border-line-field bg-surface",
     // Hairlines between items, outer corners rounded-sm on the first/last item
     "divide-x divide-line overflow-hidden",
   ].join(" "),
@@ -44,28 +46,30 @@ const styles = sortCx({
   item: [
     "inline-flex items-center justify-center gap-1 whitespace-nowrap",
     "bg-surface text-fg font-sans select-none cursor-pointer",
-    "transition-[background-color,color] duration-150 ease",
+    "transition-[background-color,color] duration-(--ds-motion-duration-base) ease-out",
     "focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
     "hover:bg-surface-hover active:bg-surface-pressed",
-    "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-fg-tertiary",
+    "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-fg-disabled",
   ].join(" "),
 
   size: {
-    medium: "h-8.5 px-3 text-body-md-strong",
-    small: "h-7.5 px-2.5 text-body-md-strong",
+    // The group's 1px border sits outside the items, so the whole group is a control height.
+    md: "h-[calc(var(--ds-size-control-md)-2px)] px-3 text-body-md-strong",
+    sm: "h-[calc(var(--ds-size-control-sm)-2px)] px-2.5 text-body-md-strong",
   },
 
   iconOnlySize: {
-    medium: "w-8.5 px-0",
-    small: "w-7.5 px-0",
+    md: "w-[calc(var(--ds-size-control-md)-2px)] px-0",
+    sm: "w-[calc(var(--ds-size-control-sm)-2px)] px-0",
   },
 
   icon: {
-    medium: "size-5 shrink-0",
-    small: "size-4.5 shrink-0",
+    md: "size-icon-md shrink-0",
+    sm: "size-icon-sm shrink-0",
   },
 
-  selected: "bg-surface-hover",
+  // A step above hover, so the selected item stays visible while another is hovered.
+  selected: "bg-surface-pressed",
 });
 
 /* ------------------------------------------------------------------- group */
@@ -79,7 +83,7 @@ export interface ButtonGroupProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function ButtonGroup({ size = "medium", children, className, ref, ...props }: ButtonGroupProps) {
+export function ButtonGroup({ size = "md", children, className, ref, ...props }: ButtonGroupProps) {
   return (
     <div ref={ref} role="group" data-size={size} className={cx(styles.group, className)} {...props}>
       {children}
@@ -102,7 +106,7 @@ export interface ButtonGroupItemProps
 }
 
 export function ButtonGroupItem({
-  size = "medium",
+  size = "md",
   selected = false,
   iconOnly = false,
   leadingIcon: Leading,
@@ -120,16 +124,16 @@ export function ButtonGroupItem({
       aria-pressed={selected || undefined}
       className={cx(
         styles.item,
-        styles.size[size],
-        iconOnly && styles.iconOnlySize[size],
+        styles.size[normalizeSize(size)],
+        iconOnly && styles.iconOnlySize[normalizeSize(size)],
         selected && styles.selected,
         className,
       )}
       {...props}
     >
-      {Leading ? <Leading className={cx(styles.icon[size], directionalIconClass(Leading))} aria-hidden /> : null}
+      {Leading ? <Leading className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Leading))} aria-hidden /> : null}
       {!iconOnly && children !== undefined && children !== null && <span>{children}</span>}
-      {!iconOnly && Trailing ? <Trailing className={cx(styles.icon[size], directionalIconClass(Trailing))} aria-hidden /> : null}
+      {!iconOnly && Trailing ? <Trailing className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Trailing))} aria-hidden /> : null}
     </button>
   );
 }

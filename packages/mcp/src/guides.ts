@@ -5,6 +5,13 @@ export function loadRules(): string {
   return readFileSync(new URL("../content/rules.md", import.meta.url), "utf8");
 }
 
+export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component";
+
+/** One of the design-team rule files (content/team, copied from packages/react/rules at build time). */
+export function loadTeamRule(name: TeamRule): string {
+  return readFileSync(new URL(`../content/team/${name}.md`, import.meta.url), "utf8");
+}
+
 export type Framework = "vite" | "next";
 export type Method = "package" | "cli";
 
@@ -90,7 +97,7 @@ export function setupGuide(framework: Framework, method: Method): string {
     "```",
     "",
     "TypeScript: set \"lib\" to ES2023 or newer in tsconfig.json (new Vite and Next.js projects already do).",
-    "Dark mode: data-theme=\"dark\" on <html> or any element. Brands: data-brand=\"moon\" or data-brand=\"glass\".",
+    "Dark mode: data-theme=\"dark\" on <html> or any element. Corners: data-shape=\"cawar\" on <html>.",
   ];
 
   return [`# Set up Windesign in a ${framework === "next" ? "Next.js" : "Vite"} app (${method === "package" ? "npm package" : "CLI, copied source"})`, "", ...install, "", ...styles, "", ...provider, "", ...use]

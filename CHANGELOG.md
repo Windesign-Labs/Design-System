@@ -3,6 +3,230 @@
 All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styles`,
 `@windesign-ds/react`, `@windesign-ds/mcp` and the `windesign-ds` CLI.
 
+## Unreleased
+
+### 39 new chart cards
+
+Every kind of chart a full charting library is expected to have, in the chart
+card style, each with sample data, a text summary and a page on the docs site:
+
+- **Line and area:** `MultiLineChartCard` (labels, log scale, plot band),
+  `TimeSeriesChartCard` (navigator zoom and range buttons), `RangeChartCard`
+  (area range or column range), `StreamgraphChartCard`,
+  `NegativeAreaChartCard`, `SparklineTableCard`.
+- **Column and bar:** `ColumnChartCard` (grouped, stacked, 100%, columns or
+  bars), `PopulationPyramidCard`, `DrilldownChartCard`, `VariwideChartCard`,
+  `BarRaceChartCard`.
+- **Pie, bubble and combinations:** `SemiDonutChartCard`,
+  `VariablePieChartCard`, `ItemChartCard`, `PackedBubbleChartCard`,
+  `MultiAxisChartCard`, `ParetoChartCard`.
+- **Live and gauges:** `LiveChartCard`, `GaugeChartCard` (needle or solid),
+  `BulletChartCard`.
+- **Trees and networks:** `TreemapChartCard`, `SunburstChartCard`,
+  `OrgChartCard`, `NetworkGraphCard`, `DependencyWheelCard`, `ArcDiagramCard`.
+- **More types:** `BoxPlotChartCard` (with error bars), `WaterfallChartCard`,
+  `PyramidChartCard`, `WordCloudCard`, `TimelineChartCard`, `GanttChartCard`,
+  `VennChartCard`, `HistogramChartCard`, `DumbbellChartCard`,
+  `LollipopChartCard`, `PolarChartCard` (wind rose), `ParallelCoordinatesCard`,
+  `CandlestickChartCard` (candles, OHLC or line, with volume).
+
+They share one behaviour, from `charts/shared/chart-kit.tsx`: series enter
+once (lines draw, columns grow from the axis, slices sweep, nodes spring out),
+hovering a series fades the others, `SeriesLegend` switches series on and off,
+and nothing moves under reduced motion. `AnimatedArc` tweens ring segments by
+angle so they never flip mid-sweep.
+
+### Charts: quick hover highlight everywhere
+
+- Hovering a part of any chart now highlights it at once: the rest fade back
+  over the base duration (150ms) with the standard ease and no delay, even on
+  charts whose entry is staggered. `CHART_HOVER` and `useChartMotion().hover`,
+  `enterHover` and `moveHover` give the hover its own timing.
+- Bar charts (recharts) dim the other bars when a column is hovered, and
+  scatter points, radial bars, radar shapes, `BarListCard`, `StageBarsCard`
+  and `BarRaceChartCard` rows get the same spotlight (CSS in `base.css`, with
+  the `bui-chart-rows` class for row lists).
+- Colour and opacity changes on chart SVG ease instead of switching suddenly,
+  and stop under reduced motion.
+- **Fix:** the `GaugeChartCard` needle now turns round the hub. `svgOrigin()`
+  sets motion's `originX`/`originY` with `transformBox: "view-box"`; the same
+  fix applies to variable pie, box plot, word cloud, Gantt and the agent
+  creator's blink.
+
+### Composer, calendar and sidebar polish
+
+- **Composer:** one border, not two. `ComposerLoader` takes a CSS `radius`
+  (e.g. `var(--radius-panel)`) so its light follows the theme's corner, and
+  the composer draws a single field edge. The model button, the add, voice,
+  send and stop buttons use the control radius instead of full pills.
+- **MonthCalendar:** hovered and selected days are rounded tiles with the
+  tile radius (the week rules stay on the cells), the day number and the
+  month arrows use the system radius, and colour changes ease.
+- **DashboardSidebar:** the current page's fill slides from row to row
+  (300ms glide) instead of jumping.
+
+### Agent UI: workspace pieces
+
+A new "Agent UI" group in the catalog, the first batch of the agent-tool
+interactions rebuilt on our own components (each page has a Replay demo).
+
+- **ToolRail:** a vertical canvas tool rail. One accent tile slides between
+  tools, every tool has a tooltip with its shortcut, and the letters pick a
+  tool while the rail has focus.
+- **ZoomBar:** undo, redo, zoom out, the level (click to reset to 100%,
+  the number fades as it changes), zoom in and fit.
+- **RunDrawer:** a workflow's run in a resizable drawer: state chip, time,
+  tokens and cost, Stop, and Steps (a timeline with nested model and tool
+  calls), Log and Data tabs. It folds, follows the live run, and stacks its
+  head on narrow screens.
+- **FileExplorer:** the project tree with M, A and D marks on files the
+  agent changed, a dot on folders that hold changes, a filter box and an
+  "Only changed" switch.
+- **CommandMenu:** new `onAsk` and `askLabel`. With them, the last row hands
+  whatever was typed to the agent.
+- **MemoryList:** memories can carry a `kind` (filter by it in the shell),
+  a `from` mark and `isNew`; a memory that arrives later shimmers in with a
+  New tag. On phones, edit and forget sit in one menu.
+- **ToolAccess:** set `permission` for the Off / Ask / Allow switch, with
+  Test, Reconnect for a `failed` tool, and a Connect menu from `available`.
+- **SourceIndex:** queued, indexing (with a count), ready (with last sync)
+  and failed (with a `fix` button); Re-sync and Remove from a row menu.
+- **AutomationList:** Run now shows the run and its result; a failed run
+  says why with a `fix`; `allowCreate` adds New schedule (every day,
+  Mondays or custom days, at a time).
+- `Frame` takes a `toolbar` row for filters in the shell.
+- `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
+  the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
+
+### Agent UI: forms and collab
+
+- **New:** `BriefForm` (a form the agent can draft: it types its answer into
+  each field, marks drafted labels, checks required fields and confirms),
+  `AgentSearch` (a search box with recent searches, `@` scope chips, the
+  agent's short answer above grouped results, all from the keyboard),
+  `Banner` (an announcement in four tones whose line drawing draws itself),
+  `SpendLimit` (a monthly cap with a hatched forecast, a draggable knob, a
+  warning naming the day the cap is reached, and Pause at the cap),
+  `PersonCard` (an avatar that opens who they are and what they are doing;
+  an agent shows its step), `CommentThread` (Agree, an `@agent` reply that
+  streams in with actions, Resolve), `AgentInbox` (All, Agent and Mentions
+  tabs with counts, drop-in items, mark read or unread) and `ProfileMenu`
+  (account, workspaces, theme, shortcuts and sign out in one menu).
+- **SegmentedControl:** items take `icon` and `tooltip`; an icon-only item
+  uses its tooltip as its name.
+
+### Agent UI: review and sources
+
+- **New:** `DecisionPrompt` (the agent's multiple-choice questions one at a
+  time, with Other, a summary to change any answer, and a getting-going
+  line), `CitationCard` (a citation chip that opens the site, title and exact
+  passage with key words highlighted, on hover, focus or tap) and
+  `PointerPreview` (a mini screen where a pointer glides to a button and
+  presses it).
+- **PlanEditor:** skip a step, Approve and run, then the plan runs through
+  in place (`current` or `stepMs`); on phones the step actions sit in a menu.
+- **ApprovalRequest:** `scopes` to tick, `durations`, `onAllow`, `onDecline`
+  and `onRevoke`: a permission gate whose folded line can revoke it.
+- **TaskCards:** `pointer` previews, `layout="row"` (one scrolling row that
+  moves on), and done cards fade out before the grid closes up.
+- **TextDiff:** click (or Enter) a change to open its accept and reject
+  toolbar; `unsure` edits are marked in amber and say why.
+- **ShellLog:** `cwd`, a Running, Done or Failed state, Stop (`onStop`),
+  Copy, a check for exit 0, and output longer than `foldAfter` folds to its
+  last 4 lines behind "Show N more lines".
+- **SourcePile:** sources take `kind` (the open list filters by it) and
+  `contribution` (a bar and percent per source); `StreamingReply` citations
+  open a `CitationCard` when the source has a passage.
+- **HoverCard:** `openOnTap`, so touch can open it.
+
+### Agent UI: conversation
+
+- **New:** `LiveAnswer` (a question answered live: waiting, thinking with
+  stepping status lines, then the reply streams in word by word with numbered
+  citations; once done, the sources, reply actions and follow-up chips fade
+  in, and a chip asks a new turn), `ReplyText` (shows what a new version
+  changed and lights each word while it is read aloud), `changedWords`, and
+  `AttachmentTray` (drop zone, kind badges, a progress ring and a wash that
+  fills the row while a file uploads, what was found, the limits; variants
+  default, composer and context budget). `ATTACHMENT_KINDS` is now exported.
+- **Composer:** `modes` (Ask, Edit, Plan), `targets` (a "Work on" menu) and
+  `frames` (attach canvas frames from the + menu); the message carries
+  `mode`, `target` and `frames` when they are used.
+- **ReplyActions:** a version pager (`version`), `reasons` and `onFeedback`
+  (a thumbs down opens a small sheet asking what missed), and a controlled
+  `speaking`.
+- **VersionSwitcher:** `isGenerating` holds the place with skeleton lines,
+  and `copyText` adds a copy button.
+- **StreamingReply:** `unit="word"`, `onDone` and `bare`.
+- **ModelSelect:** `figures` behind each rating on hover, `unavailable` and
+  `fallback` (says why the model can't take the request and offers another),
+  and `variant="menu"` for a composer.
+
+### Agent UI: charts and dates
+
+- **New:** `PaceChart` (today so far against yesterday, with a dotted
+  projection for the rest of the period, a Now ring, legend keys that hide a
+  series, and a readout that follows the pointer or the arrow keys),
+  `HealthScore` (a counting ring, a verdict chip, a suggested next move that
+  runs with a spinner, and factor rows that open their detail), `PeriodStats`
+  (stat cards under one period switch, laid out by container width),
+  `MeetingCard` (a countdown chip, the morning's track with a now line, the
+  people coming and Join, live only while the meeting runs),
+  `SmartDatePicker` (type "next friday" or "in 2 weeks", quick picks and a
+  calendar) and `parseNaturalDate`.
+- **Schedule:** `workWeek`, drag or Alt+arrow to move an event (snaps to 15
+  minutes, `onEventMove`), dashed suggested slots with Book and Other
+  (`suggestions`, `onSuggestion`), a `headerActions` slot, and short events
+  on one line with the full name and time as a tooltip.
+- **Button:** the label can now shrink, so a capped button (`max-w-full`)
+  ends a long label in an ellipsis instead of pushing its icon out.
+
+### Agent UI: agent status
+
+- **New:** `ContextMeter` (ring and percent; opens a stacked breakdown by
+  files, tool output, conversation and instructions, with Compact),
+  `StepLoader` with `LoaderMark` (Radar, Dots, Ring, Bars),
+  `ThinkingIndicator` with `ThinkingMark` (Orbit, Morph, Scan, Stream,
+  Matrix, Stack), `ThinkingSteps` (a line that turns green step by step,
+  amber while a step retries, then folds), `JobToast` (a background job
+  that works, hits a problem with a fix, then closes on a draining
+  countdown) and `ParallelAgents` (agents on a relay line; a hand-off light
+  runs between them and the crossed stretch stays lit; Crew variant).
+- **ActivityPill:** eases to the width of each new line, takes an `action`
+  button, and has a `bar` variant with a live line along the bottom.
+- **SpendMeter:** `toolCalls`, and a "Pause runs at the cap" switch.
+- **RunInbox:** `layout="groups"` stacks Needs you, Running and Done with
+  Approve, Retry and live clocks; rows glide to their new group.
+- **StepTimeline:** a live `now` playhead (bars grow, the active step
+  shimmers), an App kind, and retries.
+- **SpanWaterfall:** span kinds with counts in the shell, tree guides, a
+  `now` playhead, `slowMs` to mark slow tool spans amber, and a details row
+  on click.
+- **AgentHierarchy:** an accent band that slides to the running agent,
+  spend in the head, and `variant` "cost" (a bar per row) or "map" (nested
+  blocks sized by spend).
+- **WebSearch:** results and time per search, re-asked empty searches,
+  pages marked read, skimmed or skipped with reasons, a site stack in the
+  head, and `lit` rows for the page an answer cites.
+- **ThoughtLog:** `startedAt` and `finishedAt` give a running "Reasoning"
+  clock, then "Reasoned for Ns".
+- `useFlip` glides rows to their new place; new keyframes `animate-morph`,
+  `animate-stream`, `animate-blink`, `animate-stack` and `animate-sweep`.
+
+### One theme: the Smooth design theme
+
+- The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon
+  blocks and the 27 Glass blocks, their tests and their docs pages.
+- The Windesign brand is now the only look, called the **Smooth design theme**.
+  Its CSS moved from `styles/src/brands/windesign.css` to
+  `styles/src/theme-smooth.css` and no longer checks `data-brand`.
+- `ThemeProvider` has no brand any more: `brand`, `setBrand`, `Brand`,
+  `BRANDS`, `DEFAULT_BRAND`, `applyBrand`, `defaultBrand`, `brandStorageKey`,
+  `onBrandChange` and `ThemeScope`'s `brand` prop are removed.
+- Tokens build only `light` and `dark` (no `brand-*.css`).
+- The docs site lost its brand switch; the landing page shows light and dark
+  instead.
+
 ## 0.2.0
 
 ### The Windesign brand is now Tonal teal

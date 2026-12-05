@@ -1,16 +1,17 @@
 /* Tailwind v4 utilities shared by several components. Import via tailwind.css. */
 
 /* Press feedback: colors change quickly, the scale eases back slowly.
-   Driven by React Aria's data attributes so touch and keyboard presses match. */
+   Driven by React Aria's data attributes so touch and keyboard presses match;
+   native buttons (IconButton, ButtonGroup items, CloseButton) use :active. */
 @utility press-motion {
   transition:
-    background-color var(--ds-motion-duration-base) ease,
-    border-color var(--ds-motion-duration-base) ease,
-    box-shadow var(--ds-motion-duration-base) ease,
-    color var(--ds-motion-duration-base) ease,
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
 
-  &[data-pressed]:not([data-disabled]) {
+  &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
     transform: scale(var(--ds-motion-press-scale));
     transition-duration:
       var(--ds-motion-duration-base),
@@ -706,6 +707,69 @@
   }
 }
 
+/* Framed card (Card variant="framed", TableCard variant="framed"): a shell
+   with soft squircle corners and a 4px inset, and a panel inside whose
+   corners run concentric with it. Where corner-shape is supported the radius
+   is drawn as a squircle (a larger radius reads as the same size, with a
+   smoother start); elsewhere it falls back to a plain 20px / 16px corner. */
+@layer utilities {
+  .bui-card-framed {
+    --frame-radius: 20px;
+    --frame-inset: 4px;
+    /* A squircle reads smaller than a round corner, so it is drawn larger. */
+    --frame-radius-sq: calc(var(--frame-radius) * 2.5);
+    border-radius: var(--frame-radius);
+  }
+  .bui-card-framed .bui-card-panel {
+    border-radius: calc(var(--frame-radius) - var(--frame-inset));
+  }
+  /* Anything else that sits in the shell's 4px inset (a metric tile, a
+     sliding highlight) takes the same concentric radius as the panel, so its
+     corners follow the shell's instead of a small radius that gets clipped. */
+  .bui-card-framed .bui-card-inset {
+    border-radius: calc(var(--frame-radius) - var(--frame-inset));
+  }
+  /* The header sits in the shell's band above the panel. */
+  .bui-card-framed > .bui-card-header {
+    padding: 0.5rem 0.75rem 0.625rem;
+    align-items: center;
+  }
+  .bui-card-framed > .bui-card-header :is(h2, h3, h4) {
+    font-size: var(--ds-text-body-md-strong-size);
+    line-height: var(--ds-text-body-md-strong-line-height);
+    font-weight: var(--ds-text-body-md-strong-weight);
+  }
+  @supports (corner-shape: squircle) {
+    .bui-card-framed {
+      border-radius: var(--frame-radius-sq);
+      corner-shape: squircle;
+    }
+    .bui-card-framed :is(.bui-card-panel, .bui-card-inset) {
+      border-radius: calc(var(--frame-radius-sq) - var(--frame-inset) - 1px);
+      corner-shape: squircle;
+    }
+  }
+  @media (max-width: 639px) {
+    .bui-card-framed {
+      --frame-radius: 14px;
+    }
+  }
+}
+
+/* Table card: the checkbox column hugs its box, and the next column starts close to it. */
+@layer components {
+  .bui-table :is(th, td).bui-table-select {
+    width: 1px;
+    padding-inline-end: 0;
+  }
+  .bui-table :is(th, td).bui-table-select > * {
+    vertical-align: middle;
+  }
+  .bui-table :is(th, td).bui-table-select + :is(th, td) {
+    padding-inline-start: 0.75rem;
+  }
+}
+
 /* Sticky table header (Table stickyHeader). Collapsed borders don't travel
    with a sticky cell, so the ink rule under the header is drawn inside it,
    and the header takes the surface so rows don't show through. */
@@ -1380,5 +1444,111 @@
   & > :nth-child(4) {
     backdrop-filter: blur(var(--ds-motion-blur-glow));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 62.5%, #000 87.5%);
+  }
+}
+
+/* Agent thinking marks (ThinkingIndicator, StepLoader). Each one stops under
+   reduced motion and the status line beside it carries the meaning. */
+@keyframes ds-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%;
+    rotate: 0deg;
+  }
+  50% {
+    border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
+    rotate: 180deg;
+  }
+}
+
+@utility animate-morph {
+  animation: ds-morph calc(var(--ds-motion-duration-sweep) * 1.25) var(--ds-motion-easing-standard) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A dot that runs left to right and fades at both ends. Set its own delay. */
+@keyframes ds-stream {
+  0% {
+    translate: -0.5rem 0;
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0.75rem 0;
+    opacity: 0;
+  }
+}
+
+@utility animate-stream {
+  animation: ds-stream calc(var(--ds-motion-duration-sweep) * 0.5) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A cell that lights and dims, for grids of cells with their own delays. */
+@keyframes ds-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@utility animate-blink {
+  animation: ds-blink calc(var(--ds-motion-duration-sweep) * 0.5) var(--ds-motion-easing-standard) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* A card that drops onto a stack and settles. Set its own delay. */
+@keyframes ds-stack {
+  0% {
+    translate: 0 -0.375rem;
+    opacity: 0;
+  }
+  25%,
+  75% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0.25rem;
+    opacity: 0;
+  }
+}
+
+@utility animate-stack {
+  animation: ds-stack calc(var(--ds-motion-duration-sweep) * 0.75) var(--ds-motion-easing-standard) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A radar sweep: a wedge turning once a beat. */
+@keyframes ds-sweep {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@utility animate-sweep {
+  animation: ds-sweep calc(var(--ds-motion-duration-sweep) * 0.75) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }

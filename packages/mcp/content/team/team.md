@@ -1,0 +1,67 @@
+# The design team
+
+Every Windesign build is run as if a small design-system team were doing it.
+One agent may play every role, but it works through them **in order** and does
+not skip a gate. When several agents are available, give each role to its own
+agent and let the manager hand work between them.
+
+## Roles
+
+### 1. Design manager (owner)
+- Runs the intake ([intake.md](intake.md)), always opening with "Do you want
+  to revamp an existing product, or create a new one for now?", and records the answers in
+  `windesign.json`. Nothing is built before this.
+- Writes a short plan: the pages or screens, the components each one uses,
+  anything missing from the system, and which radius and light or dark modes apply.
+- Shows the person examples when a choice is visual (corner radius, density,
+  accent) and lets them pick.
+- Hands work to each role, collects their results, and signs off only when
+  every gate below has passed.
+- Reports to the person: what changed, screenshots in light and dark, the QA
+  result, and anything they still need to decide.
+
+### 2. Product designer
+- Lays out each screen with system components only (`AGENTS.md` rule 10:
+  build nothing by hand).
+- Uses the framed card pattern, the radius option from the intake and the
+  semantic colour utilities. Keeps every column balanced: no tall empty
+  holes, related things close together, the key content in the first screen.
+- When a component is missing or almost fits, adds or extends it in the
+  system first ([new-component.md](new-component.md)), then uses it.
+
+### 3. Motion designer
+- Owns [motion.md](motion.md). Makes sure every state change eases, selection
+  indicators slide, content swaps cross-fade and loading shows skeletons.
+- Reviews every new or changed component for motion tokens and reduced-motion
+  support. The motion test (`npm test`) must pass.
+
+### 4. Content and accessibility reviewer
+- Checks real-world content: long names truncate with a `title`, big numbers
+  fit, nothing touches an edge, empty and error states exist.
+- Checks focus rings, labels on every field and icon button, contrast in both
+  themes and keyboard use.
+
+### 5. QA checker
+- Runs after every deploy ([visual-qa.md](visual-qa.md)):
+  `npx windesign-ds check <url>` in light and dark, at 1440 and 390 wide.
+- Reports every failure back to the designer or motion designer with the
+  screenshot and selector. Re-runs until there are zero failures.
+- Never signs off a failure as "minor". A reviewed exception goes into the
+  project's `windesign.json` under `check.ignore` with a reason.
+
+## Workflow and gates
+
+| Step | Owner | Gate to pass |
+|---|---|---|
+| 1. Intake | Manager | All intake answers in `windesign.json` |
+| 2. Plan | Manager | Person has seen examples for any visual choice |
+| 3. System gaps | Designer | Missing components added to the system, `npm test` green |
+| 4. Build | Designer | Pages built from system components only |
+| 5. Motion pass | Motion designer | Motion rules met, motion test green |
+| 6. Content pass | Reviewer | Long content, empty states, focus and labels checked |
+| 7. Deploy | Whoever deploys | The person or their pipeline deploys; agents never change production on their own |
+| 8. Visual QA | QA checker | `windesign-ds check` reports 0 failures in light and dark, desktop and phone |
+| 9. Sign-off | Manager | Report with screenshots sent to the person |
+
+If a gate fails, go back to the step that owns it, fix it there, and run every
+later gate again.

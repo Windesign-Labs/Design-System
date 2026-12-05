@@ -114,8 +114,8 @@ const closure = (entryFiles) => {
 const literal = (node) => (node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) ? node.text : undefined);
 const strings = (node) => (node && ts.isArrayLiteralExpression(node) ? node.elements.map(literal).filter(Boolean) : []);
 
-// Entries made through a helper (effect(), the brand files' entry()) get their group from it, not a literal.
-const fileGroup = (file) => (file.startsWith("effects-") ? "Pro" : file.startsWith("liquid-") || file.startsWith("glass-") ? "Glass" : file.startsWith("moon-") ? "Moon" : undefined);
+// Entries made through a helper (effect()) get their group from it, not a literal.
+const fileGroup = (file) => (file.startsWith("effects-") ? "Pro" : undefined);
 
 const entries = [];
 for (const file of readdirSync(showcase).filter((f) => f.endsWith(".tsx"))) {
@@ -173,6 +173,9 @@ for (const f of allFiles) {
   mkdirSync(dirname(join(out, "files", f)), { recursive: true });
   cpSync(join(srcRoot, f), join(out, "files", f));
 }
+// The design-team rules (intake, motion, visual QA…) travel with the CLI, so
+// `init` can put them in the project for whoever builds there next.
+cpSync(join(srcRoot, "../rules"), join(out, "rules"), { recursive: true });
 writeFileSync(
   join(out, "index.json"),
   `${JSON.stringify({ version: reactPkg.version, styles: { name: "@windesign-ds/styles", version: stylesVersion }, items, exports: exportsIndex }, null, 2)}\n`,

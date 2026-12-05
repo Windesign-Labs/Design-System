@@ -1,0 +1,684 @@
+{
+  "accent-picker": {
+    "components": [
+      "AccentPicker"
+    ],
+    "summary": "AccentPicker: re-tints the whole interface from one row of swatches."
+  },
+  "accordion": {
+    "components": [
+      "Accordion",
+      "Disclosure"
+    ],
+    "summary": "Accordion: ruled sections that open and close under their headings (an FAQ, settings groups, a long specification)."
+  },
+  "alert": {
+    "components": [
+      "Alert"
+    ],
+    "summary": "Alert: a message inside the page about the content around it (a callout in documentation, \"Your trial ends in 3 days\", a failed save)."
+  },
+  "announcement": {
+    "components": [
+      "Announcement"
+    ],
+    "summary": "A compact announcement / onboarding card sized for the sidebar (fills its container \u2014 236px inside the 260px sidebar), set like a printed notice: a 2px accent rule across the\u2026"
+  },
+  "avatar": {
+    "components": [
+      "Avatar"
+    ],
+    "summary": "Avatar."
+  },
+  "avatar-group": {
+    "components": [
+      "AvatarGroup"
+    ],
+    "summary": "AvatarGroup: overlapping avatars for the people on something (a document's editors, a meeting's guests), with the rest counted as \"+N\"."
+  },
+  "badge-group": {
+    "components": [
+      "BadgeGroup"
+    ],
+    "summary": "BadgeGroup: a pill that pairs a short badge with a message, for \"New feature\" or \"We're hiring\" announcements above a heading."
+  },
+  "badges": {
+    "components": [
+      "Badge",
+      "Chip"
+    ],
+    "summary": "A small count (unread totals, items waiting): tabular figures on a pill, as Untitled UI sets counts, so a column of counts lines up digit for digit."
+  },
+  "bottom-navigation": {
+    "components": [
+      "BottomNavigation"
+    ],
+    "summary": "BottomNavigation: the tab bar along the bottom of a phone screen, for an app's three to five top-level destinations."
+  },
+  "bottom-sheet": {
+    "components": [
+      "BottomSheet"
+    ],
+    "summary": "BottomSheet: a phone-style panel that rises from the bottom and rests at set heights (`snapPoints`, as fractions of the screen)."
+  },
+  "breadcrumb": {
+    "components": [
+      "Breadcrumb",
+      "BreadcrumbItem"
+    ],
+    "summary": "Trail of ancestor pages, set like a path."
+  },
+  "button": {
+    "components": [
+      "Button"
+    ],
+    "summary": "Button, on the Untitled UI button spec."
+  },
+  "buttons": {
+    "components": [
+      "ButtonGroup",
+      "ButtonGroupItem",
+      "CloseButton",
+      "IconButton",
+      "IconLinkButton",
+      "LinkButton"
+    ],
+    "summary": "Button group \u2014 a row of secondary-style buttons fused into one control: shared 1px border/button/default container with radius/2lg and shadow/xs, items divided by 1px\u2026"
+  },
+  "calendar": {
+    "components": [
+      "Calendar",
+      "RangeCalendar"
+    ],
+    "summary": "Calendar and RangeCalendar: a month grid that stays on the page (a booking sidebar, a dashboard filter), rather than in a picker's popover."
+  },
+  "card": {
+    "components": [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardContent",
+      "CardFooter",
+      "CardPanel",
+      "CardMedia"
+    ],
+    "summary": "Card: a ruled panel that groups one subject (a project, a plan, a person)."
+  },
+  "carousel": {
+    "components": [
+      "CarouselItem",
+      "Carousel"
+    ],
+    "summary": "Gallery carousel: a horizontal run of cards you slide through."
+  },
+  "checkbox": {
+    "components": [
+      "CheckboxCard",
+      "CheckboxGlyph",
+      "CheckboxGroup",
+      "Checkbox"
+    ],
+    "summary": "Selectable card: title + description on the left, checkbox on the right."
+  },
+  "citation": {
+    "components": [
+      "Citation"
+    ],
+    "summary": "Citation: a small numbered chip inside running text that points at a source, as in an AI answer (\"\u2026in the first week [1]\")."
+  },
+  "code-block": {
+    "components": [
+      "CodeBlock"
+    ],
+    "summary": "CodeBlock: a block of code on sunken paper with a header for its file name or language and a copy button."
+  },
+  "color-picker": {
+    "components": [
+      "ColorEditor",
+      "ColorPicker",
+      "ColorWell",
+      "ColorArea",
+      "ColorSlider",
+      "ColorField",
+      "ColorSwatch",
+      "ColorSwatchPicker",
+      "ColorSwatchPickerItem"
+    ],
+    "summary": "Colour picking, flat on the paper."
+  },
+  "combobox": {
+    "components": [
+      "ComboBox",
+      "ComboBoxItem",
+      "ComboBoxSection"
+    ],
+    "summary": "ComboBox: a text field with a list of suggestions that filters as you type (assign a person, pick a country, choose a label)."
+  },
+  "command-palette": {
+    "components": [
+      "CommandMenu",
+      "CommandPalette",
+      "CommandGroup",
+      "CommandItem"
+    ],
+    "summary": "Command palette: a searchable list of actions in a modal, usually opened with \u2318K / Ctrl K."
+  },
+  "copy-button": {
+    "components": [
+      "CopyButton"
+    ],
+    "summary": "CopyButton: copies a value to the clipboard and confirms with a tick for two seconds."
+  },
+  "countdown": {
+    "components": [
+      "Countdown",
+      "Stopwatch"
+    ],
+    "summary": "Countdown and Stopwatch."
+  },
+  "date-field": {
+    "components": [
+      "DateField",
+      "TimeField",
+      "DatePickerField",
+      "MonthField"
+    ],
+    "summary": "DateField and TimeField: typed dates and times, one segment at a time (day, month, year; hour, minute, second, period). DatePickerField: a labelled form date you can type or pick from a calendar. MonthField: a labelled month-and-year picker (payroll runs, billing periods)."
+  },
+  "date-picker": {
+    "components": [
+      "DatePicker",
+      "DateRangePicker",
+      "MeetingScheduler",
+      "DayCell",
+      "MonthPanel",
+      "DateChipInput",
+      "CalendarActions"
+    ],
+    "summary": "Single-date picker: one month with both chevrons active, and a footer with an editable \"DD/MM/YYYY\" chip plus Cancel/Apply."
+  },
+  "description-list": {
+    "components": [
+      "DescriptionList",
+      "DescriptionItem"
+    ],
+    "summary": "DescriptionList: terms and their values (an order's details, a person's profile, a specification sheet), as a real `<dl>`."
+  },
+  "dialog": {
+    "components": [
+      "AlertDialog",
+      "Modal",
+      "Dialog",
+      "DialogCloseButton"
+    ],
+    "summary": "AlertDialog: an interruption that asks for a decision before going on."
+  },
+  "divider": {
+    "components": [
+      "Divider"
+    ],
+    "summary": "Horizontal content divider, set like rules on a printed page."
+  },
+  "drawer": {
+    "components": [
+      "Drawer"
+    ],
+    "summary": "Drawer: a Dialog that slides in from an edge and runs the full height (or width) of the screen."
+  },
+  "dropdown": {
+    "components": [
+      "Dropdown",
+      "DropdownTrigger",
+      "DropdownPopover",
+      "DropdownGroup",
+      "DropdownItem",
+      "DropdownDivider"
+    ],
+    "summary": "Dropdown \u2014 the system's popover-menu recipe as composable primitives, built on React Aria's DialogTrigger/Popover."
+  },
+  "editable-text": {
+    "components": [
+      "EditableText"
+    ],
+    "summary": "EditableText: text that turns into a field when you click it (a board's title, a file name, a column header)."
+  },
+  "empty-state": {
+    "components": [
+      "EmptyState"
+    ],
+    "summary": "EmptyState: what a list, table or page shows when there's nothing in it yet, or nothing matches."
+  },
+  "featured-icon": {
+    "components": [
+      "FeaturedIcon"
+    ],
+    "summary": "FeaturedIcon: an icon set in a tinted or outlined tile, to head an empty state, an alert, a modal or a feature list."
+  },
+  "file-upload": {
+    "components": [
+      "FileUpload"
+    ],
+    "summary": "Interactive drag-and-drop file upload with validation, animated content transitions, and a completion callback."
+  },
+  "floating-button": {
+    "components": [
+      "FloatingActionButton",
+      "BackToTop"
+    ],
+    "summary": "FloatingActionButton: the one primary action of a screen, floating in a corner (compose, new task)."
+  },
+  "form": {
+    "components": [
+      "Form",
+      "FormSection",
+      "FormActions",
+      "FieldError",
+      "FieldLabel",
+      "FieldDescription"
+    ],
+    "summary": "Form and the parts every field shares."
+  },
+  "format": {
+    "components": [
+      "RelativeTime",
+      "FormattedNumber"
+    ],
+    "summary": "Formatting for times and numbers, in the reader's locale."
+  },
+  "hover-card": {
+    "components": [
+      "HoverCard"
+    ],
+    "summary": "HoverCard: a preview that opens while a pointer rests on a link (or the link has keyboard focus), such as a profile card behind an @mention."
+  },
+  "image": {
+    "components": [
+      "AspectRatio",
+      "Image"
+    ],
+    "summary": "AspectRatio and Image."
+  },
+  "input": {
+    "components": [
+      "HintText",
+      "TextField",
+      "InputBase",
+      "Input",
+      "Label"
+    ],
+    "summary": "Caption text rendered below a field."
+  },
+  "input-otp": {
+    "components": [
+      "InputOtp"
+    ],
+    "summary": "One-time-code input: one box per digit, side by side."
+  },
+  "kbd": {
+    "components": [
+      "Kbd"
+    ],
+    "summary": "Keyboard shortcut, drawn as a letterpress keycap: a paper key with a hairline outline and a heavier bottom edge, the legend in mono."
+  },
+  "layout": {
+    "components": [
+      "Stack",
+      "Inline",
+      "Grid",
+      "Container"
+    ],
+    "summary": "Layout primitives: space and align things on the spacing scale without hand-written flex and grid classes."
+  },
+  "link": {
+    "components": [
+      "Link"
+    ],
+    "summary": "Link: a text link, set in ink with a terracotta underline rather than coloured text, so it reads on every surface in both themes."
+  },
+  "list": {
+    "components": [
+      "List",
+      "ListItem"
+    ],
+    "summary": "List: an interactive list of rows, ruled like a ledger (people, files, notifications)."
+  },
+  "mentions-input": {
+    "components": [
+      "MentionsInput"
+    ],
+    "summary": "MentionsInput: a text area where typing @ suggests people (or anything you pass as `options`)."
+  },
+  "menu": {
+    "components": [
+      "ContextMenu",
+      "ContextMenuArea",
+      "Menu",
+      "MenuItem",
+      "MenuSection",
+      "MenuSeparator",
+      "Menubar",
+      "MenubarMenu"
+    ],
+    "summary": "ContextMenu: a Menu that opens where the pointer right-clicks (or on a long press on touch screens, Shift+F10 or the Menu key) inside an area."
+  },
+  "meter": {
+    "components": [
+      "Meter"
+    ],
+    "summary": "Meter: a quantity inside a known range, such as storage used, a quota, a score."
+  },
+  "multi-select": {
+    "components": [
+      "MultiSelect"
+    ],
+    "summary": "MultiSelect: pick several options by typing to filter them."
+  },
+  "navigation-menu": {
+    "components": [
+      "NavigationMenu",
+      "NavigationMenuLink",
+      "NavigationMenuItem",
+      "NavigationMenuPanelLink"
+    ],
+    "summary": "NavigationMenu: a site's main navigation, where some entries open a panel of links (Products \u2192 Analytics, Billing, \u2026)."
+  },
+  "notification": {
+    "components": [
+      "Notification",
+      "NotificationViewport"
+    ],
+    "summary": "Automatically dismiss after this many milliseconds."
+  },
+  "number-field": {
+    "components": [
+      "NumberField"
+    ],
+    "summary": "NumberField: a number with \u2212 and + steppers."
+  },
+  "pagination": {
+    "components": [
+      "Pagination"
+    ],
+    "summary": "Pagination, set like folios: - Previous / Next are the secondary small `Button` with arrow icons."
+  },
+  "pagination-dots": {
+    "components": [
+      "PaginationDots"
+    ],
+    "summary": "PaginationDots: the small page indicator under a carousel or onboarding flow."
+  },
+  "password-field": {
+    "components": [
+      "PasswordField"
+    ],
+    "summary": "PasswordField: a password input with a show / hide toggle and, for new passwords, an optional strength gauge."
+  },
+  "phone-field": {
+    "components": [
+      "PhoneField"
+    ],
+    "summary": "PhoneField: a phone number with its country calling code."
+  },
+  "popover": {
+    "components": [
+      "Popover",
+      "PopoverArrow"
+    ],
+    "summary": "Popover: a small dialog anchored to its trigger, for settings, details and short forms that shouldn't take over the page."
+  },
+  "progress-bar": {
+    "components": [
+      "ProgressBar"
+    ],
+    "summary": "ProgressBar: how far along a task is (an upload, an import, a long export)."
+  },
+  "progress-circle": {
+    "components": [
+      "ProgressCircle"
+    ],
+    "summary": "ProgressCircle: progress as a ring, for tight spots (a file tile, a step in a list, a card corner)."
+  },
+  "radio": {
+    "components": [
+      "RadioCard",
+      "RadioDot",
+      "RadioGroup",
+      "Radio"
+    ],
+    "summary": "Selectable radio card, the radio flavour of CheckboxCard: title and optional description on the left, the radio dot on the right."
+  },
+  "rating": {
+    "components": [
+      "Rating",
+      "RatingValue"
+    ],
+    "summary": "Rating: choose a score out of five (or `max`) stars."
+  },
+  "resizable": {
+    "components": [
+      "ResizablePanel",
+      "ResizablePanels"
+    ],
+    "summary": "ResizablePanels: two or more panes with handles between them that can be dragged (an editor beside its preview, a list beside a detail view)."
+  },
+  "schedule": {
+    "components": [
+      "Schedule"
+    ],
+    "summary": "Schedule: a week or a day as a time grid, with events placed by their start and end (side by side when they overlap) and a terracotta line at the current time."
+  },
+  "scroll-area": {
+    "components": [
+      "ScrollArea"
+    ],
+    "summary": "ScrollArea: a fixed-size region that scrolls, with thin scrollbars in the control-border colour and a hairline rule that appears along an edge while there's more content past\u2026"
+  },
+  "search-field": {
+    "components": [
+      "SearchField"
+    ],
+    "summary": "SearchField: a search box with a magnifier and a clear button that shows once there's text."
+  },
+  "segmented-control": {
+    "components": [
+      "SegmentedControl",
+      "SegmentedControlItem"
+    ],
+    "summary": "Single-select segmented control, set like a printed index: an outlined paper track, and a block of ink that slides under the chosen segment."
+  },
+  "select": {
+    "components": [
+      "Select",
+      "SelectItem"
+    ],
+    "summary": "Select, set as a ledger field like Input"
+  },
+  "side-navigation": {
+    "components": [
+      "SideNavigation"
+    ],
+    "summary": "SideNavigation: the vertical menu of an app or a docs site, in titled sections, with groups that open to show nested pages; a highlight tile slides to the current page."
+  },
+  "skeleton": {
+    "components": [
+      "Skeleton",
+      "SkeletonText",
+      "SkeletonGroup"
+    ],
+    "summary": "Skeleton: grey paper where content is about to appear, so the layout doesn't jump when it loads."
+  },
+  "slider": {
+    "components": [
+      "Slider",
+      "RangeSlider"
+    ],
+    "summary": "Shared single and multi-thumb slider presentation."
+  },
+  "social-button": {
+    "components": [
+      "SocialButton"
+    ],
+    "summary": "Sign-in button for a third-party provider \u2014 24 of them, from Google and Apple through to Okta and Auth0, plus `custom` for anything else."
+  },
+  "spinner": {
+    "components": [
+      "SpinnerGlyph",
+      "Spinner"
+    ],
+    "summary": "Spinner: a pen-nib arc turning on a faint track."
+  },
+  "status-dot": {
+    "components": [
+      "StatusDot"
+    ],
+    "summary": "Status indicator: an 8px solid dot, no halo, in a 12\u00d712 box so it lines up with 12px text."
+  },
+  "step-wizard": {
+    "components": [
+      "WizardStep",
+      "StepWizard"
+    ],
+    "summary": "Step wizard: a multi-step form with a progress rail."
+  },
+  "stepper": {
+    "components": [
+      "Stepper"
+    ],
+    "summary": "Stepper: where someone is in a sequence of steps (checkout, onboarding, an approval chain)."
+  },
+  "switch": {
+    "components": [
+      "SwitchCard",
+      "SwitchTrack",
+      "Switch"
+    ],
+    "summary": "Selectable settings card: title + description on the left, Switch on the right."
+  },
+  "table": {
+    "components": [
+      "Table"
+    ],
+    "summary": "Table primitive \u2014 built on react-aria-components `Table` for semantic markup, keyboard navigation, row selection and sortable columns."
+  },
+  "table-of-contents": {
+    "components": [
+      "TableOfContents"
+    ],
+    "summary": "TableOfContents: the \"On this page\" outline beside a long page."
+  },
+  "tabs": {
+    "components": [
+      "PillTabList",
+      "PillTab",
+      "Tabs",
+      "TabList",
+      "Tab",
+      "TabPanel"
+    ],
+    "summary": "A compact tab for switching a local view, in two tones (the names are kept for compatibility)"
+  },
+  "tag-group": {
+    "components": [
+      "TagGroup",
+      "Tag"
+    ],
+    "summary": "TagGroup: a set of tags that can be removed, selected, or both (applied filters, recipients, skills)."
+  },
+  "textarea": {
+    "components": [
+      "TextareaBase",
+      "Textarea"
+    ],
+    "summary": "Multiline sibling of `Input` \u2014 same React Aria plumbing, same field shell, same tokens."
+  },
+  "time-picker": {
+    "components": [
+      "TimePicker",
+      "DateTimePicker"
+    ],
+    "summary": "TimePicker: a time you can type segment by segment, or pick from a list of slots every `interval` minutes (09:00, 09:30, \u2026)."
+  },
+  "timeline": {
+    "components": [
+      "Timeline",
+      "TimelineItem"
+    ],
+    "summary": "Timeline: events in order along a ruled spine (an activity feed, a changelog, an order's history)."
+  },
+  "toast": {
+    "components": [
+      "Toaster"
+    ],
+    "summary": "Toast stack: brief notifications queued from anywhere with `toast.success(\u2026)` and shown by one `<Toaster />`."
+  },
+  "toggle-button": {
+    "components": [
+      "ToggleButton",
+      "ToggleButtonGroup"
+    ],
+    "summary": "ToggleButton: a button that stays pressed (bold, italic, \"pin\", \"mute\")."
+  },
+  "toolbar": {
+    "components": [
+      "Toolbar",
+      "ToolbarGroup",
+      "ToolbarSeparator"
+    ],
+    "summary": "Toolbar: a strip of related controls (formatting, view switches, zoom) that is one tab stop; arrow keys move between the controls inside."
+  },
+  "tooltip": {
+    "components": [
+      "Tooltip",
+      "TooltipTrigger"
+    ],
+    "summary": "Tooltip, set as an ink caption: the page's ink as the fill and its paper as the text (the body-text pairing, reversed), crisp 4px corners, no border and no shadow."
+  },
+  "tour": {
+    "components": [
+      "Tour"
+    ],
+    "summary": "Tour: a short guided walk through a screen."
+  },
+  "tree-select": {
+    "components": [
+      "TreeSelect"
+    ],
+    "summary": "TreeSelect: pick one value from a hierarchy (a folder, a category, an org unit)."
+  },
+  "tree-view": {
+    "components": [
+      "TreeView",
+      "TreeViewItem"
+    ],
+    "summary": "A source-owned tree for nested folders and structured content."
+  },
+  "truncate": {
+    "components": [
+      "Truncate"
+    ],
+    "summary": "Truncate: text cut to one line (or `lines`) with an ellipsis, and the full text in a tooltip, but only when it was actually cut."
+  },
+  "typography": {
+    "components": [
+      "Heading",
+      "Text",
+      "Code",
+      "Blockquote",
+      "Prose"
+    ],
+    "summary": "Typography components: the named text styles as elements, so headings and body copy stay on the scale without remembering class names."
+  },
+  "virtual-list": {
+    "components": [
+      "VirtualList"
+    ],
+    "summary": "VirtualList: a List for thousands of rows."
+  },
+  "visually-hidden": {
+    "components": [
+      "VisuallyHidden",
+      "SkipLink"
+    ],
+    "summary": "Accessibility helpers."
+  }
+}

@@ -5,7 +5,7 @@ import { Radio, RadioGroup } from "react-aria-components";
 import { RiCheckLine, RiRestartLine } from "@remixicon/react";
 import { Button } from "../button/button";
 import { ColorPicker } from "../color-picker/color-picker";
-import { ACCENT_PRESETS, BRANDS, DEFAULT_ACCENT, contrastWithWhite, useTheme, type TransitionOrigin } from "../../foundations/theme";
+import { ACCENT_PRESETS, DEFAULT_ACCENT, contrastWithWhite, useTheme, type TransitionOrigin } from "../../foundations/theme";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -13,7 +13,7 @@ import { cx } from "../../utils/cx";
  * AccentPicker: re-tints the whole interface from one row of swatches.
  * Picking a preset sends the new accent out across the page in a circle from
  * the swatch; a custom colour re-tints live as you drag; Reset goes back to
- * the brand's own accent. Reads and writes the accent through `useTheme()`, so it needs a
+ * the theme's own accent (Cobalt). Reads and writes the accent through `useTheme()`, so it needs a
  * ThemeProvider above it.
  *
  * The presets are checked for readable button text and visible marks in both
@@ -39,10 +39,7 @@ function focusedCentre(): TransitionOrigin | undefined {
 }
 
 export function AccentPicker({ showCustom = true, showReset = true, "aria-label": ariaLabel = "Accent colour", className }: AccentPickerProps) {
-  const { accent, setAccent, brand } = useTheme();
-  // The first swatch is the brand's own accent: Harbor, Moon's Piccolo or Glass's blue.
-  const own = BRANDS.find((b) => b.id === brand)!;
-  const swatchLabel = (preset: (typeof ACCENT_PRESETS)[number]) => (preset.id === DEFAULT_ACCENT ? own.accentLabel : preset.label);
+  const { accent, setAccent } = useTheme();
   const pointer = useRef<TransitionOrigin | undefined>(undefined);
   const isPreset = ACCENT_PRESETS.some((p) => p.id === accent);
   const [custom, setCustom] = useState(isPreset ? "#2f6f8f" : accent);
@@ -67,8 +64,8 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
             <Radio
               key={preset.id}
               value={preset.id}
-              aria-label={swatchLabel(preset)}
-              style={{ background: preset.id === DEFAULT_ACCENT ? own.accentColor : `var(--ds-color-${preset.hue}-${600 + preset.shift})` }}
+              aria-label={preset.label}
+              style={{ background: `var(--ds-color-${preset.hue}-${600 + preset.shift})` }}
               className={cx(
                 "flex size-9 cursor-pointer items-center justify-center rounded-full shadow-hairline",
                 "transition-[transform,box-shadow] duration-(--ds-motion-duration-base) data-[hovered]:scale-105 data-[pressed]:scale-95 motion-reduce:transition-none",
@@ -106,7 +103,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
       <p role="status" className={cx("text-body-sm", contrast < 4.5 ? "text-status-warning-text" : "sr-only")}>
         {contrast < 4.5
           ? `White text on this colour is hard to read (${contrast.toFixed(1)}:1). Pick a darker one so buttons stay legible.`
-          : `Accent: ${isPreset ? swatchLabel(ACCENT_PRESETS.find((p) => p.id === accent)!) : accent}`}
+          : `Accent: ${isPreset ? ACCENT_PRESETS.find((p) => p.id === accent)!.label : accent}`}
       </p>
     </div>
   );

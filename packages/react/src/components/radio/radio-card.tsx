@@ -1,6 +1,6 @@
 "use client";
 // The card structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import type { ReactNode, Ref } from "react";
 import { Radio as AriaRadio } from "react-aria-components";
@@ -17,6 +17,7 @@ import { RadioDot } from "./radio";
  *   hover   surface-hover fill
  *   chosen  border takes the accent, matching the mark inside
  *   title   text-body-md-strong, fg; description text-body-md, fg-secondary
+ *   extra   optional content between the text and the dot (stats, a price)
  *
  * The whole card selects the radio (react-aria Radio renders the label).
  * Must live inside a `RadioGroup`, which provides single-selection and
@@ -26,10 +27,12 @@ import { RadioDot } from "./radio";
 export interface RadioCardProps extends Omit<AriaRadioProps, "children"> {
   title: ReactNode;
   description?: ReactNode;
+  /** Shown between the text and the radio dot, e.g. small stats or a price. */
+  extra?: ReactNode;
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function RadioCard({ className, title, description, ref, ...props }: RadioCardProps) {
+export function RadioCard({ className, title, description, extra, ref, ...props }: RadioCardProps) {
   return (
     <AriaRadio
       ref={ref}
@@ -38,7 +41,7 @@ export function RadioCard({ className, title, description, ref, ...props }: Radi
         cx(
           "group flex w-full items-center justify-between gap-3 rounded-surface border py-3 pe-5 ps-4 select-none",
           state.isSelected ? "border-accent-600" : "border-line",
-          "transition-colors duration-150 ease",
+          "transition-colors duration-(--ds-motion-duration-base) ease-out",
           state.isHovered && !state.isDisabled
             ? "bg-surface-hover"
             : "bg-surface",
@@ -49,12 +52,13 @@ export function RadioCard({ className, title, description, ref, ...props }: Radi
     >
       {(state) => (
         <>
-          <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="truncate text-body-md-strong text-fg">{title}</span>
             {description !== undefined && description !== null && (
               <span className="truncate text-body-md text-fg-secondary">{description}</span>
             )}
           </span>
+          {extra != null && <span className="shrink-0">{extra}</span>}
           <span className="flex shrink-0 items-center py-1">
             <RadioDot size="md" selected={state.isSelected} focusVisible={state.isFocusVisible} hovered={state.isHovered && !state.isDisabled} />
           </span>

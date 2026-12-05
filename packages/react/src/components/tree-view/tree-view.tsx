@@ -1,6 +1,6 @@
 "use client";
 // The guide-line geometry was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useContext, useState } from "react";
 import type { ComponentProps, ComponentType, ContextType, KeyboardEventHandler, ReactNode, Ref } from "react";
@@ -23,6 +23,7 @@ import type {
 import { useDirection } from "../../foundations/direction";
 import { MENU_ITEM_ACTIVE, MENU_ITEM_CHOSEN } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
+import { easing } from "../../motion/tokens";
 
 type IconComponent = ComponentType<{
   className?: string;
@@ -101,7 +102,7 @@ export function TreeView<T extends object>({
             "group/tree-view flex w-full min-w-0 flex-col rounded-surface border border-line bg-surface p-2 outline-none",
             renderer === TREE_VIEW_RENDERER ? "gap-0" : "gap-0.5",
             "data-[empty]:px-4 data-[empty]:py-8 data-[empty]:text-center data-[empty]:text-body-md data-[empty]:text-fg-tertiary",
-            "data-[focus-visible]:outline-2 data-[focus-visible]:outline-focus",
+            "data-[focus-visible]:outline-2 data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-focus",
             typeof className === "function" ? className(state) : className,
           )}
         />
@@ -153,7 +154,7 @@ export function TreeViewItem<T extends object = object>({
       })}
       className={(state) => cx(
         "relative flex min-h-9 min-w-0 cursor-pointer items-center gap-2 rounded-control-sm pe-2 text-body-md text-fg outline-none",
-        "transition-[background-color,color,box-shadow] duration-150 motion-reduce:transition-none",
+        "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-base) motion-reduce:transition-none",
         "group-data-[size=sm]/tree-view:min-h-8 group-data-[size=sm]/tree-view:text-body-sm",
         (state.isHovered || state.isPressed || state.isFocusVisible) && !state.isDisabled && MENU_ITEM_ACTIVE,
         state.isSelected && cx(MENU_ITEM_CHOSEN, "text-body-md-strong group-data-[size=sm]/tree-view:text-body-sm-strong"),
@@ -183,7 +184,7 @@ export function TreeViewItem<T extends object = object>({
                     <RiArrowRightSLine
                       aria-hidden
                       className={cx(
-                        "size-4 opacity-50 transition-transform duration-150 motion-reduce:transition-none",
+                        "size-4 opacity-50 transition-transform duration-(--ds-motion-duration-base) motion-reduce:transition-none",
                         isExpanded ? "rotate-90" : direction === "rtl" && "rotate-180",
                       )}
                     />
@@ -312,7 +313,7 @@ function AnimatedTreeRow({ state, children }: { state: TreeState; children: Reac
       initial={reduceMotion ? false : { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -4, filter: "blur(4px)" }}
       animate={{ height: "auto", paddingTop: 1, paddingBottom: 1, opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
-      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [...easing.enter] }}
     >
       <TreeStateContext.Provider value={isPresent ? state : lastPresentState}>
         {children}

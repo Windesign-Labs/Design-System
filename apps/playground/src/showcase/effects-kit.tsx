@@ -56,7 +56,7 @@ export function Filler({ count = 3 }: { count?: number }) {
     <>
       {Array.from({ length: count }, (_, i) => (
         <p key={i} className="text-body-md text-fg-secondary">
-          Every component in the system takes its colour, type, space and motion from tokens, so a theme or a brand can change the whole look without
+          Every component in the system takes its colour, type, space and motion from tokens, so a theme can change the whole look without
           touching component code. Behaviour comes from React Aria, which brings keyboard support, focus management and screen reader semantics.
         </p>
       ))}

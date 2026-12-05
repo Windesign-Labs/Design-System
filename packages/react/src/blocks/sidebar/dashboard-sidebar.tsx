@@ -1,12 +1,13 @@
 "use client";
 // The collapsible rail behaviour was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ComponentType,
@@ -65,7 +66,7 @@ function Collapsible({ collapsed, children, className }: { collapsed: boolean; c
   return localize((
     <span
       className={cx(
-        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity] duration-300 ease-in-out",
+        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity] duration-(--ds-motion-duration-slow) ease-standard",
         // Expanded, the cap is the row itself: a fixed cap (it was 160px)
         // clipped any label wider than it, "Components and Blocks" included.
         collapsed ? "max-w-0 opacity-0" : "max-w-full opacity-100",
@@ -112,13 +113,13 @@ function NavItem({
       title={collapsed ? label : undefined}
       className={cx(
         "relative flex items-center justify-between overflow-hidden rounded-control-md p-2",
-        "transition-[width,background-color] duration-300 ease-in-out",
+        "transition-[width,background-color] duration-(--ds-motion-duration-slow) ease-standard",
         collapsed ? "w-9" : "w-full",
         // The current page: a paper row lifted off the sunken rail, marked by
         // a short accent rule in its margin (the same mark as a chosen Select option).
-        isSelected
-          ? "bg-surface before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600"
-          : "hover:bg-sunken-hover",
+        // The paper fill and accent rule of the current page are drawn by
+        // NavHighlight behind the rows, so they slide from row to row.
+        isSelected ? "bg-transparent" : "hover:bg-sunken-hover",
       )}
     >
       <span className="flex min-w-0 items-center gap-2">
@@ -140,6 +141,54 @@ function NavItem({
       {badge && <Collapsible collapsed={collapsed}>{badge}</Collapsible>}
     </a>
   ));
+}
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * The current page's fill: a paper tile with a short accent rule in its
+ * margin (the same mark as a chosen Select option). One tile behind all the
+ * rows, measured from the row marked `aria-current`, so choosing another page
+ * slides it there instead of switching fills. It only animates after the
+ * first measure, so it never flies in from the corner.
+ */
+function NavHighlight({ selected, collapsed }: { selected: string; collapsed: boolean }) {
+  // The marker always renders (hidden until measured) so it can find its
+  // own nav: a ref on the parent is not attached yet when this effect runs.
+  const self = useRef<HTMLSpanElement>(null);
+  const [box, setBox] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  const [ready, setReady] = useState(false);
+  useIsomorphicLayoutEffect(() => {
+    const el = self.current?.parentElement;
+    if (!el) return;
+    const measure = () => {
+      const row = el.querySelector<HTMLElement>('[aria-current="page"]');
+      setBox(row ? { top: row.offsetTop, left: row.offsetLeft, width: row.offsetWidth, height: row.offsetHeight } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.querySelectorAll("a").forEach((row) => ro.observe(row));
+    return () => ro.disconnect();
+  }, [selected, collapsed]);
+  useEffect(() => {
+    if (!box || ready) return;
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, [box, ready]);
+  return (
+    <span
+      ref={self}
+      aria-hidden
+      className={cx(
+        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface",
+        !box && "invisible",
+        "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600",
+        ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+      )}
+      style={box ? { transform: `translate(${box.left}px, ${box.top}px)`, width: box.width, height: box.height } : undefined}
+    />
+  );
 }
 
 /** A primary navigation row. Rows without an `href` are decoration only. */
@@ -310,7 +359,7 @@ export function DashboardSidebar({
         flat
           ? "bg-canvas"
           : "rounded-panel border border-line bg-sunken",
-        "transition-[width] duration-300 ease-in-out",
+        "transition-[width] duration-(--ds-motion-duration-slow) ease-standard",
         // Collapsed rail keeps the 60px spec: 1px border + 11px padding on each
         // side leaves an exactly 36px column so the w-9 (36px) icon items center.
         collapsed
@@ -332,7 +381,7 @@ export function DashboardSidebar({
         {/* Workspace switcher / collapse control */}
         <div
           className={cx(
-            "flex w-full transition-[gap] duration-300 ease-in-out",
+            "flex w-full transition-[gap] duration-(--ds-motion-duration-slow) ease-standard",
             collapsed
               ? "flex-col-reverse items-start justify-center gap-2.5"
               : "flex-row items-center justify-between",
@@ -345,7 +394,7 @@ export function DashboardSidebar({
               widths below are 16px larger than the footprint they produce. */}
           <div
             className={cx(
-              "-m-2 min-w-0 overflow-hidden p-2 transition-[max-width,opacity,transform] duration-300 ease-in-out",
+              "-m-2 min-w-0 overflow-hidden p-2 transition-[max-width,opacity,transform] duration-(--ds-motion-duration-slow) ease-standard",
               mobile && flat && searchActive
                 ? "max-w-0 scale-95 opacity-0"
                 : "max-w-51.5 scale-100 opacity-100",
@@ -366,7 +415,7 @@ export function DashboardSidebar({
             <div
               ref={searchFieldRef}
               className={cx(
-                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-300 ease-in-out",
+                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-(--ds-motion-duration-slow) ease-standard",
                 FIELD_RULE,
                 searchActive
                   ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring ring-inset ring-focus after:scale-x-100"
@@ -398,7 +447,7 @@ export function DashboardSidebar({
                 tabIndex={searchActive ? 0 : -1}
                 className={cx(
                   "min-w-0 bg-transparent text-body-md-strong tracking-[-0.015em] text-fg outline-none placeholder:text-fg-tertiary",
-                  "transition-[width,opacity] duration-200 ease-in-out",
+                  "transition-[width,opacity] duration-(--ds-motion-duration-moderate) ease-standard",
                   searchActive
                     ? "w-full flex-1 opacity-100 delay-100"
                     : "pointer-events-none w-0 flex-none opacity-0 delay-0",
@@ -409,7 +458,7 @@ export function DashboardSidebar({
                 aria-label="Clear navigation search"
                 onClick={() => deactivateSearch(true)}
                 className={cx(
-                  "shrink-0 bg-muted-hover transition-opacity duration-150",
+                  "shrink-0 bg-muted-hover transition-opacity duration-(--ds-motion-duration-base)",
                   searchActive ? "opacity-100 delay-150" : "pointer-events-none opacity-0 delay-0",
                 )}
               />
@@ -435,12 +484,12 @@ export function DashboardSidebar({
                 setSuppressUserHover(isExpanding);
               }}
               className={cx(
-                "cursor-pointer text-icon-secondary transition-transform duration-300 ease-in-out",
+                "cursor-pointer text-icon-secondary transition-transform duration-(--ds-motion-duration-slow) ease-standard",
                 collapsed && "flex w-9 items-center justify-center",
               )}
             >
               <RiSideBarFill
-                className={cx("size-5 transition-transform duration-300 ease-in-out", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
+                className={cx("size-5 transition-transform duration-(--ds-motion-duration-slow) ease-standard", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
                 aria-hidden
               />
             </button>
@@ -491,7 +540,7 @@ export function DashboardSidebar({
               onClick={activateSearch}
               className={cx(
                 "flex cursor-pointer items-center gap-2 rounded-control-md bg-muted p-2 hover:bg-muted-hover",
-                "transition-[width,background-color] duration-300 ease-in-out",
+                "transition-[width,background-color] duration-(--ds-motion-duration-slow) ease-standard",
                 collapsed ? "w-9" : "w-full",
               )}
             >
@@ -513,7 +562,8 @@ export function DashboardSidebar({
               collapsed column is exactly as wide as a 36px item, so padding
               here pushes every item 2px right and the rail's own clip shaves
               that much off its selected fill and hover state. */}
-          <nav className={cx("flex w-full flex-col gap-1", !collapsed && "px-0.5")}>
+          <nav className={cx("relative flex w-full flex-col gap-1", !collapsed && "px-0.5")}>
+            <NavHighlight selected={selected} collapsed={collapsed} />
             <NavRows
               items={items}
               query={normalizedQuery}

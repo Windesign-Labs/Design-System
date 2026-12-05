@@ -1,6 +1,6 @@
 "use client";
 // The stacking and auto-dismiss behaviour were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useDirection } from "../../foundations/direction";
 import type {
@@ -23,7 +23,8 @@ import {
   RiInformationFill,
   RiNotification3Fill,
 } from "@remixicon/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { duration, easing } from "../../motion/tokens";
 import { Avatar, type AvatarProps } from "../avatar/avatar";
 import { Button, type ButtonProps } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
@@ -76,7 +77,7 @@ export interface NotificationProps
   icon?: IconComponent;
   /** Avatar leading visual. When set, it takes precedence over `icon`. */
   avatar?: NotificationAvatar;
-  /** Optional small BoardUI action buttons rendered below the message. */
+  /** Optional small action buttons rendered below the message. */
   actions?: NotificationAction[];
   dismissible?: boolean;
   closeLabel?: string;
@@ -219,6 +220,7 @@ export function Notification({
     return () => window.clearTimeout(timer);
   }, [autoDismissDuration, introDelayMs]);
 
+  const reduceMotion = useReducedMotion() ?? false;
   return (
     <AnimatePresence onExitComplete={onDismiss}>
       {!dismissed ? (
@@ -235,18 +237,14 @@ export function Notification({
               ? {
                   opacity: 1,
                   y: 0,
-                  transition: {
-                    duration: 0.25,
-                    delay: introDelay,
-                    ease: "easeOut",
-                  },
+                  transition: reduceMotion ? { duration: 0 } : { duration: duration.slow, delay: introDelay, ease: easing.enter },
                 }
               : undefined
           }
           exit={{
             opacity: 0,
             y: 4,
-            transition: { duration: 0.18, ease: "easeOut" },
+            transition: reduceMotion ? { duration: 0 } : { duration: duration.moderate, ease: easing.exit },
           }}
           className={cx(styles.card, className)}
           {...props}

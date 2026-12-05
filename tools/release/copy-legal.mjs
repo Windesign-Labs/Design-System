@@ -1,6 +1,6 @@
 // Copies the repository's LICENSE and THIRD_PARTY_NOTICES.md into the package
 // being packed (the current directory), so every npm tarball carries them.
-// MIT requires the notices of adapted code (BoardUI, Moon) in every copy.
+// MIT requires the notices of adapted code (BoardUI, Untitled UI) in every copy.
 import { copyFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

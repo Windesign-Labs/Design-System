@@ -1,6 +1,6 @@
 "use client";
 // The account menu structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useTemplateCopy, useTemplateLanguageSelector } from "../../foundations/template-copy";
 
@@ -48,7 +48,7 @@ function Collapsible({ collapsed, children }: { collapsed: boolean; children: Re
   return localize((
     <span
       className={cx(
-        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-300 ease-in-out",
+        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-(--ds-motion-duration-slow) ease-standard",
         collapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
       )}
     >

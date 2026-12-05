@@ -9,12 +9,13 @@ import { mergeProps, useFocusRing, useFocusWithin, useHover, useToast, useToastR
 import { useToastQueue } from "react-stately";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import type { PanInfo, Transition } from "motion/react";
-import { RiCheckboxCircleFill, RiErrorWarningFill, RiInformationFill, RiLoader4Line } from "@remixicon/react";
+import { RiAlertFill, RiCheckboxCircleFill, RiErrorWarningFill, RiInformationFill, RiLoader4Line } from "@remixicon/react";
 import { Button } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
 import type { IconComponent } from "../button/button";
 import { easing, layoutSpring } from "../../motion/tokens";
 import { focusRingInset, focusRingNative } from "../../recipes/focus-ring";
+import { FLOATING_SURFACE } from "../../recipes/overlay";
 import { cx } from "../../utils/cx";
 
 /**
@@ -28,7 +29,7 @@ import { cx } from "../../utils/cx";
  * and can be swiped sideways to dismiss.
  */
 
-export type ToastVariant = "neutral" | "success" | "error" | "info" | "loading";
+export type ToastVariant = "neutral" | "success" | "warning" | "error" | "info" | "loading";
 
 export interface ToastContent {
   title: ReactNode;
@@ -71,6 +72,7 @@ function createToastApi(queue: ToastQueue<ToastContent>) {
   return {
     show: show("neutral"),
     success: show("success"),
+    warning: show("warning"),
     error: show("error"),
     info: show("info"),
     loading: show("loading"),
@@ -125,8 +127,10 @@ const POSITION: Record<ToasterPosition, string> = {
 };
 
 const VARIANT_ICON: Record<Exclude<ToastVariant, "neutral">, { icon: IconComponent; className: string }> = {
-  success: { icon: RiCheckboxCircleFill, className: "text-status-success-text" },
-  error: { icon: RiErrorWarningFill, className: "text-status-danger-solid" },
+  // Every status icon takes its family's `fg` role, the same as Alert and Notification.
+  success: { icon: RiCheckboxCircleFill, className: "text-status-success-fg" },
+  warning: { icon: RiAlertFill, className: "text-status-warning-fg" },
+  error: { icon: RiErrorWarningFill, className: "text-status-danger-fg" },
   info: { icon: RiInformationFill, className: "text-status-info-fg" },
   loading: { icon: RiLoader4Line, className: "animate-spin text-icon-secondary motion-reduce:animate-none" },
 };
@@ -233,7 +237,7 @@ function ToastRegion({
       {...mergeProps(regionProps, hoverProps, focusWithinProps)}
       ref={ref}
       className={cx(
-        "w-90 rounded-surface",
+        "w-90 rounded-overlay",
         inline ? "absolute z-10 max-w-[calc(100%-32px)]" : "fixed z-60 max-w-[calc(100vw-32px)]",
         focusRingNative,
         POSITION[position],
@@ -359,7 +363,7 @@ function ToastItem({
     >
       {/* Resting behind the front toast, a toast takes the front one's height so the stack stays tidy. */}
       <motion.div
-        className="overflow-hidden rounded-surface border glass-panel shadow-overlay"
+        className={cx("overflow-hidden", FLOATING_SURFACE)}
         initial={false}
         animate={{ height: isStacked && frontHeight ? frontHeight : height ?? "auto" }}
         transition={spring}
@@ -368,7 +372,7 @@ function ToastItem({
           {...(isPresent ? mergeProps(toastProps, focusProps) : {})}
           ref={ref}
           className={cx(
-            "relative flex items-start gap-3 rounded-surface p-3.5 pe-11 transition-opacity duration-(--ds-motion-duration-moderate)",
+            "relative flex items-start gap-3 rounded-overlay p-3.5 pe-11 transition-opacity duration-(--ds-motion-duration-moderate)",
             isStacked && "opacity-0",
             isFocusVisible && focusRingInset,
           )}

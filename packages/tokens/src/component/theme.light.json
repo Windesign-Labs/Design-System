@@ -8,7 +8,7 @@
       },
       "fg": {
         "$type": "color",
-        "$value": "{color.paper.500}"
+        "$value": "{color.paper.700}"
       }
     },
     "avatar": {
@@ -33,7 +33,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.lime.700}"
+          "$value": "{color.lime.800}"
         }
       },
       "pink": {
@@ -43,7 +43,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.pink.500}"
+          "$value": "{color.pink.800}"
         }
       }
     },
@@ -170,7 +170,7 @@
       },
       "fill": {
         "$type": "shadow",
-        "$value": "inset 0 1px 0 rgb(255 255 255 / 0.24), 0 1px 2px rgb(4 80 226 / 0.16)"
+        "$value": "inset 0 1px 0 rgb(255 255 255 / 0.24), 0 1px 2px color-mix(in srgb, {color.accent.600} 16%, transparent)"
       },
       "thumb": {
         "$type": "shadow",

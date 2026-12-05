@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef } from "react";
 import { SideNavigation, cx } from "@windesign-ds/react";
 import type { SideNavItem, SideNavSection } from "@windesign-ds/react";
 import type { Group } from "../showcase/catalog";
-import { BRAND_GROUPS, COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
+import { COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
 import type { Route } from "./routes";
+import { DOC_GROUPS, DOC_PAGES } from "./docs-content";
 
 /**
  * The docs sidebar: the whole system as one stacked tree. Each part is a
@@ -23,7 +24,15 @@ const groupItem = (group: Group): SideNavItem => ({
   items: [{ id: OVERVIEW(group), label: "Overview", href: `#/section/${groupSlug(group)}` }, ...entryItems(group)],
 });
 
+const docItems = (group: (typeof DOC_GROUPS)[number]): SideNavItem[] =>
+  DOC_PAGES.filter((page) => page.group === group).flatMap((page) => [
+    { id: `docs:${page.slug}`, label: page.title, href: `#/docs/${page.slug}` },
+    // The full client setup lives on its own page, right after the MCP overview.
+    ...(page.slug === "mcp" ? [{ id: "ai", label: "Use with AI", href: "#/ai" }] : []),
+  ]);
+
 export const DOC_SECTIONS: SideNavSection[] = [
+  ...DOC_GROUPS.map((group) => ({ title: group, items: docItems(group) })),
   {
     title: "Foundations",
     items: [{ id: OVERVIEW("Foundations"), label: "Overview", href: "#/section/foundations" }, ...entryItems("Foundations")],
@@ -33,7 +42,6 @@ export const DOC_SECTIONS: SideNavSection[] = [
     items: [{ id: "index", label: "All components", href: "#/components" }, ...COMPONENT_GROUPS.map(groupItem)],
   },
   { title: "Patterns", items: PATTERN_GROUPS.map(groupItem) },
-  { title: "Brands", items: BRAND_GROUPS.map(groupItem) },
 ];
 
 /** The sidebar id of the page a route shows. */
@@ -41,6 +49,8 @@ export function currentNavId(route: Route) {
   if (route.kind === "detail") return route.entry.slug;
   if (route.kind === "section") return OVERVIEW(route.group);
   if (route.kind === "index") return "index";
+  if (route.kind === "docs") return `docs:${route.page.slug}`;
+  if (route.kind === "ai") return "ai";
   return undefined;
 }
 

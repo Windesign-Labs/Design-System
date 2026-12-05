@@ -20,7 +20,7 @@
       "manrope": {
         "$type": "fontFamily",
         "$value": "\"Manrope Variable\", \"Manrope\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
-        "$description": "Windesign (Tonal teal): display and interface."
+        "$description": "Display and interface face (no longer loaded by default; every brand uses Inter)."
       }
     },
     "size": {
@@ -149,6 +149,10 @@
       "headline": {
         "$type": "dimension",
         "$value": "-1px"
+      },
+      "eyebrow": {
+        "$type": "dimension",
+        "$value": "0.6px"
       }
     }
   }

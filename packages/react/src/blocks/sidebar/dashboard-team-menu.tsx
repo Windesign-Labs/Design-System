@@ -1,6 +1,6 @@
 "use client";
 // The menu structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { useTemplateCopy, useTemplateLanguageSelector } from "../../foundations/template-copy";
 
@@ -33,7 +33,7 @@ import { MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 
 /**
- * Dropdown opened from the sidebar's "Board team" card. Floats to the right of
+ * Dropdown opened from the sidebar's "Acme team" card. Floats to the right of
  * the sidebar on the shared menu panel (recipes/menu.ts). Header (team avatar
  * + name/email), three grouped sections of sidebar-style rows separated by
  * full-bleed dividers, and a product + version footer. Rows mirror the
@@ -95,7 +95,7 @@ function Collapsible({ collapsed, children }: { collapsed: boolean; children: Re
   return localize((
     <span
       className={cx(
-        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-300 ease-in-out",
+        "flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,filter] duration-(--ds-motion-duration-slow) ease-standard",
         collapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
       )}
     >
@@ -164,11 +164,11 @@ export function DashboardTeamMenu({
   return localize((
     <AriaDialogTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
       <AriaButton
-        aria-label="Board team"
+        aria-label="Acme team"
         className={cx(
           "flex cursor-pointer items-center overflow-hidden outline-none",
           "border border-transparent hover:border-line-control-hover",
-          "transition-[width,background-color,border-color,padding] duration-300 ease-in-out",
+          "transition-[width,background-color,border-color,padding] duration-(--ds-motion-duration-slow) ease-standard",
           "focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
           collapsed
             ? "size-9 justify-start rounded-full bg-transparent p-0"
@@ -180,15 +180,15 @@ export function DashboardTeamMenu({
           <Avatar size="md" color="blue" initials="A" alt="Acme team" />
           <Collapsible collapsed={collapsed}>
             <span className="flex min-w-0 flex-col items-start justify-center">
-              <span className="text-body-md-strong whitespace-nowrap text-fg">Board team</span>
-              <span className="text-body-md whitespace-nowrap text-fg-secondary">hi@boardui.com</span>
+              <span className="text-body-md-strong whitespace-nowrap text-fg">Acme team</span>
+              <span className="text-body-md whitespace-nowrap text-fg-secondary">hi@acme.com</span>
             </span>
           </Collapsible>
         </span>
         <Collapsible collapsed={collapsed}>
           <span className="flex size-4 shrink-0 items-center justify-center rounded-hairline bg-muted-hover">
             <ChevronDownSmall
-              className={cx("size-4 text-fg-secondary transition-transform duration-200 ease", isOpen && "rotate-180")}
+              className={cx("size-4 text-fg-secondary transition-transform duration-(--ds-motion-duration-moderate) ease-out", isOpen && "rotate-180")}
             />
           </span>
         </Collapsible>
@@ -203,13 +203,13 @@ export function DashboardTeamMenu({
           MENU_POPOVER_SURFACE,
         )}
       >
-        <AriaDialog aria-label="Board team menu" className="flex flex-col gap-1.75 outline-none">
+        <AriaDialog aria-label="Acme team menu" className="flex flex-col gap-1.75 outline-none">
           {/* Header */}
           <div className="flex w-full items-center gap-2 px-2 pt-1">
             <Avatar size="md" color="blue" initials="A" alt="Acme team" />
             <div className="flex min-w-0 flex-col items-start justify-center">
-              <span className="text-body-md-strong whitespace-nowrap text-fg">Board team</span>
-              <span className="text-body-md whitespace-nowrap text-fg-secondary">hi@boardui.com</span>
+              <span className="text-body-md-strong whitespace-nowrap text-fg">Acme team</span>
+              <span className="text-body-md whitespace-nowrap text-fg-secondary">hi@acme.com</span>
             </div>
           </div>
 
@@ -233,7 +233,7 @@ export function DashboardTeamMenu({
 
           {/* Footer */}
           <div className="flex w-full items-center justify-between px-2 pt-1 pb-2">
-            <span className="text-body-sm-strong whitespace-nowrap text-fg-tertiary">BoardUI</span>
+            <span className="text-body-sm-strong whitespace-nowrap text-fg-tertiary">Acme</span>
             <span className="inline-flex items-center justify-center font-mono text-caption tabular-nums whitespace-nowrap text-fg-secondary">
               v1.0.1
             </span>

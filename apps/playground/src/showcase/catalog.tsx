@@ -55,6 +55,7 @@ import {
   Slider,
   SocialButton,
   StatusDot,
+  Citation,
   Switch,
   SwitchCard,
   Tab,
@@ -108,7 +109,8 @@ import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-d
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
-import { MOON_ENTRIES } from "./moon-demos";
+import { MORE_CHART_ENTRIES } from "./chart-entries";
+import { AGENT_ENTRIES } from "./agent-entries";
 import { NINE_ENTRIES } from "./nine-demos";
 import { GoogleSignInDemo } from "../site/google-auth";
 import { EFFECT_UI_ENTRIES } from "./effects-ui-demos";
@@ -141,6 +143,8 @@ import {
   DataGridPreview,
   DataTableDemo,
   DataTablePreview,
+  TableCardDemo,
+  TableCardPreview,
   Fit,
   NotificationCenterPreview,
   RevenueChartDemo,
@@ -187,10 +191,9 @@ export type Group =
   | "Layout"
   | "Dates"
   | "Blocks"
+  | "Agent UI"
   | "Charts"
-  | "Templates"
-  | "Moon"
-  | "Glass";
+  | "Templates";
 
 export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Foundations", blurb: "The tokens everything is built on, and how theming works." },
@@ -205,9 +208,9 @@ export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Layout", blurb: "Panels, sections and regions that hold the rest." },
   { name: "Dates", blurb: "Picking days, ranges and meeting slots." },
   { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
+  { name: "Agent UI", blurb: "Chat, agent status, review, sources and workspace pieces for agent-powered products." },
   { name: "Charts", blurb: "Data cards built on the chart palette." },
   { name: "Templates", blurb: "Whole screens assembled from the blocks and charts." },
-  { name: "Moon", blurb: "Ten complex components from the Moon design system. Switch the brand to Moon to see the whole system restyle." },
 ];
 
 export interface CatalogEntry {
@@ -878,6 +881,19 @@ const BASE_CATALOG: CatalogEntry[] = [
     ),
   },
 
+  {
+    slug: "citation",
+    name: "Citation",
+    group: "Feedback",
+    summary: "A numbered chip in running text that links to a source.",
+    imports: ["Citation"],
+    preview: () => (
+      <p className="max-w-80 text-body-md text-fg">
+        Retention improves when users set a goal in week one<Citation n={1} href="#" title="Retention report" />, and a short checklist helps<Citation n={2} href="#" title="Onboarding guide" />.
+      </p>
+    ),
+  },
+
   // Overlays
   {
     slug: "tooltip",
@@ -1093,6 +1109,16 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["DataTableExample"],
     preview: () => <DataTablePreview />,
     demo: () => <DataTableDemo />,
+  },
+  {
+    slug: "table-card",
+    isNew: true,
+    name: "Table Card",
+    group: "Blocks",
+    summary: "A table in a card: title, count and actions above, sortable heads, row selection and a pagination footer.",
+    imports: ["TableCard", "TableCardHeader", "TableHead", "TableSelectionColumn", "TableSelectionCell", "TableCardFooter"],
+    preview: () => <TableCardPreview />,
+    demo: () => <TableCardDemo />,
   },
   {
     slug: "notification-center",
@@ -1595,7 +1621,8 @@ export const CATALOG: CatalogEntry[] = [
   ...DATE_ENTRIES,
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
-  ...MOON_ENTRIES,
+  ...MORE_CHART_ENTRIES,
+  ...AGENT_ENTRIES,
   ...PARITY_ENTRIES,
   ...EFFECT_UI_ENTRIES,
   ...EFFECT_MEDIA_ENTRIES,

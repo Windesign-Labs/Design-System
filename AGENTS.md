@@ -15,7 +15,7 @@ consumes them.
    Tailwind's default palette is removed on purpose; never write hex, `rgb()`,
    `oklch()` or `bg-blue-500`-style classes. The one ramp exposed directly is
    `accent-50…950`, for interactive emphasis (checked controls, slider fill,
-   selection); it follows the brand when the accent is re-pointed.
+   selection); it follows the accent when it is re-pointed.
    Charts take series colours from `seriesColor(n)` / `SERIES_SWATCH` (the
    `color.chart.*` tokens) in `@windesign-ds/react`, and build cards on `ChartCard`.
 3. **No arbitrary design values.** No `p-[13px]`, `rounded-[7px]`,
@@ -42,9 +42,46 @@ consumes them.
    `npm test -w @windesign-ds/tokens`.
 8. **Register new text, radius, shadow or size names in
    `packages/react/src/utils/cx.ts`** so tailwind-merge doesn't drop them.
-9. **A brand restyles through tokens first.** When a brand needs a part to change
-   shape, which tokens can't do, give the part a `bui-*` class and put the rule
-   in `packages/styles/src/brands/<brand>.css`, scoped to
-   `[data-brand="<brand>"]`. Components never branch on brand. Translucent
-   surfaces use the `glass*` utilities: their tokens resolve to solid values in
-   brands without glass, so those brands render exactly as they did.
+9. **The theme restyles through tokens first.** There is one theme, the Smooth
+   design theme. When a part needs to change shape, which tokens can't do, give
+   the part a `bui-*` class and put the rule in
+   `packages/styles/src/theme-smooth.css`. Components never branch on theme.
+   Floating panels use the `glass-panel` utility, which is a solid surface.
+10. **Build nothing by hand. Reuse first, list before you build.**
+    - Before writing any control, look it up in
+      `tools/reuse-check/base-components.json` (every base component with a
+      one-line summary) and `packages/react/src/index.ts`. If one does the job,
+      use it, even when a quick `<button>` or `<input>` feels faster.
+    - If it almost fits, extend the base component (a new variant, size or
+      slot), not a copy in your block. Example: the AI kit needed a smaller
+      status label, so `Chip` got a `compact` variant.
+    - Only if nothing fits, add a new base component under
+      `packages/react/src/components/<name>/`: export it from `index.ts`,
+      add it to the playground catalog and to `base-components.json` with a
+      summary, and only then use it. Ask first whether an existing one is the
+      same type: a new toggle when `SegmentedControl` exists is a duplicate.
+    - Whole cards, panels and dashboards are composites, not base
+      components. They live in `blocks/` or a kit folder listed in `COMPOSITE`
+      in `tools/reuse-check/scan.mjs`, and are built only from base components.
+    - The checker runs with `npm test` (`packages/react/src/reuse-check.test.ts`).
+      It fails on raw `button`, `input`, `textarea` and `select`, hand-written
+      ARIA widgets (`role="tab"`, `"radio"`, `"switch"`, `"progressbar"`…),
+      look-alike local components (`…Chip`, `…Dot`, `…Toggle`), and base
+      folders not listed in `base-components.json`. See every finding with
+      `node tools/reuse-check/scan.mjs`. Legacy blocks have a baseline that
+      may only go down. A reviewed exception carries `// reuse-ok: <reason>`.
+11. **Work as the design team.** The rules in `packages/react/rules/` (shipped
+    in the npm package, served by the MCP's `start_project`,
+    `get_motion_rules` and `get_review_checklist`, and copied into projects by
+    `npx windesign-ds init`) apply to every build:
+    - **Ask first** (`intake.md`): branding assets, customizations, corner
+      radius (show both options), themes, density. No building until answered.
+    - **Roles and gates** (`team.md`): manager, product designer, motion
+      designer, content and accessibility reviewer, QA checker, in order.
+    - **Motion** (`motion.md`): durations and easings only from the motion
+      tokens, reduced motion on anything that moves. `npm test`
+      (`packages/react/src/motion-check.test.ts`) fails on raw values; see
+      every finding with `node tools/motion-check/scan.mjs`.
+    - **Check after every deploy** (`visual-qa.md`):
+      `npx windesign-ds check <url>`, zero failures.
+    - **New components** meet `new-component.md` before they are used.

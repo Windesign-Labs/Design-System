@@ -1,6 +1,6 @@
 "use client";
 // The composable trigger/popover API was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import { createContext, useContext, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import {
@@ -112,7 +112,7 @@ export function DropdownTrigger({ className, ...props }: ComponentProps<typeof A
       ref={context?.triggerRef}
       {...props}
       className={cx(
-        "cursor-pointer focus-visible:outline-2 focus-visible:outline-focus",
+        "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className as string,
       )}
     />

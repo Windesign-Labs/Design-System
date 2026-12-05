@@ -20,7 +20,7 @@ import { RiAddLine, RiCloseLine } from "@remixicon/react";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_ERROR, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
-import { MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
+import { MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 
 /**
@@ -117,7 +117,7 @@ export function MultiSelect<T extends MultiSelectOption>({
         className={cx(
           fieldShell({ isDisabled, isInvalid }, "md"),
           // The shell lights up whenever the input or a tag inside it has focus.
-          !isDisabled && "hover:not-focus-within:ring-line-control-hover",
+          !isDisabled && "hover:not-focus-within:ring-line-field-hover",
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
@@ -134,13 +134,13 @@ export function MultiSelect<T extends MultiSelectOption>({
                     id={item.id}
                     textValue={item.label}
                     className={cx(
-                      "inline-flex h-6 max-w-full items-center gap-0.5 rounded-chip border border-line-control bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
+                      "inline-flex h-control-xs max-w-full items-center gap-0.5 rounded-chip border border-line-field bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
                       focusRing,
                     )}
                   >
                     <span className="truncate">{item.label}</span>
-                    <AriaButton slot="remove" isDisabled={isDisabled} className="flex size-4.5 cursor-pointer items-center justify-center rounded-xs text-icon-secondary data-[hovered]:bg-muted data-[hovered]:text-fg">
-                      <RiCloseLine aria-hidden className="size-3" />
+                    <AriaButton slot="remove" isDisabled={isDisabled} className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2 transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-muted data-[hovered]:text-fg">
+                      <RiCloseLine aria-hidden className="size-3.5" />
                     </AriaButton>
                   </AriaTag>
                 )}
@@ -183,7 +183,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                 <ChevronDownSmall aria-hidden className="size-4" />
               </AriaButton>
             </Group>
-            <Popover triggerRef={groupRef} style={{}} offset={4} className={cx(MENU_POPOVER_SURFACE, "w-(--trigger-width) p-1.5")}>
+            <Popover triggerRef={groupRef} style={{}} offset={4} className={cx(MENU_POPOVER_SURFACE, "w-(--trigger-width)")}>
               <ListBox
                 className={cx(MENU_ITEMS_CONTAINER, "max-h-64 overflow-auto")}
                 renderEmptyState={() => <p className="px-2 py-3 text-center text-body-sm text-fg-secondary">{input ? "No matches" : "Everything is selected"}</p>}
@@ -192,7 +192,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                   <ListBoxItem
                     id={item.id}
                     textValue={item.label}
-                    className={({ isFocused }) => cx(MENU_ITEM, "py-1.75 text-body-md-strong", isFocused && "bg-surface-hover")}
+                    className={({ isFocused }) => cx(MENU_ITEM, isFocused && MENU_ITEM_ACTIVE)}
                   >
                     {item.id === CREATE_KEY ? (
                       <>

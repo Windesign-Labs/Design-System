@@ -1,6 +1,6 @@
 "use client";
 // The rim-orbit mechanics were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own: one pen line in the accent, no iridescent glow.
+// The look is our own: one pen line in the accent, no iridescent glow.
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 
@@ -51,8 +51,11 @@ export interface ComposerLoaderProps {
   arc?: number;
   /** Reverse the travel direction. */
   reverse?: boolean;
-  /** Corner radius, px. Defaults to a full pill. */
-  radius?: number;
+  /**
+   * Corner radius: px, or any CSS length such as `var(--radius-panel)` so the
+   * light follows the theme's corner token. Defaults to a full pill.
+   */
+  radius?: number | string;
   /** Width of the crisp line, px; the tight glow scales with it. */
   line?: number;
   /** Draw the wide bloom alone, no line or tight glow: a soft wash for a beam to lead. */
@@ -108,13 +111,18 @@ export function ComposerLoader({
   const localize = useTemplateCopy();
   const gradientId = `bui-cl-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const clipRef = useRef<HTMLSpanElement>(null);
-  const [box, setBox] = useState({ w: 640, h: 52 });
+  const [box, setBox] = useState({ w: 640, h: 52, r: 0 });
 
   useEffect(() => {
     const el = clipRef.current;
     if (!el) return;
     const observer = new ResizeObserver(() =>
-      setBox({ w: Math.max(1, el.clientWidth), h: Math.max(1, el.clientHeight) }),
+      setBox({
+        w: Math.max(1, el.clientWidth),
+        h: Math.max(1, el.clientHeight),
+        // A CSS radius (a token) resolves here, so the SVG light can match it.
+        r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0,
+      }),
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -130,7 +138,7 @@ export function ComposerLoader({
   const ink = colors ? `url(#${gradientId})` : "var(--ds-color-accent-600)";
 
   const band = (arc / 360) * 100;
-  const rx = radius ?? box.h / 2;
+  const rx = typeof radius === "number" ? radius : radius ? box.r : box.h / 2;
   const cornerRadius = radius ?? 9999;
   const direction = reverse ? "reverse" : "normal";
 
@@ -220,7 +228,7 @@ export function ComposerLoader({
         style={{
           borderRadius: cornerRadius,
           opacity: active ? 1 : 0,
-          transition: "opacity 450ms ease",
+          transition: "opacity var(--ds-motion-duration-row-enter) var(--ds-motion-easing-out)",
           mixBlendMode: blend,
         }}
       >

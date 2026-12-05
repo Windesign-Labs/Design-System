@@ -151,7 +151,7 @@ export function ComposerPanel({
               type="button"
               onClick={onStop}
               aria-label="Stop"
-              className={cx("flex size-8 items-center justify-center rounded-full bg-strong text-fg transition-colors hover:bg-strong-hover", focusRingNative)}
+              className={cx("flex size-8 items-center justify-center rounded-control-sm bg-strong text-fg transition-colors hover:bg-strong-hover", focusRingNative)}
             >
               <RiStopFill aria-hidden className="size-3.5" />
             </button>
@@ -160,7 +160,7 @@ export function ComposerPanel({
               type="submit"
               aria-label="Send"
               disabled={!canSend}
-              className={cx("bg-action-primary flex size-8 items-center justify-center rounded-full text-on-action transition-opacity disabled:opacity-40", focusRingNative)}
+              className={cx("bg-action-primary flex size-8 items-center justify-center rounded-control-sm text-on-action transition-opacity disabled:opacity-40", focusRingNative)}
             >
               <RiArrowUpLine aria-hidden className="size-4" />
             </button>

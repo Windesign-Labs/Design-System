@@ -1,5 +1,5 @@
 // The non-modal popover handling was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 import { createContext, useContext, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
 import {
@@ -15,15 +15,16 @@ import {
   SelectValue as AriaSelectValue,
 } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiSearchLine } from "@remixicon/react";
+import { RiCheckLine, RiSearchLine } from "@remixicon/react";
 import type {
   ListBoxItemProps as AriaListBoxItemProps,
   SelectProps as AriaSelectProps,
   SelectValueRenderProps as AriaSelectValueRenderProps,
 } from "react-aria-components";
 import { ChevronDownSmall } from "../../icons/chevrons";
+import { Label } from "../input/label";
 import { focusRing } from "../../recipes/focus-ring";
-import { FIELD_INPUT, FIELD_RULE, fieldShell } from "../../recipes/field";
+import { FIELD_INPUT, fieldShell } from "../../recipes/field";
 import {
   MENU_ITEM,
   MENU_ITEM_ACTIVE,
@@ -75,6 +76,8 @@ export interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, 
   isSearchable?: boolean;
   /** Placeholder for the search field. Default "Search". */
   searchPlaceholder?: string;
+  /** Visible label above the trigger, wired to it for assistive tech. Without it, pass `aria-label`. */
+  label?: ReactNode;
   /** Custom trigger content. Falls back to the selected item's own content. */
   renderValue?: ReactNode | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
   ref?: Ref<HTMLDivElement>;
@@ -88,6 +91,7 @@ export function Select<T extends object>({
   children,
   items,
   renderValue,
+  label,
   isSearchable = false,
   searchPlaceholder = "Search",
   ref,
@@ -107,22 +111,24 @@ export function Select<T extends object>({
       {...props}
       isOpen={isOpen}
       onOpenChange={(open) => allowOpenChange(open) && setIsOpen(open)}
-      className={cx("group flex flex-col", className)}
+      className={cx("group flex flex-col", label != null && "gap-1", className)}
     >
-      {({ isOpen }) => (
+      {({ isOpen, isInvalid, isRequired }) => (
         <>
+          {label != null && <Label isRequired={isRequired}>{label}</Label>}
           <AriaButton
             ref={triggerRef}
             className={cx(
               "relative flex w-full cursor-pointer items-center justify-between rounded-control-md",
-              "border border-line-control bg-surface text-fg",
-              "transition-[background-color,border-color,padding,font-size] duration-(--ds-motion-duration-moderate)",
-              "data-[hovered]:border-line-control-hover",
-              FIELD_RULE,
-              isOpen && "border-focus after:scale-x-100",
-              focusRing,
-              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary",
-              size === "sm" ? "gap-1 px-1.75 py-1 text-body-sm" : "gap-1.5 px-2.5 py-2 text-body-md",
+              "bui-control bg-surface text-fg shadow-raised ring ring-inset ring-line-field outline-none",
+              "transition-[background-color,box-shadow] duration-(--ds-motion-duration-fast)",
+              "data-[hovered]:ring-line-field-hover",
+              (isOpen || undefined) && "ring-emphasis ring-focus",
+              "data-[focus-visible]:ring-emphasis data-[focus-visible]:ring-focus",
+              // Invalid: a danger edge that thickens to 2px on focus or while open, like Input.
+              isInvalid && "ring-line-danger data-[hovered]:ring-line-danger data-[focus-visible]:ring-line-danger",
+              "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary data-[disabled]:shadow-none",
+              size === "sm" ? "min-h-control-sm gap-2 px-3 text-body-md" : "min-h-control-md gap-2 px-3 text-body-md",
               triggerClassName,
             )}
           >
@@ -192,18 +198,20 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
         cx(
           MENU_ITEM,
           size === "sm" && "px-2 py-1.5",
-          state.isSelected
-            ? size === "sm" ? "text-body-sm-strong" : "text-body-md-strong"
-            : size === "sm" ? "text-body-sm" : "text-body-md",
           state.isFocused && MENU_ITEM_ACTIVE,
-          // The chosen option: a short accent rule in the row's margin.
+          // The chosen option: the hover fill and a trailing accent check.
           state.isSelected && MENU_ITEM_CHOSEN,
           state.isDisabled && "cursor-not-allowed text-fg-disabled",
           typeof className === "function" ? className(state) : className,
         )
       }
     >
-      {children}
+      {(state) => (
+        <>
+          <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+          {state.isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
+        </>
+      )}
     </AriaListBoxItem>
   );
 }

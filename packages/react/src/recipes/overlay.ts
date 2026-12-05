@@ -13,7 +13,7 @@ export const OVERLAY_SCRIM = cx(
   "data-[entering]:opacity-0 data-[exiting]:opacity-0 motion-reduce:transition-none",
 );
 
-/** A floating panel: a pane (paper, or glass where the brand has it), a rule and the overlay shadow. */
+/** A floating panel: a solid pane, a rule and the overlay shadow. */
 export const FLOATING_SURFACE = "rounded-overlay border glass-panel shadow-overlay";
 
 /** Popover motion: fade and a slight scale from the side nearest the trigger. */

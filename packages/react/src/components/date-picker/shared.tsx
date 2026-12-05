@@ -1,5 +1,5 @@
 // The shared date-picker chrome was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import { useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -116,7 +116,9 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
 }
 
 const monthNavButton = cx(
-  "flex size-4 cursor-pointer items-center justify-center rounded-hairline text-fg-secondary",
+  "relative flex size-4 cursor-pointer items-center justify-center rounded-hairline text-fg-secondary",
+  // 16px glyph, 24×24 hit area (WCAG 2.5.8).
+  "before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
   "transition-colors duration-(--ds-motion-duration-base) hover:bg-sunken-hover",
   focusRing,
 );
@@ -235,7 +237,7 @@ export function DateChipInput({
       }}
       aria-label={label}
       className={cx(
-        "w-26 rounded-control-md border border-line-control bg-surface p-2 text-body-md-strong tabular-nums text-fg outline-none",
+        "w-26 rounded-control-md border border-line-field bg-surface p-2 text-body-md-strong tabular-nums text-fg outline-none",
         "transition-colors duration-(--ds-motion-duration-fast) ease-out focus-visible:border-focus",
       )}
     />
@@ -257,7 +259,7 @@ export function CalendarActions({ children }: { children: ReactNode }) {
 
 /** Trigger chrome shared by both pickers: calendar icon + value on a paper outline that inks in on hover. */
 export const triggerButtonClassName = cx(
-  "inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-control bg-surface p-2",
+  "bui-picker-trigger inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-field bg-surface p-2",
   "transition-[background-color,border-color] duration-(--ds-motion-duration-base)",
   "hover:border-fg",
   focusRingNative,

@@ -1,6 +1,7 @@
 // The per-size glyph approach was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 import type { ButtonHTMLAttributes, Ref } from "react";
+import { focusRingNative } from "../../recipes/focus-ring";
 import { cx, sortCx } from "../../utils/cx";
 
 /**
@@ -65,12 +66,13 @@ const GLYPH_INSET: Record<CloseButtonSize, number> = {
 
 const styles = sortCx({
   base: [
-    "inline-flex shrink-0 items-center justify-center rounded-control-xs",
+    "relative inline-flex shrink-0 items-center justify-center rounded-control-xs press-motion",
     "bg-muted text-icon-secondary",
     "select-none cursor-pointer",
-    "transition-colors duration-(--ds-motion-duration-base) ease-out",
     "hover:bg-muted-hover hover:text-fg",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+    focusRingNative,
+    // The hit area is at least 24×24 (WCAG 2.5.8) even when the visible button is smaller.
+    "before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
   ].join(" "),
   container: {
     "2xs": "size-4",

@@ -1,6 +1,6 @@
 "use client";
 // Sizes, shapes and the track/card split were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look and motion are Windesign's own.
+// The look and motion are our own.
 
 import type { ReactNode, Ref } from "react";
 import { Switch as AriaSwitch } from "react-aria-components";
@@ -92,8 +92,10 @@ export function SwitchTrack({
     <span
       aria-hidden
       data-selected={on || undefined}
+      data-size={size}
+      data-shape={shape}
       className={cx(
-        "bui-switch-track relative shrink-0 overflow-hidden border bg-surface transition-[border-color]",
+        "bui-switch-track relative shrink-0 overflow-hidden border bg-muted transition-[border-color]",
         motion,
         s.track,
         r.track,
@@ -119,7 +121,7 @@ export function SwitchTrack({
           s.thumb,
           s.offset,
           r.thumb,
-          on ? cx("bg-surface text-accent-600", s.travel) : hover ? "bg-line-control-hover" : "bg-line-control",
+          on ? cx("bg-surface text-accent-600 shadow-raised", s.travel) : "bg-surface shadow-raised ring ring-line-control",
         )}
       >
         {on && (

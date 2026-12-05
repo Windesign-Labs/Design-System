@@ -1,0 +1,20 @@
+{
+  "packages/react/src/blocks/agent-creator/agent-creator.tsx": 2,
+  "packages/react/src/blocks/chat/chat-message.tsx": 3,
+  "packages/react/src/blocks/chat/chat-thread.tsx": 1,
+  "packages/react/src/blocks/code-panel/code-panel.tsx": 1,
+  "packages/react/src/blocks/composer/composer-attachments.tsx": 1,
+  "packages/react/src/blocks/composer/composer-panel.tsx": 3,
+  "packages/react/src/blocks/composer/composer.tsx": 2,
+  "packages/react/src/blocks/data-grid/data-grid.tsx": 1,
+  "packages/react/src/blocks/data-table/data-table.tsx": 6,
+  "packages/react/src/blocks/settings/settings-modal.tsx": 4,
+  "packages/react/src/blocks/settings/settings-profile.tsx": 2,
+  "packages/react/src/blocks/settings/settings-storage.tsx": 3,
+  "packages/react/src/blocks/settings/settings-tools.tsx": 3,
+  "packages/react/src/blocks/sidebar/dashboard-sidebar.tsx": 6,
+  "packages/react/src/blocks/stat-cards/stat-cards.tsx": 2,
+  "packages/react/src/blocks/table-card/table-card-example.tsx": 1,
+  "packages/react/src/blocks/theme-toggle/theme-toggle.tsx": 3,
+  "packages/react/src/components/agent-progress/agent-progress.tsx": 2
+}

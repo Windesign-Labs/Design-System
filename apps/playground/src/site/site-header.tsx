@@ -9,21 +9,18 @@ import {
   IconButton,
   IconLinkButton,
   Kbd,
-  Select,
-  SelectItem,
   cx,
   focusRingNative,
   useTheme,
 } from "@windesign-ds/react";
-import type { Brand } from "@windesign-ds/react";
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";
-import { REPO_URL, SITE_BRANDS, VERSION } from "./meta";
+import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 import { NAV, entriesIn } from "./routes";
 import type { Route } from "./routes";
 
-/** Where a theme or brand change spreads from: the click, or the control's centre from the keyboard. */
+/** Where a theme change spreads from: the click, or the control's centre from the keyboard. */
 type Origin = { x: number; y: number };
 const centreOf = (el: Element): Origin => {
   const r = el.getBoundingClientRect();
@@ -31,7 +28,7 @@ const centreOf = (el: Element): Origin => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*                               Theme and brand                              */
+/*                                    Theme                                   */
 /* -------------------------------------------------------------------------- */
 
 /** One button that flips between light and dark. The site doesn't follow the OS. */
@@ -46,42 +43,6 @@ function ThemeToggle({ className }: { className?: string }) {
       onClick={(event) => setTheme(dark ? "light" : "dark", event.detail ? { x: event.clientX, y: event.clientY } : centreOf(event.currentTarget))}
       className={className}
     />
-  );
-}
-
-/**
- * Windesign or Moon, as a dropdown: every component restyles, and the
- * change spreads out from the control. Each option shows the brand's accent.
- */
-function BrandSwitch({ className }: { className?: string }) {
-  const { brand, setBrand } = useTheme();
-  const control = useRef<HTMLDivElement>(null);
-  return (
-    <Select
-      ref={control}
-      aria-label="Brand"
-      size="sm"
-      selectedKey={brand}
-      onSelectionChange={(key) => {
-        const next = key as Brand | null;
-        if (!next || next === brand) return;
-        // The list closes as it changes, so the ripple starts from the control itself.
-        setBrand(next, control.current ? centreOf(control.current) : undefined);
-      }}
-      // Sized to its label, and as tall as the header's other controls.
-      className={cx("w-auto", className)}
-      triggerClassName="h-8"
-    >
-      {SITE_BRANDS.map(({ id, label, accentColor }) => (
-        <SelectItem key={id} id={id} textValue={label}>
-          <span className="flex items-center gap-2">
-            {/* The brand's own accent, from its token, not the current theme's. */}
-            <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: accentColor }} />
-            {label}
-          </span>
-        </SelectItem>
-      ))}
-    </Select>
   );
 }
 
@@ -130,7 +91,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       )}
     >
       <RiSearchLine aria-hidden className="size-4 shrink-0" />
-      {/* From lg the header also holds the nav and brand switch: the words return at xl, where there's room. */}
+      {/* From lg the header also holds the nav and theme toggle: the words return at xl, where there's room. */}
       <span className="hidden whitespace-nowrap sm:inline lg:hidden xl:inline">Search docs…</span>
       <Kbd className="ms-auto hidden px-1.5 sm:inline-flex">{isApple() ? "⌘K" : "Ctrl K"}</Kbd>
     </button>
@@ -145,13 +106,12 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <a href="#/" aria-label="Windesign Design System home" className={cx("flex items-center gap-2.5 rounded-control-sm", focusRingNative)}>
+      <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <span aria-hidden className="flex size-7 items-center justify-center rounded-control-sm bg-accent-600 text-on-action">
           <RiShapesFill className="size-4" />
         </span>
         <span className="flex items-baseline gap-1.5">
-          <span className="text-body-md-strong whitespace-nowrap text-fg">Windesign</span>
-          <span className="hidden text-body-md whitespace-nowrap text-fg-secondary 2xl:inline">Design System</span>
+          <span className="text-body-md-strong whitespace-nowrap text-fg">{SITE_NAME}</span>
         </span>
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}
@@ -218,7 +178,6 @@ export function SiteHeader({ route }: { route: Route }) {
 
         <div className="ms-auto flex items-center gap-2">
           <SearchButton onPress={() => setSearchOpen(true)} />
-          <BrandSwitch className="hidden lg:block" />
           <ThemeToggle className="hidden sm:inline-flex" />
           <GitHubLink className="hidden sm:inline-flex" />
           {/* Settings on the left of the rule, your account on the right. */}
@@ -245,7 +204,6 @@ export function SiteHeader({ route }: { route: Route }) {
               <IconButton icon={RiCloseLine} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <BrandSwitch />
               <ThemeToggle />
               <GitHubLink />
             </div>

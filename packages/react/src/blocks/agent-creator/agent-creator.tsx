@@ -136,7 +136,7 @@ export function AgentAvatar({ color, shape = "circle", expression = "calm", spea
 
       {/* Eyes, blinking every few seconds. */}
       <motion.g
-        style={{ transformOrigin: "48px 44px" }}
+        style={{ transformBox: "view-box", originX: "48px", originY: "44px" }}
         animate={reduceMotion ? undefined : { scaleY: [1, 1, 0.1, 1] }}
         transition={{ duration: 4, times: [0, 0.92, 0.96, 1], repeat: Infinity }}
         fill={paper}
@@ -297,11 +297,11 @@ export function AgentCreator({
         sidebar ? "p-4" : "gap-4 p-5",
       )}
     >
-      {!sidebar && <span className="self-start font-mono text-caption uppercase text-fg-secondary">Preview</span>}
+      {!sidebar && <span className="self-start font-mono text-eyebrow uppercase text-fg-secondary">Preview</span>}
       <AgentAvatar color={config.color} shape={config.shape} expression={config.expression} speaking={voice.speaking} size={sidebar ? 80 : 96} />
       <div className="flex flex-col gap-1">
         <p className="font-display text-headline-emphasis text-fg">{name}</p>
-        {config.label?.trim() && <p className="font-mono text-caption uppercase text-fg-secondary">{config.label.trim()}</p>}
+        {config.label?.trim() && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{config.label.trim()}</p>}
         {!sidebar && <p className="text-body-sm text-fg-secondary">{config.description.trim() || "Describe what this agent does."}</p>}
       </div>
       <div className="flex flex-wrap justify-center gap-1.5">

@@ -25,9 +25,9 @@ test("the server introduces itself and tells the model how to use it", () => {
   assert.match(client.getInstructions(), /search_components/);
 });
 
-test("it offers the six tools, all read-only", async () => {
+test("it offers the nine tools, all read-only", async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["get_component", "get_rules", "get_setup", "get_tokens", "list_components", "search_components"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["get_component", "get_motion_rules", "get_review_checklist", "get_rules", "get_setup", "get_tokens", "list_components", "search_components", "start_project"]);
   for (const t of tools) assert.equal(t.annotations?.readOnlyHint, true, t.name);
 });
 
@@ -89,4 +89,13 @@ test("resources and the prompt are there", async () => {
 
   const prompt = await client.getPrompt({ name: "build_with_windesign", arguments: { task: "a login form" } });
   assert.match(prompt.messages[0].content.text, /^Build this with the Windesign design system: a login form/);
+});
+
+test("start_project, get_motion_rules and get_review_checklist return the team rules", async () => {
+  const start = (await call("start_project")).text;
+  assert.match(start, /branding assets/i);
+  assert.match(start, /corner radius/i);
+  assert.match(start, /Design manager/);
+  assert.match((await call("get_motion_rules")).text, /duration-\(--ds-motion-duration-move\)/);
+  assert.match((await call("get_review_checklist")).text, /npx windesign-ds check/);
 });

@@ -16,6 +16,17 @@ function PriceSelect(props: Partial<SelectProps<object>>) {
 const trigger = () => screen.getByRole("button", { name: /Filter by price/ });
 
 describe("Select", () => {
+  it("labels the trigger with a visible label", () => {
+    render(
+      <Select label="Currency" defaultSelectedKey="inr">
+        <SelectItem id="inr" textValue="INR">INR</SelectItem>
+        <SelectItem id="usd" textValue="USD">USD</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByText("Currency")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Currency/ })).toBeInTheDocument();
+  });
+
   it("shows the selected option in the trigger", () => {
     render(<PriceSelect />);
     expect(trigger()).toHaveTextContent("All prices");

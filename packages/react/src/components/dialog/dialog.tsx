@@ -45,10 +45,10 @@ export type DialogFrame = "modal" | "drawer-start" | "drawer-end" | "drawer-bott
 export const DialogFrameContext = createContext<DialogFrame>("modal");
 
 const FRAME: Record<DialogFrame, string> = {
-  modal: "max-h-full rounded-overlay border shadow-overlay",
+  modal: "max-h-full rounded-dialog border shadow-overlay",
   "drawer-start": "h-full border-e",
   "drawer-end": "h-full border-s",
-  "drawer-bottom": "max-h-full rounded-t-overlay border-t",
+  "drawer-bottom": "max-h-full rounded-t-dialog border-t",
 };
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";
@@ -137,9 +137,9 @@ export function Dialog({
           {(title || kicker || showClose) && (
             <header className={cx("flex items-start gap-4 px-6 pt-5", title || description ? "border-b border-line pb-4" : "pb-1")}>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                {kicker && <p className="font-mono text-caption tracking-wide text-fg-secondary uppercase">{kicker}</p>}
+                {kicker && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{kicker}</p>}
                 {title && (
-                  <Heading slot="title" className="text-title-md-strong text-balance text-fg">
+                  <Heading slot="title" className="text-title-sm-strong text-balance text-fg">
                     {title}
                   </Heading>
                 )}

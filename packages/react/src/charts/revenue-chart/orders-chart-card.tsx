@@ -180,6 +180,7 @@ export function OrdersChartCard({
             />
             <Tooltip content={() => null} cursor={{ fill: "var(--ds-color-chart-track)", opacity: 0.5 }} />
             <Bar
+              activeBar
               dataKey="previous"
               fill="var(--ds-color-chart-neutral)"
               radius={[4, 4, 0, 0]}
@@ -187,6 +188,7 @@ export function OrdersChartCard({
               animationDuration={450}
             />
             <Bar
+              activeBar
               dataKey="current"
               fill="var(--ds-color-chart-9-active)"
               radius={[4, 4, 0, 0]}

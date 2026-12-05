@@ -1,10 +1,10 @@
 /* The typefaces, self-hosted through Fontsource (SIL Open Font License).
- * Optional: without it the brands fall back to system fonts. Import once,
+ * Optional: without it the theme falls back to system fonts. Import once,
  * before the theme:
  *
  *   @import "@windesign-ds/styles/fonts.css";
  *
- * All brands: Inter for display and interface, JetBrains Mono for code.
+ * Inter for display and interface, JetBrains Mono for code.
  */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";

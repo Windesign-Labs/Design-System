@@ -5,7 +5,7 @@ import { cx } from "../../utils/cx";
 import { EFFECT_PALETTE, useCanvasEffect, usePointer } from "../shared";
 
 /**
- * Ballpit: a pit of soft balls in the brand's effect colours that tumble under
+ * Ballpit: a pit of soft balls in the theme's effect colours that tumble under
  * gravity and get shoved aside by the pointer as it moves through them; press
  * to throw them up into the air. It fills its positioned parent. Decorative:
  * hidden from assistive tech; with reduced motion the balls rest in a heap.

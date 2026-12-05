@@ -1,6 +1,6 @@
 "use client";
 // The collection re-export approach was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import type { Ref } from "react";
 import {
@@ -45,16 +45,20 @@ export interface TableProps extends Omit<AriaTableProps, "className"> {
    * height (`containerClassName="max-h-96"`) so the table scrolls inside it.
    */
   stickyHeader?: boolean;
+  /** Let cell text wrap, for tables of prose (docs, plan comparisons). Cells stay on one line by default. */
+  wrap?: boolean;
   ref?: Ref<HTMLTableElement>;
 }
 
-export function Table({ size = "md", className, containerClassName, stickyHeader = false, ref, ...props }: TableProps) {
+export function Table({ size = "md", className, containerClassName, stickyHeader = false, wrap = false, ref, ...props }: TableProps) {
   return (
-    <div className={cx("bui-table-frame scrollbar-thin w-full overflow-x-auto", stickyHeader && "overflow-y-auto", containerClassName)}>
+    // relative: the hidden inputs of selection checkboxes are absolutely positioned; without a
+    // positioned frame they escape the horizontal scroll and widen the whole page.
+    <div className={cx("bui-table-frame scrollbar-thin relative w-full overflow-x-auto", stickyHeader && "overflow-y-auto", containerClassName)}>
       <AriaTable
         ref={ref}
         {...props}
-        className={cx("bui-table", size === "sm" && "bui-table-sm", stickyHeader && "bui-table-sticky", className)}
+        className={cx("bui-table", size === "sm" && "bui-table-sm", stickyHeader && "bui-table-sticky", wrap && "bui-table-wrap", className)}
       />
     </div>
   );

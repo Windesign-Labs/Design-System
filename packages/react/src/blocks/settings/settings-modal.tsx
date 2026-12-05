@@ -194,7 +194,7 @@ export function SettingsModal({
         tabIndex={-1}
         onClick={onClose}
         className={cx(
-          "absolute inset-0 cursor-default bg-black/70 transition-opacity duration-300 ease-out",
+          "absolute inset-0 cursor-default bg-black/70 transition-opacity duration-(--ds-motion-duration-slow) ease-out",
           visible ? "opacity-100" : "opacity-0",
         )}
       />
@@ -208,7 +208,7 @@ export function SettingsModal({
           // Kept light on purpose: an 8px blur over the full 871×614 panel
           // forces a huge re-filter every frame of the scale-down, which is
           // what made the close stutter. 4px + GPU promotion stays smooth.
-          "transform-gpu transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-[opacity,transform,filter]",
+          "transform-gpu transition-[opacity,transform,filter] duration-(--ds-motion-duration-slow) ease-sheet will-change-[opacity,transform,filter]",
           visible ? "scale-100 opacity-100 blur-0" : "scale-[0.85] opacity-0 blur-enter-strong",
         )}
       >
@@ -257,7 +257,7 @@ export function SettingsModal({
                       }
                       className={cx(
                         "flex w-full cursor-pointer items-center gap-2 rounded-2lg p-2 text-start",
-                        "transition-colors duration-150 ease focus-visible:outline-2 focus-visible:outline-focus",
+                        "transition-colors duration-(--ds-motion-duration-base) ease-out focus-visible:outline-2 focus-visible:outline-focus",
                         selected
                           ? "bg-sunken-hover"
                           : "hover:bg-sunken-hover/60",
@@ -300,7 +300,7 @@ export function SettingsModal({
               className={cx(
                 "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full",
                 "bg-muted text-icon-secondary",
-                "transition-colors duration-150 ease hover:bg-muted-hover",
+                "transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-muted-hover",
                 "focus-visible:outline-2 focus-visible:outline-focus",
               )}
             >
@@ -328,7 +328,7 @@ export function SettingsModal({
               aria-hidden
               className={cx(
                 "pointer-events-none absolute inset-x-0 top-0 h-10 bg-linear-to-b from-surface to-transparent",
-                "transition-opacity duration-200 ease-out",
+                "transition-opacity duration-(--ds-motion-duration-moderate) ease-out",
                 contentScrolled ? "opacity-100" : "opacity-0",
               )}
             />
@@ -343,7 +343,7 @@ export function SettingsModal({
         className={cx(
           "pointer-events-none absolute bottom-0 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1",
           "rounded-full border border-line bg-surface py-1 pe-2.5 ps-1.5 shadow-overlay",
-          "transition-[opacity,transform,filter] duration-200 ease-out",
+          "transition-[opacity,transform,filter] duration-(--ds-motion-duration-moderate) ease-out",
           savedPhase === "shown" && "translate-y-1/2 opacity-100 scale-100 blur-0",
           // Starts below the resting spot, rises in; keeps drifting up on exit.
           savedPhase === "hidden" && "translate-y-[calc(50%+12px)] opacity-0 scale-90 blur-enter",

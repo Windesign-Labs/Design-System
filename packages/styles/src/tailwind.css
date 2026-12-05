@@ -1,8 +1,8 @@
-/* Tailwind v4 bridge for Windesign tokens.
+/* Tailwind v4 bridge for the Smooth design theme tokens.
  *
  * Use from an app stylesheet:
  *   @import "tailwindcss";
- *   @import "@windesign-ds/styles/fonts.css";   (optional: the brands' typefaces)
+ *   @import "@windesign-ds/styles/fonts.css";   (optional: the theme's typefaces)
  *   @import "@windesign-ds/styles/tailwind.css";
  *   @source "<path to>/node_modules/@windesign-ds/react/dist";
  *
@@ -14,8 +14,8 @@
 @import "@windesign-ds/tokens/css";
 @import "./base.css";
 @import "./utilities.css";
-@import "./brands/glass.css";
-@import "./brands/moon.css";
+@import "./theme-smooth.css";
+@import "./shape-cawar.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant rtl (&:dir(rtl));
@@ -99,6 +99,7 @@
   --radius-surface: var(--ds-radius-surface);
   --radius-overlay: var(--ds-radius-overlay);
   --radius-panel: var(--ds-radius-panel);
+  --radius-dialog: var(--ds-radius-dialog);
   --radius-action: var(--ds-radius-action);
   --color-glass-regular: var(--ds-color-glass-regular);
   --color-glass-clear: var(--ds-color-glass-clear);
@@ -193,6 +194,8 @@
   /* Borders, controls, fields */
   --color-line-group: var(--ds-color-border-group);
   --color-line-danger: var(--ds-color-border-danger);
+  --color-line-field: var(--ds-color-border-field);
+  --color-line-field-hover: var(--ds-color-border-field-hover);
   --color-line-control: var(--ds-color-border-control);
   --color-line-control-hover: var(--ds-color-border-control-hover);
   --color-separator: var(--ds-color-border-separator);
@@ -315,7 +318,7 @@
   --color-social-dark-pressed: var(--ds-component-social-dark-bg-pressed);
 
   /* Radius scale for component internals (prefer the role names above when one fits) */
-  /* The size names step up with the brand: gently in Windesign, topping out at 10px. */
+  /* The size names step up gently, topping out at 10px. */
   --radius-xs: var(--ds-radius-scale-xs);
   --radius-sm: var(--ds-radius-scale-sm);
   --radius-md: var(--ds-radius-scale-md);
@@ -353,6 +356,10 @@
   --text-caption-emphasis--line-height: var(--ds-text-caption-emphasis-line-height);
   --text-caption-emphasis--font-weight: var(--ds-text-caption-emphasis-weight);
   --text-caption-emphasis--letter-spacing: var(--ds-text-caption-emphasis-tracking);
+  --text-eyebrow: var(--ds-text-eyebrow-size);
+  --text-eyebrow--line-height: var(--ds-text-eyebrow-line-height);
+  --text-eyebrow--font-weight: var(--ds-text-eyebrow-weight);
+  --text-eyebrow--letter-spacing: var(--ds-text-eyebrow-tracking);
   --text-headline-emphasis: var(--ds-text-headline-emphasis-size);
   --text-headline-emphasis--line-height: var(--ds-text-headline-emphasis-line-height);
   --text-headline-emphasis--font-weight: var(--ds-text-headline-emphasis-weight);
@@ -398,6 +405,9 @@
   --ease-out: var(--ds-motion-easing-out);
   --ease-default: var(--ds-motion-easing-ease);
   --ease-overshoot: var(--ds-motion-easing-overshoot);
+  --ease-exit: var(--ds-motion-easing-exit);
+  --ease-glide: var(--ds-motion-easing-glide);
+  --ease-sheet: var(--ds-motion-easing-sheet);
   --blur-enter: var(--ds-motion-blur-enter);
   --blur-soft: var(--ds-motion-blur-soft);
   --blur-glow: var(--ds-motion-blur-glow);

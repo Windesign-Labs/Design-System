@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useContext, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import {
   AgentThinking,
@@ -8,6 +8,7 @@ import {
   DashboardSidebar,
   DataGridExample,
   DataTableExample,
+  TableCardExample,
   NotificationCenterDemo,
   OrdersChartCard,
   RevenueChartCard,
@@ -22,6 +23,7 @@ import {
 import type { AuthMode } from "@windesign-ds/react";
 import { RiArrowUpLine, RiAttachment2, RiSettings3Line } from "@remixicon/react";
 import { GoogleSession, useProviderHandler } from "../site/google-auth";
+import { InPreview } from "./fit-preview";
 
 /**
  * Paints a block at its real width, then scales it down to the card. Blocks
@@ -29,17 +31,36 @@ import { GoogleSession, useProviderHandler } from "../site/google-auth";
  */
 export function Fit({ width, children, center = false }: { width: number; children: ReactNode; center?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  // In a preview window there is no fixed box to fill: Fit takes the scaled height of what it holds, so nothing is cropped.
+  const auto = useContext(InPreview);
   const [scale, setScale] = useState(0.3);
+  const [height, setHeight] = useState<number | undefined>(undefined);
 
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const update = () => setScale(Math.min(1, el.clientWidth / width));
+    const update = () => {
+      const s = Math.min(1, el.clientWidth / width);
+      setScale(s);
+      if (auto && inner.current) setHeight(Math.ceil(inner.current.offsetHeight * s));
+    };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    if (auto && inner.current) observer.observe(inner.current);
     return () => observer.disconnect();
-  }, [width]);
+  }, [width, auto]);
+
+  if (auto) {
+    return (
+      <div ref={ref} className="relative w-full overflow-hidden" style={{ height }}>
+        <div ref={inner} className="absolute top-0 left-1/2" style={{ width, transform: `translateX(-50%) scale(${scale})`, transformOrigin: "top center" }}>
+          {children}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} className="relative size-full overflow-hidden">
@@ -254,6 +275,18 @@ export const DataTablePreview = () => (
 export const DataTableDemo = () => (
   <div className="w-full">
     <DataTableExample />
+  </div>
+);
+
+export const TableCardPreview = () => (
+  <Fit width={1000}>
+    <TableCardExample />
+  </Fit>
+);
+
+export const TableCardDemo = () => (
+  <div className="w-full">
+    <TableCardExample />
   </div>
 );
 

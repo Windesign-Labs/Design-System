@@ -32,6 +32,11 @@ export interface HoverCardProps {
   className?: string;
   /** Fires when the card opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /**
+   * Touch has no hover: the first tap on the trigger opens the card instead
+   * of following the link, and a second tap follows it.
+   */
+  openOnTap?: boolean;
 }
 
 export function HoverCard({
@@ -43,7 +48,9 @@ export function HoverCard({
   showArrow = true,
   className,
   onOpenChange,
+  openOnTap = false,
 }: HoverCardProps) {
+  const lastPointer = useRef<string>("mouse");
   const triggerRef = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [isOpen, setIsOpen] = useState(false);
@@ -80,6 +87,14 @@ export function HoverCard({
       <span
         ref={triggerRef}
         className="inline-flex"
+        onPointerDown={(event) => { lastPointer.current = event.pointerType; }}
+        onClickCapture={(event) => {
+          if (!openOnTap || lastPointer.current === "mouse" || isOpen) return;
+          event.preventDefault();
+          event.stopPropagation();
+          clear();
+          set(true);
+        }}
         onPointerEnter={(event) => event.pointerType === "mouse" && show()}
         onPointerLeave={(event) => event.pointerType === "mouse" && hide()}
         onFocus={(event) => event.target.matches(":focus-visible") && show(Math.min(delay, 300))}

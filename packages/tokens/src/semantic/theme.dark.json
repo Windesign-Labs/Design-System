@@ -12,7 +12,7 @@
       },
       "surface-hover": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {color.paper.700} 60%, transparent)"
+        "$value": "{color.paper.800}"
       },
       "surface-pressed": {
         "$type": "color",
@@ -124,11 +124,11 @@
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.paper.700}"
+        "$value": "{color.paper.800}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.paper.500}"
+        "$value": "{color.paper.700}"
       },
       "pressed": {
         "$type": "color",
@@ -140,7 +140,7 @@
       },
       "group": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {color.paper.600} 60%, transparent)"
+        "$value": "{color.paper.800}"
       },
       "danger": {
         "$type": "color",
@@ -157,6 +157,15 @@
       "separator": {
         "$type": "color",
         "$value": "{color.paper.800}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.paper.700}",
+        "$description": "Dark counterpart of border.field."
+      },
+      "field-hover": {
+        "$type": "color",
+        "$value": "{color.paper.700}"
       }
     },
     "selection": {
@@ -397,7 +406,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.rose.500}"
+          "$value": "{color.rose.400}"
         }
       },
       "yellow": {
@@ -519,7 +528,7 @@
       "regular": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "The glass material. Solid here; a brand with real glass makes it translucent."
+        "$description": "The glass material. Solid in the Smooth design theme."
       },
       "clear": {
         "$type": "color",
@@ -541,7 +550,7 @@
       },
       "dim": {
         "$type": "color",
-        "$value": "{color.ios.none}",
+        "$value": "{color.base.none}",
         "$description": "Dims a bright backdrop under clear glass."
       },
       "on-clear": {
@@ -555,7 +564,7 @@
       "panel": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "A pane that carries text. Solid here; a brand with real glass makes it translucent."
+        "$description": "A pane that carries text. Solid in the Smooth design theme."
       },
       "solid": {
         "$type": "color",
@@ -621,7 +630,7 @@
       "surface": {
         "$type": "color",
         "$value": "{color.bg.surface}",
-        "$description": "A panel made of glass. Solid here; a brand with real glass makes it translucent."
+        "$description": "A panel made of glass. Solid in the Smooth design theme."
       },
       "wash-sky": {
         "$type": "color",
@@ -650,22 +659,22 @@
       "2": {
         "$type": "color",
         "$value": "{color.sky.400}",
-        "$description": "A violet."
+        "$description": "A sky blue."
       },
       "3": {
         "$type": "color",
         "$value": "{color.indigo.400}",
-        "$description": "A warm red."
+        "$description": "An indigo."
       },
       "4": {
         "$type": "color",
         "$value": "{color.cyan.400}",
-        "$description": "A yellow."
+        "$description": "A cyan."
       },
       "5": {
         "$type": "color",
         "$value": "{color.amber.400}",
-        "$description": "A green."
+        "$description": "A warm amber."
       }
     }
   },
@@ -712,17 +721,17 @@
   "elevation": {
     "raised": {
       "$type": "shadow",
-      "$value": "{shadow.rule-strong}",
+      "$value": "{shadow.xs-strong}",
       "$description": "shadow-rule"
     },
     "overlay": {
       "$type": "shadow",
-      "$value": "{shadow.float-strong}",
+      "$value": "{shadow.lg-strong}",
       "$description": "shadow-float"
     },
     "hairline": {
       "$type": "shadow",
-      "$value": "{shadow.rule-strong}"
+      "$value": "{shadow.xs-strong}"
     },
     "control-checked": {
       "$type": "shadow",

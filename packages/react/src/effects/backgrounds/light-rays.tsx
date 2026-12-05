@@ -2,7 +2,7 @@ import { cx } from "../../utils/cx";
 
 /**
  * LightRays: shafts of light falling from the top of a panel and rocking
- * slowly, as if through a high window. They use the brand's effect colours and
+ * slowly, as if through a high window. They use the theme's effect colours and
  * fill their positioned parent. Decorative; with reduced motion they hold
  * still.
  */

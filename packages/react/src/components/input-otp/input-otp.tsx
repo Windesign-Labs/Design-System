@@ -1,6 +1,6 @@
 "use client";
 // The keyboard and paste behaviour were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
-// The look is Windesign's own.
+// The look is our own.
 
 import {
   useId,
@@ -180,9 +180,9 @@ export function InputOtp({
                 // use, so the bottom border carries it here.
                 "size-12 rounded-control-md text-center font-mono text-title-sm-strong tabular-nums",
                 "bg-surface text-fg",
-                "border border-line-control",
+                "border border-line-field",
                 "transition-[border-color] duration-(--ds-motion-duration-base) ease-out outline-none",
-                "hover:border-line-control-hover",
+                "hover:border-line-field-hover",
                 "focus-visible:border-focus focus-visible:border-b-emphasis",
                 isInvalid && "border-line-danger border-b-emphasis text-icon-danger hover:border-line-danger",
                 isDisabled && "cursor-not-allowed bg-surface-disabled text-fg-tertiary",

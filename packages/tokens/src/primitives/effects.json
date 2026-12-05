@@ -32,7 +32,7 @@
     },
     "rule": {
       "$type": "shadow",
-      "$value": "0 1px 0 0 rgb(26 23 20 / 0.05)",
+      "$value": "0 1px 0 0 rgb(12 16 24 / 0.05)",
       "$description": "A one-pixel rule under a surface; cards and controls."
     },
     "rule-strong": {
@@ -42,13 +42,23 @@
     },
     "float": {
       "$type": "shadow",
-      "$value": "0 24px 48px -24px rgb(26 23 20 / 0.3), 0 2px 8px -2px rgb(26 23 20 / 0.08)",
+      "$value": "0 24px 48px -24px rgb(12 16 24 / 0.3), 0 2px 8px -2px rgb(12 16 24 / 0.08)",
       "$description": "Menus, popovers and dialogs lifting off the page."
     },
     "float-strong": {
       "$type": "shadow",
       "$value": "0 24px 48px -20px rgb(0 0 0 / 0.65), 0 2px 8px -2px rgb(0 0 0 / 0.4)",
       "$description": "Dark-theme counterpart of shadow.float."
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": "0 12px 16px -4px rgb(10 13 18 / 0.08), 0 4px 6px -2px rgb(10 13 18 / 0.03), 0 2px 2px -1px rgb(10 13 18 / 0.04)",
+      "$description": "Menus, popovers and dialogs (Untitled UI shadow-lg)."
+    },
+    "lg-strong": {
+      "$type": "shadow",
+      "$value": "0 12px 16px -4px rgb(0 0 0 / 0.5), 0 4px 6px -2px rgb(0 0 0 / 0.3), 0 2px 2px -1px rgb(0 0 0 / 0.3)",
+      "$description": "Dark-theme counterpart of shadow.lg."
     }
   },
   "duration": {
@@ -75,6 +85,10 @@
     "250": {
       "$type": "duration",
       "$value": "250ms"
+    },
+    "300": {
+      "$type": "duration",
+      "$value": "300ms"
     },
     "400": {
       "$type": "duration",
@@ -133,6 +147,18 @@
     "overshoot": {
       "$type": "cubicBezier",
       "$value": "cubic-bezier(0.34, 1.2, 0.64, 1)"
+    },
+    "accelerate": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "glide": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+    },
+    "sheet": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.32, 0.72, 0, 1)"
     }
   },
   "blur": {
@@ -161,6 +187,16 @@
     "98": {
       "$type": "number",
       "$value": "0.98"
+    }
+  },
+  "backdrop": {
+    "none": {
+      "$type": "string",
+      "$value": "none"
+    },
+    "refraction-off": {
+      "$type": "string",
+      "$value": "0"
     }
   }
 }

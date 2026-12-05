@@ -91,9 +91,9 @@ export function TreeSelect({
           aria-labelledby={`${id}-label ${id}-value`}
           aria-describedby={description ? `${id}-description` : undefined}
           className={cx(
-            "flex h-control-md w-full cursor-pointer items-center gap-1.5 rounded-control-md border border-line-control bg-surface px-2.5 text-start text-body-md shadow-raised",
-            "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-line-control-hover data-[hovered]:bg-surface-hover",
-            "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary data-[disabled]:shadow-none",
+            "bui-control flex h-control-md w-full cursor-pointer items-center gap-1.5 rounded-control-md border border-line-field bg-surface px-2.5 text-start text-body-md shadow-raised",
+            "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-line-field-hover data-[hovered]:bg-surface-hover",
+            "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-disabled data-[disabled]:shadow-none",
             focusRing,
           )}
         >
@@ -111,7 +111,7 @@ export function TreeSelect({
           </span>
           <ChevronDownSmall aria-hidden className={cx("size-4 shrink-0 text-fg-secondary transition-transform duration-(--ds-motion-duration-moderate)", isOpen && "rotate-180")} />
         </AriaButton>
-        <AriaPopover triggerRef={triggerRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "max-h-80 w-(--trigger-width) min-w-64 p-1.5")}>
+        <AriaPopover triggerRef={triggerRef} placement="bottom start" offset={4} className={cx(MENU_POPOVER_SURFACE, "max-h-80 w-(--trigger-width) min-w-64")}>
           <AriaDialog aria-labelledby={`${id}-label`} className="outline-none">
             <TreeView
               aria-labelledby={`${id}-label`}
