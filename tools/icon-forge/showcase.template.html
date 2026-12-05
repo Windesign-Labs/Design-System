@@ -1,167 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-shape="cawar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windesign Icon Forge</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a gallery of variant matrices on the left, one sticky inspector on the right. */
+/* Smooth design (Cawar, standard corners). Token values are the design system's own:
+   paper and cobalt scales from @windesign-ds/tokens, radii from shape-cawar.css option A. */
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono Variable"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 :root {
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --tile: #eef0f4;
-  --line: #dfe3ea;
-  --ink: #12151c;
-  --muted: #5d6675;
-  --accent: #2456e6;
-  --accent-soft: #e4ebff;
-  --code-bg: #10131a;
-  --code-ink: #dfe5f1;
-  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --icon-size: 24px;
-  --icon-color: var(--ink);
+  --paper-50: oklch(98.4% .006 252); --paper-100: oklch(95.8% .013 250); --paper-200: oklch(93.4% .017 249); --paper-300: oklch(87.2% .024 249);
+  --paper-400: oklch(76.5% .027 251); --paper-500: oklch(62% .028 253); --paper-600: oklch(49.5% .026 255); --paper-700: oklch(40% .023 257);
+  --paper-800: oklch(30.5% .019 258); --paper-900: oklch(23.5% .016 259); --paper-925: oklch(20% .014 259); --paper-950: oklch(16.5% .013 260);
+  --accent-100: oklch(94.5% .024 263); --accent-400: oklch(72% .143 267); --accent-500: oklch(63% .197 267); --accent-600: oklch(56.5% .238 267); --accent-700: oklch(50.5% .26 267);
+  --canvas: var(--paper-50); --surface: #fff; --muted: var(--paper-100); --sunken: var(--paper-50);
+  --line: var(--paper-200); --line-field: var(--paper-300);
+  --text: var(--paper-950); --text-2: var(--paper-700); --text-3: var(--paper-600); --accent-text: var(--accent-600);
+  --code-bg: var(--paper-950); --code-ink: var(--paper-100);
+  --shadow: 0 1px 2px oklch(16.5% .013 260 / .08), 0 1px 1px oklch(16.5% .013 260 / .04);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --icon-size: 24px; --icon-color: var(--text);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0d0f14; --panel: #161920; --tile: #1e222b; --line: #2a2f3a;
-    --ink: #eef1f6; --muted: #98a2b3; --accent: #7fa0ff; --accent-soft: #1d2a52;
-    --code-bg: #0a0c10; --code-ink: #dfe5f1;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0d0f14; --panel: #161920; --tile: #1e222b; --line: #2a2f3a;
-  --ink: #eef1f6; --muted: #98a2b3; --accent: #7fa0ff; --accent-soft: #1d2a52;
-  --code-bg: #0a0c10; --code-ink: #dfe5f1;
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --canvas: var(--paper-950); --surface: var(--paper-900); --muted: var(--paper-925); --sunken: var(--paper-925);
+  --line: var(--paper-800); --line-field: var(--paper-700);
+  --text: var(--paper-100); --text-2: var(--paper-400); --text-3: var(--paper-500); --accent-text: var(--accent-400);
+  --code-bg: oklch(13% .012 260); --shadow: 0 1px 2px rgb(0 0 0 / .4); } }
+:root[data-theme="dark"] { color-scheme: dark;
+  --canvas: var(--paper-950); --surface: var(--paper-900); --muted: var(--paper-925); --sunken: var(--paper-925);
+  --line: var(--paper-800); --line-field: var(--paper-700);
+  --text: var(--paper-100); --text-2: var(--paper-400); --text-3: var(--paper-500); --accent-text: var(--accent-400);
+  --code-bg: oklch(13% .012 260); --shadow: 0 1px 2px rgb(0 0 0 / .4); }
+:root[data-theme="light"] { color-scheme: light; }
+
 * { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
-h2 { font-size: 18px; margin: 0; font-weight: 700; text-wrap: balance; }
-h3 { font-size: 15px; margin: 0; font-weight: 600; }
-p { margin: 0; }
-.lede { color: var(--muted); max-width: 65ch; margin-top: 8px; }
-.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
-.control { display: flex; align-items: center; gap: 10px; }
-.control > span { font-size: 13px; color: var(--muted); font-weight: 600; }
-.cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-.cats button { font: 600 12.5px var(--font-body); color: var(--muted); background: var(--panel); border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
-.cats button i { font-style: normal; font-weight: 500; opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
-.cats button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
-.seg { display: inline-flex; background: var(--tile); border-radius: 10px; padding: 3px; gap: 2px; }
-.seg button { font: 600 13px var(--font-body); color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
-.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px; align-items: start; }
-.gallery { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.gallery-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.count { font-size: 13px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-#q { font: 500 14px var(--font-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; width: min(280px, 100%); }
-#q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 104px; padding: 8px 4px; }
-.tile span { font: 500 11.5px var(--font-body); color: var(--muted); max-width: 100%; overflow-wrap: anywhere; text-align: center; line-height: 1.25; }
-.empty { color: var(--muted); padding: 24px 0; }
-.matrix { display: grid; grid-template-columns: 64px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
-.matrix .cell { height: 52px; }
-.matrix .cell svg { width: 24px; height: 24px; }
-.matrix .col, .matrix .row { font-size: 12px; font-weight: 600; color: var(--muted); }
-.matrix .col { text-align: center; }
-.cell { display: grid; place-items: center; background: var(--tile); border: 2px solid transparent; border-radius: 12px; cursor: pointer; color: var(--icon-color); padding: 0; transition: background-color .15s ease; }
-.cell:hover { background: var(--accent-soft); }
-.cell[aria-pressed="true"] { border-color: var(--accent); background: var(--panel); }
-.cell svg { width: var(--icon-size); height: var(--icon-size); display: block; flex: none; }
-.inspector { position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.insp-top { display: flex; gap: 14px; align-items: center; }
-.preview { width: 96px; height: 96px; flex: none; display: grid; place-items: center; background: var(--tile); border-radius: 14px; color: var(--icon-color);
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 12px 12px; background-position: center; }
-.preview svg { width: 72px; height: 72px; }
-.insp-name { font: 600 17px var(--font-body); }
-.insp-meta { font: 500 12.5px var(--font-mono); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs button { font: 600 12.5px var(--font-body); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
-.code { position: relative; background: var(--code-bg); border-radius: 12px; }
-.code pre { margin: 0; padding: 14px; padding-top: 44px; overflow: auto; max-height: 360px; color: var(--code-ink); font: 12.5px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.copy { position: absolute; top: 8px; right: 8px; font: 600 12.5px var(--font-body); color: #fff; background: #2456e6; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.export { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.export > span { font-size: 13px; color: var(--muted); font-weight: 600; }
-.export button.dl { font: 600 12.5px var(--font-body); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
-.export button.dl:hover { background: var(--accent-soft); border-color: var(--accent); }
-.export button.dl[disabled] { opacity: .5; cursor: default; }
-.note { font-size: 13px; color: var(--muted); }
-.how { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
-.how ul { margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 60ch; }
-.how li b { font-weight: 600; }
-.how .code pre { padding-top: 14px; max-height: 320px; }
-.how .cap { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-@media (max-width: 960px) {
-  .layout, .how { grid-template-columns: minmax(0, 1fr); }
-  .inspector { position: static; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--canvas); color: var(--text); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+p, h1, h2, h3 { margin: 0; }
+/* Corners: a plain radius everywhere, and the smooth squircle where the browser has it. */
+.r { border-radius: var(--rf); }
+@supports (corner-shape: squircle) { .r { border-radius: var(--r); corner-shape: squircle; } }
+.r-chip { --r: 9px; --rf: 6px; } .r-sm { --r: 15px; --rf: 9px; } .r-md { --r: 17px; --rf: 10px; }
+.r-tile { --r: 22px; --rf: 13px; } .r-card { --r: 36px; --rf: 16px; } .r-inset { --r: 31px; --rf: 11px; } .r-in2 { --r: 23px; --rf: 8px; }
+:focus-visible { outline: 2px solid var(--accent-500); outline-offset: 2px; }
+.wash { transition: background-color .2s ease-in-out, color .2s ease-in-out, box-shadow .2s ease-in-out, border-color .2s ease-in-out; }
+@media (hover: hover) { .wash:hover { background-color: color-mix(in oklch, var(--text) 6%, transparent); } }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hl { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); opacity: 0; }
+.hl[data-on] { transition: transform .3s var(--ease), width .3s var(--ease), height .3s var(--ease), opacity .2s ease-in-out; }
+
+.app { display: grid; grid-template-columns: 256px minmax(0, 1fr) 372px; height: 100vh; }
+.side { display: flex; flex-direction: column; min-height: 0; padding: 16px 12px 12px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 8px; }
+.brand-mark { width: 32px; height: 32px; --r: 40%; --rf: 25%; background: var(--accent-600); color: #fff; display: grid; place-items: center; flex: none; }
+.brand b { font-size: 15px; font-weight: 650; letter-spacing: -.01em; display: block; line-height: 1.2; }
+.brand span { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.nav { position: relative; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; padding: 2px; scrollbar-width: thin; }
+.nav button { position: relative; display: flex; align-items: center; gap: 10px; height: 36px; flex: none; padding: 0 10px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--text-2); font-weight: 500; }
+.nav button svg { flex: none; color: var(--text-3); transition: color .2s ease-in-out; }
+.nav button i { margin-left: auto; padding-left: 8px; font-style: normal; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; flex: none; }
+.nav button[aria-pressed="true"] { color: var(--text); font-weight: 600; background: none; }
+.nav button[aria-pressed="true"] svg { color: var(--accent-text); }
+.seg { position: relative; display: flex; background: color-mix(in oklch, var(--text) 6%, transparent); padding: 3px; gap: 2px; }
+.seg button { position: relative; flex: 1; height: 30px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-weight: 550; font-size: 13px; color: var(--text-2); white-space: nowrap; transition: color .2s ease-in-out; --r: 12px; --rf: 7px; }
+.seg button[aria-pressed="true"] { color: var(--text); }
+.seg button, .tones button { transition: color .2s ease-in-out, background-color .2s ease-in-out; }
+@media (hover: hover) { .seg button:not([aria-pressed="true"]):hover, .tones button:not([aria-pressed="true"]):hover { color: var(--text); background-color: color-mix(in oklch, var(--text) 7%, transparent); } }
+.seg .hl { --r: 12px; --rf: 7px; }
+
+.main { min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 8px 32px; display: flex; flex-direction: column; gap: 16px; }
+.main > * { flex: none; }
+.field { position: relative; display: flex; align-items: center; height: 40px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); transition: box-shadow .2s ease-in-out, background-color .2s ease-in-out; }
+.field:hover:not(:focus-within) { box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent-600) 45%, var(--line-field)); background: color-mix(in oklch, var(--accent-600) 4%, var(--surface)); }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--accent-500); }
+.field > svg { position: absolute; left: 12px; color: var(--text-3); pointer-events: none; }
+.field input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; padding: 0 12px 0 40px; }
+.field input::placeholder { color: var(--text-3); }
+.field select { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; appearance: none; padding: 0 34px 0 12px; cursor: pointer; font-weight: 500; }
+.field select + svg { left: auto; right: 10px; }
+.card { background: var(--muted); border: 1px solid var(--line); padding: 4px; }
+.card-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px; min-width: 0; }
+.card-head h2 { font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+.badge { font-size: 12px; font-weight: 550; color: var(--text-2); background: color-mix(in oklch, var(--text) 7%, transparent); padding: 2px 8px; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.panel { background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 4px; padding: 8px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 104px; padding: 12px 8px 10px; border: 0; background: none; cursor: pointer; color: var(--icon-color); min-width: 0; }
+.tile svg { width: var(--icon-size); height: var(--icon-size); flex: none; }
+.tile span { font-size: 12px; color: var(--text-3); max-width: 100%; transition: color .2s ease-in-out; }
+.tile:hover span { color: var(--text-2); }
+.tile[aria-pressed="true"] { background: color-mix(in oklch, var(--accent-600) 10%, transparent); box-shadow: inset 0 0 0 1.5px var(--accent-500); }
+.tile[aria-pressed="true"] span { color: var(--accent-text); font-weight: 550; }
+.reveal { animation: reveal .3s ease-out both; }
+@keyframes reveal { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+.skel { height: 104px; background: color-mix(in oklch, var(--text) 6%, transparent); animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .45; } }
+.empty { grid-column: 1 / -1; padding: 48px 24px; text-align: center; color: var(--text-3); }
+.empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+details.about { padding: 0 4px; color: var(--text-2); }
+details.about summary { cursor: pointer; font-weight: 550; padding: 8px 10px; width: fit-content; list-style-position: inside; }
+details.about ul { margin: 8px 0 0; padding: 0 12px 0 28px; display: grid; gap: 6px; max-width: 72ch; }
+details.about b { color: var(--text); font-weight: 600; }
+
+.insp { min-height: 0; overflow-y: auto; padding: 16px 12px 24px 8px; }
+.insp .card-head { justify-content: space-between; }
+.insp-name { font-weight: 600; font-size: 15px; }
+.insp .panel { padding: 12px; display: flex; flex-direction: column; gap: 16px; }
+.preview { height: 168px; display: grid; place-items: center; color: var(--icon-color); background-color: var(--sunken);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 16px 16px; background-position: center; box-shadow: inset 0 0 0 1px var(--line); }
+.preview svg { width: 96px; height: 96px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.row > label, .lab { font-size: 13px; font-weight: 550; color: var(--text-2); flex: none; }
+.lab em { font-style: normal; color: var(--text-3); font-weight: 500; margin-left: 6px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.tones { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: color-mix(in oklch, var(--text) 6%, transparent); padding: 3px; }
+.tones button { position: relative; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--text-2); transition: color .2s ease-in-out; --r: 14px; --rf: 8px; }
+.tones button[aria-pressed="true"] { color: var(--text); }
+.tones .hl { --r: 14px; --rf: 8px; }
+.swatches { display: flex; gap: 8px; align-items: center; }
+.swatch { width: 28px; height: 28px; border: 0; padding: 0; cursor: pointer; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text) 18%, transparent); transition: box-shadow .2s ease-in-out, transform .2s ease-in-out; position: relative; overflow: hidden; }
+.swatch:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 3px color-mix(in oklch, var(--surface) 55%, transparent), inset 0 0 0 1px color-mix(in oklch, var(--text) 30%, transparent); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent-500); }
+.swatch input { position: absolute; inset: -8px; width: 200%; height: 200%; opacity: 0; cursor: pointer; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; cursor: pointer; font-weight: 600; white-space: nowrap; transition: background-color .2s ease-in-out, box-shadow .2s ease-in-out; }
+.btn-primary { background: var(--accent-600); color: #fff; width: 100%; }
+.btn-primary:hover { background: var(--accent-700); }
+.btn-secondary { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); height: 36px; padding: 0 12px; font-size: 13px; flex: 1; }
+.btn-secondary:hover { background: color-mix(in oklch, var(--text) 5%, var(--surface)); }
+.dl-row { display: flex; gap: 8px; align-items: center; }
+.dl-row .field { height: 36px; width: 92px; flex: none; }
+.note { font-size: 12.5px; color: var(--text-3); }
+.note:empty { display: none; }
+.code { position: relative; background: var(--code-bg); color: var(--code-ink); }
+.code pre { margin: 0; padding: 12px; font: 12px/1.6 var(--mono); max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-word; scrollbar-width: thin; }
+details.codebox summary { cursor: pointer; font-size: 13px; font-weight: 550; color: var(--text-2); padding: 2px 0 8px; width: fit-content; transition: color .2s ease-in-out; }
+details.codebox summary:hover { color: var(--text); }
+.cap { font-size: 12.5px; color: var(--text-3); margin: 12px 0 8px; }
+
+@media (max-width: 1180px) {
+  .app { grid-template-columns: 232px minmax(0, 1fr); height: auto; }
+  .side { position: sticky; top: 0; height: 100vh; }
+  .main, .insp { overflow: visible; }
+  .insp { grid-column: 2; grid-row: 1; padding: 16px 8px 0; }
+  .main { grid-column: 2; grid-row: 2; }
+  .preview { height: 120px; } .preview svg { width: 72px; height: 72px; }
 }
-@media (max-width: 480px) {
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
-  .tile { height: 92px; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; padding: 12px 8px 0; }
+  .nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; flex: none; padding-bottom: 6px; }
+  .nav button i { margin-left: 2px; }
+  .side .seg { display: none; }
+  .insp, .main { grid-column: 1; }
+  .main { grid-row: 2; } .insp { grid-row: 3; padding: 0 8px 24px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, .hl[data-on] { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Windesign Icon Forge</h1>
-    <p class="lede"><span id="total"></span> icons, our own drawings. Each one is drawn once as a few shapes on a 24 grid, and the forge generates it in three corner styles and four tones. Pick an icon to copy it for your framework.</p>
-  </header>
+<div class="app">
+  <aside class="side" aria-label="Categories">
+    <div class="brand"><div class="brand-mark r" id="mark"></div><div class="truncate"><b>Windesign Icons</b><span id="total">Loading…</span></div></div>
+    <nav class="nav" id="ctl-cat"></nav>
+    <div class="seg r r-sm" id="ctl-theme" aria-label="Theme"></div>
+  </aside>
 
-  <div class="controls" aria-label="Preview settings">
-    <div class="control"><span>Corners</span><div class="seg" id="ctl-corner"></div></div>
-    <div class="control"><span>Tone</span><div class="seg" id="ctl-tone"></div></div>
-    <div class="control"><span>Size</span><div class="seg" id="ctl-size"></div></div>
-    <div class="control"><span>Stroke</span><div class="seg" id="ctl-stroke"></div></div>
-    <div class="control"><span>Colour</span><div class="seg" id="ctl-color"></div></div>
-  </div>
-
-  <div class="layout">
-    <main class="gallery">
-      <div class="gallery-head">
-        <input id="q" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off">
-        <span class="count" id="count"></span>
-      </div>
-      <div class="cats" id="ctl-cat" aria-label="Category"></div>
-      <div class="tiles" id="gallery"><p class="empty">Loading icons…</p></div>
-    </main>
-    <aside class="inspector" aria-label="Selected icon">
-      <div class="insp-top">
-        <div class="preview" id="preview"></div>
-        <div>
-          <div class="insp-name" id="insp-name"></div>
-          <div class="insp-meta" id="insp-meta"></div>
-        </div>
-      </div>
-      <div class="matrix" id="matrix"></div>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Framework"></div>
-      <div class="code"><button class="copy" id="copy" type="button">Copy</button><pre id="code" tabindex="0"></pre></div>
-      <div class="export" id="export" hidden>
-        <span>Download</span>
-        <button class="dl" type="button" data-fmt="svg">SVG</button>
-        <button class="dl" type="button" data-fmt="png">PNG</button>
-        <button class="dl" type="button" data-fmt="webp">WebP</button>
-        <div class="seg" id="ctl-px" aria-label="PNG and WebP size"></div>
-      </div>
-      <p class="note" id="dl-note" role="status"></p>
-      <p class="note" id="note"></p>
-    </aside>
-  </div>
-
-  <section class="how">
-    <div>
-      <h2>How one icon becomes twelve</h2>
+  <main class="main">
+    <label class="field r r-md">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L20.5 20.5"/></svg>
+      <input id="q" type="search" placeholder="Search 1,300 icons by name, tag or category" aria-label="Search icons" autocomplete="off">
+    </label>
+    <section class="card r r-card">
+      <div class="card-head"><h2 class="truncate" id="grid-title">All icons</h2><span class="badge r r-chip" id="count"></span></div>
+      <div class="panel r r-inset"><div class="tiles" id="gallery"></div></div>
+    </section>
+    <details class="about">
+      <summary class="wash r r-sm">How one icon becomes twelve</summary>
       <ul>
         <li><b>Grid.</b> 24 by 24. Lines stay between 2.25 and 21.75, so the icon has 1.5 of padding on every side.</li>
         <li><b>Stroke.</b> 1.5 by default. Outline tones can change it when used. Solid is baked at 1.5.</li>
@@ -170,24 +190,54 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
         <li><b>Sharp.</b> No radius, square line ends, mitred joins. Curves that are part of the drawing stay curved.</li>
         <li><b>Duotone.</b> The body shape is filled at 40% under the outline.</li>
         <li><b>Twotone.</b> The shape marked secondary is drawn at 40%.</li>
-        <li><b>Families.</b> A badge (plus, check, lock, AI sparkle and more), a slash for off, or a circle or square container is added to any base icon by one line, and all twelve variants follow.</li>
         <li><b>Solid.</b> The body is filled and grown by half a stroke so it matches the outline size. Details are cut out of it as real paths, with no masks.</li>
+        <li><b>Families.</b> A badge, a slash for off, a container, a label or a scan frame is added to any base icon by one line, and all twelve variants follow.</li>
       </ul>
-    </div>
-    <div>
-      <p class="cap">How <b id="src-name"></b> is made. A base icon is a few shapes; a badge, slash or container version is built from a base automatically.</p>
-      <div class="code"><pre id="src" tabindex="0"></pre></div>
-    </div>
-  </section>
-</div>
+    </details>
+  </main>
 
+  <aside class="insp" aria-label="Selected icon">
+    <section class="card r r-card">
+      <div class="card-head"><span class="insp-name truncate" id="insp-name"></span><span class="badge r r-chip" id="insp-meta"></span></div>
+      <div class="panel r r-inset">
+        <div class="preview r r-in2" id="preview"></div>
+        <div class="stack"><span class="lab">Variant<em id="tone-name"></em></span><div class="tones r r-md" id="ctl-tone"></div></div>
+        <div class="stack"><span class="lab">Corners</span><div class="seg r r-sm" id="ctl-corner"></div></div>
+        <div class="row"><span class="lab">Colour</span><div class="swatches" id="ctl-color"></div></div>
+        <div class="row"><label for="ctl-fw">Format</label><span class="field r r-md" style="width:176px"><select id="ctl-fw"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
+        <div class="two">
+          <div class="stack"><label class="lab" for="ctl-size">Size</label><span class="field r r-md"><select id="ctl-size"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
+          <div class="stack"><label class="lab" for="ctl-stroke">Stroke</label><span class="field r r-md"><select id="ctl-stroke"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span></div>
+        </div>
+        <button class="btn btn-primary r r-md" id="copy" type="button">Copy</button>
+        <div class="stack" id="export" hidden>
+          <span class="lab">Download</span>
+          <div class="dl-row">
+            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="svg">SVG</button>
+            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="png">PNG</button>
+            <button class="btn btn-secondary dl r r-sm" type="button" data-fmt="webp">WebP</button>
+            <span class="field r r-sm"><select id="ctl-px" aria-label="PNG and WebP size in pixels"></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span>
+          </div>
+        </div>
+        <p class="note" id="dl-note" role="status"></p>
+        <p class="note" id="note"></p>
+        <details class="codebox" open>
+          <summary>Code</summary>
+          <div class="code r r-in2"><pre id="code" tabindex="0"></pre></div>
+          <p class="cap">How <b id="src-name"></b> is drawn</p>
+          <div class="code r r-in2"><pre id="src" tabindex="0"></pre></div>
+        </details>
+      </div>
+    </section>
+  </aside>
+</div>
 <script>
 let ICONS = {};
 let SOURCES = {};
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
-const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", px: 256, stroke: 1.5, color: "ink", fw: "React" };
+const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", px: 256, stroke: 1.5, color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
 
 const $ = (id) => document.getElementById(id);
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
@@ -244,115 +294,164 @@ const NOTES = {
   Swift: "SwiftUI has no inline SVG, so the icon goes in as a template image asset.",
 };
 
-function seg(id, options, key) {
+const CAT_ICON = { "": "grid", AI: "sparkle", Alerts: "bell", Appliances: "refrigerator", Arrows: "arrow-right", "Buildings & Home": "home", Charts: "bar-chart", Communication: "mail", Development: "code", Devices: "laptop", Editing: "edit", "Files & Folders": "file", Food: "coffee", General: "shapes", Maths: "divide", Media: "image", Medical: "stethoscope", Money: "dollar", Navigation: "map-pin", Security: "shield-check", Sports: "dumbbell", Time: "clock", Transport: "car", Users: "user", "Weather & Nature": "sun" };
+const SWATCHES = [["ink", "Ink", "var(--text)"], ["accent", "Cobalt", "var(--accent-600)"]];
+const icon = (name, size = 18, tone = "stroke") => (ICONS[name] ? svgString(ICONS[name].rounded[tone], size) : "");
+
+// One highlight tile per group slides behind the chosen item instead of the background swapping.
+function slide(el) {
+  const hl = el.querySelector(":scope > .hl"), on = el.querySelector(':scope > [aria-pressed="true"]');
+  if (!hl) return;
+  if (!on) { hl.style.opacity = 0; return; }
+  hl.style.opacity = 1;
+  hl.style.width = on.offsetWidth + "px";
+  hl.style.height = on.offsetHeight + "px";
+  hl.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+  // The transition turns on after the first measure, so nothing flies in from the corner.
+  if (!hl.dataset.on) requestAnimationFrame(() => requestAnimationFrame(() => { hl.dataset.on = "1"; }));
+}
+const groups = new Set();
+function choice(id, options, key, render, hlClass = "") {
   const el = $(id);
-  el.innerHTML = "";
-  for (const [value, label] of options) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = label;
+  if (!groups.has(el)) {
+    el.innerHTML = `<i class="hl r ${hlClass}"></i>`;
+    for (const [value] of options) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = el.classList.contains("nav") ? "r r-sm wash" : "r";
+      b.addEventListener("click", () => { state[key] = value; draw(); });
+      el.appendChild(b);
+    }
+    groups.add(el);
+    new ResizeObserver(() => slide(el)).observe(el);
+  }
+  [...el.querySelectorAll(":scope > button")].forEach((b, i) => {
+    const [value, label] = options[i];
+    const html = render ? render(value, label) : label;
+    if (b.innerHTML !== html) b.innerHTML = html;
+    b.title = label;
     b.setAttribute("aria-pressed", String(state[key] === value));
-    b.addEventListener("click", () => { state[key] = value; draw(); });
-    el.appendChild(b);
+  });
+  slide(el);
+}
+function select(id, options, key, cast = String) {
+  const el = $(id);
+  if (!el.options.length) {
+    for (const [value, label] of options) el.add(new Option(label, value));
+    el.addEventListener("change", () => { state[key] = cast(el.value); draw(); });
+  }
+  el.value = String(state[key]);
+}
+function swatches() {
+  const el = $("ctl-color");
+  if (!el.children.length) {
+    for (const [value, label, css] of SWATCHES) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "swatch"; b.title = label; b.dataset.v = value; b.style.setProperty("--sw", css);
+      b.setAttribute("aria-label", label);
+      b.addEventListener("click", () => { state.color = value; draw(); });
+      el.appendChild(b);
+    }
+    const c = document.createElement("label");
+    c.className = "swatch"; c.title = "Custom colour"; c.dataset.v = "custom";
+    c.innerHTML = `<input type="color" aria-label="Custom colour" value="${state.custom}">`;
+    c.firstChild.addEventListener("input", (e) => { state.custom = e.target.value; state.color = "custom"; draw(); });
+    c.addEventListener("click", () => { state.color = "custom"; draw(); });
+    el.appendChild(c);
+  }
+  for (const b of el.children) {
+    b.setAttribute("aria-pressed", String(b.dataset.v === state.color));
+    if (b.dataset.v === "custom") b.style.setProperty("--sw", `conic-gradient(from 90deg, #e5484d, #f5a524, #30a46c, #2f6fed, #8e4ec6, #e5484d)`), state.color === "custom" && b.style.setProperty("--sw", state.custom);
   }
 }
+const colorCss = () => (state.color === "ink" ? "var(--text)" : state.color === "accent" ? "var(--accent-text)" : state.custom);
 
 let galleryKey = null;
 function draw() {
-  seg("ctl-size", [16, 20, 24, 32, 48].map((s) => [s, s + "px"]), "size");
-  seg("ctl-stroke", [1, 1.5, 2].map((s) => [s, String(s)]), "stroke");
-  seg("ctl-color", [["ink", "Ink"], ["accent", "Cobalt"]], "color");
-  document.documentElement.style.setProperty("--icon-size", state.size + "px");
-  document.documentElement.style.setProperty("--icon-color", state.color === "accent" ? "var(--accent)" : "var(--ink)");
-
-  seg("ctl-px", [64, 128, 256, 512, 1024].map((s) => [s, String(s)]), "px");
-  seg("ctl-corner", CORNERS, "corner");
-  seg("ctl-tone", TONES, "tone");
   const names = Object.keys(ICONS);
-  $("total").textContent = `${names.length} glyphs, ${names.length * 12}`;
+  if (!names.length) return;
+  const root = document.documentElement;
+  if (state.theme) root.dataset.theme = state.theme;
+  root.style.setProperty("--icon-size", state.size + "px");
+  root.style.setProperty("--icon-color", colorCss());
+  $("total").textContent = `${names.length.toLocaleString("en")} icons, ${(names.length * 12).toLocaleString("en")} variants`;
+  if (!$("mark").innerHTML) $("mark").innerHTML = icon("sparkle", 18, "solid");
+
   const q = state.q.trim().toLowerCase();
-  const CATEGORIES = [...new Set(names.map((n) => ICONS[n].category))].sort();
   const hit = (n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)) || ICONS[n].category.toLowerCase().includes(q);
   const found = names.filter(hit);
   const shown = found.filter((n) => !state.cat || ICONS[n].category === state.cat);
-  // Category chips, with how many icons of the current search each one holds.
   const per = {};
   for (const n of found) per[ICONS[n].category] = (per[ICONS[n].category] || 0) + 1;
-  const cats = $("ctl-cat");
-  cats.innerHTML = "";
-  for (const [value, label, count] of [["", "All", found.length], ...CATEGORIES.map((c) => [c, c, per[c] || 0])]) {
-    if (value && !count && value !== state.cat) continue;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(state.cat === value));
-    b.innerHTML = `${label}<i>${count}</i>`;
-    b.addEventListener("click", () => { state.cat = value; draw(); });
-    cats.appendChild(b);
-  }
-  $("count").textContent = `${shown.length} of ${names.length} · ${state.corner} · ${state.tone}`;
+  const CATEGORIES = [...new Set(names.map((n) => ICONS[n].category))].sort();
+  choice("ctl-cat", [["", "All icons"], ...CATEGORIES.map((c) => [c, c])], "cat",
+    (value, label) => `${icon(CAT_ICON[value] || "circle")}<span class="truncate">${label}</span><i>${value ? per[value] || 0 : found.length}</i>`, "r-sm");
+  choice("ctl-theme", [["light", "Light"], ["dark", "Dark"]], "theme", (v, l) => `${icon(v === "light" ? "sun" : "moon", 16)}&nbsp; ${l}`);
+  choice("ctl-corner", CORNERS, "corner");
+  choice("ctl-tone", TONES, "tone", (tone) => svgString(ICONS[state.name][state.corner][tone], 24));
+  $("tone-name").textContent = TONES.find(([t]) => t === state.tone)[1];
+  swatches();
+  select("ctl-fw", FRAMEWORKS.map((f) => [f, f]), "fw");
+  select("ctl-size", [16, 20, 24, 32, 48].map((s) => [s, s + "px"]), "size", Number);
+  select("ctl-stroke", [1, 1.5, 2].map((s) => [s, s + "px"]), "stroke", Number);
+  select("ctl-px", [64, 128, 256, 512, 1024].map((s) => [s, s + "px"]), "px", Number);
+
+  $("grid-title").textContent = (state.cat || "All icons") + (q ? ` matching "${state.q.trim()}"` : "");
+  $("grid-title").title = $("grid-title").textContent;
+  $("count").textContent = shown.length.toLocaleString("en");
   const g = $("gallery");
   // The grid is rebuilt only when what it shows changes, not on every click.
   const key = [q, state.cat, state.corner, state.tone, state.stroke].join("|");
   if (key === galleryKey) {
     for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.name === state.name));
   } else {
-  galleryKey = key;
-  g.innerHTML = shown.length ? "" : `<p class="empty">No icon matches. Send the name in the thread and it gets drawn.</p>`;
-  for (const name of shown) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "cell tile";
-    b.setAttribute("aria-pressed", String(state.name === name));
-    b.innerHTML = svgString(ICONS[name][state.corner][state.tone], 24) + `<span>${name}</span>`;
-    b.dataset.name = name;
-    b.addEventListener("click", () => { state.name = name; draw(); });
-    g.appendChild(b);
-  }
-  }
-  const m = $("matrix");
-  m.innerHTML = `<span></span>` + TONES.map(([, l]) => `<span class="col">${l}</span>`).join("");
-  for (const [corner, cl] of CORNERS) {
-    m.insertAdjacentHTML("beforeend", `<span class="row">${cl}</span>`);
-    for (const [tone, tl] of TONES) {
+    galleryKey = key;
+    g.classList.remove("reveal");
+    g.innerHTML = shown.length ? "" : `<p class="empty"><b>No icon matches</b>Try another word, or send the name in the thread and it gets drawn.</p>`;
+    const frag = document.createDocumentFragment();
+    for (const name of shown) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "cell";
-      b.setAttribute("aria-label", `${state.name}, ${cl}, ${tl}`);
-      b.setAttribute("aria-pressed", String(state.corner === corner && state.tone === tone));
-      b.innerHTML = svgString(ICONS[state.name][corner][tone], 24);
-      b.addEventListener("click", () => { Object.assign(state, { corner, tone }); draw(); });
-      m.appendChild(b);
+      b.className = "tile r r-tile wash";
+      b.title = name;
+      b.setAttribute("aria-pressed", String(state.name === name));
+      b.innerHTML = svgString(ICONS[name][state.corner][state.tone], 24) + `<span class="truncate">${name}</span>`;
+      b.dataset.name = name;
+      frag.appendChild(b);
     }
+    g.appendChild(frag);
+    void g.offsetWidth;
+    g.classList.add("reveal");
   }
 
   const v = ICONS[state.name][state.corner][state.tone];
-  $("preview").innerHTML = svgString(v, 72);
-  $("insp-name").textContent = pascal(state.name) + "Icon";
-  $("insp-meta").textContent = `${state.name} · ${ICONS[state.name].category} · ${state.corner} · ${state.tone}`;
-  const tabs = $("tabs");
-  tabs.innerHTML = "";
-  for (const fw of FRAMEWORKS) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", String(state.fw === fw));
-    b.textContent = fw;
-    b.addEventListener("click", () => { state.fw = fw; draw(); });
-    tabs.appendChild(b);
-  }
+  const pv = $("preview");
+  if (pv.dataset.k !== state.name) { pv.dataset.k = state.name; pv.classList.remove("reveal"); void pv.offsetWidth; pv.classList.add("reveal"); }
+  pv.innerHTML = svgString(v, 96);
+  $("insp-name").textContent = state.name;
+  $("insp-name").title = state.name;
+  $("insp-meta").textContent = ICONS[state.name].category;
   $("code").textContent = snippet(state.fw);
   const solidNote = state.tone === "solid" && state.stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting does not change them. " : "";
   $("note").textContent = solidNote + (NOTES[state.fw] || "");
   $("src-name").textContent = state.name;
   $("src").textContent = (SOURCES[state.name] || "Loading…").trim();
-  $("copy").textContent = "Copy";
+  $("copy").textContent = `Copy ${state.fw}`;
 }
-
+$("gallery").addEventListener("click", (e) => {
+  const b = e.target.closest("button.tile");
+  if (b) { state.name = b.dataset.name; draw(); }
+});
+$("gallery").innerHTML = Array.from({ length: 48 }, () => `<div class="skel r r-tile"></div>`).join("");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+});
 $("copy").addEventListener("click", async () => {
   const btn = $("copy");
   try {
     await navigator.clipboard.writeText($("code").textContent);
     btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = `Copy ${state.fw}`; }, 1400);
   } catch {
     const r = document.createRange();
     r.selectNodeContents($("code"));
@@ -363,7 +462,7 @@ $("copy").addEventListener("click", async () => {
   }
 });
 // Export. PNG and WebP are drawn from the same SVG on a transparent canvas.
-const exportColor = () => (state.color === "accent" ? "#2456e6" : "#000000");
+const exportColor = () => (state.color === "accent" ? "#2745f5" : state.color === "custom" ? state.custom : "#000000");
 function rasterise(svg, px, type) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -421,7 +520,7 @@ $("q").addEventListener("input", (e) => { state.q = e.target.value; draw(); });
     SOURCES = Object.fromEntries(await (await fetch("sources.json")).json());
     draw();
   } catch {
-    $("gallery").innerHTML = `<p class="empty">The icon data did not load. Reload the page to try again.</p>`;
+    $("gallery").innerHTML = `<p class="empty"><b>The icon data did not load</b>Reload the page to try again.</p>`;
   }
 })();
 </script>
