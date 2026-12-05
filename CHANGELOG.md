@@ -98,6 +98,23 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Agent UI: forms and collab
+
+- **New:** `BriefForm` (a form the agent can draft: it types its answer into
+  each field, marks drafted labels, checks required fields and confirms),
+  `AgentSearch` (a search box with recent searches, `@` scope chips, the
+  agent's short answer above grouped results, all from the keyboard),
+  `Banner` (an announcement in four tones whose line drawing draws itself),
+  `SpendLimit` (a monthly cap with a hatched forecast, a draggable knob, a
+  warning naming the day the cap is reached, and Pause at the cap),
+  `PersonCard` (an avatar that opens who they are and what they are doing;
+  an agent shows its step), `CommentThread` (Agree, an `@agent` reply that
+  streams in with actions, Resolve), `AgentInbox` (All, Agent and Mentions
+  tabs with counts, drop-in items, mark read or unread) and `ProfileMenu`
+  (account, workspaces, theme, shortcuts and sign out in one menu).
+- **SegmentedControl:** items take `icon` and `tooltip`; an icon-only item
+  uses its tooltip as its name.
+
 ### Agent UI: review and sources
 
 - **New:** `DecisionPrompt` (the agent's multiple-choice questions one at a

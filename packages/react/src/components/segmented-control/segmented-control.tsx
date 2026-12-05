@@ -2,6 +2,8 @@
 // The sliding-thumb measurement was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
 // The look and motion are our own.
 
+import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
+import type { IconComponent } from "../button/button";
 import { useDirection } from "../../foundations/direction";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
@@ -119,23 +121,32 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
 
 export interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
   children?: ReactNode;
+  /** An icon before the label, or on its own for an icon-only option. */
+  icon?: IconComponent;
+  /** A tooltip after a short pause. An icon-only option uses it as its name. */
+  tooltip?: string;
   ref?: Ref<HTMLButtonElement>;
 }
 
 export function SegmentedControlItem({
   className,
   children,
+  icon: Icon,
+  tooltip,
   ref,
   ...props
 }: SegmentedControlItemProps) {
   const variant = useContext(SegmentedVariantContext);
-  return (
+  const iconOnly = Icon && children == null;
+  const item = (
     <AriaToggleButton
       ref={ref}
+      aria-label={iconOnly ? tooltip : undefined}
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item px-3 py-1.5 text-center whitespace-nowrap",
+          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap",
+          iconOnly ? "px-2.5" : "px-3",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           state.isSelected
@@ -150,7 +161,15 @@ export function SegmentedControlItem({
         )
       }
     >
+      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", !iconOnly && "me-1.5")} />}
       {children}
     </AriaToggleButton>
+  );
+  if (!tooltip) return item;
+  return (
+    <TooltipTrigger delay={600}>
+      {item}
+      <Tooltip>{tooltip}</Tooltip>
+    </TooltipTrigger>
   );
 }
