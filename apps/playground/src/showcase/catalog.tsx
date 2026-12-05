@@ -109,6 +109,7 @@ import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-d
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
+import { MORE_CHART_ENTRIES } from "./chart-entries";
 import { NINE_ENTRIES } from "./nine-demos";
 import { GoogleSignInDemo } from "../site/google-auth";
 import { EFFECT_UI_ENTRIES } from "./effects-ui-demos";
@@ -1617,6 +1618,7 @@ export const CATALOG: CatalogEntry[] = [
   ...DATE_ENTRIES,
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
+  ...MORE_CHART_ENTRIES,
   ...PARITY_ENTRIES,
   ...EFFECT_UI_ENTRIES,
   ...EFFECT_MEDIA_ENTRIES,

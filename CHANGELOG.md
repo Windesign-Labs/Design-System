@@ -5,6 +5,37 @@ All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styl
 
 ## Unreleased
 
+### 39 new chart cards
+
+Every kind of chart a full charting library is expected to have, in the chart
+card style, each with sample data, a text summary and a page on the docs site:
+
+- **Line and area:** `MultiLineChartCard` (labels, log scale, plot band),
+  `TimeSeriesChartCard` (navigator zoom and range buttons), `RangeChartCard`
+  (area range or column range), `StreamgraphChartCard`,
+  `NegativeAreaChartCard`, `SparklineTableCard`.
+- **Column and bar:** `ColumnChartCard` (grouped, stacked, 100%, columns or
+  bars), `PopulationPyramidCard`, `DrilldownChartCard`, `VariwideChartCard`,
+  `BarRaceChartCard`.
+- **Pie, bubble and combinations:** `SemiDonutChartCard`,
+  `VariablePieChartCard`, `ItemChartCard`, `PackedBubbleChartCard`,
+  `MultiAxisChartCard`, `ParetoChartCard`.
+- **Live and gauges:** `LiveChartCard`, `GaugeChartCard` (needle or solid),
+  `BulletChartCard`.
+- **Trees and networks:** `TreemapChartCard`, `SunburstChartCard`,
+  `OrgChartCard`, `NetworkGraphCard`, `DependencyWheelCard`, `ArcDiagramCard`.
+- **More types:** `BoxPlotChartCard` (with error bars), `WaterfallChartCard`,
+  `PyramidChartCard`, `WordCloudCard`, `TimelineChartCard`, `GanttChartCard`,
+  `VennChartCard`, `HistogramChartCard`, `DumbbellChartCard`,
+  `LollipopChartCard`, `PolarChartCard` (wind rose), `ParallelCoordinatesCard`,
+  `CandlestickChartCard` (candles, OHLC or line, with volume).
+
+They share one behaviour, from `charts/shared/chart-kit.tsx`: series enter
+once (lines draw, columns grow from the axis, slices sweep, nodes spring out),
+hovering a series fades the others, `SeriesLegend` switches series on and off,
+and nothing moves under reduced motion. `AnimatedArc` tweens ring segments by
+angle so they never flip mid-sweep.
+
 ### One theme: the Smooth design theme
 
 - The Moon and Glass brands are gone: their tokens, primitives, CSS, the 10 Moon
