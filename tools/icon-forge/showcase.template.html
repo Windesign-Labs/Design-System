@@ -50,6 +50,10 @@ p { margin: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
 .control { display: flex; align-items: center; gap: 10px; }
 .control > span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.cats button { font: 600 12.5px var(--font-body); color: var(--muted); background: var(--panel); border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
+.cats button i { font-style: normal; font-weight: 500; opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.cats button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .seg { display: inline-flex; background: var(--tile); border-radius: 10px; padding: 3px; gap: 2px; }
 .seg button { font: 600 13px var(--font-body); color: var(--muted); background: none; border: 0; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
@@ -129,6 +133,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
         <input id="q" type="search" placeholder="Search icons" aria-label="Search icons" autocomplete="off">
         <span class="count" id="count"></span>
       </div>
+      <div class="cats" id="ctl-cat" aria-label="Category"></div>
       <div class="tiles" id="gallery"><p class="empty">Loading icons…</p></div>
     </main>
     <aside class="inspector" aria-label="Selected icon">
@@ -182,7 +187,7 @@ let SOURCES = {};
 const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
-const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", px: 256, stroke: 1.5, color: "ink", fw: "React" };
+const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", px: 256, stroke: 1.5, color: "ink", fw: "React" };
 
 const $ = (id) => document.getElementById(id);
 const pascal = (s) => s.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
@@ -266,11 +271,28 @@ function draw() {
   const names = Object.keys(ICONS);
   $("total").textContent = `${names.length} glyphs, ${names.length * 12}`;
   const q = state.q.trim().toLowerCase();
-  const shown = names.filter((n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)));
+  const CATEGORIES = [...new Set(names.map((n) => ICONS[n].category))].sort();
+  const hit = (n) => !q || n.includes(q) || ICONS[n].tags.some((t) => t.includes(q)) || ICONS[n].category.toLowerCase().includes(q);
+  const found = names.filter(hit);
+  const shown = found.filter((n) => !state.cat || ICONS[n].category === state.cat);
+  // Category chips, with how many icons of the current search each one holds.
+  const per = {};
+  for (const n of found) per[ICONS[n].category] = (per[ICONS[n].category] || 0) + 1;
+  const cats = $("ctl-cat");
+  cats.innerHTML = "";
+  for (const [value, label, count] of [["", "All", found.length], ...CATEGORIES.map((c) => [c, c, per[c] || 0])]) {
+    if (value && !count && value !== state.cat) continue;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(state.cat === value));
+    b.innerHTML = `${label}<i>${count}</i>`;
+    b.addEventListener("click", () => { state.cat = value; draw(); });
+    cats.appendChild(b);
+  }
   $("count").textContent = `${shown.length} of ${names.length} · ${state.corner} · ${state.tone}`;
   const g = $("gallery");
   // The grid is rebuilt only when what it shows changes, not on every click.
-  const key = [q, state.corner, state.tone, state.stroke].join("|");
+  const key = [q, state.cat, state.corner, state.tone, state.stroke].join("|");
   if (key === galleryKey) {
     for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.name === state.name));
   } else {
@@ -306,7 +328,7 @@ function draw() {
   const v = ICONS[state.name][state.corner][state.tone];
   $("preview").innerHTML = svgString(v, 72);
   $("insp-name").textContent = pascal(state.name) + "Icon";
-  $("insp-meta").textContent = `${state.name} · ${state.corner} · ${state.tone}`;
+  $("insp-meta").textContent = `${state.name} · ${ICONS[state.name].category} · ${state.corner} · ${state.tone}`;
   const tabs = $("tabs");
   tabs.innerHTML = "";
   for (const fw of FRAMEWORKS) {

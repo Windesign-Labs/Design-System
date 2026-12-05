@@ -8,12 +8,14 @@ import { CORNERS, TONES, lint, render, toSvg } from "./forge.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "out");
+const categories = JSON.parse(readFileSync(join(here, "glyphs", "categories.json"), "utf8"));
 const data = {};
 const problems = [];
 for (const glyph of glyphs) {
   try { render(glyph, "rounded", "solid"); } catch (e) { problems.push(`${glyph.name}: ${e.message}`); continue; }
   problems.push(...lint(glyph));
-  data[glyph.name] = { tags: glyph.tags };
+  if (!categories[glyph.name]) problems.push(`${glyph.name}: no category, run node categorize.mjs`);
+  data[glyph.name] = { category: categories[glyph.name], tags: glyph.tags };
   for (const corner of Object.keys(CORNERS)) {
     data[glyph.name][corner] = {};
     for (const tone of TONES) {
