@@ -1,0 +1,20 @@
+// Fifth batch: AI icons and a few leftovers.
+import { C, D, L, P, W, R, S, SC, SCF, F, FS, CF, CFS, ring, sq, arc, poly, star, maker, label } from "./kit.mjs";
+import pack from "./pack.mjs";
+const old = Object.fromEntries(pack.map((x) => [x.name, x]));
+const { out, g, ln } = maker();
+const ai = ["ai", "artificial intelligence"];
+g("ai", [...ai, "label"], [sq(), label("AI", 12, 12, 7, SC)]);
+g("ai-circle", [...ai, "label"], [ring(), label("AI", 12, 12, 6, SC)]);
+g("sparkles", [...ai, "magic", "stars"], [P(star(9.5, 13.5, 6.75, 2.2, 4, 0.6), CF), P(star(17.75, 6.25, 3.5, 1.2, 4, 0.4), CFS)]);
+g("sparkles-3", [...ai, "magic", "stars"], [P(star(9.5, 12, 6.75, 2.2, 4, 0.6), CF), P(star(17.75, 5.75, 3.25, 1.1, 4, 0.4), CFS), P(star(18, 17.5, 2.75, 0.95, 4, 0.3), CFS)]);
+g("user-loop", [...ai, "human in the loop", "review"], [C(12, 10, 2.5, F), W("M8 16.5C8.5 14.5 10 13.5 12 13.5C14 13.5 15.5 14.5 16 16.5"), arc(12, 12, 9.25, -160, -20, S), arc(12, 12, 9.25, 20, 160, S)]);
+const nodes = [[[4.5, 7], [4.5, 17]], [[12, 4.5], [12, 12], [12, 19.5]], [[19.5, 12]]];
+const link = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; return L([a[0] + u[0] * 1.75, a[1] + u[1] * 1.75], [b[0] - u[0] * 1.75, b[1] - u[1] * 1.75], S); };
+ln("neural-network", [...ai, "model", "deep learning"], [nodes.flat().map(([x, y]) => C(x, y, 1.75)), nodes[0].flatMap((a) => nodes[1].map((b) => link(a, b))), nodes[1].map((a) => link(a, nodes[2][0]))]);
+g("prompt", [...ai, "input", "ask", "command"], [old.message.shapes[0], P([[8, 8.5], [10.5, 10.75, 0.4], [8, 13]], SC), L([12.5, 13], [16, 13], SC)]);
+g("robot-arm", [...ai, "automation", "factory"], [R(3, 17.5, 9, 3.75, 1.25, F), L([7.5, 14.75], [7.5, 17.5]), C(7.5, 13, 1.75), L([8.6, 11.6], [12.4, 6.9]), C(13.5, 5.5, 1.75), L([15.2, 6], [19, 8], S), P([[17, 11.5], [19, 8, 0.3], [21.25, 10.5]], S)]);
+g("skill", [...ai, "ability", "power"], [P(poly(12, 12, 9.75, 6, 2), CF), P([[13, 6.5, 0.4], [8.5, 12.75, 0.4], [11.5, 12.75, 0.3], [11, 17.5, 0.4], [15.5, 11.25, 0.4], [12.5, 11.25, 0.3]], { closed: true, ...SC })]);
+g("upscale", [...ai, "enlarge", "enhance", "resolution"], [R(3, 12, 9, 9, 2, F), P([[3, 8.5], [3, 3, 3.5], [21, 3, 3.5], [21, 21, 3.5], [15.5, 21]], S), L([12.5, 11.5], [17, 7]), P([[13.5, 7], [17, 7, 0.4], [17, 10.5]])]);
+g("background", ["backdrop", "remove background", "pattern"], [sq(), L([4.5, 12.5], [12.5, 4.5], SC), L([6, 18], [18, 6], SC), L([11.5, 19.5], [19.5, 11.5], SC)]);
+export default out;

@@ -1,0 +1,20 @@
+// Icons the design system's own components needed when they moved off Remix Icon.
+import { C, D, L, P, W, R, S, SC, F, CF, arc, maker, scaled } from "./kit.mjs";
+import pack from "./pack.mjs";
+import * as one from "./index.mjs";
+const old = Object.fromEntries([...Object.values(one), ...pack].map((x) => [x.name, x]));
+const { out, g, ln } = maker();
+ln("asterisk", ["required", "star", "wildcard"], [L([12, 4.5], [12, 19.5]), L([5.5, 8.25], [18.5, 15.75], S), L([18.5, 8.25], [5.5, 15.75], S)]);
+ln("chevrons-down-up", ["collapse", "fold", "contract"], [P([[7.5, 4.5], [12, 9, 0.75], [16.5, 4.5]]), P([[7.5, 19.5], [12, 15, 0.75], [16.5, 19.5]], S)]);
+g("calculator", ["math", "sum", "numbers"], [R(4.5, 2.75, 15, 18.5, 4, F), R(8, 6.25, 8, 3.5, 1, { tone: "secondary", solid: "cut", fill: true }), D(8.5, 13.5, SC), D(12, 13.5, SC), D(15.5, 13.5, SC), D(8.5, 17, SC), D(12, 17, SC), D(15.5, 17, SC)]);
+g("contrast", ["theme", "half", "appearance"], [C(12, 12, 9.25, F), W("M12 2.75A9.25 9.25 0 0 1 12 21.25Z", { tone: "secondary", solid: "cut", fill: true })]);
+g("coins", ["money", "credits", "tokens"], [C(8.5, 8.5, 5.75, F), arc(15, 15, 5.75, -88, 178, S), L([8.5, 6.5], [8.5, 10.5], SC)]);
+g("hand-coin", ["donate", "payment", "give"], [C(12, 7.5, 4.75, F), L([12, 6], [12, 9], SC), W("M3.5 15.5C5.5 19 8.5 20.75 12 20.75C15.5 20.75 18.5 19 20.5 15.5", S)]);
+g("plug", ["power", "connect", "integration"], [W("M7 8.5H17V11.5A5 5 0 0 1 7 11.5Z", F), L([9.5, 3.5], [9.5, 8.5], S), L([14.5, 3.5], [14.5, 8.5], S), L([12, 16.5], [12, 20.75])]);
+g("shopping-basket", ["cart", "shop", "buy"], [P([[3, 9.5, 1], [21, 9.5, 1], [19.25, 20, 2.5], [4.75, 20, 2.5]], CF), L([8.5, 9.5], [10.5, 3.75], S), L([15.5, 9.5], [13.5, 3.75], S), L([9.5, 13], [9.5, 16.5], SC), L([14.5, 13], [14.5, 16.5], SC)]);
+g("lungs", ["breath", "health", "respiratory"], [W("M9.5 8.5C6 9.5 3.25 13.5 3.25 17.5C3.25 19.5 4.5 20.5 6.25 20.5C8.5 20.5 9.5 19 9.5 17Z", F), W("M14.5 8.5C18 9.5 20.75 13.5 20.75 17.5C20.75 19.5 19.5 20.5 17.75 20.5C15.5 20.5 14.5 19 14.5 17Z", F), W("M12 3.5V10.5M12 10.5L9.5 12.5M12 10.5L14.5 12.5", S)]);
+ln("accessibility", ["a11y", "person", "inclusive"], [C(12, 4.75, 1.75), L([4.5, 9], [19.5, 9]), P([[12, 9], [12, 14]]), P([[8, 20.5], [12, 14, 0.5], [16, 20.5]], S)]);
+g("message-smile", ["chat", "happy", "feedback"], [old.message.shapes[0], D(9, 9.25, SC), D(15, 9.25, SC), W("M8.75 12.5C9.6 13.6 10.7 14.1 12 14.1C13.3 14.1 14.4 13.6 15.25 12.5", SC)]);
+g("heart-pulse", ["health", "heartbeat", "vitals"], [old.heart.shapes[0], P([[6.5, 12], [9.5, 12, 0.3], [11, 9, 0.3], [13.25, 14.5, 0.3], [14.5, 12, 0.3], [17.5, 12]], SC)]);
+ln("signal-tower", ["broadcast", "antenna", "radio"], [D(12, 9.5), L([12, 11.5], [12, 20.5]), P([[8.5, 20.5], [15.5, 20.5]]), arc(12, 9.5, 4, -50, 50, S), arc(12, 9.5, 4, 130, 230, S), arc(12, 9.5, 7.5, -45, 45, S), arc(12, 9.5, 7.5, 135, 225, S)]);
+export default out;

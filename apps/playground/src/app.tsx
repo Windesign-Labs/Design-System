@@ -1,4 +1,5 @@
-import { SkipLink, Toaster } from "@windesign-ds/react";
+import { lazy, Suspense } from "react";
+import { Skeleton, SkipLink, Toaster } from "@windesign-ds/react";
 import { GROUPS } from "./showcase/catalog";
 import type { Group } from "./showcase/catalog";
 import { DocsSidebar } from "./site/docs-nav";
@@ -10,6 +11,21 @@ import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pag
 import { COMPONENT_GROUPS, isDocsRoute, useRoute } from "./site/routes";
 import { SiteFooter } from "./site/site-footer";
 import { SiteHeader } from "./site/site-header";
+
+// The icon library carries all 1,320 icons, so it and My account (which shows them) load on their own.
+const IconsPage = lazy(() => import("./site/icons-page").then((m) => ({ default: m.IconsPage })));
+const AccountPage = lazy(() => import("./site/account-page").then((m) => ({ default: m.AccountPage })));
+
+/** While a lazy page loads: its shape, not a spinner. */
+function PageSkeleton() {
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8">
+      <Skeleton className="h-10 w-48" />
+      <Skeleton className="h-5 w-full max-w-xl" />
+      <Skeleton className="h-64 w-full" />
+    </div>
+  );
+}
 
 /** Lead paragraphs for the group overview pages that say more than the group's blurb. */
 const SECTION_LEAD: Partial<Record<Group, string>> = {
@@ -40,6 +56,18 @@ export function App() {
   else if (route.kind === "ai") page = <AiPage />;
   else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;
   else if (route.kind === "pricing") page = <PricingPage />;
+  else if (route.kind === "icons")
+    page = (
+      <Suspense fallback={<PageSkeleton />}>
+        <IconsPage />
+      </Suspense>
+    );
+  else if (route.kind === "account")
+    page = (
+      <Suspense fallback={<PageSkeleton />}>
+        <AccountPage />
+      </Suspense>
+    );
   else page = <MissingPage path={route.path} />;
 
   return (

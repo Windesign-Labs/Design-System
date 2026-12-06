@@ -164,12 +164,17 @@ export function SiteHeader({ route }: { route: Route }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cx(
-                  "rounded-control-sm px-3 py-1.5 text-body-md whitespace-nowrap transition-colors",
-                  current ? "bg-muted text-body-md-strong text-fg" : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
+                  "rounded-control-sm px-3 py-1.5 text-body-md whitespace-nowrap transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                  item.pink
+                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", current ? "bg-tag-rose text-body-md-strong" : "hover:bg-tag-rose/70")
+                    : current
+                      ? "bg-muted text-body-md-strong text-fg"
+                      : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
                   item.wide && "hidden xl:block",
                   focusRingNative,
                 )}
               >
+                {item.pink && <span aria-hidden className="size-1.5 rounded-full bg-tag-rose-fg" />}
                 {item.label}
               </a>
             );
@@ -217,11 +222,16 @@ export function SiteHeader({ route }: { route: Route }) {
                         href={item.href}
                         aria-current={current ? "page" : undefined}
                         className={cx(
-                          "flex rounded-control-sm px-2.5 py-2 text-body-md-strong transition-colors",
-                          current ? "bg-muted text-fg" : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
+                          "flex items-center gap-2 rounded-control-sm px-2.5 py-2 text-body-md-strong transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                          item.pink
+                            ? cx("text-tag-rose-fg", current ? "bg-tag-rose" : "hover:bg-tag-rose/70")
+                            : current
+                              ? "bg-muted text-fg"
+                              : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
                           focusRingNative,
                         )}
                       >
+                        {item.pink && <span aria-hidden className="size-1.5 rounded-full bg-tag-rose-fg" />}
                         {item.label}
                       </a>
                     </li>
