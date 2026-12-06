@@ -59,7 +59,7 @@ export function App() {
   else if (route.kind === "icons")
     page = (
       <Suspense fallback={<PageSkeleton />}>
-        <IconsPage />
+        <IconsPage view={route.view} slug={route.slug} />
       </Suspense>
     );
   else if (route.kind === "account")
@@ -87,6 +87,11 @@ export function App() {
             <SiteFooter compact />
           </div>
         </div>
+      ) : route.kind === "icons" ? (
+        // The icon library is an app: its columns fill the window under the header and scroll on their own.
+        <main id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col">
+          {page}
+        </main>
       ) : (
         <>
           <main id="main" tabIndex={-1} className="flex-1">

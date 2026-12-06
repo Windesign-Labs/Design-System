@@ -7,6 +7,7 @@ import { Button } from "../button/button";
 import { cx } from "../../utils/cx";
 import { ReplyActions, SourcePile, StreamingReply, type ReplySource } from "./reply";
 import { LoaderMark, ThinkingIndicator } from "./signals";
+import { revealInBox } from "./shared";
 
 export interface LiveTurn {
   id: string;
@@ -76,7 +77,7 @@ export function LiveAnswer({ turns, state, onStateChange, onFollowUp, onRegenera
 
   // Keep the newest turn in view as it grows.
   useEffect(() => {
-    if (turns.length > 1) end.current?.scrollIntoView?.({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+    if (turns.length > 1) revealInBox(end.current, !reduced());
   }, [turns.length, cur]);
 
   return (

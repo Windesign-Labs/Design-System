@@ -3,8 +3,9 @@ import { useSyncExternalStore } from "react";
 /**
  * What a visitor has taken from the icon library, kept in this browser only.
  *
- * Without signing in, a visitor can download or copy FREE_ICONS icons; after
- * that the library asks them to sign in. Signed in, there is no cap. The site
+ * Without signing in, a visitor can download or copy FREE_ICONS different
+ * icons (taking the same icon again, in another style or format, is free);
+ * after that the library asks them to sign in. Signed in, there is no cap. The site
  * is static, so this is a gentle limit kept in localStorage, not a lock: a
  * real product would count on its own server.
  */
@@ -22,6 +23,9 @@ export interface IconTake {
   name: string;
   tone: IconTone;
   kind: "svg" | "png" | "copy";
+  /** The format and corner style it was taken in, e.g. "React" and "rounded". */
+  format?: string;
+  corner?: string;
   /** ms since epoch. */
   at: number;
   /** Who was signed in, if anyone. */
@@ -29,23 +33,28 @@ export interface IconTake {
 }
 
 interface UsageState {
-  /** Icons taken while signed out; counts against FREE_ICONS. */
-  anonymous: number;
+  /** The different icons taken while signed out; they count against FREE_ICONS. */
+  free: string[];
   history: IconTake[];
   defaultTone: IconTone;
 }
 
 const KEY = "ds-icon-usage";
-const EMPTY: UsageState = { anonymous: 0, history: [], defaultTone: "stroke" };
+const EMPTY: UsageState = { free: [], history: [], defaultTone: "stroke" };
 
 function read(): UsageState {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
-    const parsed = JSON.parse(raw) as Partial<UsageState>;
+    const parsed = JSON.parse(raw) as Partial<UsageState> & { anonymous?: number };
+    const history = Array.isArray(parsed.history) ? parsed.history.slice(0, 200) : [];
+    // Older copies kept only a count: rebuild the names from the signed-out history.
+    const free = Array.isArray(parsed.free)
+      ? parsed.free.slice(0, FREE_ICONS)
+      : [...new Set(history.filter((h) => !h.email).map((h) => h.name))].slice(0, Math.min(FREE_ICONS, Number(parsed.anonymous) || 0));
     return {
-      anonymous: Number(parsed.anonymous) || 0,
-      history: Array.isArray(parsed.history) ? parsed.history.slice(0, 200) : [],
+      free,
+      history,
       defaultTone: TONES.some((t) => t.id === parsed.defaultTone) ? (parsed.defaultTone as IconTone) : "stroke",
     };
   } catch {
@@ -89,15 +98,19 @@ export function useIconUsage() {
 }
 
 /** How many more icons a visitor may take now. Infinity when signed in. */
-export const remaining = (signedIn: boolean, s: UsageState = state) => (signedIn ? Infinity : Math.max(0, FREE_ICONS - s.anonymous));
+export const remaining = (signedIn: boolean, s: UsageState = state) => (signedIn ? Infinity : Math.max(0, FREE_ICONS - s.free.length));
+
+/** The icons in `names` that would count against the free allowance: the ones not taken yet. */
+export const newIcons = (names: string[], s: UsageState = state) => [...new Set(names)].filter((n) => !s.free.includes(n));
 
 /** Records icons taken. Returns false, recording nothing, if they would pass the free limit. */
 export function takeIcons(items: Omit<IconTake, "at" | "email">[], email?: string): boolean {
-  if (!email && items.length > remaining(false)) return false;
+  const fresh = email ? [] : newIcons(items.map((i) => i.name));
+  if (fresh.length > remaining(false)) return false;
   const at = Date.now();
   write({
     ...state,
-    anonymous: email ? state.anonymous : state.anonymous + items.length,
+    free: [...state.free, ...fresh],
     history: [...items.map((i) => ({ ...i, at, email })), ...state.history].slice(0, 200),
   });
   return true;

@@ -14,7 +14,7 @@ import { StatusDot } from "../status-dot/status-dot";
 import { Button } from "../button/button";
 import { SlideHighlight, useFlip, useSlideBox } from "./slide";
 import { cx } from "../../utils/cx";
-import {EASE_COLOR, EASE_MOVE, Frame, WASH, fmtMs, fmtTokens, fmtUsd, type Tone, TONE_CHIP, TONE_DOT } from "./shared";
+import { EASE_COLOR, EASE_MOVE, Frame, WASH, revealInBox, fmtMs, fmtTokens, fmtUsd, type Tone, TONE_CHIP, TONE_DOT } from "./shared";
 
 export type RunStatus = "needs-you" | "running" | "done" | "failed" | "queued";
 
@@ -779,7 +779,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
     const id = window.setInterval(() => setLines((n) => { if (n >= last.output.length) { window.clearInterval(id); return n; } return n + 1; }), 90);
     return () => window.clearInterval(id);
   }, [stream, last]);
-  useEffect(() => { end.current?.scrollIntoView?.({ block: "nearest" }); }, [lines]);
+  useEffect(() => { if (stream) revealInBox(end.current); }, [lines, stream]);
   const toggle = (i: number) => setClosed((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const lastDone = !last || (lines >= last.output.length && last.exitCode != null);
   const failed = commands.some((c, i) => (i !== lastIdx || lastDone) && c.exitCode != null && c.exitCode !== 0);
@@ -810,7 +810,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
         </span>
       }
       className={className}
-      panelClassName="max-h-80 overflow-auto bg-[color-mix(in_oklch,var(--ds-color-text-primary)_3%,var(--ds-color-bg-surface))]"
+      panelClassName="max-h-[28rem] overflow-auto bg-[color-mix(in_oklch,var(--ds-color-text-primary)_3%,var(--ds-color-bg-surface))]"
     >
       <div className="flex flex-col p-2 font-mono text-caption leading-5" role="log" aria-live="polite">
         {commands.map((c, i) => {

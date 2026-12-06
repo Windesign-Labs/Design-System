@@ -1,383 +1,801 @@
-import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { ToggleButton } from "react-aria-components";
-import { RiClipboardLine, RiCodeSSlashLine, RiDownload2Line, RiSearchLine, RiUserLine } from "@remixicon/react";
-import * as DS from "@windesign-ds/react";
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   AlertDialog,
   Button,
+  Card,
+  CardHeader,
+  CardPanel,
   Chip,
-  CloseButton,
+  CodeBlock,
+  Drawer,
   EmptyState,
+  IconButton,
   ProgressBar,
   SearchField,
   SegmentedControl,
   SegmentedControlItem,
   Select,
   SelectItem,
+  SideNavigation,
+  Skeleton,
   cx,
   focusRingNative,
   toast,
+  type SideNavItem,
 } from "@windesign-ds/react";
-import catalog from "../../../../packages/react/src/icons/names.json";
 import { useGoogleAuth } from "./google-auth";
-import { FREE_ICONS, TONES, remaining, takeIcons, useIconUsage, type IconTone } from "./icon-usage";
-import { Page, PageHeader } from "./pages";
+import { iconNamed, useChromeIcons } from "./icon-catalog";
+import { FRAMEWORKS, MONO, NOTES, fileFor, snippet, type CodeInput, type Framework } from "./icon-code";
+import { CORNERS, loadSources, sourceOf, svgString, useIconData, type Corner, type IconRecord, type Variant } from "./icon-data";
+import { IconGuide, GUIDE_SECTIONS } from "./icon-guide";
+import { animated, animatedParts, moves, setMotionIcons } from "./icon-motion";
+import { FREE_ICONS, TONES, newIcons, remaining, takeIcons, useIconUsage, type IconTone } from "./icon-usage";
 import { saveBlob, zip } from "./zip";
 
-/* The Windesign icon set as a library: search, pick a style, click icons to
-   collect them in the tray at the top, then download or copy them. Signed out,
-   FREE_ICONS icons can be taken; past that the library asks you to sign in. */
+/* The icon library, laid out like the icon forge's own page: categories on the
+   left, every icon in the middle, and on the right the chosen icon with its
+   style, colour, format, size and stroke, ready to copy or download. Signed
+   out, FREE_ICONS different icons can be taken; past that it asks you to sign in. */
 
-type IconProps = { size?: number | string; className?: string };
-interface IconMeta {
-  name: string;
-  component: string;
-  category: string;
-  tags: string[];
-}
-
-const ICONS = catalog as IconMeta[];
-const CATEGORIES = [...new Set(ICONS.map((i) => i.category))].sort((a, b) => (a === "General" ? 1 : b === "General" ? -1 : a.localeCompare(b)));
-const SUFFIX: Record<IconTone, string> = { stroke: "Icon", duotone: "DuotoneIcon", twotone: "TwotoneIcon", solid: "SolidIcon" };
-const SIZES = [16, 20, 24, 32, 48];
-
-const lib = DS as unknown as Record<string, ComponentType<IconProps> | undefined>;
-export const iconComponent = (meta: Pick<IconMeta, "component">, tone: IconTone) =>
-  lib[meta.component.replace(/Icon$/, "") + SUFFIX[tone]] ?? lib[meta.component];
-export const findIcon = (name: string) => ICONS.find((i) => i.name === name);
-
-function svgFor(meta: IconMeta, tone: IconTone, size: number) {
-  const Icon = iconComponent(meta, tone);
-  if (!Icon) return "";
-  return renderToStaticMarkup(<Icon size={size} />).replace(' aria-hidden="true"', "");
-}
-
-const fileName = (meta: IconMeta, tone: IconTone) => `${meta.name}${tone === "stroke" ? "" : `-${tone}`}.svg`;
-
-/** Reads a motion token, so the flight uses the system's easing and timing. */
-const motionToken = (name: string, fallback: string) => {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return v || fallback;
+const ANIMATED = "animated";
+const CAT_ICON: Record<string, string> = {
+  AI: "sparkle", Alerts: "bell", Appliances: "refrigerator", Arrows: "arrow-right", "Buildings & Home": "home", Charts: "bar-chart",
+  Communication: "mail", Development: "code", Devices: "laptop", Editing: "edit", "Files & Folders": "file", Food: "coffee", General: "shapes",
+  Maths: "divide", Media: "image", Medical: "stethoscope", Money: "dollar", Navigation: "map-pin", Security: "shield-check", Sports: "dumbbell",
+  Time: "clock", Transport: "car", Users: "user", "Weather & Nature": "sun",
 };
+const SIZES = [16, 20, 24, 32, 48];
+const STROKES = [1, 1.5, 2];
+type Swatch = "ink" | "accent" | "custom";
 
-export function IconsPage() {
+export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** The forge data is the motion code's data too. */
+let motionReady = false;
+function useMotion(icons: Record<string, IconRecord>) {
+  if (!motionReady) {
+    setMotionIcons(icons);
+    motionReady = true;
+  }
+}
+
+const desktopQuery = "(min-width: 1024px)";
+const subscribeMedia = (l: () => void) => {
+  const m = window.matchMedia(desktopQuery);
+  m.addEventListener("change", l);
+  return () => m.removeEventListener("change", l);
+};
+const useDesktop = () => useSyncExternalStore(subscribeMedia, () => window.matchMedia(desktopQuery).matches, () => true);
+
+const reduceMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The icon as markup: animated where it has a motion, otherwise still. */
+function show(name: string, v: Variant, size: number, stroke: number) {
+  return (animated(name, v, size, stroke) as string | null) || svgString(v, size, stroke);
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: string }) {
   const { user, configured, signIn } = useGoogleAuth();
   const usage = useIconUsage();
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string>("all");
+  const desktop = useDesktop();
+  const [corner, setCorner] = useState<Corner>("rounded");
   const [tone, setTone] = useState<IconTone>(usage.defaultTone);
   const [size, setSize] = useState(24);
+  const [stroke, setStroke] = useState(1.5);
+  const [swatch, setSwatch] = useState<Swatch>("ink");
+  const [custom, setCustom] = useState("#e5484d");
+  const [fw, setFw] = useState<Framework>("SVG");
+  const [name, setName] = useState("mail");
+  const [query, setQuery] = useState("");
+  const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
-  const [askSignIn, setAskSignIn] = useState(false);
-  const deferred = useDeferredValue(query.trim().toLowerCase());
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [ask, setAsk] = useState<{ need: number } | null>(null);
+  const [animatedSet, setAnimatedSet] = useState<Set<string> | null>(null);
+  useChromeIcons();
+  const data = useIconData(corner);
+  const { icons, names, ready } = data;
+  useMotion(icons);
+  useEffect(() => {
+    loadSources().catch(() => undefined);
+  }, []);
 
-  const shown = useMemo(
-    () =>
-      ICONS.filter(
-        (i) =>
-          (category === "all" || i.category === category) &&
-          (!deferred || i.name.includes(deferred) || i.tags.some((t) => t.includes(deferred)) || i.category.toLowerCase().includes(deferred)),
-      ),
-    [deferred, category],
+  // Which icons move: worked out from their shapes once the rounded set is in, after the grid has drawn.
+  const roundedIn = names.length > 0 && Boolean(icons[names[0]!]?.rounded);
+  useEffect(() => {
+    if (!roundedIn || animatedSet) return;
+    const id = window.setTimeout(() => setAnimatedSet(new Set(names.filter((n) => moves(n)))), 300);
+    return () => window.clearTimeout(id);
+  }, [roundedIn, names, animatedSet]);
+
+  const categories = useMemo(() => [...new Set(names.map((n) => icons[n]!.category))].sort(), [names, icons]);
+  const category = slug === ANIMATED ? ANIMATED : (categories.find((c) => catSlug(c) === slug) ?? "");
+
+  const q = query.trim().toLowerCase();
+  const found = useMemo(
+    () => names.filter((n) => !q || n.includes(q) || icons[n]!.tags.some((t) => t.includes(q)) || icons[n]!.category.toLowerCase().includes(q)),
+    [names, icons, q],
   );
-  const groups = useMemo(() => {
-    if (deferred || category !== "all") return [{ title: null as string | null, items: shown }];
-    return CATEGORIES.map((c) => ({ title: c, items: shown.filter((i) => i.category === c) })).filter((g) => g.items.length);
-  }, [shown, deferred, category]);
+  const shown = useMemo(
+    () => found.filter((n) => !category || (category === ANIMATED ? animatedSet?.has(n) : icons[n]!.category === category)),
+    [found, category, animatedSet, icons],
+  );
+  const counts = useMemo(() => {
+    const per: Record<string, number> = {};
+    for (const n of found) per[icons[n]!.category] = (per[icons[n]!.category] ?? 0) + 1;
+    return per;
+  }, [found, icons]);
 
-  /* ── The flight: a clicked icon rises into the tray. ── */
-  const from = useRef(new Map<string, DOMRect>());
-  const tray = useRef<HTMLDivElement>(null);
-  const before = useRef<string[]>([]);
-  useLayoutEffect(() => {
-    const added = picked.filter((n) => !before.current.includes(n));
-    before.current = picked;
-    if (!added.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const duration = parseFloat(motionToken("--ds-motion-duration-slow", "420")) || 420;
-    const ease = motionToken("--ds-motion-easing-glide", "ease-out");
-    for (const name of added) {
-      const start = from.current.get(name);
-      const el = tray.current?.querySelector<HTMLElement>(`[data-tray="${CSS.escape(name)}"]`);
-      if (!start || !el) continue;
-      const end = el.getBoundingClientRect();
-      const dx = start.left + start.width / 2 - (end.left + end.width / 2);
-      const dy = start.top + start.height / 2 - (end.top + end.height / 2);
-      el.animate(
-        [
-          { transform: `translate(${dx}px, ${dy}px) scale(1.6)`, opacity: 0.4 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: duration * 1.4, easing: ease },
-      );
-      from.current.delete(name);
-    }
-  }, [picked]);
-
-  const toggle = (name: string, el: Element | null) => {
-    setPicked((p) => {
-      if (p.includes(name)) return p.filter((n) => n !== name);
-      if (el) from.current.set(name, el.getBoundingClientRect());
-      return [...p, name];
-    });
-  };
-
-  const pickedMeta = picked.map(findIcon).filter(Boolean) as IconMeta[];
+  const color = swatch === "ink" ? "var(--ds-color-text-primary)" : swatch === "accent" ? "var(--ds-color-accent-600)" : custom;
+  const record = icons[name];
+  const variant = record?.[corner]?.[tone];
+  const many = selecting && picked.length > 0;
+  const targets = many ? picked : [name];
   const left = remaining(Boolean(user), usage);
 
+  const input = (n: string): CodeInput | null => {
+    const v = icons[n]?.[corner]?.[tone];
+    if (!v) return null;
+    const motion = tone === "stroke" ? (animatedParts(n, v) as CodeInput["motion"]) : null;
+    return { name: n, variant: v, corner, tone, stroke, motion };
+  };
+  const codeFor = (list: string[]) =>
+    list
+      .map(input)
+      .filter((x): x is CodeInput => Boolean(x))
+      .map((x) => snippet(fw, x))
+      .join("\n\n");
+
   /** Runs `act` if the visitor may take these icons; otherwise asks them to sign in. */
-  const take = (kind: "svg" | "copy", act: () => void | Promise<void>) => {
+  const take = (list: string[], kind: "svg" | "copy", act: () => void | Promise<void>) => {
     const ok = takeIcons(
-      pickedMeta.map((m) => ({ name: m.name, tone, kind })),
+      list.map((n) => ({ name: n, tone, kind, format: fw, corner })),
       user?.email,
     );
     if (!ok) {
-      setAskSignIn(true);
+      setAsk({ need: newIcons(list).length });
       return;
     }
     void act();
   };
 
+  const copy = () =>
+    take(targets, "copy", async () => {
+      const ok = await copyText(codeFor(targets));
+      if (ok) toast.success(targets.length === 1 ? `${fw === "SVG" ? "SVG" : `${fw} code`} copied` : `${targets.length} icons copied`);
+      else toast.error("Copy didn't work here. Select the code and copy it instead.");
+    });
+
   const download = () =>
-    take("svg", () => {
-      if (pickedMeta.length === 1) {
-        const m = pickedMeta[0]!;
-        saveBlob(new Blob([svgFor(m, tone, size)], { type: "image/svg+xml" }), fileName(m, tone));
+    take(targets, "svg", () => {
+      const files = targets.map(input).filter((x): x is CodeInput => Boolean(x)).map((x) => fileFor(fw, x));
+      if (files.length === 1) {
+        const [file, text] = files[0]!;
+        saveBlob(new Blob([text], { type: file.endsWith(".svg") ? "image/svg+xml" : "text/plain" }), file);
+        toast.success(`Saved ${file}`);
       } else {
-        saveBlob(zip(pickedMeta.map((m) => ({ name: fileName(m, tone), text: svgFor(m, tone, size) }))), `windesign-icons-${pickedMeta.length}.zip`);
+        const file = `windesign-icons-${files.length}.zip`;
+        saveBlob(zip(files.map(([n, text]) => ({ name: n, text }))), file);
+        toast.success(`Saved ${file}`);
       }
-      toast.success(pickedMeta.length === 1 ? `Downloaded ${fileName(pickedMeta[0]!, tone)}` : `Downloaded ${pickedMeta.length} icons`);
     });
 
-  const copySvg = () =>
-    take("copy", async () => {
-      await navigator.clipboard.writeText(pickedMeta.map((m) => svgFor(m, tone, size)).join("\n"));
-      toast.success(pickedMeta.length === 1 ? "SVG copied" : `${pickedMeta.length} SVGs copied`);
+  const quickCopy = (n: string) =>
+    take([n], "copy", async () => {
+      const x = input(n);
+      if (!x) return;
+      const ok = await copyText(snippet("SVG", x));
+      if (ok) toast.success(`${n} copied as SVG`);
     });
 
-  // The import line is just names, not artwork, so it never counts against the limit.
-  const copyImport = async () => {
-    const names = pickedMeta.map((m) => m.component.replace(/Icon$/, "") + SUFFIX[tone]);
-    await navigator.clipboard.writeText(`import { ${names.join(", ")} } from "@windesign-ds/react";`);
-    toast.success("Import copied");
+  const choose = (n: string) => {
+    if (selecting) setPicked((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
+    setName(n);
+    if (!desktop && !selecting) setInspectorOpen(true);
   };
 
-  const over = !user && pickedMeta.length > left;
+  // Tiles keep their markup until what they show changes, so a click redraws two tiles, not 1,320.
+  const tileHtml = useMemo(() => {
+    const out = new Map<string, string>();
+    if (!ready) return out;
+    for (const n of shown) {
+      const v = icons[n]![corner]![tone];
+      out.set(n, show(n, v, size, stroke));
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, shown, corner, tone, size, stroke, data.version]);
 
-  const filters = (
-    <>
-      <Select aria-label="Category" selectedKey={category} onSelectionChange={(k) => setCategory(String(k))} className="w-full sm:w-48">
-        <SelectItem id="all">All categories</SelectItem>
-        {CATEGORIES.map((c) => (
-          <SelectItem key={c} id={c}>
-            {c}
-          </SelectItem>
-        ))}
-      </Select>
-      <SegmentedControl
-        aria-label="Style"
-        selectedKeys={[tone]}
-        onSelectionChange={(k) => {
-          const v = [...k][0];
-          if (v) setTone(v as IconTone);
-        }}
-        className="max-sm:w-full"
-      >
-        {TONES.map((t) => (
-          <SegmentedControlItem key={t.id} id={t.id} className="max-sm:flex-1">
-            {t.label}
-          </SegmentedControlItem>
-        ))}
-      </SegmentedControl>
-      <Select aria-label="Download size" selectedKey={String(size)} onSelectionChange={(k) => setSize(Number(k))} className="w-28">
-        {SIZES.map((s) => (
-          <SelectItem key={s} id={String(s)}>
-            {`${s} px`}
-          </SelectItem>
-        ))}
-      </Select>
-    </>
+  const gridTitle = (category === ANIMATED ? "Animated" : category || "All icons") + (q ? ` matching "${query.trim()}"` : "");
+  const total = names.length;
+
+  const navSections = useMemo(() => {
+    const catIcon = (c: string) => iconNamed("stroke", CAT_ICON[c] ?? "circle");
+    const items: SideNavItem[] = [
+      { id: "", label: "All icons", href: "#/icons", icon: iconNamed("stroke", "grid"), badge: found.length.toLocaleString("en") },
+      { id: ANIMATED, label: "Animated", href: `#/icons/${ANIMATED}`, icon: iconNamed("stroke", "sparkles", "sparkle"), badge: animatedSet ? found.filter((n) => animatedSet.has(n)).length : "…" },
+      ...categories.map((c) => ({ id: catSlug(c), label: c, href: `#/icons/${catSlug(c)}`, icon: catIcon(c), badge: counts[c] ?? 0 })),
+    ];
+    return [{ title: "Categories", items }];
+  }, [categories, counts, found, animatedSet]);
+
+  const guideSections = useMemo(
+    () => [{ title: "Guidelines", items: GUIDE_SECTIONS.map((s) => ({ id: s.id, label: s.label, href: `#/icons/guidelines/${s.id}`, icon: iconNamed("stroke", s.icon, "circle") })) }],
+    [],
   );
 
-  return (
-    <Page className="gap-8 py-8 sm:py-10">
-      <PageHeader
-        crumbs={[{ label: "Icons" }]}
-        title={
-          <span className="flex flex-wrap items-center gap-3">
-            Icons
-            <Chip variant="subtle" color="rose">
-              {ICONS.length.toLocaleString()} icons · 4 styles
-            </Chip>
-          </span>
-        }
-        lead="The Windesign icon set, drawn on one 24 grid with squircle corners. Click icons to collect them in the tray, then download SVGs or copy them. Every icon is also a React component in @windesign-ds/react."
+  const viewSwitch = (
+    <SegmentedControl
+      aria-label="View"
+      selectedKeys={[view]}
+      onSelectionChange={(k) => {
+        const v = [...k][0];
+        if (v) window.location.hash = v === "guide" ? "#/icons/guidelines" : "#/icons";
+      }}
+      className="grid w-full grid-cols-2"
+    >
+      <SegmentedControlItem id="library">Library</SegmentedControlItem>
+      <SegmentedControlItem id="guide">Guidelines</SegmentedControlItem>
+    </SegmentedControl>
+  );
+
+  const allowance = <Allowance signedIn={Boolean(user)} left={left} onSignIn={signIn} configured={configured} />;
+
+  const inspector =
+    ready && record && variant ? (
+      <Inspector
+        name={name}
+        record={record}
+        icons={icons}
+        corner={corner}
+        tone={tone}
+        stroke={stroke}
+        size={size}
+        color={color}
+        swatch={swatch}
+        custom={custom}
+        fw={fw}
+        picked={many ? picked : null}
+        code={codeFor(targets)}
+        moving={Boolean(animatedSet?.has(name))}
+        allowance={allowance}
+        onCorner={setCorner}
+        onTone={setTone}
+        onStroke={setStroke}
+        onSize={setSize}
+        onSwatch={setSwatch}
+        onCustom={(c) => {
+          setCustom(c);
+          setSwatch("custom");
+        }}
+        onFw={setFw}
+        onCopy={copy}
+        onDownload={download}
       />
+    ) : (
+      <InspectorSkeleton />
+    );
 
-      {/* On a phone the filters scroll away, so only the search and the tray stay pinned. */}
-      <div className="flex flex-wrap items-center gap-2 sm:hidden">{filters}</div>
-
-      {/* The toolbar and the tray stay under the header while the grid scrolls. */}
-      <div className="sticky top-14 z-30 -mx-5 flex flex-col gap-3 border-b border-line bg-canvas/92 px-5 py-3 [backdrop-filter:var(--ds-effect-glass-panel)] sm:-mx-8 sm:px-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <SearchField
-            aria-label="Search icons"
-            placeholder={`Search ${ICONS.length.toLocaleString()} icons…`}
-            value={query}
-            onChange={setQuery}
-            className="min-w-0 flex-1 basis-56"
-          />
-          <div className="contents max-sm:hidden">{filters}</div>
+  return (
+    <div className="flex min-h-0 w-full flex-1 lg:h-[calc(100dvh-3.5rem-1px)] lg:flex-none">
+      {/* Left: the set, the view and the categories. */}
+      <aside aria-label="Icon categories" className="hidden w-64 shrink-0 flex-col border-e border-line lg:flex">
+        <div className="flex flex-col gap-4 px-4 pt-5 pb-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-tile bg-tag-rose text-tag-rose-fg">
+              <BrandMark />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-body-md-strong text-fg">Windesign Icons</span>
+              <span className="truncate text-caption text-fg-tertiary tabular-nums">
+                {total ? `${total.toLocaleString("en")} icons, ${(total * 16).toLocaleString("en")} variants` : "Loading…"}
+              </span>
+            </span>
+          </div>
+          {viewSwitch}
         </div>
-
-        <div
-          ref={tray}
-          aria-label="Picked icons"
-          role="region"
-          className={cx(
-            "flex min-h-14 flex-wrap items-center gap-3 rounded-panel border px-3 py-2 transition-[background-color,border-color] duration-(--ds-motion-duration-base) motion-reduce:transition-none",
-            picked.length ? "border-tag-rose-fg/30 bg-tag-rose/45" : "border-dashed border-line bg-transparent",
-          )}
-        >
-          {picked.length === 0 ? (
-            <p className="text-body-sm text-fg-secondary">Click any icon to pick it. Picked icons gather here.</p>
+        <div data-docs-scroll className="scrollbar-thin min-h-0 flex-1 overflow-y-auto ps-3.5 pe-3 pb-4">
+          {view === "guide" ? (
+            <SideNavigation aria-label="Guideline sections" sections={guideSections} currentId={slug || GUIDE_SECTIONS[0]!.id} />
+          ) : names.length ? (
+            <SideNavigation aria-label="Icon categories" sections={navSections} currentId={category === ANIMATED ? ANIMATED : category ? catSlug(category) : ""} />
           ) : (
-            <>
-              <ul className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-                {pickedMeta.map((m) => {
-                  const Icon = iconComponent(m, tone);
-                  return (
-                    <li key={m.name} data-tray={m.name} className="group/tray relative">
-                      <span title={m.name} className="flex size-9 items-center justify-center rounded-item bg-surface text-fg shadow-raised">
-                        {Icon && <Icon size={20} />}
-                      </span>
-                      <CloseButton
-                        size="2xs"
-                        aria-label={`Remove ${m.name}`}
-                        onClick={() => setPicked((p) => p.filter((n) => n !== m.name))}
-                        className="absolute -end-1.5 -top-1.5 rounded-full bg-surface opacity-0 shadow-raised transition-opacity duration-(--ds-motion-duration-fast) group-hover/tray:opacity-100 group-focus-within/tray:opacity-100 motion-reduce:transition-none max-sm:opacity-100"
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-body-sm-strong tabular-nums text-fg">{picked.length} picked</span>
-                <Button size="sm" variant="tertiary" onPress={() => setPicked([])}>
-                  Clear
-                </Button>
-                <Button size="sm" variant="secondary" leadingIcon={RiCodeSSlashLine} onPress={copyImport}>
-                  Copy import
-                </Button>
-                <Button size="sm" variant="secondary" leadingIcon={RiClipboardLine} onPress={copySvg}>
-                  Copy SVG
-                </Button>
-                <Button size="sm" leadingIcon={RiDownload2Line} onPress={download}>
-                  {picked.length === 1 ? "Download SVG" : `Download ${picked.length} (.zip)`}
+            <div className="flex flex-col gap-2 px-2 pt-2">
+              {Array.from({ length: 12 }, (_, i) => (
+                <Skeleton key={i} className="h-8 w-full" />
+              ))}
+            </div>
+          )}
+        </div>
+        {view === "library" && <div className="border-t border-line px-4 py-3">{allowance}</div>}
+      </aside>
+
+      {/* Middle: search and the grid, or the guidelines. */}
+      <div data-icons-scroll className="scrollbar-thin flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
+        {view === "guide" ? (
+          <div className="flex flex-col gap-4 px-4 py-5 sm:px-6">
+            <div className="lg:hidden">{viewSwitch}</div>
+            {ready ? <IconGuide icons={icons} section={slug} /> : <InspectorSkeleton />}
+          </div>
+        ) : (
+          <>
+            <div className="sticky top-14 z-20 flex flex-col gap-2 border-b border-line bg-canvas/85 px-4 py-3 backdrop-blur-md sm:px-6 lg:top-0">
+              <SearchField
+                aria-label="Search icons"
+                placeholder={`Search ${total ? total.toLocaleString("en") : "1,320"} icons by name or tag`}
+                value={query}
+                onChange={setQuery}
+              />
+              <div className="flex gap-2 lg:hidden">
+                <Select
+                  aria-label="Category"
+                  selectedKey={category === ANIMATED ? ANIMATED : category ? catSlug(category) : "all"}
+                  onSelectionChange={(k) => {
+                    const v = String(k);
+                    window.location.hash = v === "all" ? "#/icons" : `#/icons/${v}`;
+                  }}
+                  className="min-w-0 flex-1"
+                >
+                  <SelectItem id="all">All icons</SelectItem>
+                  <SelectItem id={ANIMATED}>Animated</SelectItem>
+                  {categories.map((c) => (
+                    <SelectItem key={c} id={catSlug(c)}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </Select>
+                <Button variant="secondary" onPress={() => (window.location.hash = "#/icons/guidelines")}>
+                  Guidelines
                 </Button>
               </div>
-            </>
-          )}
-        </div>
-        <Allowance
-          picked={pickedMeta.length}
-          signedIn={Boolean(user)}
-          left={left}
-          over={over}
-          onSignIn={() => (configured ? signIn() : toast.show("Sign-in isn\u2019t set up on this copy of the site yet."))}
-        />
+              <div className="lg:hidden">{allowance}</div>
+            </div>
+
+            <div className="flex flex-col gap-4 px-4 py-4 sm:px-6">
+              <Card variant="framed">
+                <CardHeader
+                  title={
+                    <span className="block truncate" title={gridTitle}>
+                      {gridTitle}
+                    </span>
+                  }
+                  action={
+                    <span className="flex items-center gap-2">
+                      <Chip variant="compact" color="neutral" className="tabular-nums">
+                        {selecting ? `${picked.length} selected` : shown.length.toLocaleString("en")}
+                      </Chip>
+                      {many && (
+                        <Button size="xs" variant="tertiary" onPress={() => setPicked([])}>
+                          Clear
+                        </Button>
+                      )}
+                      <Button
+                        size="xs"
+                        variant={selecting ? "primary" : "secondary"}
+                        onPress={() => {
+                          setSelecting((s) => !s);
+                          setPicked([]);
+                        }}
+                      >
+                        {selecting ? "Done" : "Select"}
+                      </Button>
+                    </span>
+                  }
+                />
+                <CardPanel className="p-2">
+                  {data.failed && !ready ? (
+                    <EmptyState
+                      size="sm"
+                      title="The icon data didn't load"
+                      description="Check your connection and try again."
+                      actions={
+                        <Button size="sm" variant="secondary" onPress={data.retry}>
+                          Try again
+                        </Button>
+                      }
+                    />
+                  ) : !ready ? (
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] gap-1">
+                      {Array.from({ length: 48 }, (_, i) => (
+                        <Skeleton key={i} className="h-24 w-full" />
+                      ))}
+                    </div>
+                  ) : shown.length === 0 ? (
+                    <EmptyState
+                      size="sm"
+                      title={category === ANIMATED && !animatedSet ? "Finding the animated icons" : "No icon matches"}
+                      description={category === ANIMATED && !animatedSet ? "One moment." : "Try another word, or another category."}
+                    />
+                  ) : (
+                    <ul key={`${category}|${q}`} className="grid animate-reveal grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] gap-1">
+                      {shown.map((n) => (
+                        <IconTile
+                          key={n}
+                          name={n}
+                          html={tileHtml.get(n) ?? ""}
+                          color={color}
+                          active={!selecting && n === name}
+                          picked={selecting ? picked.includes(n) : null}
+                          onChoose={choose}
+                          onCopy={quickCopy}
+                        />
+                      ))}
+                    </ul>
+                  )}
+                </CardPanel>
+              </Card>
+            </div>
+          </>
+        )}
       </div>
 
-      {shown.length === 0 ? (
-        <EmptyState
-          icon={RiSearchLine}
-          variant="ruled"
-          title="No icon matches"
-          description={`Nothing is named or tagged “${query.trim()}”. Try a shorter word, like “file” or “arrow”.`}
-          actions={
-            <Button
-              variant="secondary"
-              size="sm"
-              onPress={() => {
-                setQuery("");
-                setCategory("all");
-              }}
-            >
-              Show all icons
-            </Button>
-          }
-        />
-      ) : (
-        <div className="flex flex-col gap-10">
-          {groups.map((g) => (
-            <section
-              key={g.title ?? "results"}
-              aria-label={g.title ?? `${g.items.length} results`}
-              className="flex flex-col gap-3 [contain-intrinsic-size:auto_640px] [content-visibility:auto]"
-            >
-              <h2 className="flex items-center gap-2 text-body-md-strong text-fg">
-                {g.title ?? `${g.items.length} ${g.items.length === 1 ? "icon" : "icons"}`}
-                {g.title && <span className="text-body-sm text-fg-tertiary tabular-nums">{g.items.length}</span>}
-              </h2>
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
-                {g.items.map((m) => (
-                  <IconCell key={m.name} meta={m} tone={tone} picked={picked.includes(m.name)} onToggle={toggle} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      {/* Right: the chosen icon. On phones it opens as a sheet. */}
+      {view === "library" && desktop && (
+        <aside aria-label="Selected icon" className="scrollbar-thin w-80 shrink-0 overflow-y-auto border-s border-line p-4 xl:w-[23rem]">
+          {inspector}
+        </aside>
+      )}
+      {view === "library" && !desktop && (
+        <Drawer isOpen={inspectorOpen || many} onOpenChange={(o) => { setInspectorOpen(o); if (!o && many) setSelecting(false); }} placement="bottom" size="lg">
+          <div className="scrollbar-thin flex max-h-full flex-col overflow-y-auto p-4">{inspector}</div>
+        </Drawer>
       )}
 
       <AlertDialog
-        isOpen={askSignIn}
-        onOpenChange={setAskSignIn}
+        isOpen={ask !== null}
+        onOpenChange={(o) => !o && setAsk(null)}
         title="Sign in to take more icons"
         primaryActionLabel={configured ? "Sign in with Google" : "OK"}
         onPrimaryAction={() => (configured ? signIn() : undefined)}
       >
-        {`Without an account you can take ${FREE_ICONS} icons, and ${left === 0 ? "you've used them" : `you have ${left} left, fewer than the ${pickedMeta.length} picked`}. Sign in and there's no limit; your downloads show in My account.`}
+        {`Without an account you can take ${FREE_ICONS} different icons, and ${left === 0 ? "you've taken them" : `you have ${left} left, fewer than the ${ask?.need ?? 0} new ones here`}. Icons you've already taken stay free in any style or format. Sign in and there's no limit; your downloads show in My account.`}
         {!configured && " Sign-in isn't set up on this copy of the site yet."}
       </AlertDialog>
-    </Page>
+    </div>
   );
 }
 
-function IconCell({ meta, tone, picked, onToggle }: { meta: IconMeta; tone: IconTone; picked: boolean; onToggle: (name: string, el: Element | null) => void }) {
-  const Icon = iconComponent(meta, tone);
-  const ref = useRef<HTMLSpanElement>(null);
+function BrandMark() {
+  const Mark = iconNamed("solid", "sparkle");
+  return <Mark size={18} />;
+}
+
+const IconTile = memo(function IconTile({
+  name,
+  html,
+  color,
+  active,
+  picked,
+  onChoose,
+  onCopy,
+}: {
+  name: string;
+  html: string;
+  color: string;
+  active: boolean;
+  /** null outside Select mode. */
+  picked: boolean | null;
+  onChoose: (name: string) => void;
+  onCopy: (name: string) => void;
+}) {
+  const CopyIcon = iconNamed("stroke", "copy");
+  const on = active || picked === true;
   return (
-    <li>
-      <ToggleButton
-        isSelected={picked}
-        onChange={() => onToggle(meta.name, ref.current)}
-        aria-label={meta.name}
+    <li className="wd-icon-cell group/tile relative min-w-0 [contain-intrinsic-size:auto_6rem] [content-visibility:auto]">
+      <button
+        type="button"
+        onClick={() => onChoose(name)}
+        aria-pressed={picked ?? active}
+        title={name.length > 13 ? name : undefined}
         className={cx(
-          "group/cell flex w-full cursor-pointer flex-col items-center gap-2 rounded-item border px-2 pt-4 pb-2.5 text-fg outline-none",
-          "transition-[background-color,border-color,color] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
-          picked ? "border-tag-rose-fg/40 bg-tag-rose text-tag-rose-fg" : "border-transparent hover:bg-[color-mix(in_oklch,currentColor_5%,transparent)]",
+          "flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-item px-1.5 pt-1 text-fg outline-none",
+          "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+          on ? "bg-accent-600/10 ring-1 ring-accent-600/35 ring-inset" : "hover:bg-[color-mix(in_oklch,currentColor_5%,transparent)]",
           focusRingNative,
         )}
       >
+        <span aria-hidden className="flex size-12 items-center justify-center [&>svg]:max-h-12 [&>svg]:max-w-12" style={{ color }} dangerouslySetInnerHTML={{ __html: html }} />
+        <span className={cx("w-full truncate text-center text-caption", on ? "text-fg" : "text-fg-tertiary")}>{name}</span>
+      </button>
+      {picked !== null && (
         <span
-          ref={ref}
-          className="flex size-8 items-center justify-center transition-transform duration-(--ds-motion-duration-base) ease-out group-hover/cell:scale-110 motion-reduce:transition-none"
+          aria-hidden
+          className={cx(
+            "pointer-events-none absolute start-2 top-2 flex size-4 items-center justify-center rounded-[5px] border transition-[background-color,border-color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+            picked ? "border-accent-600 bg-accent-600 text-on-action" : "border-line-field bg-surface",
+          )}
         >
-          {Icon && <Icon size={24} />}
+          {picked && (
+            <svg viewBox="0 0 16 16" className="size-3">
+              <path fill="currentColor" d="M2.65 9.25Q2.65 7.55 4.35 7.55L6.5 9.7L12.5 3.74Q13.45 3.24 13.1 4.26L7.34 12.11Q6.5 13.1 5.65 12.25Z" />
+            </svg>
+          )}
         </span>
-        <span className={cx("w-full truncate text-center text-caption", picked ? "text-tag-rose-fg" : "text-fg-tertiary")} title={meta.name}>
-          {meta.name}
-        </span>
-      </ToggleButton>
+      )}
+      {picked === null && (
+        <IconButton
+          variant="ghost"
+          size="sm"
+          icon={CopyIcon}
+          aria-label={`Copy ${name} as SVG`}
+          onClick={() => onCopy(name)}
+          className="absolute end-1 top-1 opacity-0 transition-opacity duration-(--ds-motion-duration-base) ease-in-out group-hover/tile:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none max-lg:hidden"
+        />
+      )}
     </li>
+  );
+});
+
+function Field({ label, value, children }: { label: string; value?: string; children: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary">
+        {label}
+        {value && <em className="truncate not-italic font-normal text-fg-tertiary">{value}</em>}
+      </span>
+      {children}
+    </div>
   );
 }
 
-function Allowance({ signedIn, left, over, picked, onSignIn }: { signedIn: boolean; left: number; over: boolean; picked: number; onSignIn: () => void }) {
+function Inspector({
+  name,
+  record,
+  icons,
+  corner,
+  tone,
+  stroke,
+  size,
+  color,
+  swatch,
+  custom,
+  fw,
+  picked,
+  code,
+  moving,
+  allowance,
+  onCorner,
+  onTone,
+  onStroke,
+  onSize,
+  onSwatch,
+  onCustom,
+  onFw,
+  onCopy,
+  onDownload,
+}: {
+  name: string;
+  record: IconRecord;
+  icons: Record<string, IconRecord>;
+  corner: Corner;
+  tone: IconTone;
+  stroke: number;
+  size: number;
+  color: string;
+  swatch: Swatch;
+  custom: string;
+  fw: Framework;
+  picked: string[] | null;
+  code: string;
+  moving: boolean;
+  allowance: ReactNode;
+  onCorner: (c: Corner) => void;
+  onTone: (t: IconTone) => void;
+  onStroke: (s: number) => void;
+  onSize: (s: number) => void;
+  onSwatch: (s: Swatch) => void;
+  onCustom: (c: string) => void;
+  onFw: (f: Framework) => void;
+  onCopy: () => void;
+  onDownload: () => void;
+}) {
+  const preview = useRef<HTMLDivElement>(null);
+  const variant = record[corner]![tone];
+  const sourceText = sourceOf(name);
+  const many = picked && picked.length > 0;
+
+  // An animated icon plays once when it's chosen; hovering the preview plays it again.
+  useEffect(() => {
+    const el = preview.current;
+    if (!el || !moving || many || reduceMotion()) return;
+    el.classList.remove("play");
+    void el.offsetWidth;
+    el.classList.add("play");
+    const id = window.setTimeout(() => el.classList.remove("play"), 1000);
+    return () => window.clearTimeout(id);
+  }, [name, tone, corner, moving, many]);
+
+  const notes = [
+    moving && !many
+      ? tone === "stroke"
+        ? fw === "SVG" || fw === "React"
+          ? "This icon is animated: hover the preview to play it. The code carries the motion and plays on hover."
+          : "This icon is animated: hover the preview to play it. The motion is in the SVG and React formats; this format gives the still icon."
+        : "The animation is on the Stroke variant for now."
+      : "",
+    tone === "solid" && stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting doesn't change them." : "",
+    NOTES[fw] ?? "",
+  ].filter(Boolean);
+  const DownloadIcon = iconNamed("stroke", "download");
+  const CopyIcon = iconNamed("stroke", "copy");
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card variant="framed">
+        <CardHeader
+          title={
+            <span className="block truncate" title={many ? picked.join(", ") : name}>
+              {many ? `${picked.length} icons selected` : name}
+            </span>
+          }
+          action={
+            <Chip variant="compact" color={many ? "blue" : "rose"}>
+              {many ? "Selection" : record.category}
+            </Chip>
+          }
+        />
+        <CardPanel className="flex flex-col gap-4 p-4">
+          <div
+            ref={preview}
+            key={many ? "many" : name}
+            className={cx("wd-icon-preview flex h-40 animate-reveal items-center justify-center rounded-tile bg-sunken", many && "flex-wrap content-center gap-2 px-4")}
+            style={{ color }}
+          >
+            {many ? (
+              <>
+                {picked.slice(0, 11).map((n) => {
+                  const v = icons[n]?.[corner]?.[tone];
+                  return v ? <span key={n} aria-hidden className="flex size-9 items-center justify-center" dangerouslySetInnerHTML={{ __html: svgString(v, 28, stroke) }} /> : null;
+                })}
+                {picked.length > 11 && <b className="text-body-sm-strong text-fg-secondary">+{picked.length - 11}</b>}
+              </>
+            ) : (
+              <span aria-hidden className="flex size-24 items-center justify-center" dangerouslySetInnerHTML={{ __html: show(name, variant, 96, stroke) }} />
+            )}
+          </div>
+
+          <Field label="Variant" value={TONES.find((t) => t.id === tone)?.label}>
+            <SegmentedControl aria-label="Variant" selectedKeys={[tone]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onTone(v as IconTone); }} className="grid w-full grid-cols-4">
+              {TONES.map((t) => {
+                const v = record[corner]![t.id];
+                return (
+                  <SegmentedControlItem key={t.id} id={t.id} aria-label={t.label} className="wd-icon-tone h-11 text-fg">
+                    <span aria-hidden className="flex size-6 items-center justify-center" dangerouslySetInnerHTML={{ __html: show(name, v, 24, stroke) }} />
+                  </SegmentedControlItem>
+                );
+              })}
+            </SegmentedControl>
+          </Field>
+
+          <Field label="Corners">
+            <SegmentedControl aria-label="Corners" selectedKeys={[corner]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onCorner(v as Corner); }} className="grid w-full grid-cols-4">
+              {CORNERS.map((c) => (
+                <SegmentedControlItem key={c.id} id={c.id} className="min-w-0 px-1 text-caption-strong">
+                  {c.label}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </Field>
+
+          <Field label="Colour">
+            <div className="flex items-center gap-2" role="radiogroup" aria-label="Colour">
+              {(
+                [
+                  ["ink", "Ink", "var(--ds-color-text-primary)"],
+                  ["accent", "Cobalt", "var(--ds-color-accent-600)"],
+                ] as const
+              ).map(([id, label, css]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={swatch === id}
+                  aria-label={label}
+                  title={label}
+                  onClick={() => onSwatch(id)}
+                  className={cx(
+                    "size-7 cursor-pointer rounded-full ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+                    swatch === id ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
+                    focusRingNative,
+                  )}
+                  style={{ background: css }}
+                />
+              ))}
+              <label
+                title="Custom colour"
+                className={cx(
+                  "relative size-7 cursor-pointer overflow-hidden rounded-full ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out focus-within:ring-2 focus-within:ring-focus motion-reduce:transition-none",
+                  swatch === "custom" ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
+                )}
+                style={{ background: swatch === "custom" ? custom : "conic-gradient(from 90deg, #e5484d, #f5a524, #30a46c, #2f6fed, #8e4ec6, #e5484d)" }}
+              >
+                <input
+                  type="color"
+                  aria-label="Custom colour"
+                  value={custom}
+                  onChange={(e) => onCustom(e.target.value)}
+                  onClick={() => onSwatch("custom")}
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                />
+              </label>
+            </div>
+          </Field>
+
+          <Field label="Format" value={fw}>
+            <SegmentedControl aria-label="Format" selectedKeys={[fw]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onFw(v as Framework); }} className="grid w-full grid-cols-3">
+              {FRAMEWORKS.map((f) => (
+                <SegmentedControlItem key={f} id={f} className="min-w-0 justify-start gap-1.5 px-2 text-caption-strong">
+                  <span aria-hidden className="flex h-5 min-w-6 shrink-0 items-center justify-center rounded-[6px] bg-muted px-1 font-mono text-micro-emphasis text-fg-secondary">
+                    {MONO[f]}
+                  </span>
+                  <span className="truncate">{f === "React Native" ? "Native" : f}</span>
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </Field>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Size">
+              <Select aria-label="Size" selectedKey={String(size)} onSelectionChange={(k) => onSize(Number(k))}>
+                {SIZES.map((s) => (
+                  <SelectItem key={s} id={String(s)}>{`${s}px`}</SelectItem>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Stroke">
+              <Select aria-label="Stroke" selectedKey={String(stroke)} onSelectionChange={(k) => onStroke(Number(k))}>
+                {STROKES.map((s) => (
+                  <SelectItem key={s} id={String(s)}>{`${s}px`}</SelectItem>
+                ))}
+              </Select>
+            </Field>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <Button leadingIcon={CopyIcon} onPress={onCopy} className="gap-1.5">
+              {fw === "SVG" ? "Copy SVG" : "Copy code"}
+            </Button>
+            <Button variant="secondary" leadingIcon={DownloadIcon} onPress={onDownload} className="gap-1.5" aria-label={many && picked.length > 1 ? `Download ${picked.length} ${fw} files as a ZIP` : `Download ${name} as ${fw}`}>
+              {many && picked.length > 1 ? "Download ZIP" : "Download"}
+            </Button>
+          </div>
+          {allowance}
+          {notes.length > 0 && <p className="text-caption text-pretty text-fg-tertiary">{notes.join(" ")}</p>}
+        </CardPanel>
+      </Card>
+
+      <CodeBlock code={code} title={many ? `${picked.length} icons, ${fw}` : `${name}, ${fw}`} isCopyable={false} className="[&_pre]:max-h-72" />
+      {!many && <CodeBlock code={(sourceText ?? "Loading…").trim()} title={`How ${name} is drawn`} className="[&_pre]:max-h-72" />}
+    </div>
+  );
+}
+
+function InspectorSkeleton() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Skeleton className="h-8 w-40" />
+      <Skeleton className="h-40 w-full" />
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-9 w-full" />
+      <Skeleton className="h-28 w-full" />
+      <Skeleton className="h-10 w-full" />
+    </div>
+  );
+}
+
+function Allowance({ signedIn, left, onSignIn, configured }: { signedIn: boolean; left: number; onSignIn: () => void; configured: boolean }) {
   if (signedIn)
     return (
-      <p className="flex items-center gap-2 text-caption text-fg-secondary">
-        <RiUserLine aria-hidden className="size-3.5" />
+      <p className="text-caption text-fg-secondary">
         Signed in: no download limit. Your downloads show in{" "}
         <a href="#/account" className="text-fg underline underline-offset-2">
           My account
@@ -387,18 +805,18 @@ function Allowance({ signedIn, left, over, picked, onSignIn }: { signedIn: boole
     );
   const used = FREE_ICONS - left;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-      <ProgressBar aria-label="Free icons used" value={(used / FREE_ICONS) * 100} className="w-32" />
-      <p className={cx("text-caption tabular-nums", over || left === 0 ? "text-status-warning-text" : "text-fg-secondary")}>
-        {left === 0
-          ? `You've taken your ${FREE_ICONS} free icons.`
-          : over
-            ? `${picked} picked, ${left} free left: remove ${picked - left} or sign in.`
-            : `${left} of ${FREE_ICONS} free icons left.`}{" "}
-        <Button size="xs" variant="tertiary" onPress={onSignIn} className="-my-1">
-          Sign in for unlimited
-        </Button>
-      </p>
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <span className={cx("text-caption tabular-nums", left === 0 ? "text-status-warning-text" : "text-fg-secondary")}>
+          {left === 0 ? `You've taken your ${FREE_ICONS} free icons` : `${left} of ${FREE_ICONS} free icons left`}
+        </span>
+        {configured && (
+          <Button size="xs" variant="tertiary" onPress={onSignIn} className="-me-2 shrink-0">
+            Sign in
+          </Button>
+        )}
+      </div>
+      <ProgressBar aria-label="Free icons used" value={(used / FREE_ICONS) * 100} />
     </div>
   );
 }
