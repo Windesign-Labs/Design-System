@@ -225,7 +225,7 @@ export function ColorWell({
           aria-label={label}
           className={cx(
             "inline-flex shrink-0 cursor-pointer rounded-control-sm p-0.5 outline-1 -outline-offset-1 outline-transparent",
-            "transition-[outline-color] duration-(--ds-motion-duration-base) data-[hovered]:outline-line-control-hover",
+            "transition-[outline-color] duration-(--ds-motion-duration-base) data-[hovered]:outline-line-field",
             focusRing,
             className,
           )}

@@ -98,7 +98,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
         aria-current={current ? "page" : undefined}
         onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, current ? "text-body-md-strong text-fg" : "text-fg-secondary hover:bg-surface-hover/55 hover:text-fg")}
+        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : "text-fg-secondary hover:text-fg")}
       >
         {body}
       </a>

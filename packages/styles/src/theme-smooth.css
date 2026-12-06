@@ -282,3 +282,11 @@
     transition: none;
   }
 }
+
+/* Side navigation links: the hover wash is 5% of the text colour over
+   transparent, so it shows on the canvas in both themes. A translucent
+   surface token matched the light canvas and vanished. The current link
+   keeps the sliding highlight instead. */
+.bui-side-nav-link:not([aria-current="page"]):hover {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
+}
