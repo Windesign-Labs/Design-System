@@ -1,6 +1,6 @@
-# Icon forge
+# Smart Icons generator (icon forge)
 
-Draw an icon once, get it in every Windesign style.
+Draw an icon once, get it in every Smart Icons style.
 
 ```
 npm install        # once, inside tools/icon-forge
