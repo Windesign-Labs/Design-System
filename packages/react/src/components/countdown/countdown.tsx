@@ -5,6 +5,7 @@ import { PauseIcon } from "../../icons/generated/pause";
 import { PlayIcon } from "../../icons/generated/play";
 import { RefreshIcon } from "../../icons/generated/refresh";
 import { Button } from "../button/button";
+import { StableLabel } from "../button/stable-label";
 import { cx } from "../../utils/cx";
 
 /**
@@ -137,7 +138,8 @@ export function Stopwatch({ label = "Stopwatch", className }: StopwatchProps) {
       </span>
       <div className="flex gap-2">
         <Button variant={running ? "secondary" : "primary"} leadingIcon={running ? PauseIcon : PlayIcon} onPress={toggle}>
-          {running ? "Pause" : elapsed ? "Resume" : "Start"}
+          {/* Holds the width of "Resume", so Reset beside it never shifts. */}
+          <StableLabel text={running ? "Pause" : elapsed ? "Resume" : "Start"} options={["Start", "Pause", "Resume"]} />
         </Button>
         <Button
           variant="tertiary"

@@ -247,7 +247,7 @@ export function FillEditor({
         <LibraryList libraries={libraries} current={activeColor} onPick={setColor} />
       ) : (
         <>
-          <SegmentedControl aria-label="Fill type" selectedKeys={[typeOf(value)]} onSelectionChange={(keys: Set<Key>) => keys.size && switchTo([...keys][0] as TypeKey)} className="grid w-full grid-cols-5">
+          <SegmentedControl aria-label="Fill type" selectedKeys={[typeOf(value)]} onSelectionChange={(keys: Set<Key>) => keys.size && switchTo([...keys][0] as TypeKey)} fill>
             {(Object.keys(TYPE_LABEL) as TypeKey[]).map((type) => (
               <SegmentedControlItem key={type} id={type} icon={TYPE_ICONS[type]} tooltip={TYPE_LABEL[type]} />
             ))}
@@ -619,7 +619,7 @@ function ImageControls({ value, onChange }: { value: ImageFill; onChange: (value
           aria-label="Image fit"
           selectedKeys={[value.fit]}
           onSelectionChange={(keys: Set<Key>) => keys.size && onChange({ ...value, fit: [...keys][0] as ImageFill["fit"] })}
-          className="grid w-full grid-cols-3"
+          fill
         >
           <SegmentedControlItem id="fill">Fill</SegmentedControlItem>
           <SegmentedControlItem id="fit">Fit</SegmentedControlItem>

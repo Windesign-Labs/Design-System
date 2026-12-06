@@ -56,7 +56,9 @@ export function ScrollArea({ children, orientation = "vertical", "aria-label": a
   const rule = "pointer-events-none absolute z-10 bg-line transition-opacity duration-(--ds-motion-duration-base)";
 
   return (
-    <div className={cx("relative flex min-h-0 min-w-0 flex-col", className)}>
+    // overflow-hidden: the edge rules and the content are clipped by the area's own
+    // rounded edge, so nothing pokes out past its corners or border.
+    <div className={cx("relative flex min-h-0 min-w-0 flex-col overflow-hidden", className)}>
       <div
         ref={ref}
         onScroll={measure}

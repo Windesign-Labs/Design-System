@@ -142,7 +142,7 @@ function Footer({
                   onCommit={(end) => onChange({ start: end.compare(value.start) < 0 ? end : value.start, end })}
                 />
               </div>
-              <span className="rounded-chip bg-muted p-2 font-mono text-body-sm tabular-nums text-fg-secondary">
+              <span className="inline-flex h-control-md items-center rounded-control-md bg-muted px-3 font-mono text-body-sm tabular-nums text-fg-secondary">
                 {`${daysInRange(value)} day${daysInRange(value) === 1 ? "" : "s"} selected`}
               </span>
             </motion.div>

@@ -179,6 +179,22 @@
 .bui-toggle[data-selected][data-disabled] {
   opacity: 0.5;
 }
+/* A single-choice group (ToggleButtonGroup data-slide, also in Toolbar): one
+   shared tile slides between the buttons. The buttons keep no face of their
+   own, or the old face fades out under the moving tile and two tiles show
+   mid-switch; nor do they press-scale, which made the text wobble against
+   the tile. */
+.bui-toggle-group[data-slide] > .bui-toggle {
+  &[data-selected] {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--ds-color-text-primary);
+  }
+  &[data-pressed] {
+    scale: none;
+    transform: none;
+  }
+}
 
 /* Switch: a solid track with a white knob, no tick (Untitled UI's toggle).
    Off is a light grey with a little Cobalt mixed in, so it sits with the

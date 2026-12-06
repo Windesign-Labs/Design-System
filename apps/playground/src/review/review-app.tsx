@@ -213,11 +213,11 @@ export function ReviewApp() {
       <div className="flex min-h-0 flex-1">
         <aside className="sticky top-[57px] hidden h-[calc(100dvh-57px)] w-72 shrink-0 flex-col gap-3 overflow-y-auto border-e border-line bg-surface p-3 lg:flex">
           <SearchField aria-label="Find a component" placeholder="Find a component" value={query} onChange={setQuery} />
-          <SegmentedControl aria-label="Show" selectedKeys={[filter]} onSelectionChange={(k) => setFilter(([...k][0] as Filter) ?? "all")} className="grid w-full grid-cols-4">
-            <SegmentedControlItem id="all" className="px-1">All</SegmentedControlItem>
-            <SegmentedControlItem id="todo" className="px-1">To review</SegmentedControlItem>
-            <SegmentedControlItem id="fixed" className="px-1">Fixed</SegmentedControlItem>
-            <SegmentedControlItem id="issue" className="px-1">Issues</SegmentedControlItem>
+          <SegmentedControl aria-label="Show" selectedKeys={[filter]} onSelectionChange={(k) => setFilter(([...k][0] as Filter) ?? "all")} fill>
+            <SegmentedControlItem id="all">All</SegmentedControlItem>
+            <SegmentedControlItem id="todo">To review</SegmentedControlItem>
+            <SegmentedControlItem id="fixed">Fixed</SegmentedControlItem>
+            <SegmentedControlItem id="issue">Issues</SegmentedControlItem>
           </SegmentedControl>
           {sections.length ? (
             <SideNavigation aria-label="Components" sections={sections} currentId={slug} />
@@ -397,7 +397,7 @@ function FeedbackBox({ entry, fb, state, onDone }: { entry: CatalogEntry; fb?: F
           </>
         ) : (
           <>
-            <SegmentedControl aria-label="Status" selectedKeys={[status]} onSelectionChange={(k) => setStatus(([...k][0] as Status) ?? "todo")} className="grid w-full max-w-md grid-cols-3">
+            <SegmentedControl aria-label="Status" selectedKeys={[status]} onSelectionChange={(k) => setStatus(([...k][0] as Status) ?? "todo")} fill className="max-w-md">
               {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
                 <SegmentedControlItem key={s} id={s}>
                   {STATUS_LABEL[s]}

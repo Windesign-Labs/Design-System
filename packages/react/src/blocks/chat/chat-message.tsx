@@ -1,8 +1,8 @@
 "use client";
 
+import { CopiedTick } from "../../icons/animated-tick";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { CheckIcon } from "../../icons/generated/check";
 import { CopyIcon } from "../../icons/generated/copy";
 import { SidebarIcon } from "../../icons/generated/sidebar";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -85,7 +85,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
       }}
       className={cx("flex size-7 items-center justify-center rounded-lg text-icon-secondary transition-colors hover:bg-surface-hover hover:text-fg", focusRingNative)}
     >
-      {copied ? <CheckIcon aria-hidden className="size-4" /> : <CopyIcon aria-hidden className="size-4" />}
+      {copied ? <CopiedTick className="size-4 text-status-success-fg" /> : <CopyIcon aria-hidden className="size-4" />}
     </button>
   );
 }

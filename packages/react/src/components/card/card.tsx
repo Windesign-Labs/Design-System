@@ -62,7 +62,15 @@ export interface CardHeaderProps {
 
 export function CardHeader({ title, description, kicker, action, className, children }: CardHeaderProps) {
   return (
-    <div className={cx("bui-card-header flex items-start gap-3 px-5 pt-5", className)}>
+    <div
+      className={cx(
+        "bui-card-header flex items-start gap-3 px-5 pt-5",
+        // Directly above a footer's rule, or last in the card, the header keeps
+        // the same 20px below its text as above it, so the text never sits on the rule.
+        "last:pb-5 [&:has(+.bui-card-footer)]:pb-5",
+        className,
+      )}
+    >
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {kicker && <p className="font-mono text-eyebrow uppercase text-fg-secondary">{kicker}</p>}
         {typeof title === "string" ? <CardTitle>{title}</CardTitle> : title}
@@ -104,7 +112,7 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
 
 /** The ruled strip at the bottom: actions, a timestamp, a link. Buttons stay clickable over a stretched title. */
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cx("relative z-10 flex flex-wrap items-center gap-2 border-t border-line px-5 py-3 text-body-sm text-fg-secondary", className)} />;
+  return <div {...props} className={cx("bui-card-footer relative z-10 mt-auto flex flex-wrap items-center gap-2 border-t border-line px-5 py-3 text-body-sm text-fg-secondary", className)} />;
 }
 
 /**

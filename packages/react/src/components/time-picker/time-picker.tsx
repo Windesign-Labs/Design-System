@@ -23,11 +23,10 @@ import { CalendarIcon } from "../../icons/generated/calendar";
 import { CheckIcon } from "../../icons/generated/check";
 import { ClockIcon } from "../../icons/generated/clock";
 import { Button } from "../button/button";
-import { MonthPanel } from "../date-picker/shared";
+import { MonthPanel, popoverClassName } from "../date-picker/shared";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { FIELD_BUTTON, FIELD_SEGMENT, fieldShell, type FieldSize } from "../../recipes/field";
-import { MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
-import { FLOATING_SURFACE, POPOVER_MOTION } from "../../recipes/overlay";
+import { MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldError, FieldLabel } from "../form/form";
 import { TimeField } from "../date-field/date-field";
@@ -118,7 +117,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
                   <ListBoxItem
                     id={id}
                     textValue={format.format(new Date(2000, 0, 1, time.hour, time.minute))}
-                    className={({ isFocused }) => cx(MENU_ITEM, "py-1.5 text-body-md tabular-nums", isFocused && "bg-surface-hover")}
+                    className={({ isFocused }) => cx(MENU_ITEM, "py-1.5 text-body-md tabular-nums", isFocused && MENU_ITEM_ACTIVE)}
                   >
                     {({ isSelected }) => (
                       <>
@@ -171,22 +170,21 @@ export function DateTimePicker<T extends DateValue>({ label, description, errorM
       </Group>
       {description && <FieldDescription>{description}</FieldDescription>}
       <FieldError>{errorMessage}</FieldError>
-      <AriaPopover placement="bottom start" offset={6} className={cx(FLOATING_SURFACE, POPOVER_MOTION)}>
-        <AriaDialog aria-label="Choose a date and time" className={cx("flex flex-col gap-4 rounded-overlay p-4", focusRingNative)}>
+      {/* The same panel as DatePicker: a sunken popover holding the month card, with the time and Done below. */}
+      <AriaPopover placement="bottom start" offset={4} className={popoverClassName}>
+        <AriaDialog aria-label="Choose a date and time" className={cx("outline-none", focusRingNative)}>
           {({ close }) => (
-            <>
+            <div className="flex flex-col p-2 pb-3">
               <AriaCalendar>
-                <MonthPanel offset={0} showPrev showNext bare />
+                <MonthPanel offset={0} showPrev showNext />
               </AriaCalendar>
-              <div className="flex items-end gap-3 border-t border-line pt-4">
+              <div className="flex items-end gap-3 px-2 pt-3">
                 <div className="flex-1">
                   <PickerTime />
                 </div>
-                <Button size="sm" onPress={close}>
-                  Done
-                </Button>
+                <Button onPress={close}>Done</Button>
               </div>
-            </>
+            </div>
           )}
         </AriaDialog>
       </AriaPopover>

@@ -1,5 +1,7 @@
 export { Button, buttonStyles } from "./components/button/button";
 export type { ButtonProps, ButtonSize, ButtonVariant, IconComponent } from "./components/button/button";
+export { StableLabel } from "./components/button/stable-label";
+export { AnimatedTick, CopiedTick } from "./icons/animated-tick";
 
 export { Select, SelectItem } from "./components/select/select";
 export type { SelectItemProps, SelectProps, SelectSize } from "./components/select/select";

@@ -1,6 +1,6 @@
 // The shared date-picker chrome was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
 // The look is our own.
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Button as AriaButton,
@@ -16,7 +16,7 @@ import {
 } from "react-aria-components";
 import type { CalendarCellRenderProps } from "react-aria-components";
 import { CalendarDate, endOfWeek, getLocalTimeZone, isSameDay, startOfWeek } from "@internationalized/date";
-import { ChevronLeft16, ChevronRight16 } from "../../icons/chevrons";
+import { ChevronDownSmall, ChevronLeft16, ChevronRight16 } from "../../icons/chevrons";
 import { easing } from "../../motion/tokens";
 import { focusRing, focusRingInset, focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -116,10 +116,9 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
 }
 
 const monthNavButton = cx(
-  "relative flex size-4 cursor-pointer items-center justify-center rounded-hairline text-fg-secondary",
-  // 16px glyph, 24×24 hit area (WCAG 2.5.8).
-  "before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
-  "transition-colors duration-(--ds-motion-duration-base) hover:bg-sunken-hover",
+  // A 16px arrow on a 32×32 squircle tile: the whole tile is the target, and it washes in on hover.
+  "relative -my-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--shape-icon,25%)] text-fg-secondary",
+  "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5 hover:text-fg active:bg-fg/8",
   focusRing,
 );
 
@@ -148,6 +147,13 @@ export function MonthPanel({
   const title = panelDate
     ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(panelDate.toDate(getLocalTimeZone()))
     : "";
+  // The title opens a scrolling list of years in place of the days.
+  const [pickingYear, setPickingYear] = useState(false);
+  const pickYear = (year: number) => {
+    if (state && panelDate) state.setFocusedDate(panelDate.set({ year }).subtract({ months: offset }));
+    setPickingYear(false);
+  };
+  const arrowHidden = pickingYear ? "pointer-events-none opacity-0" : "opacity-100";
 
   return (
     // w-81.5 = 326px card; w-74 = 296px bare grid.
@@ -156,26 +162,47 @@ export function MonthPanel({
         {!hideHeader && (
           <div className="flex items-center justify-between">
             {showPrev ? (
-              <AriaButton slot="previous" className={monthNavButton}>
+              <AriaButton slot="previous" className={cx(monthNavButton, "transition-[background-color,color,opacity]", arrowHidden)}>
                 <ChevronLeft16 />
               </AriaButton>
             ) : (
-              <span className="size-4" aria-hidden />
+              <span className="size-8" aria-hidden />
             )}
-            <span className="flex-1 text-center text-body-md-strong text-fg">{title}</span>
+            <span className="flex flex-1 justify-center">
+              <button
+                type="button"
+                aria-expanded={pickingYear}
+                aria-label={`${title}, choose a year`}
+                onClick={() => setPickingYear((open) => !open)}
+                className={cx(
+                  "-my-1 inline-flex cursor-pointer items-center gap-1 rounded-control-sm py-1 ps-2 pe-1.5 text-body-md-strong text-fg",
+                  "transition-[background-color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5",
+                  pickingYear && "bg-fg/5",
+                  focusRingNative,
+                )}
+              >
+                {title}
+                <ChevronDownSmall
+                  aria-hidden
+                  className={cx("size-4 text-icon-secondary transition-transform duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none", pickingYear && "rotate-180")}
+                />
+              </button>
+            </span>
             {showNext ? (
-              <AriaButton slot="next" className={monthNavButton}>
+              <AriaButton slot="next" className={cx(monthNavButton, "transition-[background-color,color,opacity]", arrowHidden)}>
                 <ChevronRight16 />
               </AriaButton>
             ) : (
-              <span className="size-4" aria-hidden />
+              <span className="size-8" aria-hidden />
             )}
           </div>
         )}
+        <div className="relative">
         <CalendarGrid
           offset={{ months: offset }}
           weekdayStyle="short"
-          className="-m-3 self-start border-separate border-spacing-3 outline-none"
+          aria-hidden={pickingYear || undefined}
+          className={cx("-m-3 self-start border-separate border-spacing-3 outline-none transition-opacity duration-(--ds-motion-duration-base)", pickingYear && "invisible opacity-0")}
         >
           <CalendarGridHeader>
             {(day) => (
@@ -192,7 +219,67 @@ export function MonthPanel({
             )}
           </CalendarGridBody>
         </CalendarGrid>
+        {pickingYear && panelDate && (
+          <YearList
+            selected={panelDate.year}
+            min={state?.minValue?.year ?? panelDate.year - 100}
+            max={state?.maxValue?.year ?? panelDate.year + 20}
+            onPick={pickYear}
+            onClose={() => setPickingYear(false)}
+          />
+        )}
+        </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The years as a scrolling grid laid over the days, opened from the month
+ * title: the shown year is selected and scrolled to the middle, the current
+ * year is ringed, and picking one keeps the month. Escape goes back to the days.
+ */
+function YearList({ selected, min, max, onPick, onClose }: { selected: number; min: number; max: number; onPick: (year: number) => void; onClose: () => void }) {
+  const list = useRef<HTMLDivElement>(null);
+  const thisYear = new Date().getFullYear();
+  useLayoutEffect(() => {
+    const el = list.current;
+    const current = el?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (!el || !current) return;
+    el.scrollTop = current.offsetTop - el.clientHeight / 2 + current.offsetHeight / 2;
+    current.focus({ preventScroll: true });
+  }, []);
+  const years = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
+  return (
+    <div
+      ref={list}
+      role="group"
+      aria-label="Years"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.stopPropagation();
+          onClose();
+        }
+      }}
+      className="absolute inset-0 grid animate-fade-in [scrollbar-width:thin] [mask-image:linear-gradient(transparent,black_16px,black_calc(100%-16px),transparent)] py-3 auto-rows-min grid-cols-3 gap-1.5 overflow-y-auto overscroll-contain px-0.5"
+    >
+      {years.map((year) => (
+        <button
+          key={year}
+          type="button"
+          aria-pressed={year === selected}
+          onClick={() => onPick(year)}
+          className={cx(
+            "h-9 cursor-pointer rounded-control-sm text-body-md-strong tabular-nums",
+            "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out",
+            year === selected ? "bg-accent-600 text-on-action" : "text-fg hover:bg-fg/5",
+            year === thisYear && year !== selected && "ring ring-inset ring-line-field",
+            focusRingNative,
+          )}
+        >
+          {year}
+        </button>
+      ))}
     </div>
   );
 }

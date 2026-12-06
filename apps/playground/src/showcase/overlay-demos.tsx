@@ -150,6 +150,7 @@ function AlertDialogDemo() {
           variant="danger"
           title="Delete “Atlas”?"
           primaryActionLabel="Delete project"
+          pendingLabel="Deleting…"
           onPrimaryAction={() => new Promise((resolve) => setTimeout(resolve, 900)).then(() => toast.success("Project deleted"))}
         >
           Its 24 boards and their history go with it. This can't be undone.
@@ -157,7 +158,13 @@ function AlertDialogDemo() {
       </DialogTrigger>
       <DialogTrigger>
         <Button variant="secondary">Leave without saving</Button>
-        <AlertDialog title="Save your changes?" primaryActionLabel="Save" secondaryActionLabel="Discard" onPrimaryAction={() => void toast.success("Saved")}>
+        <AlertDialog
+          title="Save your changes?"
+          primaryActionLabel="Save"
+          pendingLabel="Saving…"
+          secondaryActionLabel="Discard"
+          onPrimaryAction={() => new Promise((resolve) => setTimeout(resolve, 900)).then(() => toast.success("Saved"))}
+        >
           You've edited three fields since the last save.
         </AlertDialog>
       </DialogTrigger>
@@ -215,9 +222,7 @@ function PopoverDemo() {
         <div className="flex w-64 flex-col gap-3">
           <Input aria-label="Invite by email" placeholder="name@company.com" leadingIcon={MailIcon} />
           <Switch defaultSelected>Anyone with the link can view</Switch>
-          <Button variant="secondary" leadingIcon={LinkIcon} onPress={() => toast.success("Link copied")}>
-            Copy link
-          </Button>
+          <CopyButton variant="secondary" size="md" icon={LinkIcon} label="Copy link" copiedLabel="Link copied" value="https://example.com/q3-plan" />
         </div>
       </Popover>
     </PopoverTrigger>

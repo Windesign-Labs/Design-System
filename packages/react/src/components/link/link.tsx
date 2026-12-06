@@ -8,8 +8,8 @@ import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
 /**
- * Link: a text link, set in ink with a terracotta underline rather than
- * coloured text, so it reads on every surface in both themes.
+ * Link: a text link in the accent colour with a soft underline that firms
+ * up on hover, so it reads as a link at a glance.
  *
  *   inline      inside running text: always underlined (default)
  *   standalone  on its own line ("View all invoices"): underlined on hover
@@ -23,7 +23,7 @@ import { cx } from "../../utils/cx";
 export type LinkVariant = "inline" | "standalone" | "quiet";
 
 const VARIANT: Record<LinkVariant, string> = {
-  inline: "text-fg underline decoration-accent-600 decoration-1 underline-offset-4 data-[hovered]:decoration-2",
+  inline: "text-accent-600 underline decoration-accent-600/35 decoration-1 underline-offset-4 data-[hovered]:decoration-accent-600",
   // The underline is always there but transparent at rest, so hover eases it in
   // instead of switching it on.
   standalone: "text-body-md-strong text-fg underline decoration-transparent underline-offset-4 data-[hovered]:decoration-accent-600",
@@ -46,7 +46,7 @@ export function Link({ variant = "inline", isExternal = false, className, childr
       rel={isExternal ? "noopener noreferrer" : props.rel}
       className={composeRenderProps(className, (className) =>
         cx(
-          "cursor-pointer rounded-xs transition-[color,text-decoration-color] duration-(--ds-motion-duration-fast)",
+          "cursor-pointer rounded-xs transition-[color,text-decoration-color] duration-(--ds-motion-duration-moderate) ease-out",
           isExternal && "inline-flex items-baseline gap-0.5",
           VARIANT[variant],
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:no-underline",

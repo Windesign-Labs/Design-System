@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, CloudArrowUpIcon, CopyIcon, FolderOpenIcon, GitCommitIcon, InboxIcon, MoreHorizontalIcon, SearchIcon } from "@windesign-ds/react";
+import { CheckIcon, CloudArrowUpIcon, CopyButton, FolderOpenIcon, GitCommitIcon, InboxIcon, MoreHorizontalIcon, SearchIcon } from "@windesign-ds/react";
 import {
   Accordion,
   AccordionItem,
@@ -18,7 +18,6 @@ import {
   Disclosure,
   EmptyState,
   Image,
-  AspectRatio,
   List,
   ListItem,
   Meter,
@@ -43,6 +42,24 @@ import type { CatalogEntry } from "./catalog";
 export const PICTURE = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#efe7da"/><circle cx="470" cy="130" r="56" fill="#c2410c"/><path d="M0 300 C140 200 260 220 380 290 S560 330 640 260 V400 H0Z" fill="#7c6f64"/><path d="M0 340 C160 280 300 300 420 350 S580 380 640 340 V400 H0Z" fill="#1f1a17"/></svg>`,
 )}`;
+
+// Generated portraits for avatar demos: an illustrated head and shoulders on a
+// tinted ground, so photo avatars need no network and show no real person.
+// The hex values are the pictures' own content, not interface styling.
+const PORTRAIT_TONES = [
+  ["#dbe4ff", "#f1c7a5", "#3b2f2a", "#2745f5"],
+  ["#e6f4d7", "#c99677", "#1f1a17", "#4d7c0f"],
+  ["#fde2ec", "#e8b896", "#7a4a2a", "#be185d"],
+  ["#ede9fe", "#8d5a3f", "#141414", "#6d28d9"],
+  ["#fff1d6", "#f3d1b5", "#b45309", "#b45309"],
+  ["#dff3f1", "#a8735a", "#2b2b2b", "#0f766e"],
+] as const;
+export function portrait(i: number) {
+  const [bg, skin, hair, shirt] = PORTRAIT_TONES[i % PORTRAIT_TONES.length]!;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path d="M10 64c2-13 11-19 22-19s20 6 22 19z" fill="${shirt}"/><rect x="27" y="36" width="10" height="10" rx="4" fill="${skin}"/><circle cx="32" cy="28" r="12" fill="${skin}"/><path d="M19 27c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="${hair}"/></svg>`,
+  )}`;
+}
 
 // ─── Demos ─────────────────────────────────────────────────────────────────
 
@@ -235,7 +252,7 @@ function ListDemo({ compact = false }: { compact?: boolean }) {
           id={person.id}
           title={person.name}
           description={person.role}
-          leading={<Avatar size="sm" initials={person.initials} color={person.color} />}
+          leading={<Avatar size="lg" initials={person.initials} color={person.color} src={TEAM.indexOf(person) % 2 === 0 ? portrait(TEAM.indexOf(person)) : undefined} alt="" />}
           trailing={person.badge ? <Badge>{person.badge}</Badge> : <span className="font-mono text-caption">Member</span>}
         />
       )}
@@ -255,9 +272,7 @@ function DescriptionListDemo() {
         <DescriptionItem
           term="Tracking"
           action={
-            <Button size="xs" variant="tertiary" leadingIcon={CopyIcon} onPress={() => toast.success("Copied")}>
-              Copy
-            </Button>
+            <CopyButton value="PT 4410 9921 LX" size="xs" label="Copy" />
           }
         >
           <span className="font-mono">PT 4410 9921 LX</span>
@@ -288,18 +303,24 @@ function TimelineDemo() {
   );
 }
 
+const RATIO_LABEL = { square: "1:1", landscape: "4:3", photo: "3:2", wide: "16:9", cinema: "21:9", portrait: "3:4", poster: "2:3", social: "4:5", story: "9:16" } as const;
+
 function ImageDemo() {
   return (
     <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-2">
       <Image src={PICTURE} alt="A red sun over two hills" ratio={16 / 10} caption="A landscape in warm light: sun, hills and sky." figureLabel="Fig. 1" />
       <Image src="/does-not-exist.jpg" alt="Harbour at dawn" ratio={16 / 10} caption="A failed load keeps its frame and shows the alt text." figureLabel="Fig. 2" />
-      <div className="flex flex-col gap-2 sm:col-span-2">
-        <span className="font-mono text-caption tracking-wide text-fg-secondary uppercase">AspectRatio · 1, 4 / 3, 21 / 9</span>
-        <div className="grid grid-cols-3 items-start gap-3">
-          {[1, 4 / 3, 21 / 9].map((ratio) => (
-            <AspectRatio key={ratio} ratio={ratio} className="rounded-surface border border-line bg-sunken">
-              <span className="flex items-center justify-center font-mono text-caption text-fg-secondary">{ratio === 1 ? "1 : 1" : ratio > 2 ? "21 : 9" : "4 : 3"}</span>
-            </AspectRatio>
+      <div className="flex flex-col gap-3 sm:col-span-2">
+        <span className="font-mono text-caption tracking-wide text-fg-secondary uppercase">Landscape</span>
+        <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-4">
+          {(["landscape", "photo", "wide", "cinema"] as const).map((ratio) => (
+            <Image key={ratio} src={PICTURE} alt="" ratio={ratio} caption={`${ratio} · ${RATIO_LABEL[ratio]}`} />
+          ))}
+        </div>
+        <span className="mt-2 font-mono text-caption tracking-wide text-fg-secondary uppercase">Square and portrait</span>
+        <div className="grid grid-cols-3 items-end gap-3 sm:grid-cols-5">
+          {(["square", "social", "portrait", "poster", "story"] as const).map((ratio) => (
+            <Image key={ratio} src={PICTURE} alt="" ratio={ratio} caption={`${ratio} · ${RATIO_LABEL[ratio]}`} />
           ))}
         </div>
       </div>

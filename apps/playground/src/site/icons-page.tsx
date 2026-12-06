@@ -657,7 +657,7 @@ function Inspector({
           </div>
 
           <Field label="Variant" value={TONES.find((t) => t.id === tone)?.label}>
-            <SegmentedControl aria-label="Variant" selectedKeys={[tone]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onTone(v as IconTone); }} className="grid w-full grid-cols-4">
+            <SegmentedControl aria-label="Variant" selectedKeys={[tone]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onTone(v as IconTone); }} fill>
               {TONES.map((t) => {
                 const v = record[corner]![t.id];
                 return (
@@ -670,7 +670,7 @@ function Inspector({
           </Field>
 
           <Field label="Corners">
-            <SegmentedControl aria-label="Corners" selectedKeys={[corner]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onCorner(v as Corner); }} className="grid w-full grid-cols-4">
+            <SegmentedControl aria-label="Corners" selectedKeys={[corner]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onCorner(v as Corner); }} fill>
               {CORNERS.map((c) => (
                 <SegmentedControlItem key={c.id} id={c.id} className="min-w-0 px-1 text-caption-strong">
                   {c.label}
@@ -724,7 +724,7 @@ function Inspector({
           </Field>
 
           <Field label="Format" value={fw}>
-            <SegmentedControl aria-label="Format" selectedKeys={[fw]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onFw(v as Framework); }} className="grid w-full grid-cols-3">
+            <SegmentedControl aria-label="Format" selectedKeys={[fw]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onFw(v as Framework); }} fill>
               {FRAMEWORKS.map((f) => (
                 <SegmentedControlItem key={f} id={f} className="min-w-0 justify-start gap-1.5 px-2 text-caption-strong">
                   <span aria-hidden className="flex h-5 min-w-6 shrink-0 items-center justify-center rounded-[6px] bg-muted px-1 font-mono text-micro-emphasis text-fg-secondary">

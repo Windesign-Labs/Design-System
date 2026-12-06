@@ -9,15 +9,17 @@ import {
   MenuSection as AriaMenuSection,
   MenuTrigger,
   Popover as AriaPopover,
+  PopoverContext,
   Separator,
   SubmenuTrigger,
   Text,
+  useSlottedContext,
 } from "react-aria-components";
 import type { MenuItemProps as AriaMenuItemProps, MenuProps as AriaMenuProps, MenuSectionProps as AriaMenuSectionProps, PopoverProps } from "react-aria-components";
 import { CheckIcon } from "../../icons/generated/check";
 import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../button/button";
-import { MENU_GROUP_LABEL, MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
+import { MENU_GROUP_LABEL, MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEM_PRESSED, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 
 /**
@@ -54,6 +56,11 @@ export interface MenubarMenuContextValue {
 
 export const MenubarMenuContext = createContext<MenubarMenuContextValue | null>(null);
 
+// Measured from the row that opens it: the panel's 6px padding and 1px border, plus a 6px visible gap.
+const SUBMENU_GAP = 13;
+const SUBMENU_BRIDGE =
+  "overflow-visible before:absolute before:inset-y-0 before:w-3 before:content-[''] data-[placement=right]:before:right-full data-[placement=left]:before:left-full";
+
 export interface MenuProps<T extends object> extends Omit<AriaMenuProps<T>, "className"> {
   className?: string;
   popoverClassName?: string;
@@ -63,14 +70,19 @@ export interface MenuProps<T extends object> extends Omit<AriaMenuProps<T>, "cla
 
 export function Menu<T extends object>({ className, popoverClassName, placement, offset, autoFocus, ...props }: MenuProps<T>) {
   const menubar = useContext(MenubarMenuContext);
+  // A submenu sits a small gap away from its parent panel, its first row level
+  // with the row that opened it. An invisible bridge spans the gap, so the
+  // pointer can cross it without the submenu closing.
+  const submenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
 
   return (
     <AriaPopover
       data-ds-menu-popover=""
-      placement={placement}
-      offset={offset}
+      placement={placement ?? (submenu ? "end top" : undefined)}
+      offset={offset ?? (submenu ? SUBMENU_GAP : undefined)}
+      crossOffset={submenu ? -5 : undefined}
       isNonModal={menubar ? true : undefined}
-      className={cx(MENU_POPOVER_SURFACE, "min-w-52", popoverClassName)}
+      className={cx(MENU_POPOVER_SURFACE, "min-w-52", submenu && SUBMENU_BRIDGE, popoverClassName)}
     >
       <div
         className="contents"
@@ -122,9 +134,9 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
           MENU_ITEM,
           "group items-start",
           variant === "danger" ? "text-fg-danger" : "text-fg",
-          state.isFocused && (variant === "danger" ? "bg-danger-subtle" : "bg-surface-hover"),
-          state.isOpen && "bg-surface-hover",
-          state.isPressed && variant !== "danger" && "bg-surface-pressed",
+          state.isFocused && (variant === "danger" ? "bg-danger-subtle" : MENU_ITEM_ACTIVE),
+          state.isOpen && MENU_ITEM_ACTIVE,
+          state.isPressed && variant !== "danger" && MENU_ITEM_PRESSED,
           state.isDisabled && "cursor-not-allowed text-fg-disabled",
           typeof className === "function" ? className(state) : className,
         )

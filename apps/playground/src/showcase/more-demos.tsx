@@ -44,19 +44,28 @@ import type { CatalogEntry } from "./catalog";
 function CalendarDemo() {
   const { locale } = useLocale();
   const [date, setDate] = useState(new CalendarDate(2026, 11, 12));
+  const [birthday, setBirthday] = useState(new CalendarDate(1994, 6, 18));
   return (
-    <Stack gap={3} align="center">
-      <Calendar
-        aria-label="Delivery day"
-        value={date}
-        onChange={setDate}
-        minValue={today(getLocalTimeZone())}
-        isDateUnavailable={(d) => isWeekend(d, locale)}
-      />
-      <Text size="sm" tone="secondary">
-        Weekends are unavailable. Delivery on <strong className="text-body-sm-strong text-fg">{date.toString()}</strong>.
-      </Text>
-    </Stack>
+    <div className="flex flex-wrap items-start justify-center gap-8">
+      <Stack gap={3} align="center">
+        <Calendar
+          aria-label="Delivery day"
+          value={date}
+          onChange={setDate}
+          minValue={today(getLocalTimeZone())}
+          isDateUnavailable={(d) => isWeekend(d, locale)}
+        />
+        <Text size="sm" tone="secondary">
+          Weekends are unavailable. Delivery on <strong className="text-body-sm-strong text-fg">{date.toString()}</strong>.
+        </Text>
+      </Stack>
+      <Stack gap={3} align="center">
+        <Calendar aria-label="Date of birth" value={birthday} onChange={setBirthday} maxValue={today(getLocalTimeZone())} />
+        <Text size="sm" tone="secondary">
+          Click the month to jump years. Born on <strong className="text-body-sm-strong text-fg">{birthday.toString()}</strong>.
+        </Text>
+      </Stack>
+    </div>
   );
 }
 
@@ -120,6 +129,7 @@ function LinkDemo() {
   );
 }
 
+import { portrait } from "./display-demos";
 const TEAM = [
   { name: "Riley Chen", initials: "RC", color: "blue" as const },
   { name: "Sam Patel", initials: "SP", color: "lime" as const },
@@ -139,6 +149,14 @@ function AvatarGroupDemo() {
           ))}
         </AvatarGroup>
       ))}
+      <div className="flex flex-col gap-2">
+        <span className="text-caption text-fg-secondary">Pressable: hover rises, press dips, names show in a tooltip</span>
+        <AvatarGroup aria-label="Editors" size="xl" max={4} total={12} onAvatarPress={(i) => toast.show(`Open ${TEAM[i]!.name}`)} onMorePress={() => toast.show("Show all 12 editors")}>
+          {TEAM.map((p) => (
+            <Avatar key={p.name} aria-label={p.name} initials={p.initials} color={p.color} />
+          ))}
+        </AvatarGroup>
+      </div>
     </Stack>
   );
 }
@@ -235,8 +253,8 @@ function ProseDemo() {
   return (
     <Prose dropCap className="w-full">
       <p>
-        One hue does most of the work. Cool blue-grey pages, deep blue-black type and a single harbour-blue accent keep the interface calm, so the
-        content leads. Corners are soft and buttons are pills.
+        Every screen starts from the same few choices. Soft blue-grey surfaces, near-black type and a single Cobalt accent keep the interface
+        calm, so the content leads. Corners are smooth squircles that grow with the size of the thing they round.
       </p>
       <h2>Why one typeface</h2>
       <p>
@@ -473,7 +491,7 @@ function VirtualListDemo() {
           }, 600);
         }}
       >
-        {(p) => <ListItem id={p.id} title={p.name} description={p.email} leading={<Avatar size="sm" initials={p.name.split(" ").map((w) => w[0]).join("")} />} />}
+        {(p) => <ListItem id={p.id} title={p.name} description={p.email} leading={<Avatar size="lg" initials={p.name.split(" ").map((w) => w[0]).join("")} src={p.id % 3 === 0 ? portrait(p.id) : undefined} alt="" />} />}
       </VirtualList>
       <Text size="caption" mono tone="secondary">
         {count.toLocaleString()} of {PEOPLE.length.toLocaleString()} loaded · only the rows in view are rendered

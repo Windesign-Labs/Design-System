@@ -81,6 +81,39 @@ A reviewed exception (a one-off effect with its own curve) carries
    (`press-in` / `press-out`); never more than 4%.
 8. **Numbers tween.** A changing headline number counts to its new value over
    `move` with `out`.
+9. **Nothing jumps when a word changes.** A button whose label changes
+   (Start / Pause / Resume, Save / Saving…) keeps the width of its longest
+   word with `StableLabel`, so it and its neighbours stay put. If something
+   must move (chips joining a row, a panel growing), it eases with `move`,
+   never snaps.
+10. **Rows wash in and out; only selections travel.** Menu, dropdown, list
+    and option rows fade a light wash of the text colour (`MENU_ITEM_ACTIVE`,
+    `bg-fg/5`) in and out over `moderate`. Hover never slides from row to row
+    (Command palette, side navigation); a sliding tile is only for the
+    selected item.
+11. **Submenus sit a gap away.** A submenu opens 6px from its panel, its
+    first row level with the row that opened it, with an invisible bridge
+    across the gap so the pointer can cross without it closing. Menu does
+    this for every SubmenuTrigger.
+12. **One sliding tile per single-choice group.** In a segmented or toggle
+    group the tile alone shows the choice: the items keep no face of their
+    own and don't press-scale, or two tiles show mid-switch and the text
+    wobbles. The tile uses the SegmentedControl face (white, `ring-line-field`).
+13. **Copy confirms with the tick.** Every copy action uses `CopyButton`, or
+    `CopiedTick` for a custom control: the icon gives way to the system tick,
+    which pops in and draws, the label reads "Copied" (or "Link copied"), the
+    result is announced, and it all returns after 2 seconds. Never a toast
+    alone, never a static check.
+14. **Overlays grow from their trigger.** Tooltips scale from 90% and fade in
+    from the side facing the trigger, and shrink a little as they leave.
+15. **Groups open smoothly.** Navigation groups and accordions open with the
+    grid-rows pattern, and the rows inside fade and drop in one after another
+    (35ms apart); they leave together.
+16. **Loaded content rises in.** When a `SkeletonGroup` finishes loading, its
+    text, images and avatars fade up out of a slight blur in reading order.
+17. **Chips grow and shrink.** Chips joining or leaving a row (TagGroup,
+    MultiSelect) animate their width with `useChipMotion`, so the chips
+    beside them slide over.
 
 ## 3. Reduced motion
 

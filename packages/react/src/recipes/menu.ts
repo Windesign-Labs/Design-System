@@ -31,17 +31,23 @@ export const MENU_ITEMS_CONTAINER = "flex w-full flex-col gap-0.5 outline-none";
 
 export const MENU_ITEM = [
   "relative flex min-h-control-sm w-full cursor-pointer items-center gap-2 rounded-item px-2.5 py-2 text-start",
-  "text-body-md-strong text-fg outline-none transition-colors duration-(--ds-motion-duration-fast)",
+  "text-body-md-strong text-fg outline-none transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
   "data-[focus-visible]:ring-emphasis data-[focus-visible]:ring-inset data-[focus-visible]:ring-focus",
 ].join(" ");
 
-export const MENU_ITEM_ACTIVE = "bg-surface-hover";
+/**
+ * The row under the pointer or keyboard: a light wash of the text colour, so
+ * it shows on the glass panel in light and dark alike (a fixed grey can match
+ * the panel and vanish). It fades in and out with MENU_ITEM's transition.
+ */
+export const MENU_ITEM_ACTIVE = "bg-fg/5";
+export const MENU_ITEM_PRESSED = "bg-fg/8";
 
 /** The chosen row: the hover fill plus a trailing accent check (Untitled UI). */
-export const MENU_ITEM_CHOSEN = "bui-menu-chosen bg-surface-hover";
+export const MENU_ITEM_CHOSEN = "bui-menu-chosen bg-fg/5";
 
 /** A group heading inside a menu panel, set like a running head. */
 export const MENU_GROUP_LABEL = "px-2 pt-2 pb-1 font-mono text-eyebrow uppercase text-fg-secondary";
 
 /** For rows that track hover and keyboard focus with CSS rather than render state. */
-export const MENU_ITEM_INTERACTIVE = "hover:bg-surface-hover focus-visible:bg-surface-hover";
+export const MENU_ITEM_INTERACTIVE = "hover:bg-fg/5 focus-visible:bg-fg/5 active:bg-fg/8";

@@ -875,6 +875,54 @@
   }
 }
 
+/* A panel swapping in over another (the calendar's year list): a quick fade
+   with a slight grow, so it arrives rather than appears. */
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@utility animate-fade-in {
+  animation: ds-fade-in var(--ds-motion-duration-moderate) var(--ds-motion-easing-enter) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: none;
+  }
+}
+
+/* A confirmation tick (copied, done step): it pops in from 60% with a small
+   settle while its ink draws left to right, so it reads even at 12px. */
+@keyframes ds-tick-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@utility animate-tick-pop {
+  animation: ds-tick-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both;
+  & > path {
+    animation-duration: var(--ds-motion-duration-move);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Pen strokes for selection marks: a broad nib swells and thins as it moves.
    ink-swell grows from a hairline at the start to full height at the end
    (the slider fill, thickest under the thumb); ink-lens is thin at both ends

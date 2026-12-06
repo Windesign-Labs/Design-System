@@ -99,7 +99,7 @@ import { ColorFoundation, ColorPreview, TypographyFoundation, TypographyPreview 
 import { TEMPLATES, TemplateFrame, TemplatePreview } from "./templates-demos";
 import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-demos";
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
-import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
+import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES, portrait } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
 import { MORE_CHART_ENTRIES } from "./chart-entries";
 import { AGENT_ENTRIES } from "./agent-entries";
@@ -947,14 +947,23 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "avatar",
     name: "Avatar",
     group: "Data display",
-    summary: "A person's photo or initials in four sizes.",
+    summary: "A person's photo or initials in six sizes.",
     imports: ["Avatar"],
     preview: () => (
-      <div className="flex items-center gap-2">
-        <Avatar size="xs" initials="RC" color="blue" />
-        <Avatar size="sm" initials="SP" color="lime" />
-        <Avatar size="md" initials="JL" color="pink" />
-        <Avatar size="lg" initials="AM" />
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex items-center gap-3">
+          <Avatar size="xs" initials="RC" color="blue" />
+          <Avatar size="sm" initials="SP" color="lime" />
+          <Avatar size="md" initials="JL" color="pink" />
+          <Avatar size="lg" initials="AM" />
+          <Avatar size="xl" initials="GH" color="blue" />
+          <Avatar size="2xl" initials="AT" color="lime" />
+        </div>
+        <div className="flex items-center gap-3">
+          {(["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((size) => (
+            <Avatar key={size} size={size} src={portrait(["xs", "sm", "md", "lg", "xl", "2xl"].indexOf(size))} alt="" />
+          ))}
+        </div>
       </div>
     ),
   },

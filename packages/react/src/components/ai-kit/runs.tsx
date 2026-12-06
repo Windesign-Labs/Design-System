@@ -1,5 +1,6 @@
 "use client";
 // Agent operations: runs, their steps and their agents.
+import { CopiedTick } from "../../icons/animated-tick";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
 import { BotIcon } from "../../icons/generated/bot";
@@ -815,7 +816,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
       action={
         <span className="flex items-center gap-1">
           {onStop && !lastDone && <Button size="xs" variant="secondary" leadingIcon={StopSolidIcon} onPress={onStop}>Stop</Button>}
-          <IconButton variant="ghost" size="sm" icon={copied ? CheckIcon : CopyIcon} aria-label={copied ? "Copied" : "Copy output"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
+          <IconButton variant="ghost" size="sm" icon={copied ? CopiedTick : CopyIcon} aria-label={copied ? "Copied" : "Copy output"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
         </span>
       }
       className={className}

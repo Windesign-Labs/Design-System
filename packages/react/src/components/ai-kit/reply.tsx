@@ -1,5 +1,6 @@
 "use client";
 // Chat blocks: what sits under and around an assistant reply.
+import { CopiedTick } from "../../icons/animated-tick";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
 import { CheckIcon } from "../../icons/generated/check";
@@ -87,7 +88,7 @@ export function ReplyActions({ text, onRegenerate, onRate, onSpeak, speaking: sp
   };
   return (
     <div role="toolbar" aria-label="Reply actions" className={cx("flex flex-wrap items-center gap-0.5", className)}>
-      <IconButton variant="ghost" size="sm" icon={copied ? CheckIcon : CopyIcon} aria-label={copied ? "Copied" : "Copy"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
+      <IconButton variant="ghost" size="sm" icon={copied ? CopiedTick : CopyIcon} aria-label={copied ? "Copied" : "Copy"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
       {onRegenerate && <IconButton variant="ghost" size="sm" icon={RefreshIcon} aria-label="Regenerate" onClick={onRegenerate} />}
       {version && version.count > 1 && (
         <span className="flex items-center text-caption tabular-nums text-fg-tertiary">
@@ -287,7 +288,7 @@ export function VersionSwitcher({ versions, index, onIndexChange, onRegenerate, 
           <IconButton
             variant="ghost"
             size="sm"
-            icon={copied ? CheckIcon : CopyIcon}
+            icon={copied ? CopiedTick : CopyIcon}
             aria-label={copied ? "Copied" : "Copy this version"}
             className={copied ? "text-status-success-fg" : undefined}
             onClick={async () => {

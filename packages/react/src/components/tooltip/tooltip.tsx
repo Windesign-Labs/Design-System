@@ -84,11 +84,14 @@ export function Tooltip({ children, className, size = "sm", showArrow = true, of
         cx(
           "bui-tooltip pointer-events-none z-50 max-w-60 select-none rounded-control-sm bg-fg text-canvas shadow-overlay",
           sizes[size],
-          // A plain fade. react-aria stamps `data-entering` on mount then
-          // removes it, and holds the element mounted while `data-exiting` is
-          // set so the same transition plays in reverse.
-          "transition-opacity duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
-          "data-[entering]:opacity-0 data-[exiting]:opacity-0",
+          // It grows out of its trigger: a fade with a scale from 90%, from the
+          // side facing the trigger. react-aria stamps `data-entering` on mount
+          // then removes it, and holds the element mounted while `data-exiting`
+          // is set, so it shrinks a little as it fades away.
+          "transition-[opacity,scale] duration-(--ds-motion-duration-moderate) ease-enter motion-reduce:transition-opacity",
+          "data-[entering]:scale-90 data-[entering]:opacity-0",
+          "data-[exiting]:scale-95 data-[exiting]:opacity-0 data-[exiting]:duration-(--ds-motion-duration-base) data-[exiting]:ease-exit",
+          "data-[placement=top]:origin-bottom data-[placement=bottom]:origin-top data-[placement=left]:origin-right data-[placement=right]:origin-left",
           typeof className === "function" ? className(state) : className,
         )
       }

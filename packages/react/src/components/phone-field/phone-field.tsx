@@ -5,7 +5,7 @@ import { Button as AriaButton, Input, ListBox, ListBoxItem, Popover, Select, Sel
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_DESCRIPTION, FIELD_ERROR, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
-import { MENU_ITEM, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
+import { MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
 
 /**
@@ -161,7 +161,7 @@ export function PhoneField({
                 <ListBoxItem
                   id={c.code}
                   textValue={c.name}
-                  className={({ isFocused, isSelected }) => cx(MENU_ITEM, "py-1.5 text-body-md", (isFocused || isSelected) && "bg-surface-hover")}
+                  className={({ isFocused, isSelected }) => cx(MENU_ITEM, "py-1.5 text-body-md", (isFocused || isSelected) && MENU_ITEM_ACTIVE)}
                 >
                   <span className="w-7 font-mono text-caption text-fg-secondary">{c.code}</span>
                   <span className="flex-1 truncate">{c.name}</span>

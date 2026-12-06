@@ -49,11 +49,14 @@ const contains = (item: SideNavItem, id?: string): boolean => !!id && (item.id =
 
 const ROW = cx(
   "relative flex w-full items-center gap-2.5 rounded-control-md px-2.5 py-1.75 text-start text-body-md",
-  "transition-colors duration-(--ds-motion-duration-fast)",
+  "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out",
   focusRingNative,
 );
 
-function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
+/* Hover fades in and out on the row itself; only the current-page tile slides. */
+const ROW_HOVER = "hover:bg-fg/5 hover:text-fg";
+
+function NavRow({ item, depth, currentId, onNavigate, order = 0, shown = true }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"]; order?: number; shown?: boolean }) {
   const childrenId = useId();
   const [open, setOpen] = useState(() => contains(item, currentId) && item.id !== currentId);
   const Icon = item.icon;
@@ -67,38 +70,55 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
     </>
   );
 
+  // Rows inside a group fade and drop in one after another as it opens, and leave together as it closes.
+  const appear = cx(
+    "transition-[opacity,translate] ease-enter motion-reduce:transition-none",
+    shown ? "translate-y-0 opacity-100 duration-(--ds-motion-duration-move)" : "-translate-y-1 opacity-0 duration-(--ds-motion-duration-base)",
+  );
+  const appearDelay = depth > 0 && shown ? { transitionDelay: `${60 + order * 35}ms` } : undefined;
+
   if (item.items?.length) {
     const holdsCurrent = contains(item, currentId);
     return (
-      <li>
+      <li className={depth > 0 ? appear : undefined} style={appearDelay}>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={childrenId}
           onClick={() => setOpen((o) => !o)}
           style={indent}
-          className={cx(ROW, "cursor-pointer text-fg-secondary hover:bg-surface-hover hover:text-fg", holdsCurrent && !open && "text-fg")}
+          className={cx(ROW, "cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
         >
           {body}
           <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
         </button>
-        <ul id={childrenId} hidden={!open} className="mt-0.5 flex flex-col gap-0.5">
-          {item.items.map((child) => (
-            <NavRow key={child.id} item={child} depth={depth + 1} currentId={currentId} onNavigate={onNavigate} />
-          ))}
-        </ul>
+        {/* The group's height eases open and shut (0fr to 1fr) instead of popping. */}
+        <div
+          data-slot="group"
+          inert={!open}
+          className={cx(
+            "grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          )}
+        >
+          <ul id={childrenId} className="flex min-h-0 flex-col gap-0.5 overflow-hidden pt-0.5">
+            {item.items.map((child, i) => (
+              <NavRow key={child.id} item={child} depth={depth + 1} currentId={currentId} onNavigate={onNavigate} order={i} shown={open && shown} />
+            ))}
+          </ul>
+        </div>
       </li>
     );
   }
 
   return (
-    <li>
+    <li className={depth > 0 ? appear : undefined} style={appearDelay}>
       <a
         href={item.href ?? "#"}
         aria-current={current ? "page" : undefined}
         onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, current ? "text-body-md-strong text-fg" : "text-fg-secondary hover:bg-surface-hover/55 hover:text-fg")}
+        className={cx(ROW, current ? "text-body-md-strong text-fg" : cx("text-fg-secondary", ROW_HOVER))}
       >
         {body}
       </a>
@@ -120,7 +140,8 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
     if (!nav) return;
     const measure = () => {
       const el = nav.querySelector<HTMLElement>('a[aria-current="page"]');
-      if (!el || el.offsetParent === null) return setBox(null);
+      // Inside a closed group the link is still laid out, just clipped: hide the tile.
+      if (!el || el.offsetParent === null || el.closest("[inert]")) return setBox(null);
       const navRect = nav.getBoundingClientRect();
       const r = el.getBoundingClientRect();
       setBox({ x: r.left - navRect.left, y: r.top - navRect.top, w: r.width, h: r.height });
@@ -145,7 +166,8 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
           aria-hidden
           data-slot="highlight"
           className={cx(
-            "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md border border-line bg-surface shadow-raised",
+            // The same face as SegmentedControl's selected item: a filled tile with the soft field edge.
+            "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md bg-muted ring ring-inset ring-line-field",
             ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
           )}
           style={{ transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h }}
