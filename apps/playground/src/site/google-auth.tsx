@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { RiLogoutBoxRLine, RiShieldUserLine } from "@remixicon/react";
+import { RiLogoutBoxRLine, RiShapesLine, RiShieldUserLine, RiUserSettingsLine } from "@remixicon/react";
 import { Button as AriaButton } from "react-aria-components";
 import { Avatar, Button, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SocialButton, Text, cx, focusRingNative, toast } from "@windesign-ds/react";
 import type { SocialBrand } from "@windesign-ds/react";
@@ -265,13 +265,28 @@ export function HeaderAccount({ className }: { className?: string }) {
       <AriaButton aria-label={`Account: ${user.name}`} className={cx("flex cursor-pointer rounded-full", focusRingNative, className)}>
         <Avatar src={user.picture} alt="" initials={user.name.slice(0, 1).toUpperCase()} size="sm" />
       </AriaButton>
-      <Menu aria-label="Account" placement="bottom end" onAction={(key) => key === "sign-out" && signOut()}>
+      <Menu
+        aria-label="Account"
+        placement="bottom end"
+        onAction={(key) => {
+          if (key === "sign-out") signOut();
+          else if (key === "profile" || key === "account") window.location.hash = "#/account";
+          else if (key === "icons") window.location.hash = "#/icons";
+        }}
+      >
         {/* Not disabled: a disabled item is drawn faint, and who you are should read clearly. */}
         <MenuSection title="Signed in as">
           <MenuItem id="profile" textValue={user.name} description={user.email}>
             {user.name}
           </MenuItem>
         </MenuSection>
+        <MenuSeparator />
+        <MenuItem id="account" icon={RiUserSettingsLine}>
+          My account
+        </MenuItem>
+        <MenuItem id="icons" icon={RiShapesLine}>
+          My icons
+        </MenuItem>
         <MenuSeparator />
         <MenuItem id="sign-out" icon={RiLogoutBoxRLine}>
           Sign out

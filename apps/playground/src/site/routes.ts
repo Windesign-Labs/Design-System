@@ -13,6 +13,8 @@ import type { DocPage } from "./docs-content";
  *   #/ai                   using the system from AI coding tools
  *   #/docs/<slug>          one documentation page (#/docs is the introduction)
  *   #/pricing              the plans
+ *   #/icons                the icon library
+ *   #/account              my account
  */
 export type Route =
   | { kind: "home" }
@@ -22,6 +24,8 @@ export type Route =
   | { kind: "ai" }
   | { kind: "docs"; page: DocPage }
   | { kind: "pricing" }
+  | { kind: "icons" }
+  | { kind: "account" }
   | { kind: "missing"; path: string };
 
 export const groupSlug = (group: Group) => group.toLowerCase().replace(/\s+/g, "-");
@@ -57,6 +61,8 @@ export function parseRoute(hash: string): Route {
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
   if (path === "/pricing") return { kind: "pricing" };
+  if (path === "/icons") return { kind: "icons" };
+  if (path === "/account") return { kind: "account" };
   const docs = /^\/docs(?:\/([a-z0-9-]+))?$/.exec(path);
   if (docs) {
     const page = findDoc(docs[1] ?? "introduction");
@@ -92,7 +98,15 @@ export function useRoute() {
  * Top navigation: only the top-level parts. Everything inside them,
  * from Actions to Blocks, and Charts, is in the sidebar.
  */
-export const NAV: { label: string; href: string; matches: (route: Route) => boolean; /** Shown in the top bar only from xl, where there is room. */ wide?: boolean }[] = [
+export const NAV: {
+  label: string;
+  href: string;
+  matches: (route: Route) => boolean;
+  /** Shown in the top bar only from xl, where there is room. */
+  wide?: boolean;
+  /** Drawn in pink, so it stands out: the icon library. */
+  pink?: boolean;
+}[] = [
   { label: "Docs", href: "#/docs", matches: (r) => r.kind === "docs" || routeGroup(r) === "Foundations" },
   {
     label: "Components",
@@ -103,6 +117,7 @@ export const NAV: { label: string; href: string; matches: (route: Route) => bool
     },
   },
   { label: "Templates", href: "#/section/templates", matches: (r) => routeGroup(r) === "Templates" },
+  { label: "Icons", href: "#/icons", matches: (r) => r.kind === "icons", pink: true },
   { label: "Pricing", href: "#/pricing", matches: (r) => r.kind === "pricing" },
   { label: "Use with AI", href: "#/ai", matches: (r) => r.kind === "ai", wide: true },
 ];

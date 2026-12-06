@@ -98,6 +98,19 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - `useSlideBox` and `SlideHighlight`: the shared sliding-selection helper
   the kit uses, and `.bui-toggle-slide` for toggle groups drawn by one tile.
 
+### Icons and My account
+
+- **New:** the Windesign icon set from `tools/icon-forge`: 1,320 icons, each
+  as `XIcon`, `XDuotoneIcon`, `XTwotoneIcon` and `XSolidIcon`, exported from
+  `@windesign-ds/react`.
+- **Site:** an Icons page (pink in the top bar) with search, categories, four
+  styles and download sizes. Clicked icons fly up into a tray at the top, to
+  download as SVG (several as a .zip), copy as SVG or copy the import line.
+  Without signing in, 10 icons can be taken; past that it asks you to sign in.
+- **Site:** a My account page: profile, plan, the icons you've taken,
+  theme and icon-style preferences, and clearing your history. The account
+  menu links to it.
+
 ### Agent UI: forms and collab
 
 - **New:** `BriefForm` (a form the agent can draft: it types its answer into
