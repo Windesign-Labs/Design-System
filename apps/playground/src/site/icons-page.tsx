@@ -268,7 +268,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
               <BrandMark />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-body-md-strong text-fg">Windesign Icons</span>
+              <span className="truncate text-body-md-strong text-fg">Smart Icons</span>
               <span className="truncate text-caption text-fg-tertiary tabular-nums">
                 {total ? `${total.toLocaleString("en")} icons, ${(total * 16).toLocaleString("en")} variants` : "Loading…"}
               </span>
