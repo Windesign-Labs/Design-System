@@ -144,7 +144,7 @@ export function IconGuide({ icons, section }: { icons: Icons; section: string })
       <header className="flex flex-col gap-2 pt-2">
         <h1 className="text-title-lg text-fg">Icon style guidelines</h1>
         <P>
-          The rules every Windesign icon follows. Each icon is drawn once on these rules, and the generator turns it into four corner styles and four tones. All {n.toLocaleString("en")} icons in the library are
+          The rules every Smart Icons icon follows. Each icon is drawn once on these rules, and the generator turns it into four corner styles and four tones. All {n.toLocaleString("en")} icons in the library are
           built this way.
         </P>
       </header>
