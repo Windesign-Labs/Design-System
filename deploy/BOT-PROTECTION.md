@@ -11,14 +11,20 @@ expensive at every layer, and to stop the cheap mass scrapers outright.
 
 | Measure | Where | Stops |
 |---|---|---|
-| AI crawlers, announced AI agents and scraping tools get 403 by user agent (GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, Firecrawl, curl, wget, python-requests, HeadlessChrome…). Search engines stay allowed. | `deploy/nginx.conf` (map `$blocked_agent`) | Honest crawlers, quick scripts, default Puppeteer/Playwright |
+| AI training crawlers and scraping tools get 403 by user agent (GPTBot, ClaudeBot, CCBot, Bytespider, Firecrawl, curl, wget, python-requests, HeadlessChrome…). Search engines and AI answer engines stay allowed for SEO and AEO: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User. They can read the pages but not the icon data. | `deploy/nginx.conf` (map `$blocked_agent`) | Training crawlers, quick scripts, default Puppeteer/Playwright |
 | Icon data is served only to the site's own `fetch()` calls (`Sec-Fetch-Site: same-origin`, `Sec-Fetch-Mode: cors`). Opening the file, hot-linking it or a plain script gets 403. | `deploy/nginx.conf` (`/icon-data/`) | Bots that grab the data files directly |
 | Icon data is no longer open JSON: each file is deflated and scrambled with a key made fresh on every build. Copying a file gives unreadable bytes. | `apps/playground/scripts/icon-data.mjs`, `src/site/icon-data.ts` | Scrapers that find and save the files |
 | Rate limits per visitor: pages 10 requests/s, icon data 20 requests/min. Over the limit gets 429. | `deploy/nginx.conf` | Fast bulk crawling |
-| `robots.txt` with an AI-crawler block list and Content Signals (`search=yes, ai-train=no, ai-input=no`), plus `noai, noimageai` in a meta tag and the `X-Robots-Tag` header. | `apps/playground/public/robots.txt`, `index.html`, `nginx.conf` | Crawlers that respect the rules (and gives us a clear legal position) |
+| `robots.txt` with an AI-training block list and Content Signals (`search=yes, ai-input=yes, ai-train=no`), plus `noimageai` in a meta tag and the `X-Robots-Tag` header. | `apps/playground/public/robots.txt`, `index.html`, `nginx.conf` | Crawlers that respect the rules (and gives us a clear legal position) |
 
 The visitor's real IP is taken from Coolify's proxy (`X-Forwarded-For`, trusted
 only from private Docker networks), so rate limits apply per visitor.
+
+## SEO and AEO
+
+The site is a single-page app: crawlers that don't run JavaScript (most AI answer
+crawlers) see only the title and description in `index.html`, not the page text.
+For good AEO the docs and landing pages need prerendered HTML. That is separate work.
 
 ## Layer 2: in front of the server (needs a decision and a server change)
 
