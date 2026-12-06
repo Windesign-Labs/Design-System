@@ -1,6 +1,6 @@
 // Windesign icon forge.
 // One glyph source (a few shapes on a 24 grid) becomes 12 icons:
-// 3 corner styles (rounded, standard, sharp) x 4 tones (stroke, duotone, twotone, solid).
+// 4 corner styles (rounded, pillow, standard, sharp) x 4 tones (stroke, duotone, twotone, solid).
 import paper from "paper";
 import { PaperOffset } from "paperjs-offset";
 
@@ -10,9 +10,14 @@ export const GRID = 24;
 export const STROKE = 1.5;
 export const SECONDARY_OPACITY = 0.4;
 
-/** How each corner style treats a corner radius, line ends and joins. */
+/** How each corner style treats a corner radius, line ends and joins.
+ * `soft` turns the square corners of a closed shape into a squircle (a quarter
+ * superellipse) that runs `reach` radii along each side. 1 keeps the weight of the
+ * plain radius; a smaller value pulls the corner in and lets the sides bow, which is
+ * the pillow. `softest` caps the exponent, so a small radius still reads as a pillow. */
 export const CORNERS = {
-  rounded: { scale: 1, smooth: true, cap: "round", join: "round" },
+  rounded: { scale: 1, smooth: true, soft: 1, reach: 1.8, cap: "round", join: "round" },
+  pillow: { scale: 1, smooth: true, soft: 0.77, softest: 3, reach: 2.4, cap: "round", join: "round" },
   standard: { scale: 0.4, smooth: false, cap: "round", join: "round" },
   sharp: { scale: 0, smooth: false, cap: "square", join: "miter" },
 };
@@ -46,6 +51,41 @@ const unit = (v) => { const l = len(v) || 1; return [v[0] / l, v[1] / l]; };
 const along = (p, u, t) => [p[0] + u[0] * t, p[1] + u[1] * t];
 const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
+// ---- squircle corners ------------------------------------------------------
+const quarters = new Map();
+/** A quarter superellipse of exponent e in a unit box, from (0, 1) to (1, 0), as two
+ * cubic curves fitted to the true shape (within 0.001 of the box). */
+function quarter(e) {
+  const key = e.toFixed(3);
+  if (quarters.has(key)) return quarters.get(key);
+  const q = (t) => [Math.sin(t) ** (2 / e), Math.cos(t) ** (2 / e)];
+  const tan = (t) => {
+    if (t < 1e-9) return [1, 0];
+    if (t > Math.PI / 2 - 1e-9) return [0, -1];
+    const dx = Math.sin(t) ** (2 / e - 1) * Math.cos(t), dy = -(Math.cos(t) ** (2 / e - 1) * Math.sin(t));
+    const l = Math.hypot(dx, dy);
+    return [dx / l, dy / l];
+  };
+  const off = (x, y) => Math.abs((x ** e + y ** e) ** (1 / e) - 1);
+  const segs = [];
+  for (const [t0, t1] of [[0, Math.PI / 4], [Math.PI / 4, Math.PI / 2]]) {
+    const p0 = q(t0), p3 = q(t1), d0 = tan(t0), d1 = tan(t1), chord = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]);
+    let best = null;
+    for (let h0 = 0.1; h0 <= 0.75; h0 += 0.0125) for (let h1 = 0.1; h1 <= 0.75; h1 += 0.0125) {
+      const p1 = [p0[0] + d0[0] * chord * h0, p0[1] + d0[1] * chord * h0], p2 = [p3[0] - d1[0] * chord * h1, p3[1] - d1[1] * chord * h1];
+      let err = 0;
+      for (let j = 1; j < 12; j++) {
+        const u = j / 12, a = (1 - u) ** 3, b = 3 * (1 - u) ** 2 * u, c = 3 * (1 - u) * u * u, d = u ** 3;
+        err = Math.max(err, off(Math.max(0, a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0]), Math.max(0, a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1])));
+      }
+      if (!best || err < best.err) best = { err, seg: [p1, p2, p3] };
+    }
+    segs.push(best.seg);
+  }
+  quarters.set(key, segs);
+  return segs;
+}
+
 /** SVG path data for one shape in one corner style. Only M, L, C, A and Z. */
 export function shapeD(shape, corner) {
   if (shape.d) return shape.d;
@@ -65,6 +105,12 @@ export function shapeD(shape, corner) {
     const u1 = unit(sub(prev, p)), u2 = unit(sub(next, p));
     const theta = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1])));
     if (Math.PI - theta < 0.01) return { p, t: 0 };
+    // A square corner of a closed shape becomes a squircle.
+    if (c.soft && closed && !fixed && Math.abs(theta - Math.PI / 2) < 0.01) {
+      // A turned square (a diamond, a tag) keeps the squircle in every soft style, so its points stay out.
+      const k = Math.abs(u1[0]) < 0.01 || Math.abs(u1[1]) < 0.01 ? c : CORNERS.rounded;
+      return { p, u1, u2, r, t: r * k.reach, soft: k };
+    }
     const smooth = c.smooth && !fixed;
     const phi = Math.PI - theta;
     const kCircle = (4 / 3) * Math.tan(phi / 4) * Math.tan(theta / 2);
@@ -82,6 +128,14 @@ export function shapeD(shape, corner) {
   }
   const cornerD = (v) => {
     const a = along(v.p, v.u1, v.t), b = along(v.p, v.u2, v.t);
+    if (v.soft) {
+      // Exponent that keeps the diagonal of a plain radius r, then softened. 2 is a circle.
+      const keep = Math.LN2 / -Math.log(1 - (1 - Math.SQRT1_2) * Math.min(1, v.r / v.t));
+      const e = Math.max(2, Math.min(keep * v.soft.soft, v.soft.softest ?? Infinity));
+      const o = along(along(v.p, v.u1, v.t), v.u2, v.t);
+      const at = ([x, y]) => P([o[0] - v.u1[0] * x * v.t - v.u2[0] * y * v.t, o[1] - v.u1[1] * x * v.t - v.u2[1] * y * v.t]);
+      return `L${P(a)}` + quarter(e).map((seg) => `C${seg.map(at).join(" ")}`).join("");
+    }
     return `L${P(a)}C${P(mix(a, v.p, v.k))} ${P(mix(b, v.p, v.k))} ${P(b)}`;
   };
   let d = "";
@@ -126,6 +180,37 @@ function cutD(shapes, corner, zone, filled) {
   }).join("");
 }
 
+// ---- lines inside a squircle body stop at its new edge ----------------------
+const fits = new WeakMap();
+/** The glyph's shapes for one corner style. Where a body has squircle corners, a line
+ * that used to end on the straight side would stick out past the curve, so it is
+ * trimmed to the body. */
+function fitted(glyph, corner) {
+  if (!CORNERS[corner].soft) return glyph.shapes;
+  let per = fits.get(glyph);
+  if (!per) fits.set(glyph, (per = {}));
+  if (per[corner]) return per[corner];
+  const boxes = glyph.shapes.filter((s) => s.pts && s.closed && s.pts.some((p) => p[2] && !p[3])).map((s) => {
+    const body = new paper.Path(shapeD(s, corner));
+    return { s, body, b: body.bounds };
+  }).sort((x, y) => x.b.width * x.b.height - y.b.width * y.b.height);
+  per[corner] = glyph.shapes.map((s) => {
+    if (!boxes.length || s.closed || s.circle || s.over) return s;
+    const line = new paper.Path(shapeD(s, corner));
+    if (line.closed || line.segments.length < 2) return s;
+    const lb = line.bounds, E = 0.01;
+    const box = boxes.find((x) => x.s !== s && lb.left >= x.b.left - E && lb.right <= x.b.right + E && lb.top >= x.b.top - E && lb.bottom <= x.b.bottom + E);
+    if (!box) return s;
+    const out = (pt) => !box.body.contains(pt) && box.body.getNearestPoint(pt).getDistance(pt) > 0.02;
+    if (!out(line.firstSegment.point) && !out(line.lastSegment.point)) return s;
+    const cut = line.intersect(box.body, { trace: false, insert: false });
+    if (cut.isEmpty()) return s;
+    const { pts, ...rest } = s;
+    return { ...rest, d: round(cut.pathData) };
+  });
+  return per[corner];
+}
+
 // ---- solid: real outlines, merged into one filled path ---------------------
 function toPaper(shape, corner, extend = 0) {
   if (shape.d) return new paper.Path(shape.d);
@@ -154,7 +239,7 @@ function solidD(glyph, corner) {
       cap: square ? "butt" : "round", join, limit: 8,
     });
   };
-  const all = glyph.shapes.filter((s) => visible(s, "solid"));
+  const all = fitted(glyph, corner).filter((s) => visible(s, "solid"));
   const shapes = all.filter((s) => !s.over);
   let acc = null;
   const add = (item) => { acc = acc ? acc.unite(item) : item; };
@@ -184,7 +269,7 @@ export function render(glyph, corner, tone) {
   if (tone === "solid") {
     return { attrs: { fill: "currentColor" }, body: `<path d="${solidD(glyph, corner)}"/>` };
   }
-  const shapes = glyph.shapes.filter((s) => visible(s, tone));
+  const shapes = fitted(glyph, corner).filter((s) => visible(s, tone));
   const zone = clearZone(glyph);
   const d = (list, filled = false) => cutD(list, corner, zone, filled);
   const attrs = {

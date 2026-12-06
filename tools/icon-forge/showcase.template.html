@@ -282,17 +282,18 @@ code.k { font: 12.5px/1.5 var(--mono); background: color-mix(in oklch, var(--tex
       <div class="panel r r-inset"><div class="tiles" id="gallery"></div></div>
     </section>
     <details class="about">
-      <summary class="wash r r-sm">How one icon becomes twelve</summary>
+      <summary class="wash r r-sm">How one icon becomes sixteen</summary>
       <ul>
         <li><b>Grid.</b> 24 by 24. Lines stay between 2.25 and 21.75, so the icon has 1.5 of padding on every side.</li>
         <li><b>Stroke.</b> 1.5 by default. Outline tones can change it when used. Solid is baked at 1.5.</li>
-        <li><b>Rounded.</b> Full corner radius with corner smoothing, round line ends.</li>
+        <li><b>Rounded.</b> Full corner radius, round line ends. A square corner of a closed shape is a squircle, the same curve as our cards.</li>
+        <li><b>Pillow.</b> Rounded, with softer corners and sides that bow a little. A line inside the body is trimmed to the new edge.</li>
         <li><b>Standard.</b> 40% of the radius, plain circular corners, round line ends.</li>
         <li><b>Sharp.</b> No radius, square line ends, mitred joins. Curves that are part of the drawing stay curved.</li>
         <li><b>Duotone.</b> The body shape is filled at 40% under the outline.</li>
         <li><b>Twotone.</b> The shape marked secondary is drawn at 40%.</li>
         <li><b>Solid.</b> The body is filled and grown by half a stroke so it matches the outline size. Details are cut out of it as real paths, with no masks.</li>
-        <li><b>Families.</b> A badge, a slash for off, a container, a label or a scan frame is added to any base icon by one line, and all twelve variants follow.</li>
+        <li><b>Families.</b> A badge, a slash for off, a container, a label or a scan frame is added to any base icon by one line, and all sixteen variants follow.</li>
       </ul>
     </details>
   </main>
@@ -328,7 +329,7 @@ code.k { font: 12.5px/1.5 var(--mono); background: color-mix(in oklch, var(--tex
 <script>
 let ICONS = {};
 let SOURCES = {};
-const CORNERS = [["rounded", "Rounded"], ["standard", "Standard"], ["sharp", "Sharp"]];
+const CORNERS = [["rounded", "Rounded"], ["pillow", "Pillow"], ["standard", "Standard"], ["sharp", "Sharp"]];
 const TONES = [["stroke", "Stroke"], ["duotone", "Duotone"], ["twotone", "Twotone"], ["solid", "Solid"]];
 const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"];
 const state = { name: "mail", corner: "rounded", tone: "stroke", size: 24, q: "", cat: "", view: location.hash === "#guidelines" ? "guide" : "library", sec: "grid", stroke: 1.5, select: false, picked: [], color: "ink", custom: "#e5484d", fw: "SVG", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" };
@@ -602,7 +603,7 @@ function guide() {
   const fam = [["bell", "bell-plus", "Badge", "A small mark in the corner: plus, check, minus, cancel, dot."], ["bell", "bell-off", "Slash", "A diagonal line for off. The name ends in -off."], ["user", "user-circle", "Container", "The base inside a circle or square. The name ends in -circle or -square."], ["file", "file-pdf", "Label", "Short text drawn in our own one-line letters."]].filter(([a, b]) => ICONS[a] && ICONS[b]);
   const names = ["alarm-plus", "alert-circle", "bell-off", "file-pdf", "arrow-up-right", "user-check", "mail-arrow-down", "bar-chart"].filter((x) => ICONS[x]);
   $("guide-in").innerHTML = `
-  <header class="guide-top"><h1>Icon style guidelines</h1><p>The rules every Windesign icon follows. Each icon is drawn once on these rules, and the generator turns it into three corner styles and four tones. All ${n.toLocaleString("en")} icons in the library are built this way.</p></header>
+  <header class="guide-top"><h1>Icon style guidelines</h1><p>The rules every Windesign icon follows. Each icon is drawn once on these rules, and the generator turns it into four corner styles and four tones. All ${n.toLocaleString("en")} icons in the library are built this way.</p></header>
   ${card("grid", "Grid and live area", "24 x 24", `<div class="g-split"><div class="g-fig r r-in2">${gridFigure(base)}</div><div class="g-key">
       <div><i style="background:color-mix(in oklch, var(--accent-500) 22%, transparent)"></i><span><b>Padding.</b> The outer band stays empty. The edge of the stroke stops 1.5 from the frame on every side.</span></div>
       <div><i style="border:1.5px dashed var(--accent-500)"></i><span><b>Live area.</b> Centre lines stay between 2.25 and 21.75. The build fails if a shape leaves this area.</span></div>
@@ -610,7 +611,7 @@ function guide() {
       <p class="g-text">Every icon is drawn on a <b>24 by 24</b> grid. Coordinates sit on whole, half or quarter units, so lines stay crisp at small sizes.</p></div></div>`)}
   ${card("stroke", "Stroke", "1.5 default", `<div class="g-row">${[[1, "1", "Light, for large sizes"], [1.5, "1.5", "Default"], [2, "2", "Bold, for small sizes"]].map(([w, b, t]) => tile(spec(base, "rounded", "stroke", 56, w), b, t)).join("")}</div>
       <p class="g-text">Icons are drawn at <b>1.5</b>. The outline tones (stroke, duotone, twotone) can be set to 1 or 2 when used, and the shape does not change. <b>Solid</b> is baked at 1.5, so the stroke setting does not affect it.</p>`)}
-  ${card("corners", "Corner styles", "3 styles", `<div class="g-row">${[["rounded", "Rounded", "Full radius, smoothed"], ["standard", "Standard", "40% of the radius"], ["sharp", "Sharp", "No radius"]].map(([c, b, t]) => tile(spec(base, c, "stroke", 64), b, t)).join("")}</div>
+  ${card("corners", "Corner styles", "4 styles", `<div class="g-row">${[["rounded", "Rounded", "Squircle corners"], ["pillow", "Pillow", "Softer corners, sides bow"], ["standard", "Standard", "40% of the radius"], ["sharp", "Sharp", "No radius"]].map(([c, b, t]) => tile(spec(base, c, "stroke", 64), b, t)).join("")}</div>
       <div class="g-scroll"><table class="g-table"><thead><tr><th>Style</th><th>Corner radius</th><th>Line ends</th><th>Joins</th></tr></thead><tbody>
       <tr><td>Rounded</td><td>100% of the drawn radius, with corner smoothing</td><td>Round</td><td>Round</td></tr>
       <tr><td>Standard</td><td>40% of the drawn radius, plain circular corners</td><td>Round</td><td>Round</td></tr>
@@ -627,10 +628,10 @@ function guide() {
   ${card("anatomy", "Anatomy of an icon", "Draw once", `<div class="g-two"><div><h3>Parts</h3>${li(["<b>Body.</b> The main closed shape. It is filled in duotone and solid.", "<b>Details.</b> Lines and dots on top of the body. In solid they are cut out of it.", "<b>Secondary shape.</b> The one part that fades in twotone.", "<b>Tone-only details.</b> A few icons show a different detail in solid, such as the door of the home icon."])}</div>
       <div><h3>Shapes we draw with</h3>${li(["Rectangles, circles, lines and dots on the grid.", "Point paths, where each point carries its own corner radius.", "Free curves for forms a point list cannot describe, such as a heart or a cloud. These look the same in every corner style."])}</div></div>`)}
   ${card("families", "Families", "Compose", `<div class="g-row">${fam.map(([a, b, t, d]) => `<div class="g-spec r r-in2"><div class="g-plus">${spec(a, "rounded", "stroke", 40)}<em>to</em>${spec(b, "rounded", "stroke", 40)}</div><div><b>${t}</b><span>${d}</span></div></div>`).join("")}</div>
-      <p class="g-text">A new meaning is made from an existing icon wherever possible. One line adds a badge, a slash, a container, a label or a scan frame to a base icon, and all twelve variants follow. This keeps related icons identical in size and weight.</p>`)}
+      <p class="g-text">A new meaning is made from an existing icon wherever possible. One line adds a badge, a slash, a container, a label or a scan frame to a base icon, and all sixteen variants follow. This keeps related icons identical in size and weight.</p>`)}
   ${card("naming", "Naming", "kebab-case", `<div class="g-names">${names.map((x) => `<span class="g-name r r-chip">${spec(x, "rounded", "stroke", 18)}${x}</span>`).join("")}</div>
       ${li(["Lower case words joined by a hyphen.", "The object comes first and the modifier after it: <code class=\"k\">alarm-plus</code>, not plus-alarm.", "<code class=\"k\">-off</code> means the slashed version. <code class=\"k\">-circle</code> and <code class=\"k\">-square</code> mean a container.", "Short, plain names. Other names people search for are kept as tags, so search still finds the icon.", "Every icon belongs to exactly one category. The build fails if an icon has none."])}`)}
-  ${card("rules", "Do and avoid", "Checklist", `<div class="g-two"><div><h3>Do</h3>${li(["Draw every icon ourselves, from its name and meaning.", "Keep one clear body and as few details as the meaning needs.", "Use <code class=\"k\">currentColor</code>, so the icon takes the colour of the text around it.", "Mark an icon with no body as a line icon.", "Check all twelve variants before adding an icon, solid most of all."])}</div>
+  ${card("rules", "Do and avoid", "Checklist", `<div class="g-two"><div><h3>Do</h3>${li(["Draw every icon ourselves, from its name and meaning.", "Keep one clear body and as few details as the meaning needs.", "Use <code class=\"k\">currentColor</code>, so the icon takes the colour of the text around it.", "Mark an icon with no body as a line icon.", "Check all sixteen variants before adding an icon, solid most of all."])}</div>
       <div><h3>Avoid</h3>${li(["Copying or tracing paths from another icon library.", "Drawing brand or trademark logos.", "Letting any shape leave the live area.", "Masks, gradients or fixed colours inside an icon.", "A new drawing where a family of an existing icon would do."], false)}</div></div>`)}`;
 }
 let lastSec = null;
@@ -642,7 +643,7 @@ function draw() {
   if (state.theme) root.dataset.theme = state.theme;
   root.style.setProperty("--icon-size", state.size + "px");
   root.style.setProperty("--icon-color", colorCss());
-  $("total").textContent = `${names.length.toLocaleString("en")} icons, ${(names.length * 12).toLocaleString("en")} variants`;
+  $("total").textContent = `${names.length.toLocaleString("en")} icons, ${(names.length * 16).toLocaleString("en")} variants`;
   if (!$("mark").innerHTML) $("mark").innerHTML = icon("sparkle", 18, "solid");
   for (const el of document.querySelectorAll("svg[data-icon]")) el.outerHTML = icon(el.dataset.icon, Number(el.dataset.size));
 
