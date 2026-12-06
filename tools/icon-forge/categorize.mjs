@@ -1,4 +1,4 @@
-// node categorize.mjs <coverage-report.md>  ->  glyphs/categories.json
+// node categorize.mjs [coverage-report.md]  ->  glyphs/categories.json
 // One category per icon. Starts from the reference list's categories (read from the
 // coverage report), then fills the rest from the icon it was composed from, or by name.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -7,10 +7,14 @@ import charts from "./glyphs/charts.mjs";
 
 const RENAME = { "Arrows & Chevrons": "Arrows", Automotive: "Transport", Building: "Buildings & Home", "Charts & Graphs": "Charts", "Money & Payments": "Money", "Web3 & Crypto": "Money", "AR / VR": "Devices", "Apps & Social": "General", Weather: "Weather & Nature" };
 const cat = {};
-const md = readFileSync(process.argv[2], "utf8").split("## Covered")[1];
-for (const m of md.matchAll(/\*\*(.+?)\*\*: (.+)/g)) for (const pair of m[2].split(", ")) cat[pair.split(" → ")[1].trim()] ??= RENAME[m[1]] || m[1];
+// Without a report, the categories already on file are kept and only new icons are placed.
+if (process.argv[2]) {
+  const md = readFileSync(process.argv[2], "utf8").split("## Covered")[1];
+  for (const m of md.matchAll(/\*\*(.+?)\*\*: (.+)/g)) for (const pair of m[2].split(", ")) cat[pair.split(" → ")[1].trim()] ??= RENAME[m[1]] || m[1];
+} else Object.assign(cat, JSON.parse(readFileSync(new URL("./glyphs/categories.json", import.meta.url), "utf8")));
 for (const g of charts) if (g.tags.includes("chart")) cat[g.name] = "Charts";
 const RULES = [
+  [/^coins$|hand-coin|calculator/, "Money"], [/lungs|heart-pulse/, "Medical"], [/shopping-basket/, "Money"], [/^chevrons/, "Arrows"],
   [/sparkle|^ai|bot$|prompt|neural|robot/, "AI"], [/chart|graph|gauge|trend|kpi|presentation/, "Charts"], [/^arrow|^chevron|^corner|swap|rotate|expand|collapse|uturn/, "Arrows"],
   [/^file|^folder|clipboard|archive|bookmark|^note|receipt|invoice/, "Files & Folders"], [/^git|code|braces|terminal|database|server|cloud-|package|container|link/, "Development"],
   [/^user|^users|person|people|id-/, "Users"], [/lock|shield|key|eye|fingerprint|scan/, "Security"], [/calendar|clock|alarm|timer|hourglass|history/, "Time"],
@@ -34,4 +38,4 @@ const outMap = Object.fromEntries(glyphs.map((g) => [g.name, FIX[g.name] || find
 writeFileSync(new URL("./glyphs/categories.json", import.meta.url), JSON.stringify(outMap, null, 0).replace(/","/g, '",\n"') + "\n");
 const n = {}; for (const c of Object.values(outMap)) n[c] = (n[c] || 0) + 1;
 console.log(Object.entries(n).sort().map(([k, v]) => `${k} ${v}`).join(", "));
-console.log("by rule or default:", glyphs.filter((g) => !cat[g.name]).map((g) => `${g.name}=${outMap[g.name]}`).join(" "));
+if (process.argv[2]) console.log("by rule or default:", glyphs.filter((g) => !cat[g.name]).map((g) => `${g.name}=${outMap[g.name]}`).join(" "));
