@@ -12,7 +12,7 @@ import { COMPONENT_GROUPS, isDocsRoute, useRoute } from "./site/routes";
 import { SiteFooter } from "./site/site-footer";
 import { SiteHeader } from "./site/site-header";
 
-// The icon library carries all 1,320 icons, so it and My account (which shows them) load on their own.
+// The icon library carries all 1,374 icons, so it and My account (which shows them) load on their own.
 const IconsPage = lazy(() => import("./site/icons-page").then((m) => ({ default: m.IconsPage })));
 const AccountPage = lazy(() => import("./site/account-page").then((m) => ({ default: m.AccountPage })));
 

@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import glyphs from "./glyphs/all.mjs";
 import charts from "./glyphs/charts.mjs";
+import health from "./glyphs/health.mjs";
 
 const RENAME = { "Arrows & Chevrons": "Arrows", Automotive: "Transport", Building: "Buildings & Home", "Charts & Graphs": "Charts", "Money & Payments": "Money", "Web3 & Crypto": "Money", "AR / VR": "Devices", "Apps & Social": "General", Weather: "Weather & Nature" };
 const cat = {};
@@ -13,6 +14,7 @@ if (process.argv[2]) {
   for (const m of md.matchAll(/\*\*(.+?)\*\*: (.+)/g)) for (const pair of m[2].split(", ")) cat[pair.split(" → ")[1].trim()] ??= RENAME[m[1]] || m[1];
 } else Object.assign(cat, JSON.parse(readFileSync(new URL("./glyphs/categories.json", import.meta.url), "utf8")));
 for (const g of charts) if (g.tags.includes("chart")) cat[g.name] = "Charts";
+for (const g of health) cat[g.name] = g.name === "signpost" ? "Navigation" : g.name === "bench" ? "Buildings & Home" : "Medical";
 const RULES = [
   [/^coins$|hand-coin|calculator/, "Money"], [/lungs|heart-pulse/, "Medical"], [/shopping-basket/, "Money"], [/^chevrons/, "Arrows"],
   [/sparkle|^ai|bot$|prompt|neural|robot/, "AI"], [/chart|graph|gauge|trend|kpi|presentation/, "Charts"], [/^arrow|^chevron|^corner|swap|rotate|expand|collapse|uturn/, "Arrows"],
