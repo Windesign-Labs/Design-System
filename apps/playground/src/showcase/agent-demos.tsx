@@ -174,6 +174,7 @@ export function RunDrawerDemo() {
           })}
         </div>
         <RunDrawer
+          attached
           title="Test run #2088"
           state={state}
           elapsed={Math.min(now, RUN_TOTAL)}

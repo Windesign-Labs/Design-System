@@ -246,6 +246,12 @@ export interface RunDrawerProps {
   onStop?: () => void;
   /** Body height in px; drag the top edge to change it. */
   defaultHeight?: number;
+  /**
+   * Docked under another surface (a canvas, an editor) that it joins: the top
+   * corners go square to meet that surface's square bottom, the shadow goes, and
+   * the shared edge reads as one divider line. The resize grip shows on hover.
+   */
+  attached?: boolean;
   className?: string;
 }
 
@@ -291,6 +297,7 @@ export function RunDrawer({
   onOpenChange,
   onStop,
   defaultHeight = 260,
+  attached = false,
   className,
 }: RunDrawerProps) {
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
@@ -331,7 +338,7 @@ export function RunDrawer({
 
   const status = RUN_STATE[state];
   return (
-    <section aria-label={`${title}, ${status.label}`} className={cx("@container relative flex min-w-0 flex-col rounded-t-panel border border-b-0 border-line bg-surface shadow-raised", className)}>
+    <section aria-label={`${title}, ${status.label}`} className={cx("@container relative flex min-w-0 flex-col border border-b-0 border-line bg-surface", attached ? "rounded-none" : "rounded-t-panel shadow-raised", className)}>
       {isOpen && (
         <div
           role="separator"
@@ -348,7 +355,12 @@ export function RunDrawer({
           }}
           className="group absolute inset-x-0 -top-1.5 z-10 flex h-3 cursor-row-resize justify-center outline-none"
         >
-          <span className="mt-1 h-1 w-10 rounded-full bg-line transition-colors duration-(--ds-motion-duration-base) group-hover:bg-line-field group-focus-visible:bg-accent-600" />
+          <span
+            className={cx(
+              "mt-1 h-1 w-10 rounded-full bg-line transition-[background-color,opacity] duration-(--ds-motion-duration-base) ease-in-out group-hover:bg-line-field group-focus-visible:bg-accent-600 motion-reduce:transition-none",
+              attached && "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+            )}
+          />
         </div>
       )}
       <header className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 px-3 pt-3 pb-1">
@@ -383,7 +395,7 @@ export function RunDrawer({
               <Tab id="data">Data</Tab>
             </TabList>
             <TabPanel id="steps" className="outline-none">
-              <div ref={stepsRef} className="overflow-auto" style={{ height }}>
+              <div ref={stepsRef} className="overflow-auto pe-2.5" style={{ height }}>
                 <div className="sticky top-0 z-[1] grid grid-cols-[minmax(6rem,1fr)_minmax(0,1.5fr)_3rem] @lg:grid-cols-[minmax(9rem,14rem)_1fr_3.5rem] items-end gap-3 border-b border-line bg-surface py-2 text-caption text-fg-tertiary">
                   <span />
                   <span className="relative h-4">
@@ -406,7 +418,7 @@ export function RunDrawer({
               </div>
             </TabPanel>
             <TabPanel id="log" className="outline-none">
-              <ol ref={logRef} className="overflow-auto py-2 font-mono text-caption leading-5" style={{ height }}>
+              <ol ref={logRef} className="overflow-auto py-2 pe-2.5 font-mono text-caption leading-5" style={{ height }}>
                 {log.map((l, i) => (
                   <li key={i} className="flex animate-reveal gap-3 px-1">
                     <span className="w-12 shrink-0 text-end tabular-nums text-fg-tertiary select-none">{(l.at / 1000).toFixed(1)}s</span>
@@ -417,7 +429,7 @@ export function RunDrawer({
               </ol>
             </TabPanel>
             <TabPanel id="data" className="outline-none">
-              <div className="flex flex-col gap-2 overflow-auto py-3" style={{ height }}>
+              <div className="flex flex-col gap-2 overflow-auto py-3 pe-2.5" style={{ height }}>
                 {steps.filter((s) => s.input || s.output).length === 0 && <p className="py-8 text-center text-body-sm text-fg-tertiary">No data yet.</p>}
                 {steps.filter((s) => s.input || s.output).map((s) => (
                   <div key={s.id} className="grid gap-2 rounded-tile border border-line p-3 sm:grid-cols-2">

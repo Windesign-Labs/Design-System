@@ -10,6 +10,9 @@ A component is added to the system only when nothing existing does the job
       classes.
 - [ ] Follows the Cawar radius rule and both radius options (no fixed
       `rounded-[…]`).
+- [ ] If it can dock against another surface, it has an `attached` mode:
+      square corners on the joined side, no shadow there, one 1px divider
+      ([team.md](team.md), "Joined surfaces are one shape").
 
 ## Motion (built in, not added later)
 - [ ] Hover, press, focus and selection all ease with the motion tokens

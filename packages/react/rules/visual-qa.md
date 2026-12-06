@@ -21,6 +21,7 @@ loads light and dark, at 1440 and 390 wide, then:
 | **Hover** | Hovering a button, link, tab or row changes almost nothing (invisible), or changes too much (loud: more than a 12% average change). |
 | **Instant hover** | A hoverable element has no transition. |
 | **Concentric corners** | A tile in a framed card's inset doesn't use the panel's radius. |
+| **Joined seams** | Two bordered boxes meet edge to edge (stacked, or side by side) and any corner where they join is round, or both draw the shared edge so it shows as a double line. |
 | **Theme** | The page has light-only fills or text that disappears in dark. |
 | **Balance** | Two side-by-side cards in one row end more than 48px apart, or a card has a tall empty area. |
 | **Empty controls** | A Select or field shows no value and no placeholder. |

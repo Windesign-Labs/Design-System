@@ -196,7 +196,7 @@ server.registerTool(
         title: "Get the review checklist",
         description:
             "The checks before sign-off: the visual QA run after every deploy (npx windesign-ds check <url>: overflow, " +
-            "clipped text, hover, concentric corners, balance, dark theme) and the definition of done for a new component.",
+            "clipped text, hover, concentric corners, joined seams, balance, dark theme) and the definition of done for a new component.",
         annotations: readOnly,
     },
     async () => text(`${loadTeamRule("visual-qa")}\n\n${loadTeamRule("new-component")}`),

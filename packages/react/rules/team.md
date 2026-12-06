@@ -28,6 +28,16 @@ agent and let the manager hand work between them.
   holes, related things close together, the key content in the first screen.
 - When a component is missing or almost fits, adds or extends it in the
   system first ([new-component.md](new-component.md)), then uses it.
+- **Joined surfaces are one shape.** When two cards or panels meet edge to
+  edge (a canvas with a run drawer docked under it, a header bar on a table,
+  a toolbar on an editor), only the outside corners of the whole stack are
+  round. Every corner where they meet is square on **both** sides: the upper
+  box's bottom corners and the lower box's top corners (for side-by-side
+  boxes, the inner left and right corners). A round corner against a square one
+  leaves a notch at the seam. The shared edge is one 1px divider: one box
+  overlaps the other by its border (`-mb-px`), or one of them drops that edge.
+  Never two lines, a gap, or a shadow along it. Components that dock take
+  an `attached` prop (for example `RunDrawer attached`) that does this.
 
 ### 3. Motion designer
 - Owns [motion.md](motion.md). Makes sure every state change eases, selection
