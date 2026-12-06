@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   AlertDialog,
   Button,
@@ -28,7 +28,6 @@ import { iconNamed, useChromeIcons } from "./icon-catalog";
 import { FRAMEWORKS, MONO, NOTES, fileFor, snippet, type CodeInput, type Framework } from "./icon-code";
 import { CORNERS, loadSources, sourceOf, svgString, useIconData, type Corner, type IconRecord, type Variant } from "./icon-data";
 import { IconGuide, GUIDE_SECTIONS } from "./icon-guide";
-import { animated, animatedParts, moves, setMotionIcons } from "./icon-motion";
 import { FREE_ICONS, TONES, newIcons, remaining, takeIcons, useIconUsage, type IconTone } from "./icon-usage";
 import { saveBlob, zip } from "./zip";
 
@@ -50,15 +49,6 @@ type Swatch = "ink" | "accent" | "custom";
 
 export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** The forge data is the motion code's data too. */
-let motionReady = false;
-function useMotion(icons: Record<string, IconRecord>) {
-  if (!motionReady) {
-    setMotionIcons(icons);
-    motionReady = true;
-  }
-}
-
 const desktopQuery = "(min-width: 1024px)";
 const subscribeMedia = (l: () => void) => {
   const m = window.matchMedia(desktopQuery);
@@ -67,12 +57,6 @@ const subscribeMedia = (l: () => void) => {
 };
 const useDesktop = () => useSyncExternalStore(subscribeMedia, () => window.matchMedia(desktopQuery).matches, () => true);
 
-const reduceMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** The icon as markup: animated where it has a motion, otherwise still. */
-function show(name: string, v: Variant, size: number, stroke: number) {
-  return (animated(name, v, size, stroke) as string | null) || svgString(v, size, stroke);
-}
 
 async function copyText(text: string) {
   try {
@@ -100,22 +84,12 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
   const [picked, setPicked] = useState<string[]>([]);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [ask, setAsk] = useState<{ need: number } | null>(null);
-  const [animatedSet, setAnimatedSet] = useState<Set<string> | null>(null);
   useChromeIcons();
   const data = useIconData(corner);
   const { icons, names, ready } = data;
-  useMotion(icons);
   useEffect(() => {
     loadSources().catch(() => undefined);
   }, []);
-
-  // Which icons move: worked out from their shapes once the rounded set is in, after the grid has drawn.
-  const roundedIn = names.length > 0 && Boolean(icons[names[0]!]?.rounded);
-  useEffect(() => {
-    if (!roundedIn || animatedSet) return;
-    const id = window.setTimeout(() => setAnimatedSet(new Set(names.filter((n) => moves(n)))), 300);
-    return () => window.clearTimeout(id);
-  }, [roundedIn, names, animatedSet]);
 
   const categories = useMemo(() => [...new Set(names.map((n) => icons[n]!.category))].sort(), [names, icons]);
   const category = slug === ANIMATED ? ANIMATED : (categories.find((c) => catSlug(c) === slug) ?? "");
@@ -126,8 +100,8 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
     [names, icons, q],
   );
   const shown = useMemo(
-    () => found.filter((n) => !category || (category === ANIMATED ? animatedSet?.has(n) : icons[n]!.category === category)),
-    [found, category, animatedSet, icons],
+    () => (category === ANIMATED ? [] : found.filter((n) => !category || icons[n]!.category === category)),
+    [found, category, icons],
   );
   const counts = useMemo(() => {
     const per: Record<string, number> = {};
@@ -145,8 +119,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
   const input = (n: string): CodeInput | null => {
     const v = icons[n]?.[corner]?.[tone];
     if (!v) return null;
-    const motion = tone === "stroke" ? (animatedParts(n, v) as CodeInput["motion"]) : null;
-    return { name: n, variant: v, corner, tone, stroke, motion };
+    return { name: n, variant: v, corner, tone, stroke };
   };
   const codeFor = (list: string[]) =>
     list
@@ -209,7 +182,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
     if (!ready) return out;
     for (const n of shown) {
       const v = icons[n]![corner]![tone];
-      out.set(n, show(n, v, size, stroke));
+      out.set(n, svgString(v, size, stroke));
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -222,11 +195,12 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
     const catIcon = (c: string) => iconNamed("stroke", CAT_ICON[c] ?? "circle");
     const items: SideNavItem[] = [
       { id: "", label: "All icons", href: "#/icons", icon: iconNamed("stroke", "grid"), badge: found.length.toLocaleString("en") },
-      { id: ANIMATED, label: "Animated", href: `#/icons/${ANIMATED}`, icon: iconNamed("stroke", "sparkles", "sparkle"), badge: animatedSet ? found.filter((n) => animatedSet.has(n)).length : "…" },
+      // Animated icons aren't released yet; they come out ten at a time.
+      { id: ANIMATED, label: "Animated", href: `#/icons/${ANIMATED}`, icon: iconNamed("stroke", "sparkles", "sparkle"), badge: "Soon" },
       ...categories.map((c) => ({ id: catSlug(c), label: c, href: `#/icons/${catSlug(c)}`, icon: catIcon(c), badge: counts[c] ?? 0 })),
     ];
     return [{ title: "Categories", items }];
-  }, [categories, counts, found, animatedSet]);
+  }, [categories, counts, found]);
 
   const guideSections = useMemo(
     () => [{ title: "Guidelines", items: GUIDE_SECTIONS.map((s) => ({ id: s.id, label: s.label, href: `#/icons/guidelines/${s.id}`, icon: iconNamed("stroke", s.icon, "circle") })) }],
@@ -266,7 +240,6 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
         fw={fw}
         picked={many ? picked : null}
         code={codeFor(targets)}
-        moving={Boolean(animatedSet?.has(name))}
         allowance={allowance}
         onCorner={setCorner}
         onTone={setTone}
@@ -370,15 +343,17 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                   }
                   action={
                     <span className="flex items-center gap-2">
-                      <Chip variant="compact" color="neutral" className="tabular-nums">
-                        {selecting ? `${picked.length} selected` : shown.length.toLocaleString("en")}
-                      </Chip>
+                      {category !== ANIMATED && (
+                        <Chip variant="compact" color="neutral" className="tabular-nums">
+                          {selecting ? `${picked.length} selected` : shown.length.toLocaleString("en")}
+                        </Chip>
+                      )}
                       {many && (
                         <Button size="xs" variant="tertiary" onPress={() => setPicked([])}>
                           Clear
                         </Button>
                       )}
-                      <Button
+                      {category !== ANIMATED && <Button
                         size="xs"
                         variant={selecting ? "primary" : "secondary"}
                         onPress={() => {
@@ -387,7 +362,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                         }}
                       >
                         {selecting ? "Done" : "Select"}
-                      </Button>
+                      </Button>}
                     </span>
                   }
                 />
@@ -409,11 +384,13 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                         <Skeleton key={i} className="h-24 w-full" />
                       ))}
                     </div>
+                  ) : category === ANIMATED ? (
+                    <AnimatedSoon icons={icons} />
                   ) : shown.length === 0 ? (
                     <EmptyState
                       size="sm"
-                      title={category === ANIMATED && !animatedSet ? "Finding the animated icons" : "No icon matches"}
-                      description={category === ANIMATED && !animatedSet ? "One moment." : "Try another word, or another category."}
+                      title="No icon matches"
+                      description="Try another word, or another category."
                     />
                   ) : (
                     <ul key={`${category}|${q}`} className="grid animate-reveal grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] gap-1">
@@ -464,6 +441,44 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
   );
 }
 
+/* Animated icons come out ten at a time. Until then the Animated view shows one
+   big teaser: the alarm clock, its hands turning and its bells ringing. */
+const TEASER_CSS = `
+.wd-soon .tz-hand,.wd-soon .tz-ear{transform-origin:12px 13px}
+@media (prefers-reduced-motion:no-preference){
+.wd-soon .tz-min{animation:tz-turn 2.4s var(--ds-motion-easing-glide) infinite}
+.wd-soon .tz-hour{animation:tz-turn 4.8s var(--ds-motion-easing-glide) infinite}
+.wd-soon .tz-ear{animation:tz-ring 2.4s var(--ds-motion-easing-glide) infinite}}
+@keyframes tz-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes tz-ring{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(12deg)}70%{transform:rotate(-10deg)}78%{transform:rotate(6deg)}86%{transform:rotate(-3deg)}}`;
+
+function AnimatedSoon({ icons }: { icons: Record<string, IconRecord> }) {
+  const svg = useMemo(() => {
+    const v = icons.alarm?.rounded?.stroke;
+    const d = v?.body.match(/^<path d="([^"]+)"\/>$/);
+    const parts = d?.[1]!.split(/(?=M)/);
+    const nums = parts?.[1]?.match(/-?\d*\.?\d+/g)?.map(Number);
+    if (!v || !parts || parts.length < 4 || !nums || nums.length < 4) {
+      const fallback = icons.sparkles?.rounded?.stroke;
+      return fallback ? svgString(fallback, 144) : "";
+    }
+    const [face, , earL, earR] = parts;
+    const a = Object.entries(v.attrs).map(([k, x]) => ` ${k}="${x}"`).join("");
+    return `<svg viewBox="0 0 24 24" width="144" height="144" style="overflow:visible"${a}><path d="${face}"/><path class="tz-hand tz-hour" d="M12 13L${nums.at(-2)} ${nums.at(-1)}"/><path class="tz-hand tz-min" d="M${nums[0]} ${nums[1]}L12 13"/><path class="tz-ear" d="${earL}"/><path class="tz-ear" d="${earR}"/></svg>`;
+  }, [icons]);
+  return (
+    <div className="wd-soon flex animate-reveal flex-col items-center justify-center gap-3 px-6 pt-16 pb-20 text-center text-fg">
+      <style>{TEASER_CSS}</style>
+      <span aria-hidden className="mb-2 flex size-36 items-center justify-center" dangerouslySetInnerHTML={{ __html: svg }} />
+      <Chip variant="compact" color="rose">
+        Soon
+      </Chip>
+      <h2 className="text-title-sm-strong text-balance">Animated icons will be launching soon</h2>
+      <p className="max-w-[40ch] text-body-sm text-pretty text-fg-secondary">We are releasing them in small batches, ten at a time.</p>
+    </div>
+  );
+}
+
 function BrandMark() {
   const Mark = iconNamed("solid", "sparkle");
   return <Mark size={18} />;
@@ -490,7 +505,7 @@ const IconTile = memo(function IconTile({
   const CopyIcon = iconNamed("stroke", "copy");
   const on = active || picked === true;
   return (
-    <li className="wd-icon-cell group/tile relative min-w-0 [contain-intrinsic-size:auto_6rem] [content-visibility:auto]">
+    <li className="group/tile relative min-w-0 [contain-intrinsic-size:auto_6rem] [content-visibility:auto]">
       <button
         type="button"
         onClick={() => onChoose(name)}
@@ -561,7 +576,6 @@ function Inspector({
   fw,
   picked,
   code,
-  moving,
   allowance,
   onCorner,
   onTone,
@@ -586,7 +600,6 @@ function Inspector({
   fw: Framework;
   picked: string[] | null;
   code: string;
-  moving: boolean;
   allowance: ReactNode;
   onCorner: (c: Corner) => void;
   onTone: (t: IconTone) => void;
@@ -598,30 +611,11 @@ function Inspector({
   onCopy: () => void;
   onDownload: () => void;
 }) {
-  const preview = useRef<HTMLDivElement>(null);
   const variant = record[corner]![tone];
   const sourceText = sourceOf(name);
   const many = picked && picked.length > 0;
 
-  // An animated icon plays once when it's chosen; hovering the preview plays it again.
-  useEffect(() => {
-    const el = preview.current;
-    if (!el || !moving || many || reduceMotion()) return;
-    el.classList.remove("play");
-    void el.offsetWidth;
-    el.classList.add("play");
-    const id = window.setTimeout(() => el.classList.remove("play"), 1000);
-    return () => window.clearTimeout(id);
-  }, [name, tone, corner, moving, many]);
-
   const notes = [
-    moving && !many
-      ? tone === "stroke"
-        ? fw === "SVG" || fw === "React"
-          ? "This icon is animated: hover the preview to play it. The code carries the motion and plays on hover."
-          : "This icon is animated: hover the preview to play it. The motion is in the SVG and React formats; this format gives the still icon."
-        : "The animation is on the Stroke variant for now."
-      : "",
     tone === "solid" && stroke !== 1.5 ? "Solid icons are baked at 1.5, so the stroke setting doesn't change them." : "",
     NOTES[fw] ?? "",
   ].filter(Boolean);
@@ -645,9 +639,8 @@ function Inspector({
         />
         <CardPanel className="flex flex-col gap-4 p-4">
           <div
-            ref={preview}
             key={many ? "many" : name}
-            className={cx("wd-icon-preview flex h-40 animate-reveal items-center justify-center rounded-tile bg-sunken", many && "flex-wrap content-center gap-2 px-4")}
+            className={cx("flex h-40 animate-reveal items-center justify-center rounded-tile bg-sunken", many && "flex-wrap content-center gap-2 px-4")}
             style={{ color }}
           >
             {many ? (
@@ -659,7 +652,7 @@ function Inspector({
                 {picked.length > 11 && <b className="text-body-sm-strong text-fg-secondary">+{picked.length - 11}</b>}
               </>
             ) : (
-              <span aria-hidden className="flex size-24 items-center justify-center" dangerouslySetInnerHTML={{ __html: show(name, variant, 96, stroke) }} />
+              <span aria-hidden className="flex size-24 items-center justify-center" dangerouslySetInnerHTML={{ __html: svgString(variant, 96, stroke) }} />
             )}
           </div>
 
@@ -668,8 +661,8 @@ function Inspector({
               {TONES.map((t) => {
                 const v = record[corner]![t.id];
                 return (
-                  <SegmentedControlItem key={t.id} id={t.id} aria-label={t.label} className="wd-icon-tone h-11 text-fg">
-                    <span aria-hidden className="flex size-6 items-center justify-center" dangerouslySetInnerHTML={{ __html: show(name, v, 24, stroke) }} />
+                  <SegmentedControlItem key={t.id} id={t.id} aria-label={t.label} className="h-11 text-fg">
+                    <span aria-hidden className="flex size-6 items-center justify-center" dangerouslySetInnerHTML={{ __html: svgString(v, 24, stroke) }} />
                   </SegmentedControlItem>
                 );
               })}

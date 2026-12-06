@@ -24,8 +24,6 @@ export interface CodeInput {
   corner: Corner;
   tone: IconTone;
   stroke: number;
-  /** The icon's motion, when it has one and the tone is stroke. */
-  motion?: { inner: string; style: string } | null;
 }
 
 function attrsOf(v: Variant, stroke: number) {
@@ -40,22 +38,12 @@ const bodyLines = (v: Variant, pad: string) =>
     .map((l) => pad + l)
     .join("\n");
 
-export function snippet(fw: Framework, { name, variant: v, corner, tone, stroke, motion: an }: CodeInput): string {
+export function snippet(fw: Framework, { name, variant: v, corner, tone, stroke }: CodeInput): string {
   const a = attrsOf(v, stroke);
   const Name = pascal(name) + "Icon";
   const html = Object.entries(a).map(([k, x]) => `${k}="${x}"`).join(" ");
   const jsx = Object.entries(a).map(([k, x]) => `${camelAttr(k)}="${x}"`).join(" ");
   const file = `wd.${name}.${corner}.${tone}`;
-  if (an && fw === "SVG") return `<svg xmlns="http://www.w3.org/2000/svg" class="wd-anim" width="24" height="24" viewBox="0 0 24 24" ${html} style="overflow:visible">\n  <style>${an.style}</style>\n  ${an.inner}\n</svg>`;
-  if (an && fw === "React") {
-    const key = (k: string) => (k.startsWith("--") ? `"${k}"` : camelAttr(k));
-    const body = an.inner
-      .replace(/ class="/g, ` className="`)
-      .replace(/ style="([^"]+)"/g, (_, st: string) => ` style={{ ${st.split(";").map((x) => { const i = x.indexOf(":"); return `${key(x.slice(0, i))}: "${x.slice(i + 1)}"`; }).join(", ")} }}`)
-      .replace(/\/>/g, " />")
-      .replace(/></g, ">\n      <");
-    return `const motion = \`${an.style}\`;\n\n/** Plays when the icon, or the button or link around it, is hovered. */\nexport function ${Name}({ size = 24, className = "", ...props }) {\n  return (\n    <svg xmlns="http://www.w3.org/2000/svg" className={\`wd-anim \${className}\`} width={size} height={size} viewBox="0 0 24 24" ${jsx} style={{ overflow: "visible" }} aria-hidden="true" {...props}>\n      <style>{motion}</style>\n      ${body}\n    </svg>\n  );\n}`;
-  }
   switch (fw) {
     case "SVG":
       return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ${html}>\n${bodyLines(v, "  ")}\n</svg>`;

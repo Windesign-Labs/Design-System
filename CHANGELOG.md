@@ -109,7 +109,8 @@ interactions rebuilt on our own components (each page has a Replay demo).
   its variant, corner style (Rounded, Pillow, Standard, Sharp), colour,
   format (SVG, React, React Native, Vue, Svelte, Angular, Astro, Flutter,
   Swift), size and stroke, its code and how it is drawn. Select mode takes
-  several icons at once as a ZIP. Animated icons play on hover. A Guidelines
+  several icons at once as a ZIP. Animated icons are not released yet: the
+  Animated view shows one "launching soon" teaser. A Guidelines
   view shows the grid, strokes, corners, tones and naming rules. The data is
   made from the forge at build time (`apps/playground/scripts/icon-data.mjs`).
   Without signing in, 10 different icons can be taken (the same icon again is
