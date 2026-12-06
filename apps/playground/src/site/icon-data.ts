@@ -44,10 +44,25 @@ const bump = () => {
 };
 const pending = new Map<string, Promise<void>>();
 
+/* The files are packed (deflated, then scrambled with a key made per build) so the
+   set isn't served as open JSON; see scripts/icon-data.mjs. The key file is
+   generated, so it's read through a glob, which is empty instead of an error
+   when it hasn't been made yet. */
+const keyModule = Object.values(import.meta.glob<{ ICON_KEY: string }>("./icon-key.gen.ts", { eager: true }))[0];
+const KEY = Uint8Array.from(atob(keyModule?.ICON_KEY ?? ""), (c) => c.charCodeAt(0));
+
+/** Mirrors scripts/icon-pack.mjs (scramble), which is its own inverse. */
+function unscramble(bytes: Uint8Array<ArrayBuffer>) {
+  for (let i = 0; i < bytes.length; i++) bytes[i] = bytes[i]! ^ KEY[i & 31]! ^ ((Math.imul(i, 2654435761) >>> 24) & 0xff);
+  return bytes;
+}
+
 async function getJson<T>(file: string): Promise<T> {
-  const res = await fetch(base + file);
+  const res = await fetch(base + file.replace(/\.json$/, ".bin"), { credentials: "same-origin" });
   if (!res.ok) throw new Error(`${file}: ${res.status}`);
-  return (await res.json()) as T;
+  const packed = unscramble(new Uint8Array(await res.arrayBuffer()));
+  const text = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  return JSON.parse(text) as T;
 }
 
 function once(key: string, run: () => Promise<void>) {
