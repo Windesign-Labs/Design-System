@@ -1,4 +1,6 @@
-// node build.mjs  ->  out/svg/<corner>/<tone>/<name>.svg, out/icons.json, out/showcase.html
+// node build.mjs  ->  out/svg/<corner>/<tone>/<name>.svg, out/icons.json, out/sources.json
+// The library page is the website's Icons page (apps/playground, #/icons); forge.html
+// there builds it as a page of its own.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,7 +39,4 @@ const sources = Object.fromEntries(glyphs.map((g) => {
   return [g.name, g.made ? `// Not drawn by hand. Built from another icon:\n${g.made}` : `// From glyphs/pack.mjs\n${JSON.stringify({ name: g.name, kind: g.kind, shapes: g.shapes }, null, 1)}`];
 }));
 writeFileSync(join(out, "sources.json"), lines(Object.entries(sources)));
-writeFileSync(join(out, "index.html"), readFileSync(join(here, "showcase.template.html"), "utf8"));
-mkdirSync(join(out, "fonts"), { recursive: true });
-for (const f of ["inter-latin.woff2", "inter-latin-ext.woff2", "jetbrains-mono-latin.woff2"]) writeFileSync(join(out, "fonts", f), readFileSync(join(here, "fonts", f)));
 console.log(`${Object.keys(data).length} glyphs x ${Object.keys(CORNERS).length} corners x ${TONES.length} tones = ${Object.keys(data).length * Object.keys(CORNERS).length * TONES.length} icons`);
