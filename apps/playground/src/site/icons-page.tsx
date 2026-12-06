@@ -176,7 +176,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
     if (!desktop && !selecting) setInspectorOpen(true);
   };
 
-  // Tiles keep their markup until what they show changes, so a click redraws two tiles, not 1,320.
+  // Tiles keep their markup until what they show changes, so a click redraws two tiles, not 1,374.
   const tileHtml = useMemo(() => {
     const out = new Map<string, string>();
     if (!ready) return out;
@@ -304,7 +304,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
             <div className="sticky top-14 z-20 flex flex-col gap-2 border-b border-line bg-canvas/85 px-4 py-3 backdrop-blur-md sm:px-6 lg:top-0">
               <SearchField
                 aria-label="Search icons"
-                placeholder={`Search ${total ? total.toLocaleString("en") : "1,320"} icons by name or tag`}
+                placeholder={`Search ${total ? total.toLocaleString("en") : "1,374"} icons by name or tag`}
                 value={query}
                 onChange={setQuery}
               />

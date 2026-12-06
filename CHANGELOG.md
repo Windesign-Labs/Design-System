@@ -5,6 +5,17 @@ All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styl
 
 ## Unreleased
 
+### 54 healthcare icons
+
+- Smart Icons grows from 1,320 to 1,374 icons with a healthcare pack in the
+  Medical category: supplies (`VialIcon`, `BandageIcon`, `IvBagIcon`,
+  `InhalerIcon`, `TestTubeIcon`), people (`DoctorIcon`, `NurseIcon`,
+  `SurgeonIcon`), body (`ToothIcon`, `SpineIcon`, `RibsIcon`, `JointIcon`,
+  `HeartOrganIcon`), equipment (`HospitalBedIcon`, `StretcherIcon`,
+  `EcgMonitorIcon`, `MriIcon`, `BloodPressureIcon`) and places
+  (`HospitalIcon`, `AmbulanceIcon`, `HospitalSignIcon`). Each comes in all four
+  corner styles and four tones.
+
 ### Joined cards read as one shape
 
 - `RunDrawer` takes `attached` for when it is docked under a canvas or editor:
