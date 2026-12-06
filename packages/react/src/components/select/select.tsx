@@ -15,7 +15,8 @@ import {
   SelectValue as AriaSelectValue,
 } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiCheckLine, RiSearchLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { SearchIcon } from "../../icons/generated/search";
 import type {
   ListBoxItemProps as AriaListBoxItemProps,
   SelectProps as AriaSelectProps,
@@ -161,7 +162,7 @@ export function Select<T extends object>({
               <Autocomplete filter={contains}>
                 <SearchField aria-label={searchPlaceholder} autoFocus className="mb-1.5">
                   <Group className={(state) => fieldShell(state, "sm")}>
-                    <RiSearchLine aria-hidden className="size-4 shrink-0" />
+                    <SearchIcon aria-hidden className="size-4 shrink-0" />
                     <Input placeholder={searchPlaceholder} className={cx(FIELD_INPUT, "text-body-sm [&::-webkit-search-cancel-button]:hidden")} />
                   </Group>
                 </SearchField>
@@ -209,7 +210,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
       {(state) => (
         <>
           <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
-          {state.isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
+          {state.isSelected && <CheckIcon aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
         </>
       )}
     </AriaListBoxItem>

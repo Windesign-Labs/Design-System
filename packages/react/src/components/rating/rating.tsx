@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
-import { RiStarFill, RiStarLine } from "@remixicon/react";
+import { StarIcon, StarSolidIcon } from "../../icons/generated/star";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldLabel } from "../form/form";
@@ -55,6 +55,11 @@ export function Rating({
   const [hovered, setHovered] = useState<number | null>(null);
   const shown = hovered ?? value;
   const word = labels?.[shown - 1];
+  // Hovering previews a score in grey; the chosen score is filled with the
+  // accent, and choosing eases each star full, one after another.
+  const previewing = hovered !== null && hovered !== value;
+  const fillOf = (score: number): "accent" | "preview" | null =>
+    previewing ? (score <= hovered! ? "preview" : null) : score <= value ? "accent" : null;
 
   return (
     <RadioGroup
@@ -85,20 +90,39 @@ export function Rating({
                 "data-[disabled]:cursor-not-allowed",
               )}
             >
-              {score <= shown ? (
-                <RiStarFill aria-hidden className={cx(STAR[size], "text-accent-600 group-data-[disabled]:text-fg-disabled", hovered !== null && "text-accent-500")} />
-              ) : (
-                <RiStarLine aria-hidden className={cx(STAR[size], "text-line-control group-data-[disabled]:text-fg-disabled")} />
-              )}
+              <span className={cx("relative grid", STAR[size])}>
+                <StarIcon aria-hidden className={cx("[grid-area:1/1] size-full text-line-control transition-colors duration-(--ds-motion-duration-moderate) group-data-[disabled]:text-fg-disabled", fillOf(score) && "text-transparent")} />
+                <StarSolidIcon
+                  aria-hidden
+                  className={cx(
+                    "[grid-area:1/1] size-full transition-[scale,opacity,color] ease-overshoot motion-reduce:transition-none",
+                    "duration-(--ds-motion-duration-move)",
+                    fillOf(score) === "accent" ? "text-accent-600" : "text-fg-tertiary",
+                    "group-data-[disabled]:text-fg-disabled",
+                    fillOf(score) ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                  )}
+                  style={{ transitionDelay: fillOf(score) ? `${(score - 1) * 35}ms` : "0ms" }}
+                />
+              </span>
             </Radio>
           ))}
         </div>
-        {(shown > 0 || word) && (
-          <span aria-hidden className="font-mono text-caption tabular-nums text-fg-secondary">
+        {/* A fixed-width readout: the widest word reserves the space, so the
+            row never jumps as the word changes, and the text stays left-aligned. */}
+        <span aria-hidden className={cx("inline-flex items-baseline gap-1.5 transition-opacity duration-(--ds-motion-duration-moderate)", shown > 0 ? "opacity-100" : "opacity-0")}>
+          <span className="font-mono text-caption tabular-nums text-fg-secondary">
             {shown}/{max}
-            {word && <span className="ms-1.5 font-sans text-body-sm-strong text-fg">{word}</span>}
           </span>
-        )}
+          {labels && labels.length > 0 && (
+            <span className="inline-grid justify-items-start text-body-sm-strong text-fg">
+              {labels.map((text) => (
+                <span key={text} className={cx("[grid-area:1/1] whitespace-nowrap transition-opacity duration-(--ds-motion-duration-base)", text === word ? "opacity-100" : "invisible opacity-0")}>
+                  {text}
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
       </div>
       {description && <FieldDescription>{description}</FieldDescription>}
     </RadioGroup>
@@ -124,13 +148,13 @@ export function RatingValue({ value, max = 5, size = "sm", showValue = true, cou
       <span aria-hidden className="relative inline-flex">
         <span className="flex text-line-control">
           {Array.from({ length: max }, (_, i) => (
-            <RiStarFill key={i} className={STAR[size]} />
+            <StarSolidIcon key={i} className={STAR[size]} />
           ))}
         </span>
         {/* The filled stars, clipped to the score. */}
         <span className="absolute inset-y-0 start-0 flex overflow-hidden text-accent-600" style={{ width: `${(clamped / max) * 100}%` }}>
           {Array.from({ length: max }, (_, i) => (
-            <RiStarFill key={i} className={cx(STAR[size], "shrink-0")} />
+            <StarSolidIcon key={i} className={cx(STAR[size], "shrink-0")} />
           ))}
         </span>
       </span>

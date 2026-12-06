@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RiAddLine } from "@remixicon/react";
+import { PlusIcon } from "../icons/generated/plus";
 import { Button } from "./button/button";
 import { DialogTrigger, Dialog } from "./dialog/dialog";
 import { BottomSheet } from "./bottom-sheet/bottom-sheet";
@@ -115,7 +115,7 @@ describe("TreeSelect", () => {
 
 describe("FloatingActionButton", () => {
   it("is named by its label even when only the icon shows", () => {
-    render(<FloatingActionButton icon={RiAddLine} label="New task" placement="static" />);
+    render(<FloatingActionButton icon={PlusIcon} label="New task" placement="static" />);
     expect(screen.getByRole("button", { name: "New task" })).toBeInTheDocument();
   });
 });

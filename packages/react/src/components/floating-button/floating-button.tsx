@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from "react";
 import { Button as AriaButton, composeRenderProps } from "react-aria-components";
 import type { ButtonProps as AriaButtonProps } from "react-aria-components";
-import { RiArrowUpLine } from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
 import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -42,7 +42,7 @@ export function FloatingActionButton({ icon: Icon, label, extended = false, posi
       aria-label={extended ? undefined : label}
       className={composeRenderProps(className, (className) =>
         cx(
-          "bui-button-solid z-30 inline-flex h-14 min-w-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-action-primary text-body-md-strong text-on-action shadow-overlay press-motion",
+          "bui-fab bui-button-solid z-30 inline-flex h-14 min-w-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-action-primary text-body-md-strong text-on-action shadow-overlay press-motion",
           extended ? "ps-4 pe-5" : "px-0",
           placement !== "static" && placement,
           placement !== "static" && POSITION[position],
@@ -100,13 +100,14 @@ export function BackToTop({ threshold = 480, scrollRef, focusTargetId = "main", 
       onPress={goTop}
       className={cx(
         placement,
-        "bui-back-to-top end-6 bottom-6 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-field bg-surface text-fg shadow-overlay",
-        "animate-row-slide-in transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover",
+        // The same face, hover and press as a secondary Button.
+        "bui-back-to-top bui-button-secondary end-6 bottom-6 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-field bg-surface text-fg shadow-overlay press-motion",
+        "animate-row-slide-in data-[hovered]:bg-surface-hover data-[pressed]:bg-surface-pressed",
         focusRing,
         className,
       )}
     >
-      <RiArrowUpLine aria-hidden className="size-5" />
+      <ArrowUpIcon aria-hidden className="size-5" />
     </AriaButton>
   );
 }

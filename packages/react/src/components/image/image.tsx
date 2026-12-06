@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type HTMLAttributes, type ImgHTMLAttributes, type ReactNode } from "react";
-import { RiImageLine } from "@remixicon/react";
+import { ImageIcon } from "../../icons/generated/image";
 import { cx } from "../../utils/cx";
 
 /**
@@ -16,14 +16,45 @@ import { cx } from "../../utils/cx";
  * mono caption in the house style ("Fig. 2 — …").
  */
 
+/**
+ * The named ratios, width : height. Landscape shapes are wider than tall,
+ * portrait shapes taller than wide.
+ */
+export const ASPECT_RATIOS = {
+  /** 1 : 1. Avatars, product tiles, grids. */
+  square: 1,
+  /** 4 : 3. Classic photos and screenshots. */
+  landscape: 4 / 3,
+  /** 3 : 2. Camera photos. */
+  photo: 3 / 2,
+  /** 16 : 9. Video, hero and card media. */
+  wide: 16 / 9,
+  /** 21 : 9. Banners and cinematic strips. */
+  cinema: 21 / 9,
+  /** 3 : 4. Portrait photos. */
+  portrait: 3 / 4,
+  /** 2 : 3. Posters and book covers. */
+  poster: 2 / 3,
+  /** 4 : 5. Social posts. */
+  social: 4 / 5,
+  /** 9 : 16. Stories, reels and phone screens. */
+  story: 9 / 16,
+} as const;
+
+export type AspectRatioName = keyof typeof ASPECT_RATIOS;
+/** A named ratio, or width divided by height (16 / 9). */
+export type AspectRatioValue = AspectRatioName | number;
+
+const toRatio = (ratio: AspectRatioValue) => (typeof ratio === "number" ? ratio : ASPECT_RATIOS[ratio]);
+
 export interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {
-  /** Width divided by height. Default 16 / 9. */
-  ratio?: number;
+  /** A named ratio ("portrait", "story"…) or width divided by height. Default "wide" (16 : 9). */
+  ratio?: AspectRatioValue;
 }
 
-export function AspectRatio({ ratio = 16 / 9, className, style, children, ...props }: AspectRatioProps) {
+export function AspectRatio({ ratio = "wide", className, style, children, ...props }: AspectRatioProps) {
   return (
-    <div {...props} className={cx("relative w-full overflow-hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full", className)} style={{ ...style, aspectRatio: String(ratio) }}>
+    <div {...props} className={cx("relative w-full overflow-hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full", className)} style={{ ...style, aspectRatio: String(toRatio(ratio)) }}>
       {children}
     </div>
   );
@@ -32,7 +63,8 @@ export function AspectRatio({ ratio = 16 / 9, className, style, children, ...pro
 export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "alt"> {
   /** Required. Describe the image, or pass "" when it's purely decorative. */
   alt: string;
-  ratio?: number;
+  /** A named ratio ("square", "portrait", "story"…) or width divided by height. */
+  ratio?: AspectRatioValue;
   fit?: "cover" | "contain";
   /** Turns the image into a captioned figure. */
   caption?: ReactNode;
@@ -73,7 +105,7 @@ export function Image({ alt, ratio, fit = "cover", caption, figureLabel, frameCl
       <span aria-hidden className="absolute inset-0 animate-skeleton" />
     ) : status === "error" ? (
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-4 text-center text-body-sm text-fg-secondary">
-        <RiImageLine aria-hidden className="size-6 text-icon-tertiary" />
+        <ImageIcon aria-hidden className="size-6 text-icon-tertiary" />
         {alt && <span className="line-clamp-2">{alt}</span>}
       </span>
     ) : null;

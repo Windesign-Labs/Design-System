@@ -2,10 +2,22 @@
 // Agent operations: what the agent remembers, knows, can reach and runs on a schedule.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Time } from "@internationalized/date";
-import {
-  RiAddLine, RiBrainLine, RiCalendarScheduleLine, RiChat3Line, RiCheckLine, RiDeleteBinLine, RiErrorWarningFill, RiFileTextLine,
-  RiFolderLine, RiGlobalLine, RiMore2Line, RiPencilLine, RiPlug2Line, RiRefreshLine, RiSparkling2Line, RiUser3Line,
-} from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { BrainIcon } from "../../icons/generated/brain";
+import { CalendarClockIcon } from "../../icons/generated/calendar-clock";
+import { ChatIcon } from "../../icons/generated/chat";
+import { CheckIcon } from "../../icons/generated/check";
+import { EditIcon } from "../../icons/generated/edit";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { FolderIcon } from "../../icons/generated/folder";
+import { GlobeIcon } from "../../icons/generated/globe";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { PlugIcon } from "../../icons/generated/plug";
+import { PlusIcon } from "../../icons/generated/plus";
+import { RefreshIcon } from "../../icons/generated/refresh";
+import { SparklesIcon } from "../../icons/generated/sparkles";
+import { TrashIcon } from "../../icons/generated/trash";
+import { UserIcon } from "../../icons/generated/user";
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
 import { Switch } from "../switch/switch";
@@ -55,7 +67,7 @@ const MEMORY_KIND: Record<MemoryKind, { label: string; color: ChipColor }> = {
   process: { label: "Process", color: "cyan" },
   person: { label: "Person", color: "orange" },
 };
-const FROM_ICON = { chat: RiChat3Line, doc: RiFileTextLine, agent: RiSparkling2Line, person: RiUser3Line };
+const FROM_ICON = { chat: ChatIcon, doc: FileTextIcon, agent: SparklesIcon, person: UserIcon };
 const FROM_LABEL = { chat: "Learned in a chat", doc: "Learned from a document", agent: "Noticed by the agent", person: "Told by a teammate" };
 
 /** Ids of items that just arrived, cleared after FRESH_MS. */
@@ -102,7 +114,7 @@ export function MemoryList({ memories: incoming, onChange, className }: MemoryLi
 
   return (
     <Frame
-      title={<span className="flex items-center gap-2"><RiBrainLine className="size-4 text-icon-tertiary" aria-hidden />Memory</span>}
+      title={<span className="flex items-center gap-2"><BrainIcon className="size-4 text-icon-tertiary" aria-hidden />Memory</span>}
       meta={`${items.length} things the agent remembers`}
       toolbar={kinds.length > 1 && (
         <SegmentedControl aria-label="Show" selectedKeys={[kind]} onSelectionChange={(k) => { const v = [...k][0]; if (v) setKind(v as MemoryKind | "all"); }}>
@@ -140,15 +152,15 @@ export function MemoryList({ memories: incoming, onChange, className }: MemoryLi
                 </span>
               </div>
               <span className="hidden shrink-0 opacity-0 transition-opacity duration-(--ds-motion-duration-moderate) ease-in-out group-hover/mem:opacity-100 group-focus-within/mem:opacity-100 motion-reduce:transition-none sm:flex">
-                <IconButton variant="ghost" size="sm" icon={RiPencilLine} aria-label="Edit memory" onClick={() => { setEditing(m.id); setDraft(m.text); }} />
-                <IconButton variant="ghost" size="sm" icon={RiDeleteBinLine} aria-label="Forget this" onClick={() => remove(m)} />
+                <IconButton variant="ghost" size="sm" icon={EditIcon} aria-label="Edit memory" onClick={() => { setEditing(m.id); setDraft(m.text); }} />
+                <IconButton variant="ghost" size="sm" icon={TrashIcon} aria-label="Forget this" onClick={() => remove(m)} />
               </span>
               {/* On a phone there is no hover, so the two actions sit in one menu. */}
               <MenuTrigger>
-                <IconButton variant="ghost" size="sm" icon={RiMore2Line} aria-label={`More for this memory`} className="-me-1 sm:hidden" />
+                <IconButton variant="ghost" size="sm" icon={MoreVerticalIcon} aria-label={`More for this memory`} className="-me-1 sm:hidden" />
                 <Menu placement="bottom end" onAction={(key) => (key === "edit" ? (setEditing(m.id), setDraft(m.text)) : remove(m))}>
-                  <MenuItem id="edit" icon={RiPencilLine}>Edit</MenuItem>
-                  <MenuItem id="forget" icon={RiDeleteBinLine} variant="danger">Forget</MenuItem>
+                  <MenuItem id="edit" icon={EditIcon}>Edit</MenuItem>
+                  <MenuItem id="forget" icon={TrashIcon} variant="danger">Forget</MenuItem>
                 </Menu>
               </MenuTrigger>
             </li>
@@ -201,7 +213,7 @@ export interface SourceIndexProps {
   className?: string;
 }
 
-const KIND_ICON = { file: RiFileTextLine, site: RiGlobalLine, folder: RiFolderLine };
+const KIND_ICON = { file: FileTextIcon, site: GlobeIcon, folder: FolderIcon };
 
 const statusOf = (s: KnowledgeSource): SourceStatus => s.status ?? (s.error ? "failed" : s.indexed >= 100 ? "ready" : "indexing");
 
@@ -214,7 +226,7 @@ const statusOf = (s: KnowledgeSource): SourceStatus => s.status ?? (s.error ? "f
 export function SourceIndex({ sources, onAdd, onReindex, onRemove, onFix, className }: SourceIndexProps) {
   const ready = sources.filter((s) => statusOf(s) === "ready").length;
   return (
-    <Frame title="Knowledge" meta={`${ready} of ${sources.length} ready`} action={onAdd && <Button size="sm" variant="secondary" leadingIcon={RiAddLine} onPress={onAdd}>Add source</Button>} className={className} panelClassName="flex flex-col divide-y divide-line">
+    <Frame title="Knowledge" meta={`${ready} of ${sources.length} ready`} action={onAdd && <Button size="sm" variant="secondary" leadingIcon={PlusIcon} onPress={onAdd}>Add source</Button>} className={className} panelClassName="flex flex-col divide-y divide-line">
       {sources.map((s) => {
         const Icon = KIND_ICON[s.kind];
         const status = statusOf(s);
@@ -230,14 +242,14 @@ export function SourceIndex({ sources, onAdd, onReindex, onRemove, onFix, classN
               </span>
               {status === "failed" ? (
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-caption text-status-danger-fg">
-                  <span className="flex min-w-0 items-center gap-1.5"><RiErrorWarningFill className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={s.error}>{s.error ?? "Couldn't read this source"}</span></span>
+                  <span className="flex min-w-0 items-center gap-1.5"><AlertCircleSolidIcon className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={s.error}>{s.error ?? "Couldn't read this source"}</span></span>
                   {s.fix && onFix && <Button size="xs" variant="tertiary" onPress={() => onFix(s.id)}>{s.fix}</Button>}
                 </span>
               ) : status === "queued" ? (
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-fg-tertiary"><Chip variant="compact" color="neutral">Queued</Chip>Starts when the current source is done</span>
               ) : status === "ready" ? (
                 <span className="flex min-w-0 items-center gap-1.5 text-caption text-fg-tertiary">
-                  <RiCheckLine className="size-3.5 shrink-0 text-status-success-fg" aria-hidden />
+                  <CheckIcon className="size-3.5 shrink-0 text-status-success-fg" aria-hidden />
                   <span className="truncate">Ready{s.count ? `, ${s.count.total.toLocaleString()} ${s.count.unit ?? "items"}` : ""}{s.synced ? `, synced ${s.synced}` : ""}</span>
                 </span>
               ) : (
@@ -251,14 +263,14 @@ export function SourceIndex({ sources, onAdd, onReindex, onRemove, onFix, classN
             </div>
             {onRemove ? (
               <MenuTrigger>
-                <IconButton variant="ghost" size="sm" icon={RiMore2Line} aria-label={`More for ${s.name}`} />
+                <IconButton variant="ghost" size="sm" icon={MoreVerticalIcon} aria-label={`More for ${s.name}`} />
                 <Menu placement="bottom end" onAction={(key) => (key === "sync" ? onReindex?.(s.id) : onRemove(s.id))}>
-                  {onReindex && <MenuItem id="sync" icon={RiRefreshLine}>Re-sync</MenuItem>}
-                  <MenuItem id="remove" icon={RiDeleteBinLine} variant="danger">Remove</MenuItem>
+                  {onReindex && <MenuItem id="sync" icon={RefreshIcon}>Re-sync</MenuItem>}
+                  <MenuItem id="remove" icon={TrashIcon} variant="danger">Remove</MenuItem>
                 </Menu>
               </MenuTrigger>
             ) : (
-              onReindex && <IconButton variant="ghost" size="sm" icon={RiRefreshLine} aria-label={`Re-index ${s.name}`} onClick={() => onReindex(s.id)} />
+              onReindex && <IconButton variant="ghost" size="sm" icon={RefreshIcon} aria-label={`Re-index ${s.name}`} onClick={() => onReindex(s.id)} />
             )}
           </div>
         );
@@ -347,11 +359,11 @@ export function ToolAccess({ tools: incoming, onChange, available, onTest, onRec
 
   return (
     <Frame
-      title={<span className="flex items-center gap-2"><RiPlug2Line className="size-4 text-icon-tertiary" aria-hidden />Tools</span>}
+      title={<span className="flex items-center gap-2"><PlugIcon className="size-4 text-icon-tertiary" aria-hidden />Tools</span>}
       meta={`${live} of ${tools.length} connected`}
       action={toAdd.length > 0 && (
         <MenuTrigger>
-          <Button size="sm" variant="secondary" leadingIcon={RiAddLine}>Connect</Button>
+          <Button size="sm" variant="secondary" leadingIcon={PlusIcon}>Connect</Button>
           <Menu placement="bottom end" onAction={(key) => {
             const o = toAdd.find((x) => x.id === key);
             if (o) commit([...tools, { ...o, connected: true, access: "read", permission: "ask" }]);
@@ -372,7 +384,7 @@ export function ToolAccess({ tools: incoming, onChange, available, onTest, onRec
             <div className="flex min-w-32 flex-1 flex-col">
               <span className="truncate text-body-sm-strong text-fg">{t.name}</span>
               {t.failed ? (
-                <span className="flex min-w-0 items-center gap-1 text-caption text-status-danger-fg"><RiErrorWarningFill className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={t.error}>{t.error ?? "Connection lost"}</span></span>
+                <span className="flex min-w-0 items-center gap-1 text-caption text-status-danger-fg"><AlertCircleSolidIcon className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={t.error}>{t.error ?? "Connection lost"}</span></span>
               ) : (
                 t.description && <span className="truncate text-caption text-fg-tertiary" title={t.description}>{t.description}</span>
               )}
@@ -380,10 +392,10 @@ export function ToolAccess({ tools: incoming, onChange, available, onTest, onRec
             {t.permission !== undefined ? (
               <>
                 {t.failed ? (
-                  <Button size="sm" variant="secondary" leadingIcon={RiRefreshLine} onPress={() => reconnect(t)}>Reconnect</Button>
+                  <Button size="sm" variant="secondary" leadingIcon={RefreshIcon} onPress={() => reconnect(t)}>Reconnect</Button>
                 ) : result ? (
                   <span role="status" className="flex h-control-sm animate-reveal items-center gap-1.5 px-2 text-caption text-fg-secondary">
-                    {result === "testing" ? <><Spinner size="sm" aria-hidden className="size-3.5" />Testing</> : result === "ok" ? <><RiCheckLine className="size-4 text-status-success-fg" aria-hidden />Works</> : <><RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden />No answer</>}
+                    {result === "testing" ? <><Spinner size="sm" aria-hidden className="size-3.5" />Testing</> : result === "ok" ? <><CheckIcon className="size-4 text-status-success-fg" aria-hidden />Works</> : <><AlertCircleSolidIcon className="size-4 text-status-danger-fg" aria-hidden />No answer</>}
                   </span>
                 ) : (
                   <Button size="sm" variant="tertiary" isDisabled={t.permission === "off"} onPress={() => test(t)}>Test</Button>
@@ -457,7 +469,7 @@ function NewSchedule({ onCreate }: { onCreate: (a: Automation) => void }) {
   const valid = name.trim() && (repeat !== "custom" || days.length > 0);
   return (
     <PopoverTrigger>
-      <Button size="sm" variant="secondary" leadingIcon={RiAddLine}>New schedule</Button>
+      <Button size="sm" variant="secondary" leadingIcon={PlusIcon}>New schedule</Button>
       <Popover title="New schedule" placement="bottom end" className="w-80">
         {({ close }) => (
           <form
@@ -520,7 +532,7 @@ export function AutomationList({ automations: incoming, onChange, onRunNow, onFi
   };
   return (
     <Frame
-      title={<span className="flex items-center gap-2"><RiCalendarScheduleLine className="size-4 text-icon-tertiary" aria-hidden />Scheduled runs</span>}
+      title={<span className="flex items-center gap-2"><CalendarClockIcon className="size-4 text-icon-tertiary" aria-hidden />Scheduled runs</span>}
       meta={`${items.filter((a) => a.enabled).length} active`}
       action={allowCreate && <NewSchedule onCreate={(a) => commit([...items, a])} />}
       className={className}
@@ -537,7 +549,7 @@ export function AutomationList({ automations: incoming, onChange, onRunNow, onFi
               <span className="truncate text-caption text-fg-tertiary">{a.schedule}{a.enabled ? (a.next ? `, next run ${a.next}` : "") : ", paused"}</span>
               {failed && a.last?.note && (
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-caption text-status-danger-fg">
-                  <span className="flex min-w-0 items-center gap-1"><RiErrorWarningFill className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={a.last.note}>{a.last.note}</span></span>
+                  <span className="flex min-w-0 items-center gap-1"><AlertCircleSolidIcon className="size-3.5 shrink-0" aria-hidden /><span className="truncate" title={a.last.note}>{a.last.note}</span></span>
                   {a.last.fix && onFix && <Button size="xs" variant="tertiary" onPress={() => onFix(a.id)}>{a.last.fix}</Button>}
                 </span>
               )}

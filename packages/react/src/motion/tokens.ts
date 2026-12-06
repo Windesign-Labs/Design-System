@@ -18,6 +18,9 @@ export const easing = {
   sheet: [0.32, 0.72, 0, 1],
 } as const;
 
+/** An `easing` entry as a CSS timing function, for the Web Animations API. */
+export const cssEasing = (name: keyof typeof easing) => `cubic-bezier(${easing[name].join(", ")})`;
+
 /**
  * Interface durations in seconds (motion.duration.* in @windesign-ds/tokens),
  * for `motion` transitions that sit beside CSS ones. `tokens.test.ts` checks them.

@@ -16,12 +16,14 @@ import {
 } from "react-aria-components";
 import type { Key } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiAddLine, RiCloseLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
+import { PlusIcon } from "../../icons/generated/plus";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_ERROR, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
 import { MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
+import { useChipMotion } from "../../motion/chip-motion";
 
 /**
  * MultiSelect: pick several options by typing to filter them. Chosen options
@@ -84,16 +86,27 @@ export function MultiSelect<T extends MultiSelectOption>({
 }: MultiSelectProps<T>) {
   const [uncontrolled, setUncontrolled] = useState<Key[]>(defaultSelectedKeys);
   const selected = controlled ?? uncontrolled;
+  const latestSelected = useRef(selected);
+  latestSelected.current = selected;
   const [input, setInput] = useState("");
   const [showAll, setShowAll] = useState(false);
   const groupRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Tags grow in when added and shrink away (width included) before they
+  // leave, so the row slides instead of jumping. Tags there from the start
+  // just appear.
+  const chips = useChipMotion();
+  const tagRowRef = useRef<HTMLDivElement>(null);
   const { contains } = useFilter({ sensitivity: "base" });
 
   const setSelected = (next: Key[]) => {
     setUncontrolled(next);
     onSelectionChange?.(next);
   };
+  const removeTags = (keys: Set<Key>) => {
+    void chips.exit(tagRowRef.current, keys).then(() => setSelected(latestSelected.current.filter((key) => !keys.has(key))));
+  };
+
 
   const byKey = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
   const chosen = selected.map((key) => byKey.get(key)).filter((item): item is T => item !== undefined);
@@ -121,16 +134,17 @@ export function MultiSelect<T extends MultiSelectOption>({
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.25">
+        <div ref={tagRowRef} className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.25">
           {chosen.length > 0 && (
             <AriaTagGroup
               aria-labelledby={labelId}
-              onRemove={(keys) => setSelected(selected.filter((key) => !keys.has(key)))}
+              onRemove={(keys) => removeTags(keys)}
               className="contents"
             >
               <TagList items={visible} className="contents">
                 {(item) => (
                   <AriaTag
+                    ref={chips.enter}
                     id={item.id}
                     textValue={item.label}
                     className={cx(
@@ -139,8 +153,8 @@ export function MultiSelect<T extends MultiSelectOption>({
                     )}
                   >
                     <span className="truncate">{item.label}</span>
-                    <AriaButton slot="remove" isDisabled={isDisabled} className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2 transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-muted data-[hovered]:text-fg">
-                      <RiCloseLine aria-hidden className="size-3.5" />
+                    <AriaButton slot="remove" isDisabled={isDisabled} className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2 press-icon data-[hovered]:bg-muted data-[hovered]:text-fg">
+                      <CloseIcon aria-hidden className="size-3.5" />
                     </AriaButton>
                   </AriaTag>
                 )}
@@ -175,7 +189,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                 ref={inputRef}
                 placeholder={chosen.length ? "" : placeholder}
                 onKeyDown={(event) => {
-                  if (event.key === "Backspace" && input === "" && selected.length > 0) setSelected(selected.slice(0, -1));
+                  if (event.key === "Backspace" && input === "" && selected.length > 0) removeTags(new Set<Key>([selected[selected.length - 1]!]));
                 }}
                 className={cx(FIELD_INPUT, "h-6 ps-0.5")}
               />
@@ -196,7 +210,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                   >
                     {item.id === CREATE_KEY ? (
                       <>
-                        <RiAddLine aria-hidden className="size-4 shrink-0 text-accent-600" />
+                        <PlusIcon aria-hidden className="size-4 shrink-0 text-accent-600" />
                         <span className="truncate">Create “{item.label}”</span>
                       </>
                     ) : (

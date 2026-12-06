@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiArrowRightLine, RiCheckLine } from "@remixicon/react";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
+import { CheckIcon } from "../../icons/generated/check";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { layoutSpring } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
@@ -72,7 +73,7 @@ export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed",
           onPress={(e) => (e.pointerType === "keyboard" || e.pointerType === "virtual") && confirm()}
           className={cx("flex size-10 cursor-grab items-center justify-center rounded-full bg-accent-600 text-on-action shadow-raised active:cursor-grabbing", focusRing)}
         >
-          {done ? <RiCheckLine aria-hidden className="size-5" /> : <RiArrowRightLine aria-hidden className="size-5 rtl:-scale-x-100" />}
+          {done ? <CheckIcon aria-hidden className="size-5" /> : <ArrowRightIcon aria-hidden className="size-5 rtl:-scale-x-100" />}
         </AriaButton>
       </motion.div>
       <VisuallyHidden aria-live="polite">{done ? confirmedLabel : ""}</VisuallyHidden>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Autocomplete,
@@ -18,11 +18,10 @@ import {
   useFilter,
 } from "react-aria-components";
 import type { AutocompleteProps, Key, MenuItemProps } from "react-aria-components";
-import { RiSearchLine, RiSparkling2Line } from "@remixicon/react";
-import { motion, useReducedMotion } from "motion/react";
+import { SearchIcon } from "../../icons/generated/search";
+import { SparklesIcon } from "../../icons/generated/sparkles";
 import type { IconComponent } from "../button/button";
 import { Kbd } from "../kbd/kbd";
-import { layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 
 /**
@@ -32,16 +31,9 @@ import { cx } from "../../utils/cx";
  * Behavior is React Aria's Autocomplete wrapping a Menu: focus stays in the
  * search field and arrow keys move a virtual focus through the items
  * (`aria-activedescendant`), so typing and navigating never fight. The
- * highlighted row is the focus indicator; it glides between rows with
- * `layoutSpring` and snaps when reduced motion is on.
+ * highlighted row is the focus indicator; each row fades its own highlight
+ * in and out, so nothing slides across the list.
  */
-
-interface PaletteContextValue {
-  highlightId: string;
-  reduceMotion: boolean;
-}
-
-const PaletteContext = createContext<PaletteContextValue | null>(null);
 
 /** The key of the "Ask the agent" row, kept apart from the caller's keys. */
 const ASK_KEY = "__bui-ask-agent";
@@ -92,8 +84,6 @@ export function CommandMenu({
   className,
 }: CommandMenuProps) {
   const [query, setQuery] = useState("");
-  const highlightId = useId();
-  const reduceMotion = useReducedMotion() ?? false;
   const { contains } = useFilter({ sensitivity: "base" });
 
   // Match the label first, then any keywords the item declares.
@@ -106,10 +96,9 @@ export function CommandMenu({
 
   return (
     <div className={cx("flex min-h-0 flex-col overflow-hidden rounded-overlay border glass-panel", className)}>
-      <PaletteContext.Provider value={{ highlightId, reduceMotion }}>
         <Autocomplete filter={filter} inputValue={query} onInputChange={setQuery}>
           <SearchField aria-label="Search commands" autoFocus={autoFocus} className="flex shrink-0 items-center gap-2.5 border-b border-line px-4">
-            <RiSearchLine aria-hidden className="size-5 shrink-0 text-icon-secondary" />
+            <SearchIcon aria-hidden className="size-5 shrink-0 text-icon-secondary" />
             {/* Focus never leaves this field (items use virtual focus), so the
                 caret and the highlighted row stand in for a focus ring. */}
             <Input
@@ -126,7 +115,7 @@ export function CommandMenu({
             )}
           </SearchField>
 
-          <motion.div layoutScroll className="min-h-0 flex-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-y-auto">
             <Menu
               aria-label={ariaLabel}
               onAction={(key) => (key === ASK_KEY ? onAsk?.(query.trim()) : onAction?.(key))}
@@ -145,15 +134,14 @@ export function CommandMenu({
               {children}
               {onAsk && query.trim() && (
                 <MenuSection aria-label={askLabel} className="mt-1 border-t border-line pt-1">
-                  <CommandItem id={ASK_KEY} icon={RiSparkling2Line} textValue={query} description={askLabel}>
+                  <CommandItem id={ASK_KEY} icon={SparklesIcon} textValue={query} description={askLabel}>
                     <span className="truncate">{query.trim()}</span>
                   </CommandItem>
                 </MenuSection>
               )}
             </Menu>
-          </motion.div>
+          </div>
         </Autocomplete>
-      </PaletteContext.Provider>
 
       {!hideFooter && (
         <div
@@ -306,7 +294,6 @@ export function CommandItem({
   className,
   ...props
 }: CommandItemProps) {
-  const palette = useContext(PaletteContext);
   return (
     <MenuItem
       {...props}
@@ -320,14 +307,14 @@ export function CommandItem({
     >
       {({ isFocused }) => (
         <>
-          {isFocused && (
-            <motion.span
-              aria-hidden
-              layoutId={palette ? `${palette.highlightId}-highlight` : undefined}
-              transition={palette?.reduceMotion ? { duration: 0 } : layoutSpring}
-              className="absolute inset-0 -z-10 rounded-control-md bg-surface-hover"
-            />
-          )}
+          {/* Each row fades its own highlight in and out; nothing travels between rows. */}
+          <span
+            aria-hidden
+            className={cx(
+              "absolute inset-0 -z-10 rounded-control-md bg-fg/5 transition-opacity duration-(--ds-motion-duration-moderate) ease-out",
+              isFocused ? "opacity-100" : "opacity-0",
+            )}
+          />
           {Icon && (
             <span className="flex size-7 shrink-0 items-center justify-center rounded-control-sm border border-line bg-surface shadow-hairline">
               <Icon aria-hidden className="size-4 text-icon-secondary" />

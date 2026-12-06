@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { TextArea, TextField } from "react-aria-components";
-import { RiAddLine } from "@remixicon/react";
+import { PlusIcon } from "../icons/generated/plus";
 import { Avatar } from "../components/avatar/avatar";
 import { Button } from "../components/button/button";
 import { CloseButton } from "../components/buttons/close-button";
@@ -79,7 +79,7 @@ export function ProjectBoard({ className }: TemplateProps) {
               <Avatar key={p.name} size="sm" initials={p.initials} alt={p.name} className="ring-emphasis ring-canvas" />
             ))}
           </div>
-          <Button size="sm" leadingIcon={RiAddLine}>
+          <Button size="sm" leadingIcon={PlusIcon}>
             New ticket
           </Button>
         </div>

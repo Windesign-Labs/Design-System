@@ -4,7 +4,8 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import { useNumberFormatter } from "react-aria";
 import { motion, useReducedMotion } from "motion/react";
-import { RiArrowRightDownLine, RiArrowRightUpLine } from "@remixicon/react";
+import { ArrowDownRightIcon } from "../../icons/generated/arrow-down-right";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
 import type { IconComponent } from "../button/button";
 import { easing, layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
@@ -248,7 +249,7 @@ export function StatCard({
   const shown = scrubbed ?? value;
   const isUp = (change ?? 0) > 0;
   const isGood = change === undefined || change === 0 ? null : isUp !== invertTrend;
-  const TrendIcon = isUp ? RiArrowRightUpLine : RiArrowRightDownLine;
+  const TrendIcon = isUp ? ArrowUpRightIcon : ArrowDownRightIcon;
 
   return (
     <div

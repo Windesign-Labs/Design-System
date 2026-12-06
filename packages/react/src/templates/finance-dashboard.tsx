@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { RiBankCardLine, RiHandCoinLine, RiWallet3Line } from "@remixicon/react";
+import { CreditCardIcon } from "../icons/generated/credit-card";
+import { HandCoinIcon } from "../icons/generated/hand-coin";
+import { WalletIcon } from "../icons/generated/wallet";
 import { SegmentedControl, SegmentedControlItem } from "../components/segmented-control/segmented-control";
 import { StatCard } from "../components/stat-card/stat-card";
 import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "../components/table/table";
@@ -92,9 +94,9 @@ export function FinanceDashboard({ className }: TemplateProps) {
         }
       >
         <div className="grid gap-4 @3xl:grid-cols-3">
-          <StatCard label="Balance" icon={RiWallet3Line} value={balance[11]!} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={balanceChange} comparison={`vs ${n === 1 ? "last month" : `${n} months ago`}`} data={balance} />
-          <StatCard label="Income" icon={RiHandCoinLine} value={sum(income)} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.06} comparison="vs same period last year" data={income} />
-          <StatCard label="Spending" icon={RiBankCardLine} value={sum(spending)} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.021} invertTrend comparison="vs same period last year" data={spending} />
+          <StatCard label="Balance" icon={WalletIcon} value={balance[11]!} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={balanceChange} comparison={`vs ${n === 1 ? "last month" : `${n} months ago`}`} data={balance} />
+          <StatCard label="Income" icon={HandCoinIcon} value={sum(income)} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.06} comparison="vs same period last year" data={income} />
+          <StatCard label="Spending" icon={CreditCardIcon} value={sum(spending)} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.021} invertTrend comparison="vs same period last year" data={spending} />
         </div>
         <div className="grid gap-4 @4xl:grid-cols-[3fr_2fr]">
           <SankeyChartCard data={CASH_FLOW} title="Cash flow" formatValue={(v) => `$${v.toLocaleString("en-US")}`} />

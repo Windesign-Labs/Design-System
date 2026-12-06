@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckboxGroup } from "react-aria-components";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
 import { Button } from "../../components/button/button";
 import { CheckboxCard } from "../../components/checkbox/checkbox-card";
 import { Input } from "../../components/input/input";
@@ -135,7 +135,7 @@ export function Questionnaire({ questions, title = "A few questions first", onCo
             {sent ? (
               <div className="flex flex-col items-center gap-2 py-6 text-center">
                 <span className="flex size-10 items-center justify-center rounded-full bg-status-success text-status-success-text">
-                  <RiCheckLine aria-hidden className="size-5" />
+                  <CheckIcon aria-hidden className="size-5" />
                 </span>
                 <p className="text-body-md-strong text-fg">Thanks, that's everything.</p>
                 <p className="text-body-sm text-fg-secondary">The plan will use these answers.</p>

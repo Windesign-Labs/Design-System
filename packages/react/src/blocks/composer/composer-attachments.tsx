@@ -2,15 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import {
-  RiAttachment2,
-  RiCodeSSlashLine,
-  RiFileTextLine,
-  RiFilmLine,
-  RiImageLine,
-  RiSlideshowLine,
-  RiTableLine,
-} from "@remixicon/react";
+import { CodeIcon } from "../../icons/generated/code";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { FilmIcon } from "../../icons/generated/film";
+import { ImageIcon } from "../../icons/generated/image";
+import { PaperclipIcon } from "../../icons/generated/paperclip";
+import { PresentationIcon } from "../../icons/generated/presentation";
+import { TableIcon } from "../../icons/generated/table";
 import type { IconComponent } from "../../components/button/button";
 import { CloseButton } from "../../components/buttons/close-button";
 import { layoutSpring } from "../../motion/tokens";
@@ -56,13 +54,13 @@ export interface ComposerAttachment {
 
 /** Icon and colour tile for each attachment kind. */
 export const ATTACHMENT_KINDS: Record<AttachmentKind, { icon: IconComponent; tile: string }> = {
-  image: { icon: RiImageLine, tile: "bg-tag-purple text-tag-purple-fg" },
-  document: { icon: RiFileTextLine, tile: "bg-tag-blue text-tag-blue-fg" },
-  code: { icon: RiCodeSSlashLine, tile: "bg-tag-cyan text-tag-cyan-fg" },
-  sheet: { icon: RiTableLine, tile: "bg-tag-lime text-tag-lime-fg" },
-  presentation: { icon: RiSlideshowLine, tile: "bg-tag-orange text-tag-orange-fg" },
-  video: { icon: RiFilmLine, tile: "bg-tag-rose text-tag-rose-fg" },
-  other: { icon: RiAttachment2, tile: "bg-muted text-fg-secondary" },
+  image: { icon: ImageIcon, tile: "bg-tag-purple text-tag-purple-fg" },
+  document: { icon: FileTextIcon, tile: "bg-tag-blue text-tag-blue-fg" },
+  code: { icon: CodeIcon, tile: "bg-tag-cyan text-tag-cyan-fg" },
+  sheet: { icon: TableIcon, tile: "bg-tag-lime text-tag-lime-fg" },
+  presentation: { icon: PresentationIcon, tile: "bg-tag-orange text-tag-orange-fg" },
+  video: { icon: FilmIcon, tile: "bg-tag-rose text-tag-rose-fg" },
+  other: { icon: PaperclipIcon, tile: "bg-muted text-fg-secondary" },
 };
 
 /** Guesses the tile kind from a file name. */

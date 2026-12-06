@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RiDownloadLine, RiImageAddLine } from "@remixicon/react";
+import { DownloadIcon } from "../icons/generated/download";
+import { ImagePlusIcon } from "../icons/generated/image-plus";
 import { Button } from "../components/button/button";
 import { ComposerPanel } from "../blocks/composer/composer-panel";
 import { GeneratedImage } from "../blocks/image-generation/generated-image";
@@ -122,10 +123,10 @@ export function AiImageGeneration({ className }: TemplateProps) {
             <GeneratedImage prompt={variant(current, selected.index)} aspect={current.aspect} />
             <p className="text-body-sm text-fg">{current.prompt}</p>
             <div className="flex gap-2">
-              <Button size="sm" variant="secondary" leadingIcon={RiDownloadLine}>
+              <Button size="sm" variant="secondary" leadingIcon={DownloadIcon}>
                 Download
               </Button>
-              <Button size="sm" variant="tertiary" leadingIcon={RiImageAddLine}>
+              <Button size="sm" variant="tertiary" leadingIcon={ImagePlusIcon}>
                 Use as reference
               </Button>
             </div>

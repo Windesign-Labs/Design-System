@@ -13,22 +13,20 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import {
-  RiAsterisk,
-  RiBankLine,
-  RiCalendarLine,
-  RiChatAiLine,
-  RiCloseLine,
-  RiCustomerServiceLine,
-  RiHomeLine,
-  RiImageAiLine,
-  RiKanbanView2,
-  RiMegaphoneLine,
-  RiSearchLine,
-  RiSettings4Line,
-  RiSideBarFill,
-  RiUserSmileLine,
-} from "@remixicon/react";
+import { AsteriskIcon } from "../../icons/generated/asterisk";
+import { BankIcon } from "../../icons/generated/bank";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { CloseIcon } from "../../icons/generated/close";
+import { HeadphonesIcon } from "../../icons/generated/headphones";
+import { HomeIcon } from "../../icons/generated/home";
+import { ImageSparkleIcon } from "../../icons/generated/image-sparkle";
+import { KanbanIcon } from "../../icons/generated/kanban";
+import { MegaphoneIcon } from "../../icons/generated/megaphone";
+import { MessageSparkleIcon } from "../../icons/generated/message-sparkle";
+import { SearchIcon } from "../../icons/generated/search";
+import { SettingsIcon } from "../../icons/generated/settings";
+import { SidebarSolidIcon } from "../../icons/generated/sidebar";
+import { UserHeartIcon } from "../../icons/generated/user-heart";
 import { SettingsModal } from "../settings/settings-modal";
 import { ThemeToggle } from "../theme-toggle/theme-toggle";
 import { CloseButton } from "../../components/buttons/close-button";
@@ -205,15 +203,15 @@ export type DashboardNavKey = string;
 
 /** The default navigation set. Screens pass their own `items` with real routes. */
 export const DASHBOARD_NAV: DashboardNavItem[] = [
-  { key: "home", label: "Home", icon: RiHomeLine, href: "#dashboard", badge: 152 },
-  { key: "project-board", label: "Project board", icon: RiKanbanView2, href: "#project-board" },
-  { key: "marketing", label: "Marketing", icon: RiMegaphoneLine, href: "#marketing" },
-  { key: "calendar", label: "Calendar", icon: RiCalendarLine, href: "#calendar" },
-  { key: "finance", label: "Finance", icon: RiBankLine, href: "#finance" },
-  { key: "medical", label: "Medical Report", icon: RiAsterisk, href: "#medical-profile" },
-  { key: "ai-chat", label: "AI Chat", icon: RiChatAiLine, href: "#ai-chat" },
-  { key: "ai-image", label: "AI Image Generation", icon: RiImageAiLine, href: "#ai-image-generation" },
-  { key: "profile", label: "Profile", icon: RiUserSmileLine, href: "#ai-profile" },
+  { key: "home", label: "Home", icon: HomeIcon, href: "#dashboard", badge: 152 },
+  { key: "project-board", label: "Project board", icon: KanbanIcon, href: "#project-board" },
+  { key: "marketing", label: "Marketing", icon: MegaphoneIcon, href: "#marketing" },
+  { key: "calendar", label: "Calendar", icon: CalendarIcon, href: "#calendar" },
+  { key: "finance", label: "Finance", icon: BankIcon, href: "#finance" },
+  { key: "medical", label: "Medical Report", icon: AsteriskIcon, href: "#medical-profile" },
+  { key: "ai-chat", label: "AI Chat", icon: MessageSparkleIcon, href: "#ai-chat" },
+  { key: "ai-image", label: "AI Image Generation", icon: ImageSparkleIcon, href: "#ai-image-generation" },
+  { key: "profile", label: "Profile", icon: UserHeartIcon, href: "#ai-profile" },
 ];
 
 /**
@@ -429,7 +427,7 @@ export function DashboardSidebar({
                 onClick={activateSearch}
                 className="flex size-5 shrink-0 cursor-pointer items-center justify-center text-icon-secondary"
               >
-                <RiSearchLine className="size-5" aria-hidden />
+                <SearchIcon className="size-5" aria-hidden />
               </button>
               <input
                 ref={searchInputRef}
@@ -470,7 +468,7 @@ export function DashboardSidebar({
               onClick={onClose}
               className="cursor-pointer text-icon-secondary"
             >
-              <RiCloseLine className="size-5" aria-hidden />
+              <CloseIcon className="size-5" aria-hidden />
             </button>
           ) : (
             <button
@@ -488,7 +486,7 @@ export function DashboardSidebar({
                 collapsed && "flex w-9 items-center justify-center",
               )}
             >
-              <RiSideBarFill
+              <SidebarSolidIcon
                 className={cx("size-5 transition-transform duration-(--ds-motion-duration-slow) ease-standard", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
                 aria-hidden
               />
@@ -508,7 +506,7 @@ export function DashboardSidebar({
                 "after:scale-x-100",
               )}
             >
-              <RiSearchLine className="size-5 shrink-0 text-icon-secondary" aria-hidden />
+              <SearchIcon className="size-5 shrink-0 text-icon-secondary" aria-hidden />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -545,7 +543,7 @@ export function DashboardSidebar({
               )}
             >
               <span className={cx("flex min-w-0 items-center gap-2", !collapsed && "flex-1")}>
-                <RiSearchLine className="size-5 shrink-0 text-icon-secondary" aria-hidden />
+                <SearchIcon className="size-5 shrink-0 text-icon-secondary" aria-hidden />
                 <Collapsible collapsed={collapsed}>
                   <span className="text-body-md-strong whitespace-nowrap text-fg-secondary">
                     Quick Search
@@ -588,11 +586,11 @@ export function DashboardSidebar({
         {/* Secondary nav */}
         <nav className="flex w-full flex-col gap-1">
           {matches("Support") && (
-            <NavItem icon={RiCustomerServiceLine} label="Support" collapsed={collapsed} />
+            <NavItem icon={HeadphonesIcon} label="Support" collapsed={collapsed} />
           )}
           {matches("Settings") && (
             <NavItem
-              icon={RiSettings4Line}
+              icon={SettingsIcon}
               label="Settings"
               collapsed={collapsed}
               onClick={() => setSettingsOpen(true)}

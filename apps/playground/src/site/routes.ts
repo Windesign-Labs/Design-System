@@ -16,6 +16,7 @@ import type { DocPage } from "./docs-content";
  *   #/icons                the icon library (#/icons/<category>, #/icons/animated)
  *   #/icons/guidelines     how the icons are drawn (#/icons/guidelines/<section>)
  *   #/account              my account
+ *   #/convert              screenshot to Smart UI demo
  */
 export type Route =
   | { kind: "home" }
@@ -27,6 +28,7 @@ export type Route =
   | { kind: "pricing" }
   | { kind: "icons"; view: "library" | "guide"; slug: string }
   | { kind: "account" }
+  | { kind: "convert" }
   | { kind: "missing"; path: string };
 
 export const groupSlug = (group: Group) => group.toLowerCase().replace(/\s+/g, "-");
@@ -62,6 +64,7 @@ export function parseRoute(hash: string): Route {
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
   if (path === "/pricing") return { kind: "pricing" };
+  if (path === "/convert") return { kind: "convert" };
   const icons = /^\/icons(?:\/(guidelines)(?:\/([a-z0-9-]+))?|\/([a-z0-9-]+))?$/.exec(path);
   if (icons) return icons[1] ? { kind: "icons", view: "guide", slug: icons[2] ?? "" } : { kind: "icons", view: "library", slug: icons[3] ?? "" };
   if (path === "/account") return { kind: "account" };

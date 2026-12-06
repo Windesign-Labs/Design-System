@@ -6,7 +6,7 @@ import {
   composeRenderProps,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
-import { RiLoader4Line } from "@remixicon/react";
+import { LoaderIcon } from "../../icons/generated/loader";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -49,7 +49,7 @@ export type IconComponent = ComponentType<{
 interface CommonProps extends Omit<AriaButtonProps, "children"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Pass the icon component itself (`RiAddLine`), not an element, so the button controls its size. */
+  /** Pass the icon component itself (`PlusIcon`), not an element, so the button controls its size. */
   leadingIcon?: IconComponent;
   trailingIcon?: IconComponent;
   ref?: Ref<HTMLButtonElement>;
@@ -143,7 +143,7 @@ export function Button(props: ButtonProps) {
       {/* Pending (isPending): React Aria blocks further presses and announces the
           state; the leading slot shows a spinner so the label stays readable. */}
       {rest.isPending ? (
-        <RiLoader4Line className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
+        <LoaderIcon className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
       ) : Leading ? (
         <Leading className={styles.icon[size]} aria-hidden />
       ) : null}

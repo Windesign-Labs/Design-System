@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiAddLine } from "@remixicon/react";
+import { PlusIcon } from "../../icons/generated/plus";
 import type { IconComponent } from "../../components/button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -66,7 +66,7 @@ export function FanMenu({ actions, layout = "arc", label = "Quick actions", clas
         className={cx("relative z-10 flex size-14 cursor-pointer items-center justify-center rounded-full bg-accent-600 text-on-action shadow-overlay press-motion", focusRing)}
       >
         <motion.span animate={{ rotate: open ? 135 : 0 }} transition={{ type: "spring", stiffness: 320, damping: 20 }} className="flex">
-          <RiAddLine aria-hidden className="size-6" />
+          <PlusIcon aria-hidden className="size-6" />
         </motion.span>
       </AriaButton>
       <ul id={menuId} className="absolute inset-0">

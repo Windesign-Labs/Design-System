@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RiPauseLine, RiPlayLine } from "@remixicon/react";
+import { PauseIcon } from "../../icons/generated/pause";
+import { PlayIcon } from "../../icons/generated/play";
 import { motion } from "motion/react";
 import { IconButton } from "../../components/buttons/icon-button";
 import { Slider } from "../../components/slider/slider";
@@ -75,7 +76,7 @@ export function BarRaceChartCard({ data = RACE_DATA, frames = RACE_FRAMES, title
       caption={`Leader: ${ranked[0]?.label}, ${format.number(ranked[0]?.value ?? 0)}`}
       actions={
         <IconButton
-          icon={playing ? RiPauseLine : RiPlayLine}
+          icon={playing ? PauseIcon : PlayIcon}
           aria-label={playing ? "Pause" : "Play"}
           variant="secondary"
           size="sm"

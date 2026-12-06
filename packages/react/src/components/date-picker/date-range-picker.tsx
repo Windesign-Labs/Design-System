@@ -12,7 +12,7 @@ import {
   startOfYear,
   today,
 } from "@internationalized/date";
-import { RiCalendarLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
 import { AnimatePresence, motion } from "motion/react";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -142,7 +142,7 @@ function Footer({
                   onCommit={(end) => onChange({ start: end.compare(value.start) < 0 ? end : value.start, end })}
                 />
               </div>
-              <span className="rounded-chip bg-muted p-2 font-mono text-body-sm tabular-nums text-fg-secondary">
+              <span className="inline-flex h-control-md items-center rounded-control-md bg-muted px-3 font-mono text-body-sm tabular-nums text-fg-secondary">
                 {`${daysInRange(value)} day${daysInRange(value) === 1 ? "" : "s"} selected`}
               </span>
             </motion.div>
@@ -199,7 +199,7 @@ export function DateRangePicker({
       }}
     >
       <AriaButton ref={triggerRef} isDisabled={isDisabled} className={cx(triggerButtonClassName, className)}>
-        <RiCalendarLine className="size-icon-md shrink-0 text-icon" aria-hidden />
+        <CalendarIcon className="size-icon-md shrink-0 text-icon" aria-hidden />
         <span className="flex items-center justify-center whitespace-nowrap px-1 text-body-md-strong text-fg">
           {committedValue
             ? `${formatTriggerDate(committedValue.start, locale)} - ${formatTriggerDate(committedValue.end, locale)}`

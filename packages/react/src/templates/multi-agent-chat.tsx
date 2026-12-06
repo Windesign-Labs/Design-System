@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { RiEditLine, RiGroupLine } from "@remixicon/react";
+import { EditIcon } from "../icons/generated/edit";
+import { UsersIcon } from "../icons/generated/users";
 import { Button } from "../components/button/button";
 import { AgentAvatar, AgentCreator } from "../blocks/agent-creator/agent-creator";
 import type { AgentConfig } from "../blocks/agent-creator/agent-creator";
@@ -98,7 +99,7 @@ export function MultiAgentChat({ className }: TemplateProps) {
           className={cx("flex items-center gap-3 rounded-xl p-2 text-start transition-colors", active === "team" ? "bg-muted" : "hover:bg-sunken-hover", focusRingNative)}
         >
           <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-surface text-icon-secondary shadow-hairline">
-            <RiGroupLine className="size-4.5" />
+            <UsersIcon className="size-4.5" />
           </span>
           <span className="flex flex-col">
             <span className="text-body-md-strong text-fg">Team</span>
@@ -126,11 +127,11 @@ export function MultiAgentChat({ className }: TemplateProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2">
-            {agent ? <AgentAvatar color={agent.color} size={28} /> : <RiGroupLine aria-hidden className="size-5 text-icon-secondary" />}
+            {agent ? <AgentAvatar color={agent.color} size={28} /> : <UsersIcon aria-hidden className="size-5 text-icon-secondary" />}
             <h2 className="truncate text-body-md-strong text-fg">{agent ? agent.name : "Team"}</h2>
           </div>
           {agent && (
-            <Button size="sm" variant="secondary" leadingIcon={RiEditLine} onPress={() => setEditing(agent)}>
+            <Button size="sm" variant="secondary" leadingIcon={EditIcon} onPress={() => setEditing(agent)}>
               Edit avatar
             </Button>
           )}

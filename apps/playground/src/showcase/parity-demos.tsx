@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RiFolder3Line, RiHome5Line } from "@remixicon/react";
+import { FolderIcon, HomeIcon } from "@windesign-ds/react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -34,7 +34,7 @@ export function BreadcrumbDemo() {
   return (
     <Stack gap={6} className="w-full max-w-xl">
       <Breadcrumb>
-        <BreadcrumbItem href="#/components/breadcrumb" icon={RiHome5Line}>
+        <BreadcrumbItem href="#/components/breadcrumb" icon={HomeIcon}>
           Home
         </BreadcrumbItem>
         <BreadcrumbItem href="#/components/breadcrumb">Projects</BreadcrumbItem>
@@ -45,12 +45,12 @@ export function BreadcrumbDemo() {
           COLLAPSED · maxItems=3
         </Text>
         <Breadcrumb maxItems={3}>
-          <BreadcrumbItem href="#/components/breadcrumb" icon={RiHome5Line}>
+          <BreadcrumbItem href="#/components/breadcrumb" icon={HomeIcon}>
             Home
           </BreadcrumbItem>
           <BreadcrumbItem href="#/components/breadcrumb">Workspace</BreadcrumbItem>
           <BreadcrumbItem href="#/components/breadcrumb">Design</BreadcrumbItem>
-          <BreadcrumbItem href="#/components/breadcrumb" icon={RiFolder3Line}>
+          <BreadcrumbItem href="#/components/breadcrumb" icon={FolderIcon}>
             Brand
           </BreadcrumbItem>
           <BreadcrumbItem href="#/components/breadcrumb">Logos</BreadcrumbItem>

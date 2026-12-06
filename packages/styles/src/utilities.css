@@ -3,6 +3,41 @@
 /* Press feedback: colors change quickly, the scale eases back slowly.
    Driven by React Aria's data attributes so touch and keyboard presses match;
    native buttons (IconButton, ButtonGroup items, CloseButton) use :active. */
+/* Press for small icon buttons inside fields and chips (clear, step, reveal,
+   remove): the same press as press-motion, but deep enough to read on a
+   24px target. */
+/* Editable text wakes like a field: the edit box eases from the resting edge
+   into the focus ring instead of appearing already focused. */
+@utility bui-field-wake {
+  animation: bui-field-wake var(--ds-motion-duration-moderate) var(--ds-motion-easing-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes bui-field-wake {
+  from {
+    box-shadow: inset 0 0 0 1px var(--ds-color-border-field), 0 0 #0000;
+  }
+}
+
+@utility press-icon {
+  transition:
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+
+  &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
+    transform: scale(0.84);
+    transition-duration: var(--ds-motion-duration-base), var(--ds-motion-duration-base), var(--ds-motion-duration-press-in);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+}
+
 @utility press-motion {
   transition:
     background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
@@ -840,6 +875,54 @@
   }
 }
 
+/* A panel swapping in over another (the calendar's year list): a quick fade
+   with a slight grow, so it arrives rather than appears. */
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@utility animate-fade-in {
+  animation: ds-fade-in var(--ds-motion-duration-moderate) var(--ds-motion-easing-enter) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: none;
+  }
+}
+
+/* A confirmation tick (copied, done step): it pops in from 60% with a small
+   settle while its ink draws left to right, so it reads even at 12px. */
+@keyframes ds-tick-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@utility animate-tick-pop {
+  animation: ds-tick-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both;
+  & > path {
+    animation-duration: var(--ds-motion-duration-move);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Pen strokes for selection marks: a broad nib swells and thins as it moves.
    ink-swell grows from a hairline at the start to full height at the end
    (the slider fill, thickest under the thumb); ink-lens is thin at both ends
@@ -1552,3 +1635,21 @@
     animation: none;
   }
 }
+
+/* A label swapping in place (Copy → Copied): fades up out of a small blur. */
+@keyframes ds-label-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 2px;
+  }
+}
+
+@utility animate-label-in {
+  animation: ds-label-in var(--ds-motion-duration-slow) var(--ds-motion-easing-out) var(--ds-label-delay, 0ms) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+

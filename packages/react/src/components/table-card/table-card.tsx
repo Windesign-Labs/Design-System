@@ -3,7 +3,9 @@
 
 import { Children, createContext, isValidElement, useContext } from "react";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
-import { RiArrowDownLine, RiExpandUpDownLine, RiQuestionLine } from "@remixicon/react";
+import { ArrowDownIcon } from "../../icons/generated/arrow-down";
+import { ChevronsUpDownIcon } from "../../icons/generated/chevrons-up-down";
+import { QuestionCircleIcon } from "../../icons/generated/question-circle";
 import { Button as AriaButton, Cell, Column, useTableOptions } from "react-aria-components";
 import type { CellProps, ColumnProps } from "react-aria-components";
 import { Badge } from "../badges/badge";
@@ -141,16 +143,16 @@ export function TableHead({ label, tooltip, hideLabel = false, className, ...pro
           {tooltip && (
             <TooltipTrigger delay={200}>
               <AriaButton aria-label={`About ${label}`} className="inline-flex rounded-full text-icon-tertiary outline-none hover:text-icon-secondary data-[focus-visible]:ring-2 data-[focus-visible]:ring-focus">
-                <RiQuestionLine aria-hidden className="size-4" />
+                <QuestionCircleIcon aria-hidden className="size-4" />
               </AriaButton>
               <Tooltip>{tooltip}</Tooltip>
             </TooltipTrigger>
           )}
           {allowsSorting &&
             (sortDirection ? (
-              <RiArrowDownLine aria-hidden className={cx("size-3.5 text-icon-secondary", sortDirection === "ascending" && "rotate-180")} />
+              <ArrowDownIcon aria-hidden className={cx("size-3.5 text-icon-secondary", sortDirection === "ascending" && "rotate-180")} />
             ) : (
-              <RiExpandUpDownLine aria-hidden className="size-3.5 text-icon-tertiary" />
+              <ChevronsUpDownIcon aria-hidden className="size-3.5 text-icon-tertiary" />
             ))}
         </span>
       )}

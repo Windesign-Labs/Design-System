@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { cssEasing, duration } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 
 /**
@@ -11,7 +12,9 @@ import { cx } from "../../utils/cx";
  * Skeletons are hidden from screen readers. Mark the region that's loading
  * with `SkeletonGroup` (which sets `aria-busy` and announces a label), or
  * pass `isLoaded` and children to swap in the real content, which arrives
- * through a short blur (a plain cut under reduced motion).
+ * through a short blur (a plain cut under reduced motion). When a
+ * SkeletonGroup finishes loading, the pieces of the real content (text,
+ * avatars, images) rise in one after another in reading order.
  */
 
 export interface SkeletonProps {
@@ -66,12 +69,44 @@ export interface SkeletonGroupProps {
 
 /** The region that's loading: busy for assistive tech, with a polite status line. */
 export function SkeletonGroup({ label = "Loading", isLoading = true, children, className }: SkeletonGroupProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const wasLoading = useRef(isLoading);
+  useLayoutEffect(() => {
+    const finished = wasLoading.current && !isLoading;
+    wasLoading.current = isLoading;
+    if (finished && ref.current) revealPieces(ref.current);
+  }, [isLoading]);
   return (
-    <div aria-busy={isLoading || undefined} className={className}>
+    <div ref={ref} aria-busy={isLoading || undefined} className={className}>
       <span role="status" className="sr-only">
         {isLoading ? label : ""}
       </span>
       {children}
     </div>
+  );
+}
+
+/**
+ * The loaded content's visible pieces (elements that hold text directly, and
+ * images and avatars) fade up out of a slight blur, staggered in reading order.
+ */
+function revealPieces(root: HTMLElement) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const pieces: HTMLElement[] = [];
+  const walk = (el: Element) => {
+    if (pieces.length >= 14 || !(el instanceof HTMLElement) || el.classList.contains("sr-only")) return;
+    const holdsText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+    if (holdsText || el.matches("img, svg, [data-avatar]")) return void pieces.push(el);
+    for (const child of el.children) walk(child);
+  };
+  walk(root);
+  pieces.forEach((el, i) =>
+    el.animate?.(
+      [
+        { opacity: 0, transform: "translateY(4px)", filter: "blur(2px)" },
+        { opacity: 1, transform: "none", filter: "none" },
+      ],
+      { duration: duration.move * 1000, delay: i * 40, easing: cssEasing("enter"), fill: "backwards" },
+    ),
   );
 }

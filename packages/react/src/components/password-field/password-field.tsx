@@ -3,7 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { Group, Input, TextField, ToggleButton } from "react-aria-components";
 import type { TextFieldProps, ValidationResult } from "react-aria-components";
-import { RiEyeLine, RiEyeOffLine, RiLockLine } from "@remixicon/react";
+import { EyeIcon } from "../../icons/generated/eye";
+import { EyeOffIcon } from "../../icons/generated/eye-off";
+import { LockIcon } from "../../icons/generated/lock";
 import { FIELD_BUTTON, FIELD_INPUT, fieldShell, type FieldSize } from "../../recipes/field";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldError, FieldLabel } from "../form/form";
@@ -60,7 +62,7 @@ export function PasswordField({ label, description, errorMessage, placeholder, s
     >
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={(state) => fieldShell(state, size)}>
-        <RiLockLine aria-hidden className="size-4 shrink-0" />
+        <LockIcon aria-hidden className="size-4 shrink-0" />
         <Input placeholder={placeholder} spellCheck={false} className={cx(FIELD_INPUT, !revealed && value && "tracking-widest")} />
         <ToggleButton
           aria-label="Show password"
@@ -69,7 +71,7 @@ export function PasswordField({ label, description, errorMessage, placeholder, s
           isDisabled={props.isDisabled}
           className={cx(FIELD_BUTTON, "-me-1")}
         >
-          {revealed ? <RiEyeOffLine aria-hidden className="size-4" /> : <RiEyeLine aria-hidden className="size-4" />}
+          {revealed ? <EyeOffIcon aria-hidden className="size-4" /> : <EyeIcon aria-hidden className="size-4" />}
         </ToggleButton>
       </Group>
       {showStrength && (

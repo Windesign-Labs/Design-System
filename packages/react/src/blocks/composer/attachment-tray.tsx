@@ -1,7 +1,10 @@
 "use client";
 
 import { DropZone, FileTrigger, isFileDropItem } from "react-aria-components";
-import { RiCheckLine, RiCloseLine, RiErrorWarningLine, RiUploadCloud2Line } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { CheckIcon } from "../../icons/generated/check";
+import { CloseIcon } from "../../icons/generated/close";
+import { CloudArrowUpIcon } from "../../icons/generated/cloud-arrow-up";
 import { Button } from "../../components/button/button";
 import { IconButton } from "../../components/buttons/icon-button";
 import { ProgressCircle } from "../../components/progress-circle/progress-circle";
@@ -82,7 +85,7 @@ function Drop({ onAdd, accept, slim, full }: { onAdd: (files: File[]) => void; a
       {({ isDropTarget }) => (
         <>
           <span className={cx("grid shrink-0 place-items-center rounded-item bg-sunken text-icon-secondary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", slim ? "size-7" : "size-10", isDropTarget && "-translate-y-0.5 text-accent-600")}>
-            <RiUploadCloud2Line aria-hidden className={slim ? "size-4" : "size-5"} />
+            <CloudArrowUpIcon aria-hidden className={slim ? "size-4" : "size-5"} />
           </span>
           <span className={cx("flex min-w-0 items-center gap-1 text-body-sm text-fg-secondary", !slim && "flex-col")}>
             <span>{full ? "That's the limit" : isDropTarget ? "Drop to add" : "Drop files here or"}</span>
@@ -104,12 +107,12 @@ function Row({ file, onRemove, budget }: { file: TrayFile; onRemove?: (id: strin
   const uploading = file.progress !== undefined && !file.error;
   const pct = Math.round((file.progress ?? 0) * 100);
   const meta = file.error ? (
-    <span className="flex items-center gap-1 text-status-danger-text"><RiErrorWarningLine className="size-3.5" aria-hidden />{file.error}</span>
+    <span className="flex items-center gap-1 text-status-danger-text"><AlertCircleIcon className="size-3.5" aria-hidden />{file.error}</span>
   ) : uploading ? (
     <span className="tabular-nums">{file.progress === 0 ? "Waiting" : `Uploading ${pct}%`}</span>
   ) : (
     <span key="done" className="flex animate-reveal items-center gap-1">
-      <RiCheckLine className="size-3.5 text-status-success-fg" aria-hidden />
+      <CheckIcon className="size-3.5 text-status-success-fg" aria-hidden />
       {file.found ?? "Ready"}
     </span>
   );
@@ -135,7 +138,7 @@ function Row({ file, onRemove, budget }: { file: TrayFile; onRemove?: (id: strin
         <span className="shrink-0 animate-reveal text-caption tabular-nums text-fg-secondary">{fmtTokens(file.tokens)}</span>
       )}
       {uploading && file.progress! > 0 && <ProgressCircle aria-label={`Uploading ${file.name}`} size="sm" tone="accent" value={pct} />}
-      {onRemove && <IconButton variant="ghost" size="sm" icon={RiCloseLine} aria-label={`Remove ${file.name}`} onClick={() => onRemove(file.id)} />}
+      {onRemove && <IconButton variant="ghost" size="sm" icon={CloseIcon} aria-label={`Remove ${file.name}`} onClick={() => onRemove(file.id)} />}
     </li>
   );
 }

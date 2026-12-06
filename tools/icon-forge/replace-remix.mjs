@@ -24,7 +24,7 @@ const RENAME = {
   "arrow-right-down": "arrow-down-right", "arrow-right-up": "arrow-up-right", "expand-up-down": "chevrons-up-down", "contract-up-down": "chevrons-down-up",
   alert: "alert-triangle", "error-warning": "alert-circle", information: "info-circle", question: "question-circle",
   "checkbox-circle": "check-circle", "indeterminate-circle": "minus-circle",
-  "bank-card": "credit-card", "bar-chart-box": "file-chart", "money-dollar-circle": "dollar-circle", refund: "receipt",
+  "bank-card": "credit-card", "bar-chart-box": "bar-chart", "money-dollar-circle": "dollar-circle", refund: "receipt",
   "camera-switch": "camera-refresh", "chat-ai": "message-sparkle", "chat-new": "message-plus", "chat-smile": "message-smile", "video-chat": "message-video",
   "code-block": "file-code", "code-sslash": "code", "terminal-box": "terminal",
   "customer-service": "headphones", "delete-bin": "trash", "download-cloud": "cloud-arrow-down", "upload-cloud": "cloud-arrow-up",
@@ -43,7 +43,13 @@ const RENAME = {
   github: "git-branch", npmjs: "package", reactjs: "atom", "tailwind-css": "wind", "bit-coin": "coins",
 };
 /** Whole Remix names that need their own answer. */
-const EXACT = { RiMore2Fill: ["more-vertical", "stroke"], RiMoreFill: ["more-horizontal", "stroke"], RiSparklingLine: ["sparkle", "stroke"], RiSparklingFill: ["sparkle", "solid"], RiLoader4Line: ["loader", "stroke"], RiDraggable: ["grip", "stroke"] };
+const EXACT = { RiMore2Fill: ["more-vertical", "stroke"], RiMoreFill: ["more-horizontal", "stroke"], RiSparklingLine: ["sparkle", "stroke"], RiSparklingFill: ["sparkle", "solid"], RiLoader4Line: ["loader", "stroke"], RiDraggable: ["grip", "stroke"], RiMore2Line: ["more-vertical", "stroke"],
+  RiArtboardLine: ["frame", "stroke"], RiCalendarScheduleLine: ["calendar-clock", "stroke"], RiComputerLine: ["monitor", "stroke"],
+  RiContractLeftRightLine: ["collapse", "stroke"], RiCrosshair2Line: ["target", "stroke"], RiDoubleQuotesL: ["quote-open", "stroke"],
+  RiDraftLine: ["note", "stroke"], RiFullscreenLine: ["maximize", "stroke"], RiLayoutGridLine: ["grid", "stroke"], RiLightbulbLine: ["bulb", "stroke"],
+  RiListUnordered: ["list", "stroke"], RiLoopRightLine: ["rotate-right", "stroke"], RiQuestionAnswerLine: ["chat", "stroke"], RiReplyLine: ["corner-up-left", "stroke"],
+  RiSearchEyeLine: ["eye-scan", "stroke"], RiShapeLine: ["shapes", "stroke"], RiShieldKeyholeLine: ["shield-lock", "stroke"], RiStickyNoteLine: ["note", "stroke"],
+  RiVideoOnLine: ["video", "stroke"] };
 
 export function target(ri) {
   if (EXACT[ri]) return EXACT[ri];

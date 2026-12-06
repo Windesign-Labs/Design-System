@@ -4,7 +4,7 @@ import { Link } from "../../foundations/link";
 import { Children, Fragment, isValidElement } from "react";
 import type { ComponentType, ReactElement, ReactNode, Ref } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiMoreLine } from "@remixicon/react";
+import { MoreHorizontalIcon } from "../../icons/generated/more-horizontal";
 import { focusRing } from "../../recipes/focus-ring";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { cx } from "../../utils/cx";
@@ -52,7 +52,7 @@ function CollapsedItems({ items }: { items: ReactElement<BreadcrumbItemProps>[] 
             focusRing,
           )}
         >
-          <RiMoreLine aria-hidden className="size-4" />
+          <MoreHorizontalIcon aria-hidden className="size-4" />
         </AriaButton>
         <Menu placement="bottom start" popoverClassName="min-w-44">
           {items.map((item, i) => (

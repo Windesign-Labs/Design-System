@@ -4,13 +4,12 @@
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  RiFileExcel2Line,
-  RiFileImageLine,
-  RiFileTextLine,
-  RiUploadCloud2Line,
-} from "@remixicon/react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { CloudArrowUpIcon } from "../../icons/generated/cloud-arrow-up";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { ImageIcon } from "../../icons/generated/image";
+import { SpreadsheetIcon } from "../../icons/generated/spreadsheet";
+import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
 
 /**
@@ -59,10 +58,10 @@ function extensionFor(fileName: string) {
 function DefaultFileIcon({ file }: { file: File }) {
   const extension = extensionFor(file.name);
   const Icon = extension === "xlsx"
-    ? RiFileExcel2Line
+    ? SpreadsheetIcon
     : ["jpg", "jpeg", "png"].includes(extension)
-      ? RiFileImageLine
-      : RiFileTextLine;
+      ? ImageIcon
+      : FileTextIcon;
 
   return <Icon className="size-6 shrink-0 text-icon-secondary" aria-hidden />;
 }
@@ -112,6 +111,8 @@ export function FileUpload({
   const [dragOver, setDragOver] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const zoneRef = useRef<HTMLDivElement>(null);
+  const edge = useEdgePath(zoneRef);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
@@ -169,6 +170,7 @@ export function FileUpload({
 
   return localize(
     <div
+      ref={zoneRef}
       role="button"
       tabIndex={busy ? -1 : 0}
       aria-label="Upload a file"
@@ -212,33 +214,38 @@ export function FileUpload({
         }}
       />
 
-      <div
-        aria-hidden
-        className={cx(
-          "pointer-events-none absolute inset-0 rounded-surface border",
-          busy
-            ? "border-solid border-line"
-            : dragOver
-              ? "border-dashed border-focus"
-              : "border-dashed border-line-hover group-hover:border-accent-600",
-          "transition-[border-color] duration-(--ds-motion-duration-moderate) ease-out",
-        )}
-      />
-
-      {/* Progress: the system's pen rule, filling along the bottom edge. */}
-      <div
-        aria-hidden
-        className={cx(
-          "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden rounded-b-surface",
-          "transition-opacity duration-(--ds-motion-duration-moderate) ease-out",
-          busy ? "opacity-100" : "opacity-0",
-        )}
-      >
-        <div
-          className="h-full origin-left bg-accent-600 transition-[scale] duration-(--ds-motion-duration-moderate) ease-linear motion-reduce:transition-none rtl:origin-right"
-          style={{ scale: `${busy ? progress / 100 : 0} 1` }}
+      {/* The edge is drawn, not a CSS border: a dashed outline at rest, and
+          while a file uploads a solid accent stroke runs around it as the
+          progress, from the top-left corner clockwise. On success the stroke
+          turns green and a tick draws in under the file name. */}
+      <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+        <path
+          d={edge.track}
+          className={cx(
+            "fill-none",
+            busy ? "text-line" : dragOver ? "text-focus" : "text-line-hover group-hover:text-accent-600",
+            "transition-[color] duration-(--ds-motion-duration-moderate) ease-out",
+          )}
+          stroke="currentColor"
+          strokeWidth={1}
+          strokeDasharray="6 5"
         />
-      </div>
+        <path
+          d={edge.progress}
+          className={cx(
+            "fill-none",
+            phase === "complete" ? "text-status-success-solid" : "text-accent-600",
+            "transition-[stroke-dashoffset,color,opacity] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+            busy ? "opacity-100" : "opacity-0",
+          )}
+          pathLength={100}
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeDasharray="100 100"
+          style={{ strokeDashoffset: busy ? 100 - progress : 100 }}
+        />
+      </svg>
 
       <div
         className={cx(
@@ -248,7 +255,7 @@ export function FileUpload({
         )}
       >
         <span className="t-stagger-line t-stagger-line--1 flex size-10 items-center justify-center rounded-control-md bg-file-upload-icon p-2.5">
-          <RiUploadCloud2Line
+          <CloudArrowUpIcon
             className="size-6 shrink-0 text-file-upload-icon-fg transition-colors duration-(--ds-motion-duration-base) ease-out group-hover:text-file-upload-icon-fg-hover"
             aria-hidden
           />
@@ -301,10 +308,84 @@ export function FileUpload({
               staggerLine(completeLine),
             )}
           >
-            Uploaded successfully!
+            <span className="inline-flex items-center gap-1.5">
+              {phase === "complete" && <AnimatedTick className="size-4 text-status-success-solid" delay={120} />}
+              Uploaded successfully!
+            </span>
           </p>
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The drop zone's outline as a path that follows its real corner: the
+ * Cawar squircle where the browser draws one (a superellipse, exponent 4),
+ * otherwise a round corner, at the zone's own border radius. Each path is
+ * inset by half its stroke, so the stroke sits just inside the edge. Re-measured when the zone resizes.
+ */
+function useEdgePath(ref: RefObject<HTMLElement | null>) {
+  const [d, setD] = useState({ track: "", progress: "" });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const draw = () => {
+      const style = getComputedStyle(el);
+      const exponent = cornerExponent(style.getPropertyValue("corner-shape"));
+      const radius = parseFloat(style.borderTopLeftRadius) || 0;
+      // Each stroke's outer edge sits on the zone's edge: the 1px dashes at 0.5, the 2px progress at 1.
+      setD({
+        track: edgePath(el.clientWidth, el.clientHeight, radius, exponent, 0.5),
+        progress: edgePath(el.clientWidth, el.clientHeight, radius, exponent, 1),
+      });
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return d;
+}
+
+/** The superellipse exponent of a computed `corner-shape`: "squircle" is 4, `superellipse(k)` is 2^k, anything else (round) is 2. */
+function cornerExponent(shape: string) {
+  const value = shape.trim().split(/\s+(?![^(]*\))/)[0] ?? "";
+  if (value === "squircle") return 4;
+  const k = /^superellipse\(\s*(-?[\d.]+)\s*\)$/.exec(value);
+  return k ? Math.max(1, 2 ** Number(k[1])) : 2;
+}
+
+/** A rounded rectangle whose corners are superellipses |x|^n + |y|^n = 1 (n = 2 is a circle), drawn clockwise from the top edge. */
+export function edgePath(width: number, height: number, radius: number, n: number, inset: number) {
+  const x0 = inset;
+  const y0 = inset;
+  const x1 = width - inset;
+  const y1 = height - inset;
+  const r = Math.max(0, Math.min(radius - inset, (x1 - x0) / 2, (y1 - y0) / 2));
+  const e = 2 / n;
+  const steps = 16;
+  const f = (v: number) => v.toFixed(2);
+  // Screen angles, y down: -90° is up, 0° right, 90° down, 180° left.
+  const corner = (cx: number, cy: number, start: number) => {
+    let out = "";
+    for (let i = 1; i <= steps; i++) {
+      const t = ((start + (i / steps) * 90) * Math.PI) / 180;
+      const c = Math.cos(t);
+      const s = Math.sin(t);
+      out += `L${f(cx + r * Math.sign(c) * Math.abs(c) ** e)} ${f(cy + r * Math.sign(s) * Math.abs(s) ** e)}`;
+    }
+    return out;
+  };
+  return (
+    `M${f(x0 + r)} ${f(y0)}L${f(x1 - r)} ${f(y0)}` +
+    corner(x1 - r, y0 + r, -90) +
+    `L${f(x1)} ${f(y1 - r)}` +
+    corner(x1 - r, y1 - r, 0) +
+    `L${f(x0 + r)} ${f(y1)}` +
+    corner(x0 + r, y1 - r, 90) +
+    `L${f(x0)} ${f(y0 + r)}` +
+    corner(x0 + r, y0 + r, 180) +
+    "Z"
   );
 }

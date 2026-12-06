@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RiArrowLeftLine } from "@remixicon/react";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "../../components/button/button";
 import { ChartCard, ChartToggle, ChartTooltip, chartColors, format, quietAxis, seriesColor } from "../shared/chart-card";
@@ -69,7 +69,7 @@ export function DrilldownChartCard({ data = DRILLDOWN_DATA, title = "Browser sha
       actions={
         <div className="flex flex-wrap items-center justify-end gap-2">
           {parent && (
-            <Button variant="secondary" size="sm" leadingIcon={RiArrowLeftLine} onPress={() => setOpen(null)}>
+            <Button variant="secondary" size="sm" leadingIcon={ArrowLeftIcon} onPress={() => setOpen(null)}>
               Back
             </Button>
           )}

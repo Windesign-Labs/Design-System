@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from "react";
 import type { Selection, SortDescriptor } from "react-aria-components";
-import { RiAddLine, RiDeleteBin6Line, RiDownloadCloud2Line, RiEditLine } from "@remixicon/react";
+import { CloudArrowDownIcon } from "../../icons/generated/cloud-arrow-down";
+import { EditIcon } from "../../icons/generated/edit";
+import { PlusIcon } from "../../icons/generated/plus";
+import { TrashIcon } from "../../icons/generated/trash";
 import { Avatar } from "../../components/avatar/avatar";
 import { Badge } from "../../components/badges/badge";
 import { Chip } from "../../components/badges/chip";
@@ -115,10 +118,10 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
         description="Manage your team members and their account permissions here."
         actions={
           <>
-            <Button variant="secondary" leadingIcon={RiDownloadCloud2Line}>
+            <Button variant="secondary" leadingIcon={CloudArrowDownIcon}>
               Export
             </Button>
-            <Button leadingIcon={RiAddLine}>Add member</Button>
+            <Button leadingIcon={PlusIcon}>Add member</Button>
           </>
         }
       />
@@ -174,8 +177,8 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
               </TableCell>
               <TableCell>
                 <div className="flex justify-end gap-1">
-                  <IconButton icon={RiDeleteBin6Line} size="sm" aria-label={`Delete ${m.name}`} className="border-transparent shadow-none" />
-                  <IconButton icon={RiEditLine} size="sm" aria-label={`Edit ${m.name}`} className="border-transparent shadow-none" />
+                  <IconButton icon={TrashIcon} size="sm" aria-label={`Delete ${m.name}`} className="border-transparent shadow-none" />
+                  <IconButton icon={EditIcon} size="sm" aria-label={`Edit ${m.name}`} className="border-transparent shadow-none" />
                 </div>
               </TableCell>
             </TableRow>

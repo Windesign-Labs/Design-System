@@ -4,7 +4,7 @@ import {
   StepLoader, StepTimeline, ThinkingIndicator, JobToast, Toaster, createToastQueue, WebSearch, ThinkingSteps, ThoughtLog,
   type AgentNode, type JobState, type ResearchStep, type ThinkingStep, type ContextMeterPart, type CrewAgent, type CrewHandoff, type InboxRun, type Lane, type LoaderMarkVariant, type Span, type ThinkingVariant, type TimelineStep,
 } from "@windesign-ds/react";
-import { RiStopFill } from "@remixicon/react";
+import { StopSolidIcon } from "@windesign-ds/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only. */
@@ -97,7 +97,7 @@ export function StatusPillDemo() {
           activity={PILL_LINES[i]!}
           state={done ? "done" : "running"}
           startedAt={started.current}
-          action={done ? <Button size="xs" variant="secondary">Review</Button> : <Button size="xs" variant="tertiary" leadingIcon={RiStopFill}>Stop</Button>}
+          action={done ? <Button size="xs" variant="secondary">Review</Button> : <Button size="xs" variant="tertiary" leadingIcon={StopSolidIcon}>Stop</Button>}
         />
       </div>
     </Stage>

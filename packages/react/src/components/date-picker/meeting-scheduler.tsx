@@ -4,10 +4,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { RiVideoChatLine } from "@remixicon/react";
+import { MessageVideoIcon } from "../../icons/generated/message-video";
 import { Calendar, Dialog, Popover } from "react-aria-components";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
-import { RiCalendarLine, RiFlagLine, RiGlobalLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { FlagIcon } from "../../icons/generated/flag";
+import { GlobeIcon } from "../../icons/generated/globe";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
 import { ChevronDownSmall } from "../../icons/chevrons";
@@ -122,13 +124,13 @@ function InfoRow({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   );
 }
 
-function GlyphIcon({ icon: Icon }: { icon: typeof RiGlobalLine }) {
+function GlyphIcon({ icon: Icon }: { icon: typeof GlobeIcon }) {
   return <Icon className="size-5 shrink-0 text-icon" aria-hidden />;
 }
 
 /** Figma's exact Google Meet mark, 20×20 (`public/brand/google_meet.png`). */
 function GoogleMeetIcon() {
-  return <RiVideoChatLine aria-hidden className="size-5 shrink-0 text-icon-secondary" />;
+  return <MessageVideoIcon aria-hidden className="size-5 shrink-0 text-icon-secondary" />;
 }
 
 function HourFormatToggle({ use24h, onChange }: { use24h: boolean; onChange: (use24h: boolean) => void }) {
@@ -217,7 +219,7 @@ export function MeetingScheduler({
         }}
         className={cx(triggerButtonClassName, className)}
       >
-        <RiCalendarLine className="size-5 shrink-0 text-icon" aria-hidden />
+        <CalendarIcon className="size-5 shrink-0 text-icon" aria-hidden />
         <span className="flex items-center justify-center whitespace-nowrap px-1 text-body-md-strong text-fg">
           {triggerLabel}
         </span>
@@ -258,8 +260,8 @@ export function MeetingScheduler({
                   )}
                 </div>
                 <div className="mt-auto flex flex-col gap-3">
-                  <InfoRow icon={<GlyphIcon icon={RiGlobalLine} />}>{meeting.durationMinutes} minutes</InfoRow>
-                  {meeting.language && <InfoRow icon={<GlyphIcon icon={RiFlagLine} />}>{meeting.language}</InfoRow>}
+                  <InfoRow icon={<GlyphIcon icon={GlobeIcon} />}>{meeting.durationMinutes} minutes</InfoRow>
+                  {meeting.language && <InfoRow icon={<GlyphIcon icon={FlagIcon} />}>{meeting.language}</InfoRow>}
                   {meeting.conferencing && <InfoRow icon={<GoogleMeetIcon />}>{meeting.conferencing}</InfoRow>}
                 </div>
               </div>
@@ -289,7 +291,7 @@ export function MeetingScheduler({
                   className="flex cursor-pointer items-center justify-between rounded-control-md outline-none"
                 >
                   <span className="flex items-center gap-1.25 text-body-md-strong text-fg">
-                    <RiGlobalLine className="size-5 shrink-0 text-icon" aria-hidden />
+                    <GlobeIcon className="size-5 shrink-0 text-icon" aria-hidden />
                     {timezone}
                   </span>
                   <ChevronDownSmall className="size-4 shrink-0 text-fg-secondary" />

@@ -30,6 +30,38 @@ loads light and dark, at 1440 and 390 wide, then:
 It writes screenshots and `report.json` to `windesign-check/` and exits with
 code 1 if anything fails, so it can run in CI after a deploy.
 
+## Design sanity: build it right the first time
+
+These are standing rules. Nobody should have to point them out twice.
+
+- **Equal padding around content.** The space between content and a divider
+  (a card footer's rule, a panel edge) equals the space above the content.
+  Text never sits on a rule. A card header directly above a footer keeps
+  20px below it, the same as above.
+- **Centred means both ways.** Content centred in a box that a grid or flex
+  row stretches (empty states, stat tiles) keeps equal space above and below.
+- **Clip to the rounded edge.** Anything inside a rounded, bordered container
+  (rows, dividers, edge rules, media) is clipped by it with `overflow-hidden`:
+  no line pokes out past a corner or the outer stroke.
+- **Every corner is a squircle.** Pills, chips, summaries and tiles inside
+  pickers use the radius tokens (`rounded-control-*`, `rounded-surface`,
+  `--shape-icon`), never a fixed small radius.
+- **Targets are big enough.** Icon-only controls (calendar arrows, close,
+  row actions) are at least 24×24, normally a 32×32 tile with the 16px icon
+  centred, and the whole tile washes on hover.
+- **Segments size to their words.** Segmented controls and tab rows never
+  force equal columns. Each segment is its label plus the same padding; to
+  fill a width use `SegmentedControl fill`, which shares the spare room
+  equally. A label never spills out of its tile.
+- **Avatars breathe.** Initials sit at about 40% of the circle. Two-line list
+  rows use a 40px avatar (`size="lg"`); avatars take a photo (`src`) or
+  initials, and every list that shows people supports both.
+- **Links look like links.** Inline links are accent text with a soft
+  underline that firms up on hover (Link, Prose).
+- **Saving and deleting show progress.** An action that waits (save, delete,
+  send) shows the button's loader and a pending label ("Saving…",
+  "Deleting…"), and the dialog waits for it.
+
 ## What the checker can't see
 
 After the automated run, look at the screenshots yourself and answer:

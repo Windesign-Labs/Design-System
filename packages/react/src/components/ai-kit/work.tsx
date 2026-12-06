@@ -1,10 +1,22 @@
 "use client";
 // Agent operations: reviewing what the agent wrote, planned and thought.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import {
-  RiAddLine, RiArrowDownSLine, RiCheckLine, RiCloseLine, RiDeleteBinLine, RiDraggable, RiFileTextLine,
-  RiLightbulbLine, RiLink, RiPencilLine, RiMore2Line, RiPlayFill, RiQuestionLine, RiSearchLine, RiSkipForwardLine, RiArrowGoBackLine,
-} from "@remixicon/react";
+import { BulbIcon } from "../../icons/generated/bulb";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { CloseIcon } from "../../icons/generated/close";
+import { EditIcon } from "../../icons/generated/edit";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { GripIcon } from "../../icons/generated/grip";
+import { LinkIcon } from "../../icons/generated/link";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { PlusIcon } from "../../icons/generated/plus";
+import { QuestionCircleIcon } from "../../icons/generated/question-circle";
+import { SearchIcon } from "../../icons/generated/search";
+import { SkipForwardIcon } from "../../icons/generated/skip-forward";
+import { TrashIcon } from "../../icons/generated/trash";
+import { UndoIcon } from "../../icons/generated/undo";
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
 import { Badge } from "../badges/badge";
@@ -107,11 +119,11 @@ export function TextDiff({ parts, onResolve, className }: TextDiffProps) {
                 )}
               >
                 <span className="flex items-center gap-0.5 rounded-control-sm border border-line bg-surface p-0.5 whitespace-nowrap shadow-overlay">
-                  <Button size="xs" variant="tertiary" leadingIcon={RiCheckLine} aria-label={`Accept: ${p.after || "delete"}`} excludeFromTabOrder={active !== p.id} onPress={() => set(p.id, "accepted")}>Accept</Button>
-                  <Button size="xs" variant="tertiary" leadingIcon={RiCloseLine} aria-label={`Reject: ${p.after || "delete"}`} excludeFromTabOrder={active !== p.id} onPress={() => set(p.id, "rejected")}>Reject</Button>
+                  <Button size="xs" variant="tertiary" leadingIcon={CheckIcon} aria-label={`Accept: ${p.after || "delete"}`} excludeFromTabOrder={active !== p.id} onPress={() => set(p.id, "accepted")}>Accept</Button>
+                  <Button size="xs" variant="tertiary" leadingIcon={CloseIcon} aria-label={`Reject: ${p.after || "delete"}`} excludeFromTabOrder={active !== p.id} onPress={() => set(p.id, "rejected")}>Reject</Button>
                   {p.reason && (
                     <span className={cx("flex items-center gap-1 border-s border-line px-1.5 text-caption", p.unsure ? "text-status-warning-text" : "text-fg-tertiary")}>
-                      {p.unsure && <RiQuestionLine className="size-3.5" aria-hidden />}
+                      {p.unsure && <QuestionCircleIcon className="size-3.5" aria-hidden />}
                       {p.unsure ? `Unsure: ${p.reason}` : p.reason}
                     </span>
                   )}
@@ -199,7 +211,7 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
       }
       className={className}
       panelClassName="flex flex-col p-2"
-      action={running ? undefined : <Button size="sm" leadingIcon={RiPlayFill} isDisabled={runList.length === 0} onPress={() => { setRunning(true); setOwnAt(0); setEditing(null); onRun?.(runList); }}>Approve and run</Button>}
+      action={running ? undefined : <Button size="sm" leadingIcon={PlaySolidIcon} isDisabled={runList.length === 0} onPress={() => { setRunning(true); setOwnAt(0); setEditing(null); onRun?.(runList); }}>Approve and run</Button>}
     >
       <ol className="flex flex-col gap-0.5" aria-label="Plan steps">
         {steps.map((s, i) => (
@@ -220,8 +232,8 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
           >
             {running ? (
               <span className="grid size-8 shrink-0 place-items-center" aria-hidden>
-                {skipped.has(s.id) ? <RiSkipForwardLine className="size-4 text-icon-tertiary" />
-                  : runList.indexOf(s) < at ? <RiCheckLine key="d" className="size-4 animate-reveal text-status-success-fg" />
+                {skipped.has(s.id) ? <SkipForwardIcon className="size-4 text-icon-tertiary" />
+                  : runList.indexOf(s) < at ? <CheckIcon key="d" className="size-4 animate-reveal text-status-success-fg" />
                   : runList.indexOf(s) === at ? <Spinner size="sm" className="size-4" />
                   : <span className="size-2 rounded-full bg-muted" />}
               </span>
@@ -229,7 +241,7 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
               <IconButton
                 variant="ghost"
                 size="sm"
-                icon={RiDraggable}
+                icon={GripIcon}
                 aria-label={`Move step ${i + 1}. Use arrow up and down.`}
                 onKeyDown={(e) => { if (e.key === "ArrowUp") { e.preventDefault(); move(s.id, -1); } if (e.key === "ArrowDown") { e.preventDefault(); move(s.id, 1); } }}
                 className="cursor-grab"
@@ -256,26 +268,26 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
             )}
             {!running && editing !== s.id && (
               <MenuTrigger>
-                <IconButton variant="ghost" size="sm" icon={RiMore2Line} aria-label={`Step ${i + 1} actions`} className="sm:hidden" />
+                <IconButton variant="ghost" size="sm" icon={MoreVerticalIcon} aria-label={`Step ${i + 1} actions`} className="sm:hidden" />
                 <Menu placement="bottom end" onAction={(k) => { if (k === "skip") skip(s.id); if (k === "edit") setEditing(s.id); if (k === "remove") setSteps((x) => x.filter((y) => y.id !== s.id)); }}>
-                  <MenuItem id="skip" icon={skipped.has(s.id) ? RiArrowGoBackLine : RiSkipForwardLine}>{skipped.has(s.id) ? "Keep" : "Skip"}</MenuItem>
-                  <MenuItem id="edit" icon={RiPencilLine}>Rewrite</MenuItem>
-                  <MenuItem id="remove" icon={RiDeleteBinLine} variant="danger">Remove</MenuItem>
+                  <MenuItem id="skip" icon={skipped.has(s.id) ? UndoIcon : SkipForwardIcon}>{skipped.has(s.id) ? "Keep" : "Skip"}</MenuItem>
+                  <MenuItem id="edit" icon={EditIcon}>Rewrite</MenuItem>
+                  <MenuItem id="remove" icon={TrashIcon} variant="danger">Remove</MenuItem>
                 </Menu>
               </MenuTrigger>
             )}
             {!running && editing !== s.id && (
               <span className="flex shrink-0 opacity-0 transition-opacity duration-(--ds-motion-duration-moderate) ease-in-out group-hover/step:opacity-100 group-focus-within/step:opacity-100 max-sm:hidden">
-                <IconButton variant="ghost" size="sm" icon={skipped.has(s.id) ? RiArrowGoBackLine : RiSkipForwardLine} aria-label={`${skipped.has(s.id) ? "Keep" : "Skip"} step ${i + 1}`} onClick={() => skip(s.id)} />
-                <IconButton variant="ghost" size="sm" icon={RiPencilLine} aria-label={`Rewrite step ${i + 1}`} onClick={() => setEditing(s.id)} />
-                <IconButton variant="ghost" size="sm" icon={RiDeleteBinLine} aria-label={`Remove step ${i + 1}`} onClick={() => setSteps((x) => x.filter((y) => y.id !== s.id))} />
+                <IconButton variant="ghost" size="sm" icon={skipped.has(s.id) ? UndoIcon : SkipForwardIcon} aria-label={`${skipped.has(s.id) ? "Keep" : "Skip"} step ${i + 1}`} onClick={() => skip(s.id)} />
+                <IconButton variant="ghost" size="sm" icon={EditIcon} aria-label={`Rewrite step ${i + 1}`} onClick={() => setEditing(s.id)} />
+                <IconButton variant="ghost" size="sm" icon={TrashIcon} aria-label={`Remove step ${i + 1}`} onClick={() => setSteps((x) => x.filter((y) => y.id !== s.id))} />
               </span>
             )}
           </li>
         ))}
       </ol>
       {!running && (
-        <Button size="sm" variant="tertiary" leadingIcon={RiAddLine} onPress={add} className="mt-1 self-start">Add a step</Button>
+        <Button size="sm" variant="tertiary" leadingIcon={PlusIcon} onPress={add} className="mt-1 self-start">Add a step</Button>
       )}
     </Frame>
   );
@@ -316,10 +328,10 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
   const secs = startedAt != null ? Math.max(0, Math.round(((finishedAt ?? now) - startedAt) / 1000)) : 0;
   const head = summary ?? (thinking ? "Reasoning" : startedAt != null ? `Reasoned for ${secs}s` : "Thought it through");
   const tabs = ([
-    ["plan", "Plan", plan.length, RiLightbulbLine],
-    ["notes", "Notes", notes.length, RiPencilLine],
-    ["sources", "Sources", sources.length, RiSearchLine],
-    ["edits", "Edits", edits.length, RiFileTextLine],
+    ["plan", "Plan", plan.length, BulbIcon],
+    ["notes", "Notes", notes.length, EditIcon],
+    ["sources", "Sources", sources.length, SearchIcon],
+    ["edits", "Edits", edits.length, FileTextIcon],
   ] as const).filter((t) => t[2] > 0);
   const [tab, setTab] = useState<ThoughtTab>(tabs[0]?.[0] ?? "plan");
   const id = useId();
@@ -331,8 +343,8 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
         aria-expanded={open}
         aria-controls={id}
         onPress={() => setOpen(!open)}
-        leadingIcon={RiLightbulbLine}
-        trailingIcon={RiArrowDownSLine}
+        leadingIcon={BulbIcon}
+        trailingIcon={ChevronDownIcon}
         className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
         <span key={thinking ? "on" : "off"} className={cx("animate-reveal truncate", thinking && "text-shimmer")}>{head}</span>
@@ -354,7 +366,7 @@ export function ThoughtLog({ plan = [], notes = [], sources = [], edits = [], su
               {tab === "notes" && <ul className="flex flex-col gap-1.5 text-body-sm text-fg-secondary">{notes.map((n) => <li key={n} className="border-s-2 border-accent-600/30 ps-2.5">{n}</li>)}</ul>}
               {tab === "sources" && (
                 <ul className="flex flex-col gap-1">{sources.map((s) => (
-                  <li key={s.title} className="flex min-w-0 items-center gap-2 text-body-sm"><RiLink className="size-3.5 shrink-0 text-icon-tertiary" aria-hidden /><span className="min-w-0 truncate text-fg" title={s.title}>{s.title}</span><span className="shrink-0 text-caption text-fg-tertiary">{s.domain}</span></li>
+                  <li key={s.title} className="flex min-w-0 items-center gap-2 text-body-sm"><LinkIcon className="size-3.5 shrink-0 text-icon-tertiary" aria-hidden /><span className="min-w-0 truncate text-fg" title={s.title}>{s.title}</span><span className="shrink-0 text-caption text-fg-tertiary">{s.domain}</span></li>
                 ))}</ul>
               )}
               {tab === "edits" && (
@@ -447,7 +459,7 @@ export function TaskCards({ cards, onAction, layout = "grid", className }: TaskC
     <div className={cx(row ? "-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-1 pb-2 motion-reduce:scroll-auto" : "grid gap-3 sm:grid-cols-2 xl:grid-cols-3", className)} aria-label={row ? "Waiting on you" : undefined}>
       {left.length === 0 && (
         <p className={cx("flex animate-reveal items-center justify-center gap-2 rounded-tile border border-dashed border-line py-10 text-body-sm text-fg-tertiary", row ? "w-full" : "col-span-full")}>
-          <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />Nothing is waiting on you.
+          <CheckIcon className="size-4 text-status-success-fg" aria-hidden />Nothing is waiting on you.
         </p>
       )}
       {left.map((c) => (
@@ -461,7 +473,7 @@ export function TaskCards({ cards, onAction, layout = "grid", className }: TaskC
           )}
         >
           <div className="bui-card-inset relative grid h-28 place-items-center overflow-hidden bg-sunken">
-            {c.preview ?? (c.pointer ? <PointerPreview label={c.pointer} /> : <RiFileTextLine className="size-8 text-icon-tertiary" aria-hidden />)}
+            {c.preview ?? (c.pointer ? <PointerPreview label={c.pointer} /> : <FileTextIcon className="size-8 text-icon-tertiary" aria-hidden />)}
             {c.tag && <Chip variant="compact" color={TONE_CHIP[c.urgent ? "warning" : "neutral"]} className="absolute start-2 top-2">{c.tag}</Chip>}
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1 px-3 pt-3">

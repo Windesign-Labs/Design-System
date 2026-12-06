@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RiCheckLine } from "@remixicon/react";
+import { CheckIcon } from "../icons/generated/check";
 import { BadgeGroup } from "./badge-group/badge-group";
 import { FeaturedIcon } from "./featured-icon/featured-icon";
 import { PaginationDots } from "./pagination-dots/pagination-dots";
@@ -9,9 +9,9 @@ describe("FeaturedIcon", () => {
   it("renders a decorative icon in every theme", () => {
     const { container } = render(
       <>
-        <FeaturedIcon icon={RiCheckLine} />
-        <FeaturedIcon icon={RiCheckLine} theme="modern" />
-        <FeaturedIcon icon={RiCheckLine} theme="outline" color="success" />
+        <FeaturedIcon icon={CheckIcon} />
+        <FeaturedIcon icon={CheckIcon} theme="modern" />
+        <FeaturedIcon icon={CheckIcon} theme="outline" color="success" />
       </>,
     );
     const svgs = container.querySelectorAll("svg");

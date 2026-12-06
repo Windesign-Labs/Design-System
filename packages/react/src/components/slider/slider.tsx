@@ -24,6 +24,12 @@ type SliderBaseProps<T extends SliderValue> = Omit<
   showTooltip?: boolean;
   /** Custom visual formatter for the value bubbles. */
   formatValue?: (value: number, index: number) => ReactNode;
+  /**
+   * `round` (default): a paper disc ringed in the accent. `bar`: an upright
+   * rounded-rectangle handle with grip lines, the modern dragger, which
+   * firms up while held.
+   */
+  thumb?: "round" | "bar";
   className?: string;
 };
 
@@ -57,6 +63,7 @@ function SliderBase<T extends SliderValue>({
   showTooltip = true,
   formatValue,
   thumbLabels,
+  thumb = "round",
   ...props
 }: SliderBaseInternalProps<T>) {
   return (
@@ -138,9 +145,12 @@ function SliderBase<T extends SliderValue>({
                         }
                         className={({ isDragging, isFocusVisible, isDisabled }) =>
                           cx(
-                            "bui-slider-thumb top-1/2 flex size-4.5 items-center justify-center rounded-full border-emphasis border-accent-600 bg-surface outline-none",
-                            "transition-[scale] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
-                            isDragging && "z-20 scale-110",
+                            "bui-slider-thumb top-1/2 flex items-center justify-center bg-surface outline-none",
+                            thumb === "bar"
+                              ? "h-6 w-3.5 gap-0.5 rounded-control-xs shadow-raised ring ring-line-field ring-inset"
+                              : "size-4.5 rounded-full border-emphasis border-accent-600",
+                            "transition-[scale,box-shadow] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
+                            isDragging && (thumb === "bar" ? "z-20 scale-y-110 ring-emphasis ring-accent-600" : "z-20 scale-110"),
                             isFocusVisible && "outline-2 outline-focus outline-offset-2",
                             isDisabled ? "cursor-not-allowed" : "cursor-grab active:cursor-grabbing",
                           )
@@ -164,7 +174,20 @@ function SliderBase<T extends SliderValue>({
                                 <span className="bui-slider-leader h-1.5 w-px bg-line-control" />
                               </span>
                             )}
-                            {/* The radio's ink drop: shows on hover, fills while held. */}
+                            {thumb === "bar" ? (
+                              // Two grip lines that turn accent on hover and while held.
+                              [0, 1].map((line) => (
+                                <span
+                                  key={line}
+                                  aria-hidden
+                                  className={cx(
+                                    "h-2.5 w-px rounded-full transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                                    isDragging || isThumbHovered || isFocused ? "bg-accent-600" : "bg-line-control",
+                                  )}
+                                />
+                              ))
+                            ) : (
+                            /* The radio's ink drop: shows on hover, fills while held. */
                             <span
                               aria-hidden
                               className={cx(
@@ -172,6 +195,7 @@ function SliderBase<T extends SliderValue>({
                                 isDragging ? "scale-150" : isThumbHovered || isFocused ? "scale-100" : "scale-0",
                               )}
                             />
+                            )}
                           </>
                         )}
                       </AriaSliderThumb>

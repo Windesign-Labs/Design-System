@@ -5,7 +5,10 @@ import type { FormEvent, ReactElement, ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
-import { RiArrowLeftLine, RiArrowRightLine, RiCheckLine, RiErrorWarningFill } from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
+import { CheckIcon } from "../../icons/generated/check";
 import { Button } from "../button/button";
 import { useDirection } from "../../foundations/direction";
 import { easing, layoutSpring } from "../../motion/tokens";
@@ -56,8 +59,8 @@ export interface StepWizardProps {
 }
 
 // Arrows point the way you're going, so they mirror in RTL.
-const BackIcon = ({ className }: { className?: string }) => <RiArrowLeftLine aria-hidden className={cx(className, "rtl:rotate-180")} />;
-const NextIcon = ({ className }: { className?: string }) => <RiArrowRightLine aria-hidden className={cx(className, "rtl:rotate-180")} />;
+const BackIcon = ({ className }: { className?: string }) => <ArrowLeftIcon aria-hidden className={cx(className, "rtl:rotate-180")} />;
+const NextIcon = ({ className }: { className?: string }) => <ArrowRightIcon aria-hidden className={cx(className, "rtl:rotate-180")} />;
 
 const SLIDE = 40;
 
@@ -254,7 +257,7 @@ export function StepWizard({
               transition={{ duration: 0.18, ease: easing.enter }}
               className="-mt-2 flex items-center gap-1.5 text-body-sm text-status-danger-text"
             >
-              <RiErrorWarningFill aria-hidden className="size-4 shrink-0" />
+              <AlertCircleSolidIcon aria-hidden className="size-4 shrink-0" />
               {error}
             </motion.p>
           )}
@@ -310,7 +313,7 @@ function StepIndicator({
           transition={{ duration: 0.25, ease: easing.overshoot }}
           className="flex"
         >
-          <RiCheckLine className="size-4" />
+          <CheckIcon className="size-4" />
         </motion.span>
       ) : (
         number

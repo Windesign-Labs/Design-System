@@ -5,13 +5,11 @@ import { useTemplateCopy } from "../../foundations/template-copy";
 
 import type { ComponentType, HTMLAttributes, Ref } from "react";
 import { useMemo, useState } from "react";
-import {
-  RiCheckboxCircleFill,
-  RiErrorWarningFill,
-  RiInformationFill,
-  RiNotification3Fill,
-  RiNotificationOffLine,
-} from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { BellSolidIcon } from "../../icons/generated/bell";
+import { BellOffIcon } from "../../icons/generated/bell-off";
+import { CheckCircleSolidIcon } from "../../icons/generated/check-circle";
+import { InfoCircleSolidIcon } from "../../icons/generated/info-circle";
 import { Avatar, type AvatarProps } from "../../components/avatar/avatar";
 import { Button, type ButtonProps } from "../../components/button/button";
 import {
@@ -62,10 +60,10 @@ export interface NotificationCenterProps
 }
 
 const STATUS_ICON: Record<NotificationCenterStatus, IconComponent> = {
-  neutral: RiNotification3Fill,
-  information: RiInformationFill,
-  success: RiCheckboxCircleFill,
-  error: RiErrorWarningFill,
+  neutral: BellSolidIcon,
+  information: InfoCircleSolidIcon,
+  success: CheckCircleSolidIcon,
+  error: AlertCircleSolidIcon,
 };
 
 const styles = sortCx({
@@ -224,7 +222,7 @@ export function NotificationCenter({
             {visibleNotifications.length === 0 ? (
               <div className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-2xl bg-surface px-6 text-center">
                 <span className="flex size-11 items-center justify-center rounded-full bg-sunken text-icon-secondary">
-                  <RiNotificationOffLine className="size-5" aria-hidden />
+                  <BellOffIcon className="size-5" aria-hidden />
                 </span>
                 <p className="text-body-md-strong text-fg">{emptyMessage}</p>
                 <p className="max-w-64 text-body-md text-fg-secondary">

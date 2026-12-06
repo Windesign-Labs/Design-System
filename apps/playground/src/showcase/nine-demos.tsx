@@ -1,14 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiBookOpenLine,
-  RiCodeSSlashLine,
-  RiDashboardLine,
-  RiPaletteLine,
-  RiPencilLine,
-  RiSettings3Line,
-  RiTeamLine,
-} from "@remixicon/react";
+import { BookOpenIcon, CodeIcon, DashboardIcon, EditIcon, PaletteIcon, PlusIcon, SettingsIcon, UsersIcon } from "@windesign-ds/react";
 import {
   Avatar,
   BackToTop,
@@ -40,8 +31,8 @@ import type { CatalogEntry } from "./catalog";
 const NAV: SideNavSection[] = [
   {
     items: [
-      { id: "overview", label: "Overview", href: "#/components/side-navigation", icon: RiDashboardLine },
-      { id: "team", label: "Team", href: "#/components/side-navigation", icon: RiTeamLine, badge: 12 },
+      { id: "overview", label: "Overview", href: "#/components/side-navigation", icon: DashboardIcon },
+      { id: "team", label: "Team", href: "#/components/side-navigation", icon: UsersIcon, badge: 12 },
     ],
   },
   {
@@ -50,7 +41,7 @@ const NAV: SideNavSection[] = [
       {
         id: "foundations",
         label: "Foundations",
-        icon: RiPaletteLine,
+        icon: PaletteIcon,
         items: [
           { id: "color", label: "Color", href: "#/components/side-navigation" },
           { id: "type", label: "Typography", href: "#/components/side-navigation" },
@@ -60,16 +51,16 @@ const NAV: SideNavSection[] = [
       {
         id: "components",
         label: "Components",
-        icon: RiCodeSSlashLine,
+        icon: CodeIcon,
         items: [
           { id: "button", label: "Button", href: "#/components/side-navigation" },
           { id: "dialog", label: "Dialog", href: "#/components/side-navigation" },
         ],
       },
-      { id: "guides", label: "Guides", href: "#/components/side-navigation", icon: RiBookOpenLine },
+      { id: "guides", label: "Guides", href: "#/components/side-navigation", icon: BookOpenIcon },
     ],
   },
-  { title: "Account", items: [{ id: "settings", label: "Settings", href: "#/components/side-navigation", icon: RiSettings3Line }] },
+  { title: "Account", items: [{ id: "settings", label: "Settings", href: "#/components/side-navigation", icon: SettingsIcon }] },
 ];
 
 const PEOPLE: MentionOption[] = [
@@ -202,7 +193,7 @@ function FabDemo() {
           ))}
         </div>
       </div>
-      <FloatingActionButton icon={RiPencilLine} label="New task" extended placement="absolute" position="bottom-start" onPress={() => toast.show("New task")} />
+      <FloatingActionButton icon={EditIcon} label="New task" extended placement="absolute" position="bottom-start" onPress={() => toast.show("New task")} />
       <BackToTop scrollRef={scrollRef} threshold={160} focusTargetId="fab-demo-top" placement="absolute" />
     </div>
   );
@@ -355,8 +346,8 @@ export const NINE_ENTRIES: CatalogEntry[] = [
     imports: ["FloatingActionButton", "BackToTop"],
     preview: () => (
       <div className="flex items-center gap-4">
-        <FloatingActionButton icon={RiAddLine} label="New task" placement="static" />
-        <FloatingActionButton icon={RiPencilLine} label="Compose" extended placement="static" />
+        <FloatingActionButton icon={PlusIcon} label="New task" placement="static" />
+        <FloatingActionButton icon={EditIcon} label="Compose" extended placement="static" />
       </div>
     ),
     demo: () => <FabDemo />,

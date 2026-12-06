@@ -1,21 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  RiArrowRightLine,
-  RiArrowRightUpLine,
-  RiBox3Line,
-  RiChatCheckLine,
-  RiCodeSSlashLine,
-  RiGithubFill,
-  RiQuestionAnswerLine,
-  RiReactjsLine,
-  RiRobot2Line,
-  RiSearchEyeLine,
-  RiShapesLine,
-  RiShieldCheckLine,
-  RiTailwindCssFill,
-  RiTerminalBoxLine,
-} from "@remixicon/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, EyeScanIcon, GitBranchSolidIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@windesign-ds/react";
 import {
   Button,
   Card,
@@ -123,7 +108,7 @@ function Tile({ slug, className, demo = false, tall = false }: { slug: string; c
             </Chip>
           )}
         </span>
-        <RiArrowRightUpLine
+        <ArrowUpRightIcon
           aria-hidden
           className="size-4 shrink-0 text-icon-secondary transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
         />
@@ -215,10 +200,10 @@ function ComponentWall() {
 }
 
 const TECH: { label: string; icon: IconComponent }[] = [
-  { label: "React 19", icon: RiReactjsLine },
-  { label: "Tailwind CSS v4", icon: RiTailwindCssFill },
-  { label: "React Aria", icon: RiShieldCheckLine },
-  { label: "TypeScript", icon: RiCodeSSlashLine },
+  { label: "React 19", icon: AtomIcon },
+  { label: "Tailwind CSS v4", icon: WindSolidIcon },
+  { label: "React Aria", icon: ShieldCheckIcon },
+  { label: "TypeScript", icon: CodeIcon },
 ];
 const INSTALL = "npx windesign-ds@latest init";
 
@@ -235,7 +220,7 @@ function Hero() {
           <a href="#/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
             <NewChip />
             <span className="truncate">A design team of agents builds with you</span>
-            <RiArrowRightLine aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
+            <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
           <CardPanel className="flex flex-col items-center gap-6 px-5 py-10 text-center sm:px-10 sm:py-14">
             <h1 id="hero" className="max-w-2xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
@@ -246,7 +231,7 @@ function Hero() {
               components, and checks the result after every deploy.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
                 Start for free
               </Button>
               <Button size="md" variant="secondary" onPress={go("#/components")}>
@@ -255,7 +240,7 @@ function Hero() {
             </div>
             <SignInGate compact className="max-w-full">
               <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5">
-                <RiTerminalBoxLine aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                <TerminalIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
                 <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
                 <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
               </div>
@@ -286,7 +271,7 @@ function Components() {
           title="Install live, working components"
           description={`Not screenshots. Each card is the real component: click, type, drag. ${FREE_COUNT} of them are free.`}
           action={
-            <LinkButton href="#/components" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/components" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all components
             </LinkButton>
           }
@@ -326,17 +311,17 @@ function Components() {
 
 const TEAM_POINTS: { icon: IconComponent; title: string; text: string }[] = [
   {
-    icon: RiQuestionAnswerLine,
+    icon: ChatIcon,
     title: "It asks first",
     text: "Revamp or new? Your branding? Which corner radius? The design manager asks, shows examples, and saves your answers before anything is built.",
   },
   {
-    icon: RiShapesLine,
+    icon: ShapesIcon,
     title: "It builds from the system",
     text: "The product designer uses the real components only. A test fails the build on hand-made look-alikes and on motion that skips the tokens.",
   },
   {
-    icon: RiSearchEyeLine,
+    icon: EyeScanIcon,
     title: "It checks after every deploy",
     text: "The QA checker opens the live site in light and dark, on desktop and phone, and tests overflow, hover, balance and contrast. Zero failures to ship.",
   },
@@ -351,7 +336,7 @@ function Team() {
           title="A design team of agents, in your AI tool"
           description="Rules and an MCP server that make Claude Code, Cursor or VS Code work like a small design team: a manager, a product designer, a motion designer, a reviewer and a QA checker, in order."
           action={
-            <LinkButton href="#/docs/design-team" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/docs/design-team" variant="secondary" trailingIcon={ArrowRightIcon}>
               How the team works
             </LinkButton>
           }
@@ -390,7 +375,7 @@ function AgentKit() {
           title="Build your agent interface in an afternoon"
           description="The parts every agent product needs: a composer, thinking and progress, task lists, web search and questions back to the person."
           action={
-            <LinkButton href="#/section/blocks" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/section/blocks" variant="secondary" trailingIcon={ArrowRightIcon}>
               See all blocks
             </LinkButton>
           }
@@ -422,7 +407,7 @@ function Templates() {
           title="Whole screens, ready to ship"
           description="Templates are full pages built from the blocks and charts. They fit whatever space they are given, from a phone to a wide monitor."
           action={
-            <LinkButton href="#/section/templates" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/section/templates" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all templates
             </LinkButton>
           }
@@ -476,7 +461,7 @@ function Charts() {
           title="Charts on one shell and one palette"
           description="Chart cards with tooltips, legends and a written description of the data, in colours that hold up in light and dark."
           action={
-            <LinkButton href="#/section/charts" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/section/charts" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all charts
             </LinkButton>
           }
@@ -525,7 +510,7 @@ function ThemeShowcase() {
               Dark
             </SegmentedControlItem>
           </SegmentedControl>
-          <LinkButton href="#/docs/theming" variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="self-start">
+          <LinkButton href="#/docs/theming" variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="self-start">
             Corner radius, accent and tokens
           </LinkButton>
         </div>
@@ -552,7 +537,7 @@ function Pricing() {
           title="Buy once. Build forever."
           description="Free to start, and the base library stays free. Pro is a one-time payment: no subscription and nothing that renews by itself."
           action={
-            <LinkButton href="#/pricing" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/pricing" variant="secondary" trailingIcon={ArrowRightIcon}>
               Compare plans
             </LinkButton>
           }
@@ -570,21 +555,21 @@ function Pricing() {
 const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode; link: { label: string; href: string } }[] = [
   {
     title: "Install the package",
-    icon: RiBox3Line,
+    icon: BoxIcon,
     text: "Keep the components in node_modules and update them with a version bump.",
     body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />,
     link: { label: "Installation", href: "#/docs/installation" },
   },
   {
     title: "Copy the source",
-    icon: RiTerminalBoxLine,
+    icon: TerminalIcon,
     text: "Add one component, with the files it uses, as code you own and change.",
     body: <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, "add context-menu")} />,
     link: { label: "CLI", href: "#/docs/cli" },
   },
   {
     title: "Hand it to your AI",
-    icon: RiRobot2Line,
+    icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
     body: <CodeBlock code="claude mcp add windesign -- npx -y @windesign-ds/mcp" language="bash" />,
     link: { label: "Set up your AI tool", href: "#/ai" },
@@ -610,7 +595,7 @@ function WaysIn() {
               <CardPanel className="flex flex-1 flex-col gap-4 p-4">
                 <p className="text-body-sm text-pretty text-fg-secondary">{text}</p>
                 <div className="mt-auto min-w-0">{body}</div>
-                <LinkButton href={link.href} variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="self-start">
+                <LinkButton href={link.href} variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="self-start">
                   {link.label}
                 </LinkButton>
               </CardPanel>
@@ -639,10 +624,10 @@ function FreeTier() {
               No account, no card and no key. Install it, read the source, change it and ship it in a commercial product.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
                 Install for free
               </Button>
-              <LinkButton href={REPO_URL} target="_blank" rel="noreferrer" variant="secondary" leadingIcon={RiGithubFill}>
+              <LinkButton href={REPO_URL} target="_blank" rel="noreferrer" variant="secondary" leadingIcon={GitBranchSolidIcon}>
                 Source on GitHub
               </LinkButton>
             </div>
@@ -650,7 +635,7 @@ function FreeTier() {
           <ul className="flex flex-col gap-3 lg:col-span-5">
             {FREE_POINTS.map((point) => (
               <li key={point} className="flex items-start gap-2.5 text-body-md text-fg">
-                <RiChatCheckLine aria-hidden className="mt-0.5 size-4.5 shrink-0 text-accent-600" />
+                <ChatCheckIcon aria-hidden className="mt-0.5 size-4.5 shrink-0 text-accent-600" />
                 {point}
               </li>
             ))}
@@ -671,7 +656,7 @@ function Questions() {
           Questions
         </h2>
         <p className="text-body-lg text-pretty text-fg-secondary">The short answers. The docs have the long ones.</p>
-        <LinkButton href="#/docs/faq" variant="secondary" trailingIcon={RiArrowRightLine}>
+        <LinkButton href="#/docs/faq" variant="secondary" trailingIcon={ArrowRightIcon}>
           All questions
         </LinkButton>
       </Reveal>
@@ -694,7 +679,7 @@ function Closing() {
           </h2>
           <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole system, and the team that checks it.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button size="md" trailingIcon={RiArrowRightLine} onPress={go("#/docs/installation")}>
+            <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
               Start for free
             </Button>
             <Button size="md" variant="secondary" onPress={go("#/pricing")}>

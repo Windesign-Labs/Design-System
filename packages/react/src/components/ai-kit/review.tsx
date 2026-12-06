@@ -1,7 +1,8 @@
 "use client";
 // Questions the agent asks before it starts: one at a time, then a summary.
 import { useEffect, useRef, useState } from "react";
-import { RiArrowLeftLine, RiCheckLine } from "@remixicon/react";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
+import { CheckIcon } from "../../icons/generated/check";
 import { Button } from "../button/button";
 import { Input } from "../input/input";
 import { RadioCard } from "../radio/radio-card";
@@ -102,7 +103,7 @@ export function DecisionPrompt({ questions, onComplete, title = "A few questions
             </form>
           )}
           <div className="flex items-center justify-between">
-            <Button size="sm" variant="tertiary" leadingIcon={RiArrowLeftLine} isDisabled={at === 0} onPress={() => setAt((n) => Math.max(0, n - 1))}>Back</Button>
+            <Button size="sm" variant="tertiary" leadingIcon={ArrowLeftIcon} isDisabled={at === 0} onPress={() => setAt((n) => Math.max(0, n - 1))}>Back</Button>
             {picked[q.id] && picked[q.id] !== OTHER && (
               <Button size="sm" variant="tertiary" onPress={() => setAt((n) => n + 1)}>Next</Button>
             )}
@@ -114,7 +115,7 @@ export function DecisionPrompt({ questions, onComplete, title = "A few questions
           <dl className="flex flex-col divide-y divide-line rounded-item border border-line">
             {questions.map((x, i) => (
               <div key={x.id} className="flex min-w-0 items-center gap-3 px-3 py-2.5">
-                <RiCheckLine className="size-4 shrink-0 text-status-success-fg" aria-hidden />
+                <CheckIcon className="size-4 shrink-0 text-status-success-fg" aria-hidden />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <dt className="truncate text-caption text-fg-tertiary" title={x.question}>{x.question}</dt>
                   <dd className="truncate text-body-sm-strong text-fg" title={answer(x.id)}>{answer(x.id) || "Not answered"}</dd>
@@ -130,7 +131,7 @@ export function DecisionPrompt({ questions, onComplete, title = "A few questions
             </p>
           ) : (
             <div className="flex justify-between">
-              <Button size="sm" variant="tertiary" leadingIcon={RiArrowLeftLine} onPress={() => setAt(total - 1)}>Back</Button>
+              <Button size="sm" variant="tertiary" leadingIcon={ArrowLeftIcon} onPress={() => setAt(total - 1)}>Back</Button>
               <Button size="sm" onPress={start}>Start</Button>
             </div>
           )}

@@ -18,7 +18,7 @@ import { cx, sortCx } from "../../utils/cx";
  * tinted disc (neutral, blue, lime or pink, from the avatar tokens).
  */
 
-type AvatarSize = "xs" | "sm" | "md" | "lg";
+type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type AvatarColor = "neutral" | "blue" | "lime" | "pink";
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
@@ -34,11 +34,15 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
 
 const styles = sortCx({
   base: "inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full text-center align-middle font-display outline-1 -outline-offset-1 outline-line",
+  // Initials sit at about 40% of the circle, so they have air around them
+  // instead of filling it edge to edge.
   size: {
-    xs: "size-5 text-micro-emphasis leading-3.75 font-semibold",
-    sm: "size-6 text-caption-emphasis tracking-normal",
-    md: "size-8 text-headline-emphasis",
-    lg: "size-9 text-title-sm-emphasis leading-6 font-semibold",
+    xs: "size-5 text-[0.5625rem] leading-none font-semibold",
+    sm: "size-6 text-micro-emphasis leading-none font-semibold",
+    md: "size-8 text-body-sm-strong leading-none",
+    lg: "size-10 text-headline-emphasis leading-none",
+    xl: "size-12 text-title-sm-emphasis leading-none",
+    "2xl": "size-16 text-title-lg-strong leading-none",
   },
   color: {
     neutral: "bg-avatar text-fg-secondary",
@@ -61,6 +65,7 @@ export function Avatar({
   return (
     <span
       ref={ref}
+      data-avatar=""
       className={cx(styles.base, styles.size[size], styles.color[color], className)}
       {...props}
     >

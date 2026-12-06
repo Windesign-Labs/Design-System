@@ -2,9 +2,13 @@
 // Forms an agent helps fill, a search that asks it, a banner and a spend limit.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  RiArrowRightLine, RiAtLine, RiCheckLine, RiErrorWarningLine, RiHistoryLine, RiSearchLine, RiSparkling2Fill, RiSparkling2Line,
-} from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
+import { AtIcon } from "../../icons/generated/at";
+import { CheckIcon } from "../../icons/generated/check";
+import { HistoryIcon } from "../../icons/generated/history";
+import { SearchIcon } from "../../icons/generated/search";
+import { SparklesIcon, SparklesSolidIcon } from "../../icons/generated/sparkles";
 import { Button, type IconComponent } from "../button/button";
 import { CloseButton } from "../buttons/close-button";
 import { Input } from "../input/input";
@@ -94,7 +98,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
   if (sent) {
     return (
       <Frame title={title} className={className} panelClassName="flex animate-reveal flex-col items-start gap-3 p-5">
-        <span className="grid size-10 place-items-center rounded-full bg-status-success text-status-success-fg"><RiCheckLine className="size-5" aria-hidden /></span>
+        <span className="grid size-10 place-items-center rounded-full bg-status-success text-status-success-fg"><CheckIcon className="size-5" aria-hidden /></span>
         <p role="status" className="text-body-md-strong text-fg">{confirmation}</p>
         <dl className="flex w-full flex-col gap-1 text-body-sm">
           {fields.filter((f) => values[f.id]).map((f) => (
@@ -108,7 +112,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
   const label = (f: BriefField) => (
     <span className="inline-flex items-center gap-1">
       {f.label}
-      {drafted.has(f.id) && <RiSparkling2Fill key="s" className="size-3.5 animate-reveal text-accent-600" aria-label="drafted by the agent" />}
+      {drafted.has(f.id) && <SparklesSolidIcon key="s" className="size-3.5 animate-reveal text-accent-600" aria-label="drafted by the agent" />}
     </span>
   );
   return (
@@ -118,7 +122,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
       className={className}
       panelClassName="flex flex-col gap-4 p-4"
       action={onDraft && (
-        <Button size="sm" variant="secondary" leadingIcon={drafting ? undefined : RiSparkling2Line} isDisabled={drafting} onPress={draft}>
+        <Button size="sm" variant="secondary" leadingIcon={drafting ? undefined : SparklesIcon} isDisabled={drafting} onPress={draft}>
           {drafting ? <><Spinner size="sm" aria-hidden className="size-3.5" />Drafting</> : "Draft with agent"}
         </Button>
       )}
@@ -141,13 +145,13 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
         })}
         {drafted.size > 0 && !drafting && (
           <p role="status" className="flex animate-reveal items-center gap-2 rounded-item bg-accent-600/8 px-3 py-2 text-body-sm text-fg-secondary">
-            <RiSparkling2Fill className="size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="size-4 shrink-0 text-accent-600" aria-hidden />
             The agent drafted {drafted.size} {drafted.size === 1 ? "field" : "fields"}. Check them, then send.
           </p>
         )}
         {tried && missing.length > 0 && (
           <p role="alert" className="flex animate-reveal items-center gap-2 text-body-sm text-status-danger-text">
-            <RiErrorWarningLine className="size-4 shrink-0" aria-hidden />
+            <AlertCircleIcon className="size-4 shrink-0" aria-hidden />
             {missing.length} required {missing.length === 1 ? "field is" : "fields are"} empty.
           </p>
         )}
@@ -219,7 +223,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
     ? scopes.filter((s) => !chips.includes(s.id) && s.label.toLowerCase().includes(at[1]!.toLowerCase())).map((s) => ({ id: `s-${s.id}`, kind: "scope", label: s.label, icon: s.icon, scope: s }))
     : results
       ? results.groups.flatMap((g) => g.items.map((h) => ({ id: `h-${h.id}`, kind: "hit" as const, label: h.title, meta: h.meta, hit: h })))
-      : recents.map((r) => ({ id: `r-${r}`, kind: "recent", label: r, icon: RiHistoryLine }));
+      : recents.map((r) => ({ id: `r-${r}`, kind: "recent", label: r, icon: HistoryIcon }));
   useEffect(() => setActive(0), [text, chips.length]);
   const pick = (o: Option | undefined) => {
     if (!o) return;
@@ -254,10 +258,10 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
   return (
     <div className={cx("relative w-full", className)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <div className={cx("flex min-h-10 flex-wrap items-center gap-1.5 rounded-control border border-line-field bg-surface px-3 py-1.5 shadow-raised", EASE_COLOR, "focus-within:ring-2 focus-within:ring-focus")}>
-        <RiSearchLine className="size-4.5 shrink-0 text-icon-tertiary" aria-hidden />
+        <SearchIcon className="size-4.5 shrink-0 text-icon-tertiary" aria-hidden />
         {chips.map((c) => {
           const s = scopes.find((x) => x.id === c);
-          const Icon = s?.icon ?? RiAtLine;
+          const Icon = s?.icon ?? AtIcon;
           return (
             <span key={c} className="inline-flex h-6 animate-reveal items-center gap-1 rounded-chip bg-accent-600/10 ps-1.5 pe-0.5 text-caption-strong text-action-tertiary-fg">
               <Icon className="size-3.5" aria-hidden />
@@ -292,7 +296,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
       >
         {results && !at && (
           <div className="mb-1 flex min-h-12 items-start gap-2.5 rounded-item bg-accent-600/6 px-3 py-2.5" aria-live="polite">
-            <RiSparkling2Fill className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
             {answered ? <p key={answered} className="animate-reveal text-body-sm text-fg">{answered}</p> : <span className="text-body-sm text-shimmer">Asking the agent…</span>}
           </div>
         )}
@@ -316,7 +320,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
                   onPointerMove={() => setActive(i)}
                   className={cx("flex min-w-0 cursor-pointer items-center gap-2.5 rounded-item px-2.5 py-2 text-body-sm", EASE_COLOR, i === active ? "bg-accent-600/8 text-fg" : "text-fg-secondary")}
                 >
-                  {Icon ? <Icon className="size-4 shrink-0 text-icon-tertiary" aria-hidden /> : <RiArrowRightLine className="size-4 shrink-0 text-icon-tertiary" aria-hidden />}
+                  {Icon ? <Icon className="size-4 shrink-0 text-icon-tertiary" aria-hidden /> : <ArrowRightIcon className="size-4 shrink-0 text-icon-tertiary" aria-hidden />}
                   <span className="min-w-0 flex-1 truncate" title={o.label}>{o.label}</span>
                   {o.meta && <span className="shrink-0 text-caption text-fg-tertiary">{o.meta}</span>}
                 </div>
@@ -372,7 +376,7 @@ export function Banner({ tone = "accent", eyebrow, title, children, action, link
             {action && <Button size="sm" onPress={action.onPress}>{action.label}</Button>}
             {link && (
               <a href={link.href} className={cx("inline-flex items-center gap-1 rounded-xs text-body-sm-strong text-fg-secondary underline-offset-4 transition-colors duration-(--ds-motion-duration-fast) hover:text-fg hover:underline", focusRing)}>
-                {link.label}<RiArrowRightLine className="size-4" aria-hidden />
+                {link.label}<ArrowRightIcon className="size-4" aria-hidden />
               </a>
             )}
           </div>
@@ -493,7 +497,7 @@ export function SpendLimit({ spent, cap, onCapChange, day, daysInMonth = 30, max
       </div>
       {over && (
         <p role="status" className="flex animate-reveal items-start gap-2 rounded-item bg-status-warning px-3 py-2 text-body-sm text-fg">
-          <RiErrorWarningLine className="mt-0.5 size-4 shrink-0 text-status-warning-fg" aria-hidden />
+          <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-status-warning-fg" aria-hidden />
           <span>At this pace you will reach the cap on day {passDay}{pause ? ", and runs will pause there." : ". Runs will keep going past it."}</span>
         </p>
       )}

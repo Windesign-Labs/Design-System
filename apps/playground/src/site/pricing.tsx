@@ -1,4 +1,4 @@
-import { RiArrowRightLine, RiCheckLine, RiSubtractLine } from "@remixicon/react";
+import { ArrowRightIcon, CheckIcon, MinusIcon } from "@windesign-ds/react";
 import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@windesign-ds/react";
 import { CATALOG } from "../showcase/catalog";
 import type { Group } from "../showcase/catalog";
@@ -130,7 +130,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         <ul className="flex flex-col gap-2.5">
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2 text-body-sm text-fg">
-              <RiCheckLine aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-600" />
+              <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-600" />
               <span className="min-w-0">{feature}</span>
             </li>
           ))}
@@ -171,8 +171,8 @@ const COMPARE: { feature: string; values: [string | boolean, string | boolean, s
 ];
 
 function Mark({ value }: { value: string | boolean }) {
-  if (value === true) return <RiCheckLine aria-label="Included" className="size-4 text-accent-600" />;
-  if (value === false) return <RiSubtractLine aria-label="Not included" className="size-4 text-fg-tertiary" />;
+  if (value === true) return <CheckIcon aria-label="Included" className="size-4 text-accent-600" />;
+  if (value === false) return <MinusIcon aria-label="Not included" className="size-4 text-fg-tertiary" />;
   return <span className="text-body-sm text-fg">{value}</span>;
 }
 
@@ -262,7 +262,7 @@ export function PricingPage() {
           title="Compare plans"
           description={`The free tier has ${FREE_COUNT} components. Pro adds ${PRO_COUNT} more: blocks, charts, templates and effects.`}
           action={
-            <LinkButton href="#/docs/license" variant="secondary" trailingIcon={RiArrowRightLine}>
+            <LinkButton href="#/docs/license" variant="secondary" trailingIcon={ArrowRightIcon}>
               Read the licence
             </LinkButton>
           }

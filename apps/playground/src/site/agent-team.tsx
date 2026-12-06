@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { RiCheckLine, RiPauseLine, RiPlayLine, RiRestartLine } from "@remixicon/react";
+import { CheckIcon, PauseIcon, PlayIcon, RefreshIcon } from "@windesign-ds/react";
 import { Avatar, Button, Card, CardHeader, CardPanel, Chip, SegmentedControl, SegmentedControlItem, Spinner, StatusDot } from "@windesign-ds/react";
 
 /**
@@ -179,7 +179,7 @@ function GateRow({ i, run }: { i: number; run: Run }) {
   return (
     <li className="flex min-w-0 items-center gap-3 py-2">
       <span className="grid size-6 shrink-0 place-items-center">
-        {done ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />
+        {done ? <CheckIcon className="size-4 text-status-success-fg" aria-hidden />
           : needs ? <StatusDot color="yellow" pulse />
           : active ? <Spinner size="sm" aria-hidden />
           : <StatusDot color="gray" />}
@@ -577,10 +577,10 @@ export function AgentTeam({ compact = false }: { compact?: boolean }) {
           description={run.done ? "Every agent finished its part" : run.waiting ? `${ROLES[cur.role].name} is waiting for you` : `${ROLES[cur.role].name} is on ${cur.label.toLowerCase()}`}
           action={
             <span className="flex items-center gap-2">
-              <Button variant="secondary" size="sm" leadingIcon={paused ? RiPlayLine : RiPauseLine} onPress={() => setPaused(!paused)} isDisabled={run.done}>
+              <Button variant="secondary" size="sm" leadingIcon={paused ? PlayIcon : PauseIcon} onPress={() => setPaused(!paused)} isDisabled={run.done}>
                 {paused ? "Resume" : "Pause"}
               </Button>
-              <Button variant="secondary" size="sm" leadingIcon={RiRestartLine} onPress={restart}>
+              <Button variant="secondary" size="sm" leadingIcon={RefreshIcon} onPress={restart}>
                 Replay
               </Button>
             </span>

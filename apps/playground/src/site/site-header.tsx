@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { RiCloseLine, RiGithubLine, RiMenuLine, RiMoonLine, RiSearchLine, RiShapesFill, RiSunLine } from "@remixicon/react";
+import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@windesign-ds/react";
 import {
   Badge,
   CommandGroup,
@@ -37,7 +37,7 @@ function ThemeToggle({ className }: { className?: string }) {
   const dark = theme === "dark";
   return (
     <IconButton
-      icon={dark ? RiSunLine : RiMoonLine}
+      icon={dark ? SunIcon : MoonIcon}
       size="small"
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={(event) => setTheme(dark ? "light" : "dark", event.detail ? { x: event.clientX, y: event.clientY } : centreOf(event.currentTarget))}
@@ -90,7 +90,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
         focusRingNative,
       )}
     >
-      <RiSearchLine aria-hidden className="size-4 shrink-0" />
+      <SearchIcon aria-hidden className="size-4 shrink-0" />
       {/* From lg the header also holds the nav and theme toggle: the words return at xl, where there's room. */}
       <span className="hidden whitespace-nowrap sm:inline lg:hidden xl:inline">Search docs…</span>
       <Kbd className="ms-auto hidden px-1.5 sm:inline-flex">{isApple() ? "⌘K" : "Ctrl K"}</Kbd>
@@ -108,7 +108,7 @@ export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
     <span className="flex items-center gap-2.5">
       <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <span aria-hidden className="flex size-7 items-center justify-center rounded-control-sm bg-accent-600 text-on-action">
-          <RiShapesFill className="size-4" />
+          <ShapesSolidIcon className="size-4" />
         </span>
         <span className="flex items-baseline gap-1.5">
           <span className="text-body-md-strong whitespace-nowrap text-fg">{SITE_NAME}</span>
@@ -120,7 +120,7 @@ export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
 }
 
 function GitHubLink({ className }: { className?: string }) {
-  return <IconLinkButton icon={RiGithubLine} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className={className} />;
+  return <IconLinkButton icon={GitBranchIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className={className} />;
 }
 
 /** True once the page has scrolled off its top, so the header can gain its surface. */
@@ -188,7 +188,7 @@ export function SiteHeader({ route }: { route: Route }) {
           {/* Settings on the left of the rule, your account on the right. */}
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-line sm:block" />
           <HeaderAccount />
-          <IconButton icon={RiMenuLine} size="small" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="lg:hidden" />
+          <IconButton icon={MenuIcon} size="small" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="lg:hidden" />
         </div>
       </div>
 
@@ -206,7 +206,7 @@ export function SiteHeader({ route }: { route: Route }) {
             {/* Pinned: the sheet scrolls to the current page, and on a phone it fills the screen, so this is the only way out. */}
             <div className="sticky -top-5 z-10 -mx-5 -mt-5 flex h-14 items-center justify-between border-b border-line bg-canvas px-5">
               <Wordmark showVersion={false} />
-              <IconButton icon={RiCloseLine} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+              <IconButton icon={CloseIcon} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <ThemeToggle />

@@ -17,12 +17,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
-import {
-  RiCheckboxCircleFill,
-  RiErrorWarningFill,
-  RiInformationFill,
-  RiNotification3Fill,
-} from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { BellSolidIcon } from "../../icons/generated/bell";
+import { CheckCircleSolidIcon } from "../../icons/generated/check-circle";
+import { InfoCircleSolidIcon } from "../../icons/generated/info-circle";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { duration, easing } from "../../motion/tokens";
 import { Avatar, type AvatarProps } from "../avatar/avatar";
@@ -111,10 +109,10 @@ export interface NotificationViewportProps
 }
 
 const STATUS_ICON: Record<NotificationStatus, IconComponent> = {
-  neutral: RiNotification3Fill,
-  information: RiInformationFill,
-  success: RiCheckboxCircleFill,
-  error: RiErrorWarningFill,
+  neutral: BellSolidIcon,
+  information: InfoCircleSolidIcon,
+  success: CheckCircleSolidIcon,
+  error: AlertCircleSolidIcon,
 };
 
 const styles = sortCx({

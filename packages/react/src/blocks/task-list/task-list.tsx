@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RiCheckLine, RiCloseLine, RiSkipForwardLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CloseIcon } from "../../icons/generated/close";
+import { SkipForwardIcon } from "../../icons/generated/skip-forward";
 import { easing, layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 
@@ -38,9 +40,9 @@ function StatusIcon({ status }: { status: TaskStatus }) {
   }
   const map = {
     pending: { className: "border border-dashed border-line-hover", icon: null },
-    done: { className: "bg-status-success text-status-success-text", icon: RiCheckLine },
-    failed: { className: "bg-status-danger text-status-danger-text", icon: RiCloseLine },
-    skipped: { className: "bg-muted text-fg-secondary", icon: RiSkipForwardLine },
+    done: { className: "bg-status-success text-status-success-text", icon: CheckIcon },
+    failed: { className: "bg-status-danger text-status-danger-text", icon: CloseIcon },
+    skipped: { className: "bg-muted text-fg-secondary", icon: SkipForwardIcon },
   } as const;
   const { className, icon: Icon } = map[status];
   return (

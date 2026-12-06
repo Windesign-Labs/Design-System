@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Input as AriaInput, TextField } from "react-aria-components";
-import { RiArrowUpLine } from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
 import { easing, effectDuration } from "../../motion/tokens";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -151,7 +151,7 @@ export function VanishInput({ "aria-label": label, placeholders, onSubmit, submi
           focusRing,
         )}
       >
-        <RiArrowUpLine aria-hidden className="size-4" />
+        <ArrowUpIcon aria-hidden className="size-4" />
       </button>
     </form>
   );

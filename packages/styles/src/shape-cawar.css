@@ -216,3 +216,13 @@
   [data-shape="cawar"][data-radius="standard"] .bui-card-framed,
   [data-radius="standard"] [data-shape="cawar"] .bui-card-framed { --frame-radius: 14px; --frame-radius-sq: 30px; }
 }
+
+/* Floating buttons follow the height rule too, never a full circle: the
+   56px action button and the 44px back-to-top arrow are squircle tiles
+   (0.34 × height, round fallback 0.2 ×). */
+[data-shape="cawar"] .bui-fab { border-radius: 11px; }
+[data-shape="cawar"] .bui-back-to-top { border-radius: 9px; }
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"] .bui-fab { border-radius: 19px; corner-shape: squircle; }
+  [data-shape="cawar"] .bui-back-to-top { border-radius: 15px; corner-shape: squircle; }
+}
