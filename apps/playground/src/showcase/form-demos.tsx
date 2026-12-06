@@ -181,7 +181,7 @@ function ColorPickerDemo() {
 }
 
 function FillDemo() {
-  const [fill, setFill] = useState<FillValue>({ type: "gradient", kind: "linear", angle: 135, from: "#2745f5", to: "#7c3aed" });
+  const [fill, setFill] = useState<FillValue>({ type: "gradient", kind: "linear", angle: 135, stops: [{ color: "#2745f5ff", position: 0 }, { color: "#7c3aedff", position: 100 }] });
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center">
       <FillPicker variant="inline" label="Card background" value={fill} onChange={setFill} />

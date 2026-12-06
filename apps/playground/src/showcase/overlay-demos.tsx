@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { BarChartIcon, BoldIcon, CopyIcon, EditIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@windesign-ds/react";
 import {
+  CopyButton,
   Link,
   AlertDialog,
   Avatar,
@@ -435,9 +436,7 @@ function ToolbarDemo() {
       </ToggleButtonGroup>
       <ToolbarSeparator />
       <ToolbarGroup aria-label="Insert">
-        <Button variant="tertiary" size="sm" leadingIcon={LinkIcon}>
-          Link
-        </Button>
+        <CopyButton icon={LinkIcon} label="Link" copiedLabel="Copied" value={() => window.location.href} />
       </ToolbarGroup>
     </Toolbar>
   );
@@ -503,7 +502,10 @@ function StepperDemo() {
   const index = CHECKOUT.findIndex((s) => s.id === current);
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
+      <span className="font-mono text-caption text-fg-secondary">shape="squircle" (default)</span>
       <Stepper steps={CHECKOUT} currentStep={current} onStepChange={setCurrent} aria-label="Checkout progress" />
+      <span className="font-mono text-caption text-fg-secondary">shape="circle"</span>
+      <Stepper steps={CHECKOUT} currentStep={current} onStepChange={setCurrent} shape="circle" aria-label="Checkout progress, round markers" />
       <div className="flex justify-between border-t border-line pt-4">
         <Button variant="secondary" isDisabled={index === 0} onPress={() => setCurrent(CHECKOUT[index - 1]!.id)}>
           Back

@@ -164,11 +164,13 @@ function MenubarTrigger({ index, isDisabled, children }: { index: number; isDisa
         },
       })}
       data-open={isOpen || undefined}
+      data-pressed={isPressed || undefined}
       className={cx(
         "relative flex h-control-sm cursor-pointer items-center rounded-control-sm px-2.5 text-body-md-strong text-fg",
-        // The hover tile slides behind the titles (HoverHighlight); a press or
-        // an open menu deepens it with a quick ease-out.
-        "transition-[background-color,scale] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
+        // The hover tile slides behind the titles (HoverHighlight); a press
+        // shrinks the title a little (a transform, so the bar never reflows)
+        // and an open menu deepens it with a quick ease-out.
+        "press-motion [--ds-motion-press-scale:0.94]",
         (isOpen || isPressed) && "bg-surface-hover",
         "disabled:cursor-not-allowed disabled:text-fg-disabled",
         focusRingNative,

@@ -248,27 +248,23 @@
   transition:
     background-color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
     box-shadow var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
-    color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
-    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+    color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out);
 }
-/* A Select trigger answers the press: the face dips a hair and the chevron
-   nudges down, then both spring back on release. */
-:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] {
-  transform: scale(0.99);
-  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
+/* A Select trigger answers the press on its chevron only: the arrow shrinks
+   a little and springs back on release. The field itself keeps its size. */
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"] > svg:last-child {
+  transition: rotate var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
 }
 :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child {
-  translate: 0 1.5px;
-}
-:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"] > svg:last-child {
-  transition: transform var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), translate var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+  scale: 0.8;
+  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
 }
 @media (prefers-reduced-motion: reduce) {
   :is([class*="ring-inset"][class*="rounded-control"]),
   :is([class*="ring-inset"][class*="rounded-control"]) > svg {
     transition-duration: 0s;
   }
-  :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] { transform: none; }
+  :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child { scale: none; }
 }
 :is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]) {
   background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));

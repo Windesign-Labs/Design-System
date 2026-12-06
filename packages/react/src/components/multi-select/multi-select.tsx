@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
@@ -23,6 +23,7 @@ import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_ERROR, FIELD_INPUT, FIELD_LABEL, fieldShell } from "../../recipes/field";
 import { MENU_ITEM, MENU_ITEM_ACTIVE, MENU_ITEMS_CONTAINER, MENU_POPOVER_SURFACE } from "../../recipes/menu";
 import { cx } from "../../utils/cx";
+import { useChipMotion } from "../../motion/chip-motion";
 
 /**
  * MultiSelect: pick several options by typing to filter them. Chosen options
@@ -91,12 +92,11 @@ export function MultiSelect<T extends MultiSelectOption>({
   const [showAll, setShowAll] = useState(false);
   const groupRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  // Tags ease in when added and shrink away before they're removed. Tags
-  // there from the start just appear.
-  const initialKeys = useRef(new Set<Key>(defaultSelectedKeys));
-  const [leaving, setLeaving] = useState<Set<Key>>(new Set());
-  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(leaveTimer.current), []);
+  // Tags grow in when added and shrink away (width included) before they
+  // leave, so the row slides instead of jumping. Tags there from the start
+  // just appear.
+  const chips = useChipMotion();
+  const tagRowRef = useRef<HTMLDivElement>(null);
   const { contains } = useFilter({ sensitivity: "base" });
 
   const setSelected = (next: Key[]) => {
@@ -104,20 +104,9 @@ export function MultiSelect<T extends MultiSelectOption>({
     onSelectionChange?.(next);
   };
   const removeTags = (keys: Set<Key>) => {
-    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const all = new Set([...leaving, ...keys]);
-    if (reduce) {
-      setSelected(selected.filter((key) => !all.has(key)));
-      return;
-    }
-    setLeaving(all);
-    clearTimeout(leaveTimer.current);
-    leaveTimer.current = setTimeout(() => {
-      setSelected(latestSelected.current.filter((key) => !all.has(key)));
-      all.forEach((key) => initialKeys.current.delete(key));
-      setLeaving(new Set());
-    }, 150);
+    void chips.exit(tagRowRef.current, keys).then(() => setSelected(latestSelected.current.filter((key) => !keys.has(key))));
   };
+
 
   const byKey = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
   const chosen = selected.map((key) => byKey.get(key)).filter((item): item is T => item !== undefined);
@@ -145,7 +134,7 @@ export function MultiSelect<T extends MultiSelectOption>({
           !isDisabled && !isInvalid && "focus-within:ring-emphasis focus-within:ring-focus",
         )}
       >
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.25">
+        <div ref={tagRowRef} className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.25">
           {chosen.length > 0 && (
             <AriaTagGroup
               aria-labelledby={labelId}
@@ -155,11 +144,11 @@ export function MultiSelect<T extends MultiSelectOption>({
               <TagList items={visible} className="contents">
                 {(item) => (
                   <AriaTag
+                    ref={chips.enter}
                     id={item.id}
                     textValue={item.label}
                     className={cx(
                       "inline-flex h-control-xs max-w-full items-center gap-0.5 rounded-chip border border-line-field bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
-                      leaving.has(item.id) ? "animate-tag-out" : !initialKeys.current.has(item.id) && "animate-tag-in",
                       focusRing,
                     )}
                   >

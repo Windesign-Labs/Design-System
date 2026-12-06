@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CopyIcon } from "../../icons/generated/copy";
-import { Button, type ButtonSize, type ButtonVariant } from "../button/button";
+import { Button, type ButtonSize, type ButtonVariant, type IconComponent } from "../button/button";
 import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
 
@@ -36,6 +36,8 @@ export async function copyToClipboard(text: string) {
 }
 
 export interface CopyButtonProps {
+  /** The resting icon, which turns into the tick on copy. Default: copy. */
+  icon?: IconComponent;
   value: string | (() => string);
   /** Default "Copy". Also the accessible name when `iconOnly`. */
   label?: string;
@@ -47,7 +49,7 @@ export interface CopyButtonProps {
   className?: string;
 }
 
-export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", iconOnly = false, size = "sm", variant = "tertiary", onCopy, className }: CopyButtonProps) {
+export function CopyButton({ icon: Icon = CopyIcon, value, label = "Copy", copiedLabel = "Copied", iconOnly = false, size = "sm", variant = "tertiary", onCopy, className }: CopyButtonProps) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -70,7 +72,14 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
   // The copy icon fades back in only on its return, not on first render.
   const returned = useRef(false);
   if (copied) returned.current = true;
-  const Glyph = copied ? TickGlyph : returned.current ? CopyGlyphReturn : CopyIcon;
+  const Return = useMemo(
+    () =>
+      function IconReturn({ className }: { className?: string }) {
+        return <Icon aria-hidden className={cx("animate-label-in", className)} />;
+      },
+    [Icon],
+  );
+  const Glyph = copied ? TickGlyph : returned.current ? Return : Icon;
 
   return (
     <>
@@ -90,10 +99,6 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
 
 /* The two glyphs are stable components, so swapping them remounts the icon
    and replays its entrance: the copy icon pops back in, the tick draws. */
-function CopyGlyphReturn({ className }: { className?: string }) {
-  return <CopyIcon aria-hidden className={cx("animate-label-in", className)} />;
-}
-
 function TickGlyph({ className }: { className?: string }) {
   return <AnimatedTick className={className} delay={60} />;
 }

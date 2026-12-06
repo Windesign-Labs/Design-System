@@ -4,7 +4,7 @@
 
 import { useTemplateCopy } from "../../foundations/template-copy";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { CloudArrowUpIcon } from "../../icons/generated/cloud-arrow-up";
 import { FileTextIcon } from "../../icons/generated/file-text";
 import { ImageIcon } from "../../icons/generated/image";
@@ -111,6 +111,8 @@ export function FileUpload({
   const [dragOver, setDragOver] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const zoneRef = useRef<HTMLDivElement>(null);
+  const edge = useEdgePath(zoneRef);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
@@ -168,6 +170,7 @@ export function FileUpload({
 
   return localize(
     <div
+      ref={zoneRef}
       role="button"
       tabIndex={busy ? -1 : 0}
       aria-label="Upload a file"
@@ -190,7 +193,7 @@ export function FileUpload({
         if (droppedFile && !busy) startUpload(droppedFile);
       }}
       className={cx(
-        "bui-file-upload group relative h-41 w-full shrink-0 rounded-(--fu-r) outline-none",
+        "group relative h-41 w-full shrink-0 rounded-surface outline-none",
         "transition-colors duration-(--ds-motion-duration-slow) ease-out",
         busy ? "bg-surface" : "cursor-pointer bg-sunken",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
@@ -216,9 +219,10 @@ export function FileUpload({
           progress, from the top-left corner clockwise. On success the stroke
           turns green and a tick draws in under the file name. */}
       <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
-        <rect
+        <path
+          d={edge.track}
           className={cx(
-            "bui-file-upload-edge fill-none",
+            "fill-none",
             busy ? "text-line" : dragOver ? "text-focus" : "text-line-hover group-hover:text-accent-600",
             "transition-[color] duration-(--ds-motion-duration-moderate) ease-out",
           )}
@@ -226,9 +230,10 @@ export function FileUpload({
           strokeWidth={1}
           strokeDasharray="6 5"
         />
-        <rect
+        <path
+          d={edge.progress}
           className={cx(
-            "bui-file-upload-edge fill-none",
+            "fill-none",
             phase === "complete" ? "text-status-success-solid" : "text-accent-600",
             "transition-[stroke-dashoffset,color,opacity] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
             busy ? "opacity-100" : "opacity-0",
@@ -311,5 +316,76 @@ export function FileUpload({
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The drop zone's outline as a path that follows its real corner: the
+ * Cawar squircle where the browser draws one (a superellipse, exponent 4),
+ * otherwise a round corner, at the zone's own border radius. Each path is
+ * inset by half its stroke, so the stroke sits just inside the edge. Re-measured when the zone resizes.
+ */
+function useEdgePath(ref: RefObject<HTMLElement | null>) {
+  const [d, setD] = useState({ track: "", progress: "" });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const draw = () => {
+      const style = getComputedStyle(el);
+      const exponent = cornerExponent(style.getPropertyValue("corner-shape"));
+      const radius = parseFloat(style.borderTopLeftRadius) || 0;
+      // Each stroke's outer edge sits on the zone's edge: the 1px dashes at 0.5, the 2px progress at 1.
+      setD({
+        track: edgePath(el.clientWidth, el.clientHeight, radius, exponent, 0.5),
+        progress: edgePath(el.clientWidth, el.clientHeight, radius, exponent, 1),
+      });
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return d;
+}
+
+/** The superellipse exponent of a computed `corner-shape`: "squircle" is 4, `superellipse(k)` is 2^k, anything else (round) is 2. */
+function cornerExponent(shape: string) {
+  const value = shape.trim().split(/\s+(?![^(]*\))/)[0] ?? "";
+  if (value === "squircle") return 4;
+  const k = /^superellipse\(\s*(-?[\d.]+)\s*\)$/.exec(value);
+  return k ? Math.max(1, 2 ** Number(k[1])) : 2;
+}
+
+/** A rounded rectangle whose corners are superellipses |x|^n + |y|^n = 1 (n = 2 is a circle), drawn clockwise from the top edge. */
+export function edgePath(width: number, height: number, radius: number, n: number, inset: number) {
+  const x0 = inset;
+  const y0 = inset;
+  const x1 = width - inset;
+  const y1 = height - inset;
+  const r = Math.max(0, Math.min(radius - inset, (x1 - x0) / 2, (y1 - y0) / 2));
+  const e = 2 / n;
+  const steps = 16;
+  const f = (v: number) => v.toFixed(2);
+  // Screen angles, y down: -90° is up, 0° right, 90° down, 180° left.
+  const corner = (cx: number, cy: number, start: number) => {
+    let out = "";
+    for (let i = 1; i <= steps; i++) {
+      const t = ((start + (i / steps) * 90) * Math.PI) / 180;
+      const c = Math.cos(t);
+      const s = Math.sin(t);
+      out += `L${f(cx + r * Math.sign(c) * Math.abs(c) ** e)} ${f(cy + r * Math.sign(s) * Math.abs(s) ** e)}`;
+    }
+    return out;
+  };
+  return (
+    `M${f(x0 + r)} ${f(y0)}L${f(x1 - r)} ${f(y0)}` +
+    corner(x1 - r, y0 + r, -90) +
+    `L${f(x1)} ${f(y1 - r)}` +
+    corner(x1 - r, y1 - r, 0) +
+    `L${f(x0 + r)} ${f(y1)}` +
+    corner(x0 + r, y1 - r, 90) +
+    `L${f(x0)} ${f(y0 + r)}` +
+    corner(x0 + r, y0 + r, 180) +
+    "Z"
   );
 }

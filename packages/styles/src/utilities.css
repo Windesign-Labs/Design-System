@@ -1588,29 +1588,6 @@
   }
 }
 
-/* A tick that draws itself, left stroke then right, used by CopyButton, the
-   Stepper and FileUpload when something completes. The path sets
-   pathLength="1". */
-@keyframes ds-tick-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@utility animate-tick-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ds-tick-draw var(--ds-motion-duration-slow) var(--ds-motion-easing-out) var(--ds-tick-delay, 0ms) forwards;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
 /* A label swapping in place (Copy → Copied): fades up out of a small blur. */
 @keyframes ds-label-in {
   from {
@@ -1628,51 +1605,3 @@
   }
 }
 
-/* FileUpload's drawn edge: an SVG rect inset by the stroke, with the same
-   corner as the drop zone. The zone keeps a plain round corner so the drawn
-   outline and the fill line up exactly. */
-.bui-file-upload {
-  --fu-r: var(--radius-surface, 12px);
-  corner-shape: round;
-}
-[data-shape="cawar"] .bui-file-upload {
-  --fu-r: 16px;
-}
-.bui-file-upload-edge {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  rx: calc(var(--fu-r) - 1px);
-}
-
-/* Tags joining or leaving a field (MultiSelect): a quick scale and fade, so
-   the row reflows around them instead of snapping. */
-@keyframes ds-tag-in {
-  from {
-    opacity: 0;
-    scale: 0.85;
-    filter: blur(1px);
-  }
-}
-@keyframes ds-tag-out {
-  to {
-    opacity: 0;
-    scale: 0.85;
-  }
-}
-@utility animate-tag-in {
-  animation: ds-tag-in var(--ds-motion-duration-moderate) var(--ds-motion-easing-out);
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-@utility animate-tag-out {
-  animation: ds-tag-out var(--ds-motion-duration-base) var(--ds-motion-easing-standard) forwards;
-  pointer-events: none;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}

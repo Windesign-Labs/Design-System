@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 import { Button as AriaButton, Tag as AriaTag, TagGroup as AriaTagGroup, TagList, Text } from "react-aria-components";
 import type { TagGroupProps as AriaTagGroupProps, TagListProps, TagProps as AriaTagProps } from "react-aria-components";
 import { CloseIcon } from "../../icons/generated/close";
@@ -8,6 +8,7 @@ import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_ERROR } from "../../recipes/field";
 import { cx } from "../../utils/cx";
+import { useChipMotion } from "../../motion/chip-motion";
 import { FieldDescription, FieldLabel } from "../form/form";
 
 /**
@@ -31,17 +32,32 @@ export interface TagGroupProps<T extends object> extends Omit<AriaTagGroupProps,
   className?: string;
 }
 
-export function TagGroup<T extends object>({ label, description, errorMessage, size = "md", className, items, children, renderEmptyState, ...props }: TagGroupProps<T>) {
+/** Lets each Tag grow in when it's added after the group first showed. */
+const ChipEnterContext = createContext<((el: HTMLElement | null) => void) | null>(null);
+
+export function TagGroup<T extends object>({ label, description, errorMessage, size = "md", className, items, children, renderEmptyState, onRemove, ...props }: TagGroupProps<T>) {
+  // Tags grow in and shrink away (width included) so the row slides instead
+  // of jumping; a removed tag finishes shrinking before onRemove runs.
+  const chips = useChipMotion();
+  const listRef = useRef<HTMLDivElement>(null);
   return (
-    <AriaTagGroup {...props} data-size={size} className={cx("group/tags flex flex-col gap-1.5", className)}>
+    <AriaTagGroup
+      {...props}
+      onRemove={onRemove && ((keys) => void chips.exit(listRef.current, keys).then(() => onRemove(keys)))}
+      data-size={size}
+      className={cx("group/tags flex flex-col gap-1.5", className)}
+    >
       {label && <FieldLabel>{label}</FieldLabel>}
+      <ChipEnterContext.Provider value={chips.enter}>
       <TagList
+        ref={listRef}
         items={items}
         renderEmptyState={renderEmptyState ?? (() => <span className="text-body-sm text-fg-tertiary">None</span>)}
         className="flex flex-wrap items-center gap-1.5"
       >
         {children}
       </TagList>
+      </ChipEnterContext.Provider>
       {description && <FieldDescription>{description}</FieldDescription>}
       {errorMessage && (
         <Text slot="errorMessage" className={FIELD_ERROR}>
@@ -59,9 +75,11 @@ export interface TagProps extends Omit<AriaTagProps, "children" | "className"> {
 }
 
 export function Tag({ children, icon: Icon, className, textValue, ...props }: TagProps) {
+  const enter = useContext(ChipEnterContext);
   return (
     <AriaTag
       {...props}
+      ref={enter ?? undefined}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={(state) => cx(
         "group inline-flex max-w-full cursor-default items-center gap-1 rounded-chip border border-line-field bg-surface text-fg",

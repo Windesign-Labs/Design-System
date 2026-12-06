@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
@@ -29,16 +29,22 @@ export interface StepperProps {
   /** Lets people revisit finished steps. */
   onStepChange?: (id: string) => void;
   orientation?: "horizontal" | "vertical";
+  /** The step markers: `squircle` (default, the Cawar icon-tile shape) or `circle`. */
+  shape?: "squircle" | "circle";
   "aria-label"?: string;
   className?: string;
 }
 
-export function Stepper({ steps, currentStep, onStepChange, orientation = "horizontal", "aria-label": ariaLabel = "Progress", className }: StepperProps) {
+export function Stepper({ steps, currentStep, onStepChange, orientation = "horizontal", shape = "squircle", "aria-label": ariaLabel = "Progress", className }: StepperProps) {
   const currentIndex = Math.max(0, steps.findIndex((step) => step.id === currentStep));
   const vertical = orientation === "vertical";
-  // Steps done when the stepper first showed get a still tick; a step
-  // completed afterwards draws its tick in.
-  const firstIndex = useRef(currentIndex);
+  // Every done step inks its tick in (the Checkbox's tick, AnimatedTick).
+  // On first render the finished steps ink in one after another; after that a
+  // newly finished step waits for its fill.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
 
   return (
     <nav aria-label={ariaLabel} className={className}>
@@ -51,7 +57,8 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
               <span
                 aria-hidden
                 className={cx(
-                  "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-caption-strong tabular-nums",
+                  "relative z-10 flex size-8 shrink-0 items-center justify-center font-mono text-caption-strong tabular-nums",
+                  shape === "circle" ? "rounded-full" : "rounded-[var(--shape-icon,25%)]",
                   "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate) motion-reduce:transition-none",
                   state === "done" && "bg-accent-600 text-on-action",
                   // The next step lights up as the rule reaches it.
@@ -60,7 +67,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                 )}
               >
                 {state === "done" ? (
-                  <AnimatedTick className={cx("size-4", index < firstIndex.current && "[&_path]:animate-none [&_path]:[stroke-dashoffset:0]")} delay={80} strokeWidth={2.5} />
+                  <AnimatedTick className="size-4" delay={mounted.current ? 80 : 120 + index * 90} />
                 ) : (
                   String(index + 1).padStart(2, "0")
                 )}
