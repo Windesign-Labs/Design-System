@@ -2,7 +2,8 @@
 // (rules/visual-qa.md). Opens each page in light and dark, at desktop and
 // phone width, and fails on what a design lead would send back: sideways
 // scroll, clipped text, text touching edges, invisible, loud or instant
-// hovers, corners that aren't concentric, unbalanced card rows, light-only
+// hovers, corners that aren't concentric, round or doubled seams where two
+// cards join, unbalanced card rows, light-only
 // fills in dark, empty pickers and console errors.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,7 +23,7 @@ function loadPlaywright(cwd) {
 }
 
 /** Runs inside the page: every check that needs only the DOM. */
-function domChecks() {
+export function domChecks() {
   const out = [];
   const vw = window.innerWidth;
   const sel = (el) => {
@@ -145,6 +146,60 @@ function domChecks() {
       const bottoms = row.map((e) => e.getBoundingClientRect().bottom);
       const spread = Math.max(...bottoms) - Math.min(...bottoms);
       if (spread > 48) out.push({ check: "balance", selector: sel(row[0].parentElement), detail: `cards in one row end ${Math.round(spread)}px apart` });
+    }
+  }
+
+  // 9. Joined surfaces: two bordered boxes that meet edge to edge are one shape.
+  // The corners where they meet must both be square, and the shared edge must be
+  // one 1px line (one box overlaps the other by its border), not two.
+  // Rotated, skewed or 3D boxes (marquees, tilted walls) have bounding boxes that
+  // touch without the shapes meeting, so they are left out.
+  const tilted = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const t = getComputedStyle(e).transform;
+      if (t.startsWith("matrix3d")) return true;
+      const m = t.match(/^matrix\(([^)]+)\)/);
+      if (m) {
+        const [, b, c] = m[1].split(",").map(Number);
+        if (Math.abs(b) > 0.001 || Math.abs(c) > 0.001) return true;
+      }
+    }
+    return false;
+  };
+  const boxes = [...document.querySelectorAll("body *")]
+    .filter((el) => {
+      if (!visible(el) || el.matches("svg *, img, video, canvas, input, textarea, button, a, [role=separator]")) return false;
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const bordered = ["Top", "Bottom", "Left", "Right"].filter((k) => parseFloat(s[`border${k}Width`]) > 0).length >= 3;
+      return bordered && r.width >= 120 && r.height >= 32 && !tilted(el);
+    })
+    .slice(0, 800);
+  const radii = (el) => {
+    const s = getComputedStyle(el);
+    return { tl: parseFloat(s.borderTopLeftRadius), tr: parseFloat(s.borderTopRightRadius), bl: parseFloat(s.borderBottomLeftRadius), br: parseFloat(s.borderBottomRightRadius) };
+  };
+  const bw = (el, k) => parseFloat(getComputedStyle(el)[`border${k}Width`]);
+  for (const a of boxes) {
+    const A = a.getBoundingClientRect();
+    for (const b of boxes) {
+      if (a === b || a.contains(b) || b.contains(a)) continue;
+      const B = b.getBoundingClientRect();
+      // Stacked: b sits right under a, the same width.
+      const stacked = Math.abs(B.top - A.bottom) <= 1.5 && Math.abs(A.left - B.left) <= 2 && Math.abs(A.right - B.right) <= 2;
+      // Side by side: b sits right of a, the same height.
+      const beside = Math.abs(B.left - A.right) <= 1.5 && Math.abs(A.top - B.top) <= 2 && Math.abs(A.bottom - B.bottom) <= 2;
+      if (!stacked && !beside) continue;
+      const ra = radii(a);
+      const rb = radii(b);
+      const [aCorners, bCorners] = stacked ? [[ra.bl, ra.br], [rb.tl, rb.tr]] : [[ra.tr, ra.br], [rb.tl, rb.bl]];
+      const pair = `${sel(a)} + ${sel(b)}`;
+      if (Math.max(...aCorners, ...bCorners) > 1)
+        out.push({ check: "joined-seam", selector: pair, detail: `the corners where they join are ${aCorners.concat(bCorners).map(Math.round).join("/")}px; square them all so the two read as one shape` });
+      const [ea, eb] = stacked ? [bw(a, "Bottom"), bw(b, "Top")] : [bw(a, "Right"), bw(b, "Left")];
+      const overlap = stacked ? A.bottom - B.top : A.right - B.left;
+      if (ea > 0 && eb > 0 && overlap < ea - 0.5)
+        out.push({ check: "joined-seam", selector: pair, detail: "both boxes draw the shared edge, so it shows as a double line; overlap them by the border (-mb-px) or drop one edge" });
     }
   }
 

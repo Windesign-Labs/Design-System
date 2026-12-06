@@ -5,6 +5,20 @@ All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styl
 
 ## Unreleased
 
+### Joined cards read as one shape
+
+- `RunDrawer` takes `attached` for when it is docked under a canvas or editor:
+  its top corners go square to meet the square bottom above, the shadow goes,
+  and the shared edge is one divider line, with the resize grip showing on
+  hover. Its Steps, Log and Data lists keep clear of the scrollbar.
+- New rule for designers (`rules/team.md`, `rules/new-component.md`): where two
+  surfaces meet edge to edge, every corner at the seam is square on both sides
+  and the seam is one 1px line.
+- `windesign-ds check` has a new **joined seams** check: it fails when two
+  bordered boxes join with a round corner at the seam, or draw the shared edge
+  twice. A survey of all 361 site pages found only the run drawer demo, now
+  fixed.
+
 ### 39 new chart cards
 
 Every kind of chart a full charting library is expected to have, in the chart

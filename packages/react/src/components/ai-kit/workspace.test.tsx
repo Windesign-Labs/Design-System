@@ -53,6 +53,16 @@ describe("Workspace kit", () => {
     expect(onStop).toHaveBeenCalled();
   });
 
+  it("RunDrawer docks square under another surface when attached", () => {
+    const { rerender } = render(<RunDrawer title="Run #2" state="done" elapsed={900} steps={STEPS} />);
+    const drawer = screen.getByRole("region", { name: /Run #2/ });
+    expect(drawer.className).toContain("rounded-t-panel");
+    rerender(<RunDrawer attached title="Run #2" state="done" elapsed={900} steps={STEPS} />);
+    expect(drawer.className).toContain("rounded-none");
+    expect(drawer.className).not.toContain("rounded-t-panel");
+    expect(drawer.className).not.toContain("shadow-raised");
+  });
+
   it("FileExplorer filters to changed files", async () => {
     const user = userEvent.setup();
     render(<FileExplorer files={FILES} />);

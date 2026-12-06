@@ -27,7 +27,7 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
 | `intake` | Asks the project questions every build starts with: branding assets, customizations, corner radius, themes, density, deploy URL. `init` asks them too. Answers are saved in `windesign.json` under `project`. |
-| `check <url>` | The visual check after every deploy: opens each page in light and dark, at 1440 and 390 wide, and fails on sideways scroll, clipped text, text touching edges, invisible, loud or instant hovers, non-concentric corners, unbalanced card rows, bright fills in dark, empty pickers and console errors. Needs Playwright. |
+| `check <url>` | The visual check after every deploy: opens each page in light and dark, at 1440 and 390 wide, and fails on sideways scroll, clipped text, text touching edges, invisible, loud or instant hovers, non-concentric corners, round or doubled seams between joined cards, unbalanced card rows, bright fills in dark, empty pickers and console errors. Needs Playwright. |
 
 ## The design-team rules
 
