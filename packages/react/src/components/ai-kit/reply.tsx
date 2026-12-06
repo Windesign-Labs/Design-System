@@ -1,10 +1,19 @@
 "use client";
 // Chat blocks: what sits under and around an assistant reply.
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import {
-  RiArrowLeftSLine, RiArrowRightSLine, RiCheckLine, RiFileCopyLine, RiMore2Line, RiRefreshLine, RiThumbDownFill,
-  RiThumbDownLine, RiThumbUpFill, RiThumbUpLine, RiVolumeUpLine, RiStopFill, RiArrowDownSLine, RiArrowRightUpLine, RiDoubleQuotesL,
-} from "@remixicon/react";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
+import { CopyIcon } from "../../icons/generated/copy";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { QuoteOpenIcon } from "../../icons/generated/quote-open";
+import { RefreshIcon } from "../../icons/generated/refresh";
+import { StopSolidIcon } from "../../icons/generated/stop";
+import { ThumbDownIcon, ThumbDownSolidIcon } from "../../icons/generated/thumb-down";
+import { ThumbUpIcon, ThumbUpSolidIcon } from "../../icons/generated/thumb-up";
+import { VolumeIcon } from "../../icons/generated/volume";
 import { Button } from "../button/button";
 import { Popover } from "../popover/popover";
 import { Skeleton } from "../skeleton/skeleton";
@@ -78,25 +87,25 @@ export function ReplyActions({ text, onRegenerate, onRate, onSpeak, speaking: sp
   };
   return (
     <div role="toolbar" aria-label="Reply actions" className={cx("flex flex-wrap items-center gap-0.5", className)}>
-      <IconButton variant="ghost" size="sm" icon={copied ? RiCheckLine : RiFileCopyLine} aria-label={copied ? "Copied" : "Copy"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
-      {onRegenerate && <IconButton variant="ghost" size="sm" icon={RiRefreshLine} aria-label="Regenerate" onClick={onRegenerate} />}
+      <IconButton variant="ghost" size="sm" icon={copied ? CheckIcon : CopyIcon} aria-label={copied ? "Copied" : "Copy"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
+      {onRegenerate && <IconButton variant="ghost" size="sm" icon={RefreshIcon} aria-label="Regenerate" onClick={onRegenerate} />}
       {version && version.count > 1 && (
         <span className="flex items-center text-caption tabular-nums text-fg-tertiary">
-          <IconButton variant="ghost" size="sm" icon={RiArrowLeftSLine} aria-label="Previous version" disabled={version.index === 0} onClick={() => version.onChange(version.index - 1)} />
+          <IconButton variant="ghost" size="sm" icon={ChevronLeftIcon} aria-label="Previous version" disabled={version.index === 0} onClick={() => version.onChange(version.index - 1)} />
           <span key={version.index} className="min-w-8 animate-number-fade text-center" aria-live="polite">{version.index + 1}/{version.count}</span>
-          <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-label="Next version" disabled={version.index >= version.count - 1} onClick={() => version.onChange(version.index + 1)} />
+          <IconButton variant="ghost" size="sm" icon={ChevronRightIcon} aria-label="Next version" disabled={version.index >= version.count - 1} onClick={() => version.onChange(version.index + 1)} />
         </span>
       )}
-      <IconButton variant="ghost" size="sm" icon={rating === "up" ? RiThumbUpFill : RiThumbUpLine} aria-label="Good reply" aria-pressed={rating === "up"} onClick={() => rate("up")} className={rating === "up" ? "text-action-tertiary-fg" : undefined} />
+      <IconButton variant="ghost" size="sm" icon={rating === "up" ? ThumbUpSolidIcon : ThumbUpIcon} aria-label="Good reply" aria-pressed={rating === "up"} onClick={() => rate("up")} className={rating === "up" ? "text-action-tertiary-fg" : undefined} />
       <span ref={downRef} className="inline-flex">
-        <IconButton variant="ghost" size="sm" icon={rating === "down" ? RiThumbDownFill : RiThumbDownLine} aria-label="Bad reply" aria-pressed={rating === "down"} onClick={() => rate("down")} className={rating === "down" ? "text-action-tertiary-fg" : undefined} />
+        <IconButton variant="ghost" size="sm" icon={rating === "down" ? ThumbDownSolidIcon : ThumbDownIcon} aria-label="Bad reply" aria-pressed={rating === "down"} onClick={() => rate("down")} className={rating === "down" ? "text-action-tertiary-fg" : undefined} />
       </span>
       {reasons?.length ? (
         <Popover triggerRef={downRef} isOpen={asking} onOpenChange={setAsking} placement="bottom start" title="What missed?" className="w-80">
           <FeedbackForm reasons={reasons} onSend={(f) => { onFeedback?.(f); setAsking(false); setThanked(true); }} />
         </Popover>
       ) : null}
-      <IconButton variant="ghost" size="sm" icon={speaking ? RiStopFill : RiVolumeUpLine} aria-label={speaking ? "Stop reading" : "Read aloud"} aria-pressed={speaking} onClick={speak} />
+      <IconButton variant="ghost" size="sm" icon={speaking ? StopSolidIcon : VolumeIcon} aria-label={speaking ? "Stop reading" : "Read aloud"} aria-pressed={speaking} onClick={speak} />
       {speaking && (
         <span aria-hidden className="ms-1 flex h-4 items-end gap-0.5">
           {[0, 1, 2, 3].map((i) => (
@@ -104,7 +113,7 @@ export function ReplyActions({ text, onRegenerate, onRate, onSpeak, speaking: sp
           ))}
         </span>
       )}
-      {onMore && <IconButton variant="ghost" size="sm" icon={RiMore2Line} aria-label="More" onClick={onMore} />}
+      {onMore && <IconButton variant="ghost" size="sm" icon={MoreVerticalIcon} aria-label="More" onClick={onMore} />}
       {thanked && <span role="status" className="ms-1 animate-reveal text-caption text-fg-tertiary">Thanks for telling us</span>}
       <span className="sr-only" aria-live="polite">{copied ? "Copied to clipboard" : ""}</span>
     </div>
@@ -270,15 +279,15 @@ export function VersionSwitcher({ versions, index, onIndexChange, onRegenerate, 
         )}
       </div>
       <div className="flex items-center gap-1 text-caption text-fg-tertiary">
-        <IconButton variant="ghost" size="sm" icon={RiArrowLeftSLine} aria-label="Previous version" disabled={cur === 0} onClick={() => go(cur - 1)} />
+        <IconButton variant="ghost" size="sm" icon={ChevronLeftIcon} aria-label="Previous version" disabled={cur === 0} onClick={() => go(cur - 1)} />
         <span className="min-w-12 text-center tabular-nums">{count ? `${cur + 1} of ${count}` : "0 of 0"}</span>
-        <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-label="Next version" disabled={cur >= count - 1} onClick={() => go(cur + 1)} />
-        {onRegenerate && <IconButton variant="ghost" size="sm" icon={RiRefreshLine} aria-label="Regenerate" disabled={isGenerating} onClick={onRegenerate} />}
+        <IconButton variant="ghost" size="sm" icon={ChevronRightIcon} aria-label="Next version" disabled={cur >= count - 1} onClick={() => go(cur + 1)} />
+        {onRegenerate && <IconButton variant="ghost" size="sm" icon={RefreshIcon} aria-label="Regenerate" disabled={isGenerating} onClick={onRegenerate} />}
         {copyText && (
           <IconButton
             variant="ghost"
             size="sm"
-            icon={copied ? RiCheckLine : RiFileCopyLine}
+            icon={copied ? CheckIcon : CopyIcon}
             aria-label={copied ? "Copied" : "Copy this version"}
             className={copied ? "text-status-success-fg" : undefined}
             onClick={async () => {
@@ -321,7 +330,7 @@ export function ReplyFeedback({ reasons = DEFAULT_REASONS, onSubmit, className }
   if (sent) {
     return (
       <p role="status" className={cx("flex animate-reveal items-center gap-2 text-body-sm text-fg-secondary", className)}>
-        <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />
+        <CheckIcon className="size-4 text-status-success-fg" aria-hidden />
         Thanks. This helps the agent do better next time.
       </p>
     );
@@ -335,8 +344,8 @@ export function ReplyFeedback({ reasons = DEFAULT_REASONS, onSubmit, className }
         onSelectionChange={(k) => { const r = [...k][0] as "up" | "down" | undefined; setRating(r ?? null); if (r !== "down") setPicked([]); }}
         className="grid grid-cols-2 gap-2"
       >
-        <ToggleButton id="up" icon={rating === "up" ? RiThumbUpFill : RiThumbUpLine}>Helpful</ToggleButton>
-        <ToggleButton id="down" icon={rating === "down" ? RiThumbDownFill : RiThumbDownLine}>Not helpful</ToggleButton>
+        <ToggleButton id="up" icon={rating === "up" ? ThumbUpSolidIcon : ThumbUpIcon}>Helpful</ToggleButton>
+        <ToggleButton id="down" icon={rating === "down" ? ThumbDownSolidIcon : ThumbDownIcon}>Not helpful</ToggleButton>
       </ToggleButtonGroup>
       <div className={cx("grid", EASE_MOVE, "transition-[grid-template-rows,opacity,margin]", rating === "down" ? "grid-rows-[1fr] opacity-100" : "-mt-4 grid-rows-[0fr] opacity-0")}>
         <div className="flex min-h-0 flex-col gap-3 overflow-hidden">
@@ -402,7 +411,7 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
         aria-expanded={open}
         aria-controls={listId}
         onPress={() => setOpen(!open)}
-        trailingIcon={RiArrowDownSLine}
+        trailingIcon={ChevronDownIcon}
         className={cx("max-w-full self-start [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
         <AvatarGroup size="xs" aria-label="Source sites">
@@ -436,8 +445,8 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
                     <span className="w-8 text-end text-caption tabular-nums text-fg-secondary">{Math.round(s.contribution * 100)}%</span>
                   </span>
                 )}
-                {s.quote && <IconButton variant="ghost" size="sm" icon={RiDoubleQuotesL} tabIndex={open ? 0 : -1} aria-expanded={quote === i} aria-label={`${quote === i ? "Hide" : "Show"} the passage from ${s.title}`} onClick={() => setQuote(quote === i ? null : i)} />}
-                {s.url && <IconLinkButton href={s.url} target="_blank" rel="noreferrer" size="sm" variant="ghost" icon={RiArrowRightUpLine} tabIndex={open ? 0 : -1} aria-label={`Open ${s.title}`} />}
+                {s.quote && <IconButton variant="ghost" size="sm" icon={QuoteOpenIcon} tabIndex={open ? 0 : -1} aria-expanded={quote === i} aria-label={`${quote === i ? "Hide" : "Show"} the passage from ${s.title}`} onClick={() => setQuote(quote === i ? null : i)} />}
+                {s.url && <IconLinkButton href={s.url} target="_blank" rel="noreferrer" size="sm" variant="ghost" icon={ArrowUpRightIcon} tabIndex={open ? 0 : -1} aria-label={`Open ${s.title}`} />}
               </div>
               {quote === i && s.quote && (
                 <blockquote className="ms-8 mb-1 animate-reveal border-s-2 border-accent-600/40 ps-3 text-caption text-fg-secondary">“{s.quote}”</blockquote>

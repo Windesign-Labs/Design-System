@@ -6,7 +6,8 @@ import { useTemplateCopy, useTemplateLanguageSelector } from "../../foundations/
 
 import { useDirection } from "../../foundations/direction";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { RiAddFill, RiEqualizer3Line } from "@remixicon/react";
+import { PlusSolidIcon } from "../../icons/generated/plus";
+import { SlidersIcon } from "../../icons/generated/sliders";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -101,13 +102,13 @@ export function AccountMenuContent({ onSelect }: { onSelect: () => void }) {
       {/* Actions — pb-2 makes the space below the buttons match their
           left/right inset (panel p-2.5 + row px-2 = 18px on every side). */}
       <div className="flex w-full items-center gap-3 px-2 pb-2">
-        <Button variant="secondary" size="sm" leadingIcon={RiAddFill} className="flex-1" onPress={onSelect}>
+        <Button variant="secondary" size="sm" leadingIcon={PlusSolidIcon} className="flex-1" onPress={onSelect}>
           Add user
         </Button>
         <Button
           variant="secondary"
           size="sm"
-          leadingIcon={RiEqualizer3Line}
+          leadingIcon={SlidersIcon}
           className="flex-1"
           onPress={onSelect}
         >

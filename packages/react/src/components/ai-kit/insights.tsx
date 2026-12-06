@@ -3,7 +3,11 @@
 // health score, a meeting's state and dates said in words.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { getLocalTimeZone, today, type CalendarDate } from "@internationalized/date";
-import { RiArrowDownSLine, RiArrowRightUpLine, RiArrowRightDownLine, RiSparkling2Line, RiVideoOnLine } from "@remixicon/react";
+import { ArrowDownRightIcon } from "../../icons/generated/arrow-down-right";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { SparklesIcon } from "../../icons/generated/sparkles";
+import { VideoIcon } from "../../icons/generated/video";
 import { Button } from "../button/button";
 import { Chip } from "../badges/chip";
 import { Calendar } from "../calendar/calendar";
@@ -93,7 +97,7 @@ export function PaceChart({ title, current, previous, slots, slotLabel = (i) => 
   };
 
   return (
-    <Frame title={title} meta={<span className="flex items-center gap-1.5"><span className="tabular-nums">{format(total)} so far</span><span className={cx("flex items-center tabular-nums", change >= 0 ? "text-status-success-text" : "text-status-danger-text")}>{change >= 0 ? <RiArrowRightUpLine className="size-3.5" aria-hidden /> : <RiArrowRightDownLine className="size-3.5" aria-hidden />}{Math.abs(change * 100).toFixed(1)}% vs {previousLabel.toLowerCase()}</span></span>} action={action} className={className} panelClassName="flex flex-col gap-2 p-3">
+    <Frame title={title} meta={<span className="flex items-center gap-1.5"><span className="tabular-nums">{format(total)} so far</span><span className={cx("flex items-center tabular-nums", change >= 0 ? "text-status-success-text" : "text-status-danger-text")}>{change >= 0 ? <ArrowUpRightIcon className="size-3.5" aria-hidden /> : <ArrowDownRightIcon className="size-3.5" aria-hidden />}{Math.abs(change * 100).toFixed(1)}% vs {previousLabel.toLowerCase()}</span></span>} action={action} className={className} panelClassName="flex flex-col gap-2 p-3">
       <div className="flex flex-wrap items-center gap-2">
         {([["current", currentLabel, "bg-accent-600"], ["previous", previousLabel, "bg-chart-3"]] as const).map(([k, label, dot]) => (
           // reuse-ok: a legend key that toggles its series; a Button's chrome would outweigh the chart
@@ -251,7 +255,7 @@ export function HealthScore({ title = "Account health", score, change, factors, 
           <Chip key={verdict.label} color={TONE_CHIP[verdict.tone]} className="animate-reveal self-start">{verdict.label}</Chip>
           {change != null && (
             <span className={cx("flex items-center gap-1 text-body-sm tabular-nums", change >= 0 ? "text-status-success-text" : "text-status-danger-text")}>
-              {change >= 0 ? <RiArrowRightUpLine className="size-4" aria-hidden /> : <RiArrowRightDownLine className="size-4" aria-hidden />}
+              {change >= 0 ? <ArrowUpRightIcon className="size-4" aria-hidden /> : <ArrowDownRightIcon className="size-4" aria-hidden />}
               {change >= 0 ? "+" : ""}{change} points in 30 days
             </span>
           )}
@@ -259,7 +263,7 @@ export function HealthScore({ title = "Account health", score, change, factors, 
             <Button
               size="sm"
               variant="secondary"
-              leadingIcon={busy ? undefined : RiSparkling2Line}
+              leadingIcon={busy ? undefined : SparklesIcon}
               isDisabled={busy}
               onPress={async () => { setBusy(true); await nextMove.onApply(); setBusy(false); }}
               aria-label={busy ? "Working on it" : nextMove.label}
@@ -283,7 +287,7 @@ export function HealthScore({ title = "Account health", score, change, factors, 
               <StatusDot color={TONE_DOT[FACTOR[f.status]]} />
               <span className="line-clamp-2 min-w-0 flex-1 break-words text-body-sm text-fg" title={f.label}>{f.label}</span>
               <span key={f.value} className="animate-number-fade text-body-sm-strong tabular-nums text-fg">{f.value}</span>
-              <RiArrowDownSLine aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open === f.id && "rotate-180")} />
+              <ChevronDownIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open === f.id && "rotate-180")} />
             </button>
             <div className={cx("grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open === f.id ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="min-h-0 overflow-hidden"><div className="px-3 pb-3 ps-8 text-caption text-fg-secondary">{f.detail}</div></div>
@@ -428,7 +432,7 @@ export function MeetingCard({ title, start, end, now, people = [], track = [], t
           </span>
         )}
         <span className="min-w-0 flex-1 truncate text-caption text-fg-tertiary">{people.length ? `${people.length} people` : ""}</span>
-        <Button size="sm" leadingIcon={RiVideoOnLine} isDisabled={!live} onPress={onJoin}>Join</Button>
+        <Button size="sm" leadingIcon={VideoIcon} isDisabled={!live} onPress={onJoin}>Join</Button>
       </div>
     </Frame>
   );

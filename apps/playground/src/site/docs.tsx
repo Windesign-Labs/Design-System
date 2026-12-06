@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { ReactNode } from "react";
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@windesign-ds/react";
 import { Card, CardPanel, Link, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, focusRingNative } from "@windesign-ds/react";
 import { AgentTeam } from "./agent-team";
 import { DOC_PAGES } from "./docs-content";
@@ -264,8 +264,8 @@ function Pager({ page }: { page: DocPage }) {
   );
   return (
     <nav aria-label="More documentation" className="mt-6 flex max-w-3xl flex-col gap-3 sm:flex-row">
-      {previous ? link(previous, "Previous", <RiArrowLeftLine aria-hidden className="size-3.5 rtl:-scale-x-100" />) : <span className="flex-1" />}
-      {next ? link(next, "Next", <RiArrowRightLine aria-hidden className="order-2 size-3.5 rtl:-scale-x-100" />, true) : <span className="flex-1" />}
+      {previous ? link(previous, "Previous", <ArrowLeftIcon aria-hidden className="size-3.5 rtl:-scale-x-100" />) : <span className="flex-1" />}
+      {next ? link(next, "Next", <ArrowRightIcon aria-hidden className="order-2 size-3.5 rtl:-scale-x-100" />, true) : <span className="flex-1" />}
     </nav>
   );
 }

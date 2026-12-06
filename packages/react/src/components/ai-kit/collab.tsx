@@ -3,10 +3,19 @@
 // and the profile menu.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import {
-  RiArrowDownSLine, RiCheckDoubleLine, RiCheckLine, RiComputerLine, RiKeyboardLine, RiLogoutBoxRLine, RiMoonLine, RiMore2Line,
-  RiSendPlane2Line, RiSettings3Line, RiSunLine, RiThumbUpLine, RiUserLine,
-} from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CheckDoubleIcon } from "../../icons/generated/check-double";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { KeyboardIcon } from "../../icons/generated/keyboard";
+import { LogOutIcon } from "../../icons/generated/log-out";
+import { MonitorIcon } from "../../icons/generated/monitor";
+import { MoonIcon } from "../../icons/generated/moon";
+import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
+import { SendIcon } from "../../icons/generated/send";
+import { SettingsIcon } from "../../icons/generated/settings";
+import { SunIcon } from "../../icons/generated/sun";
+import { ThumbUpIcon } from "../../icons/generated/thumb-up";
+import { UserIcon } from "../../icons/generated/user";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
 import { IconButton } from "../buttons/icon-button";
@@ -163,7 +172,7 @@ export function CommentThread({ pin = 1, title = "Comment", comments: initial, m
           )}
           {c.actions?.length ? (
             used[c.id] ? (
-              <p className="mt-1 flex animate-reveal items-center gap-1.5 text-caption text-status-success-text"><RiCheckLine className="size-3.5" aria-hidden />{used[c.id]} done</p>
+              <p className="mt-1 flex animate-reveal items-center gap-1.5 text-caption text-status-success-text"><CheckIcon className="size-3.5" aria-hidden />{used[c.id]} done</p>
             ) : (
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {c.actions.map((a, i) => <Button key={a} size="xs" variant={i === 0 ? "primary" : "secondary"} onPress={() => setUsed((u) => ({ ...u, [c.id]: a }))}>{a}</Button>)}
@@ -171,7 +180,7 @@ export function CommentThread({ pin = 1, title = "Comment", comments: initial, m
             )
           ) : null}
           <div className={cx("flex items-center gap-1 transition-opacity duration-(--ds-motion-duration-fast) ease-in-out motion-reduce:transition-none", n || agreed.has(c.id) ? "opacity-100" : "opacity-0 group-hover/comment:opacity-100 group-focus-within/comment:opacity-100 max-sm:opacity-100")}>
-            <Button size="xs" variant="tertiary" leadingIcon={RiThumbUpLine} aria-pressed={agreed.has(c.id)} onPress={() => setAgreed((s) => { const x = new Set(s); if (x.has(c.id)) x.delete(c.id); else x.add(c.id); return x; })} className={cx("-ms-2", agreed.has(c.id) && "text-accent-600")}>
+            <Button size="xs" variant="tertiary" leadingIcon={ThumbUpIcon} aria-pressed={agreed.has(c.id)} onPress={() => setAgreed((s) => { const x = new Set(s); if (x.has(c.id)) x.delete(c.id); else x.add(c.id); return x; })} className={cx("-ms-2", agreed.has(c.id) && "text-accent-600")}>
               Agree{n ? <span key={n} className="animate-number-fade tabular-nums"> · {n}</span> : null}
             </Button>
           </div>
@@ -189,11 +198,11 @@ export function CommentThread({ pin = 1, title = "Comment", comments: initial, m
             resolved ? "bg-status-success-solid" : "bg-accent-600",
           )}
         >
-          {resolved ? <RiCheckLine className="size-3.5" /> : pin}
+          {resolved ? <CheckIcon className="size-3.5" /> : pin}
         </span>
         <span className="min-w-0 flex-1 truncate text-body-sm-strong text-fg">{title}</span>
         {resolved && <Chip key="r" variant="compact" color="lime" className="animate-reveal">Resolved</Chip>}
-        <Button size="xs" variant="tertiary" leadingIcon={resolved ? undefined : RiCheckDoubleLine} onPress={resolve}>{resolved ? "Reopen" : "Resolve"}</Button>
+        <Button size="xs" variant="tertiary" leadingIcon={resolved ? undefined : CheckDoubleIcon} onPress={resolve}>{resolved ? "Reopen" : "Resolve"}</Button>
       </header>
       {root && row(root, false)}
       {(replies.length > 0 || thinking) && (
@@ -211,7 +220,7 @@ export function CommentThread({ pin = 1, title = "Comment", comments: initial, m
       <div className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", resolved ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100")}>
         <form className="flex min-h-0 items-end gap-2 overflow-hidden p-0.5" onSubmit={(e) => { e.preventDefault(); send(); }} aria-hidden={resolved}>
           <Input size="sm" aria-label="Reply" placeholder={agent ? "Reply, or ask @agent" : "Reply"} value={text} onChange={setText} className="min-w-0 flex-1" isDisabled={resolved} />
-          <IconButton type="submit" size="sm" variant="secondary" icon={RiSendPlane2Line} aria-label="Send reply" disabled={resolved || !text.trim()} />
+          <IconButton type="submit" size="sm" variant="secondary" icon={SendIcon} aria-label="Send reply" disabled={resolved || !text.trim()} />
         </form>
       </div>
     </section>
@@ -263,7 +272,7 @@ export function AgentInbox({ items, onOpen, title = "Notifications", className }
       <header className="flex items-center gap-2 px-4 pt-3">
         <h3 className="text-body-md-strong text-fg">{title}</h3>
         {unread.length > 0 && <span key={unread.length} className="grid h-5 min-w-5 animate-number-fade place-items-center rounded-full bg-accent-600 px-1.5 text-micro-emphasis tabular-nums text-on-action" aria-label={`${unread.length} unread`}>{unread.length}</span>}
-        <Button size="xs" variant="tertiary" leadingIcon={RiCheckDoubleLine} className="ms-auto" isDisabled={!unread.length} onPress={() => setRead(Object.fromEntries(items.map((i) => [i.id, true])))}>Mark all read</Button>
+        <Button size="xs" variant="tertiary" leadingIcon={CheckDoubleIcon} className="ms-auto" isDisabled={!unread.length} onPress={() => setRead(Object.fromEntries(items.map((i) => [i.id, true])))}>Mark all read</Button>
       </header>
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as typeof tab)} className="px-4">
         <TabList aria-label="Filter notifications">
@@ -292,7 +301,7 @@ export function AgentInbox({ items, onOpen, title = "Notifications", className }
               </AriaButton>
               <span className={cx("mt-1.5 size-2 shrink-0 rounded-full transition-[background-color,scale] duration-(--ds-motion-duration-move) motion-reduce:transition-none", u ? "scale-100 bg-accent-600" : "scale-0 bg-transparent")} aria-hidden />
               <MenuTrigger>
-                <IconButton variant="ghost" size="sm" icon={RiMore2Line} aria-label={`More for: ${i.title}`} className="relative z-10 -my-1 opacity-0 group-hover/n:opacity-100 group-focus-within/n:opacity-100 data-[pressed]:opacity-100 max-sm:opacity-100" />
+                <IconButton variant="ghost" size="sm" icon={MoreVerticalIcon} aria-label={`More for: ${i.title}`} className="relative z-10 -my-1 opacity-0 group-hover/n:opacity-100 group-focus-within/n:opacity-100 data-[pressed]:opacity-100 max-sm:opacity-100" />
                 <Menu placement="bottom end" onAction={() => setRead((r) => ({ ...r, [i.id]: u }))}>
                   <MenuItem id="toggle">{u ? "Mark as read" : "Mark as unread"}</MenuItem>
                 </Menu>
@@ -338,12 +347,12 @@ export function ProfileMenu({ user, workspaces = [], workspace, onWorkspaceChang
           <span className="truncate text-body-sm-strong text-fg">{user.name}</span>
           <span className="truncate text-caption text-fg-tertiary">{workspaces.find((w) => w.id === workspace)?.name ?? user.email}</span>
         </span>
-        <RiArrowDownSLine className="ms-auto size-4 shrink-0 text-icon-tertiary" aria-hidden />
+        <ChevronDownIcon className="ms-auto size-4 shrink-0 text-icon-tertiary" aria-hidden />
       </AriaButton>
       <Menu placement="bottom start" onAction={(k) => { if (["profile", "settings", "shortcuts", "sign-out"].includes(String(k))) onAction?.(k as "profile"); }} className="min-w-64">
         <MenuSection title={<span className="flex flex-col font-sans normal-case tracking-normal"><span className="text-body-sm-strong text-fg">{user.name}</span><span className="text-caption text-fg-tertiary">{user.email}</span></span>} aria-label="Account">
-          <MenuItem id="profile" icon={RiUserLine}>Profile</MenuItem>
-          <MenuItem id="settings" icon={RiSettings3Line} shortcut="⌘,">Settings</MenuItem>
+          <MenuItem id="profile" icon={UserIcon}>Profile</MenuItem>
+          <MenuItem id="settings" icon={SettingsIcon} shortcut="⌘,">Settings</MenuItem>
         </MenuSection>
         {workspaces.length > 0 && (
           <>
@@ -355,15 +364,15 @@ export function ProfileMenu({ user, workspaces = [], workspace, onWorkspaceChang
         )}
         <MenuSeparator />
         <MenuSection title="Theme" selectionMode="single" selectedKeys={[theme]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onThemeChange?.(String(v) as ThemeChoice); }}>
-          <MenuItem id="system" icon={RiComputerLine}>System</MenuItem>
-          <MenuItem id="light" icon={RiSunLine}>Light</MenuItem>
-          <MenuItem id="dark" icon={RiMoonLine}>Dark</MenuItem>
+          <MenuItem id="system" icon={MonitorIcon}>System</MenuItem>
+          <MenuItem id="light" icon={SunIcon}>Light</MenuItem>
+          <MenuItem id="dark" icon={MoonIcon}>Dark</MenuItem>
         </MenuSection>
         <MenuSeparator />
         <MenuSection aria-label="More">
-          <MenuItem id="shortcuts" icon={RiKeyboardLine} shortcut="?">Keyboard shortcuts</MenuItem>
+          <MenuItem id="shortcuts" icon={KeyboardIcon} shortcut="?">Keyboard shortcuts</MenuItem>
           {children}
-          <MenuItem id="sign-out" icon={RiLogoutBoxRLine} variant="danger">Sign out</MenuItem>
+          <MenuItem id="sign-out" icon={LogOutIcon} variant="danger">Sign out</MenuItem>
         </MenuSection>
       </Menu>
     </MenuTrigger>

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { motion } from "motion/react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { IconButton } from "../../components/buttons/icon-button";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { layoutSpring } from "../../motion/tokens";
@@ -80,9 +81,9 @@ export function Coverflow({ items, "aria-label": label, defaultIndex = 0, classN
         })}
       </motion.div>
       <div className="flex items-center gap-3">
-        <IconButton icon={RiArrowLeftSLine} size="small" aria-label="Previous" disabled={active === 0} onClick={() => go(active - 1)} />
+        <IconButton icon={ChevronLeftIcon} size="small" aria-label="Previous" disabled={active === 0} onClick={() => go(active - 1)} />
         <span className="min-w-28 text-center text-body-sm text-fg-secondary">{items[active]?.label}</span>
-        <IconButton icon={RiArrowRightSLine} size="small" aria-label="Next" disabled={active === items.length - 1} onClick={() => go(active + 1)} />
+        <IconButton icon={ChevronRightIcon} size="small" aria-label="Next" disabled={active === items.length - 1} onClick={() => go(active + 1)} />
       </div>
       <VisuallyHidden aria-live="polite">{items[active] ? `${items[active].label}, ${active + 1} of ${items.length}` : ""}</VisuallyHidden>
     </section>

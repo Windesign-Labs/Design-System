@@ -1,7 +1,7 @@
 "use client";
 // Several agents at work at once, and the moments they hand work to each other.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { RiArrowRightLine } from "@remixicon/react";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
 import { Chip } from "../badges/chip";
 import { cx } from "../../utils/cx";
 import { EASE_COLOR, Frame, WASH, type Tone, TONE_CHIP } from "./shared";
@@ -105,7 +105,7 @@ function HandoffNote({ h, agents }: { h: CrewHandoff; agents: CrewAgent[] }) {
   return (
     <p role="status" className="flex min-w-0 animate-reveal items-center gap-1.5 rounded-item bg-accent-600/8 px-3 py-2 text-caption text-fg-secondary">
       <span className="truncate"><span className="text-fg">{from}</span> handed {h.what} to <span className="text-fg">{to}</span></span>
-      <RiArrowRightLine aria-hidden className="size-3.5 shrink-0 text-accent-600" />
+      <ArrowRightIcon aria-hidden className="size-3.5 shrink-0 text-accent-600" />
     </p>
   );
 }

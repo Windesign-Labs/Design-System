@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { motion } from "motion/react";
-import { RiArrowRightUpLine } from "@remixicon/react";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
 import { layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 import { useCalmMotion } from "../shared";
@@ -53,7 +53,7 @@ export function FlowingMenu({ items, "aria-label": label, className }: FlowingMe
                 )}
               >
                 {item.meta}
-                <RiArrowRightUpLine
+                <ArrowUpRightIcon
                   aria-hidden
                   className={cx("size-5 transition-[opacity,translate] duration-(--ds-motion-duration-moderate)", active === i ? "opacity-100" : "-translate-x-2 opacity-0")}
                 />

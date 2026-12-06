@@ -1,6 +1,9 @@
 "use client";
 
-import { RiAdvertisementLine, RiArrowLeftRightLine, RiCoinsLine, RiUserAddLine } from "@remixicon/react";
+import { CoinsIcon } from "../icons/generated/coins";
+import { MegaphoneIcon } from "../icons/generated/megaphone";
+import { SwapHorizontalIcon } from "../icons/generated/swap-horizontal";
+import { UserPlusIcon } from "../icons/generated/user-plus";
 import { Button } from "../components/button/button";
 import { StatCard } from "../components/stat-card/stat-card";
 import { StatusDot } from "../components/status-dot/status-dot";
@@ -36,10 +39,10 @@ export function MarketingDashboard({ className }: TemplateProps) {
     <TemplateRoot className={className}>
       <TemplatePage title="Marketing" description="Last 10 weeks across all channels" actions={<Button size="sm">New campaign</Button>}>
         <div className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
-          <StatCard label="Spend" icon={RiAdvertisementLine} value={45200} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.08} invertTrend data={spend} />
-          <StatCard label="Signups" icon={RiUserAddLine} value={1285} change={0.14} data={signups} />
-          <StatCard label="Cost per signup" icon={RiCoinsLine} value={35.17} format={{ style: "currency", currency: "USD" }} change={-0.05} invertTrend />
-          <StatCard label="Return on spend" icon={RiArrowLeftRightLine} value={3.4} format={{ maximumFractionDigits: 1 }} change={0.09} />
+          <StatCard label="Spend" icon={MegaphoneIcon} value={45200} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.08} invertTrend data={spend} />
+          <StatCard label="Signups" icon={UserPlusIcon} value={1285} change={0.14} data={signups} />
+          <StatCard label="Cost per signup" icon={CoinsIcon} value={35.17} format={{ style: "currency", currency: "USD" }} change={-0.05} invertTrend />
+          <StatCard label="Return on spend" icon={SwapHorizontalIcon} value={3.4} format={{ maximumFractionDigits: 1 }} change={0.09} />
         </div>
         <div className="grid gap-4 @4xl:grid-cols-2">
           <FunnelChartCard title="Acquisition funnel" />

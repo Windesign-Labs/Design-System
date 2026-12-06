@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button as AriaButton, ColorPicker as AriaColorPicker, DialogTrigger } from "react-aria-components";
 import type { Key } from "react-aria-components";
-import { RiDeleteBinLine, RiImageAddLine } from "@remixicon/react";
+import { ImagePlusIcon } from "../../icons/generated/image-plus";
+import { TrashIcon } from "../../icons/generated/trash";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -217,7 +218,7 @@ function ImageControls({ value, onChange }: { value: Extract<FillValue, { type: 
             onPress={() => onChange({ ...value, url: "", name: undefined })}
             className={cx("press-icon flex size-7 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary data-[hovered]:bg-surface-hover data-[hovered]:text-fg", focusRing)}
           >
-            <RiDeleteBinLine aria-hidden className="size-4" />
+            <TrashIcon aria-hidden className="size-4" />
           </AriaButton>
         </div>
         <SegmentedControl
@@ -256,7 +257,7 @@ function ImageControls({ value, onChange }: { value: Extract<FillValue, { type: 
           focusRing,
         )}
       >
-        <RiImageAddLine aria-hidden className="size-6 text-icon-secondary" />
+        <ImagePlusIcon aria-hidden className="size-6 text-icon-secondary" />
         <span className="text-body-sm-strong text-fg">Upload an image</span>
         <span className="text-caption text-fg-tertiary">or drop one here</span>
       </button>

@@ -2,11 +2,26 @@
 // Workspace blocks around a canvas: the tool rail, the zoom bar, the run
 // drawer under a workflow, and the file tree with the agent's changes marked.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import {
-  RiArrowDownSLine, RiArrowGoBackLine, RiArrowGoForwardLine, RiArrowRightUpLine, RiChat3Line, RiCheckLine, RiCursorLine,
-  RiEraserLine, RiErrorWarningFill, RiFileTextLine, RiFolder3Line, RiFullscreenLine, RiHand, RiPencilLine, RiShapeLine,
-  RiStickyNoteLine, RiStopFill, RiSubtractLine, RiAddLine, RiText,
-} from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
+import { ChatIcon } from "../../icons/generated/chat";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { CursorIcon } from "../../icons/generated/cursor";
+import { EditIcon } from "../../icons/generated/edit";
+import { EraserIcon } from "../../icons/generated/eraser";
+import { FileTextIcon } from "../../icons/generated/file-text";
+import { FolderIcon } from "../../icons/generated/folder";
+import { HandIcon } from "../../icons/generated/hand";
+import { MaximizeIcon } from "../../icons/generated/maximize";
+import { MinusIcon } from "../../icons/generated/minus";
+import { NoteIcon } from "../../icons/generated/note";
+import { PlusIcon } from "../../icons/generated/plus";
+import { RedoIcon } from "../../icons/generated/redo";
+import { ShapesIcon } from "../../icons/generated/shapes";
+import { StopSolidIcon } from "../../icons/generated/stop";
+import { TextIcon } from "../../icons/generated/text";
+import { UndoIcon } from "../../icons/generated/undo";
 import { ToggleButton, ToggleButtonGroup } from "../toggle-button/toggle-button";
 import { Toolbar, ToolbarSeparator } from "../toolbar/toolbar";
 import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
@@ -42,18 +57,18 @@ export interface ToolRailItem {
 /** The board's tools in three groups: moving round, making things, talking about them. */
 export const TOOL_RAIL_GROUPS: ToolRailItem[][] = [
   [
-    { id: "select", label: "Select", shortcut: "V", icon: RiCursorLine },
-    { id: "pan", label: "Pan", shortcut: "H", icon: RiHand },
+    { id: "select", label: "Select", shortcut: "V", icon: CursorIcon },
+    { id: "pan", label: "Pan", shortcut: "H", icon: HandIcon },
   ],
   [
-    { id: "sticky", label: "Sticky note", shortcut: "S", icon: RiStickyNoteLine },
-    { id: "pen", label: "Pen", shortcut: "P", icon: RiPencilLine },
-    { id: "eraser", label: "Eraser", shortcut: "E", icon: RiEraserLine },
-    { id: "shape", label: "Shape", shortcut: "R", icon: RiShapeLine },
-    { id: "connector", label: "Connector", shortcut: "L", icon: RiArrowRightUpLine },
-    { id: "text", label: "Text", shortcut: "T", icon: RiText },
+    { id: "sticky", label: "Sticky note", shortcut: "S", icon: NoteIcon },
+    { id: "pen", label: "Pen", shortcut: "P", icon: EditIcon },
+    { id: "eraser", label: "Eraser", shortcut: "E", icon: EraserIcon },
+    { id: "shape", label: "Shape", shortcut: "R", icon: ShapesIcon },
+    { id: "connector", label: "Connector", shortcut: "L", icon: ArrowUpRightIcon },
+    { id: "text", label: "Text", shortcut: "T", icon: TextIcon },
   ],
-  [{ id: "comment", label: "Comment", shortcut: "C", icon: RiChat3Line }],
+  [{ id: "comment", label: "Comment", shortcut: "C", icon: ChatIcon }],
 ];
 
 export interface ToolRailProps {
@@ -178,19 +193,19 @@ export function ZoomBar({ zoom, defaultZoom = 1, onZoomChange, steps = ZOOM_STEP
   const pct = `${Math.round(level * 100)}%`;
   return (
     <Toolbar aria-label="View" className={cx("w-fit flex-nowrap gap-0.5 p-1", className)}>
-      <IconButton variant="ghost" size="sm" icon={RiArrowGoBackLine} aria-label="Undo" aria-keyshortcuts="Meta+Z" disabled={!canUndo} onClick={onUndo} />
-      <IconButton variant="ghost" size="sm" icon={RiArrowGoForwardLine} aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z" disabled={!canRedo} onClick={onRedo} />
+      <IconButton variant="ghost" size="sm" icon={UndoIcon} aria-label="Undo" aria-keyshortcuts="Meta+Z" disabled={!canUndo} onClick={onUndo} />
+      <IconButton variant="ghost" size="sm" icon={RedoIcon} aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z" disabled={!canRedo} onClick={onRedo} />
       <ToolbarSeparator />
-      <IconButton variant="ghost" size="sm" icon={RiSubtractLine} aria-label="Zoom out" disabled={lower === undefined} onClick={() => lower !== undefined && set(lower)} />
+      <IconButton variant="ghost" size="sm" icon={MinusIcon} aria-label="Zoom out" disabled={lower === undefined} onClick={() => lower !== undefined && set(lower)} />
       <TooltipTrigger delay={300}>
         <Button variant="tertiary" size="sm" onPress={() => set(1)} aria-label={`Zoom ${pct}, reset to 100%`} className="min-w-14 px-1.5 tabular-nums">
           <span key={pct} className="inline-block animate-number-fade">{pct}</span>
         </Button>
         <Tooltip>Reset to 100%</Tooltip>
       </TooltipTrigger>
-      <IconButton variant="ghost" size="sm" icon={RiAddLine} aria-label="Zoom in" disabled={higher === undefined} onClick={() => higher !== undefined && set(higher)} />
+      <IconButton variant="ghost" size="sm" icon={PlusIcon} aria-label="Zoom in" disabled={higher === undefined} onClick={() => higher !== undefined && set(higher)} />
       <ToolbarSeparator />
-      <IconButton variant="ghost" size="sm" icon={RiFullscreenLine} aria-label="Fit to screen" onClick={onFit} />
+      <IconButton variant="ghost" size="sm" icon={MaximizeIcon} aria-label="Fit to screen" onClick={onFit} />
     </Toolbar>
   );
 }
@@ -271,8 +286,8 @@ const LOG_LEVEL: Record<RunLogLine["level"], string> = {
 
 function StepGlyph({ status }: { status: RunDrawerStep["status"] }) {
   if (status === "running") return <Spinner size="sm" aria-hidden className="size-3.5" />;
-  if (status === "ok") return <RiCheckLine aria-hidden className="size-4 text-status-success-fg" />;
-  if (status === "error") return <RiErrorWarningFill aria-hidden className="size-4 text-status-danger-fg" />;
+  if (status === "ok") return <CheckIcon aria-hidden className="size-4 text-status-success-fg" />;
+  if (status === "error") return <AlertCircleSolidIcon aria-hidden className="size-4 text-status-danger-fg" />;
   return <StatusDot color="gray" />;
 }
 
@@ -367,7 +382,7 @@ export function RunDrawer({
         <IconButton
           variant="ghost"
           size="sm"
-          icon={RiArrowDownSLine}
+          icon={ChevronDownIcon}
           aria-label={isOpen ? "Fold the run drawer" : "Open the run drawer"}
           aria-expanded={isOpen}
           onClick={() => setOpen(!isOpen)}
@@ -381,7 +396,7 @@ export function RunDrawer({
         <span className="order-last min-w-0 basis-full truncate text-body-sm tabular-nums text-fg-secondary @lg:order-none @lg:basis-auto">{meta}</span>
         <span className="flex-1" />
         {state === "running" && onStop && (
-          <Button size="sm" variant="tertiary" leadingIcon={RiStopFill} onPress={onStop}>
+          <Button size="sm" variant="tertiary" leadingIcon={StopSolidIcon} onPress={onStop}>
             Stop
           </Button>
         )}
@@ -467,7 +482,7 @@ function StepRow({ label, icon: StepIcon, status, start, duration, elapsed, pos,
     <div className={cx("grid grid-cols-[minmax(6rem,1fr)_minmax(0,1.5fr)_3rem] @lg:grid-cols-[minmax(9rem,14rem)_1fr_3.5rem] items-center gap-3 rounded-item py-1.5", EASE_COLOR, WASH)}>
       <span className={cx("flex min-w-0 items-center gap-2", nested && "ps-6")}>
         <span className="grid size-5 shrink-0 place-items-center rounded-chip border border-line bg-surface text-icon-secondary">
-          {status ? <StepGlyph status={status} /> : StepIcon ? <StepIcon aria-hidden className="size-3.5" /> : <RiFileTextLine aria-hidden className="size-3.5" />}
+          {status ? <StepGlyph status={status} /> : StepIcon ? <StepIcon aria-hidden className="size-3.5" /> : <FileTextIcon aria-hidden className="size-3.5" />}
         </span>
         <span className={cx("truncate text-body-sm", strong ? "text-fg" : "text-fg-secondary")} title={label}>{label}</span>
       </span>
@@ -550,7 +565,7 @@ export function FileExplorer({ files, title = "Files", onOpen, className }: File
       key={n.id}
       id={n.id}
       label={n.name}
-      icon={n.children ? RiFolder3Line : RiFileTextLine}
+      icon={n.children ? FolderIcon : FileTextIcon}
       iconClassName={n.change === "deleted" ? "text-fg-tertiary" : undefined}
       trailingContent={
         n.change ? (

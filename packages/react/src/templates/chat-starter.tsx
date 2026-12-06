@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { RiChatNewLine, RiMenuLine, RiSparkling2Fill } from "@remixicon/react";
+import { MenuIcon } from "../icons/generated/menu";
+import { MessagePlusIcon } from "../icons/generated/message-plus";
+import { SparklesSolidIcon } from "../icons/generated/sparkles";
 import { Button } from "../components/button/button";
 import { IconButton } from "../components/buttons/icon-button";
 import type { ChatMessageData, ChatRespond } from "../blocks/chat/chat-session";
@@ -39,7 +41,7 @@ const titleOf = (messages: ChatMessageData[]) => {
 export function AssistantMark() {
   return (
     <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-action-primary text-on-action">
-      <RiSparkling2Fill className="size-4" />
+      <SparklesSolidIcon className="size-4" />
     </span>
   );
 }
@@ -76,7 +78,7 @@ export function ChatStarter({ respond, name = "Assistant", className }: ChatStar
           <AssistantMark />
           <span className="text-headline-emphasis text-fg">{name}</span>
         </div>
-        <Button variant="secondary" size="sm" leadingIcon={RiChatNewLine} onPress={newChat}>
+        <Button variant="secondary" size="sm" leadingIcon={MessagePlusIcon} onPress={newChat}>
           New chat
         </Button>
         <nav aria-label="Recent chats" className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
@@ -103,7 +105,7 @@ export function ChatStarter({ respond, name = "Assistant", className }: ChatStar
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2 border-b border-line px-3 py-2 @3xl:hidden">
-          <IconButton icon={RiMenuLine} size="small" aria-label="Show chats" onClick={() => setRailOpen((o) => !o)} />
+          <IconButton icon={MenuIcon} size="small" aria-label="Show chats" onClick={() => setRailOpen((o) => !o)} />
           <span className="truncate text-body-md-strong text-fg">{current.title}</span>
         </header>
         <ChatPane

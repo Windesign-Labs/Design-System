@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { RiFileCopyLine } from "@remixicon/react";
+import { CopyIcon } from "../../icons/generated/copy";
 import { Button, type ButtonSize, type ButtonVariant } from "../button/button";
 import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
@@ -70,7 +70,7 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
   // The copy icon fades back in only on its return, not on first render.
   const returned = useRef(false);
   if (copied) returned.current = true;
-  const Glyph = copied ? TickGlyph : returned.current ? CopyGlyphReturn : RiFileCopyLine;
+  const Glyph = copied ? TickGlyph : returned.current ? CopyGlyphReturn : CopyIcon;
 
   return (
     <>
@@ -91,7 +91,7 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
 /* The two glyphs are stable components, so swapping them remounts the icon
    and replays its entrance: the copy icon pops back in, the tick draws. */
 function CopyGlyphReturn({ className }: { className?: string }) {
-  return <RiFileCopyLine aria-hidden className={cx("animate-label-in", className)} />;
+  return <CopyIcon aria-hidden className={cx("animate-label-in", className)} />;
 }
 
 function TickGlyph({ className }: { className?: string }) {

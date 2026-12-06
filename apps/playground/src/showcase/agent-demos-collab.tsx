@@ -1,8 +1,5 @@
 import { useState } from "react";
-import {
-  RiAlignCenter, RiAlignLeft, RiAlignRight, RiBold, RiCalendarLine, RiDeleteBinLine, RiFileCopyLine, RiFileTextLine, RiCodeSSlashLine, RiChat3Line,
-  RiItalic, RiLayoutGridLine, RiLinkM, RiListUnordered, RiPencilLine, RiReplyLine, RiSparkling2Line, RiUnderline,
-} from "@remixicon/react";
+import { BoldIcon, CalendarIcon, ChatIcon, CodeIcon, CopyIcon, CornerUpLeftIcon, EditIcon, FileTextIcon, GridIcon, ItalicIcon, LinkIcon, ListIcon, SparklesIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon } from "@windesign-ds/react";
 import {
   AgentInbox, AgentSearch, AlertDialog, Banner, BriefForm, CommentThread, ContextMenu, ContextMenuArea, IconButton, Menu, MenuItem, MenuSection, MenuSeparator,
   PersonCard, ProfileMenu, SegmentedControl, SegmentedControlItem, SpendLimit, StreamingReply, SubmenuTrigger, Tooltip, TooltipTrigger,
@@ -85,10 +82,10 @@ export function SearchInputDemo() {
         className="max-w-lg"
         recents={["pricing experiment", "launch checklist", "brand colours"]}
         scopes={[
-          { id: "docs", label: "Docs", icon: RiFileTextLine },
-          { id: "sheets", label: "Sheets", icon: RiLayoutGridLine },
-          { id: "chat", label: "Chat", icon: RiChat3Line },
-          { id: "code", label: "Code", icon: RiCodeSSlashLine },
+          { id: "docs", label: "Docs", icon: FileTextIcon },
+          { id: "sheets", label: "Sheets", icon: GridIcon },
+          { id: "chat", label: "Chat", icon: ChatIcon },
+          { id: "code", label: "Code", icon: CodeIcon },
         ]}
         search={(q, scopes) => {
           const hits = DOCS.filter((d) => d.title.toLowerCase().includes(q.toLowerCase().replace(/@\w*/g, "").trim()) && (!scopes.length || scopes.includes(d.scope)));
@@ -104,11 +101,11 @@ export function SearchInputDemo() {
 
 export function TooltipDemo() {
   const tools = [
-    { label: "Bold", key: "⌘B", icon: RiBold },
-    { label: "Italic", key: "⌘I", icon: RiItalic },
-    { label: "Underline", key: "⌘U", icon: RiUnderline },
-    { label: "Link", key: "⌘K", icon: RiLinkM },
-    { label: "List", key: "⌘⇧8", icon: RiListUnordered },
+    { label: "Bold", key: "⌘B", icon: BoldIcon },
+    { label: "Italic", key: "⌘I", icon: ItalicIcon },
+    { label: "Underline", key: "⌘U", icon: UnderlineIcon },
+    { label: "Link", key: "⌘K", icon: LinkIcon },
+    { label: "List", key: "⌘⇧8", icon: ListIcon },
   ];
   return (
     <Stage minHeight={300}>
@@ -236,11 +233,11 @@ export function ContextMenuDemo() {
                 if (k === "explain" || k === "summarise" || k === "shorter") setAsk(String(k));
               }}
             >
-              <MenuItem id="reply" icon={RiReplyLine} shortcut="R">Reply</MenuItem>
-              <MenuItem id="copy" icon={RiFileCopyLine} shortcut="⌘C">Copy text</MenuItem>
-              <MenuItem id="edit" icon={RiPencilLine} shortcut="E">Edit</MenuItem>
+              <MenuItem id="reply" icon={CornerUpLeftIcon} shortcut="R">Reply</MenuItem>
+              <MenuItem id="copy" icon={CopyIcon} shortcut="⌘C">Copy text</MenuItem>
+              <MenuItem id="edit" icon={EditIcon} shortcut="E">Edit</MenuItem>
               <SubmenuTrigger>
-                <MenuItem id="ask" icon={RiSparkling2Line}>Ask the agent</MenuItem>
+                <MenuItem id="ask" icon={SparklesIcon}>Ask the agent</MenuItem>
                 <Menu onAction={(k) => setAsk(String(k))}>
                   <MenuItem id="explain">Explain</MenuItem>
                   <MenuItem id="summarise">Summarise</MenuItem>
@@ -252,13 +249,13 @@ export function ContextMenuDemo() {
                 <MenuItem id="pin">Pin to channel</MenuItem>
               </MenuSection>
               <MenuSeparator />
-              <MenuItem id="delete" icon={RiDeleteBinLine} variant="danger" shortcut="⌫">Delete</MenuItem>
+              <MenuItem id="delete" icon={TrashIcon} variant="danger" shortcut="⌫">Delete</MenuItem>
             </Menu>
           </ContextMenu>
         )}
         {ask && !deleted && (
           <div key={ask} className="flex animate-reveal gap-2.5 rounded-panel bg-accent-600/6 p-3">
-            <RiSparkling2Line className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesIcon className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
             <StreamingReply text={SUMMARY[ask]!} unit="word" speed={1} bare className="[&>p]:text-body-sm" />
           </div>
         )}
@@ -293,12 +290,12 @@ export function SegmentedDemo() {
           <SegmentedControlItem id="day">Day</SegmentedControlItem>
           <SegmentedControlItem id="week">Week</SegmentedControlItem>
           <SegmentedControlItem id="month">Month</SegmentedControlItem>
-          <SegmentedControlItem id="agenda" icon={RiCalendarLine}>Agenda</SegmentedControlItem>
+          <SegmentedControlItem id="agenda" icon={CalendarIcon}>Agenda</SegmentedControlItem>
         </SegmentedControl>
         <SegmentedControl aria-label="Alignment" selectedKeys={[align]} onSelectionChange={(k) => setAlign(String([...k][0] ?? align))}>
-          <SegmentedControlItem id="left" icon={RiAlignLeft} tooltip="Align left" />
-          <SegmentedControlItem id="center" icon={RiAlignCenter} tooltip="Align centre" />
-          <SegmentedControlItem id="right" icon={RiAlignRight} tooltip="Align right" />
+          <SegmentedControlItem id="left" icon={TextAlignLeftIcon} tooltip="Align left" />
+          <SegmentedControlItem id="center" icon={TextAlignCenterIcon} tooltip="Align centre" />
+          <SegmentedControlItem id="right" icon={TextAlignRightIcon} tooltip="Align right" />
         </SegmentedControl>
       </div>
     </Stage>

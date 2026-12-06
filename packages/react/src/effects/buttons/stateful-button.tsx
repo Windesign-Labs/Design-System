@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RiCheckLine, RiErrorWarningLine } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { CheckIcon } from "../../icons/generated/check";
 import { Button } from "../../components/button/button";
 import type { ButtonSize, ButtonVariant } from "../../components/button/button";
 import { SpinnerGlyph } from "../../components/spinner/spinner";
@@ -78,12 +79,12 @@ export function StatefulButton({
       </>
     ) : state === "success" ? (
       <>
-        <RiCheckLine aria-hidden className="size-4" />
+        <CheckIcon aria-hidden className="size-4" />
         {successLabel}
       </>
     ) : state === "error" ? (
       <>
-        <RiErrorWarningLine aria-hidden className="size-4" />
+        <AlertCircleIcon aria-hidden className="size-4" />
         {errorLabel}
       </>
     ) : (

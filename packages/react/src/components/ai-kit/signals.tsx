@@ -2,7 +2,12 @@
 // Small live signals for an agent at work: how full its context is, which
 // step it is on, and that it is thinking.
 import { useEffect, useState, type CSSProperties } from "react";
-import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiContractLeftRightLine, RiErrorWarningFill, RiLoopRightLine } from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { CloseIcon } from "../../icons/generated/close";
+import { CollapseIcon } from "../../icons/generated/collapse";
+import { RotateRightIcon } from "../../icons/generated/rotate-right";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { Spinner } from "../spinner/spinner";
@@ -146,12 +151,12 @@ export function ContextMeter({ parts, limit, onCompact, className }: ContextMete
             <div className="flex min-h-control-sm items-center gap-2 border-t border-line pt-3">
               {freed != null ? (
                 <span role="status" className="flex min-w-0 flex-1 animate-reveal items-center gap-1.5 text-caption text-fg-secondary">
-                  <RiCheckLine className="size-4 shrink-0 text-status-success-fg" aria-hidden />Freed {fmtTokens(freed)} tokens
+                  <CheckIcon className="size-4 shrink-0 text-status-success-fg" aria-hidden />Freed {fmtTokens(freed)} tokens
                 </span>
               ) : (
                 <span className="min-w-0 flex-1 text-caption text-fg-tertiary">Summarise older turns to free room.</span>
               )}
-              <Button size="sm" variant="secondary" leadingIcon={compacting ? undefined : RiContractLeftRightLine} isDisabled={compacting} onPress={compact}>
+              <Button size="sm" variant="secondary" leadingIcon={compacting ? undefined : CollapseIcon} isDisabled={compacting} onPress={compact}>
                 {compacting ? <><Spinner size="sm" aria-hidden className="size-3.5" />Compacting</> : "Compact"}
               </Button>
             </div>
@@ -230,10 +235,10 @@ export function StepLoader({ steps, current, variant = "ring", defaultOpen = fal
         className={cx("flex min-w-0 flex-col gap-2.5 rounded-panel p-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus", EASE_COLOR, WASH)}
       >
         <span className="flex min-w-0 items-center gap-2.5">
-          {done ? <RiCheckLine className="size-5 shrink-0 text-status-success-fg" aria-hidden /> : <LoaderMark variant={variant} />}
+          {done ? <CheckIcon className="size-5 shrink-0 text-status-success-fg" aria-hidden /> : <LoaderMark variant={variant} />}
           <span key={label} className="min-w-0 flex-1 animate-reveal truncate text-body-sm-strong text-fg" aria-live="polite">{label}</span>
           <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{Math.min(current + (done ? 0 : 1), steps.length)}/{steps.length}</span>
-          <RiArrowDownSLine aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open && "rotate-180")} />
+          <ChevronDownIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open && "rotate-180")} />
         </span>
         <span className="flex gap-1" aria-hidden>
           {steps.map((s, i) => (
@@ -254,7 +259,7 @@ export function StepLoader({ steps, current, variant = "ring", defaultOpen = fal
             {steps.map((s, i) => (
               <li key={s} className={cx("flex items-center gap-2.5 py-0.5 text-body-sm", EASE_COLOR, i < current ? "text-fg-secondary" : i === current ? "text-fg" : "text-fg-tertiary")}>
                 <span className="grid size-4 shrink-0 place-items-center">
-                  {i < current ? <RiCheckLine className="size-4 text-status-success-fg" aria-label="Done" /> : i === current ? <Spinner size="sm" className="size-3.5" aria-label="In progress" /> : <span className="size-1.5 rounded-full bg-line-field" aria-label="Waiting" />}
+                  {i < current ? <CheckIcon className="size-4 text-status-success-fg" aria-label="Done" /> : i === current ? <Spinner size="sm" className="size-3.5" aria-label="In progress" /> : <span className="size-1.5 rounded-full bg-line-field" aria-label="Waiting" />}
                 </span>
                 <span className="truncate">{s}</span>
               </li>
@@ -390,7 +395,7 @@ export function ThinkingSteps({ steps, summary, foldWhenDone = true, className }
         variant="tertiary"
         aria-expanded={open}
         onPress={() => setOpen(!open)}
-        trailingIcon={RiArrowDownSLine}
+        trailingIcon={ChevronDownIcon}
         className={cx("max-w-full self-start text-fg-secondary [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}
       >
         <span key={done ? "done" : current?.id} className={cx("animate-reveal truncate", !done && "text-shimmer")}>
@@ -416,7 +421,7 @@ export function ThinkingSteps({ steps, summary, foldWhenDone = true, className }
                 <span className="flex min-w-0 flex-col">
                   <span className={cx("flex min-w-0 items-center gap-1.5 text-body-sm", s.status === "waiting" ? "text-fg-tertiary" : "text-fg")}>
                     <span className="truncate">{s.label}</span>
-                    {s.status === "retrying" && <RiLoopRightLine aria-label="Retrying" className="size-3.5 shrink-0 animate-spinner text-status-warning-fg" />}
+                    {s.status === "retrying" && <RotateRightIcon aria-label="Retrying" className="size-3.5 shrink-0 animate-spinner text-status-warning-fg" />}
                   </span>
                   {s.detail && <span key={s.detail} className={cx("animate-reveal text-caption", s.status === "retrying" ? "text-status-warning-text" : "text-fg-tertiary")}>{s.detail}</span>}
                 </span>
@@ -479,8 +484,8 @@ export function JobToast({ state, title, detail, steps, fix, action, onClose, cl
   const doneCount = steps?.filter((s) => s.done).length ?? 0;
   const glyph =
     state === "working" ? <LoaderMark variant="ring" />
-    : state === "problem" ? <RiErrorWarningFill className="size-5 text-status-warning-fg" aria-hidden />
-    : <span className="grid size-5 animate-reveal place-items-center rounded-full bg-status-success-solid text-on-action"><RiCheckLine className="size-3.5" aria-hidden /></span>;
+    : state === "problem" ? <AlertCircleSolidIcon className="size-5 text-status-warning-fg" aria-hidden />
+    : <span className="grid size-5 animate-reveal place-items-center rounded-full bg-status-success-solid text-on-action"><CheckIcon className="size-3.5" aria-hidden /></span>;
   return (
     <div
       role="status"
@@ -501,7 +506,7 @@ export function JobToast({ state, title, detail, steps, fix, action, onClose, cl
               {state === "problem" && fix && <Button size="xs" variant="secondary" onPress={fix.onFix}>{fix.label}</Button>}
               {state === "done" && action && <Button size="xs" variant="secondary" onPress={action.onAction}>{action.label}</Button>}
               {steps?.length ? (
-                <Button size="xs" variant="tertiary" aria-expanded={open} onPress={() => setOpen(!open)} trailingIcon={RiArrowDownSLine} className={cx("[&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}>
+                <Button size="xs" variant="tertiary" aria-expanded={open} onPress={() => setOpen(!open)} trailingIcon={ChevronDownIcon} className={cx("[&>svg:last-child]:transition-transform [&>svg:last-child]:duration-(--ds-motion-duration-move)", open && "[&>svg:last-child]:rotate-180")}>
                   <span className="tabular-nums">{doneCount}/{steps.length} steps</span>
                 </Button>
               ) : null}
@@ -511,7 +516,7 @@ export function JobToast({ state, title, detail, steps, fix, action, onClose, cl
         {onClose && (
           <span className="relative -me-1 -mt-1 shrink-0">
             {state === "done" && <span aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center text-accent-600"><Ring value={left} size={28} /></span>}
-            <IconButton variant="ghost" size="sm" icon={RiCloseLine} aria-label="Close" onClick={onClose} />
+            <IconButton variant="ghost" size="sm" icon={CloseIcon} aria-label="Close" onClick={onClose} />
           </span>
         )}
       </div>
@@ -521,7 +526,7 @@ export function JobToast({ state, title, detail, steps, fix, action, onClose, cl
             <div className="mt-2.5 flex flex-col gap-1 border-t border-line ps-8 pt-2.5">
               {steps.map((s) => (
                 <li key={s.label} className={cx("flex items-center gap-2 text-caption", EASE_COLOR, s.done ? "text-fg-secondary" : "text-fg-tertiary")}>
-                  {s.done ? <RiCheckLine className="size-3.5 shrink-0 text-status-success-fg" aria-label="Done" /> : <span className="grid size-3.5 shrink-0 place-items-center"><span className="size-1.5 rounded-full bg-line-field" /></span>}
+                  {s.done ? <CheckIcon className="size-3.5 shrink-0 text-status-success-fg" aria-label="Done" /> : <span className="grid size-3.5 shrink-0 place-items-center"><span className="size-1.5 rounded-full bg-line-field" /></span>}
                   <span className="truncate">{s.label}</span>
                 </li>
               ))}

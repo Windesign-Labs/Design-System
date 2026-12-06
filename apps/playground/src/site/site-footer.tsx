@@ -1,4 +1,4 @@
-import { RiArrowUpLine, RiGithubFill, RiNpmjsFill } from "@remixicon/react";
+import { ArrowUpIcon, GitBranchSolidIcon, PackageSolidIcon } from "@windesign-ds/react";
 import { Button, CopyButton, IconLinkButton, Link } from "@windesign-ds/react";
 import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
@@ -112,8 +112,8 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
             </div>
           </SignInGate>
           <div className="flex items-center gap-2">
-            <IconLinkButton icon={RiGithubFill} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" />
-            <IconLinkButton icon={RiNpmjsFill} size="small" href={NPM_URL} target="_blank" rel="noreferrer" aria-label="@windesign-ds/react on npm" />
+            <IconLinkButton icon={GitBranchSolidIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" />
+            <IconLinkButton icon={PackageSolidIcon} size="small" href={NPM_URL} target="_blank" rel="noreferrer" aria-label="@windesign-ds/react on npm" />
           </div>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">
@@ -139,7 +139,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           <Button
             variant="tertiary"
             size="sm"
-            leadingIcon={RiArrowUpLine}
+            leadingIcon={ArrowUpIcon}
             onPress={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="self-start sm:self-auto"
           >

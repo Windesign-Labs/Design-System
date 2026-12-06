@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from "react";
 import { Button as AriaButton, composeRenderProps } from "react-aria-components";
 import type { ButtonProps as AriaButtonProps } from "react-aria-components";
-import { RiArrowUpLine } from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
 import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -107,7 +107,7 @@ export function BackToTop({ threshold = 480, scrollRef, focusTargetId = "main", 
         className,
       )}
     >
-      <RiArrowUpLine aria-hidden className="size-5" />
+      <ArrowUpIcon aria-hidden className="size-5" />
     </AriaButton>
   );
 }

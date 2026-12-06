@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { RiLogoutBoxRLine, RiShapesLine, RiShieldUserLine, RiUserSettingsLine } from "@remixicon/react";
+import { LogOutIcon, ShapesIcon, UserSettingsIcon, UserShieldIcon } from "@windesign-ds/react";
 import { Button as AriaButton } from "react-aria-components";
 import { Avatar, Button, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SocialButton, Text, cx, focusRingNative, toast } from "@windesign-ds/react";
 import type { SocialBrand } from "@windesign-ds/react";
@@ -222,14 +222,14 @@ export function GoogleSession({ className }: { className?: string }) {
           <span className="truncate text-body-md-strong text-fg">{user.name}</span>
           <span className="truncate text-body-sm text-fg-secondary">{user.email}</span>
         </div>
-        <Button variant="secondary" size="sm" leadingIcon={RiLogoutBoxRLine} onPress={signOut}>
+        <Button variant="secondary" size="sm" leadingIcon={LogOutIcon} onPress={signOut}>
           Sign out
         </Button>
       </div>
     );
   return (
     <div role="status" className={cx("flex w-full max-w-sm items-start gap-2", className)}>
-      <RiShieldUserLine aria-hidden className="mt-0.5 size-4 shrink-0 text-icon-secondary" />
+      <UserShieldIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-icon-secondary" />
       <Text size="sm" tone={error ? "danger" : "secondary"}>
         {!configured
           ? "Google sign-in isn't set up on this site yet: it needs a Google OAuth client ID."
@@ -281,14 +281,14 @@ export function HeaderAccount({ className }: { className?: string }) {
           </MenuItem>
         </MenuSection>
         <MenuSeparator />
-        <MenuItem id="account" icon={RiUserSettingsLine}>
+        <MenuItem id="account" icon={UserSettingsIcon}>
           My account
         </MenuItem>
-        <MenuItem id="icons" icon={RiShapesLine}>
+        <MenuItem id="icons" icon={ShapesIcon}>
           My icons
         </MenuItem>
         <MenuSeparator />
-        <MenuItem id="sign-out" icon={RiLogoutBoxRLine}>
+        <MenuItem id="sign-out" icon={LogOutIcon}>
           Sign out
         </MenuItem>
       </Menu>

@@ -19,7 +19,9 @@ import {
 } from "react-aria-components";
 import type { DatePickerProps as AriaDatePickerProps, DateValue, TimeFieldProps as AriaTimeFieldProps, TimeValue, ValidationResult } from "react-aria-components";
 import { Time } from "@internationalized/date";
-import { RiCalendarLine, RiCheckLine, RiTimeLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { CheckIcon } from "../../icons/generated/check";
+import { ClockIcon } from "../../icons/generated/clock";
 import { Button } from "../button/button";
 import { MonthPanel } from "../date-picker/shared";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -93,7 +95,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
         <DateInput className="flex flex-1 items-center text-body-md">{(segment) => <DateSegment segment={segment} className={FIELD_SEGMENT} />}</DateInput>
         <DialogTrigger isOpen={isOpen} onOpenChange={setOpen}>
           <AriaButton aria-label="Choose a time" isDisabled={props.isDisabled || props.isReadOnly} className={FIELD_BUTTON}>
-            <RiTimeLine aria-hidden className="size-4" />
+            <ClockIcon aria-hidden className="size-4" />
           </AriaButton>
           <AriaPopover triggerRef={groupRef} placement="bottom end" offset={4} className={cx(MENU_POPOVER_SURFACE, "w-44")}>
             <AriaDialog aria-label="Times" className="outline-none">
@@ -121,7 +123,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
                     {({ isSelected }) => (
                       <>
                         <span className="flex-1">{format.format(new Date(2000, 0, 1, time.hour, time.minute))}</span>
-                        {isSelected && <RiCheckLine aria-hidden className="size-4 text-accent-600" />}
+                        {isSelected && <CheckIcon aria-hidden className="size-4 text-accent-600" />}
                       </>
                     )}
                   </ListBoxItem>
@@ -164,7 +166,7 @@ export function DateTimePicker<T extends DateValue>({ label, description, errorM
       <Group className={(state) => cx(fieldShell(state, size), "pe-1.5")}>
         <DateInput className="flex flex-1 flex-wrap items-center text-body-md">{(segment) => <DateSegment segment={segment} className={FIELD_SEGMENT} />}</DateInput>
         <AriaButton aria-label="Open calendar" className={FIELD_BUTTON}>
-          <RiCalendarLine aria-hidden className="size-4" />
+          <CalendarIcon aria-hidden className="size-4" />
         </AriaButton>
       </Group>
       {description && <FieldDescription>{description}</FieldDescription>}

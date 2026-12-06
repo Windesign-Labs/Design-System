@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RiArrowLeftLine, RiPhoneFill, RiTimerLine, RiUploadCloud2Line } from "@remixicon/react";
+import { ArrowLeftIcon, CloudArrowUpIcon, PhoneSolidIcon, TimerIcon } from "@windesign-ds/react";
 import { Avatar, Button, DynamicIsland, focusRingNative, cx } from "@windesign-ds/react";
 import { CodeBlock } from "../site/gated-code";
 import type { DynamicIslandSize } from "@windesign-ds/react";
@@ -58,7 +58,7 @@ export function DemoApp() {
       <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6">
         <header className="flex flex-col gap-3">
           <a href="/#/components/dynamic-island" className={cx("inline-flex w-fit items-center gap-1 rounded-control-sm text-body-sm text-fg-secondary hover:text-fg", focusRingNative)}>
-            <RiArrowLeftLine aria-hidden className="size-4" /> Dynamic Island docs
+            <ArrowLeftIcon aria-hidden className="size-4" /> Dynamic Island docs
           </a>
           <h1 className="text-display-sm text-fg">Dynamic Island</h1>
           <p className="max-w-xl text-body-lg text-fg-secondary">
@@ -129,7 +129,7 @@ function IslandContent({
   if (mode === "timer")
     return (
       <span className="flex w-full items-center justify-between text-body-sm-strong">
-        <RiTimerLine aria-hidden className="size-4 text-accent-400" />
+        <TimerIcon aria-hidden className="size-4 text-accent-400" />
         <span className="tabular-nums">{seconds === 0 ? "Done" : clock(seconds)}</span>
       </span>
     );
@@ -137,7 +137,7 @@ function IslandContent({
   if (mode === "upload")
     return (
       <span className="flex w-full items-center gap-2 text-body-sm-strong">
-        <RiUploadCloud2Line aria-hidden className="size-4 text-accent-400" />
+        <CloudArrowUpIcon aria-hidden className="size-4 text-accent-400" />
         <span className="flex-1 truncate">{progress === 100 ? "brand-kit.zip uploaded" : "Uploading brand-kit.zip"}</span>
         <span className="tabular-nums opacity-70">{progress}%</span>
       </span>
@@ -169,7 +169,7 @@ function IslandContent({
           aria-label="Decline"
           className={cx("flex size-9 cursor-pointer items-center justify-center rounded-full bg-status-danger-solid text-on-action", focusRingNative)}
         >
-          <RiPhoneFill aria-hidden className="size-4 rotate-135" />
+          <PhoneSolidIcon aria-hidden className="size-4 rotate-135" />
         </button>
         <button
           type="button"
@@ -177,7 +177,7 @@ function IslandContent({
           aria-label="Answer"
           className={cx("flex size-9 cursor-pointer items-center justify-center rounded-full bg-status-success-solid text-on-action", focusRingNative)}
         >
-          <RiPhoneFill aria-hidden className="size-4" />
+          <PhoneSolidIcon aria-hidden className="size-4" />
         </button>
       </div>
     </div>

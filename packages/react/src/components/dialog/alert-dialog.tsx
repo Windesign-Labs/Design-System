@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { Dialog as AriaDialog, Heading } from "react-aria-components";
 import type { ModalOverlayProps } from "react-aria-components";
-import { RiErrorWarningLine, RiQuestionLine } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { QuestionCircleIcon } from "../../icons/generated/question-circle";
 import { Button } from "../button/button";
 import { Spinner } from "../spinner/spinner";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -50,7 +51,7 @@ export function AlertDialog({
   ...overlayProps
 }: AlertDialogProps) {
   const [pending, setPending] = useState(false);
-  const Icon = variant === "danger" ? RiErrorWarningLine : RiQuestionLine;
+  const Icon = variant === "danger" ? AlertCircleIcon : QuestionCircleIcon;
 
   return (
     <Modal size="sm" isDismissable={false} isKeyboardDismissDisabled={pending} {...overlayProps}>

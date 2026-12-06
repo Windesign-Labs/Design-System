@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Tab, TabList, TabPanel, Tabs } from "react-aria-components";
-import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { CopyIcon } from "../../icons/generated/copy";
 import { CloseButton } from "../../components/buttons/close-button";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -62,7 +63,7 @@ function Copy({ text }: { text: string }) {
       }}
       className={cx("flex size-7 items-center justify-center rounded-lg text-icon-secondary transition-colors hover:bg-surface-hover hover:text-fg", focusRingNative)}
     >
-      {copied ? <RiCheckLine aria-hidden className="size-4" /> : <RiFileCopyLine aria-hidden className="size-4" />}
+      {copied ? <CheckIcon aria-hidden className="size-4" /> : <CopyIcon aria-hidden className="size-4" />}
     </button>
   );
 }

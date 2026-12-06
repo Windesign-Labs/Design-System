@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RiArrowLeftLine } from "@remixicon/react";
+import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
 import { motion } from "motion/react";
 import { Button } from "../../components/button/button";
 import { ChartCard, format, seriesColor } from "../shared/chart-card";
@@ -110,7 +110,7 @@ export function TreemapChartCard({ data = TREEMAP_DATA, title = "Cloud spend", f
       caption={hit ? `${format.percent(hit.value / (parent?.value ?? total))} of ${parent ? parent.label : "all spend"}` : parent ? "Back to see every service" : "Click a service to zoom in"}
       actions={
         parent && (
-          <Button variant="secondary" size="sm" leadingIcon={RiArrowLeftLine} onPress={() => setOpen(null)}>
+          <Button variant="secondary" size="sm" leadingIcon={ArrowLeftIcon} onPress={() => setOpen(null)}>
             Back
           </Button>
         )

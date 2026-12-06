@@ -10,7 +10,7 @@ import {
   ModalOverlay,
 } from "react-aria-components";
 import type { DialogProps as AriaDialogProps, ModalOverlayProps } from "react-aria-components";
-import { RiCloseLine } from "@remixicon/react";
+import { CloseIcon } from "../../icons/generated/close";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { OVERLAY_SCRIM } from "../../recipes/overlay";
 import { cx } from "../../utils/cx";
@@ -179,7 +179,7 @@ export function DialogCloseButton({ onPress, className, "aria-label": label = "C
         className,
       )}
     >
-      <RiCloseLine aria-hidden className="size-5" />
+      <CloseIcon aria-hidden className="size-5" />
     </AriaButton>
   );
 }

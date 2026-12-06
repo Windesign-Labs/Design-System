@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { RiLockLine } from "@remixicon/react";
+import { LockIcon } from "@windesign-ds/react";
 import { Button, CodeBlock as DsCodeBlock, cx } from "@windesign-ds/react";
 import { useGoogleAuth } from "./google-auth";
 
@@ -22,7 +22,7 @@ export function SignInGate({ children, className, compact = false }: { children:
         {children}
       </div>
       <div className="absolute inset-0 flex items-center justify-center gap-2 p-2">
-        <Button size="sm" variant="secondary" leadingIcon={RiLockLine} onPress={signIn} isDisabled={busy} className="whitespace-nowrap shadow-raised">
+        <Button size="sm" variant="secondary" leadingIcon={LockIcon} onPress={signIn} isDisabled={busy} className="whitespace-nowrap shadow-raised">
           {compact ? "Sign in to copy" : "Sign in to see the code"}
         </Button>
       </div>

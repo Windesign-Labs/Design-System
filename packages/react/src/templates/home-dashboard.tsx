@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { RiDownloadLine } from "@remixicon/react";
+import { DownloadIcon } from "../icons/generated/download";
 import { Button } from "../components/button/button";
 import { DashboardSidebar, DASHBOARD_NAV } from "../blocks/sidebar/dashboard-sidebar";
 import { DataTableExample } from "../blocks/data-table/data-table";
@@ -38,7 +38,7 @@ export function HomeDashboard({ className }: TemplateProps) {
         title="Good morning, Alex"
         description="Here's how the store is doing this year."
         actions={
-          <Button variant="secondary" size="sm" leadingIcon={RiDownloadLine}>
+          <Button variant="secondary" size="sm" leadingIcon={DownloadIcon}>
             Export
           </Button>
         }

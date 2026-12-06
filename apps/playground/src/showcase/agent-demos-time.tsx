@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { RiMoneyDollarCircleLine, RiShoppingBag3Line, RiTimerLine, RiUserAddLine, RiSparkling2Line } from "@remixicon/react";
+import { BagIcon, DollarCircleIcon, SparklesIcon, TimerIcon, UserPlusIcon } from "@windesign-ds/react";
 import {
   Button, HealthScore, MeetingCard, PaceChart, PeriodStats, Schedule, Select, SelectItem, SegmentedControl, SegmentedControlItem, SmartDatePicker,
   type HealthFactor, type ScheduleEvent, type ScheduleSuggestion,
@@ -94,10 +94,10 @@ export function PeriodStatsDemo() {
         className="w-full max-w-5xl"
         periods={[{ id: "7", label: "7 days", comparison: "vs last 7 days" }, { id: "30", label: "30 days", comparison: "vs last 30 days" }, { id: "q", label: "Quarter", comparison: "vs last quarter" }]}
         stats={[
-          { label: "Revenue", icon: RiMoneyDollarCircleLine, format: { style: "currency", currency: "USD", maximumFractionDigits: 0 }, byPeriod: { "7": { value: 18_420, change: 0.082, data: spark(7, 2600, 1) }, "30": { value: 76_900, change: 0.124, data: spark(12, 6400, 2) }, q: { value: 231_400, change: 0.061, data: spark(13, 17_800, 3) } } },
-          { label: "Orders", icon: RiShoppingBag3Line, byPeriod: { "7": { value: 412, change: 0.05, data: spark(7, 58, 2) }, "30": { value: 1_738, change: 0.091, data: spark(12, 145, 3) }, q: { value: 5_214, change: -0.018, data: spark(13, 400, 1) } } },
-          { label: "New customers", icon: RiUserAddLine, byPeriod: { "7": { value: 96, change: 0.14, data: spark(7, 13, 4) }, "30": { value: 388, change: 0.07, data: spark(12, 32, 5) }, q: { value: 1_120, change: 0.11, data: spark(13, 86, 6) } } },
-          { label: "Reply time", icon: RiTimerLine, invertTrend: true, format: { style: "unit", unit: "minute", maximumFractionDigits: 0 }, byPeriod: { "7": { value: 14, change: -0.12, data: spark(7, 15, 7) }, "30": { value: 17, change: -0.04, data: spark(12, 18, 8) }, q: { value: 19, change: 0.03, data: spark(13, 19, 9) } } },
+          { label: "Revenue", icon: DollarCircleIcon, format: { style: "currency", currency: "USD", maximumFractionDigits: 0 }, byPeriod: { "7": { value: 18_420, change: 0.082, data: spark(7, 2600, 1) }, "30": { value: 76_900, change: 0.124, data: spark(12, 6400, 2) }, q: { value: 231_400, change: 0.061, data: spark(13, 17_800, 3) } } },
+          { label: "Orders", icon: BagIcon, byPeriod: { "7": { value: 412, change: 0.05, data: spark(7, 58, 2) }, "30": { value: 1_738, change: 0.091, data: spark(12, 145, 3) }, q: { value: 5_214, change: -0.018, data: spark(13, 400, 1) } } },
+          { label: "New customers", icon: UserPlusIcon, byPeriod: { "7": { value: 96, change: 0.14, data: spark(7, 13, 4) }, "30": { value: 388, change: 0.07, data: spark(12, 32, 5) }, q: { value: 1_120, change: 0.11, data: spark(13, 86, 6) } } },
+          { label: "Reply time", icon: TimerIcon, invertTrend: true, format: { style: "unit", unit: "minute", maximumFractionDigits: 0 }, byPeriod: { "7": { value: 14, change: -0.12, data: spark(7, 15, 7) }, "30": { value: 17, change: -0.04, data: spark(12, 18, 8) }, q: { value: 19, change: 0.03, data: spark(13, 19, 9) } } },
         ]}
       />
     </Stage>
@@ -173,7 +173,7 @@ export function EventCalendarDemo() {
           setEvents((list) => [...list, { id: `b${g.id}`, title: "Offsite prep", start: g.start, end: g.end, tone: "rose" }]);
           setRound(null);
         }}
-        headerActions={<Button size="sm" variant="secondary" leadingIcon={RiSparkling2Line} isDisabled={finding} onPress={find}>{finding ? "Finding a time" : "Find a time"}</Button>}
+        headerActions={<Button size="sm" variant="secondary" leadingIcon={SparklesIcon} isDisabled={finding} onPress={find}>{finding ? "Finding a time" : "Find a time"}</Button>}
         className="w-full max-w-4xl"
       />
     </Stage>

@@ -1,10 +1,16 @@
 "use client";
 // Chat blocks: what the agent is doing, which model runs it, what it may do and what it costs.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import {
-  RiArrowDownSLine, RiCheckLine, RiCloseLine, RiErrorWarningFill, RiErrorWarningLine, RiFlashlightLine, RiLockLine, RiPauseFill, RiPlayFill,
-  RiShieldKeyholeLine, RiSparkling2Line,
-} from "@remixicon/react";
+import { AlertCircleIcon, AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { BoltIcon } from "../../icons/generated/bolt";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { CloseIcon } from "../../icons/generated/close";
+import { LockIcon } from "../../icons/generated/lock";
+import { PauseSolidIcon } from "../../icons/generated/pause";
+import { PlaySolidIcon } from "../../icons/generated/play";
+import { ShieldLockIcon } from "../../icons/generated/shield-lock";
+import { SparklesIcon } from "../../icons/generated/sparkles";
 import { Button } from "../button/button";
 import { Spinner } from "../spinner/spinner";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
@@ -80,9 +86,9 @@ export function ActivityPill({ activity, state = "running", startedAt, variant =
   }, [activity, variant]);
   const icon =
     state === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" />
-    : state === "done" ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />
-    : state === "error" ? <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden />
-    : <RiPauseFill className="size-4 text-status-warning-fg" aria-hidden />;
+    : state === "done" ? <CheckIcon className="size-4 text-status-success-fg" aria-hidden />
+    : state === "error" ? <AlertCircleSolidIcon className="size-4 text-status-danger-fg" aria-hidden />
+    : <PauseSolidIcon className="size-4 text-status-warning-fg" aria-hidden />;
   const bar = variant === "bar";
   return (
     <div
@@ -198,12 +204,12 @@ function ModelList({ models, cur, eff, pick, setEffort }: { models: ModelOption[
       {current?.unavailable && (
         <div role="status" className="mx-1 mt-1 flex animate-reveal flex-wrap items-center gap-2 rounded-item bg-status-warning px-3 py-2 text-body-sm">
           <span className="min-w-48 flex-1 text-fg">
-            <RiErrorWarningLine className="me-1.5 inline size-4 align-[-3px] text-status-warning-fg" aria-hidden />{current.name} can't take this request. {current.unavailable}.</span>
+            <AlertCircleIcon className="me-1.5 inline size-4 align-[-3px] text-status-warning-fg" aria-hidden />{current.name} can't take this request. {current.unavailable}.</span>
           {fallback && <Button size="xs" variant="secondary" className="ms-auto" onPress={() => pick(fallback.id)}>Use {fallback.name}</Button>}
         </div>
       )}
       <div className="mt-1 flex flex-wrap items-center gap-3 border-t border-line px-3 pt-3 pb-1">
-        <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><RiFlashlightLine className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
+        <span className="flex items-center gap-1.5 text-caption-strong text-fg-secondary"><BoltIcon className="size-4 text-icon-tertiary" aria-hidden />Thinking effort</span>
         <SegmentedControl className="ms-auto" aria-label="Thinking effort" selectedKeys={[eff]} onSelectionChange={(k) => { const v = [...k][0] as Effort | undefined; if (v) setEffort(v); }}>
           <SegmentedControlItem id="low">Low</SegmentedControlItem>
           <SegmentedControlItem id="medium">Medium</SegmentedControlItem>
@@ -233,8 +239,8 @@ export function ModelSelect({ models = DEFAULT_MODELS, value, onChange, effort, 
     const m = models.find((x) => x.id === cur);
     return (
       <PopoverTrigger>
-        <Button size="sm" variant="tertiary" trailingIcon={RiArrowDownSLine} aria-label={`Model: ${m?.name ?? cur}, ${eff} effort`} className={cx("max-w-full", className)}>
-          {m?.unavailable && <RiErrorWarningLine className="size-4 text-status-warning-fg" aria-hidden />}
+        <Button size="sm" variant="tertiary" trailingIcon={ChevronDownIcon} aria-label={`Model: ${m?.name ?? cur}, ${eff} effort`} className={cx("max-w-full", className)}>
+          {m?.unavailable && <AlertCircleIcon className="size-4 text-status-warning-fg" aria-hidden />}
           <span className="truncate">{m?.name ?? cur}</span>
           <span className="ms-1 text-fg-tertiary">· {eff}</span>
         </Button>
@@ -289,7 +295,7 @@ function PermissionGate({ actor = "The agent", action, target, risk = "medium", 
   if (result) {
     return (
       <div role="status" className={cx("flex min-w-0 animate-reveal flex-wrap items-center gap-2 rounded-control-md border border-line bg-surface px-3 py-2 text-body-sm", className)}>
-        {result === "allowed" ? <RiCheckLine className="size-4 shrink-0 text-status-success-fg" aria-hidden /> : <RiCloseLine className="size-4 shrink-0 text-status-danger-fg" aria-hidden />}
+        {result === "allowed" ? <CheckIcon className="size-4 shrink-0 text-status-success-fg" aria-hidden /> : <CloseIcon className="size-4 shrink-0 text-status-danger-fg" aria-hidden />}
         <span key={result} className="min-w-0 flex-1 animate-reveal truncate text-fg-secondary">
           {result === "allowed" ? `Allowed: ${action}` : result === "revoked" ? `Revoked: ${action}` : `Declined: ${action}`}
           {result === "allowed" && scopes.length ? ` · ${ticked.length} of ${scopes.length} scopes` : ""}
@@ -306,7 +312,7 @@ function PermissionGate({ actor = "The agent", action, target, risk = "medium", 
   return (
     <Frame label="Permission request" className={className} panelClassName="flex flex-col gap-4 p-4">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><RiShieldKeyholeLine className="size-5" aria-hidden /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><ShieldLockIcon className="size-5" aria-hidden /></span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-body-md-strong text-fg">{actor} wants to {action}</p>
           {target && <p className="truncate font-mono text-caption text-fg-secondary" title={target}>{target}</p>}
@@ -359,7 +365,7 @@ function ApprovalCard({ actor = "The agent", action, target, scope = [], risk = 
   if (decision) {
     return (
       <div role="status" className={cx("flex min-w-0 animate-reveal items-center gap-2 rounded-control-md border border-line bg-surface px-3 py-2 text-body-sm", className)}>
-        {decision === "deny" ? <RiCloseLine className="size-4 shrink-0 text-status-danger-fg" aria-hidden /> : <RiCheckLine className="size-4 shrink-0 text-status-success-fg" aria-hidden />}
+        {decision === "deny" ? <CloseIcon className="size-4 shrink-0 text-status-danger-fg" aria-hidden /> : <CheckIcon className="size-4 shrink-0 text-status-success-fg" aria-hidden />}
         <span className="min-w-0 truncate text-fg-secondary">
           {decision === "deny" ? "Denied" : decision === "once" ? "Allowed once" : "Always allowed"}: {action}{target ? ` · ${target}` : ""}
         </span>
@@ -371,7 +377,7 @@ function ApprovalCard({ actor = "The agent", action, target, scope = [], risk = 
   return (
     <Frame label="Permission request" className={className} panelClassName="flex flex-col gap-4 p-4">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><RiShieldKeyholeLine className="size-5" aria-hidden /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><ShieldLockIcon className="size-5" aria-hidden /></span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-body-md-strong text-fg">{actor} wants to {action}</p>
           {target && <p className="truncate font-mono text-caption text-fg-secondary" title={target}>{target}</p>}
@@ -382,7 +388,7 @@ function ApprovalCard({ actor = "The agent", action, target, scope = [], risk = 
         <ul className="flex flex-col gap-1.5 rounded-item bg-sunken px-3 py-2.5">
           {scope.map((s) => (
             <li key={s} className="flex min-w-0 items-center gap-2 text-body-sm text-fg-secondary">
-              <RiLockLine className="size-3.5 shrink-0 text-icon-tertiary" aria-hidden />
+              <LockIcon className="size-3.5 shrink-0 text-icon-tertiary" aria-hidden />
               <span className="min-w-0 truncate" title={s}>{s}</span>
             </li>
           ))}
@@ -457,7 +463,7 @@ export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = 
       action={
         atCap
           ? <Button size="sm" variant="secondary" onPress={onRaiseCap}>Raise cap</Button>
-          : <Button size="sm" variant="secondary" leadingIcon={live ? RiPauseFill : RiPlayFill} onPress={() => onToggle?.(!running)}>{live ? "Pause" : "Resume"}</Button>
+          : <Button size="sm" variant="secondary" leadingIcon={live ? PauseSolidIcon : PlaySolidIcon} onPress={() => onToggle?.(!running)}>{live ? "Pause" : "Resume"}</Button>
       }
       className={className}
       panelClassName="flex flex-col gap-3 p-4"
@@ -486,7 +492,7 @@ export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = 
       )}
       {atCap && (
         <p className="flex animate-reveal items-center gap-2 text-caption text-status-danger-fg">
-          <RiSparkling2Line className="size-4 shrink-0" aria-hidden />
+          <SparklesIcon className="size-4 shrink-0" aria-hidden />
           The run is paused so it can't spend more than you set.
         </p>
       )}

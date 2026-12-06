@@ -1,15 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate } from "@internationalized/date";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiDeleteBinLine,
-  RiDownloadLine,
-  RiNotification3Line,
-  RiSettings3Line,
-  RiSparklingLine,
-} from "@remixicon/react";
+import { ArrowRightIcon, BellIcon, DownloadIcon, PlusIcon, SettingsIcon, SparkleIcon, TrashIcon } from "@windesign-ds/react";
 import {
   Announcement,
   Avatar,
@@ -519,15 +511,15 @@ const BASE_CATALOG: CatalogEntry[] = [
     ),
     demo: () => (
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button leadingIcon={RiAddLine}>New project</Button>
-        <Button variant="secondary" trailingIcon={RiArrowRightLine}>
+        <Button leadingIcon={PlusIcon}>New project</Button>
+        <Button variant="secondary" trailingIcon={ArrowRightIcon}>
           Continue
         </Button>
         <Button variant="tertiary">Mark as done</Button>
         <Button variant="danger">Delete</Button>
         <Button size="sm">Small</Button>
         <Button size="xs">Extra small</Button>
-        <Button iconOnly leadingIcon={RiDeleteBinLine} variant="secondary" aria-label="Delete item" />
+        <Button iconOnly leadingIcon={TrashIcon} variant="secondary" aria-label="Delete item" />
         <Button isDisabled>Disabled</Button>
       </div>
     ),
@@ -540,9 +532,9 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["IconButton"],
     preview: () => (
       <div className="flex items-center gap-2">
-        <IconButton icon={RiSettings3Line} aria-label="Settings" />
-        <IconButton icon={RiNotification3Line} aria-label="Notifications" />
-        <IconButton icon={RiDownloadLine} size="small" aria-label="Download" />
+        <IconButton icon={SettingsIcon} aria-label="Settings" />
+        <IconButton icon={BellIcon} aria-label="Notifications" />
+        <IconButton icon={DownloadIcon} size="small" aria-label="Download" />
       </div>
     ),
   },
@@ -555,7 +547,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     preview: () => (
       <div className="flex items-center gap-4">
         <LinkButton href="#/components">Browse components</LinkButton>
-        <LinkButton href="#/components" trailingIcon={RiArrowRightLine}>
+        <LinkButton href="#/components" trailingIcon={ArrowRightIcon}>
           Read the guide
         </LinkButton>
       </div>
@@ -875,7 +867,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["Announcement"],
     preview: () => (
       <Announcement
-        icon={RiSparklingLine}
+        icon={SparkleIcon}
         title="Workspace search is here"
         description="Find any file or person in one place."
         actionLabel="Try it"

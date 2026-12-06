@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { RiArrowGoBackLine, RiArrowDownLine } from "@remixicon/react";
+import { ArrowDownIcon } from "../../icons/generated/arrow-down";
+import { UndoIcon } from "../../icons/generated/undo";
 import { Button } from "../../components/button/button";
 import { cx } from "../../utils/cx";
 import { useCalmMotion } from "../shared";
@@ -49,7 +50,7 @@ export function FallingText({ text, highlight = [], className }: FallingTextProp
         <Button
           variant="secondary"
           size="sm"
-          leadingIcon={dropped ? RiArrowGoBackLine : RiArrowDownLine}
+          leadingIcon={dropped ? UndoIcon : ArrowDownIcon}
           className="self-start"
           onPress={() => {
             if (dropped) setRun((r) => r + 1);

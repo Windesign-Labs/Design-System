@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate, Time, today, getLocalTimeZone } from "@internationalized/date";
-import { RiAlarmLine, RiFlagLine, RiMapPinLine, RiUserLine } from "@remixicon/react";
+import { AlarmIcon, FlagIcon, MapPinIcon, UserIcon } from "@windesign-ds/react";
 import {
   Button,
   Checkbox,
@@ -56,7 +56,7 @@ const CITIES = {
 function ComboBoxDemo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex w-full max-w-xs flex-col gap-5">
-      <ComboBox label="Assignee" placeholder="Search people" defaultItems={PEOPLE} leadingIcon={RiUserLine}>
+      <ComboBox label="Assignee" placeholder="Search people" defaultItems={PEOPLE} leadingIcon={UserIcon}>
         {(person) => (
           <ComboBoxItem id={person.id} description={compact ? undefined : person.description}>
             {person.label}
@@ -64,7 +64,7 @@ function ComboBoxDemo({ compact = false }: { compact?: boolean }) {
         )}
       </ComboBox>
       {!compact && (
-        <ComboBox label="Office" placeholder="Pick a city" description="Grouped by region. Type to filter." allowsCustomValue leadingIcon={RiMapPinLine}>
+        <ComboBox label="Office" placeholder="Pick a city" description="Grouped by region. Type to filter." allowsCustomValue leadingIcon={MapPinIcon}>
           {Object.entries(CITIES).map(([region, cities]) => (
             <ComboBoxSection key={region} title={region}>
               {cities.map((city) => (
@@ -299,7 +299,7 @@ function TimeFieldDemo() {
       <DemoSection title="Clock and seconds">
         <TimeField label="Train departs" defaultValue={new Time(21, 45)} hourCycle={24} description="24-hour clock, whatever the locale." />
         <TimeField label="Split time" defaultValue={new Time(0, 4, 32)} granularity="second" hourCycle={24} icon={null} />
-        <TimeField label="Wake-up alarm" defaultValue={new Time(6, 45)} icon={RiAlarmLine} />
+        <TimeField label="Wake-up alarm" defaultValue={new Time(6, 45)} icon={AlarmIcon} />
       </DemoSection>
 
       <DemoSection title="Size and state">
@@ -511,7 +511,7 @@ export const SELECTION_ENTRIES: CatalogEntry[] = [
     imports: ["TagGroup", "Tag"],
     preview: () => (
       <TagGroup aria-label="Filters" onRemove={() => {}} className="max-w-72">
-        <Tag id="design" icon={RiFlagLine}>
+        <Tag id="design" icon={FlagIcon}>
           Design
         </Tag>
         <Tag id="q3">Q3</Tag>

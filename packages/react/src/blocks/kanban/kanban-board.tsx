@@ -3,7 +3,8 @@
 import { useId } from "react";
 import { Button as AriaButton, GridList, GridListItem, isTextDropItem, useDragAndDrop } from "react-aria-components";
 import type { Key } from "react-aria-components";
-import { RiChat3Line, RiDraggable } from "@remixicon/react";
+import { ChatIcon } from "../../icons/generated/chat";
+import { GripIcon } from "../../icons/generated/grip";
 import { Avatar } from "../../components/avatar/avatar";
 import { focusRing, focusRingInset } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -139,7 +140,7 @@ function Column({
                 aria-label={`Move ${card.title}`}
                 className={cx("-ms-1 mt-0.5 flex cursor-grab rounded text-icon-secondary opacity-60 group-hover:opacity-100", focusRing)}
               >
-                <RiDraggable aria-hidden className="size-4" />
+                <GripIcon aria-hidden className="size-4" />
               </AriaButton>
               <span className="flex-1 text-body-md-strong text-fg">{card.title}</span>
               {card.priority && (
@@ -154,7 +155,7 @@ function Column({
               <span className="ms-auto flex items-center gap-2">
                 {!!card.comments && (
                   <span className="flex items-center gap-0.5 text-caption text-fg-secondary tabular-nums">
-                    <RiChat3Line aria-hidden className="size-3.5" />
+                    <ChatIcon aria-hidden className="size-3.5" />
                     {card.comments}
                     <span className="sr-only"> comments</span>
                   </span>

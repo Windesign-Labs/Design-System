@@ -2,7 +2,7 @@
 import type { ReactNode, Ref } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import type { LinkProps as AriaLinkProps } from "react-aria-components";
-import { RiArrowRightLine } from "@remixicon/react";
+import { ArrowRightIcon } from "../../icons/generated/arrow-right";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx, sortCx } from "../../utils/cx";
 
@@ -55,7 +55,7 @@ export function BadgeGroup({ badge, children, color = "brand", size = "md", alig
       <span className={cx("inline-flex items-center gap-1", align === "leading" ? "pe-1.5" : "ps-2")}>
         {children}
         {interactive && (
-          <RiArrowRightLine
+          <ArrowRightIcon
             aria-hidden
             className="size-4 shrink-0 transition-[translate] duration-(--ds-motion-duration-base) ease-out group-data-[hovered]/bg:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-data-[hovered]/bg:-translate-x-0.5"
           />

@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MotionGlobalConfig } from "motion/react";
-import { RiBold, RiItalic } from "@remixicon/react";
+import { BoldIcon } from "../../icons/generated/bold";
+import { ItalicIcon } from "../../icons/generated/italic";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from "./menu";
 import { ContextMenu, ContextMenuArea } from "./context-menu";
@@ -155,8 +156,8 @@ describe("Toolbar and ToggleButton", () => {
     render(
       <Toolbar aria-label="Formatting">
         <ToggleButtonGroup aria-label="Style" selectionMode="multiple">
-          <ToggleButton id="bold" icon={RiBold} aria-label="Bold" />
-          <ToggleButton id="italic" icon={RiItalic} aria-label="Italic" />
+          <ToggleButton id="bold" icon={BoldIcon} aria-label="Bold" />
+          <ToggleButton id="italic" icon={ItalicIcon} aria-label="Italic" />
         </ToggleButtonGroup>
         <ToolbarSeparator />
         <ToggleButton aria-label="Pin">Pin</ToggleButton>

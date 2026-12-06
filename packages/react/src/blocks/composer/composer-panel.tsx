@@ -3,7 +3,9 @@
 import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { TextArea, TextField } from "react-aria-components";
-import { RiArrowUpLine, RiAttachment2, RiStopFill } from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { PaperclipIcon } from "../../icons/generated/paperclip";
+import { StopSolidIcon } from "../../icons/generated/stop";
 import type { IconComponent } from "../../components/button/button";
 import { IconButton } from "../../components/buttons/icon-button";
 import { Select, SelectItem } from "../../components/select/select";
@@ -117,7 +119,7 @@ export function ComposerPanel({
       <div className="flex items-center gap-1.5">
         {onAttach && (
           <>
-            <IconButton icon={RiAttachment2} size="small" aria-label="Attach files" onClick={() => fileInput.current?.click()} />
+            <IconButton icon={PaperclipIcon} size="small" aria-label="Attach files" onClick={() => fileInput.current?.click()} />
             <input
               ref={fileInput}
               type="file"
@@ -153,7 +155,7 @@ export function ComposerPanel({
               aria-label="Stop"
               className={cx("flex size-8 items-center justify-center rounded-control-sm bg-strong text-fg transition-colors hover:bg-strong-hover", focusRingNative)}
             >
-              <RiStopFill aria-hidden className="size-3.5" />
+              <StopSolidIcon aria-hidden className="size-3.5" />
             </button>
           ) : (
             <button
@@ -162,7 +164,7 @@ export function ComposerPanel({
               disabled={!canSend}
               className={cx("bg-action-primary flex size-8 items-center justify-center rounded-control-sm text-on-action transition-opacity disabled:opacity-40", focusRingNative)}
             >
-              <RiArrowUpLine aria-hidden className="size-4" />
+              <ArrowUpIcon aria-hidden className="size-4" />
             </button>
           )}
         </div>

@@ -1,10 +1,19 @@
 "use client";
 // Agent operations: runs, their steps and their agents.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import {
-  RiArrowDownSLine, RiArrowRightSLine, RiCheckLine, RiErrorWarningFill, RiRobot2Line, RiTerminalBoxLine, RiToolsLine,
-  RiChat3Line, RiTimeLine, RiUserLine, RiWindowLine, RiStopFill, RiFileCopyLine,
-} from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
+import { BotIcon } from "../../icons/generated/bot";
+import { ChatIcon } from "../../icons/generated/chat";
+import { CheckIcon } from "../../icons/generated/check";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
+import { ClockIcon } from "../../icons/generated/clock";
+import { CopyIcon } from "../../icons/generated/copy";
+import { StopSolidIcon } from "../../icons/generated/stop";
+import { TerminalIcon } from "../../icons/generated/terminal";
+import { ToolsIcon } from "../../icons/generated/tools";
+import { UserIcon } from "../../icons/generated/user";
+import { WindowIcon } from "../../icons/generated/window";
 import { SegmentedControl, SegmentedControlItem } from "../segmented-control/segmented-control";
 import { Spinner } from "../spinner/spinner";
 import { Chip } from "../badges/chip";
@@ -28,8 +37,8 @@ const STATUS: Record<RunStatus, { label: string; tone: Tone }> = {
 
 function StatusIcon({ status }: { status: RunStatus }) {
   if (status === "running") return <Spinner size="sm" aria-hidden className="size-3.5" />;
-  if (status === "done") return <RiCheckLine className="size-4 text-status-success-fg" aria-hidden />;
-  if (status === "failed") return <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden />;
+  if (status === "done") return <CheckIcon className="size-4 text-status-success-fg" aria-hidden />;
+  if (status === "failed") return <AlertCircleSolidIcon className="size-4 text-status-danger-fg" aria-hidden />;
   return <StatusDot color={TONE_DOT[STATUS[status].tone]} pulse={status === "needs-you"} />;
 }
 
@@ -197,12 +206,12 @@ export interface StepTimelineProps {
   className?: string;
 }
 
-const KIND: Record<StepKind, { label: string; bar: string; icon: typeof RiRobot2Line }> = {
-  model: { label: "Model", bar: "bg-accent-600", icon: RiRobot2Line },
-  tool: { label: "Tool", bar: "bg-chart-4", icon: RiToolsLine },
-  app: { label: "App", bar: "bg-chart-2", icon: RiWindowLine },
-  human: { label: "You", bar: "bg-status-warning-solid", icon: RiUserLine },
-  wait: { label: "Wait", bar: "bg-icon-tertiary/50", icon: RiTimeLine },
+const KIND: Record<StepKind, { label: string; bar: string; icon: typeof BotIcon }> = {
+  model: { label: "Model", bar: "bg-accent-600", icon: BotIcon },
+  tool: { label: "Tool", bar: "bg-chart-4", icon: ToolsIcon },
+  app: { label: "App", bar: "bg-chart-2", icon: WindowIcon },
+  human: { label: "You", bar: "bg-status-warning-solid", icon: UserIcon },
+  wait: { label: "Wait", bar: "bg-icon-tertiary/50", icon: ClockIcon },
 };
 
 /**
@@ -270,7 +279,7 @@ export function StepTimeline({ steps, now, className }: StepTimelineProps) {
                     />
                   )}
                   {status === "error" && (!now || now >= s.start + s.duration) && (
-                    <RiErrorWarningFill aria-label="Failed" className="absolute top-0.5 size-4 animate-reveal text-status-danger-fg" style={{ left: `calc(${((s.start + s.duration) / total) * 100}% + 4px)` }} />
+                    <AlertCircleSolidIcon aria-label="Failed" className="absolute top-0.5 size-4 animate-reveal text-status-danger-fg" style={{ left: `calc(${((s.start + s.duration) / total) * 100}% + 4px)` }} />
                   )}
                   {hover === s.id && (
                     <span className="pointer-events-none absolute -top-1 z-10 -translate-y-full animate-reveal rounded-item bg-fg px-2 py-1 text-caption whitespace-nowrap text-surface shadow-raised" style={{ left: `min(${(s.start / total) * 100}%, calc(100% - 8rem))` }}>
@@ -404,7 +413,7 @@ export function SpanWaterfall({ spans, now, slowMs, className }: SpanWaterfallPr
                       </span>
                     ))}
                     {kids ? (
-                      <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={(e) => { e.stopPropagation(); toggle(s.id); }} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !closed.has(s.id) && "[&>svg]:rotate-90")} />
+                      <IconButton variant="ghost" size="sm" icon={ChevronRightIcon} aria-expanded={!closed.has(s.id)} aria-label={`${closed.has(s.id) ? "Expand" : "Collapse"} ${s.name}`} onClick={(e) => { e.stopPropagation(); toggle(s.id); }} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !closed.has(s.id) && "[&>svg]:rotate-90")} />
                     ) : <span className="size-2 shrink-0" />}
                     <span className={cx("truncate font-mono text-caption", s.error ? "text-status-danger-fg" : running ? "text-shimmer" : "text-fg")} title={s.name}>{s.name}</span>
                     {s.id === slowest && <Chip variant="compact" color={TONE_CHIP.warning} className="ms-1 text-micro-emphasis">slowest</Chip>}
@@ -465,9 +474,9 @@ function AgentRow({ node, depth, open, onToggle, active, grand, showCost }: { no
     <li className="min-w-0 animate-reveal">
       <div data-active={active === node.id || undefined} className={cx("relative flex min-w-0 items-center gap-2 rounded-item py-1.5 pe-2", EASE_COLOR, WASH)} style={{ paddingInlineStart: `calc(0.5rem + ${depth} * var(--tree-indent))` }}>
         {kids.length ? (
-          <IconButton variant="ghost" size="sm" icon={RiArrowRightSLine} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", isOpen && "[&>svg]:rotate-90")} />
+          <IconButton variant="ghost" size="sm" icon={ChevronRightIcon} aria-expanded={isOpen} aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.name}`} onClick={() => onToggle(node.id)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", isOpen && "[&>svg]:rotate-90")} />
         ) : <span className="size-control-sm shrink-0" />}
-        <span className={cx("grid size-7 shrink-0 place-items-center rounded-item max-sm:hidden", depth === 0 ? "bg-accent-600 text-on-action" : "bg-accent-600/12 text-action-tertiary-fg")}><RiRobot2Line className="size-4" aria-hidden /></span>
+        <span className={cx("grid size-7 shrink-0 place-items-center rounded-item max-sm:hidden", depth === 0 ? "bg-accent-600 text-on-action" : "bg-accent-600/12 text-action-tertiary-fg")}><BotIcon className="size-4" aria-hidden /></span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-body-sm-strong text-fg" title={node.name}>{node.name}</span>
           {node.role && <span className="truncate text-caption text-fg-tertiary">{node.role}</span>}
@@ -617,7 +626,7 @@ export function AgentSwimlanes({ lanes, className }: AgentSwimlanesProps) {
         {lanes.map((l, i) => (
           <div key={l.id} className="grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-3" style={{ height: ROW }}>
             <span className="flex min-w-0 items-center gap-2">
-              <span className="grid size-6 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><RiRobot2Line className="size-3.5" aria-hidden /></span>
+              <span className="grid size-6 shrink-0 place-items-center rounded-item bg-accent-600/12 text-action-tertiary-fg"><BotIcon className="size-3.5" aria-hidden /></span>
               <span className="truncate text-caption-strong text-fg" title={l.agent}>{l.agent}</span>
             </span>
             <span className={cx("relative h-full", i < lanes.length - 1 && "border-b border-dashed border-line")}>
@@ -706,7 +715,7 @@ export function RunConsole({ steps, log, data = [], defaultTab = "steps", classN
               <li key={s.id} className={cx("flex min-w-0 items-center gap-3 rounded-item px-2 py-2", EASE_COLOR, WASH)}>
                 <span className="w-5 shrink-0 text-end text-caption tabular-nums text-fg-tertiary">{i + 1}</span>
                 <span className="grid size-5 shrink-0 place-items-center">
-                  {s.status === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" /> : s.status === "ok" ? <RiCheckLine className="size-4 text-status-success-fg" aria-hidden /> : s.status === "error" ? <RiErrorWarningFill className="size-4 text-status-danger-fg" aria-hidden /> : <StatusDot color="gray" />}
+                  {s.status === "running" ? <Spinner size="sm" aria-hidden className="size-3.5" /> : s.status === "ok" ? <CheckIcon className="size-4 text-status-success-fg" aria-hidden /> : s.status === "error" ? <AlertCircleSolidIcon className="size-4 text-status-danger-fg" aria-hidden /> : <StatusDot color="gray" />}
                 </span>
                 <span className={cx("min-w-0 flex-1 truncate text-body-sm", s.status === "queued" ? "text-fg-tertiary" : "text-fg")} title={s.label}>{s.label}</span>
                 <span className="shrink-0 text-caption tabular-nums text-fg-tertiary">{s.duration != null ? fmtMs(s.duration) : ""}</span>
@@ -792,7 +801,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
   };
   return (
     <Frame
-      title={<span className="flex items-center gap-2"><RiTerminalBoxLine className="size-4 text-icon-tertiary" aria-hidden />Terminal</span>}
+      title={<span className="flex items-center gap-2"><TerminalIcon className="size-4 text-icon-tertiary" aria-hidden />Terminal</span>}
       meta={
         <span className="flex min-w-0 items-center gap-1.5">
           {cwd && <span className="min-w-0 truncate font-mono" title={cwd}>{cwd}</span>}
@@ -805,8 +814,8 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
       }
       action={
         <span className="flex items-center gap-1">
-          {onStop && !lastDone && <Button size="xs" variant="secondary" leadingIcon={RiStopFill} onPress={onStop}>Stop</Button>}
-          <IconButton variant="ghost" size="sm" icon={copied ? RiCheckLine : RiFileCopyLine} aria-label={copied ? "Copied" : "Copy output"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
+          {onStop && !lastDone && <Button size="xs" variant="secondary" leadingIcon={StopSolidIcon} onPress={onStop}>Stop</Button>}
+          <IconButton variant="ghost" size="sm" icon={copied ? CheckIcon : CopyIcon} aria-label={copied ? "Copied" : "Copy output"} onClick={copy} className={copied ? "text-status-success-fg" : undefined} />
         </span>
       }
       className={className}
@@ -820,12 +829,12 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
           return (
             <div key={i} className="min-w-0">
               <div className="flex w-full min-w-0 items-center gap-2 px-1 py-0.5">
-                <IconButton variant="ghost" size="sm" icon={RiArrowDownSLine} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} output of ${c.command}`} onClick={() => toggle(i)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !open && "[&>svg]:-rotate-90")} />
+                <IconButton variant="ghost" size="sm" icon={ChevronDownIcon} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} output of ${c.command}`} onClick={() => toggle(i)} className={cx("[&>svg]:transition-transform [&>svg]:duration-(--ds-motion-duration-move)", !open && "[&>svg]:-rotate-90")} />
                 <span className="shrink-0 text-action-tertiary-fg">$</span>
                 <span className="min-w-0 flex-1 truncate text-fg" title={c.command}>{c.command}</span>
                 {finished && c.exitCode != null ? (
                   c.exitCode === 0
-                    ? <RiCheckLine className="size-4 shrink-0 animate-reveal text-status-success-fg" aria-label="Exit 0" />
+                    ? <CheckIcon className="size-4 shrink-0 animate-reveal text-status-success-fg" aria-label="Exit 0" />
                     : <Chip variant="compact" color="rose" className="animate-reveal font-mono">exit {c.exitCode}</Chip>
                 ) : !finished || c.exitCode == null ? <Spinner size="sm" aria-label="Running" className="size-3.5 shrink-0" /> : null}
                 {finished && c.duration != null && <span className="shrink-0 text-fg-tertiary">{fmtMs(c.duration)}</span>}

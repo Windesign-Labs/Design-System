@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { RiCodeSSlashLine, RiShareLine } from "@remixicon/react";
+import { CodeIcon } from "../icons/generated/code";
+import { ShareIcon } from "../icons/generated/share";
 import { Button } from "../components/button/button";
 import { CodePanel } from "../blocks/code-panel/code-panel";
 import type { CodeFile } from "../blocks/code-panel/code-panel";
@@ -62,11 +63,11 @@ export function AiChat({ respond, className }: AiChatProps) {
           </div>
           <div className="flex items-center gap-2">
             {!panelOpen && files.length > 0 && (
-              <Button size="sm" variant="secondary" leadingIcon={RiCodeSSlashLine} onPress={() => setPanelOpen(true)}>
+              <Button size="sm" variant="secondary" leadingIcon={CodeIcon} onPress={() => setPanelOpen(true)}>
                 Code
               </Button>
             )}
-            <Button size="sm" variant="tertiary" leadingIcon={RiShareLine}>
+            <Button size="sm" variant="tertiary" leadingIcon={ShareIcon}>
               Share
             </Button>
           </div>

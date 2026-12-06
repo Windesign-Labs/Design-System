@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RiPauseLine, RiPlayLine } from "@remixicon/react";
+import { PauseIcon } from "../../icons/generated/pause";
+import { PlayIcon } from "../../icons/generated/play";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { IconButton } from "../../components/buttons/icon-button";
 import { StatusDot } from "../../components/status-dot/status-dot";
@@ -73,7 +74,7 @@ export function LiveChartCard({ title = "Requests per second", unit = "req/s", w
       value={`${last} ${unit}`}
       valueKey={points[points.length - 1]?.t}
       caption={`Average ${avg} over the last ${Math.round((size * interval) / 1000)}s`}
-      actions={<IconButton icon={running ? RiPauseLine : RiPlayLine} aria-label={running ? "Pause stream" : "Resume stream"} variant="secondary" size="sm" onClick={() => setRunning(!running)} />}
+      actions={<IconButton icon={running ? PauseIcon : PlayIcon} aria-label={running ? "Pause stream" : "Resume stream"} variant="secondary" size="sm" onClick={() => setRunning(!running)} />}
       summary={`${title}, live, updated every ${interval / 1000}s. Latest ${last} ${unit}, average ${avg}.`}
       plotClassName="h-56"
       className={className}

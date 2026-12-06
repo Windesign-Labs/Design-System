@@ -19,7 +19,7 @@ import {
   useTheme,
   type SideNavSection,
 } from "@windesign-ds/react";
-import { RiArrowLeftLine, RiArrowRightLine, RiMoonLine, RiSunLine } from "@remixicon/react";
+import { ArrowLeftIcon, ArrowRightIcon, MoonIcon, SunIcon } from "@windesign-ds/react";
 import { CATALOG, GROUPS, type CatalogEntry, type Group } from "../showcase/catalog";
 
 /* The review page: every component, basic to advanced, with its live demo and a
@@ -155,7 +155,7 @@ function ThemeButton() {
   return (
     <IconButton
       variant="ghost"
-      icon={dark ? RiSunLine : RiMoonLine}
+      icon={dark ? SunIcon : MoonIcon}
       aria-label={dark ? "Switch to light" : "Switch to dark"}
       onClick={() => setTheme(dark ? "light" : "dark")}
     />
@@ -246,10 +246,10 @@ export function ReviewApp() {
               <p className="max-w-3xl text-body-md text-fg-secondary">{entry.summary}</p>
             </div>
             <div className="flex gap-2">
-              <Button variant="secondary" size="sm" leadingIcon={RiArrowLeftLine} isDisabled={!prev} onPress={() => prev && go(prev.slug)}>
+              <Button variant="secondary" size="sm" leadingIcon={ArrowLeftIcon} isDisabled={!prev} onPress={() => prev && go(prev.slug)}>
                 Previous
               </Button>
-              <Button variant="secondary" size="sm" trailingIcon={RiArrowRightLine} isDisabled={!next} onPress={() => next && go(next.slug)}>
+              <Button variant="secondary" size="sm" trailingIcon={ArrowRightIcon} isDisabled={!next} onPress={() => next && go(next.slug)}>
                 Next
               </Button>
             </div>

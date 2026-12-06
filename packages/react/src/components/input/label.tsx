@@ -2,7 +2,7 @@
 // Adapted from BoardUI (MIT) — components/base/input/label.tsx. See THIRD_PARTY_NOTICES.md.
 
 import type { ReactNode, Ref } from "react";
-import { RiInformationFill } from "@remixicon/react";
+import { InfoCircleSolidIcon } from "../../icons/generated/info-circle";
 import type { LabelProps as AriaLabelProps } from "react-aria-components";
 import { Label as AriaLabel } from "react-aria-components";
 import { cx } from "../../utils/cx";
@@ -58,7 +58,7 @@ export function Label({
         </span>
       )}
       {tooltip && (
-        <RiInformationFill
+        <InfoCircleSolidIcon
           className="size-4 shrink-0 text-icon-quaternary"
           aria-hidden
         />

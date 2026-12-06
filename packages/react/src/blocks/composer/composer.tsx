@@ -2,19 +2,17 @@
 
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import {
-  RiAddLine,
-  RiArrowUpLine,
-  RiAttachment2,
-  RiCloseLine,
-  RiCrosshair2Line,
-  RiArtboardLine,
-  RiFolder3Line,
-  RiGitBranchLine,
-  RiImageLine,
-  RiMicLine,
-  RiStopFill,
-} from "@remixicon/react";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { CloseIcon } from "../../icons/generated/close";
+import { FolderIcon } from "../../icons/generated/folder";
+import { FrameIcon } from "../../icons/generated/frame";
+import { GitBranchIcon } from "../../icons/generated/git-branch";
+import { ImageIcon } from "../../icons/generated/image";
+import { MicIcon } from "../../icons/generated/mic";
+import { PaperclipIcon } from "../../icons/generated/paperclip";
+import { PlusIcon } from "../../icons/generated/plus";
+import { StopSolidIcon } from "../../icons/generated/stop";
+import { TargetIcon } from "../../icons/generated/target";
 import { Button } from "../../components/button/button";
 import { Menu, MenuItem, MenuSection, MenuTrigger, SubmenuTrigger } from "../../components/menu/menu";
 import type { IconComponent } from "../../components/button/button";
@@ -164,7 +162,7 @@ export function Composer({
     <>
       <MenuTrigger>
         <AriaButton aria-label="Add" className={ICON_BUTTON}>
-          <RiAddLine aria-hidden className="size-5" />
+          <PlusIcon aria-hidden className="size-5" />
         </AriaButton>
         <Menu
           placement="top start"
@@ -172,23 +170,23 @@ export function Composer({
             if (key === "files" || key === "image") fileRef.current?.click();
           }}
         >
-          <MenuItem id="files" icon={RiAttachment2} description="PDF, code, text">
+          <MenuItem id="files" icon={PaperclipIcon} description="PDF, code, text">
             Upload files
           </MenuItem>
-          <MenuItem id="image" icon={RiImageLine}>
+          <MenuItem id="image" icon={ImageIcon}>
             Add an image
           </MenuItem>
-          <MenuItem id="project" icon={RiFolder3Line}>
+          <MenuItem id="project" icon={FolderIcon}>
             From this project
           </MenuItem>
           {frameOptions?.length ? (
             <SubmenuTrigger>
-              <MenuItem id="frames" icon={RiArtboardLine}>
+              <MenuItem id="frames" icon={FrameIcon}>
                 Add a frame
               </MenuItem>
               <Menu onAction={(key) => setFrames((list) => (list.includes(String(key)) ? list : [...list, String(key)]))}>
                 {frameOptions.map((f) => (
-                  <MenuItem key={f.id} id={f.id} icon={RiArtboardLine}>
+                  <MenuItem key={f.id} id={f.id} icon={FrameIcon}>
                     {f.label}
                   </MenuItem>
                 ))}
@@ -255,7 +253,7 @@ export function Composer({
       {onVoiceChange && (
         <ToggleButton
           aria-label={listening ? "Stop dictation" : "Dictate"}
-          icon={RiMicLine}
+          icon={MicIcon}
           isSelected={listening}
           onChange={(next) => {
             setListening(next);
@@ -268,14 +266,14 @@ export function Composer({
         <Button
           type="button"
           iconOnly
-          leadingIcon={RiStopFill}
+          leadingIcon={StopSolidIcon}
           aria-label="Stop"
           variant="secondary"
           onPress={onStop}
           className="size-9 rounded-control-sm p-0"
         />
       ) : (
-        <Button type="submit" iconOnly leadingIcon={RiArrowUpLine} aria-label="Send" isDisabled={!canSend} className="size-9 rounded-control-sm p-0" />
+        <Button type="submit" iconOnly leadingIcon={ArrowUpIcon} aria-label="Send" isDisabled={!canSend} className="size-9 rounded-control-sm p-0" />
       )}
     </>
   );
@@ -293,7 +291,7 @@ export function Composer({
                     key={`frame-${fid}`}
                     className="inline-flex h-7 max-w-56 animate-reveal items-center gap-1.5 rounded-chip border border-accent-600/30 bg-accent-600/8 ps-2 pe-0.5 text-caption-strong text-fg"
                   >
-                    <RiArtboardLine aria-hidden className="size-3.5 shrink-0 text-accent-600" />
+                    <FrameIcon aria-hidden className="size-3.5 shrink-0 text-accent-600" />
                     <span className="truncate" title={name}>
                       {name}
                     </span>
@@ -305,7 +303,7 @@ export function Composer({
                         focusRing,
                       )}
                     >
-                      <RiCloseLine aria-hidden className="size-3.5" />
+                      <CloseIcon aria-hidden className="size-3.5" />
                     </AriaButton>
                   </li>
                 );
@@ -315,7 +313,7 @@ export function Composer({
                   key={`${file.name}-${i}`}
                   className="inline-flex h-7 max-w-56 items-center gap-1.5 rounded-chip border border-line bg-sunken ps-2 pe-0.5 text-caption-strong text-fg"
                 >
-                  <RiAttachment2 aria-hidden className="size-3.5 shrink-0 text-icon-secondary" />
+                  <PaperclipIcon aria-hidden className="size-3.5 shrink-0 text-icon-secondary" />
                   <span className="truncate">{file.name}</span>
                   <AriaButton
                     aria-label={`Remove ${file.name}`}
@@ -325,7 +323,7 @@ export function Composer({
                       focusRing,
                     )}
                   >
-                    <RiCloseLine aria-hidden className="size-3.5" />
+                    <CloseIcon aria-hidden className="size-3.5" />
                   </AriaButton>
                 </li>
               ))}
@@ -349,7 +347,7 @@ export function Composer({
                         focusRing,
                       )}
                     >
-                      <RiCrosshair2Line aria-hidden className="size-4 shrink-0 text-icon-tertiary" />
+                      <TargetIcon aria-hidden className="size-4 shrink-0 text-icon-tertiary" />
                       <span key={target} className="max-w-36 animate-reveal truncate max-sm:hidden">
                         {targetItem?.label}
                       </span>
@@ -425,14 +423,14 @@ export function Composer({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 font-mono text-caption text-fg-secondary">
           {status.branch && (
             <span className="inline-flex items-center gap-1">
-              <RiGitBranchLine aria-hidden className="size-3.5" />
+              <GitBranchIcon aria-hidden className="size-3.5" />
               <span className="sr-only">Branch</span>
               {status.branch}
             </span>
           )}
           {status.project && (
             <span className="inline-flex items-center gap-1">
-              <RiFolder3Line aria-hidden className="size-3.5" />
+              <FolderIcon aria-hidden className="size-3.5" />
               <span className="sr-only">Project</span>
               {status.project}
             </span>
