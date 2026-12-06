@@ -25,6 +25,9 @@ COPY . .
 
 ARG VITE_GOOGLE_CLIENT_ID=""
 ENV VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID
+# Where the screenshot demo (#/convert) sends uploads: the convert-api app.
+ARG VITE_CONVERT_API_URL=""
+ENV VITE_CONVERT_API_URL=$VITE_CONVERT_API_URL
 RUN npm run build
 
 # ── Serve ────────────────────────────────────────────────────────────────────
