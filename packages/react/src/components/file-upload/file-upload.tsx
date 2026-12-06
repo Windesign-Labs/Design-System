@@ -11,6 +11,7 @@ import {
   RiFileTextLine,
   RiUploadCloud2Line,
 } from "@remixicon/react";
+import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
 
 /**
@@ -191,7 +192,7 @@ export function FileUpload({
         if (droppedFile && !busy) startUpload(droppedFile);
       }}
       className={cx(
-        "group relative h-41 w-full shrink-0 rounded-surface outline-none",
+        "bui-file-upload group relative h-41 w-full shrink-0 rounded-(--fu-r) outline-none",
         "transition-colors duration-(--ds-motion-duration-slow) ease-out",
         busy ? "bg-surface" : "cursor-pointer bg-sunken",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
@@ -212,33 +213,36 @@ export function FileUpload({
         }}
       />
 
-      <div
-        aria-hidden
-        className={cx(
-          "pointer-events-none absolute inset-0 rounded-surface border",
-          busy
-            ? "border-solid border-line"
-            : dragOver
-              ? "border-dashed border-focus"
-              : "border-dashed border-line-hover group-hover:border-accent-600",
-          "transition-[border-color] duration-(--ds-motion-duration-moderate) ease-out",
-        )}
-      />
-
-      {/* Progress: the system's pen rule, filling along the bottom edge. */}
-      <div
-        aria-hidden
-        className={cx(
-          "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden rounded-b-surface",
-          "transition-opacity duration-(--ds-motion-duration-moderate) ease-out",
-          busy ? "opacity-100" : "opacity-0",
-        )}
-      >
-        <div
-          className="h-full origin-left bg-accent-600 transition-[scale] duration-(--ds-motion-duration-moderate) ease-linear motion-reduce:transition-none rtl:origin-right"
-          style={{ scale: `${busy ? progress / 100 : 0} 1` }}
+      {/* The edge is drawn, not a CSS border: a dashed outline at rest, and
+          while a file uploads a solid accent stroke runs around it as the
+          progress, from the top-left corner clockwise. On success the stroke
+          turns green and a tick draws in under the file name. */}
+      <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+        <rect
+          className={cx(
+            "bui-file-upload-edge fill-none",
+            busy ? "text-line" : dragOver ? "text-focus" : "text-line-hover group-hover:text-accent-600",
+            "transition-[color] duration-(--ds-motion-duration-moderate) ease-out",
+          )}
+          stroke="currentColor"
+          strokeWidth={1}
+          strokeDasharray="6 5"
         />
-      </div>
+        <rect
+          className={cx(
+            "bui-file-upload-edge fill-none",
+            phase === "complete" ? "text-status-success-solid" : "text-accent-600",
+            "transition-[stroke-dashoffset,color,opacity] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+            busy ? "opacity-100" : "opacity-0",
+          )}
+          pathLength={100}
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeDasharray="100 100"
+          style={{ strokeDashoffset: busy ? 100 - progress : 100 }}
+        />
+      </svg>
 
       <div
         className={cx(
@@ -301,7 +305,10 @@ export function FileUpload({
               staggerLine(completeLine),
             )}
           >
-            Uploaded successfully!
+            <span className="inline-flex items-center gap-1.5">
+              {phase === "complete" && <AnimatedTick className="size-4 text-status-success-solid" delay={120} />}
+              Uploaded successfully!
+            </span>
           </p>
         </div>
       </div>

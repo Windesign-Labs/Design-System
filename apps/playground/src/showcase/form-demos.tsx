@@ -8,6 +8,9 @@ import {
   CheckboxGroup,
   ColorPicker,
   ColorWell,
+  FillPicker,
+  FillSwatch,
+  type FillValue,
   ColorSwatch,
   ComboBox,
   ComboBoxItem,
@@ -161,6 +164,9 @@ function ColorPickerDemo() {
         <ColorPicker label="Overlay" defaultValue="rgba(194, 65, 12, 0.6)" showAlpha />
       </div>
 
+      {/* Fill: solid, gradient or an uploaded image, for backgrounds. */}
+      <FillDemo />
+
       {/* Wells: just the swatch, for a tight row of labels. */}
       <ul className="flex flex-col gap-2">
         {LABEL_COLOURS.map((label) => (
@@ -170,6 +176,19 @@ function ColorPickerDemo() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function FillDemo() {
+  const [fill, setFill] = useState<FillValue>({ type: "gradient", kind: "linear", angle: 135, from: "#2745f5", to: "#7c3aed" });
+  return (
+    <div className="flex w-full max-w-xl flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center">
+      <FillPicker variant="inline" label="Card background" value={fill} onChange={setFill} />
+      <div className="flex flex-col items-center gap-2">
+        <FillSwatch fill={fill} className="h-36 w-56 rounded-surface" />
+        <FillPicker label="Background" value={fill} onChange={setFill} />
+      </div>
     </div>
   );
 }

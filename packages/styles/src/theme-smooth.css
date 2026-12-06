@@ -218,14 +218,57 @@
 .group[data-hovered] > .bui-switch-track:not([data-selected]) {
   background-color: var(--sw-off-hover);
 }
+/* The knob gives a little as it travels: it shrinks slightly mid-way and
+   settles back to full size at the far end. Two keyframe names, one per
+   direction, so every toggle restarts the squish. */
+.bui-switch-track[data-moved] .bui-switch-knob {
+  animation: bui-knob-squish-off var(--ds-motion-duration-moderate) var(--ds-motion-easing-standard);
+}
+.bui-switch-track[data-moved][data-selected] .bui-switch-knob {
+  animation-name: bui-knob-squish-on;
+}
+@keyframes bui-knob-squish-on { 45% { scale: 0.84; } }
+@keyframes bui-knob-squish-off { 45% { scale: 0.84; } }
+@media (prefers-reduced-motion: reduce) {
+  .bui-switch-knob { animation: none; }
+}
 
 /* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the
    field answers the pointer before it is clicked. Eases in and out. */
-:is([data-rac][class*="ring-line-field"][class*="rounded-control"]) {
+/* Every field state draws its edge as the same two-shadow list (the inset ring,
+   then the raised shadow), so moving between rest, hover, focus and invalid
+   interpolates instead of jumping. Tailwind's own ring list has five entries
+   and the hover rule below two, and lists that don't line up snap. */
+:is([class*="ring-inset"][class*="rounded-control"]) {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+/* Fields ease into focus: the edge thickens and turns the focus colour over
+   the moderate duration, quick but never sudden. */
+:is([class*="ring-inset"][class*="rounded-control"]):is(input, textarea, :has(input, textarea), [aria-haspopup="listbox"]) {
   transition:
-    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+    background-color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
+    box-shadow var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
+    color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
+    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+}
+/* A Select trigger answers the press: the face dips a hair and the chevron
+   nudges down, then both spring back on release. */
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] {
+  transform: scale(0.99);
+  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
+}
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child {
+  translate: 0 1.5px;
+}
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"] > svg:last-child {
+  transition: transform var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), translate var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([class*="ring-inset"][class*="rounded-control"]),
+  :is([class*="ring-inset"][class*="rounded-control"]) > svg {
+    transition-duration: 0s;
+  }
+  :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] { transform: none; }
 }
 :is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]) {
   background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));

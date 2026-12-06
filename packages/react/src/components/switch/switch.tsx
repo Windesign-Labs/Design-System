@@ -2,7 +2,7 @@
 // Sizes, shapes and the track/card split were first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
 // The look and motion are our own.
 
-import type { ReactNode, Ref } from "react";
+import { useRef, type ReactNode, type Ref } from "react";
 import { Switch as AriaSwitch } from "react-aria-components";
 import type { SwitchProps as AriaSwitchProps } from "react-aria-components";
 import { cx, sortCx } from "../../utils/cx";
@@ -86,12 +86,17 @@ export function SwitchTrack({
   const on = state.isSelected;
   const hover = state.isHovered && !state.isDisabled;
   const inkIn = useInkIn(on);
+  // The knob's squish plays only once the switch has actually moved, not on load.
+  const initial = useRef(on);
+  const moved = useRef(false);
+  if (on !== initial.current) moved.current = true;
   const motion = "duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none";
 
   return (
     <span
       aria-hidden
       data-selected={on || undefined}
+      data-moved={moved.current || undefined}
       data-size={size}
       data-shape={shape}
       className={cx(

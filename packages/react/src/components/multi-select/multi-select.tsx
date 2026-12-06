@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
@@ -84,15 +84,38 @@ export function MultiSelect<T extends MultiSelectOption>({
 }: MultiSelectProps<T>) {
   const [uncontrolled, setUncontrolled] = useState<Key[]>(defaultSelectedKeys);
   const selected = controlled ?? uncontrolled;
+  const latestSelected = useRef(selected);
+  latestSelected.current = selected;
   const [input, setInput] = useState("");
   const [showAll, setShowAll] = useState(false);
   const groupRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Tags ease in when added and shrink away before they're removed. Tags
+  // there from the start just appear.
+  const initialKeys = useRef(new Set<Key>(defaultSelectedKeys));
+  const [leaving, setLeaving] = useState<Set<Key>>(new Set());
+  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
   const { contains } = useFilter({ sensitivity: "base" });
 
   const setSelected = (next: Key[]) => {
     setUncontrolled(next);
     onSelectionChange?.(next);
+  };
+  const removeTags = (keys: Set<Key>) => {
+    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const all = new Set([...leaving, ...keys]);
+    if (reduce) {
+      setSelected(selected.filter((key) => !all.has(key)));
+      return;
+    }
+    setLeaving(all);
+    clearTimeout(leaveTimer.current);
+    leaveTimer.current = setTimeout(() => {
+      setSelected(latestSelected.current.filter((key) => !all.has(key)));
+      all.forEach((key) => initialKeys.current.delete(key));
+      setLeaving(new Set());
+    }, 150);
   };
 
   const byKey = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
@@ -125,7 +148,7 @@ export function MultiSelect<T extends MultiSelectOption>({
           {chosen.length > 0 && (
             <AriaTagGroup
               aria-labelledby={labelId}
-              onRemove={(keys) => setSelected(selected.filter((key) => !keys.has(key)))}
+              onRemove={(keys) => removeTags(keys)}
               className="contents"
             >
               <TagList items={visible} className="contents">
@@ -135,11 +158,12 @@ export function MultiSelect<T extends MultiSelectOption>({
                     textValue={item.label}
                     className={cx(
                       "inline-flex h-control-xs max-w-full items-center gap-0.5 rounded-chip border border-line-field bg-sunken ps-1.5 pe-0.5 text-caption-strong text-fg",
+                      leaving.has(item.id) ? "animate-tag-out" : !initialKeys.current.has(item.id) && "animate-tag-in",
                       focusRing,
                     )}
                   >
                     <span className="truncate">{item.label}</span>
-                    <AriaButton slot="remove" isDisabled={isDisabled} className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2 transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-muted data-[hovered]:text-fg">
+                    <AriaButton slot="remove" isDisabled={isDisabled} className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2 press-icon data-[hovered]:bg-muted data-[hovered]:text-fg">
                       <RiCloseLine aria-hidden className="size-3.5" />
                     </AriaButton>
                   </AriaTag>
@@ -175,7 +199,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                 ref={inputRef}
                 placeholder={chosen.length ? "" : placeholder}
                 onKeyDown={(event) => {
-                  if (event.key === "Backspace" && input === "" && selected.length > 0) setSelected(selected.slice(0, -1));
+                  if (event.key === "Backspace" && input === "" && selected.length > 0) removeTags(new Set<Key>([selected[selected.length - 1]!]));
                 }}
                 className={cx(FIELD_INPUT, "h-6 ps-0.5")}
               />

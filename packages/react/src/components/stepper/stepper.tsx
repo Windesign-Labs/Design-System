@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { RiCheckLine } from "@remixicon/react";
+import { useRef, type ReactNode } from "react";
 import { focusRingNative } from "../../recipes/focus-ring";
+import { AnimatedTick } from "../../icons/animated-tick";
 import { cx } from "../../utils/cx";
 
 /**
@@ -36,6 +36,9 @@ export interface StepperProps {
 export function Stepper({ steps, currentStep, onStepChange, orientation = "horizontal", "aria-label": ariaLabel = "Progress", className }: StepperProps) {
   const currentIndex = Math.max(0, steps.findIndex((step) => step.id === currentStep));
   const vertical = orientation === "vertical";
+  // Steps done when the stepper first showed get a still tick; a step
+  // completed afterwards draws its tick in.
+  const firstIndex = useRef(currentIndex);
 
   return (
     <nav aria-label={ariaLabel} className={className}>
@@ -49,13 +52,18 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                 aria-hidden
                 className={cx(
                   "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-caption-strong tabular-nums",
-                  "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate)",
+                  "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate) motion-reduce:transition-none",
                   state === "done" && "bg-accent-600 text-on-action",
-                  state === "current" && "bg-surface text-accent-600 ring-emphasis ring-accent-600",
+                  // The next step lights up as the rule reaches it.
+                  state === "current" && "bg-surface text-accent-600 ring-emphasis ring-accent-600 delay-250",
                   state === "upcoming" && "bg-surface text-fg-secondary ring ring-line-control",
                 )}
               >
-                {state === "done" ? <RiCheckLine className="size-4" /> : String(index + 1).padStart(2, "0")}
+                {state === "done" ? (
+                  <AnimatedTick className={cx("size-4", index < firstIndex.current && "[&_path]:animate-none [&_path]:[stroke-dashoffset:0]")} delay={80} strokeWidth={2.5} />
+                ) : (
+                  String(index + 1).padStart(2, "0")
+                )}
               </span>
               <span className={cx("flex min-w-0 flex-col gap-0.5", vertical ? "pt-1.5" : "pt-1.5 sm:pt-0")}>
                 <span className={cx("text-body-md-strong", state === "upcoming" ? "text-fg-secondary" : "text-fg")}>
@@ -75,15 +83,27 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
               className={cx("relative flex-1", vertical ? (last ? "" : "pb-6") : "sm:pe-4")}
             >
               {!last && (
-                // The rule to the next step: accent once this step is done.
+                // The rule to the next step: once this step is done, the accent
+                // draws along it toward the next step (down when stacked).
                 <span
                   aria-hidden
                   className={cx(
-                    "absolute",
+                    "absolute overflow-hidden bg-line-control",
                     vertical ? "start-4 top-8 bottom-0 w-px" : "start-4 top-8 bottom-0 w-px sm:start-8 sm:end-0 sm:top-4 sm:bottom-auto sm:h-px sm:w-auto",
-                    state === "done" ? "bg-accent-600" : "bg-line-control",
                   )}
-                />
+                >
+                  <span
+                    className={cx(
+                      "absolute inset-0 bg-accent-600 transition-[scale] duration-(--ds-motion-duration-move) ease-out motion-reduce:transition-none",
+                      vertical ? "origin-top" : "origin-top sm:origin-left sm:rtl:origin-right",
+                      state === "done"
+                        ? "scale-100"
+                        : vertical
+                          ? "scale-x-100 scale-y-0"
+                          : "scale-x-100 scale-y-0 sm:scale-x-0 sm:scale-y-100",
+                    )}
+                  />
+                </span>
               )}
               {state === "done" && onStepChange ? (
                 <button type="button" onClick={() => onStepChange(step.id)} className={cx(layout, "cursor-pointer rounded-control-md", focusRingNative)}>

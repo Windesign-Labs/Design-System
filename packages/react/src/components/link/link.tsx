@@ -24,8 +24,10 @@ export type LinkVariant = "inline" | "standalone" | "quiet";
 
 const VARIANT: Record<LinkVariant, string> = {
   inline: "text-fg underline decoration-accent-600 decoration-1 underline-offset-4 data-[hovered]:decoration-2",
-  standalone: "text-body-md-strong text-fg decoration-accent-600 underline-offset-4 data-[hovered]:underline",
-  quiet: "text-fg-secondary decoration-line-control underline-offset-4 data-[hovered]:text-fg data-[hovered]:underline",
+  // The underline is always there but transparent at rest, so hover eases it in
+  // instead of switching it on.
+  standalone: "text-body-md-strong text-fg underline decoration-transparent underline-offset-4 data-[hovered]:decoration-accent-600",
+  quiet: "text-fg-secondary underline decoration-transparent underline-offset-4 data-[hovered]:text-fg data-[hovered]:decoration-line-control",
 };
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {

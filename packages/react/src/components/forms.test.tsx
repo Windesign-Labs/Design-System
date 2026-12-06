@@ -194,7 +194,8 @@ describe("MultiSelect", () => {
 
     await user.click(input);
     await user.keyboard("{Backspace}");
-    expect(onSelectionChange).toHaveBeenLastCalledWith(["ada"]);
+    // The tag shrinks away first (about 150ms), then leaves the selection.
+    await waitFor(() => expect(onSelectionChange).toHaveBeenLastCalledWith(["ada"]));
   });
 });
 

@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { RiCheckLine, RiFileCopyLine } from "@remixicon/react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { RiFileCopyLine } from "@remixicon/react";
 import { Button, type ButtonSize, type ButtonVariant } from "../button/button";
+import { AnimatedTick } from "../../icons/animated-tick";
+import { cx } from "../../utils/cx";
 
 /**
  * CopyButton: copies a value to the clipboard and confirms with a tick for
- * two seconds. The outcome ("Copied to clipboard", or the failure) is
+ * two seconds. The press shrinks the button, the copy icon gives way to a
+ * tick that draws itself in, and with a label the button eases to the width
+ * of "Copied" as the new word fades in just after the tick. The outcome ("Copied to clipboard", or the failure) is
  * announced through a polite live region, so it isn't only visual.
  *
  * `value` can be a function, for text that is only known at the moment of
@@ -63,19 +67,59 @@ export function CopyButton({ value, label = "Copy", copiedLabel = "Copied", icon
 
   const copied = status === "copied";
   const name = copied ? copiedLabel : label;
+  // The copy icon fades back in only on its return, not on first render.
+  const returned = useRef(false);
+  if (copied) returned.current = true;
+  const Glyph = copied ? TickGlyph : returned.current ? CopyGlyphReturn : RiFileCopyLine;
 
   return (
     <>
       {iconOnly ? (
-        <Button variant={variant} size={size} iconOnly leadingIcon={copied ? RiCheckLine : RiFileCopyLine} aria-label={name} onPress={copy} className={className} />
+        <Button variant={variant} size={size} iconOnly leadingIcon={Glyph} aria-label={name} onPress={copy} className={className} />
       ) : (
-        <Button variant={variant} size={size} leadingIcon={copied ? RiCheckLine : RiFileCopyLine} onPress={copy} className={className}>
-          {name}
+        <Button variant={variant} size={size} leadingIcon={Glyph} onPress={copy} className={className}>
+          <MorphLabel text={name} />
         </Button>
       )}
       <span role="status" className="sr-only">
         {copied ? "Copied to clipboard" : status === "failed" ? "Couldn't copy. Select the text and copy it instead." : ""}
       </span>
     </>
+  );
+}
+
+/* The two glyphs are stable components, so swapping them remounts the icon
+   and replays its entrance: the copy icon pops back in, the tick draws. */
+function CopyGlyphReturn({ className }: { className?: string }) {
+  return <RiFileCopyLine aria-hidden className={cx("animate-label-in", className)} />;
+}
+
+function TickGlyph({ className }: { className?: string }) {
+  return <AnimatedTick className={className} delay={60} />;
+}
+
+/** The label eases to the width of the new word, which fades in after the tick. */
+function MorphLabel({ text }: { text: string }) {
+  const sizer = useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = useState<number>();
+  const initial = useRef(text);
+  const changed = useRef(false);
+  if (text !== initial.current) changed.current = true;
+  useLayoutEffect(() => {
+    setWidth(sizer.current?.offsetWidth);
+  }, [text]);
+  const animate = changed.current;
+  return (
+    <span
+      className="relative inline-flex justify-start overflow-hidden transition-[width] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none"
+      style={{ width }}
+    >
+      <span ref={sizer} aria-hidden className="invisible absolute whitespace-nowrap">
+        {text}
+      </span>
+      <span key={text} className={cx("whitespace-nowrap", animate && "animate-label-in")} style={{ "--ds-label-delay": "140ms" } as CSSProperties}>
+        {text}
+      </span>
+    </span>
   );
 }

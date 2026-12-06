@@ -23,6 +23,7 @@ import {
   RiZoomOutLine,
 } from "@remixicon/react";
 import {
+  Link,
   AlertDialog,
   Avatar,
   Button,
@@ -495,7 +496,7 @@ function NavigationMenuDemo() {
         <NavigationMenuLink href="#/components/navigation-menu" isCurrent>
           Overview
         </NavigationMenuLink>
-        <NavigationMenuItem label="Products" footer={<a href="#/components/navigation-menu" className="text-fg underline underline-offset-4">See every product →</a>}>
+        <NavigationMenuItem label="Products" footer={<Link href="#/components/navigation-menu" variant="standalone">See every product →</Link>}>
           <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiBarChartBoxLine} title="Analytics" description="Dashboards that read like a broadsheet." />
           <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiWallet3Line} title="Billing" description="Invoices, plans and receipts." />
           <NavigationMenuPanelLink href="#/components/navigation-menu" icon={RiTeamLine} title="Teams" description="Seats, roles and reviews." />

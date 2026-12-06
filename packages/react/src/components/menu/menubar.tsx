@@ -5,6 +5,7 @@ import { MenuTrigger } from "react-aria-components";
 import { mergeProps, usePress } from "react-aria";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
+import { HoverHighlight } from "../../motion/hover-highlight";
 import { MenubarMenuContext } from "./menu";
 
 /**
@@ -88,7 +89,8 @@ export function Menubar({ children, className, "aria-label": ariaLabel }: Menuba
 
   return (
     <MenubarContext.Provider value={value}>
-      <div ref={ref} role="menubar" aria-label={ariaLabel} className={cx("flex items-center gap-0.5 rounded-surface border border-line bg-surface p-1", className)}>
+      <div ref={ref} role="menubar" aria-label={ariaLabel} className={cx("relative flex items-center gap-0.5 rounded-surface border border-line bg-surface p-1", className)}>
+        <HoverHighlight entry='[role="menuitem"]' rest="[data-open]" restKey={openIndex} className="rounded-control-sm" />
         {items.map((child, index) => (
           <MenubarIndexContext.Provider key={child.key ?? index} value={index}>
             {child}
@@ -163,9 +165,11 @@ function MenubarTrigger({ index, isDisabled, children }: { index: number; isDisa
       })}
       data-open={isOpen || undefined}
       className={cx(
-        "flex h-control-sm cursor-pointer items-center rounded-control-sm px-2.5 text-body-md-strong text-fg",
-        "transition-colors duration-(--ds-motion-duration-fast) hover:bg-surface-hover",
-        (isOpen || isPressed) && "bg-surface-pressed",
+        "relative flex h-control-sm cursor-pointer items-center rounded-control-sm px-2.5 text-body-md-strong text-fg",
+        // The hover tile slides behind the titles (HoverHighlight); a press or
+        // an open menu deepens it with a quick ease-out.
+        "transition-[background-color,scale] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
+        (isOpen || isPressed) && "bg-surface-hover",
         "disabled:cursor-not-allowed disabled:text-fg-disabled",
         focusRingNative,
       )}

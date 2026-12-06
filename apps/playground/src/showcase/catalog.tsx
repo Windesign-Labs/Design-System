@@ -232,10 +232,10 @@ export interface CatalogEntry {
 
 // ─── Stateful demos ────────────────────────────────────────────────────────
 
-function RangeGroup() {
+function RangeGroup({ variant = "default" }: { variant?: "default" | "accent" | "solid" | "underline" }) {
   const [range, setRange] = useState("week");
   return (
-    <ButtonGroup aria-label="Range">
+    <ButtonGroup aria-label="Range" variant={variant}>
       {["day", "week", "month"].map((id) => (
         <ButtonGroupItem key={id} selected={range === id} onClick={() => setRange(id)}>
           {id[0]!.toUpperCase() + id.slice(1)}
@@ -582,6 +582,16 @@ const BASE_CATALOG: CatalogEntry[] = [
     summary: "A fused row of buttons for switching between related views.",
     imports: ["ButtonGroup", "ButtonGroupItem"],
     preview: () => <RangeGroup />,
+    demo: () => (
+      <div className="grid gap-5">
+        {(["default", "accent", "solid", "underline"] as const).map((variant) => (
+          <div key={variant} className="flex flex-wrap items-center gap-4">
+            <span className="w-20 font-mono text-caption text-fg-secondary">{variant}</span>
+            <RangeGroup variant={variant} />
+          </div>
+        ))}
+      </div>
+    ),
   },
   {
     slug: "social-button",
@@ -754,6 +764,20 @@ const BASE_CATALOG: CatalogEntry[] = [
       <div className="flex w-64 flex-col gap-6">
         <Slider label="Volume" defaultValue={62} />
         <RangeSlider label="Price" defaultValue={[20, 80]} />
+      </div>
+    ),
+    demo: () => (
+      <div className="grid w-full max-w-2xl gap-10 sm:grid-cols-2">
+        <div className="flex flex-col gap-8">
+          <span className="font-mono text-caption text-fg-secondary">thumb="round"</span>
+          <Slider label="Volume" defaultValue={62} />
+          <RangeSlider label="Price" defaultValue={[20, 80]} />
+        </div>
+        <div className="flex flex-col gap-8">
+          <span className="font-mono text-caption text-fg-secondary">thumb="bar"</span>
+          <Slider label="Volume" defaultValue={62} thumb="bar" />
+          <RangeSlider label="Price" defaultValue={[20, 80]} thumb="bar" />
+        </div>
       </div>
     ),
   },

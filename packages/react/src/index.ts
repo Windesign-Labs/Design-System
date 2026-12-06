@@ -211,6 +211,7 @@ export * from "./components/multi-select/multi-select";
 export * from "./components/date-field/date-field";
 export * from "./components/date-field/date-picker-field";
 export * from "./components/color-picker/color-picker";
+export * from "./components/color-picker/fill-picker";
 export * from "./components/rating/rating";
 export * from "./components/progress-bar/progress-bar";
 export * from "./components/meter/meter";

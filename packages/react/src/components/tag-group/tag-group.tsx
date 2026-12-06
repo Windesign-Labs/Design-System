@@ -87,7 +87,7 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
               className={cx(
                 // Remove: 20px visible, 24px hit area; same as MultiSelect's.
                 "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
-                "transition-colors duration-(--ds-motion-duration-fast) data-[hovered]:bg-muted data-[hovered]:text-fg",
+                "press-icon data-[hovered]:bg-muted data-[hovered]:text-fg",
                 "group-data-[selected]:text-on-action",
               )}
             >

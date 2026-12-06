@@ -6,6 +6,7 @@ import type { ToggleButtonGroupProps as AriaToggleButtonGroupProps, ToggleButton
 import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
+import { SelectionHighlight } from "../../motion/hover-highlight";
 
 /**
  * ToggleButton: a button that stays pressed (bold, italic, "pin", "mute").
@@ -39,7 +40,7 @@ export function ToggleButton({ icon: Icon, children, size = "md", className, ...
       {...props}
       className={composeRenderProps(className, (className) =>
         cx(
-          "bui-toggle inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none press-motion",
+          "bui-toggle relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control-md text-fg-secondary select-none press-motion",
           "data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
           "data-[selected]:bg-muted data-[selected]:text-fg data-[selected]:ring data-[selected]:ring-line-control data-[selected]:ring-inset",
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:data-[selected]:bg-surface-disabled",
@@ -60,16 +61,28 @@ export interface ToggleButtonGroupProps extends Omit<AriaToggleButtonGroupProps,
   className?: string;
 }
 
-export function ToggleButtonGroup({ className, ...props }: ToggleButtonGroupProps) {
+export function ToggleButtonGroup({ className, children, ...props }: ToggleButtonGroupProps) {
+  // A single choice slides one selected tile between the buttons; with
+  // multiple selection each button keeps its own (easing) fill.
+  const slides = props.selectionMode === "single";
   return (
     <AriaToggleButtonGroup
       {...props}
+      data-slide={slides || undefined}
       className={cx(
-        "bui-toggle-group inline-flex gap-0.5 rounded-control-md border border-line-field bg-surface p-0.5",
+        "bui-toggle-group relative inline-flex gap-0.5 rounded-control-md border border-line-field bg-surface p-0.5",
         "data-[orientation=vertical]:flex-col",
         "[&>*]:rounded-control-sm",
+        slides && "[&>[data-selected]]:bg-transparent [&>[data-selected]]:ring-0",
         className,
       )}
-    />
+    >
+      {(renderProps) => (
+        <>
+          {slides && <SelectionHighlight className="rounded-control-sm bg-muted ring ring-line-control ring-inset" />}
+          {typeof children === "function" ? children(renderProps) : children}
+        </>
+      )}
+    </AriaToggleButtonGroup>
   );
 }

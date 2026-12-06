@@ -111,7 +111,7 @@ export function EditableText({
         <Input
           onFocus={(event) => event.currentTarget.select()}
           className={cx(
-            "-mx-1.5 -my-0.5 min-w-40 rounded-control-sm bg-surface px-1.5 py-0.5 text-fg ring-emphasis ring-focus outline-none",
+            "bui-field-wake -mx-1.5 -my-0.5 min-w-40 rounded-control-sm bg-surface px-1.5 py-0.5 text-fg ring-emphasis ring-inset ring-focus outline-none",
             error && "bg-danger-subtle ring-line-danger",
             textClassName,
           )}
