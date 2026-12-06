@@ -34,6 +34,14 @@ interface Feedback {
   updatedAt?: string;
   reply?: string;
   replyAt?: string;
+  /** Earlier rounds: your note and Claude's fix, oldest first. */
+  history?: Round[];
+}
+interface Round {
+  note?: string;
+  noteAt?: string;
+  reply?: string;
+  replyAt?: string;
 }
 
 // Basic to advanced: base components first, then the bigger pieces, foundations last.
@@ -154,7 +162,7 @@ function ThemeButton() {
   );
 }
 
-type Filter = "all" | "todo" | "issue";
+type Filter = "all" | "todo" | "fixed" | "issue";
 
 export function ReviewApp() {
   const slug = useSlug();
@@ -165,6 +173,7 @@ export function ReviewApp() {
 
   const reviewed = ENTRIES.filter((e) => map[e.slug]?.status === "ok" || map[e.slug]?.status === "issue").length;
   const open = ENTRIES.filter((e) => map[e.slug]?.status === "issue" && !map[e.slug]?.reply).length;
+  const toCheck = ENTRIES.filter((e) => map[e.slug]?.status === "issue" && !!map[e.slug]?.reply).length;
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -172,7 +181,8 @@ export function ReviewApp() {
       if (q && !`${e.name} ${e.aliases?.join(" ") ?? ""}`.toLowerCase().includes(q)) return false;
       const s = map[e.slug]?.status;
       if (filter === "todo") return s !== "ok" && s !== "issue";
-      if (filter === "issue") return s === "issue";
+      if (filter === "fixed") return s === "issue" && !!map[e.slug]?.reply;
+      if (filter === "issue") return s === "issue" && !map[e.slug]?.reply;
       return true;
     });
   }, [query, filter, map]);
@@ -193,7 +203,7 @@ export function ReviewApp() {
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-body-md-strong">Component review</span>
           <span className="truncate text-caption text-fg-secondary">
-            {ENTRIES.length} components, basic to advanced · {reviewed} reviewed · {open} need work
+            {ENTRIES.length} components, basic to advanced · {reviewed} reviewed · {toCheck} fixed, waiting for your check · {open} need work
           </span>
         </div>
         <ProgressBar aria-label="Reviewed" value={reviewed} maxValue={ENTRIES.length} size="sm" className="ms-auto hidden w-40 sm:flex" />
@@ -203,10 +213,11 @@ export function ReviewApp() {
       <div className="flex min-h-0 flex-1">
         <aside className="sticky top-[57px] hidden h-[calc(100dvh-57px)] w-72 shrink-0 flex-col gap-3 overflow-y-auto border-e border-line bg-surface p-3 lg:flex">
           <SearchField aria-label="Find a component" placeholder="Find a component" value={query} onChange={setQuery} />
-          <SegmentedControl aria-label="Show" selectedKeys={[filter]} onSelectionChange={(k) => setFilter(([...k][0] as Filter) ?? "all")} className="grid w-full grid-cols-3">
-            <SegmentedControlItem id="all">All</SegmentedControlItem>
-            <SegmentedControlItem id="todo">To review</SegmentedControlItem>
-            <SegmentedControlItem id="issue">Issues</SegmentedControlItem>
+          <SegmentedControl aria-label="Show" selectedKeys={[filter]} onSelectionChange={(k) => setFilter(([...k][0] as Filter) ?? "all")} className="grid w-full grid-cols-4">
+            <SegmentedControlItem id="all" className="px-1">All</SegmentedControlItem>
+            <SegmentedControlItem id="todo" className="px-1">To review</SegmentedControlItem>
+            <SegmentedControlItem id="fixed" className="px-1">Fixed</SegmentedControlItem>
+            <SegmentedControlItem id="issue" className="px-1">Issues</SegmentedControlItem>
           </SegmentedControl>
           {sections.length ? (
             <SideNavigation aria-label="Components" sections={sections} currentId={slug} />
@@ -253,7 +264,7 @@ export function ReviewApp() {
             </div>
           </div>
 
-          <FeedbackBox key={slug} entry={entry} fb={map[slug]} state={state} onDone={() => next && go(next.slug)} />
+          <FeedbackBox key={`${slug}-${map[slug]?.reply ? "fixed" : "open"}`} entry={entry} fb={map[slug]} state={state} onDone={() => next && go(next.slug)} />
         </main>
       </div>
     </div>
@@ -266,19 +277,22 @@ function Demo({ entry }: { entry: CatalogEntry }) {
 }
 
 function FeedbackBox({ entry, fb, state, onDone }: { entry: CatalogEntry; fb?: Feedback; state: DbState; onDone: () => void }) {
+  const fixed = fb?.status === "issue" && !!fb.reply;
   const [status, setStatus] = useState<Status>(fb?.status ?? "todo");
-  const [note, setNote] = useState(fb?.note ?? "");
+  const [note, setNote] = useState(fixed ? "" : (fb?.note ?? ""));
+  const [followUp, setFollowUp] = useState(false);
   const [saving, setSaving] = useState(false);
   const changed = status !== (fb?.status ?? "todo") || note !== (fb?.note ?? "");
+  const ready = state.status === "ready";
 
-  const save = async (andNext: boolean) => {
+  const write = async (build: (current: Record<string, unknown>) => Record<string, unknown>, message: string, andNext: boolean) => {
     if (state.status !== "ready") return;
     setSaving(true);
     try {
       const ref = state.db.collection("feedback").doc(entry.slug);
       const current = ((await ref.get()).data() ?? {}) as Record<string, unknown>;
-      await ref.set({ ...current, name: entry.name, group: entry.group, status, note: note.trim(), updatedAt: new Date().toISOString() });
-      toast.success(`Saved for ${entry.name}`);
+      await ref.set({ ...build(current), name: entry.name, group: entry.group, updatedAt: new Date().toISOString() });
+      toast.success(message);
       if (andNext) onDone();
     } catch (e) {
       toast.error(`Couldn't save: ${e instanceof Error ? e.message : "try again"}`);
@@ -287,50 +301,128 @@ function FeedbackBox({ entry, fb, state, onDone }: { entry: CatalogEntry; fb?: F
     }
   };
 
+  const save = (andNext: boolean) => write((current) => ({ ...current, status, note: note.trim() }), `Saved for ${entry.name}`, andNext);
+
+  // After a fix: approve it, or send it back with a new note. Sending it back
+  // keeps the earlier note and Claude's reply as a round in the history.
+  const approve = () => write((current) => ({ ...current, status: "ok" }), `${entry.name} marked as looking good`, true);
+  const sendBack = () =>
+    write(
+      (current) => {
+        const { reply, replyAt, ...rest } = current as Feedback & Record<string, unknown>;
+        const history = [...((current.history as Round[] | undefined) ?? []), { note: current.note as string, noteAt: current.updatedAt as string, reply, replyAt }];
+        return { ...rest, status: "issue", note: note.trim(), history };
+      },
+      `Sent back to Claude: ${entry.name}`,
+      true,
+    );
+
+  const rounds: Round[] = [...(fb?.history ?? []), ...(fb?.reply ? [{ note: fb.note, noteAt: fb.updatedAt, reply: fb.reply, replyAt: fb.replyAt }] : [])];
+
   return (
     <Card variant="framed">
       <div className="flex flex-wrap items-center gap-3 px-4 pt-3 pb-2">
         <h2 className="text-body-md-strong">Your feedback on {entry.name}</h2>
-        <span className="text-caption text-fg-secondary">
-          {fb?.updatedAt ? `Saved ${new Date(fb.updatedAt).toLocaleString()}` : "Not reviewed yet"}
-        </span>
+        {fixed ? (
+          <Chip variant="compact" color="blue">Fixed, waiting for your check</Chip>
+        ) : (
+          <span className="text-caption text-fg-secondary">{fb?.updatedAt ? `Saved ${new Date(fb.updatedAt).toLocaleString()}` : "Not reviewed yet"}</span>
+        )}
       </div>
       <CardPanel className="flex flex-col gap-4 p-4">
         {state.status === "off" && (
           <p className="text-body-sm text-status-warning-text">Feedback can be saved only when this page is open on claude.ai and you are signed in.</p>
         )}
-        <SegmentedControl aria-label="Status" selectedKeys={[status]} onSelectionChange={(k) => setStatus(([...k][0] as Status) ?? "todo")} className="grid w-full max-w-md grid-cols-3">
-          {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
-            <SegmentedControlItem key={s} id={s}>
-              {STATUS_LABEL[s]}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
-        <Textarea
-          label="What's wrong, or what should change?"
-          placeholder="For example: the hover is darker than Button's, the focus ring sits too close, the small size is 2px taller than Select."
-          value={note}
-          onChange={setNote}
-          rows={4}
-          autoResize
-          maxRows={12}
-        />
-        {fb?.reply && (
-          <div className="flex flex-col gap-1 rounded-control-md bg-accent-600/8 px-3 py-2.5">
-            <span className="text-caption-strong text-accent-700">
-              Claude{fb.replyAt ? ` · ${new Date(fb.replyAt).toLocaleString()}` : ""}
-            </span>
-            <p className="text-body-sm whitespace-pre-wrap text-fg">{fb.reply}</p>
-          </div>
+
+        {rounds.length > 0 && (
+          <ol className="flex flex-col gap-3">
+            {rounds.map((r, i) => (
+              <li key={i} className="flex flex-col gap-2">
+                {r.note && (
+                  <div className="flex flex-col gap-1 rounded-control-md bg-muted px-3 py-2.5">
+                    <span className="text-caption-strong text-fg-secondary">
+                      You{rounds.length > 1 ? ` · round ${i + 1}` : ""}
+                      {r.noteAt ? ` · ${new Date(r.noteAt).toLocaleString()}` : ""}
+                    </span>
+                    <p className="text-body-sm whitespace-pre-wrap text-fg">{r.note}</p>
+                  </div>
+                )}
+                {r.reply && (
+                  <div className="flex flex-col gap-1 rounded-control-md bg-accent-600/8 px-3 py-2.5">
+                    <span className="text-caption-strong text-accent-700 dark:text-accent-400">
+                      Claude's fix{r.replyAt ? ` · ${new Date(r.replyAt).toLocaleString()}` : ""}
+                    </span>
+                    <p className="text-body-sm whitespace-pre-wrap text-fg">{r.reply}</p>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
         )}
-        <div className="flex flex-wrap gap-2">
-          <Button isDisabled={state.status !== "ready" || saving || !changed} onPress={() => save(true)}>
-            Save and next
-          </Button>
-          <Button variant="secondary" isDisabled={state.status !== "ready" || saving || !changed} onPress={() => save(false)}>
-            Save
-          </Button>
-        </div>
+
+        {fixed ? (
+          <>
+            <p className="text-body-sm text-fg-secondary">Try the demo above. Is it right now?</p>
+            {!followUp ? (
+              <div className="flex flex-wrap gap-2">
+                <Button isDisabled={!ready || saving} onPress={approve}>
+                  Looks good now
+                </Button>
+                <Button variant="secondary" isDisabled={!ready || saving} onPress={() => setFollowUp(true)}>
+                  Still needs work
+                </Button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3 animate-reveal">
+                <Textarea
+                  label="What still needs to change?"
+                  placeholder="For example: the tick is good, but the label still jumps when the width changes."
+                  value={note}
+                  onChange={setNote}
+                  rows={3}
+                  autoResize
+                  maxRows={12}
+                  autoFocus
+                />
+                <div className="flex flex-wrap gap-2">
+                  <Button isDisabled={!ready || saving || note.trim() === ""} onPress={sendBack}>
+                    Send back to Claude
+                  </Button>
+                  <Button variant="tertiary" isDisabled={saving} onPress={() => setFollowUp(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <SegmentedControl aria-label="Status" selectedKeys={[status]} onSelectionChange={(k) => setStatus(([...k][0] as Status) ?? "todo")} className="grid w-full max-w-md grid-cols-3">
+              {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
+                <SegmentedControlItem key={s} id={s}>
+                  {STATUS_LABEL[s]}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+            <Textarea
+              label={rounds.length > 0 ? "Anything else to change?" : "What's wrong, or what should change?"}
+              placeholder="For example: the hover is darker than Button's, the focus ring sits too close, the small size is 2px taller than Select."
+              value={note}
+              onChange={setNote}
+              rows={4}
+              autoResize
+              maxRows={12}
+            />
+            <div className="flex flex-wrap gap-2">
+              <Button isDisabled={!ready || saving || !changed} onPress={() => save(true)}>
+                Save and next
+              </Button>
+              <Button variant="secondary" isDisabled={!ready || saving || !changed} onPress={() => save(false)}>
+                Save
+              </Button>
+            </div>
+          </>
+        )}
       </CardPanel>
     </Card>
   );
