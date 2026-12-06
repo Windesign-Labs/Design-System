@@ -103,13 +103,23 @@ interactions rebuilt on our own components (each page has a Replay demo).
 - **New:** the Windesign icon set from `tools/icon-forge`: 1,320 icons, each
   as `XIcon`, `XDuotoneIcon`, `XTwotoneIcon` and `XSolidIcon`, exported from
   `@windesign-ds/react`.
-- **Site:** an Icons page (pink in the top bar) with search, categories, four
-  styles and download sizes. Clicked icons fly up into a tray at the top, to
-  download as SVG (several as a .zip), copy as SVG or copy the import line.
-  Without signing in, 10 icons can be taken; past that it asks you to sign in.
+- **Site:** an Icons page (pink in the top bar), laid out like the icon
+  forge's own library under the site's top bar: categories (and Animated) on
+  the left, every icon in the middle, and the chosen icon on the right with
+  its variant, corner style (Rounded, Pillow, Standard, Sharp), colour,
+  format (SVG, React, React Native, Vue, Svelte, Angular, Astro, Flutter,
+  Swift), size and stroke, its code and how it is drawn. Select mode takes
+  several icons at once as a ZIP. Animated icons play on hover. A Guidelines
+  view shows the grid, strokes, corners, tones and naming rules. The data is
+  made from the forge at build time (`apps/playground/scripts/icon-data.mjs`).
+  Without signing in, 10 different icons can be taken (the same icon again is
+  free); past that it asks you to sign in.
 - **Site:** a My account page: profile, plan, the icons you've taken,
   theme and icon-style preferences, and clearing your history. The account
   menu links to it.
+- **Fix:** Terminal Stream (`ShellLog`) and the conversation no longer scroll
+  the page while lines stream in: they scroll only their own box. The Terminal
+  Stream demo opens on the finished run; Replay plays it line by line.
 
 ### Agent UI: forms and collab
 

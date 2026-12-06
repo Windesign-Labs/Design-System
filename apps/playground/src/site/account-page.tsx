@@ -17,7 +17,7 @@ import {
 } from "@windesign-ds/react";
 import { useGoogleAuth } from "./google-auth";
 import { FREE_ICONS, TONES, clearIconHistory, remaining, setDefaultTone, useIconUsage, type IconTake, type IconTone } from "./icon-usage";
-import { findIcon, iconComponent } from "./icons-page";
+import { iconNamed, useChromeIcons } from "./icon-catalog";
 import { Page, PageHeader } from "./pages";
 
 /* My account: who you are, your plan, the icons you took, your preferences and
@@ -48,6 +48,7 @@ const toneLabel = (t: IconTone) => TONES.find((x) => x.id === t)?.label ?? t;
 export function AccountPage() {
   const { user, configured, status, signIn, signOut } = useGoogleAuth();
   const usage = useIconUsage();
+  useChromeIcons();
   const { theme, setTheme } = useTheme();
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -279,17 +280,16 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 function HistoryRow({ take }: { take: IconTake }) {
-  const meta = findIcon(take.name);
-  const Icon = meta ? iconComponent(meta, take.tone) : undefined;
+  const Icon = iconNamed(take.tone, take.name);
   return (
     <li className="flex min-w-0 items-center gap-3 rounded-item px-3 py-2 transition-[background-color] duration-(--ds-motion-duration-base) ease-in-out hover:bg-[color-mix(in_oklch,currentColor_4%,transparent)] motion-reduce:transition-none">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-item bg-sunken text-fg">{Icon && <Icon size={20} />}</span>
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-item bg-sunken text-fg"><Icon size={20} /></span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-body-sm-strong text-fg" title={take.name}>
           {take.name}
         </span>
         <span className="truncate text-caption text-fg-tertiary">
-          {toneLabel(take.tone)} · {take.kind === "copy" ? "Copied" : "Downloaded"}
+          {[toneLabel(take.tone), take.format, take.kind === "copy" ? "Copied" : "Downloaded"].filter(Boolean).join(" · ")}
         </span>
       </span>
       <span className="shrink-0 text-caption text-fg-tertiary tabular-nums">{ago(take.at)}</span>

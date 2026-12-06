@@ -115,15 +115,27 @@ const SHELL: (ShellCommand & { at: number })[] = [
   { at: 2800, command: "npm test", output: ["RUN  v3.2.7", "✓ pricing.test.tsx (8 tests)", "✓ hero.test.tsx (4 tests)", "✗ checkout.test.tsx > applies the coupon", "  expected 9 to be 10", "Tests  1 failed | 12 passed (13)"], exitCode: 1, duration: 3900 },
 ];
 
+const SHELL_DONE: ShellCommand[] = SHELL.map(({ at, ...c }) => c);
+
+/** Opens on the finished run, so nothing shifts while you read; Replay plays it line by line. */
 export function TerminalStreamDemo() {
-  const { t, replay } = useReplayClock(6000, 200);
-  const [stopped, setStopped] = useState(false);
-  const commands = useMemo(() => SHELL.filter((c) => c.at <= t).map(({ at, ...c }) => c), [t]);
+  const [run, setRun] = useState(0);
   return (
-    <Stage onReplay={() => { setStopped(false); replay(); }} minHeight={420}>
-      <ShellLog className="w-full max-w-xl" cwd="~/projects/pricing-site" commands={stopped ? commands.map((c) => ({ ...c, exitCode: c.exitCode ?? 130 })) : commands} onStop={() => setStopped(true)} />
+    <Stage onReplay={() => setRun((r) => r + 1)} minHeight={420}>
+      {run === 0 ? (
+        <ShellLog className="w-full max-w-xl" cwd="~/projects/pricing-site" commands={SHELL_DONE} stream={false} />
+      ) : (
+        <TerminalRun key={run} />
+      )}
     </Stage>
   );
+}
+
+function TerminalRun() {
+  const { t } = useReplayClock(6000, 200);
+  const [stopped, setStopped] = useState(false);
+  const commands = useMemo(() => SHELL.filter((c) => c.at <= t).map(({ at, ...c }) => c), [t]);
+  return <ShellLog className="w-full max-w-xl" cwd="~/projects/pricing-site" commands={stopped ? commands.map((c) => ({ ...c, exitCode: c.exitCode ?? 130 })) : commands} onStop={() => setStopped(true)} />;
 }
 
 const CITED = [

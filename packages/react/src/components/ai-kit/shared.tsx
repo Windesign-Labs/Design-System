@@ -18,6 +18,23 @@ export const WASH = "hover:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_5
 export const TONE_DOT: Record<Tone, StatusDotColor> = { neutral: "gray", accent: "indigo", success: "green", warning: "yellow", danger: "red" };
 export const TONE_CHIP: Record<Tone, ChipColor> = { neutral: "neutral", accent: "blue", success: "lime", warning: "yellow", danger: "rose" };
 
+/**
+ * Brings `el` into view inside its own scrolling box only. scrollIntoView would
+ * also scroll the page, so a card that streams would pull the page up and down.
+ */
+export function revealInBox(el: HTMLElement | null, smooth = false) {
+  if (!el || typeof window === "undefined") return;
+  let box = el.parentElement;
+  while (box && box !== document.body) {
+    const { overflowY } = getComputedStyle(box);
+    if ((overflowY === "auto" || overflowY === "scroll") && box.scrollHeight > box.clientHeight) break;
+    box = box.parentElement;
+  }
+  if (!box || box === document.body) return;
+  const below = el.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+  if (below > 0) box.scrollTo({ top: box.scrollTop + below, behavior: smooth ? "smooth" : "auto" });
+}
+
 /** A labelled block in the Cawar framed look: title row in the shell, content in the panel. */
 export function Frame({
   title,

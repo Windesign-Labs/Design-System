@@ -13,7 +13,8 @@ import type { DocPage } from "./docs-content";
  *   #/ai                   using the system from AI coding tools
  *   #/docs/<slug>          one documentation page (#/docs is the introduction)
  *   #/pricing              the plans
- *   #/icons                the icon library
+ *   #/icons                the icon library (#/icons/<category>, #/icons/animated)
+ *   #/icons/guidelines     how the icons are drawn (#/icons/guidelines/<section>)
  *   #/account              my account
  */
 export type Route =
@@ -24,7 +25,7 @@ export type Route =
   | { kind: "ai" }
   | { kind: "docs"; page: DocPage }
   | { kind: "pricing" }
-  | { kind: "icons" }
+  | { kind: "icons"; view: "library" | "guide"; slug: string }
   | { kind: "account" }
   | { kind: "missing"; path: string };
 
@@ -61,7 +62,8 @@ export function parseRoute(hash: string): Route {
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
   if (path === "/pricing") return { kind: "pricing" };
-  if (path === "/icons") return { kind: "icons" };
+  const icons = /^\/icons(?:\/(guidelines)(?:\/([a-z0-9-]+))?|\/([a-z0-9-]+))?$/.exec(path);
+  if (icons) return icons[1] ? { kind: "icons", view: "guide", slug: icons[2] ?? "" } : { kind: "icons", view: "library", slug: icons[3] ?? "" };
   if (path === "/account") return { kind: "account" };
   const docs = /^\/docs(?:\/([a-z0-9-]+))?$/.exec(path);
   if (docs) {

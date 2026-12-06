@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "tokens": "npm --prefix ../../packages/tokens run build",
-    "predev": "npm run tokens",
+    "predev": "npm run tokens && node scripts/icon-data.mjs",
     "dev": "vite",
-    "prebuild": "npm run tokens",
+    "prebuild": "npm run tokens && node scripts/icon-data.mjs --force",
     "build": "tsc -p tsconfig.json && vite build",
     "postbuild": "node scripts/copy-dist-to-root.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "icon-data": "node scripts/icon-data.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
