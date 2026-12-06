@@ -1,4 +1,4 @@
-// node react.mjs [--corner rounded|standard|sharp]
+// node react.mjs [--corner rounded|pillow|standard|sharp]
 // Writes one React file per icon to packages/react/src/icons/generated, and the
 // index that exports them. Run `node build.mjs` first; this reads out/icons.json.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";

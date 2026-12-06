@@ -12,7 +12,7 @@ npm run build      # out/ only
 icon to `packages/react/src/icons/generated`, each with four components:
 `MailIcon`, `MailDuotoneIcon`, `MailTwotoneIcon` and `MailSolidIcon`. They are
 exported from `@windesign-ds/react`, and a bundler keeps only the ones used.
-`node react.mjs --corner standard` (or `sharp`) emits another corner style.
+`node react.mjs --corner pillow` (or `standard`, `sharp`) emits another corner style.
 
 ## When a design needs an icon
 
@@ -25,7 +25,7 @@ For each name it answers one of four things: it is in the set, it is in the
 set under another name, it can be composed from icons that exist
 (`base-off`, `base-circle`, `base-square`, `base-<mark>`, `base-<other icon>`),
 or it has to be drawn. `--add` writes the composable ones to
-`glyphs/requested.json`; `npm run icons` then builds all twelve variants and the
+`glyphs/requested.json`; `npm run icons` then builds all sixteen variants and the
 React components. An icon that has to be drawn is added as a glyph, as below.
 
 `replace-remix.mjs` moved the components off Remix Icon. It holds the name
@@ -37,10 +37,10 @@ map and can be run again on code that still imports `@remixicon/react`.
 |---|---|
 | Grid | 24 x 24. Centre lines stay between 2.25 and 21.75. |
 | Stroke | 1.5, adjustable in the outline tones. Solid is baked at 1.5. |
-| Corners | `rounded` (full radius, smoothed), `standard` (40% of the radius), `sharp` (no radius, square ends, mitred joins) |
+| Corners | `rounded` (full radius; a square corner of a closed shape is a squircle), `pillow` (the same, with softer corners and sides that bow a little), `standard` (40% of the radius), `sharp` (no radius, square ends, mitred joins) |
 | Tones | `stroke`, `duotone` (body filled at 40%), `twotone` (secondary shape at 40%), `solid` (one filled path, details cut out) |
 
-Every glyph gives 3 x 4 = 12 icons.
+Every glyph gives 4 x 4 = 16 icons.
 
 ## Adding an icon
 

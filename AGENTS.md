@@ -66,6 +66,6 @@ consumes them.
        following the rules in `tools/icon-forge/README.md` (24 grid, 1.5
        stroke, live area 2.25 to 21.75, one body, our own drawing), then
        `npm run icons`. The build fails if the glyph breaks a rule. Look at
-       all twelve variants before using it.
+       all sixteen variants before using it.
     Files in `packages/react/src/icons/generated` are written by the forge;
     never edit them by hand.
