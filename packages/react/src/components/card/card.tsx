@@ -23,7 +23,8 @@ const VARIANT: Record<CardVariant, string> = {
   outline: "border border-line bg-surface",
   sunken: "border border-line bg-sunken",
   raised: "border border-line bg-surface shadow-raised",
-  framed: "bui-card-framed border border-line bg-muted p-1 shadow-raised",
+  // The shell takes the surface colour, the same as a top bar or side bar; the panels inside sit one step down (see .bui-card-framed in utilities.css).
+  framed: "bui-card-framed border border-line bg-surface p-1 shadow-raised",
 };
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {

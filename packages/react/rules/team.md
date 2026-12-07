@@ -24,7 +24,9 @@ agent and let the manager hand work between them.
 - Lays out each screen with system components only (`AGENTS.md` rule 10:
   build nothing by hand).
 - Uses the framed card pattern, the radius option from the intake and the
-  semantic colour utilities. Keeps every column balanced: no tall empty
+  semantic colour utilities. Keeps the surface order in both themes: canvas,
+  then bars and card shells on the surface colour, then panels one step down
+  (`AGENTS.md` rule 2). Keeps every column balanced: no tall empty
   holes, related things close together, the key content in the first screen.
 - When a component is missing or almost fits, adds or extends it in the
   system first ([new-component.md](new-component.md)), then uses it.

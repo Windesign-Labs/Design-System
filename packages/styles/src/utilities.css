@@ -720,8 +720,13 @@
     --frame-radius-sq: calc(var(--frame-radius) * 2.5);
     border-radius: var(--frame-radius);
   }
+  /* Surface order of a framed card, in both themes: the shell is the surface
+     colour (white in light, the bar colour in dark) and each panel is the
+     sunken step, so a panel reads as a well in the card. Controls inside a
+     panel keep the surface colour and stand out from it. */
   .bui-card-framed .bui-card-panel {
     border-radius: calc(var(--frame-radius) - var(--frame-inset));
+    background-color: var(--ds-color-bg-sunken);
   }
   /* Anything else that sits in the shell's 4px inset (a metric tile, a
      sliding highlight) takes the same concentric radius as the panel, so its

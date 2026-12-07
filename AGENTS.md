@@ -16,6 +16,12 @@ consumes them.
    `oklch()` or `bg-blue-500`-style classes. The one ramp exposed directly is
    `accent-50…950`, for interactive emphasis (checked controls, slider fill,
    selection); it follows the accent when it is re-pointed.
+   **Surface order, the same in light and dark:** the page is `bg-canvas`;
+   bars (top bar, side bar) and the shell of a card are `bg-surface`; a panel
+   inside a card is `bg-sunken`, one step down, so it reads as a well; controls
+   in a panel go back to `bg-surface`. `<Card variant="framed">` and
+   `<CardPanel>` do this by default: don't give a card shell `bg-muted` or
+   another grey, and don't put a `bg-surface` panel in a `bg-surface` shell.
    Charts take series colours from `seriesColor(n)` / `SERIES_SWATCH` (the
    `color.chart.*` tokens) in `@windesign-ds/react`, and build cards on `ChartCard`.
 3. **No arbitrary design values.** No `p-[13px]`, `rounded-[7px]`,

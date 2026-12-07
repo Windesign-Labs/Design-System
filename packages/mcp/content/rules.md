@@ -18,6 +18,11 @@ like the rest of the system, in light and dark.
 
 - Surfaces: `bg-canvas` (the page), `bg-surface` (cards, panels),
   `bg-sunken`, `bg-muted`, `bg-strong`.
+- Surface order, the same in light and dark: page `bg-canvas`; bars and the
+  shell of a card `bg-surface`; a panel inside a card `bg-sunken` (one step
+  down, a well); controls in a panel `bg-surface` again. `<Card
+  variant="framed">` with `<CardPanel>` does this by default, so don't
+  recolour the shell or the panel.
 - Text: `text-fg`, `text-fg-secondary`, `text-fg-tertiary`,
   `text-fg-disabled`, and `text-on-action` on filled buttons.
 - Borders: `border-line`, `border-line-control`; focus: `outline-focus`.
