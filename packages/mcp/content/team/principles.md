@@ -37,10 +37,13 @@ rule files say *how* the system is used; this one says *what good looks like*.
 
 ## C. Colour (contrast, layering, restraint)
 
-- **C1. Surface order.** Page `bg-canvas`; bars and card shells `bg-surface`;
-  panels inside a card `bg-sunken` (one step down); controls in a panel
-  `bg-surface` again; the same in light and dark. Separate layers by tone
-  steps; add borders only where the step is too small to see (mostly dark).
+- **C1. Surface order.** Page `bg-canvas`. **Light:** framed card shells
+  `bg-muted`, panels inside `bg-surface` (white). **Dark:** card shells
+  `bg-surface` (the same as the top bar and side bar), panels inside
+  `bg-sunken` (one step down). Controls in a panel are `bg-surface` in both.
+  `Card variant="framed"` and `CardPanel` do this for you. Separate layers by
+  tone steps; add borders only where the step is too small to see (mostly
+  dark).
   (KB §3.2)
 - **C2. Neutrals stay neutral.** Canvas, cards and panels use the neutral
   surface tokens, never accent tints or `accent-50` washes as page or card
