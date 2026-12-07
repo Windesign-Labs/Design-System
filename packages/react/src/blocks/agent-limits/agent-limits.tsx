@@ -48,7 +48,7 @@ const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFracti
 const PART_FILLS = ["bg-chart-6", "bg-chart-5", "bg-chart-1", "bg-chart-3"] as const;
 
 const levelOf = (share: number, warnAt: number) => (share >= 1 ? "full" : share >= warnAt ? "warn" : "ok");
-const LEVEL_FILL = { ok: "bg-accent-500", warn: "bg-chart-8", full: "bg-status-danger-solid" } as const;
+const LEVEL_FILL = { ok: "bg-progress-fill", warn: "bg-status-warning-solid", full: "bg-status-danger-solid" } as const;
 
 export function AgentLimits({ context, quotas = [], plan, warnAt = 0.8, contextAction, className }: AgentLimitsProps) {
   const reduceMotion = useReducedMotion() ?? false;

@@ -528,7 +528,7 @@ export function DataGrid<T extends object>({
             </div>
             {visibleColumns.map((column, c) => (
               <div key={column.key} role="columnheader" aria-colindex={c + 2} aria-sort={sort?.key === column.key ? sort.descending ? "descending" : "ascending" : "none"} className={cx(cellClass(c), "group bg-sunken px-0")} style={stickyStyle(c)}>
-                <button type="button" className={cx("flex h-full min-w-0 flex-1 items-center gap-2 px-3 text-body-md-strong text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", (column.align === "end" || (column.align === undefined && column.type === "number")) && "justify-end")} onClick={() => { setSort((previous) => previous?.key === column.key ? previous.descending ? null : { key: column.key, descending: true } : { key: column.key, descending: false }); resetScroll(); }}>
+                <button type="button" className={cx("flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 text-body-md-strong text-fg-secondary transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-sunken-hover hover:text-fg motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", (column.align === "end" || (column.align === undefined && column.type === "number")) && "justify-end")} onClick={() => { setSort((previous) => previous?.key === column.key ? previous.descending ? null : { key: column.key, descending: true } : { key: column.key, descending: false }); resetScroll(); }}>
                   <span className="truncate">{column.header}</span>
                   {sort?.key === column.key && (sort.descending ? <ArrowDownIcon className="size-3.5 shrink-0" aria-hidden /> : <ArrowUpIcon className="size-3.5 shrink-0" aria-hidden />)}
                 </button>
@@ -572,7 +572,7 @@ export function DataGrid<T extends object>({
                           selectCell(r, c, event.shiftKey);
                         }} onPointerEnter={(event) => { if (event.pointerType === "mouse" && event.buttons === 1 && !editing) selectCell(r, c, true); }} onDoubleClick={() => startEditing(r, c)}>
                           {/* Keep the moving outline transparent so it never masks another cell's text. */}
-                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-emphasis ring-inset ring-line-pressed" />}
+                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-focus" />}
                           {showEditor ? <div className="absolute inset-0.5 z-10"><GridEditor key={isEditing ? "editing" : "selected"} column={column} row={row} autoFocus={isEditing} onCommit={(text, move) => commitCell(row, column, text, move)} onCancel={() => { setEditing(null); setErrorMessage(""); gridRef.current?.focus({ preventScroll: true }); }} /></div> : <span className="relative z-10 truncate" title={String(row[column.key] ?? "")}>{column.format ? column.format(row[column.key]) : String(row[column.key] ?? "")}</span>}
                         </div>
                       );

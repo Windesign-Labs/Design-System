@@ -11,6 +11,7 @@ import { CreditCardIcon } from "../../icons/generated/credit-card";
 import { DatabaseIcon } from "../../icons/generated/database";
 import { FileCodeIcon } from "../../icons/generated/file-code";
 import { GitMergeIcon } from "../../icons/generated/git-merge";
+import { LaptopIcon } from "../../icons/generated/laptop";
 import { GraduationHatIcon } from "../../icons/generated/graduation-hat";
 import { OrgChartIcon } from "../../icons/generated/org-chart";
 import { PaletteIcon } from "../../icons/generated/palette";
@@ -89,7 +90,7 @@ const NAV_GROUPS: { label: string; items: NavEntry[] }[] = [
   {
     label: "Desktop app",
     items: [
-      { label: "General", icon: SettingsIcon },
+      { label: "Desktop", icon: LaptopIcon },
       { label: "Plugins", icon: PlugIcon },
       { label: "Developer", icon: FileCodeIcon },
     ],
