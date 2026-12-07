@@ -10,6 +10,9 @@ A component is added to the system only when nothing existing does the job
       classes.
 - [ ] Follows the Cawar radius rule and both radius options (no fixed
       `rounded-[…]`).
+- [ ] Meets [principles.md](principles.md): neutral surfaces, accent only on
+      interactive emphasis (C3), status with soft chips plus text (C6), three
+      text levels (C7), concentric corners (S1), targets big enough (S3).
 - [ ] If it can dock against another surface, it has an `attached` mode:
       square corners on the joined side, no shadow there, one 1px divider
       ([team.md](team.md), "Joined surfaces are one shape").
@@ -20,6 +23,8 @@ A component is added to the system only when nothing existing does the job
 - [ ] Moving parts use `move` + `glide` (or `layoutSpring` in JS) and have a
       reduced-motion fallback.
 - [ ] Overlays enter with `enter` and leave with `exit`.
+- [ ] Nothing moves at rest, and each transition matches what changed
+      (principles M1, M2, M6).
 - [ ] `node tools/motion-check/scan.mjs` shows nothing for the new files.
 
 ## Content and accessibility
@@ -27,6 +32,8 @@ A component is added to the system only when nothing existing does the job
 - [ ] Visible focus ring (`focusRing` recipes); labels on fields and icon
       buttons.
 - [ ] Keyboard works; screen-reader names are right.
+- [ ] Empty, loading, error and long-content states exist (K4); action labels
+      are verbs (K2).
 
 ## Registration
 - [ ] Exported from `packages/react/src/index.ts`.

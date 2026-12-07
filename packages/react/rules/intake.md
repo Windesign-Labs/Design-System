@@ -34,11 +34,25 @@ Read `package.json` first and tell the person what you found, then ask:
 - **Before and after:** take screenshots of every page before changing it, so
   the person can compare.
 
+#### A reference to follow
+If the person shares a reference (a screenshot, template or site), ask what
+they like about it, then note in the plan:
+- its **layout pattern**: where the logo, navigation, page actions and main
+  content container sit, and whether it has a top bar. Keep that pattern
+  ([principles.md](principles.md) L2, L3).
+- its **contrast and layering**: how many surface steps, which layers are
+  lighter or darker, how few places the accent appears, how status and data
+  are coloured.
+Don't copy its colours or name: Windesign keeps its own palette, and a
+third-party screen is re-branded with sample data.
+
 ### 2. Branding assets
 "Do you have your own branding assets?"
 - **Yes:** ask for the logo (SVG preferred, plus a square icon), the brand
   colour or colours, and fonts if any. Map the main colour to the accent
-  (`accent-50…950`) through tokens, never hex in components. Put files in the
+  (`accent-50…950`) through tokens, never hex in components. The brand colour
+  becomes the accent only; surfaces stay neutral and charts keep their own
+  series colours ([principles.md](principles.md) C2 to C5). Put files in the
   project's assets folder and note their paths in `windesign.json`.
 - **No:** use the Smooth design theme defaults (Cobalt accent `#2745F5`, Inter) and
   say so. Never invent a logo or borrow another company's.
@@ -65,8 +79,8 @@ Recommend B for dense data screens (HR, finance, tables) and A for softer,
 marketing-style pages. The person decides.
 
 ### 5. Light and dark
-"Light, dark, or both with a switch?" Default: both, with a switch in the top
-bar.
+"Light, dark, or both with a switch?" Default: both, with a switch in the
+page header or the side navigation (not a sticky top bar, principles L3).
 
 There is one theme, the **Smooth design theme**, so never ask which theme or
 brand to use. Ask about a theme only when the system offers more than one.

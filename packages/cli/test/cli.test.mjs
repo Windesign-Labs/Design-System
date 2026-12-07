@@ -100,7 +100,7 @@ test("init puts the design-team rules in the project and links them from AGENTS.
     writeFileSync(join(dir, "CLAUDE.md"), "# My app\n");
     assert.equal(run(dir, "init", "--yes").status, 0);
     assert.equal(run(dir, "init", "--yes").status, 0);
-    for (const f of ["README.md", "intake.md", "team.md", "motion.md", "visual-qa.md", "new-component.md"])
+    for (const f of ["README.md", "intake.md", "team.md", "motion.md", "visual-qa.md", "new-component.md", "principles.md"])
       assert.ok(existsSync(join(dir, ".windesign/rules", f)), f);
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.equal(agents.split("windesign-rules:start").length, 2, "block written once");

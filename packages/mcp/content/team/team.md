@@ -2,7 +2,9 @@
 
 Every Windesign build is run as if a small design-system team were doing it.
 One agent may play every role, but it works through them **in order** and does
-not skip a gate. When several agents are available, give each role to its own
+not skip a gate. Every role reads [principles.md](principles.md) (the design
+principles from the design study) before its step, and cites its rule IDs
+(L1, C3, M6…) when it flags or signs off something. When several agents are available, give each role to its own
 agent and let the manager hand work between them.
 
 ## Roles
@@ -15,6 +17,11 @@ agent and let the manager hand work between them.
   anything missing from the system, and which radius and light or dark modes apply.
 - Shows the person examples when a choice is visual (corner radius, density,
   accent) and lets them pick.
+- When the person gives a reference, writes down its layout pattern (where the
+  logo, navigation, page actions and main container sit, whether it has a top
+  bar) and its contrast steps in the plan, and keeps that pattern
+  (principles L2, L3). We copy structure and contrast, never a reference's
+  colours.
 - Hands work to each role, collects their results, and signs off only when
   every gate below has passed.
 - Reports to the person: what changed, screenshots in light and dark, the QA
@@ -39,8 +46,19 @@ agent and let the manager hand work between them.
   Never two lines, a gap, or a shadow along it. Components that dock take
   an `attached` prop (for example `RunDrawer attached`) that does this.
 
+- Applies the colour rules in [principles.md](principles.md) (C1 to C10):
+  neutral surfaces stepped by tone, one accent in three to five places per
+  screen, bright chart series from `seriesColor(n)`, soft status chips, three
+  text levels. Checks the screen in grayscale and blurred before judging
+  colour.
+- Applies the layout, type and component rules (L, T, S, K): no sticky top bar
+  unless the reference has one, one primary action per group, verb labels,
+  every state designed.
+
 ### 3. Motion designer
-- Owns [motion.md](motion.md). Makes sure every state change eases, selection
+- Owns [motion.md](motion.md) and the motion principles M1 to M7: motion only
+  where something changed, a still screen at rest, the transition chosen by
+  what changed. Makes sure every state change eases, selection
   indicators slide, content swaps cross-fade and loading shows skeletons.
 - Reviews every new or changed component for motion tokens and reduced-motion
   support. The motion test (`npm test`) must pass.
@@ -50,10 +68,17 @@ agent and let the manager hand work between them.
   fit, nothing touches an edge, empty and error states exist.
 - Checks focus rings, labels on every field and icon button, contrast in both
   themes and keyboard use.
+- Checks principles C6 to C8 and K2 to K7: status has a word or icon as well
+  as colour, button labels are verbs, forms mark optional fields and explain
+  errors, success shows only once confirmed.
 
 ### 5. QA checker
 - Runs after every deploy ([visual-qa.md](visual-qa.md)):
   `npx windesign-ds check <url>` in light and dark, at 1440 and 390 wide.
+- After the automated run, reviews the screenshots against principles C1 to
+  C4, C9, C10 and L3 (surface order, neutral surfaces, accent count, no deep
+  accent fills, dark as its own theme, grayscale hierarchy, no unasked top
+  bar). Each miss is a failure, not a note.
 - Reports every failure back to the designer or motion designer with the
   screenshot and selector. Re-runs until there are zero failures.
 - Never signs off a failure as "minor". A reviewed exception goes into the
@@ -64,10 +89,10 @@ agent and let the manager hand work between them.
 | Step | Owner | Gate to pass |
 |---|---|---|
 | 1. Intake | Manager | All intake answers in `windesign.json` |
-| 2. Plan | Manager | Person has seen examples for any visual choice |
+| 2. Plan | Manager | Person has seen examples for any visual choice; reference pattern noted (L2) |
 | 3. System gaps | Designer | Missing components added to the system, `npm test` green |
-| 4. Build | Designer | Pages built from system components only |
-| 5. Motion pass | Motion designer | Motion rules met, motion test green |
+| 4. Build | Designer | Pages built from system components only, principles L, C, T, S, K met |
+| 5. Motion pass | Motion designer | Motion rules and principles M1 to M7 met, motion test green |
 | 6. Content pass | Reviewer | Long content, empty states, focus and labels checked |
 | 7. Deploy | Whoever deploys | The person or their pipeline deploys; agents never change production on their own |
 | 8. Visual QA | QA checker | `windesign-ds check` reports 0 failures in light and dark, desktop and phone |

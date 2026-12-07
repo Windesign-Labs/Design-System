@@ -5,7 +5,7 @@ export function loadRules(): string {
   return readFileSync(new URL("../content/rules.md", import.meta.url), "utf8");
 }
 
-export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component";
+export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component" | "principles";
 
 /** One of the design-team rule files (content/team, copied from packages/react/rules at build time). */
 export function loadTeamRule(name: TeamRule): string {
