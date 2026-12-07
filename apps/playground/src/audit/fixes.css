@@ -131,3 +131,6 @@
 
 /* Blocks */
 .fx-limits .bg-accent-500 { background: var(--ds-color-progress-fill) !important; }
+
+/* Templates */
+.fx-squash button { height: 21px !important; min-height: 0 !important; }

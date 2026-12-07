@@ -802,7 +802,7 @@ export const AUDIT: Record<string, Audit> = {
         "In dark, moving the pointer over the button changes almost nothing, so it does not feel pressable before the hold starts.",
         "Reported by the QA hover check on the dark theme at 1440px. Light passes.",
         [
-          ["Same hover as the secondary Button", "The surface-hover fill in both themes."],
+          ["A visible hover fill", "The muted tone on hover, in both themes."],
           ["Leave it", "The hold fill is the feedback."],
         ],
       ),
@@ -1643,5 +1643,415 @@ export const AUDIT: Record<string, Audit> = {
   "orders-chart": {
     good: "Last year is neutral grey next to this year, and the change chip has a sign.",
     findings: [S("chart-status-hues", "This year is drawn in red while the chip says +20%.")],
+  },
+  // ─── Templates ────────────────────────────────────────────
+  "chat-starter": {
+    good: "One clear start: a greeting, three suggestions and the composer.",
+    findings: [S("disabled-accent", "The send button is a pale accent while the field is empty.")],
+  },
+  "ai-chat": {
+    good: "The answer, the code and the side panel read in order, and the code has copy and open actions.",
+    findings: [
+      F(
+        "code-twice",
+        "L6",
+        "low",
+        "With the side panel open, the same 22 lines of code are on screen twice: once in the chat and once in the panel next to it.",
+        "",
+        [
+          ["A file chip in the chat", "While the panel is open, the chat shows a chip with the file name. The code is only in the panel."],
+          ["Keep both", "Leave it, so the chat still reads on its own when the panel is closed."],
+        ],
+      ),
+      S("disabled-accent", "The send button is a pale accent while the field is empty."),
+      S("accent-text-dark", "Share is accent text with an accent icon."),
+    ],
+  },
+  "multi-agent-chat": {
+    good: "Each agent has a name, a face and a one-line role, and the empty state says who will answer.",
+    findings: [
+      F(
+        "cut-role",
+        "T3 K5",
+        "low",
+        "Scout's role is cut: Finds sources and check… The role is the only thing that says what an agent does.",
+        "",
+        [
+          ["Wrap to two lines", "The role can take a second line."],
+          ["Shorter roles", "Keep one line and write each role in three or four words."],
+        ],
+      ),
+      S("disabled-accent", "The send button is a pale accent while the field is empty."),
+    ],
+  },
+  "ai-image-generation": {
+    good: "Each prompt sits above its images with size and style, and the picked image has its actions next to it.",
+    findings: [
+      S("accent-text-dark", "Use as reference is accent text with an accent icon."),
+      S("disabled-accent", "The send button is a pale accent while the field is empty."),
+    ],
+    unchecked: "The pictures are placeholder gradients, so text on real images could not be checked.",
+  },
+  "ai-profile": {
+    good: "Name, bio and three numbers are one row, with one primary action.",
+    findings: [
+      F(
+        "radar-overlap",
+        "C5 C10",
+        "medium",
+        "Strengths is the Radar Chart with two filled shapes, sky and teal. Where they overlap it is hard to see which is Mia and which is the team. Same problem as Radar Chart.",
+        "",
+        [
+          ["Same fix as Radar Chart", "Mia keeps the fill. Team average becomes a dashed neutral outline."],
+          ["Two far colours", "Keep both fills and use teal and orange."],
+        ],
+      ),
+      F(
+        "half-empty-card",
+        "L5",
+        "low",
+        "The Activity card is as wide as the page, but the heatmap fills less than half of it. The Less to More key sits alone in the far corner, away from the grid it explains.",
+        "Seen at 1440px.",
+        [
+          ["Show a full year", "52 weeks fill the card, and the key sits right under the grid."],
+          ["Half-width card", "The card takes half the row and another card sits next to it."],
+        ],
+      ),
+    ],
+  },
+  "home-dashboard": {
+    good: "A greeting, four numbers and two charts, with one Export action.",
+    findings: [
+      F(
+        "two-orders",
+        "K5",
+        "medium",
+        "Orders shows two numbers on one screen: 1,394 in the tile and 25,162 above the chart. The page says this year, and neither number says which period it covers.",
+        "",
+        [
+          ["Say the period on each", "Each number names its period, for example Orders, this month in the tile and Orders, this year on the chart."],
+          ["One number", "The tile shows the same yearly total as the chart."],
+        ],
+      ),
+      F(
+        "copy",
+        "K5",
+        "low",
+        "The tile label reads Unit sold. The neutral chip next to Orders reads 0.00%, which looks like a second value and not like no change.",
+        "",
+        [
+          ["Units sold, No change", "The label becomes Units sold, and a zero change is written as No change."],
+          ["Fix the label only", "Units sold, and the chip stays 0.00%."],
+        ],
+      ),
+      S("chart-status-hues", "Orders, This year, is red while the chip says +20%."),
+    ],
+  },
+  "finance-dashboard": {
+    good: "Three numbers with their change, then cash flow and budgets. Spending going up is red, which is the right meaning here.",
+    findings: [
+      F(
+        "accent-sparkline",
+        "C5",
+        "low",
+        "The three tiles draw their sparklines in the accent blue. Same as Stat Card.",
+        "",
+        [
+          ["Same fix as Stat Card", "Sparklines take the first chart colour."],
+          ["Keep the accent", "Leave it."],
+        ],
+      ),
+      S("chart-oranges", "In Cash flow, Rent and Utilities are orange and Transport is amber."),
+    ],
+  },
+  "marketing-dashboard": {
+    good: "One primary action and four numbers. A rise in spend is red and a fall in cost is green, which is the right meaning.",
+    findings: [
+      F(
+        "uneven-tiles",
+        "L5",
+        "low",
+        "Two of the four tiles have a sparkline and two do not. All four are the same height, so half of the row is tiles with an empty lower half.",
+        "",
+        [
+          ["All four or none", "Every tile has a sparkline, or the row uses the short tile with no chart."],
+          ["Shorter tiles for the two", "Tiles without a chart are only as tall as their text."],
+        ],
+      ),
+      F(
+        "accent-sparkline",
+        "C5",
+        "low",
+        "The tiles draw their sparklines in the accent blue. Same as Stat Card.",
+        "",
+        [
+          ["Same fix as Stat Card", "Sparklines take the first chart colour."],
+          ["Keep the accent", "Leave it."],
+        ],
+      ),
+    ],
+  },
+  "medical-profile": {
+    good: "The page says the patient is fictional, allergies are chips with words, and every vital has its unit.",
+    findings: [
+      F(
+        "two-heart-rates",
+        "K5",
+        "medium",
+        "Resting heart rate shows 62 in the tile and 59 above the chart, with two different changes, -6% and -13.2%. Nothing says how the two numbers differ. On a health screen, two numbers for one measure is a risk.",
+        "",
+        [
+          ["Name each number", "Each number says what it is, for example average and latest."],
+          ["One number", "The tile and the chart show the same reading."],
+        ],
+      ),
+      F(
+        "zero-chip",
+        "K5",
+        "low",
+        "Oxygen saturation has a neutral chip that reads 0%, right next to the label. It can be read as oxygen at 0%.",
+        "",
+        [
+          ["Write No change", "A zero change is written in words."],
+          ["Hide the chip at zero", "No chip when nothing changed."],
+        ],
+      ),
+      F(
+        "uneven-tiles",
+        "L5",
+        "low",
+        "One of the four tiles has a sparkline and three do not. All four are the same height, so three tiles have an empty lower half.",
+        "",
+        [
+          ["All four or none", "Every tile has a sparkline, or the row uses the short tile with no chart."],
+          ["Shorter tiles for the three", "Tiles without a chart are only as tall as their text."],
+        ],
+      ),
+      S("chart-status-hues", "The sleep score ring and its four bars are red while the score reads 82, Good."),
+    ],
+  },
+  "project-board": {
+    good: "Columns have counts, cards show id, label, comments and owner, and the open ticket is outlined.",
+    findings: [
+      F(
+        "priority-dots",
+        "C6 C5",
+        "medium",
+        "Priority is a small coloured dot on each card: grey, amber, pink and red. The order from low to urgent cannot be read from these colours, and there is no word or shape. In dark the grey dot almost disappears.",
+        "The dots have a tooltip name: Low priority, Medium priority, High priority, Urgent. Medium uses chart slot 4, High uses chart slot 8 and Urgent uses the danger colour.",
+        [
+          ["Level bars", "A small three-bar mark: one, two or three bars filled. Urgent is the same mark in red with the word."],
+          ["Chip with a word", "Low, Medium, High or Urgent as a small chip."],
+        ],
+      ),
+      F(
+        "cut-initials",
+        "C8 L6",
+        "low",
+        "The five avatars in the header overlap so far that only one letter of each shows. Same as Avatar Group.",
+        "",
+        [
+          ["Same fix as Avatar Group", "Less overlap, so both initials can be read."],
+          ["Show three and a count", "Three avatars and +2."],
+        ],
+      ),
+    ],
+  },
+  "calendar-template": {
+    good: "Month, Week and Day are one switch, today is marked in both calendars, and a line shows the current time.",
+    findings: [
+      F(
+        "squashed-button",
+        "S3 K1",
+        "medium",
+        "New event, the main action of the screen, is 21px tall. Every other button here is 36px. It looks squeezed and is below the 24px minimum target.",
+        "Measured at 1440px: New event 123×21, Today 67×36.",
+        [
+          ["Normal height", "New event is a normal 36px button."],
+          ["Full width of the sidebar", "A 36px button as wide as the small calendar under it."],
+        ],
+      ),
+      F(
+        "colour-mismatch",
+        "K5 C6",
+        "medium",
+        "The list My calendars says Work is pink, Team is blue and Personal is orange. In the week grid the same events are blue, purple and green. Up next follows the list, the grid does not. Same as the Calendar block.",
+        "Design review: pink dot in Up next, blue in the grid. Standup: blue dot, purple in the grid. Gym: orange dot, green in the grid. Seen with the PR 15 chart colours. On main the dots are other colours and still do not match the grid.",
+        [
+          ["One colour per calendar", "The dots in My calendars and Up next take the colour of the event in the grid."],
+          ["Grid follows the dots", "Events in the grid take the dot colours."],
+        ],
+      ),
+      F(
+        "week-arrows",
+        "K4 C3",
+        "low",
+        "The same job has two looks on one screen. The arrows of the small calendar are quiet and neutral. The arrows of the week view are accent blue in light, and in dark their hover is a strong block.",
+        "QA hover check, dark, 1440px: Previous week and Next week change 12.6% of their area on hover, which the check marks as loud. They are the tertiary Button with only an icon.",
+        [
+          ["Ghost Icon Button for both", "Both pairs of arrows are the neutral ghost Icon Button, with its soft tint on hover."],
+          ["Leave it", "Keep the accent arrows on the week view."],
+        ],
+      ),
+    ],
+  },
+  // ─── Foundations ──────────────────────────────────────────
+  color: {
+    good: "Tokens are grouped by role, each with its live value, and the page says to use the names and never raw colours.",
+    findings: [
+      F(
+        "same-values",
+        "C1 K4",
+        "medium",
+        "Several surface tokens have the same value in light. Canvas, surface-hover, surface-disabled and sunken are one tone, and that tone is almost white. So the hover of a white surface is a change nobody can see. This is the cause of the weak hovers found in Stepper, Data Grid, Calendar and Table Card.",
+        "Light: canvas, surface-hover, surface-disabled and sunken are all oklch(98.4% 0.006 252). Surface is #fff. Muted is oklch(95.8% 0.013 250).",
+        [
+          ["Hover moves one step down", "surface-hover takes the muted tone, which can be seen on white and on the canvas."],
+          ["Keep the values", "Leave them, and each component picks a stronger tone itself."],
+        ],
+      ),
+      F(
+        "token-order",
+        "L5 L4",
+        "low",
+        "In Status and Charts the swatches run across three columns in raw order, so one family is split over several rows. One row holds status-danger-solid, status-success-text and status-danger-text. A chart colour and its active shade are often on different rows.",
+        "",
+        [
+          ["One row per family", "Status: one row per status, with tint, foreground, solid and text. Charts: one row per pair, base and active."],
+          ["Sort by name", "Keep three columns and sort the names so a family at least sits together."],
+        ],
+      ),
+      S("status-theme", "The Status group shows it: each status token has one value in light and another in dark."),
+      S("chart-palette", "The Charts group lists the nine series colours and their active shades."),
+    ],
+  },
+  typography: {
+    good: "Every style has its name, size, line height and weight next to a live sample, and only three weights are used.",
+    findings: [
+      F(
+        "cut-samples",
+        "T3",
+        "low",
+        "The two largest samples are cut with three dots, so the display styles are the only ones that cannot be seen in full.",
+        "text-display-lg shows The quick brown fox ju… at 1440px.",
+        [
+          ["Short sample for display sizes", "The display rows use two or three words, as the title rows already do (Quarterly revenue)."],
+          ["Let it wrap", "The long sentence wraps to a second line."],
+        ],
+      ),
+      S("tiny-text", "The scale has one 10px style, text-micro-emphasis."),
+    ],
+  },
+  spacing: clean("One 4px scale with half steps, and control and icon sizes are tokens of their own."),
+  radius: {
+    good: "Corners are picked by role, and each role says what it is for.",
+    findings: [
+      F(
+        "intro-numbers",
+        "K5",
+        "medium",
+        "The intro says corners are crisp: 4px on controls, 6px on surfaces. The table right under it shows 14px for controls and 24px for surfaces. The words describe an older, sharper shape than the one the site uses.",
+        "The sentence is fixed text in the page. The numbers in the table are read from the tokens.",
+        [
+          ["Write the intro from the tokens", "The sentence reads the control and surface values from the tokens, so it cannot go out of date."],
+          ["No numbers in the intro", "The intro says only that a role is picked, and the table carries the numbers."],
+        ],
+      ),
+      F(
+        "missing-descriptions",
+        "K5",
+        "low",
+        "Two roles have no description: rounded-dialog and rounded-action. Every other role says where it is used.",
+        "",
+        [
+          ["Show the token's own description", "Both tokens already have a description in the token file: Modal dialogs and drawers, and The action that commits a panel, such as Apply. The page shows them."],
+          ["Leave them", "The names are enough."],
+        ],
+      ),
+    ],
+  },
+  elevation: {
+    good: "Four system shadows with a line each on when to use them, and component shadows are kept apart.",
+    findings: [
+      F(
+        "invisible-samples",
+        "S2",
+        "low",
+        "The shadow-raised and shadow-hairline samples are white cards on a white page. Their shadows are so soft that the cards have no visible edge, so the page does not show what the tokens do.",
+        "Seen in light at 1440px.",
+        [
+          ["Samples on a tinted panel", "The four samples sit on a panel in the strong surface tone, where a soft shadow and a hairline can be seen."],
+          ["Zoomed corner", "Each sample adds a small enlarged corner."],
+        ],
+      ),
+    ],
+  },
+  motion: {
+    good: "Durations and easings are named tokens, and Play shows each curve.",
+    findings: [
+      F(
+        "missing-notes",
+        "K5",
+        "low",
+        "Seven of the sixteen durations have no line on when to use them: move, reveal, hold, sweep, loop, ambient and marquee. These are the long ones, where a wrong pick does the most harm.",
+        "",
+        [
+          ["Show the token's own description", "Each of the seven already has a description in the token file. The page reads it, so no row is empty."],
+          ["Split the table", "Interface durations in one table and effect durations in a second, with one note for the group."],
+        ],
+      ),
+      S("ambient-motion", "The scale has loop, ambient and marquee durations of 6, 12 and 40 seconds for effects that run at rest."),
+    ],
+  },
+  icons: {
+    good: "One line style in three sizes, and the usage block shows how to name an icon button and hide a decorative icon.",
+    findings: [
+      F(
+        "source-name",
+        "K5",
+        "medium",
+        "The line under the title says Remix Icon. The first section says the icons come from Smart Icons, our own set. A reader does not know which one is true.",
+        "",
+        [
+          ["Say Smart Icons in both", "The line under the title reads: Smart Icons, line style, in three sizes."],
+          ["No source in the lead", "The lead only says line style, three sizes."],
+        ],
+      ),
+      F(
+        "numbered-names",
+        "K7",
+        "low",
+        "Two icons have a number in the name: Filter3 and Settings3. The number means nothing here, and a person who types Filter or Settings has to guess.",
+        "",
+        [
+          ["Plain names", "Filter and Settings, with the old names kept as aliases."],
+          ["Keep the names", "Leave them and rely on search."],
+        ],
+      ),
+    ],
+  },
+  breakpoints: {
+    good: "Each breakpoint has its width and a line on what changes there, and the page shows this window's size.",
+    findings: [S("accent-text-dark", "The active breakpoint, xl, measures 3.44:1 in dark.")],
+  },
+  theming: {
+    good: "Light and dark scopes sit side by side, and the accent demo covers checkbox, switch, radio, slider and tabs.",
+    findings: [
+      F(
+        "status-accent",
+        "C3 C6",
+        "low",
+        "The accent presets include Red. With red as the accent, the primary button, the checked boxes and the focus ring all look like danger, and a Save button cannot be told from a Delete button.",
+        "Presets seen: Cobalt, Harbor, Lagoon, Terracotta, Red, Orange, Emerald, Teal and three more.",
+        [
+          ["No status hues in the presets", "Red leaves the presets. A custom colour is still possible."],
+          ["Keep, with a note", "Red stays, and the picker says it will look like the danger colour."],
+        ],
+      ),
+      S("accent-theme", "The two Open buttons under Scopes show it side by side: one blue in the light scope, another in the dark scope."),
+      S("accent-text-dark", "The link How theming works measures 3.44:1 in dark."),
+      S("disabled-accent", "Reset is a pale accent link while there is nothing to reset."),
+      S("tiny-text", "The 64% inside the progress ring is 10px."),
+    ],
   },
 };

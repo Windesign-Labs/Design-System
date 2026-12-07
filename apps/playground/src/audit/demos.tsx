@@ -1028,6 +1028,288 @@ export const DEMOS: Record<string, FixDemo> = {
     after: (theme) => <BandsSketch ramp={theme} />,
     note: "Three directions drawn as bars to show the idea. After: four steps of teal that get stronger with speed, deeper in light and brighter in dark.",
   },
+  // ─── Templates ────────────────────────────────────────────
+  "ai-chat:code-twice": {
+    kind: "sketch",
+    now: () => <FileChipSketch />,
+    after: () => <FileChipSketch chip />,
+    note: "The left box is the chat and the right box is the side panel.",
+  },
+  "multi-agent-chat:cut-role": {
+    kind: "sketch",
+    now: () => <RoleSketch />,
+    after: () => <RoleSketch wrap />,
+    note: "Drawn at the width of the sidebar.",
+  },
+  "ai-profile:radar-overlap": {
+    kind: "sketch",
+    now: () => <RadarSketch names={["Mia", "Team average"]} />,
+    after: () => <RadarSketch names={["Mia", "Team average"]} fixed />,
+    note: "After: Mia keeps the fill and Team average is a dashed neutral outline.",
+  },
+  "ai-profile:half-empty-card": {
+    kind: "sketch",
+    wide: true,
+    now: () => <HeatFillSketch weeks={22} />,
+    after: () => <HeatFillSketch weeks={52} />,
+    note: "After: a full year fills the card, and the key sits under the grid.",
+  },
+  "home-dashboard:two-orders": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Tile", "Orders 1,394"], ["Chart", "Orders 25,162"]]} />,
+    after: () => <CopySketch lines={[["Tile", "Orders, this month 1,394"], ["Chart", "Orders, this year 25,162"]]} />,
+    note: "The period names are an example. The real ones must come from the data.",
+  },
+  "home-dashboard:copy": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Tile label", "Unit sold"], ["Chip at zero", "0.00%"]]} />,
+    after: () => <CopySketch lines={[["Tile label", "Units sold"], ["Chip at zero", "No change"]]} />,
+    note: "Only the words change.",
+  },
+  "finance-dashboard:accent-sparkline": {
+    kind: "live",
+    wide: true,
+    now: () => D("stat-card"),
+    after: () => <div className="fx-spark flex w-full justify-center">{D("stat-card")}</div>,
+    note: "Shown on Stat Card, the tile this template uses. After uses the first chart colour, teal.",
+  },
+  "marketing-dashboard:uneven-tiles": {
+    kind: "sketch",
+    wide: true,
+    now: () => <TilesSketch titles={["Spend", "Signups", "Cost per signup", "Return on spend"]} values={["$45,200", "1,285", "$35.17", "3.4"]} lines={2} />,
+    after: () => <TilesSketch titles={["Spend", "Signups", "Cost per signup", "Return on spend"]} values={["$45,200", "1,285", "$35.17", "3.4"]} lines={4} />,
+    note: "After: every tile has a sparkline. The two new lines are made up for this sketch.",
+  },
+  "marketing-dashboard:accent-sparkline": {
+    kind: "live",
+    wide: true,
+    now: () => D("stat-card"),
+    after: () => <div className="fx-spark flex w-full justify-center">{D("stat-card")}</div>,
+    note: "Shown on Stat Card, the tile this template uses. After uses the first chart colour, teal.",
+  },
+  "medical-profile:two-heart-rates": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Tile", "Resting heart rate 62"], ["Chart", "Resting heart rate 59 bpm"]]} />,
+    after: () => <CopySketch lines={[["Tile", "Resting heart rate, average 62"], ["Chart", "Resting heart rate, latest 59 bpm"]]} />,
+    note: "Average and latest are an example. The real meaning of each number must come from the data.",
+  },
+  "medical-profile:zero-chip": {
+    kind: "sketch",
+    now: () => <ZeroChipSketch />,
+    after: () => <ZeroChipSketch words />,
+    note: "Drawn with the real Chip.",
+  },
+  "medical-profile:uneven-tiles": {
+    kind: "sketch",
+    wide: true,
+    now: () => <TilesSketch titles={["Resting heart rate", "Blood pressure", "Oxygen saturation", "Temperature"]} values={["62", "128", "97%", "36.8"]} lines={1} />,
+    after: () => <TilesSketch titles={["Resting heart rate", "Blood pressure", "Oxygen saturation", "Temperature"]} values={["62", "128", "97%", "36.8"]} lines={4} />,
+    note: "After: every tile has a sparkline. The three new lines are made up for this sketch.",
+  },
+  "project-board:priority-dots": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <PrioritySketch />,
+    after: () => <PrioritySketch bars />,
+    note: "Four cards, from low to urgent. After: bars show the level, and Urgent adds red and the word.",
+  },
+  "project-board:cut-initials": {
+    kind: "live",
+    themes: "both",
+    now: () => P("avatar-group"),
+    after: () => <div className="fx-avatars">{P("avatar-group")}</div>,
+    note: "Shown on Avatar Group, the component this template uses.",
+  },
+  "calendar-template:squashed-button": {
+    kind: "live",
+    now: () => (
+      <span className="fx-squash">
+        <Button>New event</Button>
+      </span>
+    ),
+    after: () => <Button>New event</Button>,
+    note: "Now is held at 21px, the height measured in the template.",
+  },
+  "calendar-template:week-arrows": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <ArrowPairSketch />,
+    after: () => <ArrowPairSketch fixed />,
+    note: "The two pairs of arrows as they look at rest in light.",
+  },
+  "calendar-template:colour-mismatch": {
+    kind: "sketch",
+    now: () => <CalMatchSketch />,
+    after: () => <CalMatchSketch fixed />,
+    note: "Each row is one calendar: its dot in the list and its event in the grid. Drawn with the PR 15 chart colours for the dots.",
+  },
+  // ─── Foundations ──────────────────────────────────────────
+  "color:same-values": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <SurfaceHoverSketch />,
+    after: () => <SurfaceHoverSketch fixed />,
+    note: "Three rows on a white card. The middle row has the pointer on it. Now uses surface-hover, After uses muted.",
+  },
+  "color:token-order": {
+    kind: "sketch",
+    wide: true,
+    now: () => <TokenOrderSketch />,
+    after: () => <TokenOrderSketch grouped />,
+    note: "Now: nine status tokens in three columns, in raw order. After: one row per status, with three of its four tokens shown.",
+  },
+  "typography:cut-samples": {
+    kind: "sketch",
+    wide: true,
+    now: () => <TypeSampleSketch text="The quick brown fox jumps over the lazy dog" />,
+    after: () => <TypeSampleSketch text="Quarterly revenue" />,
+    note: "Drawn smaller than the real 56px so it fits here.",
+  },
+  "radius:intro-numbers": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Intro", "Corners are crisp: 4px on controls, 6px on surfaces."], ["Table", "rounded-control-md 14px, rounded-surface 24px"]]} />,
+    after: () => <CopySketch lines={[["Intro", "Controls are 14px and surfaces are 24px."], ["Table", "rounded-control-md 14px, rounded-surface 24px"]]} />,
+    note: "Only the intro changes. Its numbers are read from the tokens.",
+  },
+  "radius:missing-descriptions": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["rounded-dialog", "(no description)"], ["rounded-action", "(no description)"]]} />,
+    after: () => <CopySketch lines={[["rounded-dialog", "Modal dialogs and drawers"], ["rounded-action", "The action that commits a panel, such as Apply"]]} />,
+    note: "The After lines are the descriptions already in the token file.",
+  },
+  "elevation:invisible-samples": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <ShadowSketch />,
+    after: () => <ShadowSketch canvas />,
+    note: "The real shadow-raised and shadow-hairline tokens on two white cards. After: the panel behind them is the strong surface tone.",
+  },
+  "motion:missing-notes": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["move · 300ms", "(no note)"], ["hold · 1200ms", "(no note)"], ["ambient · 12000ms", "(no note)"]]} />,
+    after: () => (
+      <CopySketch
+        lines={[
+          ["move · 300ms", "Selection highlights sliding, panels expanding, content cross-fades"],
+          ["hold · 1200ms", "How long a hold-to-confirm control must be held"],
+          ["ambient · 12000ms", "Slow background drift: auroras, orbits, retro grids"],
+        ]}
+      />
+    ),
+    note: "Three of the seven rows. The After lines are the descriptions already in the token file.",
+  },
+  "icons:source-name": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Under the title", "Remix Icon, line style, in three sizes"], ["First section", "Icons come from Smart Icons, our own set"]]} />,
+    after: () => <CopySketch lines={[["Under the title", "Smart Icons, line style, in three sizes"], ["First section", "Icons come from Smart Icons, our own set"]]} />,
+    note: "Only the line under the title changes.",
+  },
+  "icons:numbered-names": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Filter icon", "Filter3"], ["Settings icon", "Settings3"]]} />,
+    after: () => <CopySketch lines={[["Filter icon", "Filter"], ["Settings icon", "Settings"]]} />,
+    note: "Only the names change.",
+  },
+  "theming:status-accent": {
+    kind: "sketch",
+    now: () => <AccentRedSketch />,
+    after: () => <AccentRedSketch fixed />,
+    note: "Two buttons drawn for this page. Now: the accent is the Red preset. After: the accent is a preset that is not a status colour.",
+  },
+  // ─── Earlier findings that had no preview ─────────────────
+  "hold-button:no-hover-dark": {
+    kind: "sketch",
+    themes: "dark",
+    now: () => <HoldHoverSketch />,
+    after: () => <HoldHoverSketch fixed />,
+    note: "Each pair shows the button at rest and with the pointer on it, in dark.",
+  },
+  "squish-switch:second-switch": {
+    kind: "live",
+    now: () => (
+      <Row className="gap-8">
+        <Col className="items-center">
+          <Switch aria-label="Switch" defaultSelected />
+          <Tag>Switch</Tag>
+        </Col>
+        <Col className="items-center">
+          {P("squish-switch")}
+          <Tag>Squish Switch</Tag>
+        </Col>
+      </Row>
+    ),
+    after: () => (
+      <Col className="items-center">
+        <Switch aria-label="Switch" defaultSelected />
+        <Tag>Switch</Tag>
+      </Col>
+    ),
+    note: "After: one switch. The squish motion becomes an option on it, which a still picture cannot show.",
+  },
+  "border-beam:faint-beam": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <BeamSketch />,
+    after: () => <BeamSketch strong />,
+    note: "A still frame drawn for this page. The strength of the Now beam is approximate.",
+  },
+  "terminal-stream:failed-text": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <FailedLineSketch />,
+    after: () => <FailedLineSketch darker />,
+    note: "Two log lines at 12px. After uses the next darker red.",
+  },
+  "source-stack:unlabelled-number": {
+    kind: "sketch",
+    now: () => <SourceRowSketch />,
+    after: () => <SourceRowSketch fixed />,
+    note: "After shows the row without the number. If the number stays, it needs a heading.",
+  },
+  "agent-search:field-radius": {
+    kind: "sketch",
+    now: () => <FieldRadiusSketch />,
+    after: () => <FieldRadiusSketch fixed />,
+    note: "The search field next to a normal field. Now: 10px corners against the field radius.",
+  },
+  "agent-banner:eyebrow-contrast": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <EyebrowSketch />,
+    after: (theme) => <EyebrowSketch fixed={theme} />,
+    note: "After: a darker accent step in light and a lighter one in dark, so the label passes 4.5:1 in both.",
+  },
+  "spend-limit:legend-mismatch": {
+    kind: "sketch",
+    now: () => <SpendSketch />,
+    after: () => <SpendSketch fixed />,
+    note: "After: the Forecast swatch in the legend is the same red hatch as the bar.",
+  },
+  "tools-and-connections:accent-tiles": {
+    kind: "sketch",
+    now: () => <ToolTilesSketch />,
+    after: () => <ToolTilesSketch fixed />,
+    note: "Three tools, two of them connected.",
+  },
+  "approval-queue:count-contrast": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <CountSketch />,
+    after: () => <CountSketch fixed />,
+    note: "Now is drawn at the measured contrast, 3.9:1. After is the secondary text colour.",
+  },
+  "pace-chart:today-accent": {
+    kind: "sketch",
+    now: () => <PaceSketch />,
+    after: () => <PaceSketch fixed />,
+    note: "After: Today takes the first chart colour, teal. Yesterday stays dashed.",
+  },
+  "meeting-card:cut-labels": {
+    kind: "sketch",
+    now: () => <DayStripSketch />,
+    after: () => <DayStripSketch fixed />,
+    note: "After: the strip only shows when the day is busy, and the current meeting is named in the title above.",
+  },
 };
 
 function LongRadioCards() {
@@ -1704,7 +1986,7 @@ function TargetSketch({ labelled }: { labelled?: boolean }) {
   );
 }
 
-function RadarSketch({ fixed }: { fixed?: boolean }) {
+function RadarSketch({ fixed, names = ["v3.0", "v2.8"] }: { fixed?: boolean; names?: [string, string] }) {
   const pt = (i: number, r: number) => {
     const a = (Math.PI / 3) * i - Math.PI / 2;
     return `${60 + r * Math.cos(a)},${60 + r * Math.sin(a)}`;
@@ -1715,7 +1997,7 @@ function RadarSketch({ fixed }: { fixed?: boolean }) {
   const neutral = "var(--ds-color-border-control)";
   return (
     <Col className="items-center">
-      <Legend items={[["v3.0", cv(5)], ["v2.8", fixed ? neutral : cv(1), fixed ? "dash" : "dot"]]} />
+      <Legend items={[[names[0], cv(5)], [names[1], fixed ? neutral : cv(1), fixed ? "dash" : "dot"]]} />
       <svg aria-hidden viewBox="0 0 120 120" className="size-32">
         {[50, 34, 18].map((r) => (
           <polygon key={r} points={poly(Array(6).fill(r))} fill="none" stroke="var(--ds-color-border-default)" />
@@ -2034,5 +2316,421 @@ function DayHoverSketch({ fixed }: { fixed?: boolean }) {
         <Tag>hover</Tag>
       </Col>
     </span>
+  );
+}
+
+/* ─── Templates and Foundations ──────────────────────────── */
+
+function FileChipSketch({ chip }: { chip?: boolean }) {
+  const code = (
+    <span aria-hidden className="flex flex-col gap-1 rounded-control-sm border border-line bg-sunken p-2">
+      {[70, 90, 55, 80, 40].map((w, i) => (
+        <span key={i} className="h-1.5 rounded-full bg-strong" style={{ width: `${w}%` }} />
+      ))}
+    </span>
+  );
+  return (
+    <div className="flex w-80 max-w-full gap-2">
+      <Box className="w-auto flex-1 p-2">
+        <span className="text-caption text-fg-secondary">Here's a toggle on the segmented control:</span>
+        {chip ? (
+          <span className="flex flex-col gap-1">
+            <span className="self-start whitespace-nowrap rounded-control-sm border border-line bg-surface px-2 py-1 text-caption-strong text-fg">BillingToggle.tsx</span>
+            <span className="text-caption text-fg-secondary">Open in the panel</span>
+          </span>
+        ) : (
+          code
+        )}
+      </Box>
+      <Box className="w-28 shrink-0 p-2">
+        <span className="font-mono text-caption text-fg-secondary">BillingToggle.tsx</span>
+        {code}
+      </Box>
+    </div>
+  );
+}
+
+function RoleSketch({ wrap }: { wrap?: boolean }) {
+  return (
+    <div className="flex w-56 items-start gap-3 rounded-control-md border border-line bg-surface p-3">
+      <span aria-hidden className="size-8 shrink-0 rounded-full" style={{ background: cv(6) }} />
+      <span className="flex min-w-0 flex-col">
+        <span className="text-body-sm-strong text-fg">Scout</span>
+        <span className={cx("text-caption text-fg-secondary", !wrap && "truncate")}>Finds sources and checks facts.</span>
+      </span>
+    </div>
+  );
+}
+
+function HeatFillSketch({ weeks }: { weeks: number }) {
+  const steps = ["var(--ds-color-chart-track)", raw("green-300"), raw("green-500"), raw("green-700")];
+  const cell = (i: number) => steps[(i * 7 + (i % 5) * 3) % 4];
+  const key = (
+    <span className="flex items-center gap-1 text-caption text-fg-secondary">
+      Less
+      {steps.map((c) => (
+        <span key={c} aria-hidden className="size-2 rounded-[2px]" style={{ background: c }} />
+      ))}
+      More
+    </span>
+  );
+  return (
+    <Box className="w-full max-w-xl">
+      <span className="text-body-sm-strong text-fg">916 prompts</span>
+      <span aria-hidden className="grid grid-flow-col grid-rows-5 justify-start gap-[3px]">
+        {Array.from({ length: weeks * 5 }, (_, i) => (
+          <span key={i} className="size-2 rounded-[2px]" style={{ background: cell(i) }} />
+        ))}
+      </span>
+      <span className={cx("flex", weeks < 52 && "justify-end")}>{key}</span>
+    </Box>
+  );
+}
+
+function TilesSketch({ titles, values, lines }: { titles: string[]; values: string[]; lines: number }) {
+  const paths = ["M0 16 C 20 14, 30 18, 50 10 S 80 4, 100 6", "M0 18 C 25 18, 35 8, 60 6 S 85 8, 100 6", "M0 8 C 20 10, 40 16, 60 12 S 85 16, 100 18", "M0 14 C 20 6, 40 16, 60 8 S 85 4, 100 8"];
+  return (
+    <div className="grid w-full max-w-2xl grid-cols-4 gap-2">
+      {titles.map((t, i) => (
+        <div key={t} className="flex h-24 flex-col gap-1 rounded-control-md border border-line bg-surface p-2">
+          <span className="truncate text-caption text-fg-secondary">{t}</span>
+          <span className="text-body-md-strong tabular-nums text-fg">{values[i]}</span>
+          {i < lines && (
+            <svg aria-hidden viewBox="0 0 100 22" preserveAspectRatio="none" className="mt-auto h-6 w-full">
+              <path d={paths[i]} fill="none" stroke={cv(1)} strokeWidth="1.5" />
+            </svg>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ZeroChipSketch({ words }: { words?: boolean }) {
+  return (
+    <Box className="w-64">
+      <span className="flex items-center justify-between gap-2">
+        <span className="whitespace-nowrap text-body-sm text-fg-secondary">Oxygen saturation</span>
+        <Chip>{words ? "No change" : "0%"}</Chip>
+      </span>
+      <span className="text-heading-sm text-fg">97%</span>
+    </Box>
+  );
+}
+
+function PrioritySketch({ bars }: { bars?: boolean }) {
+  const danger = "var(--ds-color-status-danger-solid)";
+  const levels: [string, string, number][] = [
+    ["Audit icon sizes", "var(--ds-color-chart-neutral)", 1],
+    ["Toast timing", cv(4), 2],
+    ["Keyboard reorder", cv(8), 3],
+    ["Token sync", danger, 3],
+  ];
+  return (
+    <div className="flex w-56 flex-col gap-1.5">
+      {levels.map(([title, color, n], i) => (
+        <div key={title} className="flex items-center justify-between gap-2 rounded-control-sm border border-line bg-surface px-2.5 py-1.5">
+          <span className="text-body-sm text-fg">{title}</span>
+          {bars ? (
+            <span className="flex items-center gap-1.5">
+              {i === 3 && <span className="text-caption-strong text-status-danger-text">Urgent</span>}
+              <span aria-hidden className="flex items-end gap-0.5">
+                {[1, 2, 3].map((b) => (
+                  <span key={b} className="w-1 rounded-full" style={{ height: 3 + b * 3, background: b <= n ? (i === 3 ? danger : "var(--ds-color-text-secondary)") : "var(--ds-color-border-default)" }} />
+                ))}
+              </span>
+            </span>
+          ) : (
+            <span aria-hidden className="size-2 rounded-full" style={{ background: color }} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CalMatchSketch({ fixed }: { fixed?: boolean }) {
+  // calendar, the dot today (chart slot), the pill the grid draws, the pill ink, sample event
+  const rows: [string, number, string, string, string][] = [
+    ["Work", 6, "bg-tag-blue text-tag-blue-fg", "text-tag-blue-fg", "Design review"],
+    ["Team", 5, "bg-tag-purple text-tag-purple-fg", "text-tag-purple-fg", "Standup"],
+    ["Personal", 2, "bg-tag-lime text-tag-lime-fg", "text-tag-lime-fg", "Gym"],
+  ];
+  return (
+    <div className="flex w-64 flex-col gap-1.5 text-body-sm">
+      {rows.map(([name, slot, pill, ink, event]) => (
+        <div key={name} className="flex items-center gap-2">
+          <span aria-hidden className={cx("size-2 shrink-0 rounded-full", fixed && cx("bg-current", ink))} style={fixed ? undefined : { background: cv(slot) }} />
+          <span className="w-20 text-fg">{name}</span>
+          <span className={cx("flex-1 truncate rounded-control-xs px-1.5 py-0.5 text-caption-strong", pill)}>{event}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SurfaceHoverSketch({ fixed }: { fixed?: boolean }) {
+  return (
+    <div className="flex w-56 flex-col rounded-control-md border border-line bg-surface p-1 text-body-sm text-fg">
+      {["Profile", "Billing", "Members"].map((row, i) => (
+        <span key={row} className={cx("rounded-control-sm px-2.5 py-1.5", i === 1 && (fixed ? "bg-muted" : "bg-surface-hover"))}>
+          {row}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function TokenOrderSketch({ grouped }: { grouped?: boolean }) {
+  const t = (name: string) => [name, `var(--ds-color-${name})`] as [string, string];
+  const rawOrder = ["status-warning", "status-warning-fg", "status-warning-solid", "status-warning-text", "status-danger", "status-danger-fg", "status-danger-solid", "status-success-text", "status-danger-text"].map(t);
+  const families = ["success", "warning", "danger"].map((s) => [s, ["", "-fg", "-solid"].map((x) => t(`status-${s}${x}`))] as [string, [string, string][]]);
+  const sw = ([name, color]: [string, string], label?: string) => (
+    <span key={name} className="flex min-w-0 items-center gap-1.5">
+      <span aria-hidden className="size-4 shrink-0 rounded-control-xs border border-line" style={{ background: color }} />
+      <span className="truncate font-mono text-caption text-fg-secondary">{label ?? name}</span>
+    </span>
+  );
+  return grouped ? (
+    <div className="grid w-full max-w-xl grid-cols-[5rem_repeat(3,minmax(0,1fr))] items-center gap-x-3 gap-y-2">
+      {families.map(([s, items]) => [
+        <span key={s} className="text-caption-strong text-fg">
+          {s}
+        </span>,
+        ...items.map((it, i) => sw(it, ["tint", "fg", "solid"][i])),
+      ])}
+    </div>
+  ) : (
+    <div className="grid w-full max-w-xl grid-cols-3 gap-x-3 gap-y-2">{rawOrder.map((it) => sw(it))}</div>
+  );
+}
+
+function TypeSampleSketch({ text }: { text: string }) {
+  return (
+    <div className="flex w-full max-w-md items-center gap-4 border-b border-line pb-2">
+      <span className="flex shrink-0 flex-col">
+        <span className="font-mono text-caption text-fg">text-display-lg</span>
+        <span className="font-mono text-caption text-fg-secondary">56px / 60px · 400</span>
+      </span>
+      <span className="min-w-0 truncate text-display-sm font-normal text-fg">{text}</span>
+    </div>
+  );
+}
+
+function ShadowSketch({ canvas }: { canvas?: boolean }) {
+  return (
+    <div className={cx("flex gap-4 rounded-control-md p-4", canvas ? "bg-strong" : "bg-surface")}>
+      {["shadow-raised", "shadow-hairline"].map((s) => (
+        <span key={s} className={cx("flex h-14 w-32 items-center justify-center rounded-control-md bg-surface font-mono text-caption text-fg", s)}>
+          {s}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function AccentRedSketch({ fixed }: { fixed?: boolean }) {
+  const pill = (label: string, bg: string) => (
+    <span className="rounded-control-md px-3 py-1.5 text-body-sm-strong" style={{ background: bg, color: "rgb(255, 255, 255)" }}>
+      {label}
+    </span>
+  );
+  return (
+    <Row>
+      {pill("Save changes", fixed ? "rgb(39, 69, 245)" : "rgb(231, 0, 11)")}
+      {pill("Delete project", "rgb(231, 0, 11)")}
+    </Row>
+  );
+}
+
+function ArrowPairSketch({ fixed }: { fixed?: boolean }) {
+  const pair = (label: string, accent: boolean) => (
+    <Col className="items-center gap-1">
+      <span aria-hidden className={cx("flex gap-1", accent ? "text-accent-600" : "text-icon-secondary")}>
+        <span className="flex size-8 items-center justify-center rounded-control-sm">
+          <ChevronDownIcon className="size-5 rotate-90" />
+        </span>
+        <span className="flex size-8 items-center justify-center rounded-control-sm">
+          <ChevronDownIcon className="size-5 -rotate-90" />
+        </span>
+      </span>
+      <Tag>{label}</Tag>
+    </Col>
+  );
+  return (
+    <Row className="gap-8">
+      {pair("small calendar", false)}
+      {pair("week view", !fixed)}
+    </Row>
+  );
+}
+
+/* ─── Earlier findings that had no preview ───────────────── */
+
+function HoldHoverSketch({ fixed }: { fixed?: boolean }) {
+  const btn = (hover: boolean) => (
+    <span className={cx("rounded-control-md border border-line-control px-3 py-1.5 text-body-sm-strong text-fg", hover && fixed ? "bg-muted" : "bg-surface")}>Hold to delete</span>
+  );
+  return (
+    <Row>
+      <Col className="items-center">
+        {btn(false)}
+        <Tag>rest</Tag>
+      </Col>
+      <Col className="items-center">
+        {btn(true)}
+        <Tag>hover</Tag>
+      </Col>
+    </Row>
+  );
+}
+
+function BeamSketch({ strong }: { strong?: boolean }) {
+  return (
+    <span className="relative flex h-20 w-48 items-center justify-center rounded-control-md border border-line bg-surface text-body-sm text-fg-secondary">
+      Card
+      <span
+        aria-hidden
+        className="absolute -top-px left-6 h-0.5 w-20 rounded-full"
+        style={{ background: "linear-gradient(to right, transparent, var(--ds-color-accent-500), transparent)", opacity: strong ? 1 : 0.25 }}
+      />
+    </span>
+  );
+}
+
+function FailedLineSketch({ darker }: { darker?: boolean }) {
+  return (
+    <span className="flex w-64 flex-col gap-1 rounded-control-md bg-sunken p-3 font-mono text-caption" style={{ color: raw(darker ? "red-700" : "red-600") }}>
+      <span>Failed · exit 1</span>
+      <span>✗ renders the yearly saving</span>
+    </span>
+  );
+}
+
+function SourceRowSketch({ fixed }: { fixed?: boolean }) {
+  return (
+    <span className="flex w-72 max-w-full items-center gap-3 rounded-control-md border border-line bg-surface px-3 py-2 text-body-sm">
+      <span className="min-w-0 flex-1 truncate text-fg">Quarterly retention report</span>
+      <span className="tabular-nums text-fg">46%</span>
+      {!fixed && <span className="tabular-nums text-fg-secondary">66</span>}
+    </span>
+  );
+}
+
+function FieldRadiusSketch({ fixed }: { fixed?: boolean }) {
+  const field = (label: string, radius?: number) => (
+    <span className={cx("flex h-9 w-36 items-center border border-line-field bg-surface px-3 text-body-sm text-fg-secondary", radius ? "" : "rounded-control-md")} style={radius ? { borderRadius: radius } : undefined}>
+      {label}
+    </span>
+  );
+  return (
+    <Row>
+      {field("Search agents", fixed ? undefined : 10)}
+      {field("Input")}
+    </Row>
+  );
+}
+
+function EyebrowSketch({ fixed }: { fixed?: "light" | "dark" }) {
+  return (
+    <span className="flex w-56 flex-col gap-0.5 rounded-control-md border border-line bg-surface p-3">
+      <span className={cx("text-caption-strong", fixed === "light" ? "text-accent-700" : fixed === "dark" ? "text-accent-300" : "text-accent-500")}>New</span>
+      <span className="text-body-md-strong text-fg">Agents can now run on a schedule</span>
+    </span>
+  );
+}
+
+function SpendSketch({ fixed }: { fixed?: boolean }) {
+  const hatch = "repeating-linear-gradient(135deg, var(--ds-color-status-danger-solid) 0 2px, transparent 2px 5px)";
+  return (
+    <Col className="w-64 max-w-full">
+      <span aria-hidden className="flex h-2.5 overflow-hidden rounded-full bg-muted">
+        <span className="w-[55%] bg-accent-500" />
+        <span className="w-[30%]" style={{ background: hatch }} />
+      </span>
+      <ul className="flex gap-4 text-caption text-fg-secondary">
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden className="size-2 rounded-full bg-accent-500" />
+          Spent
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden className={cx("size-2.5 rounded-[2px]", !fixed && "rounded-full bg-accent-200")} style={fixed ? { background: hatch } : undefined} />
+          Forecast
+        </li>
+      </ul>
+    </Col>
+  );
+}
+
+function ToolTilesSketch({ fixed }: { fixed?: boolean }) {
+  const tools: [string, boolean][] = [
+    ["Web search", true],
+    ["Calendar", true],
+    ["Files", false],
+  ];
+  return (
+    <div className="flex w-56 flex-col gap-1.5">
+      {tools.map(([name, on]) => (
+        <div key={name} className="flex items-center gap-2.5 rounded-control-md border border-line bg-surface p-2 text-body-sm text-fg">
+          <span aria-hidden className={cx("flex size-7 items-center justify-center rounded-control-sm text-caption-strong", !(on && !fixed) && "bg-muted text-fg-secondary")} style={on && !fixed ? { background: "rgb(56, 97, 255)", color: "rgb(255, 255, 255)" } : undefined}>
+            {name[0]}
+          </span>
+          <span className="flex-1">{name}</span>
+          <span className="text-caption text-fg-secondary">{on ? "Connected" : "Off"}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CountSketch({ fixed }: { fixed?: boolean }) {
+  return (
+    <span className="flex gap-5 text-body-sm-strong text-fg">
+      {[
+        ["Needs you", 3],
+        ["Running", 2],
+        ["Done", 8],
+      ].map(([label, n]) => (
+        <span key={label} className="flex items-baseline gap-1.5">
+          {label}
+          <span className={cx("text-caption tabular-nums", fixed && "text-fg-secondary")} style={fixed ? undefined : { color: "rgb(129, 129, 129)" }}>
+            {n}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function PaceSketch({ fixed }: { fixed?: boolean }) {
+  const today = fixed ? cv(1) : "var(--ds-color-accent-500)";
+  return (
+    <Col className="items-center">
+      <Legend items={[["Today", today], ["Yesterday", "var(--ds-color-border-control)", "dash"]]} />
+      <svg aria-hidden viewBox="0 0 200 70" className="h-20 w-56 border-b border-line">
+        <path d="M0 60 C 40 56, 60 44, 100 38 S 160 24, 200 20" fill="none" stroke="var(--ds-color-border-control)" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M0 62 C 30 52, 60 34, 90 28 S 120 18, 130 14" fill="none" stroke={today} strokeWidth="2.25" />
+      </svg>
+    </Col>
+  );
+}
+
+function DayStripSketch({ fixed }: { fixed?: boolean }) {
+  const blocks: [string, number][] = [
+    ["S.", 8],
+    ["Pricin…", 22],
+    ["Design …", 26],
+  ];
+  return (
+    <Box className="w-64">
+      <span className="text-body-sm-strong text-fg">Pricing review</span>
+      <span className="flex h-6 items-stretch gap-1 rounded-control-xs bg-sunken p-0.5">
+        {blocks.map(([label, w], i) => (
+          <span key={label} className={cx("flex items-center overflow-hidden rounded-[3px] px-1 text-fg", i === 1 ? "bg-strong-hover" : "bg-strong")} style={{ width: `${w}%`, fontSize: 10 }}>
+            {!fixed && label}
+          </span>
+        ))}
+      </span>
+    </Box>
   );
 }
