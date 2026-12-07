@@ -242,8 +242,20 @@
 }
 @keyframes bui-knob-squish-on { 45% { scale: 0.84; } }
 @keyframes bui-knob-squish-off { 45% { scale: 0.84; } }
+/* `squish` on Switch: the knob behaves like something soft. Pressing stretches
+   it toward where it is going, and it lands with a small overshoot. */
+.bui-switch-track[data-squish] .bui-switch-knob {
+  transform-origin: left center;
+  transition:
+    translate var(--ds-motion-duration-slow) var(--ds-motion-easing-overshoot),
+    scale var(--ds-motion-duration-fast) var(--ds-motion-easing-out);
+  animation: none;
+}
+.bui-switch-track[data-squish][data-selected] .bui-switch-knob { transform-origin: right center; }
+.bui-switch-track[data-squish][data-pressed] .bui-switch-knob { scale: 1.28 0.84; }
 @media (prefers-reduced-motion: reduce) {
   .bui-switch-knob { animation: none; }
+  .bui-switch-track[data-squish] .bui-switch-knob { transition: none; scale: none; }
 }
 
 /* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the

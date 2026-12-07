@@ -268,9 +268,6 @@ export function StepWizard({
             <Button type="button" variant="secondary" leadingIcon={BackIcon} isDisabled={index === 0 || isBusy} onPress={goBack}>
               {backLabel}
             </Button>
-            <span aria-hidden className="text-body-sm text-fg-secondary max-sm:hidden">
-              {index + 1} / {steps.length}
-            </span>
             <Button
               ref={nextRef}
               type="submit"

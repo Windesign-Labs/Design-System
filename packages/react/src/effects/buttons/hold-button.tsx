@@ -32,7 +32,14 @@ export interface HoldButtonProps {
 
 const FILL: Record<HoldButtonTone, string> = {
   accent: "bg-accent-600 text-on-action",
-  danger: "bg-status-danger-solid text-on-action",
+  // The Button danger fill, which white text passes on.
+  danger: "[background-image:var(--ds-gradient-action-danger-default)] text-on-action",
+};
+
+// At rest the destructive tone already warns: danger text and edge before the press.
+const REST: Record<HoldButtonTone, string> = {
+  accent: "border-line-control text-fg",
+  danger: "border-line-danger text-fg-danger",
 };
 
 export function HoldButton({ children, onConfirm, tone = "danger", duration = effectDuration.hold, confirmedLabel = "Confirmed", isDisabled, className }: HoldButtonProps) {
@@ -74,7 +81,10 @@ export function HoldButton({ children, onConfirm, tone = "danger", duration = ef
       isDisabled={isDisabled}
       aria-describedby={hintId}
       className={cx(
-        "relative inline-flex h-control-md cursor-pointer items-center justify-center overflow-hidden rounded-control-md border border-line-control bg-surface px-4 text-body-md-strong text-fg select-none",
+        "relative inline-flex h-control-md cursor-pointer items-center justify-center overflow-hidden rounded-control-md border bg-surface px-4 text-body-md-strong select-none",
+        REST[tone],
+        // A visible hover fill in both themes, so it feels pressable before the hold.
+        "transition-colors duration-(--ds-motion-duration-fast) ease-out data-[hovered]:bg-surface-hover motion-reduce:transition-none",
         "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",
         focusRing,
         className,

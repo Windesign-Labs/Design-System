@@ -1129,7 +1129,10 @@
 
 /* A marker stroke drawn behind text, across line breaks: TextHighlighter. */
 @utility highlight-sweep {
-  background-image: linear-gradient(var(--ds-color-selection-range), var(--ds-color-selection-range));
+  /* About double the old tint in light, so the marked words stand out; body
+     text still passes contrast on it in both themes. */
+  --hl: color-mix(in oklch, var(--ds-color-accent-500) 28%, var(--ds-color-bg-surface));
+  background-image: linear-gradient(var(--hl), var(--hl));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 0% 40%;

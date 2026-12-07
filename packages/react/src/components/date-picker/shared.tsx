@@ -15,7 +15,7 @@ import {
   useLocale,
 } from "react-aria-components";
 import type { CalendarCellRenderProps } from "react-aria-components";
-import { CalendarDate, endOfWeek, getLocalTimeZone, isSameDay, startOfWeek } from "@internationalized/date";
+import { CalendarDate, endOfWeek, getLocalTimeZone, isSameDay, isToday, startOfWeek } from "@internationalized/date";
 import { ChevronDownSmall, ChevronLeft16, ChevronRight16 } from "../../icons/chevrons";
 import { easing } from "../../motion/tokens";
 import { focusRing, focusRingInset, focusRingNative } from "../../recipes/focus-ring";
@@ -53,7 +53,7 @@ export function parseChipDate(text: string): CalendarDate | null {
 
 export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
   const { locale } = useLocale();
-  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isOutsideMonth, isRange } = props;
+  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isUnavailable, isOutsideMonth, isRange } = props;
 
   if (isOutsideMonth) {
     return <div className="size-8" />;
@@ -66,6 +66,8 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
   // day must be detected through isSelected or it would render as a range middle.
   const isSingleDay = isRange ? isSelectionStart && isSelectionEnd : isSelected;
   const isEdge = isRange ? isSelectionStart || isSelectionEnd : isSelected;
+  const today = isToday(date, getLocalTimeZone());
+  const isOff = isDisabled || isUnavailable;
 
   // Cells sit 12px apart. A selected range should read as one band, so its
   // background reaches 6px toward each selected neighbour — never past the
@@ -92,22 +94,33 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
       <div
         className={cx(
           "relative flex size-8 items-center justify-center rounded-item outline-none",
-          !isSelected && isHovered && "bg-sunken-hover",
+          // Days that cannot be picked take no hover.
+          !isSelected && isHovered && !isOff && "bg-sunken-hover",
           "transition-colors duration-(--ds-motion-duration-fast) ease-out",
           isFocusVisible && focusRingInset,
         )}
       >
+        {/* Today: a thin neutral ring, kept when another day is selected. */}
+        {today && <span aria-hidden className="absolute inset-0 rounded-item ring ring-inset ring-line-control" />}
+        {/* The chosen day (and each end of a range) is one strong choice: solid
+            accent with white text, the same in light and dark. */}
         <span
           aria-hidden
           className={cx(
-            "absolute inset-0 bg-selection-range-edge transition-[opacity,border-radius] duration-(--ds-motion-duration-fast) ease-out",
+            "absolute inset-0 bg-accent-600 transition-[opacity,border-radius] duration-(--ds-motion-duration-fast) ease-out",
             isSingleDay && "rounded-item",
             isSelectionStart && !isSingleDay && "rounded-s-item",
             isSelectionEnd && !isSingleDay && "rounded-e-item",
             isEdge ? "opacity-100" : "opacity-0",
           )}
         />
-        <span className={cx("relative text-body-md-strong tabular-nums text-fg", isDisabled && "text-fg-tertiary")}>
+        <span
+          className={cx(
+            "relative text-body-md-strong tabular-nums transition-colors duration-(--ds-motion-duration-fast) ease-out",
+            isEdge ? "text-on-action" : isOff ? "text-fg-disabled" : "text-fg",
+            isUnavailable && !isEdge && "line-through",
+          )}
+        >
           {formattedDate}
         </span>
       </div>

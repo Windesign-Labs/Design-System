@@ -314,9 +314,9 @@ export function ColorSwatchPicker({ className, ...props }: ColorSwatchPickerProp
   return <AriaColorSwatchPicker {...props} className={cx("flex flex-wrap gap-1.5", className)} />;
 }
 
-export function ColorSwatchPickerItem({ className, ...props }: Omit<ColorSwatchPickerItemProps, "className"> & { className?: string }) {
+export function ColorSwatchPickerItem({ className, ...props }: Omit<ColorSwatchPickerItemProps, "className"> & { className?: string; "aria-label"?: string }) {
   // Every swatch is named: the caller's label, or the colour's own value.
-  const name = props["aria-label"] ?? (typeof props.color === "string" ? props.color : props.color.toString("hex"));
+  const name = (props as { "aria-label"?: string })["aria-label"] ?? (typeof props.color === "string" ? props.color : props.color.toString("hex"));
   return (
     <AriaColorSwatchPickerItem
       {...props}

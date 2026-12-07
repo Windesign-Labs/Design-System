@@ -29,15 +29,25 @@ export interface StickyScrollRevealProps {
 export function StickyScrollReveal({ items, scrollRef, className }: StickyScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  // Each change gets its own key. Keying the visual by `active` gave two
+  // children the same key when a panel came back while it was still exiting.
+  const [turn, setTurn] = useState(0);
+  const activeRef = useRef(0);
   const { scrollYProgress } = useScroll({ target: ref, container: scrollRef, offset: ["start 40%", "end 60%"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => setActive(Math.min(items.length - 1, Math.max(0, Math.floor(p * items.length)))));
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    const next = Math.min(items.length - 1, Math.max(0, Math.floor(p * items.length)));
+    if (next === activeRef.current) return;
+    activeRef.current = next;
+    setActive(next);
+    setTurn((t) => t + 1);
+  });
 
   return (
     <div ref={ref} className={cx("grid grid-cols-1 gap-10 md:grid-cols-2", className)}>
       <div className="flex flex-col">
         {items.map((item, i) => (
           <section
-            key={item.title}
+            key={`${i}-${item.title}`}
             className={cx("flex min-h-72 flex-col justify-center gap-3 transition-opacity duration-(--ds-motion-duration-slow)", i === active ? "opacity-100" : "opacity-35")}
           >
             <h3 className="text-title-md-strong text-fg">{item.title}</h3>
@@ -49,7 +59,7 @@ export function StickyScrollReveal({ items, scrollRef, className }: StickyScroll
         <div className="sticky top-16 h-64 overflow-hidden rounded-surface border border-line bg-surface shadow-raised">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
-              key={active}
+              key={turn}
               aria-hidden
               className="absolute inset-0"
               initial={{ opacity: 0, scale: 1.04 }}

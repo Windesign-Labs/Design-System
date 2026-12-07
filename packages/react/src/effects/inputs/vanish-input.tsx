@@ -19,6 +19,10 @@ import { useCalmMotion } from "../shared";
  * It's a labelled text field with a submit button; the visual is extra. With
  * reduced motion the placeholder stays on the first example and the text
  * clears plainly.
+ *
+ * It has no visible label by design, so use it only for chat-style prompt
+ * inputs, where the screen around it says what the field is for. `aria-label`
+ * is required. For any other field, use Input with a visible label.
  */
 
 export interface VanishInputProps {

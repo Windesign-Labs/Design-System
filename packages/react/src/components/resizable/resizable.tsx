@@ -183,8 +183,13 @@ function ResizeHandle({ horizontal, rtl, label, controls, value, min, max, group
       data-dragging={dragging || undefined}
       className={cx(
         "group relative flex shrink-0 touch-none items-center justify-center bg-line",
-        "transition-colors duration-(--ds-motion-duration-fast) hover:bg-line-control data-[dragging]:bg-accent-600",
+        "transition-colors duration-(--ds-motion-duration-fast) hover:bg-accent-600 focus-visible:bg-accent-600 data-[dragging]:bg-accent-600",
         horizontal ? "w-px cursor-col-resize" : "h-px cursor-row-resize",
+        // On hover, focus and drag the rule thickens to 3px in the accent, so it
+        // is clear the panes can be resized. The layout width stays 1px.
+        "after:pointer-events-none after:absolute after:rounded-full after:bg-accent-600 after:opacity-0 after:transition-opacity after:duration-(--ds-motion-duration-fast) after:content-['']",
+        "hover:after:opacity-100 focus-visible:after:opacity-100 data-[dragging]:after:opacity-100 motion-reduce:after:transition-none",
+        horizontal ? "after:inset-y-0 after:-inset-x-px" : "after:inset-x-0 after:-inset-y-px",
         // A wider invisible hit area around the 1px rule.
         horizontal ? "before:absolute before:inset-y-0 before:-inset-x-1.5" : "before:absolute before:inset-x-0 before:-inset-y-1.5",
         focusRingNative,
@@ -193,7 +198,8 @@ function ResizeHandle({ horizontal, rtl, label, controls, value, min, max, group
       <span
         aria-hidden
         className={cx(
-          "z-10 rounded-full border border-line-field bg-surface shadow-raised transition-colors group-hover:border-line-field-hover",
+          "z-10 rounded-full border border-line-control bg-surface shadow-raised transition-colors duration-(--ds-motion-duration-fast)",
+          "group-hover:border-accent-600 group-hover:bg-accent-600 group-focus-visible:border-accent-600 group-focus-visible:bg-accent-600 group-data-[dragging]:border-accent-600 group-data-[dragging]:bg-accent-600",
           horizontal ? "h-6 w-1.5" : "h-1.5 w-6",
         )}
       />

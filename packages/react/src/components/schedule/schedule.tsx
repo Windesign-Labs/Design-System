@@ -314,12 +314,15 @@ export function Schedule({
                         style={{
                           top: `${(top / span) * 100}%`,
                           height: `calc(${((bottom - top) / span) * 100}% - 2px)`,
+                          // Never thinner than 20px, so a 15-minute event can still be read and hit.
+                          minHeight: 20,
                           insetInlineStart: `calc(${(column / columns) * 100}% + 2px)`,
                           width: `calc(${100 / columns}% - 4px)`,
                         }}
                       >
                         <span className="min-w-0 truncate text-caption-strong">{event.title}</span>
-                        <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
+                        {/* Under 30 minutes there is room for the title only; the time is in the tooltip. */}
+                        {bottom - top >= 30 && <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>}
                       </button>
                     );
                   })}
