@@ -4,14 +4,21 @@
 //   npx windesign-ds@latest init
 //   npx windesign-ds@latest add context-menu dynamic-island
 //   npx windesign-ds@latest list [search]
-//   npx windesign-ds@latest check <url>
+//   npx windesign-ds@latest check <url>            (Smart UI Pro)
+//   npx windesign-ds@latest login <licence-key>     (Smart UI Pro)
+//
+// Free components are copied from the registry inside this package. Smart UI
+// Pro components, the design-team rules, intake and check need a licence: Pro
+// source comes from the licence server, which checks the key with Dodo
+// Payments on every download (apps/license-server).
 //
 // Each component arrives with the internal modules it needs (cx, focus-ring
 // recipes, motion tokens…), keeping their folder layout so their relative
 // imports work, and any npm packages it uses are installed. Styling still
 // comes from @windesign-ds/styles, which `init` sets up.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, hostname } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
@@ -54,6 +61,10 @@ const overwrite = flags.has("--overwrite") || flags.has("-o");
 const dryRun = flags.has("--dry-run");
 const cwd = resolve(option("cwd") ?? process.cwd());
 
+const SITE = "https://design-system.189.72.183.155.sslip.io";
+const PRICING_URL = `${SITE}/#/pricing`;
+const LICENSE_SERVER = (process.env.WINDESIGN_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
+
 const HELP = `
 ${bold("windesign-ds")} ${dim(`v${own.version}`)}  Add Windesign components to your project as source.
 
@@ -61,6 +72,12 @@ ${bold("Usage")}
   npx windesign-ds@latest init                 Set up styles and choose where components go
   npx windesign-ds@latest add <name...>        Copy components (and what they need) into your project
   npx windesign-ds@latest list [search]        Show what you can add
+  npx windesign-ds@latest login <key>          Activate Smart UI Pro on this computer
+  npx windesign-ds@latest logout               Release this computer's Pro seat
+  npx windesign-ds@latest whoami               Show the licence on this computer
+
+${bold("Smart UI Pro")} ${dim(`(${PRICING_URL})`)}
+  npx windesign-ds@latest add <pro-name...>    Pro components, blocks, charts and templates
   npx windesign-ds@latest intake               Answer (or re-answer) the project questions
   npx windesign-ds@latest check <url>          Check a deployed site: overflow, hover, balance, themes
 
@@ -103,18 +120,119 @@ function find(name) {
     const e = registry.exports[exportName];
     return { name: e.item, title: exportName, exports: [exportName], files: e.files, dependencies: e.dependencies };
   }
+  const pro = registry.pro ?? { items: [], exports: {} };
+  const proItem = pro.items.find((i) => i.name === key || i.aliases.some((a) => kebab(a) === key));
+  if (proItem) return { ...proItem, pro: "items" };
+  const proExport = Object.keys(pro.exports).find((e) => e === name || pro.exports[e].item === key);
+  if (proExport) return { name: proExport, title: proExport, exports: [proExport], pro: "exports" };
   return undefined;
 }
 
 function suggest(name) {
   const key = kebab(name);
   const parts = key.split("-").filter(Boolean);
-  return registry.items
+  return [...registry.items, ...(registry.pro?.items ?? [])]
     .map((i) => ({ i, score: parts.filter((p) => i.name.includes(p) || i.aliases.some((a) => kebab(a).includes(p))).length }))
     .filter((x) => x.score)
     .sort((a, b) => b.score - a.score)
     .slice(0, 5)
     .map((x) => x.i.name);
+}
+
+/* ── Licence (Smart UI Pro) ─────────────────────────────────────────────── */
+
+const configHome = process.env.XDG_CONFIG_HOME ?? (process.platform === "win32" ? process.env.APPDATA : undefined) ?? join(homedir(), ".config");
+const LICENSE_FILE = join(process.env.WINDESIGN_CONFIG_DIR ?? join(configHome, "windesign-ds"), "license.json");
+
+/** The licence on this computer: WINDESIGN_LICENSE_KEY (CI) or what `login` saved. */
+function licence() {
+  const fromEnv = process.env.WINDESIGN_LICENSE_KEY?.trim();
+  if (fromEnv) return { key: fromEnv, source: "WINDESIGN_LICENSE_KEY" };
+  const saved = readJson(LICENSE_FILE);
+  return saved?.key ? { ...saved, source: LICENSE_FILE } : undefined;
+}
+
+const mask = (key) => `${key.slice(0, 4)}…${key.slice(-4)}`;
+
+async function server(path, init = {}) {
+  let res;
+  try {
+    res = await fetch(`${LICENSE_SERVER}${path}`, init);
+  } catch {
+    fail(`Couldn't reach the Smart UI licence server (${LICENSE_SERVER}). Check your connection and try again.`);
+  }
+  const data = await res.json().catch(() => ({}));
+  return { status: res.status, data };
+}
+
+function needLicence(what) {
+  const lic = licence();
+  if (lic) return lic;
+  fail(`${what} is part of ${bold("Smart UI Pro")}.\n  Get a licence: ${PRICING_URL}\n  Then: ${cyan("npx windesign-ds@latest login <licence-key>")}`);
+}
+
+/** A Pro bundle (an entry, an export, or the rules) from the licence server. */
+async function proBundle(kind, name, lic) {
+  const path = kind === "rules" ? "/v1/pro/rules.json" : `/v1/pro/${kind}/${encodeURIComponent(name)}.json`;
+  const { status, data } = await server(path, {
+    headers: { authorization: `Bearer ${lic.key}`, ...(lic.instanceId ? { "x-license-instance": lic.instanceId } : {}) },
+  });
+  if (status === 200) return data;
+  fail(`${data.error ?? `The licence server answered ${status}.`}${status === 403 ? `\n  See your licences: ${PRICING_URL}` : ""}`);
+}
+
+async function login() {
+  const key = (names[0] ?? (await ask("Licence key (from your purchase email):"))).trim();
+  if (!key) fail(`Give your licence key: ${cyan("npx windesign-ds@latest login <licence-key>")}`);
+  const name = `${hostname()} (windesign-ds)`.slice(0, 100);
+  const { status, data } = await server("/v1/license/activate", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ key, name }),
+  });
+  if (status !== 200) fail(data.error ?? `Couldn't activate the licence (${status}).`);
+  if (!dryRun) {
+    mkdirSync(dirname(LICENSE_FILE), { recursive: true });
+    writeFileSync(LICENSE_FILE, `${JSON.stringify({ key, instanceId: data.instanceId, product: data.product, activatedAt: new Date().toISOString() }, null, 2)}\n`, { mode: 0o600 });
+  }
+  log(`${green("✓")} Smart UI Pro is active on this computer${data.product ? ` (${data.product})` : ""}.`);
+  log(`  Add any Pro component: ${cyan("npx windesign-ds@latest add sankey-chart")}`);
+  log(dim(`  Saved in ${LICENSE_FILE}. Run \`windesign-ds logout\` to free this computer's seat.`));
+}
+
+async function logout() {
+  const saved = readJson(LICENSE_FILE);
+  if (!saved?.key) {
+    log(dim("No licence is saved on this computer."));
+    return;
+  }
+  if (saved.instanceId) {
+    const { status, data } = await server("/v1/license/deactivate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: saved.key, instanceId: saved.instanceId }),
+    });
+    if (status !== 200) log(`${yellow("!")} ${data.error ?? "Couldn't release the seat on the server."} Removing it from this computer anyway.`);
+  }
+  if (!dryRun) rmSync(LICENSE_FILE, { force: true });
+  log(`${green("✓")} Logged out. This computer's Pro seat is free again.`);
+}
+
+async function whoami() {
+  const lic = licence();
+  if (!lic) {
+    log(`No Smart UI Pro licence on this computer. Free components work without one.\n  Pro: ${PRICING_URL}`);
+    return;
+  }
+  const { data } = await server("/v1/license/status", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ key: lic.key, ...(lic.instanceId ? { instanceId: lic.instanceId } : {}) }),
+  });
+  log(`${bold("Smart UI Pro")} ${mask(lic.key)}${lic.product ? ` · ${lic.product}` : ""}`);
+  log(`  ${data.valid ? green("valid") : red("not valid (refunded, disabled, expired, or logged out)")}`);
+  log(dim(`  From ${lic.source}`));
+  if (!data.valid) process.exitCode = 1;
 }
 
 /* ── Project ────────────────────────────────────────────────────────────── */
@@ -346,11 +464,18 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
 6. Work through the roles and gates in \`.windesign/rules/team.md\`.
 ${AGENTS_END}`;
 
-/** Copies the rules into .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
-function installRules() {
-  const from = join(registryDir, "rules");
-  if (!existsSync(from)) return;
-  if (!dryRun) cpSync(from, join(cwd, ".windesign/rules"), { recursive: true });
+/** Puts the design-team rules (Smart UI Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
+async function installRules() {
+  const lic = licence();
+  if (!lic) {
+    log(dim(`  The design-team rules, intake and visual check for AI agents come with Smart UI Pro: ${PRICING_URL}`));
+    return;
+  }
+  const { contents } = await proBundle("rules", "", lic);
+  if (!dryRun) {
+    mkdirSync(join(cwd, ".windesign/rules"), { recursive: true });
+    for (const [file, text] of Object.entries(contents)) writeFileSync(join(cwd, ".windesign/rules", file.replace(/[^\w.-]/g, "")), text);
+  }
   for (const file of ["AGENTS.md", "CLAUDE.md"]) {
     const path = join(cwd, file);
     if (file === "CLAUDE.md" && !existsSync(path)) continue;
@@ -402,11 +527,12 @@ async function init({ quiet = false } = {}) {
     log(`${yellow("!")} Couldn't find your main CSS file. Add these lines to it, after @import "tailwindcss":\n\n  ${lines.join("\n  ")}\n`);
   }
 
-  const projectAnswers = await intake(existing ?? {});
-  const config = { ...existing, path, ...(css ? { css } : {}), project: projectAnswers };
+  // The intake questions are part of the agentic setup (Smart UI Pro).
+  const projectAnswers = licence() ? await intake(existing ?? {}) : existing?.project;
+  const config = { ...existing, path, ...(css ? { css } : {}), ...(projectAnswers ? { project: projectAnswers } : {}) };
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
-  installRules();
-  radiusHint(projectAnswers);
+  await installRules();
+  if (projectAnswers) radiusHint(projectAnswers);
   log(`${green("✓")} Components will go in ${bold(path)} ${dim(`(saved in ${CONFIG})`)}`);
   if (!quiet) log(`\nNext: ${cyan("npx windesign-ds@latest add button")}\n`);
   return config;
@@ -427,6 +553,16 @@ async function add() {
     items.push(item);
   }
 
+  // Pro entries come from the licence server, with every file inline.
+  if (items.some((i) => i.pro)) {
+    const lic = needLicence(`${items.filter((i) => i.pro).map((i) => i.title).join(", ")}`);
+    for (const [i, item] of items.entries()) {
+      if (!item.pro) continue;
+      const bundle = await proBundle(item.pro, item.name, lic);
+      items[i] = { ...item, ...bundle, title: item.title, exports: bundle.exports ?? item.exports };
+    }
+  }
+
   project();
   let config = loadConfig();
   if (!config) {
@@ -440,8 +576,9 @@ async function add() {
   const files = [...new Set(items.flatMap((i) => i.files))].sort();
   const written = [];
   const kept = [];
+  const proContents = Object.assign({}, ...items.map((i) => i.contents ?? {}));
   for (const file of files) {
-    const source = readFileSync(join(registryDir, "files", file), "utf8");
+    const source = proContents[file] ?? readFileSync(join(registryDir, "files", file), "utf8");
     const dest = join(target, file);
     if (existsSync(dest)) {
       const current = readFileSync(dest, "utf8");
@@ -475,7 +612,7 @@ async function add() {
   for (const item of items) {
     const byFile = new Map();
     for (const name of item.exports) {
-      const file = registry.exports[name]?.file;
+      const file = registry.exports[name]?.file ?? registry.pro?.exports[name]?.file ?? item.file;
       if (!file) continue;
       byFile.set(file, [...(byFile.get(file) ?? []), name]);
     }
@@ -488,7 +625,7 @@ async function add() {
 
 function list() {
   const query = names.join(" ").toLowerCase();
-  const matches = registry.items.filter(
+  const matches = [...registry.items, ...(registry.pro?.items ?? [])].filter(
     (i) => !query || [i.name, i.title, i.summary, ...(i.aliases ?? [])].some((s) => s.toLowerCase().includes(query)),
   );
   const groups = new Map();
@@ -496,9 +633,12 @@ function list() {
   for (const [group, items] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
     log(`\n${bold(group)}`);
     const width = Math.max(...items.map((i) => i.name.length));
-    for (const i of items) log(`  ${cyan(i.name.padEnd(width))}  ${dim(i.summary)}`);
+    for (const i of items) log(`  ${cyan(i.name.padEnd(width))}  ${i.pro ? yellow("PRO ") : ""}${dim(i.summary)}`);
   }
-  log(`\n${matches.length} of ${registry.items.length}. Add one with ${cyan("npx windesign-ds@latest add <name>")}\n`);
+  const total = registry.items.length + (registry.pro?.items.length ?? 0);
+  log(`\n${matches.length} of ${total}. Add one with ${cyan("npx windesign-ds@latest add <name>")}`);
+  if (matches.some((i) => i.pro)) log(dim(`PRO entries need a Smart UI Pro licence: ${PRICING_URL}`));
+  log("");
 }
 
 /* ── Main ───────────────────────────────────────────────────────────────── */
@@ -508,15 +648,26 @@ else if (!command || flags.has("--help") || flags.has("-h") || command === "help
 else if (command === "init") await init();
 else if (command === "add") await add();
 else if (command === "list" || command === "ls") list();
+else if (command === "login") await login();
+else if (command === "logout") await logout();
+else if (command === "whoami" || command === "license" || command === "licence") await whoami();
 else if (command === "intake") {
+  needLicence("The intake questions are");
   project();
   const existing = loadConfig() ?? {};
   const answers = await intake(existing);
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
-  installRules();
+  await installRules();
   radiusHint(answers);
   log(`${green("✓")} Saved the answers in ${CONFIG}`);
 } else if (command === "check") {
+  const lic = needLicence("The visual check is");
+  const { data } = await server("/v1/license/status", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ key: lic.key, ...(lic.instanceId ? { instanceId: lic.instanceId } : {}) }),
+  });
+  if (!data.valid) fail(`This Smart UI Pro licence isn't valid any more. See ${PRICING_URL}`);
   const { check } = await import("./check.mjs");
   const url = names[0] ?? loadConfig()?.project?.deployUrl;
   if (!url) fail(`Give the deployed URL: ${cyan("npx windesign-ds check https://your-site.example")}`);

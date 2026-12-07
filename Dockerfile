@@ -19,6 +19,7 @@ COPY packages/react/package.json packages/react/
 COPY packages/cli/package.json packages/cli/
 COPY packages/mcp/package.json packages/mcp/
 COPY apps/playground/package.json apps/playground/
+COPY apps/license-server/package.json apps/license-server/
 RUN npm ci --no-audit --no-fund
 
 COPY . .

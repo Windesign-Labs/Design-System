@@ -5,7 +5,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { loadData } from "./data.js";
 import { DOCS, componentDetails, componentLine, tokenList } from "./format.js";
-import { loadTeamRule, loadRules, setupGuide } from "./guides.js";
+import { loadRules, loadTeamRules, setupGuide } from "./guides.js";
+import { NEEDS_PRO, PRICING_URL, activate, deactivate, status } from "./licence.js";
 import { findComponent, search, suggest } from "./search.js";
 
 /*
@@ -32,11 +33,19 @@ const server = new McpServer(
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
             "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
-            "After every deploy, run get_review_checklist's check (npx windesign-ds check <url>) and fix every failure.",
+            "After every deploy, run get_review_checklist's check (npx windesign-ds check <url>) and fix every failure. " +
+            "Components marked PRO, and the agentic setup (start_project, the motion, principles and review rules, check), are Smart UI Pro: " +
+            `if a tool says it needs Pro, ask the person for their licence key and call activate_license, or point them to ${PRICING_URL}.`,
     },
 );
 
 const text = (value: string) => ({ content: [{ type: "text" as const, text: value }] });
+const needsPro = (message = NEEDS_PRO) => ({ isError: true, content: [{ type: "text" as const, text: message }] });
+/** Team rule files joined, or the Smart UI Pro message. */
+async function rulesText(build: (rules: string[]) => string, ...names: Parameters<typeof loadTeamRules>[0]) {
+    const { text: rules, error } = await loadTeamRules(names);
+    return rules ? text(build(rules)) : needsPro(error);
+}
 const readOnly = { readOnlyHint: true, openWorldHint: false };
 
 // 2. Tools: functions the AI decides to call.
@@ -164,19 +173,22 @@ server.registerTool(
         annotations: readOnly,
     },
     async () =>
-        text(
-            [
-                "# Start here",
-                "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
-                "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
-                "3. Work through the roles and gates in the team section, in order.",
-                "",
-                loadTeamRule("intake"),
-                "",
-                loadTeamRule("team"),
-                "",
-                "Every role applies the design principles: call get_design_principles.",
-            ].join("\n"),
+        rulesText(
+            ([intake, team]) =>
+                [
+                    "# Start here",
+                    "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
+                    "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
+                    "3. Work through the roles and gates in the team section, in order.",
+                    "",
+                    intake,
+                    "",
+                    team,
+                    "",
+                    "Every role applies the design principles: call get_design_principles.",
+                ].join("\n"),
+            "intake",
+            "team",
         ),
 );
 
@@ -189,7 +201,7 @@ server.registerTool(
             "cross-fades, skeletons, overlays, expanding panels) and reduced motion. Read before adding any transition or new component.",
         annotations: readOnly,
     },
-    async () => text(loadTeamRule("motion")),
+    async () => rulesText(([motion]) => motion, "motion"),
 );
 
 server.registerTool(
@@ -203,7 +215,7 @@ server.registerTool(
             "and motion principles. Read before laying out any screen.",
         annotations: readOnly,
     },
-    async () => text(loadTeamRule("principles")),
+    async () => rulesText(([principles]) => principles, "principles"),
 );
 
 server.registerTool(
@@ -215,7 +227,49 @@ server.registerTool(
             "clipped text, hover, concentric corners, joined seams, balance, dark theme) and the definition of done for a new component.",
         annotations: readOnly,
     },
-    async () => text(`${loadTeamRule("visual-qa")}\n\n${loadTeamRule("new-component")}`),
+    async () => rulesText(([qa, component]) => `${qa}\n\n${component}`, "visual-qa", "new-component"),
+);
+
+// Smart UI Pro: the licence is shared with the CLI (npx windesign-ds login).
+
+server.registerTool(
+    "activate_license",
+    {
+        title: "Activate Smart UI Pro",
+        description:
+            "Activates a Smart UI Pro licence key on this computer (the key from the purchase email; one developer, up to 3 computers). " +
+            "Unlocks the PRO components for npx windesign-ds add and the agentic setup tools. Only call it with a key the person gave you.",
+        inputSchema: { key: z.string().min(6).describe("The Smart UI Pro licence key") },
+        annotations: { readOnlyHint: false, openWorldHint: true },
+    },
+    async ({ key }) => {
+        const result = await activate(key);
+        return result.ok ? text(result.message) : { isError: true, content: [{ type: "text" as const, text: result.message }] };
+    },
+);
+
+server.registerTool(
+    "license_status",
+    {
+        title: "Smart UI Pro licence status",
+        description: "Whether this computer has a Smart UI Pro licence, and whether it is still valid.",
+        annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async () => {
+        const s = await status();
+        if (!s.licensed) return text(`No Smart UI Pro licence on this computer. Free components work without one. Pro: ${PRICING_URL}`);
+        return text(s.valid ? `Smart UI Pro is active${s.product ? ` (${s.product})` : ""}.` : `The saved licence isn't valid any more (refunded, disabled, expired, or logged out). ${PRICING_URL}`);
+    },
+);
+
+server.registerTool(
+    "deactivate_license",
+    {
+        title: "Release this computer's Pro seat",
+        description: "Logs this computer out of Smart UI Pro, so the seat can be used on another computer.",
+        annotations: { readOnlyHint: false, openWorldHint: true },
+    },
+    async () => text(await deactivate()),
 );
 
 // 3. Resources: documents the app (or the user) can attach as context.

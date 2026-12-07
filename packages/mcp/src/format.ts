@@ -7,11 +7,12 @@ import type { Component, TokenGroup } from "./data.js";
  */
 
 export const DOCS = "https://galactic-deepskyblue-toad-85.hostingersite.com";
+const PRICING = "https://design-system.189.72.183.155.sslip.io/#/pricing";
 
 /** One line per component, for search results and lists. */
 export function componentLine(c: Component, i?: number): string {
     return [
-        `${i === undefined ? "-" : `${i + 1}.`} ${c.title} (${c.name}), ${c.group}`,
+        `${i === undefined ? "-" : `${i + 1}.`} ${c.title} (${c.name}), ${c.group}${c.pro ? " · PRO" : ""}`,
         `   ${c.summary}`,
         c.aliases.length ? `   Also called: ${c.aliases.join(", ")}` : "",
         `   import { ${c.exports.join(", ")} } from "@windesign-ds/react";`,
@@ -22,7 +23,7 @@ export function componentLine(c: Component, i?: number): string {
 
 /** Everything about one component: what it is, its props, an example, how to add it. */
 export function componentDetails(c: Component): string {
-    const out = [`# ${c.title} (${c.name})`, `Group: ${c.group}`, "", c.summary];
+    const out = [`# ${c.title} (${c.name})`, `Group: ${c.group}${c.pro ? " · Smart UI Pro" : ""}`, "", c.summary];
     if (c.aliases.length) out.push(`Also called: ${c.aliases.join(", ")}`);
 
     out.push("", "## Import", `import { ${c.exports.join(", ")} } from "@windesign-ds/react";`);
@@ -46,6 +47,18 @@ export function componentDetails(c: Component): string {
             c.example,
             "```",
         );
+    }
+
+    if (c.pro) {
+        out.push(
+            "",
+            "## Add it to a project (Smart UI Pro)",
+            `npx windesign-ds@latest add ${c.name}`,
+            `This is a Pro component: it needs a Smart UI Pro licence on this computer (npx windesign-ds@latest login <key>, or activate_license). Plans: ${PRICING}`,
+            "",
+            `Docs: ${DOCS}/#/components/${c.name}`,
+        );
+        return out.join("\n");
     }
 
     const packages = Object.entries(c.dependencies).map(([pkg, range]) => `${pkg}@${range}`);

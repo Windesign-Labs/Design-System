@@ -26,3 +26,6 @@ packages/mcp/data/
 apps/playground/public/icon-data/
 tools/icon-forge/out/
 dist-review/
+
+# Pro source for the licence server, never published (packages/cli/scripts/build-registry.mjs).
+packages/cli/registry-pro/

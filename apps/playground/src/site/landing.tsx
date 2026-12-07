@@ -29,7 +29,7 @@ import { CodeBlock, SignInGate } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { REPO_URL, SITE_NAME } from "./meta";
 import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
-import { FREE_COUNT, Faq, PRO_GROUPS, PlanGrid } from "./pricing";
+import { FREE_COUNT, Faq, PlanGrid, isProEntry } from "./pricing";
 
 /**
  * The home page. The hero is a wall of the real components with the headline
@@ -45,7 +45,7 @@ const go = (hash: string) => () => {
 
 const isPro = (slug: string) => {
   const entry = findEntry(slug);
-  return entry ? PRO_GROUPS.includes(entry.group) : false;
+  return entry ? isProEntry(entry) : false;
 };
 
 const HOVER = "transition-[background-color,color,border-color] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none";
@@ -734,7 +734,7 @@ function WaysIn() {
 
 /* ── 10. The free tier ───────────────────────────────────────────────────── */
 
-const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "CLI, MCP server and the design-team rules", "MIT licence, commercial use"];
+const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every Smart Icon, the CLI and the MCP server", "MIT licence, commercial use"];
 
 function FreeTier() {
   return (

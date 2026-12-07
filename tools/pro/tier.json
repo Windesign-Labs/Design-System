@@ -1,0 +1,25 @@
+{
+  "$comment": "Which catalogue entries are Smart UI Pro. Every entry in a proGroup is Pro unless it is listed in free; every other entry is free. Read by the CLI registry build, the licence server, the MCP data build and the site. See tools/pro/README.md.",
+  "proGroups": ["Agent UI", "Blocks", "Charts", "Templates", "Pro"],
+  "free": [
+    "agent-thinking",
+    "auth-card",
+    "composer-loader",
+    "data-grid",
+    "data-table",
+    "month-calendar",
+    "notification-center",
+    "settings-modal",
+    "sidebar",
+    "stat-cards",
+    "table-card",
+    "bar-list",
+    "donut-chart",
+    "line-chart",
+    "orders-chart",
+    "revenue-chart",
+    "chat-starter",
+    "toast"
+  ],
+  "proFeatures": ["rules", "check"]
+}
