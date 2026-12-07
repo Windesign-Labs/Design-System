@@ -211,7 +211,7 @@ export function SiteHeader({ route }: { route: Route }) {
                   // section changes; the sliding tile marks the current one.
                   "relative rounded-control-sm px-3 py-1.5 text-body-md-strong whitespace-nowrap transition-[background-color,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                   item.pink
-                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", !current && "hover:bg-tag-rose/50")
+                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", !current && "hover:bg-tag-rose")
                     : current
                       ? "text-fg"
                       : "text-fg-secondary hover:bg-[color-mix(in_oklch,currentColor_6%,transparent)] hover:text-fg",

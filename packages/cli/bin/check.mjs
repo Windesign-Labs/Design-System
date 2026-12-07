@@ -49,8 +49,12 @@ export function domChecks() {
   };
   const bgOf = (el) => {
     for (let e = el; e; e = e.parentElement) {
-      const c = parseColor(getComputedStyle(e).backgroundColor);
+      const raw = getComputedStyle(e).backgroundColor;
+      const c = parseColor(raw);
       if (c && c.a > 0.5) return c;
+      // A fill this check can't read (oklch, color-mix) is unknown, not white:
+      // guessing white fails white labels on solid chart fills.
+      if (!c && raw && raw !== "transparent") return null;
     }
     return { r: 255, g: 255, b: 255, a: 1 };
   };
@@ -73,7 +77,8 @@ export function domChecks() {
   if (sw > vw + 1) out.push({ check: "overflow", selector: "html", detail: `page is ${sw}px wide in a ${vw}px window` });
 
   const leaves = [...document.querySelectorAll("body *")].filter(
-    (el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()),
+    // Inert content (a decorative wall of components, a closed group) can't be read or used.
+    (el) => visible(el) && !el.closest("[inert]") && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()),
   );
 
   for (const el of leaves.slice(0, 1500)) {
@@ -96,8 +101,9 @@ export function domChecks() {
     const fg = parseColor(s.color);
     if (fg && fg.a > 0.5 && !el.closest("[aria-disabled=true],:disabled,[data-disabled]")) {
       const L1 = lum(fg);
-      const L2 = lum(bgOf(el));
-      const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      const bg = bgOf(el);
+      const L2 = bg ? lum(bg) : 0;
+      const ratio = bg ? (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05) : Infinity;
       if (ratio < 3) out.push({ check: "contrast", selector: sel(el), detail: `contrast ${ratio.toFixed(2)}:1` });
     }
   }
@@ -241,7 +247,10 @@ async function hoverChecks(page) {
     const info = await h.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
-      const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden";
+      // Something else on top (a sticky header over a scrolled list) takes the pointer, so there is no hover to judge.
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const reachable = !top || top === el || el.contains(top) || top.contains(el);
+      const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden" && !el.closest("[inert]") && reachable;
       const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
       const dur = s.transitionDuration.split(",").some((d) => parseFloat(d) > 0);
       return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected]') };
