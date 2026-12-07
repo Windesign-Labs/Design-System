@@ -7,7 +7,7 @@ import type { Component, TokenGroup } from "./data.js";
  */
 
 export const DOCS = "https://galactic-deepskyblue-toad-85.hostingersite.com";
-const PRICING = "https://design-system.189.72.183.155.sslip.io/#/pricing";
+const PRICING = "https://agenticuid.dev/#/pricing";
 
 /** One line per component, for search results and lists. */
 export function componentLine(c: Component, i?: number): string {

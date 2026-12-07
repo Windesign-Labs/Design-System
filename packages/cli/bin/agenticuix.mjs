@@ -61,9 +61,9 @@ const overwrite = flags.has("--overwrite") || flags.has("-o");
 const dryRun = flags.has("--dry-run");
 const cwd = resolve(option("cwd") ?? process.cwd());
 
-const SITE = "https://design-system.189.72.183.155.sslip.io";
+const SITE = "https://agenticuid.dev";
 const PRICING_URL = `${SITE}/#/pricing`;
-const LICENSE_SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
+const LICENSE_SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.agenticuid.dev").replace(/\/$/, "");
 
 const HELP = `
 ${bold("agenticuix")} ${dim(`v${own.version}`)}  Add Windesign components to your project as source.

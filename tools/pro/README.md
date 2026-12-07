@@ -76,7 +76,7 @@ key and emails it. A refund disables the key (Dodo does this by itself).
   in the npm package) and `registry-pro/` (Pro, never published).
 - `apps/license-server` serves `registry-pro/`. Deploy it with
   `apps/license-server/Dockerfile` as its own Coolify app at
-  `https://license.design-system.189.72.183.155.sslip.io` (the CLI's and MCP's
+  `https://license.agenticuid.dev` (the CLI's and MCP's
   default; override with `AGENTICUIX_LICENSE_SERVER`). It needs no secret.
   `DODO_BASE_URL` is `https://test.dodopayments.com` until the live products
   exist, then `https://live.dodopayments.com`.
