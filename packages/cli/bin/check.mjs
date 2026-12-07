@@ -247,7 +247,7 @@ async function hoverChecks(page) {
       const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden";
       const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
       const dur = s.transitionDuration.split(",").some((d) => parseFloat(d) > 0);
-      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected]') };
+      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected],[aria-pressed="true"]') };
     });
     if (!info.inView || info.selected) continue;
     tried++;

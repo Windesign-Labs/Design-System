@@ -4,8 +4,11 @@ import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   ComponentType,
+  ReactNode,
   Ref,
 } from "react";
+import { Focusable } from "react-aria-components";
+import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx, sortCx } from "../../utils/cx";
 import { directionalIconClass } from "../../utils/directional-icon";
@@ -39,6 +42,12 @@ export interface IconButtonProps
   variant?: IconButtonVariant;
   /** Accessible name — required since there is no visible label. */
   "aria-label": string;
+  /**
+   * Words shown in a tooltip on hover and keyboard focus. The button is a
+   * native element, so a bare TooltipTrigger around it never opens; this
+   * prop wires it up correctly.
+   */
+  tooltip?: ReactNode;
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -94,10 +103,11 @@ export function IconButton({
   variant = "secondary",
   className,
   type = "button",
+  tooltip,
   ref,
   ...props
 }: IconButtonProps) {
-  return (
+  const button = (
     <button
       ref={ref}
       type={type}
@@ -106,6 +116,13 @@ export function IconButton({
     >
       <Icon className={cx(styles.icon[normalizeSize(size)], directionalIconClass(Icon))} aria-hidden />
     </button>
+  );
+  if (!tooltip) return button;
+  return (
+    <TooltipTrigger delay={300}>
+      <Focusable>{button}</Focusable>
+      <Tooltip>{tooltip}</Tooltip>
+    </TooltipTrigger>
   );
 }
 

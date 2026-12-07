@@ -53,7 +53,7 @@ export function parseChipDate(text: string): CalendarDate | null {
 
 export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
   const { locale } = useLocale();
-  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isOutsideMonth, isRange } = props;
+  const { date, formattedDate, isSelected, isSelectionStart, isSelectionEnd, isHovered, isFocusVisible, isDisabled, isUnavailable, isOutsideMonth, isRange } = props;
 
   if (isOutsideMonth) {
     return <div className="size-8" />;
@@ -91,8 +91,10 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
       />
       <div
         className={cx(
-          "relative flex size-8 items-center justify-center rounded-item outline-none",
-          !isSelected && isHovered && "bg-sunken-hover",
+          "relative flex size-8 items-center justify-center rounded-item",
+          // outline-none would also switch off the focus ring's outline style, so it applies only without one.
+          !isFocusVisible && "outline-none",
+          !isSelected && isHovered && !isUnavailable && "bg-sunken-hover",
           "transition-colors duration-(--ds-motion-duration-fast) ease-out",
           isFocusVisible && focusRingInset,
         )}
@@ -107,7 +109,7 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
             isEdge ? "opacity-100" : "opacity-0",
           )}
         />
-        <span className={cx("relative text-body-md-strong tabular-nums text-fg", isDisabled && "text-fg-tertiary")}>
+        <span className={cx("relative text-body-md-strong tabular-nums text-fg", (isDisabled || isUnavailable) && "text-fg-tertiary", isUnavailable && "line-through")}>
           {formattedDate}
         </span>
       </div>

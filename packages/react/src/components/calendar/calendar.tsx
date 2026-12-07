@@ -17,16 +17,20 @@ import { cx } from "../../utils/cx";
  */
 
 const FRAME = "inline-flex flex-col gap-3 rounded-surface border border-line bg-surface p-4";
+/** No box of its own: for a calendar that already sits inside a card or panel. */
+const BARE = "inline-flex flex-col gap-3";
 
 export interface CalendarProps<T extends DateValue> extends Omit<AriaCalendarProps<T>, "className" | "visibleDuration"> {
   /** Shown under the grid when the value is invalid. */
   errorMessage?: string;
+  /** "card" draws its own bordered box. "bare" has none, for use inside a card or panel. Default "card". */
+  variant?: "card" | "bare";
   className?: string;
 }
 
-export function Calendar<T extends DateValue>({ errorMessage, className, ...props }: CalendarProps<T>) {
+export function Calendar<T extends DateValue>({ errorMessage, variant = "card", className, ...props }: CalendarProps<T>) {
   return (
-    <AriaCalendar {...props} className={cx(FRAME, className)}>
+    <AriaCalendar {...props} className={cx(variant === "bare" ? BARE : FRAME, className)}>
       <MonthPanel offset={0} showPrev showNext bare />
       {errorMessage && (
         <Text slot="errorMessage" className={FIELD_ERROR}>
