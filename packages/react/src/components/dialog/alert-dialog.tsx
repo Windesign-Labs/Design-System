@@ -3,9 +3,10 @@
 import { useState, type ReactNode } from "react";
 import { Dialog as AriaDialog, Heading } from "react-aria-components";
 import type { ModalOverlayProps } from "react-aria-components";
-import { RiErrorWarningLine, RiQuestionLine } from "@remixicon/react";
+import { AlertCircleIcon } from "../../icons/generated/alert-circle";
+import { QuestionCircleIcon } from "../../icons/generated/question-circle";
 import { Button } from "../button/button";
-import { Spinner } from "../spinner/spinner";
+import { StableLabel } from "../button/stable-label";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 import { Modal } from "./dialog";
@@ -17,8 +18,10 @@ import { Modal } from "./dialog";
  *
  * It isn't dismissed by clicking the backdrop (Escape still cancels). A
  * `danger` dialog focuses Cancel first, so a stray Enter can't destroy
- * anything. If `onPrimaryAction` returns a promise, both buttons wait for it
- * and the dialog closes once it settles successfully.
+ * anything. If `onPrimaryAction` returns a promise, the primary button shows
+ * a loader and its `pendingLabel` ("Saving…", "Deleting…") while the other
+ * buttons wait, and the dialog closes once it settles successfully. The
+ * button keeps its width while the label changes.
  */
 
 export interface AlertDialogProps extends Omit<ModalOverlayProps, "children" | "className" | "isDismissable"> {
@@ -26,6 +29,8 @@ export interface AlertDialogProps extends Omit<ModalOverlayProps, "children" | "
   children: ReactNode;
   variant?: "default" | "danger";
   primaryActionLabel: string;
+  /** The primary label while `onPrimaryAction`'s promise runs, e.g. "Saving…" or "Deleting…". */
+  pendingLabel?: string;
   /** Default "Cancel". */
   cancelLabel?: string;
   /** An optional third choice, e.g. "Save as draft". */
@@ -41,6 +46,7 @@ export function AlertDialog({
   children,
   variant = "default",
   primaryActionLabel,
+  pendingLabel,
   cancelLabel = "Cancel",
   secondaryActionLabel,
   onPrimaryAction,
@@ -50,7 +56,7 @@ export function AlertDialog({
   ...overlayProps
 }: AlertDialogProps) {
   const [pending, setPending] = useState(false);
-  const Icon = variant === "danger" ? RiErrorWarningLine : RiQuestionLine;
+  const Icon = variant === "danger" ? AlertCircleIcon : QuestionCircleIcon;
 
   return (
     <Modal size="sm" isDismissable={false} isKeyboardDismissDisabled={pending} {...overlayProps}>
@@ -119,10 +125,13 @@ export function AlertDialog({
                   autoFocus={variant !== "danger"}
                   isDisabled={isPrimaryActionDisabled}
                   isPending={pending}
-                  leadingIcon={pending ? Spinner : undefined}
                   onPress={run}
                 >
-                  {primaryActionLabel}
+                  {pendingLabel ? (
+                    <StableLabel text={pending ? pendingLabel : primaryActionLabel} options={[primaryActionLabel, pendingLabel]} />
+                  ) : (
+                    primaryActionLabel
+                  )}
                 </Button>
               </footer>
             </>

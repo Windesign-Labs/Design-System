@@ -15,7 +15,8 @@ import {
   SelectValue as AriaSelectValue,
 } from "react-aria-components";
 import { useFilter } from "react-aria";
-import { RiCheckLine, RiSearchLine } from "@remixicon/react";
+import { CheckIcon } from "../../icons/generated/check";
+import { SearchIcon } from "../../icons/generated/search";
 import type {
   ListBoxItemProps as AriaListBoxItemProps,
   SelectProps as AriaSelectProps,
@@ -78,6 +79,8 @@ export interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, 
   searchPlaceholder?: string;
   /** Visible label above the trigger, wired to it for assistive tech. Without it, pass `aria-label`. */
   label?: ReactNode;
+  /** Adds "(optional)" after the label. Required fields carry no mark. */
+  isOptional?: boolean;
   /** Custom trigger content. Falls back to the selected item's own content. */
   renderValue?: ReactNode | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
   ref?: Ref<HTMLDivElement>;
@@ -92,6 +95,7 @@ export function Select<T extends object>({
   items,
   renderValue,
   label,
+  isOptional,
   isSearchable = false,
   searchPlaceholder = "Search",
   ref,
@@ -115,7 +119,7 @@ export function Select<T extends object>({
     >
       {({ isOpen, isInvalid, isRequired }) => (
         <>
-          {label != null && <Label isRequired={isRequired}>{label}</Label>}
+          {label != null && <Label isRequired={isRequired} isOptional={isOptional}>{label}</Label>}
           <AriaButton
             ref={triggerRef}
             className={cx(
@@ -151,6 +155,8 @@ export function Select<T extends object>({
             offset={4}
             className={cx(
               MENU_POPOVER_WIDTH,
+              // Never narrower than the field, so the two right edges line up.
+              "min-w-(--trigger-width)",
               MENU_POPOVER_SURFACE,
               // Listbox rows already sit 4px apart, so this surface is a touch tighter than a menu's.
               "p-2",
@@ -161,7 +167,7 @@ export function Select<T extends object>({
               <Autocomplete filter={contains}>
                 <SearchField aria-label={searchPlaceholder} autoFocus className="mb-1.5">
                   <Group className={(state) => fieldShell(state, "sm")}>
-                    <RiSearchLine aria-hidden className="size-4 shrink-0" />
+                    <SearchIcon aria-hidden className="size-4 shrink-0" />
                     <Input placeholder={searchPlaceholder} className={cx(FIELD_INPUT, "text-body-sm [&::-webkit-search-cancel-button]:hidden")} />
                   </Group>
                 </SearchField>
@@ -209,7 +215,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
       {(state) => (
         <>
           <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
-          {state.isSelected && <RiCheckLine aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
+          {state.isSelected && <CheckIcon aria-hidden className="size-4 shrink-0 text-action-tertiary-fg" />}
         </>
       )}
     </AriaListBoxItem>

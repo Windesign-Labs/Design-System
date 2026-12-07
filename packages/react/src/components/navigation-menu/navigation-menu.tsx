@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDownSmall } from "../../icons/chevrons";
 import type { IconComponent } from "../button/button";
 import { easing } from "../../motion/tokens";
+import { HoverHighlight } from "../../motion/hover-highlight";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { FLOATING_SURFACE } from "../../recipes/overlay";
 import { cx } from "../../utils/cx";
@@ -67,7 +68,7 @@ export function NavigationMenu({ children, className, "aria-label": ariaLabel }:
     hoverOpen: (id) => {
       clearTimeout(hoverTimer.current);
       if (openRef.current !== null) setOpenId(id);
-      else hoverTimer.current = setTimeout(() => setOpenId(id), 150);
+      else hoverTimer.current = setTimeout(() => setOpenId(id), 100);
     },
     cancelHover: () => clearTimeout(hoverTimer.current),
   };
@@ -89,7 +90,10 @@ export function NavigationMenu({ children, className, "aria-label": ariaLabel }:
         }}
       >
         {/* The list, not the nav, anchors the panels: the nav may be stretched by its parent. */}
-        <ul className="relative flex flex-wrap items-center gap-0.5">{children}</ul>
+        <ul className="relative flex flex-wrap items-center gap-0.5">
+          <HoverHighlight as="li" entry="[data-nav-entry]" rest='[data-nav-entry][aria-expanded="true"]' restKey={openId} className="rounded-control-md" />
+          {children}
+        </ul>
       </nav>
     </NavigationMenuContext.Provider>
   );
@@ -97,7 +101,7 @@ export function NavigationMenu({ children, className, "aria-label": ariaLabel }:
 
 const ENTRY = cx(
   "relative inline-flex h-control-md cursor-pointer items-center gap-1 rounded-control-md px-3 text-body-md-strong text-fg-secondary",
-  "transition-colors duration-(--ds-motion-duration-fast) hover:bg-surface-hover hover:text-fg",
+  "transition-colors duration-(--ds-motion-duration-moderate) ease-in-out hover:text-fg",
   focusRingNative,
 );
 
@@ -111,7 +115,7 @@ export interface NavigationMenuLinkProps {
 export function NavigationMenuLink({ href, children, isCurrent }: NavigationMenuLinkProps) {
   return (
     <li>
-      <a href={href} aria-current={isCurrent ? "page" : undefined} className={cx(ENTRY, isCurrent && "text-fg")}>
+      <a href={href} data-nav-entry="" aria-current={isCurrent ? "page" : undefined} className={cx(ENTRY, isCurrent && "text-fg")}>
         {children}
         {isCurrent && <span aria-hidden className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent-600" />}
       </a>
@@ -158,7 +162,8 @@ export function NavigationMenuItem({ label, children, footer, columns = 2 }: Nav
           nav.cancelHover();
           nav.setOpenId(isOpen ? null : id);
         }}
-        className={cx(ENTRY, isOpen && "bg-surface-hover text-fg")}
+        data-nav-entry=""
+        className={cx(ENTRY, isOpen && "text-fg")}
       >
         {label}
         <ChevronDownSmall aria-hidden className={cx("size-4 text-fg-secondary transition-transform duration-(--ds-motion-duration-moderate)", isOpen && "rotate-180")} />
@@ -199,13 +204,13 @@ export function NavigationMenuPanelLink({ href, title, description, icon: Icon, 
         aria-current={isCurrent ? "page" : undefined}
         onClick={() => nav?.setOpenId(null)}
         className={cx(
-          "group flex gap-3 rounded-control-md p-3 transition-colors duration-(--ds-motion-duration-fast) hover:bg-surface-hover sm:w-64",
+          "group flex gap-3 rounded-control-md p-3 transition-colors duration-(--ds-motion-duration-moderate) ease-in-out hover:bg-surface-hover sm:w-64",
           isCurrent && "bg-sunken",
           focusRingNative,
         )}
       >
         {Icon && (
-          <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-control-md border border-line bg-surface text-icon-secondary group-hover:text-accent-600">
+          <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-control-md border border-line bg-surface text-icon-secondary group-hover:text-fg-accent">
             <Icon className="size-4.5" />
           </span>
         )}

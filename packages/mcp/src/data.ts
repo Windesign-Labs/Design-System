@@ -25,12 +25,14 @@ export interface Component {
     group: string;
     summary: string;
     aliases: string[]; // other names, e.g. "Modal"
-    exports: string[]; // what to import from @windesign-ds/react
+    exports: string[]; // what to import from @agenticuix/react
     files: string[];   // source files the CLI copies
     dependencies: Record<string, string>; // npm packages it needs
     api: ApiEntry[];
     /** A working example: the docs demo's source. */
     example?: string;
+    /** Smart UI Pro: its source comes from the licence server, not this package. */
+    pro?: boolean;
 }
 
 export interface TokenGroup {

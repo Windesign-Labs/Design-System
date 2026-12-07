@@ -1,5 +1,8 @@
+"use client";
+
 // The group structure was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
 // The look is our own.
+import { createContext, useContext } from "react";
 import type {
   ButtonHTMLAttributes,
   ComponentType,
@@ -24,7 +27,16 @@ import { directionalIconClass } from "../../utils/directional-icon";
  * drive it from state for single or multi select toolbars, or leave every
  * item unselected for pure action rows. For a full segmented switcher with
  * animated thumb, see SegmentedControl instead.
+ *
+ * Hover is always a light wash of the text colour; `variant` picks how the
+ * selected item reads, so it never looks like a hover:
+ *   default  a sunken grey face with an inset shade
+ *   solid    a solid Cobalt face with white text, for one strong choice
  */
+
+/** Two selected looks only: the neutral tile, and solid accent for one strong choice. */
+export type ButtonGroupVariant = "default" | "solid";
+const VariantContext = createContext<ButtonGroupVariant>("default");
 
 /** `md` / `sm` match Button; `medium` / `small` are kept as deprecated aliases. */
 type ButtonGroupSize = "md" | "sm" | "medium" | "small";
@@ -48,7 +60,9 @@ const styles = sortCx({
     "bg-surface text-fg font-sans select-none cursor-pointer",
     "transition-[background-color,color] duration-(--ds-motion-duration-base) ease-out",
     "focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-    "hover:bg-surface-hover active:bg-surface-pressed",
+    // Hover: a faint wash of the text colour, lighter than any selected face.
+    "hover:not-aria-pressed:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_4%,var(--ds-color-bg-surface))]",
+    "active:not-aria-pressed:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_8%,var(--ds-color-bg-surface))]",
     "disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-fg-disabled",
   ].join(" "),
 
@@ -68,14 +82,19 @@ const styles = sortCx({
     sm: "size-icon-sm shrink-0",
   },
 
-  // A step above hover, so the selected item stays visible while another is hovered.
-  selected: "bg-surface-pressed",
+  // Selected faces, each clearly unlike the hover wash.
+  selected: {
+    default: "bg-[color-mix(in_oklch,var(--ds-color-text-primary)_10%,var(--ds-color-bg-surface))] text-fg shadow-[inset_0_1px_2px_rgb(10_13_18/0.12)]",
+    solid: "bg-accent-600 text-on-action",
+  } as Record<ButtonGroupVariant, string>,
 });
 
 /* ------------------------------------------------------------------- group */
 
 export interface ButtonGroupProps {
   size?: ButtonGroupSize;
+  /** How the selected item reads. Default `default`. */
+  variant?: ButtonGroupVariant;
   /** ButtonGroupItem children. */
   children: ReactNode;
   className?: string;
@@ -83,11 +102,13 @@ export interface ButtonGroupProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function ButtonGroup({ size = "md", children, className, ref, ...props }: ButtonGroupProps) {
+export function ButtonGroup({ size = "md", variant = "default", children, className, ref, ...props }: ButtonGroupProps) {
   return (
-    <div ref={ref} role="group" data-size={size} className={cx(styles.group, className)} {...props}>
-      {children}
-    </div>
+    <VariantContext.Provider value={variant}>
+      <div ref={ref} role="group" data-size={size} data-variant={variant} className={cx(styles.group, className)} {...props}>
+        {children}
+      </div>
+    </VariantContext.Provider>
   );
 }
 
@@ -117,6 +138,7 @@ export function ButtonGroupItem({
   ref,
   ...props
 }: ButtonGroupItemProps) {
+  const variant = useContext(VariantContext);
   return (
     <button
       ref={ref}
@@ -126,7 +148,7 @@ export function ButtonGroupItem({
         styles.item,
         styles.size[normalizeSize(size)],
         iconOnly && styles.iconOnlySize[normalizeSize(size)],
-        selected && styles.selected,
+        selected && styles.selected[variant],
         className,
       )}
       {...props}

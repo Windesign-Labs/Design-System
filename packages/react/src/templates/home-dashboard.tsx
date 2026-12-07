@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { RiDownloadLine } from "@remixicon/react";
+import { DownloadIcon } from "../icons/generated/download";
 import { Button } from "../components/button/button";
 import { DashboardSidebar, DASHBOARD_NAV } from "../blocks/sidebar/dashboard-sidebar";
 import { DataTableExample } from "../blocks/data-table/data-table";
@@ -38,7 +38,7 @@ export function HomeDashboard({ className }: TemplateProps) {
         title="Good morning, Alex"
         description="Here's how the store is doing this year."
         actions={
-          <Button variant="secondary" size="sm" leadingIcon={RiDownloadLine}>
+          <Button variant="secondary" size="sm" leadingIcon={DownloadIcon}>
             Export
           </Button>
         }
@@ -46,7 +46,7 @@ export function HomeDashboard({ className }: TemplateProps) {
         <StatCards variant="plain" columns={2} />
         <div className="grid gap-4 @4xl:grid-cols-2">
           <RevenueChartCard />
-          <OrdersChartCard />
+          <OrdersChartCard title="Orders, this year" />
         </div>
         <DataTableExample pageSize={6} />
       </TemplatePage>

@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { InPreview } from "./fit-preview";
-import { RiFileTextLine, RiGitBranchLine, RiMailLine, RiPencilLine, RiRestartLine, RiSparkling2Line, RiUserLine, RiHashtag } from "@remixicon/react";
+import { EditIcon, FileTextIcon, GitBranchIcon, HashtagIcon, MailIcon, RefreshIcon, SparklesIcon, UserIcon } from "@agenticuix/react";
 import {
   Button,
   CommandGroup,
@@ -13,8 +13,8 @@ import {
   type FileNode,
   type RunDrawerStep,
   type RunLogLine,
-} from "@windesign-ds/react";
-import { RiCalendarLine, RiHome5Line, RiSettings3Line, RiTeamLine, RiAddLine, RiSearchLine } from "@remixicon/react";
+} from "@agenticuix/react";
+import { CalendarIcon, HomeIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from "@agenticuix/react";
 
 /* ── Story helpers ──────────────────────────────────────────────────────── */
 
@@ -58,7 +58,7 @@ export function Stage({ children, onReplay, className = "", minHeight = 320 }: {
   return (
     <div className={`relative flex w-full items-center justify-center rounded-panel bg-sunken p-6 pt-12 sm:p-10 ${className}`} style={{ minHeight }}>
       {onReplay && (
-        <Button size="xs" variant="secondary" leadingIcon={RiRestartLine} onPress={onReplay} className="absolute end-3 top-3">
+        <Button size="xs" variant="secondary" leadingIcon={RefreshIcon} onPress={onReplay} className="absolute end-3 top-3">
           Replay
         </Button>
       )}
@@ -127,13 +127,13 @@ export function ZoomBarDemo() {
 }
 
 const RUN_PLAN: (Omit<RunDrawerStep, "status" | "duration"> & { duration: number; log: [number, RunLogLine["level"], string][] })[] = [
-  { id: "form", label: "Demo request form", icon: RiFileTextLine, start: 0, duration: 300, input: { trigger: "form.submitted" }, output: { company: "Northwind", seats: "40" }, log: [[0, "info", "Run 2088 started by a form submission"], [280, "debug", "Parsed 6 fields"]] },
-  { id: "score", label: "Research and score", icon: RiSparkling2Line, start: 300, duration: 2600, calls: [{ id: "c1", label: "Model, reads the input", start: 320, duration: 600 }, { id: "c2", label: "Web search, company size", start: 950, duration: 1100 }, { id: "c3", label: "Model, writes the score", start: 2100, duration: 760 }], input: { company: "Northwind" }, output: { score: "82", segment: "Mid-market" }, log: [[320, "info", "Reading the request"], [950, "info", "Searching for northwind.test"], [2050, "warn", "One source timed out, using the other two"], [2850, "info", "Scored 82 of 100"]] },
-  { id: "route", label: "Route by score", icon: RiGitBranchLine, start: 2900, duration: 200, input: { score: "82" }, output: { branch: "Sales" }, log: [[3050, "debug", "82 ≥ 70, routing to Sales"]] },
-  { id: "draft", label: "Draft the reply", icon: RiPencilLine, start: 3100, duration: 2200, calls: [{ id: "c4", label: "Model, drafts the email", start: 3120, duration: 2100 }], input: { tone: "Warm" }, output: { words: "142" }, log: [[3150, "info", "Drafting a reply in a warm tone"], [5250, "info", "Draft ready, 142 words"]] },
-  { id: "owner", label: "Assign an owner", icon: RiUserLine, start: 5300, duration: 400, input: { region: "EMEA" }, output: { owner: "Sam" }, log: [[5650, "info", "Assigned to Sam"]] },
-  { id: "send", label: "Send the email", icon: RiMailLine, start: 5700, duration: 900, input: { to: "lead@northwind.test" }, output: { status: "Sent" }, log: [[6550, "info", "Email sent"]] },
-  { id: "notify", label: "Post to #leads", icon: RiHashtag, start: 6600, duration: 500, input: { channel: "#leads" }, output: { status: "Posted" }, log: [[7050, "info", "Posted to #leads"], [7100, "info", "Run succeeded"]] },
+  { id: "form", label: "Demo request form", icon: FileTextIcon, start: 0, duration: 300, input: { trigger: "form.submitted" }, output: { company: "Northwind", seats: "40" }, log: [[0, "info", "Run 2088 started by a form submission"], [280, "debug", "Parsed 6 fields"]] },
+  { id: "score", label: "Research and score", icon: SparklesIcon, start: 300, duration: 2600, calls: [{ id: "c1", label: "Model, reads the input", start: 320, duration: 600 }, { id: "c2", label: "Web search, company size", start: 950, duration: 1100 }, { id: "c3", label: "Model, writes the score", start: 2100, duration: 760 }], input: { company: "Northwind" }, output: { score: "82", segment: "Mid-market" }, log: [[320, "info", "Reading the request"], [950, "info", "Searching for northwind.test"], [2050, "warn", "One source timed out, using the other two"], [2850, "info", "Scored 82 of 100"]] },
+  { id: "route", label: "Route by score", icon: GitBranchIcon, start: 2900, duration: 200, input: { score: "82" }, output: { branch: "Sales" }, log: [[3050, "debug", "82 ≥ 70, routing to Sales"]] },
+  { id: "draft", label: "Draft the reply", icon: EditIcon, start: 3100, duration: 2200, calls: [{ id: "c4", label: "Model, drafts the email", start: 3120, duration: 2100 }], input: { tone: "Warm" }, output: { words: "142" }, log: [[3150, "info", "Drafting a reply in a warm tone"], [5250, "info", "Draft ready, 142 words"]] },
+  { id: "owner", label: "Assign an owner", icon: UserIcon, start: 5300, duration: 400, input: { region: "EMEA" }, output: { owner: "Sam" }, log: [[5650, "info", "Assigned to Sam"]] },
+  { id: "send", label: "Send the email", icon: MailIcon, start: 5700, duration: 900, input: { to: "lead@northwind.test" }, output: { status: "Sent" }, log: [[6550, "info", "Email sent"]] },
+  { id: "notify", label: "Post to #leads", icon: HashtagIcon, start: 6600, duration: 500, input: { channel: "#leads" }, output: { status: "Posted" }, log: [[7050, "info", "Posted to #leads"], [7100, "info", "Run succeeded"]] },
 ];
 const RUN_TOTAL = 7100;
 
@@ -196,14 +196,14 @@ export function AskPaletteDemo() {
       <div className="flex w-full max-w-lg flex-col gap-3">
         <CommandMenu aria-label="Commands" placeholder="Jump to, run, or ask the agent…" onAsk={(q) => setLast(`Sent to the agent: “${q}”`)} onAction={(k) => setLast(`Ran: ${String(k)}`)} className="max-h-96 shadow-overlay">
           <CommandGroup title="Go to">
-            <CommandItem id="home" icon={RiHome5Line} shortcut={["G", "H"]}>Home</CommandItem>
-            <CommandItem id="calendar" icon={RiCalendarLine} shortcut={["G", "C"]}>Calendar</CommandItem>
-            <CommandItem id="team" icon={RiTeamLine}>Team</CommandItem>
+            <CommandItem id="home" icon={HomeIcon} shortcut={["G", "H"]}>Home</CommandItem>
+            <CommandItem id="calendar" icon={CalendarIcon} shortcut={["G", "C"]}>Calendar</CommandItem>
+            <CommandItem id="team" icon={UsersIcon}>Team</CommandItem>
           </CommandGroup>
           <CommandGroup title="Actions">
-            <CommandItem id="new" icon={RiAddLine} shortcut={["N"]}>New project</CommandItem>
-            <CommandItem id="search" icon={RiSearchLine} keywords={["find"]}>Search files</CommandItem>
-            <CommandItem id="settings" icon={RiSettings3Line}>Settings</CommandItem>
+            <CommandItem id="new" icon={PlusIcon} shortcut={["N"]}>New project</CommandItem>
+            <CommandItem id="search" icon={SearchIcon} keywords={["find"]}>Search files</CommandItem>
+            <CommandItem id="settings" icon={SettingsIcon}>Settings</CommandItem>
           </CommandGroup>
         </CommandMenu>
         <p aria-live="polite" className="min-h-5 text-center text-body-sm text-fg-secondary">{last ?? "Type anything: the last row hands it to the agent."}</p>

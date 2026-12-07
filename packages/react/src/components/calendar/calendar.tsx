@@ -16,24 +16,21 @@ import { cx } from "../../utils/cx";
  * be chosen (booked, closed) while keeping them focusable.
  */
 
-const FRAME = "inline-flex flex-col gap-3 rounded-surface border border-line bg-surface p-4";
-/** No box of its own: for a calendar that already sits inside a card or panel. */
-const BARE = "inline-flex flex-col gap-3";
+// The same look as the DatePicker popover: a sunken panel holding white month cards.
+const FRAME = "inline-flex flex-col gap-2 rounded-panel border border-line bg-sunken p-2";
 
 export interface CalendarProps<T extends DateValue> extends Omit<AriaCalendarProps<T>, "className" | "visibleDuration"> {
   /** Shown under the grid when the value is invalid. */
   errorMessage?: string;
-  /** "card" draws its own bordered box. "bare" has none, for use inside a card or panel. Default "card". */
-  variant?: "card" | "bare";
   className?: string;
 }
 
-export function Calendar<T extends DateValue>({ errorMessage, variant = "card", className, ...props }: CalendarProps<T>) {
+export function Calendar<T extends DateValue>({ errorMessage, className, ...props }: CalendarProps<T>) {
   return (
-    <AriaCalendar {...props} className={cx(variant === "bare" ? BARE : FRAME, className)}>
-      <MonthPanel offset={0} showPrev showNext bare />
+    <AriaCalendar {...props} className={cx(FRAME, className)}>
+      <MonthPanel offset={0} showPrev showNext />
       {errorMessage && (
-        <Text slot="errorMessage" className={FIELD_ERROR}>
+        <Text slot="errorMessage" className={cx(FIELD_ERROR, "px-2 pb-1")}>
           {errorMessage}
         </Text>
       )}
@@ -52,13 +49,13 @@ export function RangeCalendar<T extends DateValue>({ visibleMonths = 1, errorMes
   return (
     <AriaRangeCalendar {...props} visibleDuration={{ months: visibleMonths }} className={cx(FRAME, className)}>
       {/* Side by side from md; a shrink-to-fit frame would otherwise always wrap. */}
-      <div className="flex flex-col gap-6 md:flex-row md:gap-8">
+      <div className="flex flex-col gap-2 md:flex-row">
         {Array.from({ length: visibleMonths }, (_, i) => (
-          <MonthPanel key={i} offset={i} showPrev={i === 0} showNext={i === visibleMonths - 1} bare />
+          <MonthPanel key={i} offset={i} showPrev={i === 0} showNext={i === visibleMonths - 1} />
         ))}
       </div>
       {errorMessage && (
-        <Text slot="errorMessage" className={FIELD_ERROR}>
+        <Text slot="errorMessage" className={cx(FIELD_ERROR, "px-2 pb-1")}>
           {errorMessage}
         </Text>
       )}

@@ -1,4 +1,7 @@
+"use client";
+
 import { cx } from "../../utils/cx";
+import { useAmbientRest } from "../shared";
 
 /**
  * LightRays: shafts of light falling from the top of a panel and rocking
@@ -21,8 +24,9 @@ const RAYS = [
 ];
 
 export function LightRays({ className }: LightRaysProps) {
+  const rest = useAmbientRest<HTMLDivElement>();
   return (
-    <div aria-hidden className={cx("pointer-events-none absolute inset-0 overflow-hidden", className)}>
+    <div ref={rest} aria-hidden className={cx("bui-ambient-bg pointer-events-none absolute inset-0 overflow-hidden", className)}>
       {RAYS.map((ray, i) => (
         <span
           key={i}

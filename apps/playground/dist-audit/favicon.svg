@@ -1,0 +1,6 @@
+<!-- The header's logo mark: Remix Icon "shapes-fill" (Apache-2.0) in paper-50 on lagoon-600.
+     Favicons can't read the page's tokens, so the two colours are their sRGB values. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#137875"/>
+  <path transform="translate(6 6) scale(0.8333)" fill="#f5fbfb" d="M11.9998 1L18 11H6L11.9998 1ZM13 13.5H21V21.5H13V13.5ZM6.75 22C9.37335 22 11.5 19.8734 11.5 17.25C11.5 14.6266 9.37335 12.5 6.75 12.5C4.12665 12.5 2 14.6266 2 17.25C2 19.8734 4.12665 22 6.75 22Z"/>
+</svg>

@@ -11,15 +11,20 @@
     "packages/react",
     "packages/cli",
     "apps/playground",
-    "packages/mcp"
+    "packages/mcp",
+    "apps/license-server"
   ],
   "scripts": {
-    "build:tokens": "npm run build -w @windesign-ds/tokens",
-    "dev": "npm run dev -w @windesign-ds/playground",
+    "build:tokens": "npm run build -w @agenticuix/tokens",
+    "dev": "npm run dev -w @agenticuix/playground",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "build": "npm run build -w @windesign-ds/playground",
-    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
+    "build": "npm run build -w @agenticuix/playground",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "postinstall": "node tools/pro/overlay.mjs",
+    "pro:sync": "node tools/pro/overlay.mjs",
+    "pro:save": "node tools/pro/overlay.mjs --save",
+    "pro:off": "node tools/pro/overlay.mjs --off"
   },
   "engines": {
     "node": ">=20.19"

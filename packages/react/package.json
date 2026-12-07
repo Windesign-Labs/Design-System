@@ -1,5 +1,5 @@
 {
-  "name": "@windesign-ds/react",
+  "name": "@agenticuix/react",
   "version": "0.2.0",
   "description": "Accessible React components on React Aria, styled through Windesign design tokens and Tailwind CSS v4.",
   "keywords": [
@@ -27,7 +27,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "windesign-source": "./src/index.ts",
+      "windesign-source": "./src/all.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -37,20 +37,18 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "rules",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "README.md"
   ],
   "scripts": {
     "build": "vite build -c build.config.ts && tsc -p tsconfig.build.json",
-    "prepack": "node ../../tools/release/copy-legal.mjs && npm run build",
+    "prepack": "node ../../tools/release/copy-legal.mjs && npm run build && node ../../tools/pro/check-dist.mjs",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@remixicon/react": "^4.9.0",
     "@tanstack/react-table": "^8.21.3",
     "motion": "^12.43.0",
     "react-aria": "^3.53.1",

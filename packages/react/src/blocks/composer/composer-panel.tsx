@@ -3,11 +3,12 @@
 import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { TextArea, TextField } from "react-aria-components";
-import { RiArrowUpLine, RiAttachment2, RiStopFill } from "@remixicon/react";
-import type { IconComponent } from "../../components/button/button";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { PaperclipIcon } from "../../icons/generated/paperclip";
+import { StopSolidIcon } from "../../icons/generated/stop";
+import { Button, type IconComponent } from "../../components/button/button";
 import { IconButton } from "../../components/buttons/icon-button";
 import { Select, SelectItem } from "../../components/select/select";
-import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
 /**
@@ -93,9 +94,12 @@ export function ComposerPanel({
     <form
       onSubmit={submit}
       className={cx(
-        "flex w-full flex-col gap-1 rounded-3xl border border-line bg-surface p-2 shadow-raised transition-[border-color]",
-        // The message field draws no outline of its own; the panel carries the focus ring.
-        "has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-focus",
+        // The same shell as every text field: the soft field edge at rest, a
+        // darker edge on hover and the 2px focus edge while you type, all
+        // easing in and out rather than snapping.
+        "flex w-full flex-col gap-1 rounded-panel bg-surface p-2 shadow-raised ring ring-inset ring-line-field",
+        "transition-[box-shadow,background-color] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none",
+        "hover:not-has-[textarea:focus]:ring-line-field-hover has-[textarea:focus]:ring-emphasis has-[textarea:focus]:ring-focus",
         className,
       )}
     >
@@ -110,14 +114,14 @@ export function ComposerPanel({
               submit();
             }
           }}
-          className="field-sizing-content max-h-48 min-h-12 w-full resize-none bg-transparent px-2.5 py-2 text-body-md text-fg caret-accent-500 outline-none placeholder:text-fg-placeholder"
+          className="field-sizing-content max-h-48 min-h-12 w-full resize-none bg-transparent px-2.5 py-2 text-body-md text-fg caret-accent-500 outline-none placeholder:text-fg-tertiary"
         />
       </TextField>
 
       <div className="flex items-center gap-1.5">
         {onAttach && (
           <>
-            <IconButton icon={RiAttachment2} size="small" aria-label="Attach files" onClick={() => fileInput.current?.click()} />
+            <IconButton icon={PaperclipIcon} size="small" aria-label="Attach files" onClick={() => fileInput.current?.click()} />
             <input
               ref={fileInput}
               type="file"
@@ -147,23 +151,9 @@ export function ComposerPanel({
             ))}
           </Select>
           {isBusy ? (
-            <button
-              type="button"
-              onClick={onStop}
-              aria-label="Stop"
-              className={cx("flex size-8 items-center justify-center rounded-control-sm bg-strong text-fg transition-colors hover:bg-strong-hover", focusRingNative)}
-            >
-              <RiStopFill aria-hidden className="size-3.5" />
-            </button>
+            <Button variant="secondary" size="sm" iconOnly leadingIcon={StopSolidIcon} aria-label="Stop" onPress={onStop} />
           ) : (
-            <button
-              type="submit"
-              aria-label="Send"
-              disabled={!canSend}
-              className={cx("bg-action-primary flex size-8 items-center justify-center rounded-control-sm text-on-action transition-opacity disabled:opacity-40", focusRingNative)}
-            >
-              <RiArrowUpLine aria-hidden className="size-4" />
-            </button>
+            <Button type="submit" size="sm" iconOnly leadingIcon={ArrowUpIcon} aria-label="Send" isDisabled={!canSend} />
           )}
         </div>
       </div>

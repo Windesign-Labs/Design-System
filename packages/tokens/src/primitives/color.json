@@ -1420,6 +1420,10 @@
         "$type": "color",
         "$value": "oklch(76.5% 0.027 251)"
       },
+      "450": {
+        "$type": "color",
+        "$value": "oklch(69% 0.027 252)"
+      },
       "500": {
         "$type": "color",
         "$value": "oklch(62% 0.028 253)"

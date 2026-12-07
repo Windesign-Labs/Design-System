@@ -38,19 +38,29 @@ export interface BottomNavigationProps {
 }
 
 export function BottomNavigation({ "aria-label": ariaLabel, items, currentId, onNavigate, fixed = false, className }: BottomNavigationProps) {
+  const currentIndex = items.findIndex((item) => item.id === currentId);
   return (
     <nav
       aria-label={ariaLabel}
-      className={cx("bui-bottom-nav border-t border-line bg-surface", fixed && "fixed inset-x-0 bottom-0 z-40", className)}
+      className={cx("bui-bottom-nav relative border-t border-line bg-surface", fixed && "fixed inset-x-0 bottom-0 z-40", className)}
       style={fixed ? { paddingBottom: "env(safe-area-inset-bottom)" } : undefined}
     >
+      {/* One mark, a column wide, slides to the current item instead of each item switching its own on and off. */}
+      {currentIndex >= 0 && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute start-0 top-0 z-10 h-0.5 transition-[translate] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none rtl:[--ds-dir:-1]"
+          style={{ width: `${100 / items.length}%`, translate: `calc(${currentIndex * 100}% * var(--ds-dir, 1)) 0` }}
+        >
+          <span className="bui-bottom-nav-mark absolute inset-x-1/4 inset-y-0 rounded-full bg-accent-600" />
+        </div>
+      )}
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map((item) => {
           const current = item.id === currentId;
           const Glyph = current && item.activeIcon ? item.activeIcon : item.icon;
           const content = (
             <>
-              <span aria-hidden className={cx("bui-bottom-nav-mark absolute inset-x-1/4 top-0 h-0.5 rounded-full bg-accent-600 transition-opacity duration-(--ds-motion-duration-base)", current ? "opacity-100" : "opacity-0")} />
               <span className="relative">
                 <Glyph aria-hidden className="size-5.5" />
                 {item.badge ? (
@@ -66,7 +76,7 @@ export function BottomNavigation({ "aria-label": ariaLabel, items, currentId, on
             </>
           );
           const classes = cx(
-            "bui-bottom-nav-item relative flex h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xs transition-colors duration-(--ds-motion-duration-fast)",
+            "bui-bottom-nav-item relative flex h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xs transition-colors duration-(--ds-motion-duration-moderate) ease-out",
             current ? "text-fg" : "text-fg-secondary hover:text-fg",
             focusRingNative,
             "focus-visible:-outline-offset-2",

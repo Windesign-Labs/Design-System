@@ -5,20 +5,16 @@
 import { useTemplateCopy } from "../../foundations/template-copy";
 
 import { useState, type ComponentType } from "react";
-import {
-  RiArrowDownCircleFill,
-  RiArrowUpCircleFill,
-  RiBox3Line,
-  RiChatSmile2Line,
-  RiCoinsFill,
-  RiGroupFill,
-  RiGroupLine,
-  RiIndeterminateCircleFill,
-  RiInformationFill,
-  RiRefund2Fill,
-  RiShoppingBasket2Fill,
-  RiShoppingBasketLine,
-} from "@remixicon/react";
+import { ArrowDownCircleSolidIcon } from "../../icons/generated/arrow-down-circle";
+import { ArrowUpCircleSolidIcon } from "../../icons/generated/arrow-up-circle";
+import { BoxIcon } from "../../icons/generated/box";
+import { CoinsSolidIcon } from "../../icons/generated/coins";
+import { InfoCircleSolidIcon } from "../../icons/generated/info-circle";
+import { MessageSmileIcon } from "../../icons/generated/message-smile";
+import { MinusCircleSolidIcon } from "../../icons/generated/minus-circle";
+import { ReceiptSolidIcon } from "../../icons/generated/receipt";
+import { ShoppingBasketIcon, ShoppingBasketSolidIcon } from "../../icons/generated/shopping-basket";
+import { UsersIcon, UsersSolidIcon } from "../../icons/generated/users";
 import { Focusable } from "react-aria-components";
 import { Chip } from "../../components/badges/chip";
 import { Tooltip, TooltipTrigger } from "../../components/tooltip/tooltip";
@@ -59,15 +55,15 @@ export type Stat = {
 };
 
 const DEFAULT_STATS: Stat[] = [
-  { icon: RiGroupLine, label: "Customers", value: "14,592", delta: "+5.3%", deltaColor: "lime" },
-  { icon: RiBox3Line, label: "Unit sold", value: "385", delta: "-2.1%", deltaColor: "rose" },
-  { icon: RiShoppingBasketLine, label: "Orders", value: "1,394", delta: "0.00%", deltaColor: "neutral" },
-  { icon: RiChatSmile2Line, label: "Support tickets", value: "708", delta: "+12.8%", deltaColor: "lime" },
+  { icon: UsersIcon, label: "Customers", value: "14,592", delta: "+5.3%", deltaColor: "lime" },
+  { icon: BoxIcon, label: "Units sold", value: "385", delta: "-2.1%", deltaColor: "rose" },
+  { icon: ShoppingBasketIcon, label: "Orders, this month", value: "1,394", delta: "No change", deltaColor: "neutral" },
+  { icon: MessageSmileIcon, label: "Support tickets", value: "708", delta: "+12.8%", deltaColor: "lime" },
 ];
 
 const DEFAULT_FOOTER_STATS: Stat[] = [
   {
-    icon: RiCoinsFill,
+    icon: CoinsSolidIcon,
     label: "Total revenue",
     value: "$152,313.92",
     delta: "16%",
@@ -76,7 +72,7 @@ const DEFAULT_FOOTER_STATS: Stat[] = [
     hint: "Gross revenue across every channel this month, before refunds. The change is against the same days last month.",
   },
   {
-    icon: RiShoppingBasket2Fill,
+    icon: ShoppingBasketSolidIcon,
     label: "Total orders",
     value: "25,162",
     delta: "20%",
@@ -85,7 +81,7 @@ const DEFAULT_FOOTER_STATS: Stat[] = [
     hint: "Checkouts completed this month, repeat purchases included. The change is against the same days last month.",
   },
   {
-    icon: RiGroupFill,
+    icon: UsersSolidIcon,
     label: "New customers",
     value: "3,847",
     delta: "8.1%",
@@ -94,7 +90,7 @@ const DEFAULT_FOOTER_STATS: Stat[] = [
     hint: "People who bought for the first time this month. The change is against the same days last month.",
   },
   {
-    icon: RiRefund2Fill,
+    icon: ReceiptSolidIcon,
     label: "Refunds",
     value: "$4,209.44",
     delta: "2.4%",
@@ -119,17 +115,17 @@ const DELTA_STYLES: Record<
   { icon: IconComponent; className: string; pill: string }
 > = {
   lime: {
-    icon: RiArrowUpCircleFill,
+    icon: ArrowUpCircleSolidIcon,
     className: "text-tag-lime-fg",
     pill: "bg-tag-lime",
   },
   rose: {
-    icon: RiArrowDownCircleFill,
+    icon: ArrowDownCircleSolidIcon,
     className: "text-tag-rose-fg",
     pill: "bg-tag-rose",
   },
   neutral: {
-    icon: RiIndeterminateCircleFill,
+    icon: MinusCircleSolidIcon,
     className: "text-fg-secondary",
     pill: "bg-sunken",
   },
@@ -170,7 +166,7 @@ function StatHint({ label, hint }: { label: string; hint: string }) {
           onClick={() => setOpen((isOpen) => !isOpen)}
           className="flex shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary transition-colors duration-(--ds-motion-duration-base) ease-out hover:text-icon focus-visible:outline-2 focus-visible:outline-focus"
         >
-          <RiInformationFill className="size-5" aria-hidden />
+          <InfoCircleSolidIcon className="size-5" aria-hidden />
         </button>
       </Focusable>
       <Tooltip size="md">{hint}</Tooltip>

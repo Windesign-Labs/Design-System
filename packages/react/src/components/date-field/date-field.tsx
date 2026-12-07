@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { DateField as AriaDateField, DateInput, DateSegment, TimeField as AriaTimeField } from "react-aria-components";
 import type { DateFieldProps as AriaDateFieldProps, DateValue, TimeFieldProps as AriaTimeFieldProps, TimeValue, ValidationResult } from "react-aria-components";
-import { RiCalendarLine, RiTimeLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { ClockIcon } from "../../icons/generated/clock";
 import type { IconComponent } from "../button/button";
 import { FIELD_SEGMENT, fieldShell, type FieldSize } from "../../recipes/field";
 import { cx } from "../../utils/cx";
@@ -87,7 +88,7 @@ const pickIcon = (icon: IconComponent | null | undefined, hideIcon: boolean | un
 export interface DateFieldProps<T extends DateValue> extends Omit<AriaDateFieldProps<T>, "className" | "children">, SharedProps {}
 
 export function DateField<T extends DateValue>({ label, description, errorMessage, size = "md", icon, hideIcon, className, ...props }: DateFieldProps<T>) {
-  const Icon = pickIcon(icon, hideIcon, RiCalendarLine);
+  const Icon = pickIcon(icon, hideIcon, CalendarIcon);
   return (
     <AriaDateField {...props} className={cx("group flex w-full flex-col gap-1", className)}>
       {({ isInvalid }) => (
@@ -100,7 +101,7 @@ export function DateField<T extends DateValue>({ label, description, errorMessag
 export interface TimeFieldProps<T extends TimeValue> extends Omit<AriaTimeFieldProps<T>, "className" | "children">, SharedProps {}
 
 export function TimeField<T extends TimeValue>({ label, description, errorMessage, size = "md", icon, hideIcon, className, ...props }: TimeFieldProps<T>) {
-  const Icon = pickIcon(icon, hideIcon, RiTimeLine);
+  const Icon = pickIcon(icon, hideIcon, ClockIcon);
   return (
     <AriaTimeField {...props} className={cx("group flex w-full flex-col gap-1", className)}>
       {({ isInvalid }) => (

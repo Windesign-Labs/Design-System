@@ -39,9 +39,9 @@ It has three parts that work together.
 
 | Way | Best for | Command |
 |---|---|---|
-| npm package | Apps that want updates with a version bump | \`npm install @windesign-ds/react @windesign-ds/styles\` |
-| CLI | Teams that want to own and edit the source | \`npx windesign-ds@latest add button\` |
-| MCP server | Building with Claude Code, Cursor or VS Code | \`claude mcp add windesign -- npx -y @windesign-ds/mcp\` |
+| npm package | Apps that want updates with a version bump | \`npm install @agenticuix/react @agenticuix/styles\` |
+| CLI | Teams that want to own and edit the source | \`npx agenticuix@latest add button\` |
+| MCP server | Building with Claude Code, Cursor or VS Code | \`claude mcp add windesign -- npx -y @agenticuix/mcp\` |
 
 All three give the same components and the same tokens.
 
@@ -65,7 +65,7 @@ const installation = `
 ## 1. Install the packages
 
 \`\`\`bash
-npm install @windesign-ds/react @windesign-ds/styles
+npm install @agenticuix/react @agenticuix/styles
 \`\`\`
 
 You also need Tailwind CSS 4 set up in the project. In a Vite app that is the \`@tailwindcss/vite\` plugin; in Next.js it is \`@tailwindcss/postcss\`.
@@ -76,11 +76,11 @@ Import Tailwind, then the theme. The theme replaces Tailwind's palette with the 
 
 \`\`\`css
 @import "tailwindcss";
-@import "@windesign-ds/styles/fonts.css";
-@import "@windesign-ds/styles/tailwind.css";
+@import "@agenticuix/styles/fonts.css";
+@import "@agenticuix/styles/tailwind.css";
 
 /* Let Tailwind see the classes the components use. */
-@source "../node_modules/@windesign-ds/react/dist";
+@source "../node_modules/@agenticuix/react/dist";
 \`\`\`
 
 ## 3. Turn on the card style
@@ -96,7 +96,7 @@ Put \`data-shape="cawar"\` on \`<html>\`. This gives every corner the smooth squ
 \`ThemeProvider\` applies light or dark and the accent, and remembers each choice between visits.
 
 \`\`\`tsx
-import { ThemeProvider } from "@windesign-ds/react";
+import { ThemeProvider } from "@agenticuix/react";
 import "./styles.css";
 
 createRoot(root).render(
@@ -109,7 +109,7 @@ createRoot(root).render(
 ## 5. Use a component
 
 \`\`\`tsx
-import { Button, Card, CardHeader, CardPanel } from "@windesign-ds/react";
+import { Button, Card, CardHeader, CardPanel } from "@agenticuix/react";
 
 export function Invoices() {
   return (
@@ -126,8 +126,8 @@ export function Invoices() {
 If you would rather own the code, the CLI copies a component and everything it uses into your project.
 
 \`\`\`bash
-npx windesign-ds@latest init
-npx windesign-ds@latest add button select date-picker
+npx agenticuix@latest init
+npx agenticuix@latest add button select date-picker
 \`\`\`
 
 \`init\` also asks the project questions and installs the design-team rules. See [CLI](#/docs/cli).
@@ -145,7 +145,7 @@ const cli = `
 The CLI copies components into your project as source, asks the project questions, and checks a deployed site.
 
 \`\`\`bash
-npx windesign-ds@latest <command>
+npx agenticuix@latest <command>
 \`\`\`
 
 ## Commands
@@ -161,7 +161,7 @@ npx windesign-ds@latest <command>
 ## init
 
 \`\`\`bash
-npx windesign-ds@latest init
+npx agenticuix@latest init
 \`\`\`
 
 It writes \`windesign.json\`, copies the rules to \`.windesign/rules\`, and adds a short block to \`AGENTS.md\` (and \`CLAUDE.md\` if the project has one) so AI tools find the rules by themselves.
@@ -181,8 +181,8 @@ In a script or CI, pass \`-y\`. The defaults are saved and marked as not confirm
 ## add
 
 \`\`\`bash
-npx windesign-ds@latest add context-menu
-npx windesign-ds@latest add dynamic-island animated-number
+npx agenticuix@latest add context-menu
+npx agenticuix@latest add dynamic-island animated-number
 \`\`\`
 
 Files go to \`src/components/windesign\` unless you chose another folder. A file you have changed is never replaced without asking; pass \`-o\` to overwrite.
@@ -190,7 +190,7 @@ Files go to \`src/components/windesign\` unless you chose another folder. A file
 ## check
 
 \`\`\`bash
-npx windesign-ds@latest check https://your-site.example/ --pages /,/invoices
+npx agenticuix@latest check https://your-site.example/ --pages /,/invoices
 \`\`\`
 
 It needs Playwright in the project. See [Visual check](#/docs/visual-check) for what it tests.
@@ -279,7 +279,7 @@ The MCP server tells an AI coding tool which components exist, their props and e
 ## Connect it
 
 \`\`\`bash
-claude mcp add windesign -- npx -y @windesign-ds/mcp
+claude mcp add windesign -- npx -y @agenticuix/mcp
 \`\`\`
 
 For Cursor, VS Code, Claude Desktop and Windsurf, see [Use with AI](#/ai). It runs on your computer through npx: nothing to host and no account.
@@ -314,7 +314,9 @@ The free tier is MIT licensed. You can use it in personal and commercial project
 
 ## Pro
 
-A Pro licence is for one developer. Designers, testers and clients who only use the finished product don't need a seat.
+A Pro licence is for one developer, on up to three computers. Designers, testers and clients who only use the finished product don't need a seat.
+
+Activate it with \`npx agenticuix login <licence-key>\`, using the key from your purchase email. The same licence unlocks Pro in the MCP server (\`activate_license\`). In CI, set \`AGENTICUIX_LICENSE_KEY\`. \`npx agenticuix logout\` frees a computer's seat.
 
 **You can**
 
@@ -331,7 +333,7 @@ A Pro licence is for one developer. Designers, testers and clients who only use 
 
 ## Teams
 
-A team licence covers the number of developers you choose at checkout. Each developer gets a seat.
+A Team licence covers up to five developers in one company (15 computers). Each developer gets a seat.
 
 ## Updates
 
@@ -345,11 +347,15 @@ Parts of the library are adapted from other MIT projects. Their notices ship in 
 const faq = `
 ## Is it really free to start?
 
-Yes. The base components, the theme, the CLI, the MCP server and the design-team rules are free and MIT licensed. No account and no card.
+Yes. The base components, the theme, every Smart Icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
 
 ## What does Pro add?
 
-Blocks, charts, templates, the agent kit and the effects, plus updates for as long as your plan says.
+The agent kit, blocks, the rest of the charts, templates and effects, animated icons, and the agentic setup (design-team rules, intake questions and the visual check for AI agents), plus updates for as long as your plan says.
+
+## How do I get Pro into my project?
+
+Buy a plan; your licence key arrives by email. Run \`npx agenticuix login <key>\`, then \`npx agenticuix add <name>\` for any Pro component. The CLI fetches Pro source from the licence server, which checks your key on every download.
 
 ## Is it a subscription?
 

@@ -15,7 +15,9 @@ import {
 } from "react-aria-components";
 import type { DatePickerProps as AriaDatePickerProps, DateValue, ValidationResult } from "react-aria-components";
 import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
-import { RiArrowLeftSLine, RiArrowRightSLine, RiCalendarLine } from "@remixicon/react";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { FIELD_BUTTON, FIELD_DESCRIPTION, FIELD_LABEL, FIELD_SEGMENT, fieldShell, type FieldSize } from "../../recipes/field";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -49,7 +51,7 @@ export function DatePickerField<T extends DateValue>({ label, description, error
               {(segment) => <DateSegment segment={segment} className={FIELD_SEGMENT} />}
             </DateInput>
             <AriaButton aria-label="Open calendar" className={FIELD_BUTTON}>
-              <RiCalendarLine aria-hidden className="size-4" />
+              <CalendarIcon aria-hidden className="size-4" />
             </AriaButton>
           </Group>
           {description && !isInvalid && <FieldDescription>{description}</FieldDescription>}
@@ -130,7 +132,6 @@ export function MonthField({
       {label && (
         <span id={labelId} className={cx(FIELD_LABEL, "cursor-default")}>
           {label}
-          {isRequired && <span aria-hidden className="text-fg-danger">*</span>}
         </span>
       )}
       <DialogTrigger onOpenChange={(open) => open && setYear((current ?? today(getLocalTimeZone())).year)}>
@@ -141,7 +142,7 @@ export function MonthField({
           className={(state) => cx(fieldShell(state, size), "cursor-pointer justify-between text-start text-body-md", focusRing)}
         >
           <span className={cx("min-w-0 flex-1 truncate", shown ? "text-fg" : "text-fg-tertiary")}>{shown ?? placeholder}</span>
-          <RiCalendarLine aria-hidden className="size-4 shrink-0 text-icon-tertiary" />
+          <CalendarIcon aria-hidden className="size-4 shrink-0 text-icon-tertiary" />
         </AriaButton>
         <Popover offset={4} placement="bottom start" className={popoverClassName}>
           <Dialog aria-label={typeof label === "string" ? label : (ariaLabel ?? "Month")} className="outline-none">
@@ -149,11 +150,11 @@ export function MonthField({
               <div className="flex w-72 flex-col gap-3 rounded-surface border border-line bg-surface p-3">
                 <div className="flex items-center justify-between">
                   <AriaButton aria-label="Previous year" onPress={() => setYear((y) => y - 1)} className={FIELD_BUTTON}>
-                    <RiArrowLeftSLine aria-hidden className="size-4 rtl:-scale-x-100" />
+                    <ChevronLeftIcon aria-hidden className="size-4 rtl:-scale-x-100" />
                   </AriaButton>
                   <span className="text-body-md-strong tabular-nums text-fg">{year}</span>
                   <AriaButton aria-label="Next year" onPress={() => setYear((y) => y + 1)} className={FIELD_BUTTON}>
-                    <RiArrowRightSLine aria-hidden className="size-4 rtl:-scale-x-100" />
+                    <ChevronRightIcon aria-hidden className="size-4 rtl:-scale-x-100" />
                   </AriaButton>
                 </div>
                 <div className="grid grid-cols-3 gap-1">

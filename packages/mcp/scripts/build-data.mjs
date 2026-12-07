@@ -11,7 +11,7 @@
 // The server reads these at start-up, so answers never need the repo or the
 // network and always match the version the server was published with.
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -28,12 +28,12 @@ const posix = (p) => p.split("\\").join("/");
 /* ── 1. The CLI's registry: every entry, its exports, files and packages ── */
 
 // Always rebuild it, so the MCP data never lags behind the source.
-execFileSync(process.execPath, [join(cliRoot, "scripts/build-registry.mjs")], { stdio: "inherit" });
+execFileSync(process.execPath, [join(cliRoot, "scripts/build-registry.mjs"), ...process.argv.slice(2)], { stdio: "inherit" });
 const registry = JSON.parse(readFileSync(registryFile, "utf8"));
 
 /* ── 2. Props and descriptions, from the TypeScript types ───────────────── */
 
-const program = ts.createProgram([join(srcRoot, "index.ts")], {
+const program = ts.createProgram([join(srcRoot, "all.ts")], {
   target: ts.ScriptTarget.ES2022,
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -43,7 +43,7 @@ const program = ts.createProgram([join(srcRoot, "index.ts")], {
   noEmit: true,
 });
 const checker = program.getTypeChecker();
-const index = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "index.ts")));
+const index = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "all.ts")));
 const ownFile = (node) => posix(node.getSourceFile().fileName).startsWith(posix(srcRoot));
 const docOf = (symbol) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, " ").trim();
 const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
@@ -145,7 +145,8 @@ const tokens = tokenGroups
 
 /* ── 5. Write it out ────────────────────────────────────────────────────── */
 
-const components = registry.items.map((item) => ({
+const proItems = registry.pro.items.map((item) => ({ ...item, files: [], dependencies: {} }));
+const components = [...registry.items, ...proItems].map((item) => ({
   name: item.name,
   title: item.title,
   group: item.group ?? "Other",
@@ -156,6 +157,7 @@ const components = registry.items.map((item) => ({
   dependencies: item.dependencies,
   api: item.exports.map((name) => ({ name, ...(exportInfo.get(name) ?? { kind: "value", description: "" }) })),
   example: examples.get(item.name),
+  ...(item.pro ? { pro: true } : {}),
 }));
 
 mkdirSync(join(mcpRoot, "data"), { recursive: true });
@@ -165,9 +167,9 @@ write("tokens.json", { groups: tokens });
 
 const withProps = components.filter((c) => c.api.some((a) => a.props?.length)).length;
 const withExample = components.filter((c) => c.example).length;
-console.log(`@windesign-ds/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
+console.log(`@agenticuix/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
 
-/* ── The design-team rules (intake, team, motion, visual QA, new component) ── */
+/* ── The design-team rules ─────────────────────────────────────────────── */
 
-// One source of truth in packages/react/rules; the server ships a copy.
-cpSync(join(repo, "packages/react/rules"), join(mcpRoot, "content/team"), { recursive: true });
+// They are part of Smart UI Pro (the agentic setup), so they aren't shipped in
+// this package: the server fetches them from the licence server (src/licence.ts).

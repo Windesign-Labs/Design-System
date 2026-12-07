@@ -8,8 +8,10 @@ import {
   useState,
   type ClipboardEvent,
   type KeyboardEvent,
+  type ReactNode,
   type Ref,
 } from "react";
+import { FIELD_DESCRIPTION, FIELD_ERROR, FIELD_LABEL } from "../../recipes/field";
 import { cx } from "../../utils/cx";
 
 /**
@@ -49,6 +51,12 @@ export interface InputOtpProps {
   autoFocus?: boolean;
   /** Renders a gap between groups, e.g. `3` gives 000 000. */
   groupEvery?: number;
+  /** Visible label above the boxes, e.g. "Enter the 6-digit code". */
+  label?: ReactNode;
+  /** Helper line under the boxes, e.g. where the code was sent. */
+  hint?: ReactNode;
+  /** Shown under the boxes in place of the hint while `isInvalid`. */
+  errorMessage?: ReactNode;
   "aria-label"?: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
@@ -66,6 +74,9 @@ export function InputOtp({
   isInvalid = false,
   autoFocus = false,
   groupEvery,
+  label,
+  hint,
+  errorMessage,
   "aria-label": ariaLabel = "One-time code",
   className,
   ref,
@@ -135,15 +146,19 @@ export function InputOtp({
     writeFrom(index, event.clipboardData.getData("text"));
   };
 
-  return (
+  const showError = isInvalid && errorMessage != null;
+  const noteId = showError || hint != null ? `${groupId}-note` : undefined;
+  const boxes = (
     <div
       ref={ref}
       role="group"
       dir="ltr"
-      aria-label={ariaLabel}
+      aria-label={label == null ? ariaLabel : undefined}
+      aria-labelledby={label != null ? `${groupId}-label` : undefined}
+      aria-describedby={noteId}
       // No `aria-invalid` here: `group` does not support it. Each box carries
       // its own, which is where a screen reader looks anyway.
-      className={cx("flex items-center gap-2", className)}
+      className={cx("flex items-center gap-2", label == null && hint == null && !showError && className)}
     >
       {Array.from({ length }, (_, index) => {
         const filled = code[index] ?? "";
@@ -174,23 +189,43 @@ export function InputOtp({
               onPaste={(event) => onPaste(event, index)}
               onFocus={(event) => event.target.select()}
               className={cx(
-                // Each box is a small ledger field: a crisp outline, and on focus
-                // the focus colour with a 2px base (the pen rule a focused field
-                // draws). An <input> can't hold the ::after rule the other fields
-                // use, so the bottom border carries it here.
+                // Each box is a small field drawn like Input: an inset ring that
+                // thickens to the focus colour, easing in (theme CSS gives every
+                // field the same transition).
                 "size-12 rounded-control-md text-center font-mono text-title-sm-strong tabular-nums",
-                "bg-surface text-fg",
-                "border border-line-field",
-                "transition-[border-color] duration-(--ds-motion-duration-base) ease-out outline-none",
-                "hover:border-line-field-hover",
-                "focus-visible:border-focus focus-visible:border-b-emphasis",
-                isInvalid && "border-line-danger border-b-emphasis text-icon-danger hover:border-line-danger",
+                "bg-surface text-fg shadow-raised ring ring-inset ring-line-field outline-none",
+                "transition-[box-shadow,background-color] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+                !isInvalid && "hover:not-focus:ring-line-field-hover focus:ring-emphasis focus:ring-focus",
+                isInvalid && "ring-line-danger text-icon-danger focus:ring-emphasis",
                 isDisabled && "cursor-not-allowed bg-surface-disabled text-fg-tertiary",
               )}
             />
           </div>
         );
       })}
+    </div>
+  );
+
+  if (label == null && hint == null && !showError) return boxes;
+  return (
+    <div className={cx("flex flex-col items-start gap-1.5", className)}>
+      {label != null && (
+        <span id={`${groupId}-label`} className={FIELD_LABEL}>
+          {label}
+        </span>
+      )}
+      {boxes}
+      {showError ? (
+        <span id={noteId} className={FIELD_ERROR}>
+          {errorMessage}
+        </span>
+      ) : (
+        hint != null && (
+          <span id={noteId} className={FIELD_DESCRIPTION}>
+            {hint}
+          </span>
+        )
+      )}
     </div>
   );
 }

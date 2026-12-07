@@ -127,15 +127,11 @@
   }
 }
 
-/* Disabled buttons: Untitled UI keeps the button's own colours at half
-   opacity rather than swapping to a grey fill. */
-:is(.bui-button-solid, .bui-button-secondary)[data-disabled] {
+/* Disabled buttons. The primary goes neutral (muted fill, muted text) in both
+   themes so it never reads as an accent mark; danger and secondary keep their
+   own colours at half opacity. */
+:is(.bui-button-solid, .bui-button-secondary)[data-disabled]:not(.bg-action-primary) {
   opacity: 0.5;
-}
-
-.bg-action-primary[data-disabled] {
-  background-image: var(--ds-gradient-action-primary-default);
-  color: var(--ds-color-text-on-action);
 }
 
 .bg-action-danger[data-disabled] {
@@ -174,10 +170,26 @@
 .bui-toggle-slide .bui-toggle[data-selected] {
   background-color: transparent;
   box-shadow: none;
-  color: var(--ds-color-accent-600);
+  color: var(--ds-color-text-primary);
 }
 .bui-toggle[data-selected][data-disabled] {
   opacity: 0.5;
+}
+/* A single-choice group (ToggleButtonGroup data-slide, also in Toolbar): one
+   shared tile slides between the buttons. The buttons keep no face of their
+   own, or the old face fades out under the moving tile and two tiles show
+   mid-switch; nor do they press-scale, which made the text wobble against
+   the tile. */
+.bui-toggle-group[data-slide] > .bui-toggle {
+  &[data-selected] {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--ds-color-text-primary);
+  }
+  &[data-pressed] {
+    scale: none;
+    transform: none;
+  }
 }
 
 /* Switch: a solid track with a white knob, no tick (Untitled UI's toggle).
@@ -188,8 +200,9 @@
 .bui-switch-track {
   --sw-w: 2.75rem;
   --sw-h: 1.5rem;
-  --sw-off: color-mix(in oklch, var(--ds-color-accent-600) 10%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
-  --sw-off-hover: color-mix(in oklch, var(--ds-color-accent-600) 18%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  /* Off is neutral grey, so blue only ever means on. */
+  --sw-off: color-mix(in oklch, var(--ds-color-text-primary) 8%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  --sw-off-hover: color-mix(in oklch, var(--ds-color-text-primary) 16%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
   width: var(--sw-w);
   height: var(--sw-h);
   border-width: 0;
@@ -218,14 +231,65 @@
 .group[data-hovered] > .bui-switch-track:not([data-selected]) {
   background-color: var(--sw-off-hover);
 }
+/* The knob gives a little as it travels: it shrinks slightly mid-way and
+   settles back to full size at the far end. Two keyframe names, one per
+   direction, so every toggle restarts the squish. */
+.bui-switch-track[data-moved] .bui-switch-knob {
+  animation: bui-knob-squish-off var(--ds-motion-duration-moderate) var(--ds-motion-easing-standard);
+}
+.bui-switch-track[data-moved][data-selected] .bui-switch-knob {
+  animation-name: bui-knob-squish-on;
+}
+@keyframes bui-knob-squish-on { 45% { scale: 0.84; } }
+@keyframes bui-knob-squish-off { 45% { scale: 0.84; } }
+/* `squish` on Switch: the knob behaves like something soft. Pressing stretches
+   it toward where it is going, and it lands with a small overshoot. */
+.bui-switch-track[data-squish] .bui-switch-knob {
+  transform-origin: left center;
+  transition:
+    translate var(--ds-motion-duration-slow) var(--ds-motion-easing-overshoot),
+    scale var(--ds-motion-duration-fast) var(--ds-motion-easing-out);
+  animation: none;
+}
+.bui-switch-track[data-squish][data-selected] .bui-switch-knob { transform-origin: right center; }
+.bui-switch-track[data-squish][data-pressed] .bui-switch-knob { scale: 1.28 0.84; }
+@media (prefers-reduced-motion: reduce) {
+  .bui-switch-knob { animation: none; }
+  .bui-switch-track[data-squish] .bui-switch-knob { transition: none; scale: none; }
+}
 
 /* Fields on hover: a light Cobalt edge and a faint Cobalt wash, so the
    field answers the pointer before it is clicked. Eases in and out. */
-:is([data-rac][class*="ring-line-field"][class*="rounded-control"]) {
+/* Every field state draws its edge as the same two-shadow list (the inset ring,
+   then the raised shadow), so moving between rest, hover, focus and invalid
+   interpolates instead of jumping. Tailwind's own ring list has five entries
+   and the hover rule below two, and lists that don't line up snap. */
+:is([class*="ring-inset"][class*="rounded-control"]) {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+/* Fields ease into focus: the edge thickens and turns the focus colour over
+   the moderate duration, quick but never sudden. */
+:is([class*="ring-inset"][class*="rounded-control"]):is(input, textarea, :has(input, textarea), [aria-haspopup="listbox"]) {
   transition:
-    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+    background-color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
+    box-shadow var(--ds-motion-duration-moderate) var(--ds-motion-easing-out),
+    color var(--ds-motion-duration-moderate) var(--ds-motion-easing-out);
+}
+/* A Select trigger answers the press on its chevron only: the arrow shrinks
+   a little and springs back on release. The field itself keeps its size. */
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"] > svg:last-child {
+  transition: rotate var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+}
+:is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child {
+  scale: 0.8;
+  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([class*="ring-inset"][class*="rounded-control"]),
+  :is([class*="ring-inset"][class*="rounded-control"]) > svg {
+    transition-duration: 0s;
+  }
+  :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child { scale: none; }
 }
 :is([data-rac][class*="ring-line-field"][class*="rounded-control"])[data-hovered]:not([data-focus-within], [data-focused], [data-focus-visible], [data-open], [data-disabled], [data-invalid]) {
   background-color: color-mix(in oklch, var(--ds-color-accent-600) 4%, var(--ds-color-bg-surface));
@@ -242,7 +306,9 @@
   --ds-color-status-warning-fg: var(--ds-color-amber-700);
   --ds-color-status-warning-text: var(--ds-color-amber-700);
   --ds-color-status-danger-fg: var(--ds-color-red-600);
-  --ds-color-status-danger-text: var(--ds-color-red-600);
+  /* Danger text stays one step darker than the icon, so 12px lines pass
+     4.5:1 on sunken and muted panels too. */
+  --ds-color-status-danger-text: var(--ds-color-red-700);
 }
 
 [data-theme="dark"] {

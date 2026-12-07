@@ -33,7 +33,8 @@ export function EmptyState({ icon: Icon, media, title, description, actions, siz
   return (
     <div
       className={cx(
-        "flex flex-col items-center text-center",
+        // Centred both ways: in a taller box (a grid cell, a panel) the space above and below stays equal.
+        "flex flex-col items-center justify-center text-center",
         size === "md" ? "gap-4 px-6 py-12" : "gap-3 px-4 py-8",
         variant === "ruled" && "rounded-surface border border-dashed border-line-hover",
         className,

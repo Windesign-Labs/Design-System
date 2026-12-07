@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
-import { SideNavigation, cx } from "@windesign-ds/react";
-import type { SideNavItem, SideNavSection } from "@windesign-ds/react";
+import { SideNavigation, cx } from "@agenticuix/react";
+import type { SideNavItem, SideNavSection } from "@agenticuix/react";
 import type { Group } from "../showcase/catalog";
 import { COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
 import type { Route } from "./routes";

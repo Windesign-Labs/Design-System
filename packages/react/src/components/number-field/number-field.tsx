@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { Button as AriaButton, Group, Input, NumberField as AriaNumberField } from "react-aria-components";
 import type { NumberFieldProps as AriaNumberFieldProps, ValidationResult } from "react-aria-components";
-import { RiAddLine, RiSubtractLine } from "@remixicon/react";
+import { MinusIcon } from "../../icons/generated/minus";
+import { PlusIcon } from "../../icons/generated/plus";
 import { FIELD_BUTTON, FIELD_INPUT, fieldShell, type FieldSize } from "../../recipes/field";
 import { cx } from "../../utils/cx";
 import { FieldDescription, FieldError, FieldLabel } from "../form/form";
@@ -35,11 +36,11 @@ export function NumberField({ label, description, errorMessage, placeholder, siz
       {label && <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>}
       <Group className={(state) => fieldShell(state, size)}>
         <AriaButton slot="decrement" className={cx("bui-number-step", FIELD_BUTTON, "-ms-1")}>
-          <RiSubtractLine aria-hidden className="size-4" />
+          <MinusIcon aria-hidden className="size-4" />
         </AriaButton>
         <Input placeholder={placeholder} className={cx(FIELD_INPUT, "text-center tabular-nums")} />
         <AriaButton slot="increment" className={cx("bui-number-step", FIELD_BUTTON, "-me-1")}>
-          <RiAddLine aria-hidden className="size-4" />
+          <PlusIcon aria-hidden className="size-4" />
         </AriaButton>
       </Group>
       {description && <FieldDescription>{description}</FieldDescription>}

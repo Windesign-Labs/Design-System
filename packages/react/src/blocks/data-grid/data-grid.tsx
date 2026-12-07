@@ -3,7 +3,18 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ClipboardEvent, CSSProperties, KeyboardEvent, ReactNode } from "react";
-import { RiArrowDownLine, RiArrowGoBackLine, RiArrowGoForwardLine, RiArrowUpLine, RiCheckLine, RiDeleteBinLine, RiDownload2Line, RiFileCopyLine, RiFilter3Line, RiLayoutColumnLine, RiLayoutRowLine, RiSearchLine } from "@remixicon/react";
+import { ArrowDownIcon } from "../../icons/generated/arrow-down";
+import { ArrowUpIcon } from "../../icons/generated/arrow-up";
+import { CheckIcon } from "../../icons/generated/check";
+import { ColumnsIcon } from "../../icons/generated/columns";
+import { CopyIcon } from "../../icons/generated/copy";
+import { DownloadIcon } from "../../icons/generated/download";
+import { FilterIcon } from "../../icons/generated/filter";
+import { RedoIcon } from "../../icons/generated/redo";
+import { RowsIcon } from "../../icons/generated/rows";
+import { SearchIcon } from "../../icons/generated/search";
+import { TrashIcon } from "../../icons/generated/trash";
+import { UndoIcon } from "../../icons/generated/undo";
 import { Focusable } from "react-aria-components";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Button, buttonStyles } from "../../components/button/button";
@@ -11,6 +22,7 @@ import { CloseButton } from "../../components/buttons/close-button";
 import { Checkbox } from "../../components/checkbox/checkbox";
 import { Dropdown, DropdownGroup, DropdownItem, DropdownPopover, DropdownTrigger } from "../../components/dropdown/dropdown";
 import { Input } from "../../components/input/input";
+import { SearchField } from "../../components/search-field/search-field";
 import { Select, SelectItem } from "../../components/select/select";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
 import { Tooltip, TooltipTrigger } from "../../components/tooltip/tooltip";
@@ -62,7 +74,7 @@ const menuTrigger = cx(buttonStyles.base, buttonStyles.size.sm, buttonStyles.ico
 const compactMenuItem = "px-2 py-1.5 text-body-md";
 const neutralButton = "bg-transparent text-fg-secondary hover:bg-sunken-hover active:bg-sunken-hover disabled:bg-transparent disabled:text-fg-tertiary";
 
-function GridMenuTrigger({ label, icon: Icon, count }: { label: string; icon: typeof RiSearchLine; count?: number }) {
+function GridMenuTrigger({ label, icon: Icon, count }: { label: string; icon: typeof SearchIcon; count?: number }) {
   return <TooltipTrigger>
     <DropdownTrigger aria-label={label} className={cx(menuTrigger, "relative overflow-visible")}>
       <Icon className={buttonStyles.icon.sm} aria-hidden />
@@ -72,7 +84,7 @@ function GridMenuTrigger({ label, icon: Icon, count }: { label: string; icon: ty
   </TooltipTrigger>;
 }
 
-function GridAction({ label, icon, disabled, onClick }: { label: string; icon: typeof RiSearchLine; disabled?: boolean; onClick: () => void }) {
+function GridAction({ label, icon, disabled, onClick }: { label: string; icon: typeof SearchIcon; disabled?: boolean; onClick: () => void }) {
   return <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={icon} aria-label={label} isDisabled={disabled} onPress={onClick} /></Focusable><Tooltip>{label}</Tooltip></TooltipTrigger>;
 }
 
@@ -121,11 +133,11 @@ function GridFilters<T>({ columns, options, filters, onChange }: {
         if (key !== undefined) setColumnKey(String(key) as DataGridColumn<T>["key"]);
         setSearch(""); setScrollTop(0); if (scrollRef.current) scrollRef.current.scrollTop = 0;
       }}>{columns.map((item) => <SegmentedControlItem key={item.key} id={item.key} className="flex-1 gap-1.5">{item.header}{filters[item.key] !== undefined && <span aria-label="Filtered" className="size-1.5 rounded-full bg-accent-500" />}</SegmentedControlItem>)}</SegmentedControl>
-      <Input aria-label={`Search ${column.header} filters`} placeholder={`Search ${column.header.toLowerCase()}`} value={search} onChange={(value) => { setSearch(value); if (scrollRef.current) scrollRef.current.scrollTop = 0; setScrollTop(0); }} leadingIcon={RiSearchLine} size="small" className="px-1" fieldClassName="bg-sunken" />
+      <SearchField aria-label={`Search ${column.header} filters`} placeholder={`Search ${column.header.toLowerCase()}`} value={search} onChange={(value) => { setSearch(value); if (scrollRef.current) scrollRef.current.scrollTop = 0; setScrollTop(0); }} size="sm" className="px-1" />
       <div className="relative">
         <div ref={scrollRef} aria-label={`${column.header} filter values`} className="flex max-h-64 flex-col gap-0.5 overflow-y-auto [scrollbar-width:thin]" onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}>
-          <DropdownItem className={compactMenuItem} selected={filters[column.key] === undefined} onSelect={() => changeFilter()}><span className="flex-1">All {column.header.toLowerCase()}</span>{filters[column.key] === undefined && <RiCheckLine className="size-4" aria-hidden />}</DropdownItem>
-          {(options[column.key] ?? []).filter((option) => option.toLocaleLowerCase().includes(search.toLocaleLowerCase())).map((option) => <DropdownItem key={option} className={compactMenuItem} selected={filters[column.key] === option} onSelect={() => changeFilter(option)}><span className="min-w-0 flex-1 truncate">{option || "Empty"}</span>{filters[column.key] === option && <RiCheckLine className="size-4 shrink-0" aria-hidden />}</DropdownItem>)}
+          <DropdownItem className={compactMenuItem} selected={filters[column.key] === undefined} onSelect={() => changeFilter()}><span className="flex-1">All {column.header.toLowerCase()}</span>{filters[column.key] === undefined && <CheckIcon className="size-4" aria-hidden />}</DropdownItem>
+          {(options[column.key] ?? []).filter((option) => option.toLocaleLowerCase().includes(search.toLocaleLowerCase())).map((option) => <DropdownItem key={option} className={compactMenuItem} selected={filters[column.key] === option} onSelect={() => changeFilter(option)}><span className="min-w-0 flex-1 truncate">{option || "Empty"}</span>{filters[column.key] === option && <CheckIcon className="size-4 shrink-0" aria-hidden />}</DropdownItem>)}
         </div>
         <GridScrollFade scrollTop={scrollTop} />
       </div>
@@ -465,9 +477,9 @@ export function DataGrid<T extends object>({
             <TooltipTrigger><Focusable><CloseButton size="2xs" aria-label="Clear row selection" onClick={() => setSelectedRows(new Set())} /></Focusable><Tooltip>Clear row selection</Tooltip></TooltipTrigger>
           </div>
           <div className="ms-auto flex items-center gap-1.5">
-            <GridAction label="Delete selected rows" icon={RiDeleteBinLine} disabled={!onDataChange} onClick={deleteSelectedRows} />
-            <GridAction label="Copy selected rows" icon={RiFileCopyLine} onClick={copySelectedRows} />
-            <GridAction label="Export" icon={RiDownload2Line} onClick={exportCsv} />
+            <GridAction label="Delete selected rows" icon={TrashIcon} disabled={!onDataChange} onClick={deleteSelectedRows} />
+            <GridAction label="Copy selected rows" icon={CopyIcon} onClick={copySelectedRows} />
+            <GridAction label="Export" icon={DownloadIcon} onClick={exportCsv} />
           </div>
         </GridToolbarContent> : <GridToolbarContent key="default">
           <div className="order-1 flex min-h-10 shrink-0 flex-col justify-center">
@@ -475,17 +487,17 @@ export function DataGrid<T extends object>({
             <span data-grid-row-count className="whitespace-nowrap text-body-md-strong text-fg">{rows.length.toLocaleString()} {rows.length === 1 ? "row" : "rows"}</span>
           </div>
           <div className="order-3 ms-auto flex basis-full flex-wrap items-center justify-end gap-1.5 sm:order-2 sm:basis-auto sm:flex-1 sm:flex-nowrap">
-            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={RiArrowGoBackLine} aria-label="Undo edit" isDisabled={!history.undo.length || !onDataChange} onPress={() => travelHistory(true)} /></Focusable><Tooltip>Undo</Tooltip></TooltipTrigger>
-            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={RiArrowGoForwardLine} aria-label="Redo edit" isDisabled={!history.redo.length || !onDataChange} onPress={() => travelHistory(false)} /></Focusable><Tooltip>Redo</Tooltip></TooltipTrigger>
+            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={UndoIcon} aria-label="Undo edit" isDisabled={!history.undo.length || !onDataChange} onPress={() => travelHistory(true)} /></Focusable><Tooltip>Undo</Tooltip></TooltipTrigger>
+            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={RedoIcon} aria-label="Redo edit" isDisabled={!history.redo.length || !onDataChange} onPress={() => travelHistory(false)} /></Focusable><Tooltip>Redo</Tooltip></TooltipTrigger>
             <div className="mx-1 h-5 w-px bg-separator" />
             <Dropdown>
-              <GridMenuTrigger label="Filter" icon={RiFilter3Line} count={filterCount} />
+              <GridMenuTrigger label="Filter" icon={FilterIcon} count={filterCount} />
               <DropdownPopover aria-label="Filter rows" className="w-72 p-1" dialogClassName="gap-0.5">
                 <GridFilters columns={filterColumns} options={filterOptions} filters={filters} onChange={(next) => { setFilters(next); resetScroll(); }} />
               </DropdownPopover>
             </Dropdown>
             <Dropdown>
-              <GridMenuTrigger label="Columns" icon={RiLayoutColumnLine} />
+              <GridMenuTrigger label="Columns" icon={ColumnsIcon} />
               <DropdownPopover aria-label="Visible columns" className="p-1" dialogClassName="gap-0.5">
                 <DropdownGroup label="Visible columns">
                   {columns.map((column) => <Checkbox key={column.key} isSelected={!hidden.has(column.key)} isDisabled={!hidden.has(column.key) && visibleColumns.length === 1} className="rounded-lg px-2 py-1.5 hover:bg-sunken-hover" onChange={(selected) => {
@@ -495,14 +507,14 @@ export function DataGrid<T extends object>({
               </DropdownPopover>
             </Dropdown>
             <Dropdown>
-              <GridMenuTrigger label="Row density" icon={RiLayoutRowLine} />
+              <GridMenuTrigger label="Row density" icon={RowsIcon} />
               <DropdownPopover aria-label="Row density" className="w-48 p-1" dialogClassName="gap-0.5">
-                <DropdownGroup>{[false, true].map((dense) => <DropdownItem key={String(dense)} className={compactMenuItem} selected={compact === dense} onSelect={() => { setCompact(dense); resetScroll(); }}><span className="flex-1">{dense ? "Compact" : "Comfortable"}</span>{compact === dense && <RiCheckLine className="size-4" aria-hidden />}</DropdownItem>)}</DropdownGroup>
+                <DropdownGroup>{[false, true].map((dense) => <DropdownItem key={String(dense)} className={compactMenuItem} selected={compact === dense} onSelect={() => { setCompact(dense); resetScroll(); }}><span className="flex-1">{dense ? "Compact" : "Comfortable"}</span>{compact === dense && <CheckIcon className="size-4" aria-hidden />}</DropdownItem>)}</DropdownGroup>
               </DropdownPopover>
             </Dropdown>
-            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={RiDownload2Line} aria-label="Export" isDisabled={!rows.length} onPress={exportCsv} /></Focusable><Tooltip>Export</Tooltip></TooltipTrigger>
+            <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={DownloadIcon} aria-label="Export" isDisabled={!rows.length} onPress={exportCsv} /></Focusable><Tooltip>Export</Tooltip></TooltipTrigger>
           </div>
-          <Input aria-label={`Search ${label}`} placeholder="Search" leadingIcon={RiSearchLine} value={query} onChange={(value) => { setQuery(value); resetScroll(); }} className="order-2 ms-auto w-40 min-w-24 flex-1 sm:order-3 sm:w-56 sm:flex-none" fieldClassName="rounded-full bg-sunken ring-0" />
+          <SearchField aria-label={`Search ${label}`} placeholder="Search" size="sm" value={query} onChange={(value) => { setQuery(value); resetScroll(); }} className="order-2 ms-auto w-40 min-w-24 flex-1 sm:order-3 sm:w-56 sm:flex-none" />
         </GridToolbarContent>}
         </AnimatePresence>
       </div>
@@ -516,9 +528,9 @@ export function DataGrid<T extends object>({
             </div>
             {visibleColumns.map((column, c) => (
               <div key={column.key} role="columnheader" aria-colindex={c + 2} aria-sort={sort?.key === column.key ? sort.descending ? "descending" : "ascending" : "none"} className={cx(cellClass(c), "group bg-sunken px-0")} style={stickyStyle(c)}>
-                <button type="button" className={cx("flex h-full min-w-0 flex-1 items-center gap-2 px-3 text-body-md-strong text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", (column.align === "end" || (column.align === undefined && column.type === "number")) && "justify-end")} onClick={() => { setSort((previous) => previous?.key === column.key ? previous.descending ? null : { key: column.key, descending: true } : { key: column.key, descending: false }); resetScroll(); }}>
+                <button type="button" className={cx("flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 text-body-md-strong text-fg-secondary transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-sunken-hover hover:text-fg motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", (column.align === "end" || (column.align === undefined && column.type === "number")) && "justify-end")} onClick={() => { setSort((previous) => previous?.key === column.key ? previous.descending ? null : { key: column.key, descending: true } : { key: column.key, descending: false }); resetScroll(); }}>
                   <span className="truncate">{column.header}</span>
-                  {sort?.key === column.key && (sort.descending ? <RiArrowDownLine className="size-3.5 shrink-0" aria-hidden /> : <RiArrowUpLine className="size-3.5 shrink-0" aria-hidden />)}
+                  {sort?.key === column.key && (sort.descending ? <ArrowDownIcon className="size-3.5 shrink-0" aria-hidden /> : <ArrowUpIcon className="size-3.5 shrink-0" aria-hidden />)}
                 </button>
                 <div role="separator" aria-label={`Resize ${column.header}`} aria-orientation="vertical" aria-valuemin={96} aria-valuemax={480} aria-valuenow={columnWidths[c]} tabIndex={0} className="absolute inset-y-0 -end-1 z-20 w-2 cursor-col-resize outline-none hover:bg-accent-200 focus-visible:bg-accent-200" onDoubleClick={() => resizeColumn(column.key, column.width ?? 160)} onKeyDown={(event) => {
                   if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); event.stopPropagation(); resizeColumn(column.key, columnWidths[c]! + (event.key === (direction === "rtl" ? "ArrowLeft" : "ArrowRight") ? 16 : -16)); }
@@ -560,7 +572,7 @@ export function DataGrid<T extends object>({
                           selectCell(r, c, event.shiftKey);
                         }} onPointerEnter={(event) => { if (event.pointerType === "mouse" && event.buttons === 1 && !editing) selectCell(r, c, true); }} onDoubleClick={() => startEditing(r, c)}>
                           {/* Keep the moving outline transparent so it never masks another cell's text. */}
-                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-emphasis ring-inset ring-line-pressed" />}
+                          {active && <motion.span aria-hidden data-grid-highlight layoutId={`${id}-cell-highlight`} initial={false} transition={{ layout: reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38, mass: 0.7 } }} className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-focus" />}
                           {showEditor ? <div className="absolute inset-0.5 z-10"><GridEditor key={isEditing ? "editing" : "selected"} column={column} row={row} autoFocus={isEditing} onCommit={(text, move) => commitCell(row, column, text, move)} onCancel={() => { setEditing(null); setErrorMessage(""); gridRef.current?.focus({ preventScroll: true }); }} /></div> : <span className="relative z-10 truncate" title={String(row[column.key] ?? "")}>{column.format ? column.format(row[column.key]) : String(row[column.key] ?? "")}</span>}
                         </div>
                       );

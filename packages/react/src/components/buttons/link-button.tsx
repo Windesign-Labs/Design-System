@@ -66,6 +66,8 @@ const styles = sortCx({
   base: [
     "inline-flex items-center justify-center gap-1 whitespace-nowrap",
     "font-sans select-none cursor-pointer rounded-sm",
+    // The line of text is 20px tall; an invisible box makes the target 24px.
+    "before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-['']",
     "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current after:origin-left after:scale-x-0 after:transition-[scale] after:duration-(--ds-motion-duration-moderate) after:ease-out rtl:after:origin-right motion-reduce:after:transition-none hover:after:scale-x-100",
     "transition-colors duration-(--ds-motion-duration-base) ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
@@ -88,7 +90,7 @@ const styles = sortCx({
     // Hover keeps the resting color — the pen rule is the hover cue; only
     // the press darkens.
     primary: [
-      "text-accent-600 active:text-accent-800",
+      "text-fg-accent active:text-accent-800",
       "disabled:text-fg-tertiary aria-disabled:text-fg-tertiary",
     ].join(" "),
     secondary: [

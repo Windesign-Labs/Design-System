@@ -66,7 +66,7 @@ const normalizeSize = (size: IconButtonSize): "md" | "sm" => (size === "medium" 
 const styles = sortCx({
   base: [
     "bui-icon-button relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-control-md",
-    "select-none cursor-pointer press-motion",
+    "select-none cursor-pointer press-motion press-small",
     focusRingNative,
   ].join(" "),
   variant: {

@@ -3,9 +3,10 @@
 import type { ReactNode } from "react";
 import { FieldError as AriaFieldError, Form as AriaForm, Label as AriaLabel, Text } from "react-aria-components";
 import type { FieldErrorProps as AriaFieldErrorProps, FormProps as AriaFormProps } from "react-aria-components";
-import { RiErrorWarningFill } from "@remixicon/react";
+import { AlertCircleSolidIcon } from "../../icons/generated/alert-circle";
 import { FIELD_DESCRIPTION, FIELD_ERROR, FIELD_LABEL } from "../../recipes/field";
 import { cx } from "../../utils/cx";
+import { OptionalMark } from "../input/label";
 
 /**
  * Form and the parts every field shares.
@@ -62,7 +63,7 @@ export function FieldError({ className, children, ...props }: FieldErrorProps) {
     <AriaFieldError {...props} className={cx("flex items-start gap-1", FIELD_ERROR, className)}>
       {(state) => (
         <>
-          <RiErrorWarningFill aria-hidden className="mt-px size-3.5 shrink-0" />
+          <AlertCircleSolidIcon aria-hidden className="mt-px size-3.5 shrink-0" />
           <span>{typeof children === "function" ? children(state) : (children ?? state.validationErrors.join(" "))}</span>
         </>
       )}
@@ -70,16 +71,12 @@ export function FieldError({ className, children, ...props }: FieldErrorProps) {
   );
 }
 
-/** The label for a React Aria field, with the required asterisk. */
-export function FieldLabel({ children, isRequired, className }: { children: ReactNode; isRequired?: boolean; className?: string }) {
+/** The label for a React Aria field. Required fields carry no mark; `isOptional` adds "(optional)". */
+export function FieldLabel({ children, isOptional, className }: { children: ReactNode; /** Kept for callers; draws nothing. */ isRequired?: boolean; isOptional?: boolean; className?: string }) {
   return (
     <AriaLabel className={cx(FIELD_LABEL, "cursor-default", className)}>
       {children}
-      {isRequired && (
-        <span aria-hidden className="text-fg-danger">
-          *
-        </span>
-      )}
+      {isOptional && <OptionalMark />}
     </AriaLabel>
   );
 }

@@ -1,15 +1,5 @@
 import { useState } from "react";
-import {
-  RiCalendarLine,
-  RiCameraLine,
-  RiChat3Line,
-  RiMailLine,
-  RiMapPin2Line,
-  RiMusic2Line,
-  RiSettings3Line,
-  RiShoppingBag3Line,
-  RiWallet3Line,
-} from "@remixicon/react";
+import { BagIcon, CalendarIcon, CameraIcon, ChatIcon, MailIcon, MapPin2Icon, MusicIcon, SettingsIcon, WalletIcon } from "@agenticuix/react";
 import {
   AnimatedList,
   AppFolder,
@@ -28,8 +18,8 @@ import {
   SegmentedControlItem,
   StickyScrollReveal,
   TracingBeam,
-} from "@windesign-ds/react";
-import type { IconComponent, PageTransitionVariant } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { IconComponent, PageTransitionVariant } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { Art, Filler, ScrollBox, effect } from "./effects-kit";
 
@@ -79,23 +69,21 @@ const WORDMARKS = ["Northwind", "Tidal", "Arbor", "Helix", "Quanta", "Lumen"];
 const COVERS = ["Midnight", "Coastline", "Afterglow", "Paper Moon", "Static", "Low Tide", "Ember"].map((label) => ({
   id: label,
   label,
-  content: (
-    <Art seed={label}>
-      <span className="absolute bottom-3 left-3 text-body-md-strong text-on-action">{label}</span>
-    </Art>
-  ),
+  content: <Art seed={label} />,
+  // The caption sits on the component's own dark scrim, so it reads on any cover.
+  caption: label,
 }));
 
 const APPS: { id: string; label: string; icon: IconComponent; seed: string }[] = [
-  { id: "mail", label: "Mail", icon: RiMailLine, seed: "mail" },
-  { id: "calendar", label: "Calendar", icon: RiCalendarLine, seed: "calendar" },
-  { id: "camera", label: "Camera", icon: RiCameraLine, seed: "camera" },
-  { id: "music", label: "Music", icon: RiMusic2Line, seed: "music" },
-  { id: "maps", label: "Maps", icon: RiMapPin2Line, seed: "maps" },
-  { id: "wallet", label: "Wallet", icon: RiWallet3Line, seed: "wallet" },
-  { id: "chat", label: "Messages", icon: RiChat3Line, seed: "chat" },
-  { id: "shop", label: "Store", icon: RiShoppingBag3Line, seed: "shop" },
-  { id: "settings", label: "Settings", icon: RiSettings3Line, seed: "settings" },
+  { id: "mail", label: "Mail", icon: MailIcon, seed: "mail" },
+  { id: "calendar", label: "Calendar", icon: CalendarIcon, seed: "calendar" },
+  { id: "camera", label: "Camera", icon: CameraIcon, seed: "camera" },
+  { id: "music", label: "Music", icon: MusicIcon, seed: "music" },
+  { id: "maps", label: "Maps", icon: MapPin2Icon, seed: "maps" },
+  { id: "wallet", label: "Wallet", icon: WalletIcon, seed: "wallet" },
+  { id: "chat", label: "Messages", icon: ChatIcon, seed: "chat" },
+  { id: "shop", label: "Store", icon: BagIcon, seed: "shop" },
+  { id: "settings", label: "Settings", icon: SettingsIcon, seed: "settings" },
 ];
 
 const folderApps = APPS.map(({ icon: Icon, seed, ...app }) => ({
@@ -417,8 +405,15 @@ const SCROLL_ENTRIES: CatalogEntry[] = [
     imports: ["ProgressiveBlur"],
     aliases: ["Edge blur", "Gradient blur"],
     preview: () => (
-      <div className="relative h-40 w-64 overflow-hidden rounded-surface">
-        <Art seed="progressive blur preview" />
+      <div className="relative h-40 w-64 overflow-hidden rounded-surface bg-canvas ring ring-inset ring-line">
+        <div className="flex flex-col gap-2 p-3">
+          {["Quarterly report", "Design review", "Launch checklist", "Team offsite", "Budget draft"].map((t, i) => (
+            <div key={t} className="flex h-9 shrink-0 items-center gap-2 rounded-control-sm bg-surface px-2 ring ring-inset ring-line">
+              <span className="size-5 shrink-0 rounded-chip" style={{ background: `var(--ds-color-accent-${[300, 500, 600, 400, 700][i]})` }} />
+              <span className="truncate text-body-sm-strong text-fg">{t}</span>
+            </div>
+          ))}
+        </div>
         <ProgressiveBlur className="h-20" />
       </div>
     ),
@@ -427,8 +422,14 @@ const SCROLL_ENTRIES: CatalogEntry[] = [
         <div className="scrollbar-thin h-full overflow-y-auto">
           <div className="flex flex-col gap-3 p-4 pb-24">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="h-20 shrink-0 overflow-hidden rounded-surface">
-                <Art seed={`row ${i}`} />
+              <div key={i} className="flex h-20 shrink-0 items-center gap-3 overflow-hidden rounded-surface bg-surface p-3 ring ring-inset ring-line">
+                <div className="size-14 shrink-0 overflow-hidden rounded-tile">
+                  <Art seed={`row ${i}`} />
+                </div>
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <span className="truncate text-body-md-strong text-fg">Sample item {i + 1}</span>
+                  <span className="truncate text-body-sm text-fg-secondary">Scroll to see it soften under the edge</span>
+                </div>
               </div>
             ))}
           </div>

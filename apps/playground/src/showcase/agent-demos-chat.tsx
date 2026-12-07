@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { RiChat3Line, RiDraftLine, RiListCheck3 } from "@remixicon/react";
+import { ChatIcon, ListCheckIcon, NoteIcon } from "@agenticuix/react";
 import {
   AttachmentTray, Composer, LiveAnswer, ModelSelect, ReplyActions, ReplyFeedback, ReplyText, SegmentedControl, SegmentedControlItem, VersionSwitcher,
   type LiveTurn, type ModelOption, type ReplySource, type TrayFile,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only: made-up sites, people and numbers. */
@@ -56,9 +56,9 @@ export function LiveAnswerDemo() {
 /* ── Composer ── */
 
 const MODES = [
-  { id: "ask", label: "Ask", icon: RiChat3Line, description: "Answers, no changes" },
-  { id: "edit", label: "Edit", icon: RiDraftLine, description: "Changes what you're working on" },
-  { id: "plan", label: "Plan", icon: RiListCheck3, description: "Writes a plan for you to approve" },
+  { id: "ask", label: "Ask", icon: ChatIcon, description: "Answers, no changes" },
+  { id: "edit", label: "Edit", icon: NoteIcon, description: "Changes what you're working on" },
+  { id: "plan", label: "Plan", icon: ListCheckIcon, description: "Writes a plan for you to approve" },
 ];
 
 export function ComposerDemo() {

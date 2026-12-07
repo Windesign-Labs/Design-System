@@ -4,7 +4,7 @@ import { Link } from "../../foundations/link";
 import { Children, Fragment, isValidElement } from "react";
 import type { ComponentType, ReactElement, ReactNode, Ref } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { RiMoreLine } from "@remixicon/react";
+import { MoreHorizontalIcon } from "../../icons/generated/more-horizontal";
 import { focusRing } from "../../recipes/focus-ring";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { cx } from "../../utils/cx";
@@ -52,7 +52,7 @@ function CollapsedItems({ items }: { items: ReactElement<BreadcrumbItemProps>[] 
             focusRing,
           )}
         >
-          <RiMoreLine aria-hidden className="size-4" />
+          <MoreHorizontalIcon aria-hidden className="size-4" />
         </AriaButton>
         <Menu placement="bottom start" popoverClassName="min-w-44">
           {items.map((item, i) => (
@@ -151,6 +151,8 @@ export function BreadcrumbItem({
   const interactiveClass = cx(
     "-mx-1 flex items-center gap-1.5 rounded-control-xs px-1 py-0.5 text-caption-strong whitespace-nowrap text-fg-tertiary",
     "transition-colors duration-(--ds-motion-duration-base) ease-out outline-none",
+    // 20px tall to the eye, 24px to the pointer.
+    "before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-['']",
     "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current after:origin-left after:scale-x-0 after:transition-[scale] after:duration-(--ds-motion-duration-moderate) after:ease-out rtl:after:origin-right motion-reduce:after:transition-none after:inset-x-1 hover:after:scale-x-100 hover:text-fg-secondary",
     "focus-visible:outline-2 focus-visible:outline-focus",
     className,

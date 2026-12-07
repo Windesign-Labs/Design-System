@@ -80,6 +80,49 @@ export interface ComposerLoaderProps {
   className?: string;
 }
 
+/**
+ * The outline the light travels along. Under the squircle shape (CSS
+ * `corner-shape: squircle`, a superellipse of exponent 4) the corners are
+ * traced as that curve, so the line hugs the same corner the surface shows
+ * instead of a circular one that the squircle clip cuts off.
+ */
+function outlinePath(w: number, h: number, r: number, squircle: boolean) {
+  const rr = Math.min(r, w / 2, h / 2);
+  if (!squircle || rr <= 0) {
+    return `M${rr} 0H${w - rr}A${rr} ${rr} 0 0 1 ${w} ${rr}V${h - rr}A${rr} ${rr} 0 0 1 ${w - rr} ${h}H${rr}A${rr} ${rr} 0 0 1 0 ${h - rr}V${rr}A${rr} ${rr} 0 0 1 ${rr} 0Z`;
+  }
+  const steps = 24;
+  const corners: [number, number, number][] = [
+    [w - rr, rr, -Math.PI / 2],
+    [w - rr, h - rr, 0],
+    [rr, h - rr, Math.PI / 2],
+    [rr, rr, Math.PI],
+  ];
+  const curve = (v: number) => Math.sign(v) * Math.sqrt(Math.abs(v));
+  let d = `M${rr} 0`;
+  for (const [cx, cy, start] of corners) {
+    for (let i = 0; i <= steps; i++) {
+      const t = start + (i / steps) * (Math.PI / 2);
+      d += `L${(cx + rr * curve(Math.cos(t))).toFixed(2)} ${(cy + rr * curve(Math.sin(t))).toFixed(2)}`;
+    }
+  }
+  return `${d}Z`;
+}
+
+/** Approximate length of the squircle outline, for the soft layers' offsets. */
+function squirclePerimeter(w: number, h: number, r: number) {
+  const rr = Math.min(r, w / 2, h / 2);
+  let arc = 0;
+  let prev = [1, 0];
+  for (let i = 1; i <= 48; i++) {
+    const t = (i / 48) * (Math.PI / 2);
+    const next = [Math.sqrt(Math.cos(t)), Math.sqrt(Math.sin(t))];
+    arc += Math.hypot(next[0]! - prev[0]!, next[1]! - prev[1]!);
+    prev = next;
+  }
+  return 2 * (w + h) - 8 * rr + 4 * arc * rr;
+}
+
 function hexTriplet(hex: string) {
   return [
     parseInt(hex.slice(1, 3), 16),
@@ -111,7 +154,7 @@ export function ComposerLoader({
   const localize = useTemplateCopy();
   const gradientId = `bui-cl-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const clipRef = useRef<HTMLSpanElement>(null);
-  const [box, setBox] = useState({ w: 640, h: 52, r: 0 });
+  const [box, setBox] = useState({ w: 640, h: 52, r: 0, squircle: false });
 
   useEffect(() => {
     const el = clipRef.current;
@@ -122,6 +165,7 @@ export function ComposerLoader({
         h: Math.max(1, el.clientHeight),
         // A CSS radius (a token) resolves here, so the SVG light can match it.
         r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0,
+        squircle: /squircle|superellipse/.test(getComputedStyle(el).getPropertyValue("corner-shape")),
       }),
     );
     observer.observe(el);
@@ -146,7 +190,9 @@ export function ComposerLoader({
   // Rounded-rect perimeter: straight runs plus the four corner arcs (for the
   // default pill, rx = h/2 and this reduces to 2(w−h) + πh).
   const cornerR = Math.min(rx, box.w / 2, box.h / 2);
-  const perimeter = Math.max(1, 2 * (box.w + box.h) - 8 * cornerR + 2 * Math.PI * cornerR);
+  const squircle = box.squircle && rx < Math.min(box.w, box.h) / 2;
+  const perimeter = Math.max(1, squircle ? squirclePerimeter(box.w, box.h, cornerR) : 2 * (box.w + box.h) - 8 * cornerR + 2 * Math.PI * cornerR);
+  const outline = outlinePath(box.w, box.h, cornerR, squircle);
   const pxUnits = (px: number) => (px * 100) / perimeter;
   // A layer's delay is its phase: the larger the phase, the further BACK
   // along the lap the band sits (a negative delay is a head start). So
@@ -168,13 +214,9 @@ export function ComposerLoader({
       const len = dashLen * (1 - (taper * index) / copies);
       const phase = dashPhase(dashLen, backPx) - (dashLen - len) / 2;
       return (
-        <rect
+        <path
           key={index}
-          x={0}
-          y={0}
-          width={box.w}
-          height={box.h}
-          rx={rx}
+          d={outline}
           pathLength={100}
           fill="none"
           stroke={ink}
@@ -216,7 +258,7 @@ export function ComposerLoader({
       {surface && (
         <span
           aria-hidden
-          className="absolute inset-0 bg-surface ring ring-line ring-inset"
+          className={cx("absolute inset-0 bg-surface ring ring-line ring-inset", radius == null && "rounded-full")}
           style={{ borderRadius: cornerRadius }}
         />
       )}
@@ -224,7 +266,7 @@ export function ComposerLoader({
       <span
         ref={clipRef}
         aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className={cx("pointer-events-none absolute inset-0 overflow-hidden", radius == null && "rounded-full")}
         style={{
           borderRadius: cornerRadius,
           opacity: active ? 1 : 0,

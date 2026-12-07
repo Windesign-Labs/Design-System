@@ -4,7 +4,7 @@
     {
       "name": "playground",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "-w", "@windesign-ds/playground"],
+      "runtimeArgs": ["run", "dev", "-w", "@agenticuix/playground"],
       "port": 5180
     }
   ]

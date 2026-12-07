@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { Button as AriaButton, Calendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell, Heading } from "react-aria-components";
 import type { CalendarDate, DateValue } from "@internationalized/date";
 import { getLocalTimeZone, isSameDay, parseDate, today } from "@internationalized/date";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { Button } from "../../components/button/button";
 import { focusRing, focusRingInset } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -36,11 +37,25 @@ const PILL: Record<EventCategory, string> = {
 };
 
 const DOT: Record<EventCategory, string> = {
-  work: "bg-chart-6",
-  personal: "bg-chart-2",
-  team: "bg-chart-5",
-  deadline: "bg-chart-3",
+  // The same hue family as the pill above, so an event keeps one colour in
+  // the month and in the agenda.
+  work: "bg-chart-4",
+  personal: "bg-chart-6",
+  team: "bg-chart-3",
+  deadline: "bg-chart-5",
 };
+
+const LEGEND: EventCategory[] = ["team", "deadline", "work", "personal"];
+const CATEGORY_LABEL: Record<EventCategory, string> = { team: "Team", deadline: "Deadline", work: "Work", personal: "Personal" };
+
+// reuse-ok: the month arrows must be React Aria buttons (slot="previous" / "next"),
+// so they wear the ghost Icon Button look instead of being the component itself.
+const NAV_ARROW = [
+  "flex size-8 cursor-pointer items-center justify-center rounded-control-sm border border-transparent text-icon-secondary press-motion press-small",
+  "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none",
+  "data-[hovered]:bg-[color-mix(in_oklch,currentColor_8%,transparent)] data-[hovered]:text-fg",
+  "data-[pressed]:bg-[color-mix(in_oklch,currentColor_12%,transparent)]",
+].join(" ");
 
 export const DEMO_EVENTS: CalendarEvent[] = [
   { id: "1", title: "Design review", date: "2026-10-05", time: "10:00", category: "work" },
@@ -99,20 +114,29 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
         onFocusChange={setFocused}
         className="flex flex-col gap-3"
       >
-        <header className="flex items-center gap-2">
+        {/* The legend sits under the month title, so colour is never the only cue. */}
+        <header className="flex flex-wrap items-center gap-2">
           <Heading className="flex-1 text-title-sm-emphasis text-fg" />
           <AriaButton
             slot="previous"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
+            className={cx(NAV_ARROW, focusRing)}
           >
-            <RiArrowLeftSLine aria-hidden className="size-5 rtl:rotate-180" />
+            <ChevronLeftIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
           <AriaButton
             slot="next"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
+            className={cx(NAV_ARROW, focusRing)}
           >
-            <RiArrowRightSLine aria-hidden className="size-5 rtl:rotate-180" />
+            <ChevronRightIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
+          <ul aria-label="Event categories" className="flex w-full flex-wrap items-center gap-x-4 gap-y-1">
+            {LEGEND.map((c) => (
+              <li key={c} className="flex items-center gap-1.5 text-caption text-fg-secondary">
+                <span aria-hidden className={cx("size-2 rounded-full", DOT[c])} />
+                {CATEGORY_LABEL[c]}
+              </li>
+            ))}
+          </ul>
         </header>
         <CalendarGrid weekdayStyle="short" className="w-full table-fixed border-collapse [&_td]:border-t [&_td]:border-line [&_td]:p-0.5">
           <CalendarGridHeader>

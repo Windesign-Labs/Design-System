@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { RiCodeSSlashLine, RiShareLine } from "@remixicon/react";
+import { CodeIcon } from "../icons/generated/code";
+import { ShareIcon } from "../icons/generated/share";
 import { Button } from "../components/button/button";
 import { CodePanel } from "../blocks/code-panel/code-panel";
 import type { CodeFile } from "../blocks/code-panel/code-panel";
@@ -26,7 +27,7 @@ const SEED: ChatMessageData[] = [
     id: "s2",
     role: "assistant",
     content:
-      "Here's a toggle on the system's segmented control. It keeps the choice in state and shows the yearly saving as a chip:\n\n```tsx\nimport { useState } from \"react\";\nimport { Chip, SegmentedControl, SegmentedControlItem } from \"@windesign-ds/react\";\n\nexport function BillingToggle({ onChange }: { onChange?: (p: \"month\" | \"year\") => void }) {\n  const [period, setPeriod] = useState<\"month\" | \"year\">(\"month\");\n  return (\n    <SegmentedControl\n      aria-label=\"Billing period\"\n      selectedKeys={[period]}\n      onSelectionChange={(keys) => {\n        const next = [...keys][0] as \"month\" | \"year\";\n        setPeriod(next);\n        onChange?.(next);\n      }}\n    >\n      <SegmentedControlItem id=\"month\">Monthly</SegmentedControlItem>\n      <SegmentedControlItem id=\"year\">\n        Yearly <Chip color=\"lime\">-20%</Chip>\n      </SegmentedControlItem>\n    </SegmentedControl>\n  );\n}\n```\n\nThe saving sits inside the yearly option, so it's read out with it.",
+      "Here's a toggle on the system's segmented control. It keeps the choice in state and shows the yearly saving as a chip:\n\n```tsx\nimport { useState } from \"react\";\nimport { Chip, SegmentedControl, SegmentedControlItem } from \"@agenticuix/react\";\n\nexport function BillingToggle({ onChange }: { onChange?: (p: \"month\" | \"year\") => void }) {\n  const [period, setPeriod] = useState<\"month\" | \"year\">(\"month\");\n  return (\n    <SegmentedControl\n      aria-label=\"Billing period\"\n      selectedKeys={[period]}\n      onSelectionChange={(keys) => {\n        const next = [...keys][0] as \"month\" | \"year\";\n        setPeriod(next);\n        onChange?.(next);\n      }}\n    >\n      <SegmentedControlItem id=\"month\">Monthly</SegmentedControlItem>\n      <SegmentedControlItem id=\"year\">\n        Yearly <Chip color=\"lime\">-20%</Chip>\n      </SegmentedControlItem>\n    </SegmentedControl>\n  );\n}\n```\n\nThe saving sits inside the yearly option, so it's read out with it.",
   },
 ];
 
@@ -62,11 +63,11 @@ export function AiChat({ respond, className }: AiChatProps) {
           </div>
           <div className="flex items-center gap-2">
             {!panelOpen && files.length > 0 && (
-              <Button size="sm" variant="secondary" leadingIcon={RiCodeSSlashLine} onPress={() => setPanelOpen(true)}>
+              <Button size="sm" variant="secondary" leadingIcon={CodeIcon} onPress={() => setPanelOpen(true)}>
                 Code
               </Button>
             )}
-            <Button size="sm" variant="tertiary" leadingIcon={RiShareLine}>
+            <Button size="sm" variant="tertiary" leadingIcon={ShareIcon}>
               Share
             </Button>
           </div>

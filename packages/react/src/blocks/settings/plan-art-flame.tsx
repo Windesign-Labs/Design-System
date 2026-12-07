@@ -326,7 +326,7 @@ export function PlanArtFlame({ src, className }: { src?: string; className?: str
           className,
         )}
       >
-        <span className="absolute -top-1/4 -left-1/4 size-3/4 rounded-full bg-chart-6/70 blur-2xl" />
+        <span className="absolute -top-1/4 -left-1/4 size-3/4 rounded-full bg-chart-5/70 blur-2xl" />
         <span className="absolute top-1/4 right-0 size-2/3 rounded-full bg-chart-2/70 blur-2xl" />
         <span className="absolute right-1/4 -bottom-1/4 size-3/4 rounded-full bg-plan-art-orange/70 blur-2xl" />
       </div>

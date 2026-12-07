@@ -7,33 +7,33 @@ import { useTemplateCopy } from "../../foundations/template-copy";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
   type ComponentType,
   type ReactNode,
 } from "react";
-import {
-  RiAsterisk,
-  RiBankLine,
-  RiCalendarLine,
-  RiChatAiLine,
-  RiCloseLine,
-  RiCustomerServiceLine,
-  RiHomeLine,
-  RiImageAiLine,
-  RiKanbanView2,
-  RiMegaphoneLine,
-  RiSearchLine,
-  RiSettings4Line,
-  RiSideBarFill,
-  RiUserSmileLine,
-} from "@remixicon/react";
+import { AsteriskIcon } from "../../icons/generated/asterisk";
+import { BankIcon } from "../../icons/generated/bank";
+import { CalendarIcon } from "../../icons/generated/calendar";
+import { ChevronDownIcon } from "../../icons/generated/chevron-down";
+import { CloseIcon } from "../../icons/generated/close";
+import { HeadphonesIcon } from "../../icons/generated/headphones";
+import { HomeIcon } from "../../icons/generated/home";
+import { ImageSparkleIcon } from "../../icons/generated/image-sparkle";
+import { KanbanIcon } from "../../icons/generated/kanban";
+import { MegaphoneIcon } from "../../icons/generated/megaphone";
+import { MessageSparkleIcon } from "../../icons/generated/message-sparkle";
+import { SearchIcon } from "../../icons/generated/search";
+import { SettingsIcon } from "../../icons/generated/settings";
+import { SidebarSolidIcon } from "../../icons/generated/sidebar";
+import { UserHeartIcon } from "../../icons/generated/user-heart";
 import { SettingsModal } from "../settings/settings-modal";
 import { ThemeToggle } from "../theme-toggle/theme-toggle";
-import { CloseButton } from "../../components/buttons/close-button";
 import { Kbd } from "../../components/kbd/kbd";
-import { FIELD_RULE } from "../../recipes/field";
+import { SearchField } from "../../components/search-field/search-field";
+import { Expand } from "../../motion/expand";
 import { cx } from "../../utils/cx";
 import { DashboardTeamMenu } from "./dashboard-team-menu";
 import { DashboardUserMenu } from "./dashboard-user-menu";
@@ -124,7 +124,7 @@ function NavItem({
     >
       <span className="flex min-w-0 items-center gap-2">
         <Icon
-          className={cx("size-5 shrink-0", isSelected ? "text-accent-600" : "text-icon-secondary")}
+          className={cx("size-5 shrink-0", isSelected ? "text-fg-accent" : "text-icon-secondary")}
           aria-hidden
         />
         <Collapsible collapsed={collapsed}>
@@ -140,6 +140,80 @@ function NavItem({
       </span>
       {badge && <Collapsible collapsed={collapsed}>{badge}</Collapsible>}
     </a>
+  ));
+}
+
+/**
+ * A row that opens to show its pages. The list's height eases open and shut,
+ * so the rows below glide down and back up, and the pages arrive one after
+ * another. It starts open when it holds the current page; on the collapsed
+ * rail it stays shut and carries the current-page tile itself.
+ */
+function NavGroup({ item, selected, collapsed }: { item: DashboardNavItem; selected: string; collapsed: boolean }) {
+  const localize = useTemplateCopy();
+  const listId = useId();
+  const pages = item.items ?? [];
+  const holdsCurrent = pages.some((page) => page.key === selected);
+  const [open, setOpen] = useState(holdsCurrent);
+  const isOpen = open && !collapsed;
+  const marksCurrent = holdsCurrent && !isOpen;
+  const Icon = item.icon;
+  return localize((
+    <div className="flex w-full flex-col">
+      {/* reuse-ok: a rail row that matches NavItem's shape and collapses with the rail; Button can't shrink to the 36px rail */}
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={listId}
+        aria-current={marksCurrent ? "true" : undefined}
+        aria-label={item.label}
+        title={collapsed ? item.label : undefined}
+        onClick={() => setOpen((o) => !o)}
+        className={cx(
+          "relative flex cursor-pointer items-center justify-between overflow-hidden rounded-control-md p-2 text-start",
+          "transition-[width,background-color] duration-(--ds-motion-duration-slow) ease-standard",
+          collapsed ? "w-9" : "w-full",
+          marksCurrent ? "bg-transparent" : "hover:bg-sunken-hover",
+        )}
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          <Icon className={cx("size-5 shrink-0", marksCurrent ? "text-fg-accent" : "text-icon-secondary")} aria-hidden />
+          <Collapsible collapsed={collapsed}>
+            <span className={cx("text-body-md-strong whitespace-nowrap", marksCurrent || isOpen ? "text-fg" : "text-fg-secondary")}>
+              {item.label}
+            </span>
+          </Collapsible>
+        </span>
+        <Collapsible collapsed={collapsed}>
+          <ChevronDownIcon
+            aria-hidden
+            className={cx(
+              "size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+              isOpen && "rotate-180",
+            )}
+          />
+        </Collapsible>
+      </button>
+      <Expand open={isOpen} id={listId} className="flex flex-col gap-1">
+        {pages.map((page, i) => {
+          const isSelected = page.key === selected;
+          return (
+            <a
+              key={page.key}
+              href={page.href ?? "#"}
+              aria-current={isSelected && isOpen ? "page" : undefined}
+              className={cx(
+                "flex items-center rounded-control-md py-2 ps-9 pe-2 text-body-md whitespace-nowrap",
+                i === 0 && "mt-1",
+                isSelected ? "text-fg" : "text-fg-secondary hover:bg-sunken-hover hover:text-fg",
+              )}
+            >
+              {page.label}
+            </a>
+          );
+        })}
+      </Expand>
+    </div>
   ));
 }
 
@@ -162,13 +236,13 @@ function NavHighlight({ selected, collapsed }: { selected: string; collapsed: bo
     const el = self.current?.parentElement;
     if (!el) return;
     const measure = () => {
-      const row = el.querySelector<HTMLElement>('[aria-current="page"]');
+      const row = el.querySelector<HTMLElement>("[aria-current]");
       setBox(row ? { top: row.offsetTop, left: row.offsetLeft, width: row.offsetWidth, height: row.offsetHeight } : null);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    el.querySelectorAll("a").forEach((row) => ro.observe(row));
+    el.querySelectorAll("a, button").forEach((row) => ro.observe(row));
     return () => ro.disconnect();
   }, [selected, collapsed]);
   useEffect(() => {
@@ -181,7 +255,7 @@ function NavHighlight({ selected, collapsed }: { selected: string; collapsed: bo
       ref={self}
       aria-hidden
       className={cx(
-        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface",
+        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface ring ring-inset ring-line-field",
         !box && "invisible",
         "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600",
         ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
@@ -198,6 +272,15 @@ export interface DashboardNavItem {
   icon: IconComponent;
   href?: string;
   badge?: string | number;
+  /** Pages under this row. The row then opens and closes them instead of linking. */
+  items?: DashboardNavSubItem[];
+}
+
+/** A page inside a navigation group. */
+export interface DashboardNavSubItem {
+  key: string;
+  label: string;
+  href?: string;
 }
 
 /** Kept as a name for callers that typed their `selected` prop; any key works. */
@@ -205,15 +288,15 @@ export type DashboardNavKey = string;
 
 /** The default navigation set. Screens pass their own `items` with real routes. */
 export const DASHBOARD_NAV: DashboardNavItem[] = [
-  { key: "home", label: "Home", icon: RiHomeLine, href: "#dashboard", badge: 152 },
-  { key: "project-board", label: "Project board", icon: RiKanbanView2, href: "#project-board" },
-  { key: "marketing", label: "Marketing", icon: RiMegaphoneLine, href: "#marketing" },
-  { key: "calendar", label: "Calendar", icon: RiCalendarLine, href: "#calendar" },
-  { key: "finance", label: "Finance", icon: RiBankLine, href: "#finance" },
-  { key: "medical", label: "Medical Report", icon: RiAsterisk, href: "#medical-profile" },
-  { key: "ai-chat", label: "AI Chat", icon: RiChatAiLine, href: "#ai-chat" },
-  { key: "ai-image", label: "AI Image Generation", icon: RiImageAiLine, href: "#ai-image-generation" },
-  { key: "profile", label: "Profile", icon: RiUserSmileLine, href: "#ai-profile" },
+  { key: "home", label: "Home", icon: HomeIcon, href: "#dashboard", badge: 152 },
+  { key: "project-board", label: "Project board", icon: KanbanIcon, href: "#project-board" },
+  { key: "marketing", label: "Marketing", icon: MegaphoneIcon, href: "#marketing" },
+  { key: "calendar", label: "Calendar", icon: CalendarIcon, href: "#calendar" },
+  { key: "finance", label: "Finance", icon: BankIcon, href: "#finance" },
+  { key: "medical", label: "Medical Report", icon: AsteriskIcon, href: "#medical-profile" },
+  { key: "ai-chat", label: "AI Chat", icon: MessageSparkleIcon, href: "#ai-chat" },
+  { key: "ai-image", label: "AI Image Generation", icon: ImageSparkleIcon, href: "#ai-image-generation" },
+  { key: "profile", label: "Profile", icon: UserHeartIcon, href: "#ai-profile" },
 ];
 
 /**
@@ -237,12 +320,14 @@ function NavRows({
   secondaryMatch: boolean;
 }) {
   const localize = useTemplateCopy();
-  const shown = items.filter((item) => item.label.toLocaleLowerCase().includes(query));
+  const has = (label: string) => label.toLocaleLowerCase().includes(query);
+  const shown = items.filter((item) => has(item.label) || item.items?.some((page) => has(page.label)));
   if (shown.length === 0 && !secondaryMatch && !collapsed) {
     return localize(<p className="px-2 py-3 text-body-md text-fg-tertiary">No results</p>);
   }
   return shown.map((item) => {
       const isSelected = selected === item.key;
+      if (item.items?.length) return <NavGroup key={item.key} item={item} selected={selected} collapsed={collapsed} />;
       return (
         <NavItem
           key={item.key}
@@ -301,7 +386,6 @@ export function DashboardSidebar({
   const [query, setQuery] = useState("");
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const searchFieldRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const collapsed = mobile ? false : collapsedState;
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matches = (label: string) => label.toLocaleLowerCase().includes(normalizedQuery);
@@ -320,12 +404,6 @@ export function DashboardSidebar({
       window.requestAnimationFrame(() => searchTriggerRef.current?.focus());
     }
   }, []);
-
-  useEffect(() => {
-    if (!searchActive) return;
-    const frame = window.requestAnimationFrame(() => searchInputRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
-  }, [searchActive]);
 
   useEffect(() => {
     if (!searchActive) return;
@@ -412,56 +490,38 @@ export function DashboardSidebar({
             />
           </div>
           {mobile && flat ? (
+            // The search grows from a 36px button into our SearchField.
             <div
               ref={searchFieldRef}
               className={cx(
-                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-(--ds-motion-duration-slow) ease-standard",
-                FIELD_RULE,
-                searchActive
-                  ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring ring-inset ring-focus after:scale-x-100"
-                  : "w-9 gap-0 bg-muted px-2",
+                "flex h-9 shrink-0 items-center transition-[width] duration-(--ds-motion-duration-slow) ease-standard motion-reduce:transition-none",
+                searchActive ? "w-full" : "w-9",
               )}
             >
-              <button
-                ref={searchTriggerRef}
-                type="button"
-                aria-label="Search"
-                onClick={activateSearch}
-                className="flex size-5 shrink-0 cursor-pointer items-center justify-center text-icon-secondary"
-              >
-                <RiSearchLine className="size-5" aria-hidden />
-              </button>
-              <input
-                ref={searchInputRef}
-                type="search"
-                aria-label="Filter template navigation"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    deactivateSearch(true);
-                  }
-                }}
-                placeholder="Search..."
-                tabIndex={searchActive ? 0 : -1}
-                className={cx(
-                  "min-w-0 bg-transparent text-body-md-strong tracking-[-0.015em] text-fg outline-none placeholder:text-fg-tertiary",
-                  "transition-[width,opacity] duration-(--ds-motion-duration-moderate) ease-standard",
-                  searchActive
-                    ? "w-full flex-1 opacity-100 delay-100"
-                    : "pointer-events-none w-0 flex-none opacity-0 delay-0",
-                )}
-              />
-              <CloseButton
-                size="2xs"
-                aria-label="Clear navigation search"
-                onClick={() => deactivateSearch(true)}
-                className={cx(
-                  "shrink-0 bg-muted-hover transition-opacity duration-(--ds-motion-duration-base)",
-                  searchActive ? "opacity-100 delay-150" : "pointer-events-none opacity-0 delay-0",
-                )}
-              />
+              {searchActive ? (
+                <SearchField
+                  autoFocus
+                  aria-label="Filter template navigation"
+                  placeholder="Search…"
+                  size="sm"
+                  value={query}
+                  onChange={setQuery}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") deactivateSearch(true);
+                  }}
+                  className="animate-reveal"
+                />
+              ) : (
+                <button
+                  ref={searchTriggerRef}
+                  type="button"
+                  aria-label="Search"
+                  onClick={activateSearch}
+                  className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-control-md bg-muted text-icon-secondary transition-colors duration-(--ds-motion-duration-base) ease-in-out hover:bg-muted-hover"
+                >
+                  <SearchIcon className="size-5" aria-hidden />
+                </button>
+              )}
             </div>
           ) : mobile ? (
             <button
@@ -470,7 +530,7 @@ export function DashboardSidebar({
               onClick={onClose}
               className="cursor-pointer text-icon-secondary"
             >
-              <RiCloseLine className="size-5" aria-hidden />
+              <CloseIcon className="size-5" aria-hidden />
             </button>
           ) : (
             <button
@@ -484,11 +544,11 @@ export function DashboardSidebar({
                 setSuppressUserHover(isExpanding);
               }}
               className={cx(
-                "cursor-pointer text-icon-secondary transition-transform duration-(--ds-motion-duration-slow) ease-standard",
+                "relative cursor-pointer text-icon-secondary transition-[transform,color] duration-(--ds-motion-duration-slow) ease-standard before:absolute before:-inset-1 before:rounded-control-xs before:transition-colors before:duration-(--ds-motion-duration-base) before:content-[''] hover:before:bg-fg/5",
                 collapsed && "flex w-9 items-center justify-center",
               )}
             >
-              <RiSideBarFill
+              <SidebarSolidIcon
                 className={cx("size-5 transition-transform duration-(--ds-motion-duration-slow) ease-standard", collapsed ? "rtl:-scale-x-100" : "-scale-x-100 rtl:scale-x-100")}
                 aria-hidden
               />
@@ -499,36 +559,17 @@ export function DashboardSidebar({
         <div className="flex w-full flex-col gap-3">
           {/* Quick search */}
           {!flat && (searchActive && !collapsed ? (
-            <div
-              ref={searchFieldRef}
-              className={cx(
-                "relative flex w-full items-center gap-2 rounded-control-md bg-surface py-2 pe-2.5 ps-2 ring ring-inset ring-focus",
-                "transition-[background-color,box-shadow] duration-(--ds-motion-duration-base) ease-out",
-                FIELD_RULE,
-                "after:scale-x-100",
-              )}
-            >
-              <RiSearchLine className="size-5 shrink-0 text-icon-secondary" aria-hidden />
-              <input
-                ref={searchInputRef}
-                type="search"
+            <div ref={searchFieldRef} className="w-full">
+              <SearchField
+                autoFocus
                 aria-label="Filter template navigation"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    deactivateSearch(true);
-                  }
-                }}
                 placeholder="Search navigation…"
-                className="min-w-0 flex-1 bg-transparent text-body-md-strong text-fg outline-none placeholder:text-fg-tertiary"
-              />
-              <CloseButton
-                size="2xs"
-                aria-label="Clear navigation search"
-                onClick={() => deactivateSearch(true)}
-                className="bg-muted-hover"
+                value={query}
+                onChange={setQuery}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") deactivateSearch(true);
+                }}
+                className="animate-reveal"
               />
             </div>
           ) : (
@@ -545,7 +586,7 @@ export function DashboardSidebar({
               )}
             >
               <span className={cx("flex min-w-0 items-center gap-2", !collapsed && "flex-1")}>
-                <RiSearchLine className="size-5 shrink-0 text-icon-secondary" aria-hidden />
+                <SearchIcon className="size-5 shrink-0 text-icon-secondary" aria-hidden />
                 <Collapsible collapsed={collapsed}>
                   <span className="text-body-md-strong whitespace-nowrap text-fg-secondary">
                     Quick Search
@@ -588,11 +629,11 @@ export function DashboardSidebar({
         {/* Secondary nav */}
         <nav className="flex w-full flex-col gap-1">
           {matches("Support") && (
-            <NavItem icon={RiCustomerServiceLine} label="Support" collapsed={collapsed} />
+            <NavItem icon={HeadphonesIcon} label="Support" collapsed={collapsed} />
           )}
           {matches("Settings") && (
             <NavItem
-              icon={RiSettings4Line}
+              icon={SettingsIcon}
               label="Settings"
               collapsed={collapsed}
               onClick={() => setSettingsOpen(true)}

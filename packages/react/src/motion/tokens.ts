@@ -1,7 +1,7 @@
 /**
  * JS mirror of the motion tokens for the `motion` library, which takes numbers
  * (bezier arrays, seconds) rather than CSS strings. `tokens.test.ts` fails if
- * these drift from @windesign-ds/tokens, so change values in packages/tokens first.
+ * these drift from @agenticuix/tokens, so change values in packages/tokens first.
  */
 export const easing = {
   /** motion.easing.enter — decelerating entrances and state changes */
@@ -18,8 +18,11 @@ export const easing = {
   sheet: [0.32, 0.72, 0, 1],
 } as const;
 
+/** An `easing` entry as a CSS timing function, for the Web Animations API. */
+export const cssEasing = (name: keyof typeof easing) => `cubic-bezier(${easing[name].join(", ")})`;
+
 /**
- * Interface durations in seconds (motion.duration.* in @windesign-ds/tokens),
+ * Interface durations in seconds (motion.duration.* in @agenticuix/tokens),
  * for `motion` transitions that sit beside CSS ones. `tokens.test.ts` checks them.
  */
 export const duration = {
@@ -39,7 +42,7 @@ export const layoutSpring = { type: "spring", stiffness: 260, damping: 30, mass:
 
 /**
  * Effect timings in seconds, for the canvas and `motion` driven effects
- * (motion.duration.* in @windesign-ds/tokens). `tokens.test.ts` checks them too.
+ * (motion.duration.* in @agenticuix/tokens). `tokens.test.ts` checks them too.
  */
 export const effectDuration = {
   reveal: 0.6,

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import {
   ApprovalRequest, CitationCard, DecisionPrompt, PlanEditor, ShellLog, SourcePile, TaskCards, TextDiff,
   type ReplySource, type ShellCommand,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only: made-up sites, files and numbers. */

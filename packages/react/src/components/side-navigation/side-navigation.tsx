@@ -1,9 +1,10 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { RiArrowRightSLine } from "@remixicon/react";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../button/button";
 import { focusRingNative } from "../../recipes/focus-ring";
+import { Expand } from "../../motion/expand";
 import { cx } from "../../utils/cx";
 
 /**
@@ -49,9 +50,12 @@ const contains = (item: SideNavItem, id?: string): boolean => !!id && (item.id =
 
 const ROW = cx(
   "relative flex w-full items-center gap-2.5 rounded-control-md px-2.5 py-1.75 text-start text-body-md",
-  "transition-colors duration-(--ds-motion-duration-fast)",
+  "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out",
   focusRingNative,
 );
+
+/* Hover fades in and out on the row itself; only the current-page tile slides. */
+const ROW_HOVER = "hover:bg-fg/5 hover:text-fg";
 
 function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
   const childrenId = useId();
@@ -61,7 +65,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
   const indent = depth > 0 ? { paddingInlineStart: `calc(0.625rem + ${depth} * 1.25rem)` } : undefined;
   const body = (
     <>
-      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-accent-600" : "text-icon-secondary")} />}
+      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-fg-accent" : "text-icon-secondary")} />}
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {item.badge != null && <span className="shrink-0 rounded-chip bg-muted px-1.5 font-mono text-caption tabular-nums text-fg-secondary">{item.badge}</span>}
     </>
@@ -77,16 +81,17 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
           aria-controls={childrenId}
           onClick={() => setOpen((o) => !o)}
           style={indent}
-          className={cx(ROW, "bui-side-nav-link cursor-pointer text-fg-secondary hover:text-fg", holdsCurrent && !open && "text-fg")}
+          className={cx(ROW, "bui-side-nav-link cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
         >
           {body}
-          <RiArrowRightSLine aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
+          <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
         </button>
-        <ul id={childrenId} hidden={!open} className="mt-0.5 flex flex-col gap-0.5">
+        {/* Height eases open and shut; the rows arrive one after another and leave together. */}
+        <Expand as="ul" id={childrenId} open={open} className="flex flex-col gap-0.5 [&>li:first-child]:mt-0.5">
           {item.items.map((child) => (
             <NavRow key={child.id} item={child} depth={depth + 1} currentId={currentId} onNavigate={onNavigate} />
           ))}
-        </ul>
+        </Expand>
       </li>
     );
   }
@@ -98,7 +103,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
         aria-current={current ? "page" : undefined}
         onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : "text-fg-secondary hover:text-fg")}
+        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : cx("text-fg-secondary", ROW_HOVER))}
       >
         {body}
       </a>
@@ -120,7 +125,8 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
     if (!nav) return;
     const measure = () => {
       const el = nav.querySelector<HTMLElement>('a[aria-current="page"]');
-      if (!el || el.offsetParent === null) return setBox(null);
+      // Inside a closed group the link is still laid out, just clipped: hide the tile.
+      if (!el || el.offsetParent === null || el.closest("[inert]")) return setBox(null);
       const navRect = nav.getBoundingClientRect();
       const r = el.getBoundingClientRect();
       setBox({ x: r.left - navRect.left, y: r.top - navRect.top, w: r.width, h: r.height });
@@ -145,7 +151,8 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
           aria-hidden
           data-slot="highlight"
           className={cx(
-            "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md border border-line bg-surface shadow-raised",
+            // The same face as SegmentedControl's selected item: a filled tile with the soft field edge.
+            "pointer-events-none absolute start-0 top-0 -z-10 rounded-control-md bg-muted ring ring-inset ring-line-field",
             ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
           )}
           style={{ transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h }}

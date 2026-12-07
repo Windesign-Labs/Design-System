@@ -13,8 +13,8 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   cx,
-} from "@windesign-ds/react";
-import type { ActiveDay, RingGoal } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { ActiveDay, RingGoal } from "@agenticuix/react";
 
 /** Fuller demos for chart pages: the options each chart takes beyond its defaults. */
 

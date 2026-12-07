@@ -19,9 +19,9 @@ import {
   StatCards,
   Switch,
   DASHBOARD_NAV,
-} from "@windesign-ds/react";
-import type { AuthMode } from "@windesign-ds/react";
-import { RiArrowUpLine, RiAttachment2, RiSettings3Line } from "@remixicon/react";
+} from "@agenticuix/react";
+import type { AuthMode } from "@agenticuix/react";
+import { ArrowUpIcon, PaperclipIcon, SettingsIcon } from "@agenticuix/react";
 import { GoogleSession, useProviderHandler } from "../site/google-auth";
 import { InPreview } from "./fit-preview";
 
@@ -96,10 +96,10 @@ export function AgentThinkingDemo({ timers = true }: { timers?: boolean }) {
 function ComposerField() {
   return (
     <div className="flex items-center gap-2 py-2 ps-4 pe-2">
-      <RiAttachment2 aria-hidden className="size-5 shrink-0 text-icon-secondary" />
+      <PaperclipIcon aria-hidden className="size-5 shrink-0 text-icon-secondary" />
       <span className="flex-1 truncate text-body-md text-fg-secondary">Summarize last week's support tickets</span>
       <span className="flex size-8 items-center justify-center rounded-full bg-action-primary text-on-action">
-        <RiArrowUpLine aria-hidden className="size-4" />
+        <ArrowUpIcon aria-hidden className="size-4" />
       </span>
     </div>
   );
@@ -168,7 +168,7 @@ export function SettingsModalDemo() {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="flex flex-col items-center gap-3">
-      <Button leadingIcon={RiSettings3Line} onPress={() => setIsOpen(true)}>
+      <Button leadingIcon={SettingsIcon} onPress={() => setIsOpen(true)}>
         Open settings
       </Button>
       <p className="text-body-sm text-fg-secondary">General, profile, storage and tools pages in one dialog.</p>
@@ -188,7 +188,18 @@ export const SettingsPreview = () => (
 // ─── Sidebar ───────────────────────────────────────────────────────────────
 
 // In-page anchors, so picking a row changes the selection instead of leaving the docs.
-const DEMO_NAV = DASHBOARD_NAV.map((item) => ({ ...item, href: `#nav-${item.key}` }));
+const DEMO_NAV = DASHBOARD_NAV.map((item) => ({
+  ...item,
+  href: `#nav-${item.key}`,
+  // One group, to show a row that opens: its pages arrive one after another.
+  ...(item.key === "finance" && {
+    items: [
+      { key: "finance-history", label: "History", href: "#nav-finance-history" },
+      { key: "finance-invoices", label: "Invoices", href: "#nav-finance-invoices" },
+      { key: "finance-reports", label: "Reports", href: "#nav-finance-reports" },
+    ],
+  }),
+}));
 
 export function SidebarDemo() {
   const [selected, setSelected] = useState("home");
@@ -199,7 +210,7 @@ export function SidebarDemo() {
     setSelected(link.getAttribute("href")!.slice("#nav-".length));
   };
   return (
-    <div className="h-183 w-65" onClickCapture={onClickCapture}>
+    <div className="h-200 w-65" onClickCapture={onClickCapture}>
       <DashboardSidebar fluid showThemeToggle={false} items={DEMO_NAV} selected={selected} />
     </div>
   );

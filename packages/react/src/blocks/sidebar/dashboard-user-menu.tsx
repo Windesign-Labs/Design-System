@@ -6,7 +6,8 @@ import { useTemplateCopy, useTemplateLanguageSelector } from "../../foundations/
 
 import { useDirection } from "../../foundations/direction";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { RiAddFill, RiEqualizer3Line } from "@remixicon/react";
+import { PlusSolidIcon } from "../../icons/generated/plus";
+import { SlidersIcon } from "../../icons/generated/sliders";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -101,13 +102,13 @@ export function AccountMenuContent({ onSelect }: { onSelect: () => void }) {
       {/* Actions — pb-2 makes the space below the buttons match their
           left/right inset (panel p-2.5 + row px-2 = 18px on every side). */}
       <div className="flex w-full items-center gap-3 px-2 pb-2">
-        <Button variant="secondary" size="sm" leadingIcon={RiAddFill} className="flex-1" onPress={onSelect}>
+        <Button variant="secondary" size="sm" leadingIcon={PlusSolidIcon} className="flex-1" onPress={onSelect}>
           Add user
         </Button>
         <Button
           variant="secondary"
           size="sm"
-          leadingIcon={RiEqualizer3Line}
+          leadingIcon={SlidersIcon}
           className="flex-1"
           onPress={onSelect}
         >
@@ -156,12 +157,12 @@ export function DashboardUserMenu({
           if (suppressHover) onHoverSuppressionEnd?.();
         }}
         className={cx(
-          "relative flex min-w-0 cursor-pointer items-center gap-2 rounded-control-md outline-none",
+          "relative flex min-w-0 cursor-pointer items-center gap-2 rounded-control-md outline-none transition-colors duration-(--ds-motion-duration-base)",
           "focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
           // Hover frame: a crisp 1px control outline drawn via a pseudo-element
           // so it never shifts the layout.
           "before:pointer-events-none before:absolute before:-inset-x-1.5 before:-inset-y-1.25 before:rounded-control-md before:border before:border-transparent before:transition-colors before:duration-(--ds-motion-duration-base)",
-          !suppressHover && "hover:before:border-line-control-hover",
+          !suppressHover && "hover:before:border-line-control-hover hover:before:bg-fg/5",
           // Collapsed, the trigger takes the rail's own 36px column and centres
           // the 32px avatar in it, instead of sizing to the avatar plus a gap
           // held open for a label that's shrunk to nothing. That gap made the

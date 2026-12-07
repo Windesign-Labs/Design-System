@@ -28,8 +28,9 @@ export function Citation({ n, title, className, ...props }: CitationProps) {
       aria-label={props["aria-label"] ?? (title ? `Source ${n}: ${title}` : `Source ${n}`)}
       {...props}
       className={cx(
-        "bui-citation mx-0.5 inline-grid h-4 min-w-4 cursor-pointer place-items-center rounded-chip bg-accent-600/12 px-1 align-text-top text-micro-emphasis text-action-tertiary-fg no-underline",
-        "transition-colors duration-(--ds-motion-duration-moderate) ease-in-out data-[hovered]:bg-accent-600/20 motion-reduce:transition-none",
+        // The pseudo-element grows the hit area to 24px; the chip itself stays small.
+        "bui-citation relative mx-0.5 inline-grid h-4 min-w-4 cursor-pointer place-items-center rounded-chip bg-accent-600/18 px-1 align-text-top text-caption-strong leading-none text-action-tertiary-fg no-underline before:absolute before:-inset-1 before:content-['']",
+        "transition-colors duration-(--ds-motion-duration-moderate) ease-in-out data-[hovered]:bg-accent-600/28 motion-reduce:transition-none",
         focusRing,
         className,
       )}

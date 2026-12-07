@@ -21,6 +21,7 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 
 // Lets each item pick text that reads on the ink (solid) or on the paper (plain).
 const SegmentedVariantContext = createContext<SegmentedControlVariant>("solid");
+const SegmentedFillContext = createContext(false);
 
 /**
  * Single-select segmented control, set like a printed index: an outlined
@@ -46,12 +47,19 @@ export interface SegmentedControlProps
   extends Omit<AriaToggleButtonGroupProps, "selectionMode" | "disallowEmptySelection"> {
   children?: ReactNode;
   variant?: SegmentedControlVariant;
+  /**
+   * Stretch to the container's width. Each segment keeps its own label's
+   * width plus an equal share of the spare room, so the padding around every
+   * label stays the same and a long label never spills out of its tile.
+   * (Never force equal columns with a grid: a long label overflows.)
+   */
+  fill?: boolean;
   ref?: Ref<HTMLDivElement>;
 }
 
 type Thumb = { left: number; top: number; width: number; height: number };
 
-export function SegmentedControl({ className, children, variant = "solid", ref, ...props }: SegmentedControlProps) {
+export function SegmentedControl({ className, children, variant = "solid", fill = false, ref, ...props }: SegmentedControlProps) {
   const direction = useDirection();
   const innerRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<Thumb | null>(null);
@@ -97,7 +105,8 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented relative inline-flex items-start gap-0.5 rounded-control-md",
+          "bui-segmented relative items-start gap-0.5 rounded-control-md",
+          fill ? "flex w-full" : "inline-flex max-w-full",
           variant === "solid" && "border border-line bg-sunken p-1",
           typeof className === "function" ? className(state) : className,
         )
@@ -114,7 +123,9 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
           }}
         />
       )}
-      <SegmentedVariantContext.Provider value={variant}>{children}</SegmentedVariantContext.Provider>
+      <SegmentedVariantContext.Provider value={variant}>
+        <SegmentedFillContext.Provider value={fill}>{children}</SegmentedFillContext.Provider>
+      </SegmentedVariantContext.Provider>
     </AriaToggleButtonGroup>
   );
 }
@@ -137,6 +148,7 @@ export function SegmentedControlItem({
   ...props
 }: SegmentedControlItemProps) {
   const variant = useContext(SegmentedVariantContext);
+  const fill = useContext(SegmentedFillContext);
   const iconOnly = Icon && children == null;
   const item = (
     <AriaToggleButton
@@ -147,6 +159,7 @@ export function SegmentedControlItem({
         cx(
           "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap",
           iconOnly ? "px-2.5" : "px-3",
+          fill && "min-w-fit flex-auto",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           state.isSelected

@@ -1,15 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate } from "@internationalized/date";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiDeleteBinLine,
-  RiDownloadLine,
-  RiNotification3Line,
-  RiSettings3Line,
-  RiSparklingLine,
-} from "@remixicon/react";
+import { ArrowRightIcon, BellIcon, DownloadIcon, PlusIcon, SettingsIcon, SparkleIcon, TrashIcon } from "@agenticuix/react";
 import {
   Announcement,
   Avatar,
@@ -72,7 +64,7 @@ import {
   TooltipTrigger,
   TreeView,
   TreeViewItem,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import {
   CommandPaletteDemo,
   CommandPalettePreview,
@@ -107,7 +99,7 @@ import { ColorFoundation, ColorPreview, TypographyFoundation, TypographyPreview 
 import { TEMPLATES, TemplateFrame, TemplatePreview } from "./templates-demos";
 import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-demos";
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
-import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES } from "./display-demos";
+import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES, portrait } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
 import { MORE_CHART_ENTRIES } from "./chart-entries";
 import { AGENT_ENTRIES } from "./agent-entries";
@@ -176,7 +168,7 @@ import {
   SleepScoreCard,
   StageBarsCard,
   StepsChartCard,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 
 export type Group =
   | "Foundations"
@@ -232,10 +224,10 @@ export interface CatalogEntry {
 
 // ─── Stateful demos ────────────────────────────────────────────────────────
 
-function RangeGroup() {
+function RangeGroup({ variant = "default" }: { variant?: "default" | "solid" }) {
   const [range, setRange] = useState("week");
   return (
-    <ButtonGroup aria-label="Range">
+    <ButtonGroup aria-label="Range" variant={variant}>
       {["day", "week", "month"].map((id) => (
         <ButtonGroupItem key={id} selected={range === id} onClick={() => setRange(id)}>
           {id[0]!.toUpperCase() + id.slice(1)}
@@ -435,7 +427,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Icons",
     group: "Foundations",
-    summary: "Remix Icon, line style, in three sizes, with the rules for naming and hiding them.",
+    summary: "Smart Icons, line style, in three sizes, with the rules for naming and hiding them.",
     imports: [],
     preview: () => <IconsPreview />,
     demo: () => <IconsFoundation />,
@@ -519,15 +511,15 @@ const BASE_CATALOG: CatalogEntry[] = [
     ),
     demo: () => (
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button leadingIcon={RiAddLine}>New project</Button>
-        <Button variant="secondary" trailingIcon={RiArrowRightLine}>
+        <Button leadingIcon={PlusIcon}>New project</Button>
+        <Button variant="secondary" trailingIcon={ArrowRightIcon}>
           Continue
         </Button>
         <Button variant="tertiary">Mark as done</Button>
         <Button variant="danger">Delete</Button>
         <Button size="sm">Small</Button>
         <Button size="xs">Extra small</Button>
-        <Button iconOnly leadingIcon={RiDeleteBinLine} variant="secondary" aria-label="Delete item" />
+        <Button iconOnly leadingIcon={TrashIcon} variant="secondary" aria-label="Delete item" />
         <Button isDisabled>Disabled</Button>
       </div>
     ),
@@ -540,9 +532,9 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["IconButton"],
     preview: () => (
       <div className="flex items-center gap-2">
-        <IconButton icon={RiSettings3Line} aria-label="Settings" />
-        <IconButton icon={RiNotification3Line} aria-label="Notifications" />
-        <IconButton icon={RiDownloadLine} size="small" aria-label="Download" />
+        <IconButton icon={SettingsIcon} aria-label="Settings" />
+        <IconButton icon={BellIcon} aria-label="Notifications" />
+        <IconButton icon={DownloadIcon} size="small" aria-label="Download" />
       </div>
     ),
   },
@@ -555,7 +547,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     preview: () => (
       <div className="flex items-center gap-4">
         <LinkButton href="#/components">Browse components</LinkButton>
-        <LinkButton href="#/components" trailingIcon={RiArrowRightLine}>
+        <LinkButton href="#/components" trailingIcon={ArrowRightIcon}>
           Read the guide
         </LinkButton>
       </div>
@@ -582,6 +574,16 @@ const BASE_CATALOG: CatalogEntry[] = [
     summary: "A fused row of buttons for switching between related views.",
     imports: ["ButtonGroup", "ButtonGroupItem"],
     preview: () => <RangeGroup />,
+    demo: () => (
+      <div className="grid gap-5">
+        {(["default", "solid"] as const).map((variant) => (
+          <div key={variant} className="flex flex-wrap items-center gap-4">
+            <span className="w-20 font-mono text-caption text-fg-secondary">{variant}</span>
+            <RangeGroup variant={variant} />
+          </div>
+        ))}
+      </div>
+    ),
   },
   {
     slug: "social-button",
@@ -628,7 +630,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     group: "Forms",
     summary: "One-time-code boxes with paste support.",
     imports: ["InputOtp"],
-    preview: () => <InputOtp length={6} aria-label="Verification code" />,
+    preview: () => <InputOtp length={6} label="Enter the 6-digit code" hint="We sent it to the email on your account." />,
   },
   {
     slug: "file-upload",
@@ -756,6 +758,20 @@ const BASE_CATALOG: CatalogEntry[] = [
         <RangeSlider label="Price" defaultValue={[20, 80]} />
       </div>
     ),
+    demo: () => (
+      <div className="grid w-full max-w-2xl gap-10 sm:grid-cols-2">
+        <div className="flex flex-col gap-8">
+          <span className="font-mono text-caption text-fg-secondary">thumb="round"</span>
+          <Slider label="Volume" defaultValue={62} />
+          <RangeSlider label="Price" defaultValue={[20, 80]} />
+        </div>
+        <div className="flex flex-col gap-8">
+          <span className="font-mono text-caption text-fg-secondary">thumb="bar"</span>
+          <Slider label="Volume" defaultValue={62} thumb="bar" />
+          <RangeSlider label="Price" defaultValue={[20, 80]} thumb="bar" />
+        </div>
+      </div>
+    ),
   },
 
   // Navigation
@@ -851,7 +867,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["Announcement"],
     preview: () => (
       <Announcement
-        icon={RiSparklingLine}
+        icon={SparkleIcon}
         title="Workspace search is here"
         description="Find any file or person in one place."
         actionLabel="Try it"
@@ -931,14 +947,23 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "avatar",
     name: "Avatar",
     group: "Data display",
-    summary: "A person's photo or initials in four sizes.",
+    summary: "A person's photo or initials in six sizes.",
     imports: ["Avatar"],
     preview: () => (
-      <div className="flex items-center gap-2">
-        <Avatar size="xs" initials="RC" color="blue" />
-        <Avatar size="sm" initials="SP" color="lime" />
-        <Avatar size="md" initials="JL" color="pink" />
-        <Avatar size="lg" initials="AM" />
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex items-center gap-3">
+          <Avatar size="xs" initials="RC" color="blue" />
+          <Avatar size="sm" initials="SP" color="lime" />
+          <Avatar size="md" initials="JL" color="pink" />
+          <Avatar size="lg" initials="AM" />
+          <Avatar size="xl" initials="GH" color="blue" />
+          <Avatar size="2xl" initials="AT" color="lime" />
+        </div>
+        <div className="flex items-center gap-3">
+          {(["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((size) => (
+            <Avatar key={size} size={size} src={portrait(["xs", "sm", "md", "lg", "xl", "2xl"].indexOf(size))} alt="" />
+          ))}
+        </div>
       </div>
     ),
   },

@@ -15,7 +15,9 @@ import { cx } from "../../utils/cx";
  *
  * ```tsx
  * <List aria-label="Team" items={people} selectionMode="multiple">
- *   {(p) => <ListItem id={p.id} title={p.name} description={p.role} leading={<Avatar … />} />}
+ *   {(p) => <ListItem id={p.id} title={p.name} description={p.role} leading={<Avatar size="lg" src={p.photo} initials={p.initials} />} />}
+ *
+ * A two-line row takes a 40px avatar (`size="lg"`), photo or initials; a one-line row takes `md`.
  * </List>
  * ```
  */

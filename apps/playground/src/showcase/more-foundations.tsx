@@ -1,39 +1,9 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import tailwindBridge from "@windesign-ds/styles/tailwind.css?raw";
-import lightTokens from "@windesign-ds/tokens/json/light.json";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiBellLine,
-  RiCalendarLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiDeleteBinLine,
-  RiDownloadLine,
-  RiEditLine,
-  RiExternalLinkLine,
-  RiEyeLine,
-  RiFileTextLine,
-  RiFilter3Line,
-  RiFolderLine,
-  RiHeartLine,
-  RiHomeLine,
-  RiImageLine,
-  RiInformationLine,
-  RiLinkM,
-  RiLockLine,
-  RiMailLine,
-  RiMoreLine,
-  RiSearchLine,
-  RiSettings3Line,
-  RiShareLine,
-  RiStarLine,
-  RiTimeLine,
-  RiUploadLine,
-  RiUserLine,
-} from "@remixicon/react";
-import { AccentPicker, Button, Grid, Stack, Text, ThemeScope, cx, useTheme } from "@windesign-ds/react";
+import tailwindBridge from "@agenticuix/styles/tailwind.css?raw";
+import lightTokens from "@agenticuix/tokens/json/light.json";
+import { ArrowRightIcon, BellIcon, CalendarIcon, CheckIcon, ClockIcon, CloseIcon, DownloadIcon, EditIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, FilterIcon, FolderIcon, HeartIcon, HomeIcon, ImageIcon, InfoCircleIcon, LinkIcon, LockIcon, MailIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, SettingsIcon, ShareIcon, StarIcon, TrashIcon, UploadIcon, UserIcon } from "@agenticuix/react";
+import { AccentPicker, Button, Grid, Stack, Text, ThemeScope, cx, useTheme } from "@agenticuix/react";
 import { CodeBlock } from "../site/gated-code";
 import { AccentSpecimen } from "../site/accent-section";
 
@@ -41,7 +11,7 @@ const centreOf = (el: Element) => {
   const r = el.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
-import type { IconComponent, ThemeChoice } from "@windesign-ds/react";
+import type { IconComponent, ThemeChoice } from "@agenticuix/react";
 
 /**
  * More foundation pages: spacing, radius, elevation, motion, icons,
@@ -161,6 +131,13 @@ const RADIUS_USE: Record<string, string> = {
   surface: "Cards, alerts, panels",
   overlay: "Popovers, menus, dialogs",
   panel: "Large framed panels",
+  dialog: "Modal dialogs and drawers",
+  action: "The action that commits a panel, such as Apply",
+};
+
+const roleValue = (name: string) => {
+  const role = RADII.find((r) => r.name === name);
+  return role ? readVar(role.variable) : "";
 };
 
 function RadiusRow({ name, variable, use, version }: { name: string; variable: string; use?: string; version: number }) {
@@ -182,7 +159,8 @@ export function RadiusFoundation() {
   const version = useThemeVersion();
   return (
     <div className="grid w-full max-w-4xl gap-8 lg:grid-cols-2">
-      <Section title="Roles" blurb="Use a role, which says what the corner is for. Corners are crisp: 4px on controls, 6px on surfaces.">
+      {/* The two numbers are read from the tokens, so the sentence cannot go out of date. */}
+      <Section key={version} title="Roles" blurb={`Use a role, which says what the corner is for. Right now: ${roleValue("control-md")} on controls, ${roleValue("surface")} on surfaces.`}>
         <div className="flex flex-col">
           {ROLE_RADII.map((r) => (
             <RadiusRow key={r.name} {...r} use={RADIUS_USE[r.name]} version={version} />
@@ -291,6 +269,13 @@ const DURATION_USE: Record<string, string> = {
   shimmer: "One loading sweep",
   "row-enter": "Rows sliding in",
   "row-exit": "Rows leaving",
+  move: "Selection highlights sliding, panels expanding, content cross-fades",
+  reveal: "Text and content fading up out of a blur, word by word",
+  hold: "How long a hold-to-confirm control must be held",
+  sweep: "One pass of a scan line, a meteor or a travelling sheen",
+  loop: "One lap of a beam around a border, or a slow pulse",
+  ambient: "Slow background drift: auroras, orbits, retro grids",
+  marquee: "One full pass of a marquee row",
 };
 
 export function MotionFoundation() {
@@ -352,58 +337,58 @@ export function MotionPreview() {
 /* -------------------------------------------------------------------------- */
 
 const ICONS: [string, IconComponent][] = [
-  ["Add", RiAddLine],
-  ["ArrowRight", RiArrowRightLine],
-  ["Bell", RiBellLine],
-  ["Calendar", RiCalendarLine],
-  ["Check", RiCheckLine],
-  ["Close", RiCloseLine],
-  ["DeleteBin", RiDeleteBinLine],
-  ["Download", RiDownloadLine],
-  ["Edit", RiEditLine],
-  ["ExternalLink", RiExternalLinkLine],
-  ["Eye", RiEyeLine],
-  ["FileText", RiFileTextLine],
-  ["Filter3", RiFilter3Line],
-  ["Folder", RiFolderLine],
-  ["Heart", RiHeartLine],
-  ["Home", RiHomeLine],
-  ["Image", RiImageLine],
-  ["Information", RiInformationLine],
-  ["Link", RiLinkM],
-  ["Lock", RiLockLine],
-  ["Mail", RiMailLine],
-  ["More", RiMoreLine],
-  ["Search", RiSearchLine],
-  ["Settings3", RiSettings3Line],
-  ["Share", RiShareLine],
-  ["Star", RiStarLine],
-  ["Time", RiTimeLine],
-  ["Upload", RiUploadLine],
-  ["User", RiUserLine],
+  ["Add", PlusIcon],
+  ["ArrowRight", ArrowRightIcon],
+  ["Bell", BellIcon],
+  ["Calendar", CalendarIcon],
+  ["Check", CheckIcon],
+  ["Close", CloseIcon],
+  ["DeleteBin", TrashIcon],
+  ["Download", DownloadIcon],
+  ["Edit", EditIcon],
+  ["ExternalLink", ExternalLinkIcon],
+  ["Eye", EyeIcon],
+  ["FileText", FileTextIcon],
+  ["Filter3", FilterIcon],
+  ["Folder", FolderIcon],
+  ["Heart", HeartIcon],
+  ["Home", HomeIcon],
+  ["Image", ImageIcon],
+  ["Information", InfoCircleIcon],
+  ["Link", LinkIcon],
+  ["Lock", LockIcon],
+  ["Mail", MailIcon],
+  ["More", MoreHorizontalIcon],
+  ["Search", SearchIcon],
+  ["Settings3", SettingsIcon],
+  ["Share", ShareIcon],
+  ["Star", StarIcon],
+  ["Time", ClockIcon],
+  ["Upload", UploadIcon],
+  ["User", UserIcon],
 ];
 
-const ICON_USAGE = `import { RiDownloadLine } from "@remixicon/react";
-import { Button } from "@windesign-ds/react";
+const ICON_USAGE = `import { DownloadIcon } from "@agenticuix/react";
+import { Button } from "@agenticuix/react";
 
 // Pass the component, not an element: the button sizes it.
-<Button leadingIcon={RiDownloadLine}>Export</Button>
+<Button leadingIcon={DownloadIcon}>Export</Button>
 
 // Icon-only controls need a name.
-<Button iconOnly leadingIcon={RiDownloadLine} aria-label="Export" />
+<Button iconOnly leadingIcon={DownloadIcon} aria-label="Export" />
 
 // Decorative icons are hidden from screen readers.
-<RiDownloadLine aria-hidden className="size-icon-sm text-icon-secondary" />`;
+<DownloadIcon aria-hidden className="size-icon-sm text-icon-secondary" />`;
 
 export function IconsFoundation() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-8">
-      <Section title="Set" blurb="Icons come from Remix Icon, line style, imported one by one from @remixicon/react so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
+      <Section title="Set" blurb="Icons come from Smart Icons, our own set: 24px grid, 1.5 stroke, squircle corners on closed shapes. Each is imported on its own from @agenticuix/react, so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
         <Grid minItemWidth={112} gap={2}>
           {ICONS.map(([name, Icon]) => (
             <div key={name} className="flex flex-col items-center gap-2 rounded-surface border border-line bg-surface px-2 py-4">
               <Icon aria-hidden className="size-icon-md text-fg" />
-              <span className="truncate font-mono text-caption text-fg-secondary">Ri{name}Line</span>
+              <span className="truncate font-mono text-caption text-fg-secondary">{name}</span>
             </div>
           ))}
         </Grid>
@@ -412,7 +397,7 @@ export function IconsFoundation() {
         <Stack direction="row" gap={8} align="end">
           {(["xs", "sm", "md"] as const).map((size) => (
             <Stack key={size} gap={2} align="center">
-              <RiSearchLine aria-hidden className={cx("text-fg", size === "xs" ? "size-icon-xs" : size === "sm" ? "size-icon-sm" : "size-icon-md")} />
+              <SearchIcon aria-hidden className={cx("text-fg", size === "xs" ? "size-icon-xs" : size === "sm" ? "size-icon-sm" : "size-icon-md")} />
               <Mono>size-icon-{size}</Mono>
             </Stack>
           ))}
@@ -504,7 +489,7 @@ export function BreakpointsPreview() {
 /*                                   Theming                                  */
 /* -------------------------------------------------------------------------- */
 
-const THEME_USAGE = `import { AccentPicker, ThemeProvider, ThemeScope, useTheme } from "@windesign-ds/react";
+const THEME_USAGE = `import { AccentPicker, ThemeProvider, ThemeScope, useTheme } from "@agenticuix/react";
 
 <ThemeProvider defaultTheme="light">
   <App />

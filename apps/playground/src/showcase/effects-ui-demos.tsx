@@ -1,19 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiCameraLine,
-  RiCodeSSlashLine,
-  RiFileTextLine,
-  RiFlashlightLine,
-  RiMicLine,
-  RiPhoneFill,
-  RiSearchLine,
-  RiSparkling2Line,
-  RiTimerLine,
-  RiUploadCloud2Line,
-  RiVolumeDownLine,
-  RiVolumeUpLine,
-} from "@remixicon/react";
+import { BoltIcon, CameraIcon, CloudArrowUpIcon, CodeIcon, FileTextIcon, MicIcon, PhoneSolidIcon, PlusIcon, SearchIcon, SparklesIcon, TimerIcon } from "@agenticuix/react";
 import {
   AnimatedNumber,
   Avatar,
@@ -23,13 +9,11 @@ import {
   ConfettiButton,
   CurvedText,
   DynamicIsland,
-  ElasticSlider,
   ExpandableCards,
   FanMenu,
   FlowingMenu,
   FocusCards,
   FollowTooltip,
-  GooeyTabs,
   HaloInput,
   HoldButton,
   IconButton,
@@ -57,7 +41,7 @@ import {
   TiltCard,
   VanishInput,
   VariableFontHover,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { Art, Filler, ScrollBox, effect } from "./effects-kit";
 
@@ -232,13 +216,13 @@ const TEXT_ENTRIES: CatalogEntry[] = [
     aliases: ["Circular text", "Spinning text", "Text along path"],
     preview: () => (
       <CurvedText text="Windesign · Design System · Since 2026 · " size="sm">
-        <RiSparkling2Line aria-hidden className="size-6 text-accent-600" />
+        <SparklesIcon aria-hidden className="size-6 text-accent-600" />
       </CurvedText>
     ),
     demo: () => (
       <div className="flex items-center gap-10">
         <CurvedText text="Windesign · Design System · Since 2026 · " size="md">
-          <RiSparkling2Line aria-hidden className="size-8 text-accent-600" />
+          <SparklesIcon aria-hidden className="size-8 text-accent-600" />
         </CurvedText>
         <CurvedText text="Scroll to explore · Scroll to explore · " size="lg" spin={false}>
           <span className="text-title-lg-strong text-fg">↓</span>
@@ -255,11 +239,17 @@ const wait = (ms: number, fail = false) => new Promise<void>((resolve, reject) =
 function SquishDemo() {
   const [on, setOn] = useState(true);
   return (
-    <div className="flex flex-col gap-4">
+    <div className="grid grid-cols-2 gap-x-10 gap-y-4">
+      <p className="font-mono text-eyebrow uppercase text-fg-secondary">Circle</p>
+      <p className="font-mono text-eyebrow uppercase text-fg-secondary">Squircle</p>
       <SquishSwitch isSelected={on} onChange={setOn}>
         Wi-Fi
       </SquishSwitch>
+      <SquishSwitch shape="squircle" isSelected={on} onChange={setOn}>
+        Wi-Fi
+      </SquishSwitch>
       <SquishSwitch defaultSelected={false}>Low power mode</SquishSwitch>
+      <SquishSwitch shape="squircle" defaultSelected={false}>Low power mode</SquishSwitch>
     </div>
   );
 }
@@ -308,7 +298,12 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
     imports: ["SlideToConfirm"],
     aliases: ["Swipe button", "Slide to pay", "Slide to unlock"],
     preview: () => <SlideToConfirm label="Slide to pay $24.00" onConfirm={() => {}} />,
-    demo: () => <SlideToConfirm label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />,
+    demo: () => (
+      <div className="flex flex-col gap-4">
+        <SlideToConfirm label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />
+        <SlideToConfirm shape="circle" label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />
+      </div>
+    ),
   }),
   effect({
     slug: "magnetic",
@@ -327,7 +322,7 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
           <Button size="md">Get started</Button>
         </Magnetic>
         <Magnetic strength={0.6}>
-          <IconButton icon={RiAddLine} aria-label="New" />
+          <IconButton icon={PlusIcon} aria-label="New" />
         </Magnetic>
       </div>
     ),
@@ -374,15 +369,6 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
     preview: () => <SquishSwitch defaultSelected>Wi-Fi</SquishSwitch>,
     demo: () => <SquishDemo />,
   }),
-  effect({
-    slug: "elastic-slider",
-    name: "Elastic Slider",
-    summary: "A slider that stretches like rubber when dragged past either end.",
-    imports: ["ElasticSlider"],
-    aliases: ["Rubber band slider", "Volume slider"],
-    preview: () => <ElasticSlider aria-label="Volume" defaultValue={60} startIcon={RiVolumeDownLine} endIcon={RiVolumeUpLine} />,
-    demo: () => <ElasticSlider label="Volume" defaultValue={60} startIcon={RiVolumeDownLine} endIcon={RiVolumeUpLine} />,
-  }),
 ];
 
 /* ─────────────────────────────── Cards and surfaces ─────────────────────────────── */
@@ -394,7 +380,7 @@ function BeamDemo() {
       <BorderBeam isActive={on} className="w-72">
         <div className="flex flex-col gap-1 rounded-surface border border-line bg-surface p-5">
           <span className="flex items-center gap-2 text-body-md-strong text-fg">
-            <RiSparkling2Line aria-hidden className="size-4 text-accent-600" /> Research agent
+            <SparklesIcon aria-hidden className="size-4 text-accent-600" /> Research agent
           </span>
           {on ? <ShimmerText className="text-body-sm">Reading 12 sources…</ShimmerText> : <span className="text-body-sm text-fg-secondary">Paused</span>}
         </div>
@@ -407,9 +393,9 @@ function BeamDemo() {
 }
 
 const FEATURES = [
-  { title: "Tokens", text: "Every colour, radius and shadow comes from one source.", icon: RiCodeSSlashLine },
-  { title: "Brands", text: "Switch the whole look without touching components.", icon: RiSparkling2Line },
-  { title: "Access", text: "React Aria behaviour and one focus ring everywhere.", icon: RiFlashlightLine },
+  { title: "Tokens", text: "Every colour, radius and shadow comes from one source.", icon: CodeIcon },
+  { title: "Brands", text: "Switch the whole look without touching components.", icon: SparklesIcon },
+  { title: "Access", text: "React Aria behaviour and one focus ring everywhere.", icon: BoltIcon },
 ];
 
 const STORIES = [
@@ -429,14 +415,14 @@ function IslandContent({ mode }: { mode: IslandMode }) {
   if (mode === "timer")
     return (
       <span className="flex w-full items-center justify-between text-body-sm-strong">
-        <RiTimerLine aria-hidden className="size-4 text-accent-400" />
+        <TimerIcon aria-hidden className="size-4 text-accent-400" />
         <span className="tabular-nums">04:59</span>
       </span>
     );
   if (mode === "upload")
     return (
       <span className="flex w-full items-center gap-2 text-body-sm-strong">
-        <RiUploadCloud2Line aria-hidden className="size-4 text-accent-400" />
+        <CloudArrowUpIcon aria-hidden className="size-4 text-accent-400" />
         <span className="flex-1 truncate">Uploading brand-kit.zip</span>
         <span className="tabular-nums opacity-70">72%</span>
       </span>
@@ -452,10 +438,10 @@ function IslandContent({ mode }: { mode: IslandMode }) {
       </div>
       <div className="flex justify-end gap-2">
         <span className="flex size-9 items-center justify-center rounded-full bg-status-danger-solid text-on-action">
-          <RiPhoneFill aria-hidden className="size-4 rotate-135" />
+          <PhoneSolidIcon aria-hidden className="size-4 rotate-135" />
         </span>
         <span className="flex size-9 items-center justify-center rounded-full bg-status-success-solid text-on-action">
-          <RiPhoneFill aria-hidden className="size-4" />
+          <PhoneSolidIcon aria-hidden className="size-4" />
         </span>
       </div>
     </div>
@@ -579,11 +565,8 @@ const CARD_ENTRIES: CatalogEntry[] = [
           items={PLACES}
           getKey={(p) => p}
           getLabel={(p) => p}
-          renderItem={(p) => (
-            <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay">
-              <span className="absolute bottom-4 left-4 text-title-md-strong text-on-action">{p}</span>
-            </Art>
-          )}
+          renderItem={(p) => <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay" />}
+          renderCaption={(p) => p}
         />
       </div>
     ),
@@ -592,11 +575,8 @@ const CARD_ENTRIES: CatalogEntry[] = [
         items={PLACES}
         getKey={(p) => p}
         getLabel={(p) => p}
-        renderItem={(p) => (
-          <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay">
-            <span className="absolute bottom-4 left-4 text-title-md-strong text-on-action">{p}</span>
-          </Art>
-        )}
+        renderItem={(p) => <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay" />}
+        renderCaption={(p) => p}
       />
     ),
   }),
@@ -650,13 +630,6 @@ function NavbarDemo() {
   );
 }
 
-const TAB_ITEMS = [
-  { id: "overview", label: "Overview", content: <p className="text-body-md text-fg-secondary">Everything at a glance: usage, health and the last deploy.</p> },
-  { id: "activity", label: "Activity", content: <p className="text-body-md text-fg-secondary">Every change, who made it and when.</p> },
-  { id: "settings", label: "Settings", content: <p className="text-body-md text-fg-secondary">Names, domains and who can see what.</p> },
-  { id: "billing", label: "Billing", content: <p className="text-body-md text-fg-secondary">Plan, invoices and payment method.</p> },
-];
-
 const MENU_ITEMS = [
   { label: "Work", href: "#/section/pro", meta: "24 projects" },
   { label: "Studio", href: "#/section/pro", meta: "Since 2014" },
@@ -694,9 +667,9 @@ function AvatarTooltips() {
 }
 
 const FAN_ACTIONS = [
-  { id: "note", label: "New note", icon: RiFileTextLine, onAction: () => {} },
-  { id: "photo", label: "Take photo", icon: RiCameraLine, onAction: () => {} },
-  { id: "voice", label: "Voice memo", icon: RiMicLine, onAction: () => {} },
+  { id: "note", label: "New note", icon: FileTextIcon, onAction: () => {} },
+  { id: "photo", label: "Take photo", icon: CameraIcon, onAction: () => {} },
+  { id: "voice", label: "Voice memo", icon: MicIcon, onAction: () => {} },
 ];
 
 function MegaLinks({ links }: { links: [string, string][] }) {
@@ -774,15 +747,6 @@ const NAV_ENTRIES: CatalogEntry[] = [
       </div>
     ),
     demo: () => <NavbarDemo />,
-  }),
-  effect({
-    slug: "gooey-tabs",
-    name: "Gooey Tabs",
-    summary: "Tabs whose selection pill stretches across the gap like a drop of liquid.",
-    imports: ["GooeyTabs"],
-    aliases: ["Fluid tabs", "Elastic tabs", "Animated tabs"],
-    preview: () => <GooeyTabs aria-label="Sections" items={TAB_ITEMS.slice(0, 3)} />,
-    demo: () => <GooeyTabs aria-label="Project" items={TAB_ITEMS} />,
   }),
   effect({
     slug: "flowing-menu",
@@ -923,8 +887,13 @@ const INPUT_ENTRIES: CatalogEntry[] = [
     summary: "A field ringed by a turning halo of effect colours that wakes on focus.",
     imports: ["HaloInput"],
     aliases: ["Glow input", "Gooey input", "AI input"],
-    preview: () => <HaloInput aria-label="Search" placeholder="Search everything…" icon={RiSearchLine} className="w-72" />,
-    demo: () => <HaloInput label="Ask anything" description="Focus the field to light the halo." placeholder="What should we build today?" icon={RiSparkling2Line} />,
+    preview: () => <HaloInput aria-label="Search" placeholder="Search everything…" icon={SearchIcon} className="w-72" />,
+    demo: () => (
+      <div className="flex w-full max-w-md flex-col gap-5">
+        <HaloInput label="Squircle" description="Focus the field to light the halo." placeholder="What should we build today?" icon={SparklesIcon} />
+        <HaloInput shape="pill" label="Pill" placeholder="Search everything…" icon={SearchIcon} />
+      </div>
+    ),
   }),
   effect({
     slug: "multi-step-loader",
@@ -967,7 +936,7 @@ const INPUT_ENTRIES: CatalogEntry[] = [
         lines={[
           { kind: "command", text: "npm install" },
           { kind: "output", text: "added 345 packages in 26s" },
-          { kind: "command", text: "npm test -w @windesign-ds/tokens" },
+          { kind: "command", text: "npm test -w @agenticuix/tokens" },
           { kind: "output", text: "✓ 1,644 tests passed" },
           { kind: "command", text: "npm run build" },
           { kind: "output", text: "✓ built in 13.7s" },

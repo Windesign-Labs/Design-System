@@ -3,16 +3,54 @@
 /* Press feedback: colors change quickly, the scale eases back slowly.
    Driven by React Aria's data attributes so touch and keyboard presses match;
    native buttons (IconButton, ButtonGroup items, CloseButton) use :active. */
+/* Press for small icon buttons inside fields and chips (clear, step, reveal,
+   remove): the same press as press-motion, but deep enough to read on a
+   24px target. */
+/* Editable text wakes like a field: the edit box eases from the resting edge
+   into the focus ring instead of appearing already focused. */
+@utility bui-field-wake {
+  animation: bui-field-wake var(--ds-motion-duration-moderate) var(--ds-motion-easing-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes bui-field-wake {
+  from {
+    box-shadow: inset 0 0 0 1px var(--ds-color-border-field), 0 0 #0000;
+  }
+}
+
+@utility press-icon {
+  transition:
+    background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+
+  &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
+    transform: scale(0.84);
+    transition-duration: var(--ds-motion-duration-base), var(--ds-motion-duration-base), var(--ds-motion-duration-press-in);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+}
+
 @utility press-motion {
   transition:
     background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+    scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
 
+  /* The individual scale property, so a press composes with any translate or
+     transform the component already has. --bui-press-scale lets a small
+     target press deeper (IconButton, icon-only Button). */
   &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
-    transform: scale(var(--ds-motion-press-scale));
+    scale: var(--bui-press-scale, var(--ds-motion-press-scale));
     transition-duration:
       var(--ds-motion-duration-base),
       var(--ds-motion-duration-base),
@@ -22,13 +60,24 @@
   }
 
   &[data-disabled] {
-    transform: none;
+    scale: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    transform: none;
+    scale: none;
   }
+}
+
+/* A deeper press for small square targets, where 2% doesn't read. */
+@utility press-small {
+  --bui-press-scale: 0.9;
+}
+
+/* transition-colors also eases scale, so the global press below eases back
+   out on every button that already eases its colours. */
+@utility transition-colors {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, scale;
 }
 
 /* In-progress text: a soft highlight sweeps across secondary text. With reduced
@@ -80,6 +129,134 @@
   &:dir(rtl) {
     mask-image: linear-gradient(to left, #000 0%, #000 68%, transparent 94%);
   }
+}
+
+/* A caption on a picture. The dark gradient is part of the caption, so the
+   text passes contrast on any image, light or saturated, in both themes. The
+   text is white in both themes because the scrim is always dark. Never put
+   text straight on an image: use this (MediaCaption). */
+@utility media-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 4) calc(var(--spacing) * 3.5);
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ds-color-black) 80%, transparent),
+    color-mix(in srgb, var(--ds-color-black) 62%, transparent) 55%,
+    transparent
+  );
+  color: var(--ds-color-white);
+  text-align: start;
+  pointer-events: none;
+}
+
+/* The quiet zone of an animated or textured background: a soft fade to the
+   page colour behind the content, so lines, dots and blobs never cross the
+   title and subtitle. The pattern stays strong at the edges. Set
+   --content-scrim to the surface the background sits on when it is not the
+   canvas. */
+@utility content-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse 62% 58% at center,
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 92%, transparent),
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 70%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* A still backdrop for a showcase section: a fine dot grid in the border
+   colour that is strongest in the middle and fades to nothing at the edges,
+   so it never frames the section. Decorative only; it does not move. */
+@utility dot-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot-color, var(--ds-color-border-hover)) 1px, transparent 1.5px);
+  background-size: calc(var(--spacing) * 6) calc(var(--spacing) * 6);
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, black 20%, transparent 78%);
+}
+
+/* Expanding groups. Anything a chevron opens in the flow of the page (a
+   navigation group, a tree branch, a list of sources or steps) eases its
+   height open and shut, so what sits below glides down and back up, and its
+   options arrive one after another (35ms apart) and leave together.
+   `.bui-stagger` goes on the list, with `data-open` following the group; the
+   <Expand> helper sets both. */
+.bui-stagger > * {
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition-property: opacity, translate, color, background-color;
+  transition-duration: var(--ds-motion-duration-base);
+  transition-timing-function: var(--ds-motion-easing-enter);
+}
+.bui-stagger[data-open="true"] > * {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: var(--ds-motion-duration-move);
+  transition-delay: calc(60ms + var(--bui-stagger-i, 8) * 35ms), calc(60ms + var(--bui-stagger-i, 8) * 35ms), 0ms, 0ms;
+}
+.bui-stagger > :nth-child(1) { --bui-stagger-i: 0; }
+.bui-stagger > :nth-child(2) { --bui-stagger-i: 1; }
+.bui-stagger > :nth-child(3) { --bui-stagger-i: 2; }
+.bui-stagger > :nth-child(4) { --bui-stagger-i: 3; }
+.bui-stagger > :nth-child(5) { --bui-stagger-i: 4; }
+.bui-stagger > :nth-child(6) { --bui-stagger-i: 5; }
+.bui-stagger > :nth-child(7) { --bui-stagger-i: 6; }
+.bui-stagger > :nth-child(8) { --bui-stagger-i: 7; }
+@media (prefers-reduced-motion: reduce) {
+  .bui-stagger > * {
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* Ambient effects rest by default. A decorative loop (marquee, beam, orbit,
+   drifting background) runs only while it is on screen, and pauses while the
+   pointer or keyboard focus is on it, so the page comes to rest when someone
+   reads or acts. `.bui-ambient` pauses on its own hover and focus;
+   `.bui-ambient-bg` is for backgrounds that take no pointer events, so it
+   pauses with its parent's hover and focus. `data-offscreen` is set by
+   useAmbientRest. One ambient effect per screen. */
+.bui-ambient:is(:hover, :focus-within),
+:is(:hover, :focus-within) > .bui-ambient-bg,
+:is(.bui-ambient, .bui-ambient-bg)[data-offscreen] {
+  --bui-ambient-play: paused;
+}
+:is(.bui-ambient, .bui-ambient-bg),
+:is(.bui-ambient, .bui-ambient-bg)::before,
+:is(.bui-ambient, .bui-ambient-bg)::after,
+:is(.bui-ambient, .bui-ambient-bg) *,
+:is(.bui-ambient, .bui-ambient-bg) *::before,
+:is(.bui-ambient, .bui-ambient-bg) *::after {
+  animation-play-state: var(--bui-ambient-play, running);
+}
+
+/* Fades the cut edge of a strip that scrolls sideways (timeline, tab strip), so
+   a cut item reads as "more this way" and not as a mistake. Pair it with arrow
+   buttons that move the strip. The mask is alpha, so black here is not a colour. */
+@utility scroll-fade-end {
+  mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-start {
+  mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
 }
 
 /* Action fills (primary and danger). The hover shade sits on ::before and
@@ -827,7 +1004,7 @@
   }
 }
 
-/* Theme and accent changes (startThemeTransition in @windesign-ds/react): the new look
+/* Theme and accent changes (startThemeTransition in @agenticuix/react): the new look
    spreads out from the point that changed it, as a circle over the old one.
    Only while that transition runs, so other view transitions keep the default. */
 @keyframes ds-theme-reveal {
@@ -861,6 +1038,54 @@
 
 @utility animate-check-ink {
   animation: ds-check-ink var(--ds-motion-duration-slow) var(--ds-motion-easing-out) var(--ds-motion-duration-fast) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A panel swapping in over another (the calendar's year list): a quick fade
+   with a slight grow, so it arrives rather than appears. */
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@utility animate-fade-in {
+  animation: ds-fade-in var(--ds-motion-duration-moderate) var(--ds-motion-easing-enter) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: none;
+  }
+}
+
+/* A confirmation tick (copied, done step): it pops in from 60% with a small
+   settle while its ink draws left to right, so it reads even at 12px. */
+@keyframes ds-tick-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@utility animate-tick-pop {
+  animation: ds-tick-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both;
+  & > path {
+    animation-duration: var(--ds-motion-duration-move);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -1059,7 +1284,10 @@
 
 /* A marker stroke drawn behind text, across line breaks: TextHighlighter. */
 @utility highlight-sweep {
-  background-image: linear-gradient(var(--ds-color-selection-range), var(--ds-color-selection-range));
+  /* About double the old tint in light, so the marked words stand out; body
+     text still passes contrast on it in both themes. */
+  --hl: color-mix(in oklch, var(--ds-color-accent-500) 28%, var(--ds-color-bg-surface));
+  background-image: linear-gradient(var(--hl), var(--hl));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 0% 40%;
@@ -1452,6 +1680,9 @@
 @utility progressive-blur {
   pointer-events: none;
 
+  /* Four bands, each blurring harder toward the edge (2 → 8 → 16 → 32px),
+     plus a light wash of the surface colour so the softening reads even over
+     flat or gradient art, where blur alone barely shows. */
   & > * {
     position: absolute;
     inset: 0;
@@ -1461,16 +1692,26 @@
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 0%, #000 12.5%, #000 37.5%, transparent 50%);
   }
   & > :nth-child(2) {
-    backdrop-filter: blur(var(--ds-motion-blur-enter-strong));
+    backdrop-filter: blur(var(--ds-motion-blur-soft));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 12.5%, #000 37.5%, #000 62.5%, transparent 75%);
   }
   & > :nth-child(3) {
-    backdrop-filter: blur(var(--ds-motion-blur-soft));
+    backdrop-filter: blur(var(--ds-motion-blur-glow));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 37.5%, #000 62.5%, #000 87.5%, transparent 100%);
   }
   & > :nth-child(4) {
-    backdrop-filter: blur(var(--ds-motion-blur-glow));
+    backdrop-filter: blur(calc(var(--ds-motion-blur-glow) * 2));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 62.5%, #000 87.5%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--pb-dir, to bottom),
+      transparent 0%,
+      color-mix(in oklch, var(--pb-tint, var(--ds-color-bg-canvas)) var(--pb-tint-strength, 55%), transparent) 100%
+    );
   }
 }
 
@@ -1579,3 +1820,21 @@
     animation: none;
   }
 }
+
+/* A label swapping in place (Copy → Copied): fades up out of a small blur. */
+@keyframes ds-label-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 2px;
+  }
+}
+
+@utility animate-label-in {
+  animation: ds-label-in var(--ds-motion-duration-slow) var(--ds-motion-easing-out) var(--ds-label-delay, 0ms) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+

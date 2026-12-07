@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { RiArrowRightLine, RiDeleteBinLine, RiDownload2Line, RiLogoutBoxRLine, RiShieldUserLine, RiUserLine } from "@remixicon/react";
+import { ArrowRightIcon, DownloadIcon, LogOutIcon, TrashIcon, UserIcon, UserShieldIcon } from "@agenticuix/react";
 import {
   AlertDialog,
   Avatar,
@@ -14,7 +14,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   useTheme,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { useGoogleAuth } from "./google-auth";
 import { FREE_ICONS, TONES, clearIconHistory, remaining, setDefaultTone, useIconUsage, type IconTake, type IconTone } from "./icon-usage";
 import { iconNamed, useChromeIcons } from "./icon-catalog";
@@ -74,7 +74,7 @@ export function AccountPage() {
           <CardPanel className="p-6">
             <EmptyState
               size="sm"
-              icon={RiShieldUserLine}
+              icon={UserShieldIcon}
               title="Sign in to see your account"
               description={
                 configured
@@ -121,7 +121,7 @@ export function AccountPage() {
                   <dd className="text-body-md text-fg">This tab, until you sign out</dd>
                 </div>
               </dl>
-              <Button variant="secondary" size="sm" leadingIcon={RiLogoutBoxRLine} onPress={signOut} className="self-start sm:self-center">
+              <Button variant="secondary" size="sm" leadingIcon={LogOutIcon} onPress={signOut} className="self-start sm:self-center">
                 Sign out
               </Button>
             </CardPanel>
@@ -143,7 +143,7 @@ export function AccountPage() {
               <li>{user ? "Unlimited icon downloads" : `${FREE_ICONS} free icons without signing in`}</li>
               <li>Pro adds the blocks, charts and templates</li>
             </ul>
-            <LinkButton href="#/pricing" variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="mt-auto self-start">
+            <LinkButton href="#/pricing" variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="mt-auto self-start">
               See Pro
             </LinkButton>
           </CardPanel>
@@ -154,7 +154,7 @@ export function AccountPage() {
             title="Icons you've taken"
             description={user ? "Downloads and copies while signed in, in this browser." : "Downloads and copies without an account, in this browser."}
             action={
-              <LinkButton href="#/icons" variant="secondary" size="small" leadingIcon={RiDownload2Line}>
+              <LinkButton href="#/icons" variant="secondary" size="small" leadingIcon={DownloadIcon}>
                 Browse icons
               </LinkButton>
             }
@@ -176,7 +176,7 @@ export function AccountPage() {
             {mine.length === 0 ? (
               <EmptyState
                 size="sm"
-                icon={RiUserLine}
+                icon={UserIcon}
                 title="No icons yet"
                 description="Pick icons in the library and download or copy them; they show up here."
               />
@@ -243,7 +243,7 @@ export function AccountPage() {
             <Button
               variant="secondary"
               size="sm"
-              leadingIcon={RiDeleteBinLine}
+              leadingIcon={TrashIcon}
               isDisabled={usage.history.length === 0}
               onPress={() => setConfirmClear(true)}
               className="mt-auto self-start"

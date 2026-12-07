@@ -6,7 +6,7 @@ import {
   composeRenderProps,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
-import { RiLoader4Line } from "@remixicon/react";
+import { LoaderIcon } from "../../icons/generated/loader";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -38,7 +38,7 @@ import { cx } from "../../utils/cx";
  * Aria's `onPress` / `isDisabled`.
  */
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger" | "ink";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "danger" | "ink";
 export type ButtonSize = "md" | "sm" | "xs";
 
 export type IconComponent = ComponentType<{
@@ -49,7 +49,7 @@ export type IconComponent = ComponentType<{
 interface CommonProps extends Omit<AriaButtonProps, "children"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Pass the icon component itself (`RiAddLine`), not an element, so the button controls its size. */
+  /** Pass the icon component itself (`PlusIcon`), not an element, so the button controls its size. */
   leadingIcon?: IconComponent;
   trailingIcon?: IconComponent;
   ref?: Ref<HTMLButtonElement>;
@@ -118,8 +118,20 @@ const styles = {
       "data-[hovered]:not-data-[pressed]:bg-action-tertiary data-[pressed]:bg-action-tertiary-hover",
       "data-[disabled]:bg-transparent data-[disabled]:text-action-tertiary-fg-disabled",
     ].join(" "),
+    // Neutral and boxless at rest: a tool among other tools, where the accent
+    // is kept for the one that is active.
+    ghost: [
+      "bg-transparent text-fg-secondary transition-colors duration-(--ds-motion-duration-fast)",
+      "data-[hovered]:not-data-[pressed]:bg-muted data-[hovered]:text-fg data-[pressed]:bg-strong data-[pressed]:text-fg",
+      "data-[disabled]:bg-transparent data-[disabled]:text-fg-disabled",
+    ].join(" "),
   },
 } as const;
+
+/** The Button look as a class string, for a trigger that must be its own element (DropdownTrigger). */
+export function buttonClass(variant: ButtonVariant = "secondary", size: ButtonSize = "md") {
+  return cx(styles.base, styles.size[size], styles.variant[variant]);
+}
 
 export function Button(props: ButtonProps) {
   const {
@@ -137,13 +149,13 @@ export function Button(props: ButtonProps) {
     <AriaButton
       {...rest}
       className={composeRenderProps(className, (className) =>
-        cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], className),
+        cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], iconOnly && "press-small", className),
       )}
     >
       {/* Pending (isPending): React Aria blocks further presses and announces the
           state; the leading slot shows a spinner so the label stays readable. */}
       {rest.isPending ? (
-        <RiLoader4Line className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
+        <LoaderIcon className={cx(styles.icon[size], "animate-spin motion-reduce:animate-none")} aria-hidden />
       ) : Leading ? (
         <Leading className={styles.icon[size]} aria-hidden />
       ) : null}

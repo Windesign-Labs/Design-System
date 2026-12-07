@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ChartCard, ChartToggle, ChartTooltip, chartColors, describeChange, quietAxis, seriesActiveColor, seriesColor } from "../shared/chart-card";
+import { ChartCard, ChartToggle, ChartTooltip, SERIES_SWATCH, chartColors, describeChange, quietAxis, seriesActiveColor, seriesColor } from "../shared/chart-card";
 
 /**
  * Line Chart: one measure over time as a line over a soft area, curved or
@@ -81,7 +81,7 @@ export function LineChartCard({
   unit = "ms",
   target = 250,
   lowerIsBetter = true,
-  color = 4,
+  color = 1,
   className,
 }: LineChartCardProps) {
   const ranges = rangesProp ?? (dataProp ? undefined : LINE_RANGES);
@@ -110,6 +110,11 @@ export function LineChartCard({
           <ChartToggle label="Line shape" value={shape} onChange={setShape} options={SHAPES} />
         </div>
       }
+      // The legend names the dashed line, so nobody has to guess what it is.
+      legend={[
+        { label: title, swatch: SERIES_SWATCH[color - 1]! },
+        { label: `Target ${withUnit(target)}`, swatch: "bg-chart-neutral", dashed: true },
+      ]}
       summary={`${title} over ${data.length} days, from ${withUnit(first)} to ${withUnit(last)}. Target ${withUnit(target)}.`}
       className={className}
     >

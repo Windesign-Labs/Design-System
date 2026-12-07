@@ -1,5 +1,5 @@
 {
-    "name": "@windesign-ds/mcp",
+    "name": "@agenticuix/mcp",
     "version": "0.2.0",
     "description": "MCP server for the Windesign design system: lets AI coding tools find components, read their props and examples, and follow the design rules.",
     "keywords": [
@@ -43,7 +43,7 @@
         "build": "node scripts/build-data.mjs && tsc",
         "test": "npm run build && node --test test/server.test.mjs",
         "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
-        "prepack": "node ../../tools/release/copy-legal.mjs && npm run build"
+        "prepack": "node ../../tools/release/copy-legal.mjs && node scripts/build-data.mjs --require-pro && tsc"
     },
     "dependencies": {
         "@modelcontextprotocol/sdk": "^1.32.2",

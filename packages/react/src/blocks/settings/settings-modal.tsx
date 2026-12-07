@@ -4,23 +4,21 @@
 import { useDirection } from "../../foundations/direction";
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import {
-  RiBankCardLine,
-  RiBookOpenLine,
-  RiCheckboxCircleFill,
-  RiCloseLine,
-  RiCodeBlock,
-  RiDatabase2Line,
-  RiGitMergeLine,
-  RiOrganizationChart,
-  RiPaletteLine,
-  RiPlugLine,
-  RiSchoolLine,
-  RiSettings6Line,
-  RiSettingsLine,
-  RiToolsFill,
-  RiStore2Line,
-} from "@remixicon/react";
+import { BookOpenIcon } from "../../icons/generated/book-open";
+import { CheckCircleSolidIcon } from "../../icons/generated/check-circle";
+import { CloseIcon } from "../../icons/generated/close";
+import { CreditCardIcon } from "../../icons/generated/credit-card";
+import { DatabaseIcon } from "../../icons/generated/database";
+import { FileCodeIcon } from "../../icons/generated/file-code";
+import { GitMergeIcon } from "../../icons/generated/git-merge";
+import { LaptopIcon } from "../../icons/generated/laptop";
+import { GraduationHatIcon } from "../../icons/generated/graduation-hat";
+import { OrgChartIcon } from "../../icons/generated/org-chart";
+import { PaletteIcon } from "../../icons/generated/palette";
+import { PlugIcon } from "../../icons/generated/plug";
+import { SettingsIcon } from "../../icons/generated/settings";
+import { Store2Icon } from "../../icons/generated/store-2";
+import { ToolsSolidIcon } from "../../icons/generated/tools";
 import { cx } from "../../utils/cx";
 import { SettingsGeneral } from "./settings-general";
 import { SettingsProfile } from "./settings-profile";
@@ -79,29 +77,29 @@ const NAV_GROUPS: { label: string; items: NavEntry[] }[] = [
   {
     label: "Settings",
     items: [
-      { label: "General", icon: RiSettings6Line, page: "general" },
-      { label: "Profile", icon: RiSchoolLine, page: "profile" },
-      { label: "Marketplace", icon: RiStore2Line, page: "marketplace" },
-      { label: "Appearance", icon: RiPaletteLine },
-      { label: "Billing", icon: RiBankCardLine },
-      { label: "Rules and Workflows", icon: RiOrganizationChart },
-      { label: "Tools", icon: RiToolsFill, page: "tools" },
-      { label: "Storage", icon: RiDatabase2Line, page: "storage" },
+      { label: "General", icon: SettingsIcon, page: "general" },
+      { label: "Profile", icon: GraduationHatIcon, page: "profile" },
+      { label: "Marketplace", icon: Store2Icon, page: "marketplace" },
+      { label: "Appearance", icon: PaletteIcon },
+      { label: "Billing", icon: CreditCardIcon },
+      { label: "Rules and Workflows", icon: OrgChartIcon },
+      { label: "Tools", icon: ToolsSolidIcon, page: "tools" },
+      { label: "Storage", icon: DatabaseIcon, page: "storage" },
     ],
   },
   {
     label: "Desktop app",
     items: [
-      { label: "General", icon: RiSettingsLine },
-      { label: "Plugins", icon: RiPlugLine },
-      { label: "Developer", icon: RiCodeBlock },
+      { label: "Desktop", icon: LaptopIcon },
+      { label: "Plugins", icon: PlugIcon },
+      { label: "Developer", icon: FileCodeIcon },
     ],
   },
   {
     label: "Customize",
     items: [
-      { label: "Skills", icon: RiBookOpenLine },
-      { label: "Git", icon: RiGitMergeLine },
+      { label: "Skills", icon: BookOpenIcon },
+      { label: "Git", icon: GitMergeIcon },
     ],
   },
 ];
@@ -304,7 +302,7 @@ export function SettingsModal({
                 "focus-visible:outline-2 focus-visible:outline-focus",
               )}
             >
-              <RiCloseLine className="size-4" aria-hidden />
+              <CloseIcon className="size-4" aria-hidden />
             </button>
           </div>
           <div className="relative min-h-0 flex-1">
@@ -350,7 +348,7 @@ export function SettingsModal({
           savedPhase === "leaving" && "translate-y-[calc(50%-10px)] opacity-0 scale-90 blur-enter",
         )}
       >
-        <RiCheckboxCircleFill className="size-4 shrink-0 text-status-success-fg" aria-hidden />
+        <CheckCircleSolidIcon className="size-4 shrink-0 text-status-success-fg" aria-hidden />
         <span className="text-body-sm-strong whitespace-nowrap text-fg">Saved</span>
       </div>
       </div>

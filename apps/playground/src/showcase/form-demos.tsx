@@ -1,13 +1,16 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate, Time, today, getLocalTimeZone } from "@internationalized/date";
-import { RiAlarmLine, RiFlagLine, RiMapPinLine, RiUserLine } from "@remixicon/react";
+import { AlarmIcon, FlagIcon, MapPinIcon, UserIcon } from "@agenticuix/react";
 import {
   Button,
   Checkbox,
   CheckboxGroup,
   ColorPicker,
   ColorWell,
+  FillPicker,
+  FillSwatch,
+  type FillValue,
   ColorSwatch,
   ComboBox,
   ComboBoxItem,
@@ -29,7 +32,7 @@ import {
   TagGroup,
   TimeField,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { Key } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 
@@ -53,7 +56,7 @@ const CITIES = {
 function ComboBoxDemo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex w-full max-w-xs flex-col gap-5">
-      <ComboBox label="Assignee" placeholder="Search people" defaultItems={PEOPLE} leadingIcon={RiUserLine}>
+      <ComboBox label="Assignee" placeholder="Search people" defaultItems={PEOPLE} leadingIcon={UserIcon}>
         {(person) => (
           <ComboBoxItem id={person.id} description={compact ? undefined : person.description}>
             {person.label}
@@ -61,7 +64,7 @@ function ComboBoxDemo({ compact = false }: { compact?: boolean }) {
         )}
       </ComboBox>
       {!compact && (
-        <ComboBox label="Office" placeholder="Pick a city" description="Grouped by region. Type to filter." allowsCustomValue leadingIcon={RiMapPinLine}>
+        <ComboBox label="Office" placeholder="Pick a city" description="Grouped by region. Type to filter." allowsCustomValue leadingIcon={MapPinIcon}>
           {Object.entries(CITIES).map(([region, cities]) => (
             <ComboBoxSection key={region} title={region}>
               {cities.map((city) => (
@@ -161,6 +164,9 @@ function ColorPickerDemo() {
         <ColorPicker label="Overlay" defaultValue="rgba(194, 65, 12, 0.6)" showAlpha />
       </div>
 
+      {/* Fill: solid, gradient or an uploaded image, for backgrounds. */}
+      <FillDemo />
+
       {/* Wells: just the swatch, for a tight row of labels. */}
       <ul className="flex flex-col gap-2">
         {LABEL_COLOURS.map((label) => (
@@ -170,6 +176,19 @@ function ColorPickerDemo() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function FillDemo() {
+  const [fill, setFill] = useState<FillValue>({ type: "gradient", kind: "linear", angle: 135, stops: [{ color: "#2745f5ff", position: 0 }, { color: "#7c3aedff", position: 100 }] });
+  return (
+    <div className="flex w-full max-w-xl flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center">
+      <FillPicker variant="inline" label="Card background" value={fill} onChange={setFill} />
+      <div className="flex flex-col items-center gap-2">
+        <FillSwatch fill={fill} className="h-36 w-56 rounded-surface" />
+        <FillPicker label="Background" value={fill} onChange={setFill} />
+      </div>
     </div>
   );
 }
@@ -280,7 +299,7 @@ function TimeFieldDemo() {
       <DemoSection title="Clock and seconds">
         <TimeField label="Train departs" defaultValue={new Time(21, 45)} hourCycle={24} description="24-hour clock, whatever the locale." />
         <TimeField label="Split time" defaultValue={new Time(0, 4, 32)} granularity="second" hourCycle={24} icon={null} />
-        <TimeField label="Wake-up alarm" defaultValue={new Time(6, 45)} icon={RiAlarmLine} />
+        <TimeField label="Wake-up alarm" defaultValue={new Time(6, 45)} icon={AlarmIcon} />
       </DemoSection>
 
       <DemoSection title="Size and state">
@@ -492,7 +511,7 @@ export const SELECTION_ENTRIES: CatalogEntry[] = [
     imports: ["TagGroup", "Tag"],
     preview: () => (
       <TagGroup aria-label="Filters" onRemove={() => {}} className="max-w-72">
-        <Tag id="design" icon={RiFlagLine}>
+        <Tag id="design" icon={FlagIcon}>
           Design
         </Tag>
         <Tag id="q3">Q3</Tag>

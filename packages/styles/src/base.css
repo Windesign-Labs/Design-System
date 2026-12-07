@@ -1,5 +1,21 @@
-/* Base document styles. Framework-agnostic: needs only @windesign-ds/tokens/css. */
+/* Base document styles. Framework-agnostic: needs only @agenticuix/tokens/css. */
 @layer base {
+  /* Every button gives under the finger. Zero specificity (:where), so a
+     component that styles its own press (press-motion, a sliding group that
+     turns it off) wins. Field triggers, tabs, radios and other choice
+     controls keep still: they select, they don't fire. */
+  :where(button, [role="button"]):where([data-pressed], :active:not([data-rac])):where(
+      :not(:disabled, [data-disabled], [aria-disabled="true"], [aria-haspopup="listbox"], [role="radio"], [role="tab"], [role="switch"], [role="checkbox"], [role="option"], [role="menuitem"], [data-no-press])
+    ) {
+    scale: var(--bui-press-scale, 0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(button, [role="button"]) {
+      scale: none;
+    }
+  }
+
   html,
   body {
     -webkit-font-smoothing: antialiased;
@@ -67,18 +83,48 @@
 
 /* Charts: every highlight eases, quickly and with no delay. Hovering a series,
    slice, bar or node fades the rest; recharts and hand-drawn SVG both set
-   opacity, fill or stroke on hover, and this makes each of those a 150ms ease
-   instead of a jump. Elements that `motion` animates carry an inline opacity
+   opacity, fill or stroke on hover, and this makes each of those a 250ms ease
+   in-out instead of a jump. Elements that `motion` animates carry an inline opacity
    and keep their own transition, so they are left out. */
 .bui-chart-card :is(path, rect, circle, ellipse, line, polyline, polygon, text, g):not([style*="opacity"]) {
   transition-property: opacity, fill-opacity, stroke-opacity, fill, stroke, stroke-width;
-  transition-duration: var(--ds-motion-duration-base);
+  transition-duration: var(--ds-motion-duration-slow);
   transition-timing-function: var(--ds-motion-easing-standard);
+}
+
+/* The hover band behind a bar group fades in; it never pops. */
+.bui-chart-card .recharts-tooltip-cursor {
+  animation: bui-chart-cursor-in var(--ds-motion-duration-moderate) var(--ds-motion-easing-standard) both;
+}
+@keyframes bui-chart-cursor-in {
+  from { opacity: 0; }
+}
+
+/* The tooltip card fades in and out with ease in-out. recharts only flips
+   `visibility`, which makes the card vanish in one frame; here visibility
+   waits for the fade, and ChartTooltip keeps the last point's content so the
+   card fades out full, not empty. `!important` because recharts writes its
+   own transition inline. */
+.bui-chart-card .recharts-tooltip-wrapper {
+  opacity: 1;
+  transition:
+    opacity var(--ds-motion-duration-moderate) var(--ds-motion-easing-standard),
+    visibility var(--ds-motion-duration-moderate) linear,
+    transform var(--ds-motion-duration-move) var(--ds-motion-easing-out) !important;
+}
+.bui-chart-card .recharts-tooltip-wrapper[style*="visibility: hidden"] {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bui-chart-card :is(path, rect, circle, ellipse, line, polyline, polygon, text, g) {
     transition: none;
+  }
+  .bui-chart-card .recharts-tooltip-cursor {
+    animation: none;
+  }
+  .bui-chart-card .recharts-tooltip-wrapper {
+    transition: none !important;
   }
 }
 
@@ -97,7 +143,7 @@
   opacity: 0.4;
 }
 .bui-chart-rows > li {
-  transition: opacity var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+  transition: opacity var(--ds-motion-duration-slow) var(--ds-motion-easing-standard);
 }
 @media (prefers-reduced-motion: reduce) {
   .bui-chart-rows > li { transition: none; }

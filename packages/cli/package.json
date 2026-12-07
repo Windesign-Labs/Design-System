@@ -1,7 +1,7 @@
 {
-  "name": "windesign-ds",
+  "name": "agenticuix",
   "version": "0.2.0",
-  "description": "Add Windesign design-system components to your project as source: npx windesign-ds@latest add <component>.",
+  "description": "Add Windesign design-system components to your project as source: npx agenticuix@latest add <component>.",
   "keywords": [
     "cli",
     "react",
@@ -25,7 +25,7 @@
   },
   "type": "module",
   "bin": {
-    "windesign-ds": "./bin/windesign-ds.mjs"
+    "agenticuix": "./bin/agenticuix.mjs"
   },
   "files": [
     "bin",
@@ -39,7 +39,7 @@
   },
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
-    "prepack": "node ../../tools/release/copy-legal.mjs && node scripts/build-registry.mjs",
+    "prepack": "node ../../tools/release/copy-legal.mjs && node scripts/build-registry.mjs --require-pro",
     "test": "node scripts/build-registry.mjs && node --test test/cli.test.mjs"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { RiCloseLine, RiGithubLine, RiMenuLine, RiMoonLine, RiSearchLine, RiShapesFill, RiSunLine } from "@remixicon/react";
+import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@agenticuix/react";
 import {
   Badge,
   CommandGroup,
@@ -12,7 +12,7 @@ import {
   cx,
   focusRingNative,
   useTheme,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";
@@ -37,7 +37,7 @@ function ThemeToggle({ className }: { className?: string }) {
   const dark = theme === "dark";
   return (
     <IconButton
-      icon={dark ? RiSunLine : RiMoonLine}
+      icon={dark ? SunIcon : MoonIcon}
       size="small"
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={(event) => setTheme(dark ? "light" : "dark", event.detail ? { x: event.clientX, y: event.clientY } : centreOf(event.currentTarget))}
@@ -86,11 +86,12 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       aria-label="Search docs"
       aria-keyshortcuts="Meta+K Control+K"
       className={cx(
-        "flex h-8 items-center gap-2 rounded-control-md border border-line-control bg-surface ps-2.5 pe-1.5 text-body-sm text-fg-secondary transition-colors hover:border-line-control-hover hover:text-fg xl:w-64",
+        // Looks and behaves like our SearchField: field edge, darker on hover, eased.
+        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field transition-[box-shadow,color,background-color] duration-(--ds-motion-duration-base) ease-in-out hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
         focusRingNative,
       )}
     >
-      <RiSearchLine aria-hidden className="size-4 shrink-0" />
+      <SearchIcon aria-hidden className="size-4 shrink-0" />
       {/* From lg the header also holds the nav and theme toggle: the words return at xl, where there's room. */}
       <span className="hidden whitespace-nowrap sm:inline lg:hidden xl:inline">Search docs…</span>
       <Kbd className="ms-auto hidden px-1.5 sm:inline-flex">{isApple() ? "⌘K" : "Ctrl K"}</Kbd>
@@ -108,7 +109,7 @@ export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
     <span className="flex items-center gap-2.5">
       <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <span aria-hidden className="flex size-7 items-center justify-center rounded-control-sm bg-accent-600 text-on-action">
-          <RiShapesFill className="size-4" />
+          <ShapesSolidIcon className="size-4" />
         </span>
         <span className="flex items-baseline gap-1.5">
           <span className="text-body-md-strong whitespace-nowrap text-fg">{SITE_NAME}</span>
@@ -120,7 +121,7 @@ export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
 }
 
 function GitHubLink({ className }: { className?: string }) {
-  return <IconLinkButton icon={RiGithubLine} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className={className} />;
+  return <IconLinkButton icon={GitBranchIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className={className} />;
 }
 
 /** True once the page has scrolled off its top, so the header can gain its surface. */
@@ -133,6 +134,47 @@ function useScrolled(threshold = 8) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [threshold]);
   return scrolled;
+}
+
+/**
+ * The current section's tile: one bordered tile behind the links that slides
+ * to the current one (and eases its size) instead of each link switching its
+ * own fill. It only animates after the first measure, so it never flies in.
+ */
+function NavHighlight({ route, pink }: { route: Route; pink: boolean }) {
+  const self = useRef<HTMLSpanElement>(null);
+  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => {
+    const nav = self.current?.parentElement;
+    if (!nav) return;
+    const measure = () => {
+      const a = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      setBox(a && a.offsetWidth ? { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [route]);
+  useEffect(() => {
+    if (!box || ready) return;
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, [box, ready]);
+  return (
+    <span
+      ref={self}
+      aria-hidden
+      className={cx(
+        "pointer-events-none absolute start-0 top-0 rounded-control-sm ring ring-inset",
+        pink ? "bg-tag-rose ring-tag-rose-fg/20" : "bg-muted ring-line-field",
+        !box && "opacity-0",
+        ready && "transition-[transform,width,height,background-color,box-shadow,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+      )}
+      style={box ? { transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h } : undefined}
+    />
+  );
 }
 
 export function SiteHeader({ route }: { route: Route }) {
@@ -155,7 +197,8 @@ export function SiteHeader({ route }: { route: Route }) {
       <div className="flex h-14 items-center gap-4 px-4 sm:px-6 xl:gap-6">
         <Wordmark />
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Sections" className="relative isolate hidden items-center gap-1 lg:flex">
+          <NavHighlight route={route} pink={NAV.some((item) => item.pink && item.matches(route))} />
           {NAV.map((item) => {
             const current = item.matches(route);
             return (
@@ -164,12 +207,14 @@ export function SiteHeader({ route }: { route: Route }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cx(
-                  "rounded-control-sm px-3 py-1.5 text-body-md whitespace-nowrap transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                  // One weight for every state, so nothing shifts when the
+                  // section changes; the sliding tile marks the current one.
+                  "relative rounded-control-sm px-3 py-1.5 text-body-md-strong whitespace-nowrap transition-[background-color,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                   item.pink
-                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", current ? "bg-tag-rose text-body-md-strong" : "hover:bg-tag-rose/70")
+                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", !current && "hover:bg-tag-rose")
                     : current
-                      ? "bg-muted text-body-md-strong text-fg"
-                      : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
+                      ? "text-fg"
+                      : "text-fg-secondary hover:bg-[color-mix(in_oklch,currentColor_6%,transparent)] hover:text-fg",
                   item.wide && "hidden xl:block",
                   focusRingNative,
                 )}
@@ -188,7 +233,7 @@ export function SiteHeader({ route }: { route: Route }) {
           {/* Settings on the left of the rule, your account on the right. */}
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-line sm:block" />
           <HeaderAccount />
-          <IconButton icon={RiMenuLine} size="small" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="lg:hidden" />
+          <IconButton icon={MenuIcon} size="small" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="lg:hidden" />
         </div>
       </div>
 
@@ -206,7 +251,7 @@ export function SiteHeader({ route }: { route: Route }) {
             {/* Pinned: the sheet scrolls to the current page, and on a phone it fills the screen, so this is the only way out. */}
             <div className="sticky -top-5 z-10 -mx-5 -mt-5 flex h-14 items-center justify-between border-b border-line bg-canvas px-5">
               <Wordmark showVersion={false} />
-              <IconButton icon={RiCloseLine} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+              <IconButton icon={CloseIcon} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <ThemeToggle />

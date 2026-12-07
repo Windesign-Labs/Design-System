@@ -1,12 +1,10 @@
 "use client";
 // Adapted from BoardUI (MIT) — components/application/notification-center/notification-center-demo.tsx. See THIRD_PARTY_NOTICES.md.
 
-import {
-  RiDownloadCloud2Line,
-  RiGitPullRequestLine,
-  RiShieldCheckLine,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { CloudArrowDownIcon } from "../../icons/generated/cloud-arrow-down";
+import { GitPullRequestIcon } from "../../icons/generated/git-pull-request";
+import { ShieldCheckIcon } from "../../icons/generated/shield-check";
+import { UserPlusIcon } from "../../icons/generated/user-plus";
 import {
   NotificationCenter,
   type NotificationCenterItem,
@@ -36,7 +34,7 @@ const notifications: NotificationCenterItem[] = [
     timestamp: "18m",
     unread: true,
     status: "success",
-    icon: RiDownloadCloud2Line,
+    icon: CloudArrowDownIcon,
     actions: [{ id: "download", label: "Download", variant: "secondary" }],
   },
   {
@@ -47,7 +45,7 @@ const notifications: NotificationCenterItem[] = [
     description: "Maria added you as an editor. You now have access to all project files.",
     timestamp: "1h",
     unread: true,
-    icon: RiUserAddLine,
+    icon: UserPlusIcon,
     status: "information",
   },
   {
@@ -68,7 +66,7 @@ const notifications: NotificationCenterItem[] = [
     description: "No exposed credentials or vulnerable dependencies were found.",
     timestamp: "Sun",
     status: "success",
-    icon: RiShieldCheckLine,
+    icon: ShieldCheckIcon,
   },
   {
     id: "deploy-failed",
@@ -79,7 +77,7 @@ const notifications: NotificationCenterItem[] = [
     timestamp: "Sat",
     unread: true,
     status: "error",
-    icon: RiGitPullRequestLine,
+    icon: GitPullRequestIcon,
     actions: [
       { id: "retry", label: "Retry", variant: "primary" },
       { id: "logs", label: "View logs", variant: "secondary" },

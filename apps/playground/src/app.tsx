@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Skeleton, SkipLink, Toaster } from "@windesign-ds/react";
+import { Skeleton, SkipLink, Toaster } from "@agenticuix/react";
 import { GROUPS } from "./showcase/catalog";
 import type { Group } from "./showcase/catalog";
 import { DocsSidebar } from "./site/docs-nav";
@@ -14,6 +14,7 @@ import { SiteHeader } from "./site/site-header";
 
 // The icon library carries all 1,374 icons, so it and My account (which shows them) load on their own.
 const IconsPage = lazy(() => import("./site/icons-page").then((m) => ({ default: m.IconsPage })));
+const ConvertPage = lazy(() => import("./convert/convert-page").then((m) => ({ default: m.ConvertPage })));
 const AccountPage = lazy(() => import("./site/account-page").then((m) => ({ default: m.AccountPage })));
 
 /** While a lazy page loads: its shape, not a spinner. */
@@ -66,6 +67,12 @@ export function App() {
     page = (
       <Suspense fallback={<PageSkeleton />}>
         <AccountPage />
+      </Suspense>
+    );
+  else if (route.kind === "convert")
+    page = (
+      <Suspense fallback={<PageSkeleton />}>
+        <ConvertPage />
       </Suspense>
     );
   else page = <MissingPage path={route.path} />;

@@ -1,7 +1,7 @@
 # Writing UI with Windesign
 
-Rules for code that uses the Windesign design system (`@windesign-ds/react`
-and `@windesign-ds/styles`). Follow them so what you build looks and behaves
+Rules for code that uses the Windesign design system (`@agenticuix/react`
+and `@agenticuix/styles`). Follow them so what you build looks and behaves
 like the rest of the system, in light and dark.
 
 ## 1. Use the components
@@ -9,8 +9,8 @@ like the rest of the system, in light and dark.
 - Before building a control, search for it (`search_components`) and use the
   component: Button, Select, Dialog, Menu, Tabs, DatePicker, Toast and the rest.
   Don't rebuild one from `<div>`s and classes.
-- Import everything from `@windesign-ds/react`, or from the copied source if
-  the project added components with `npx windesign-ds@latest add <name>`.
+- Import everything from `@agenticuix/react`, or from the copied source if
+  the project added components with `npx agenticuix@latest add <name>`.
 - Wrap the app once in `<ThemeProvider defaultTheme="light">`. It applies the
   theme and accent and remembers them.
 
@@ -66,7 +66,7 @@ like the rest of the system, in light and dark.
 ## 5. Accessibility
 
 - Use the system's focus styles: `focusRing`, `focusRingNative` and
-  `focusRingInset` from `@windesign-ds/react`. Never remove an outline
+  `focusRingInset` from `@agenticuix/react`. Never remove an outline
   (`outline-none`) without one of them.
 - Interactive pieces are built on React Aria. Style their states with its data
   attributes: `data-[hovered]`, `data-[pressed]`, `data-[selected]`,
@@ -77,16 +77,27 @@ like the rest of the system, in light and dark.
 ## 6. Motion
 
 - For the `motion` library, take easing and springs from `easing` and
-  `layoutSpring` in `@windesign-ds/react`, not inline bezier arrays.
+  `layoutSpring` in `@agenticuix/react`, not inline bezier arrays.
 - Respect reduced motion: the components already do.
 - Durations and easings only from the motion tokens (`duration-(--ds-motion-duration-*)`,
   `ease-standard`, `ease-enter`, `ease-glide`…); never `duration-300` or
   `ease-[cubic-bezier(…)]`. The full rules are in `get_motion_rules`.
 
-## 7. Ask first, check after
+## 7. Design principles
+
+- Read `get_design_principles` before laying out a screen. In short:
+  neutral surfaces stepped by tone (canvas, card shell, sunken panel,
+  control); one accent in three to five interactive places per screen, never
+  a deep accent on a big area; chart series from `seriesColor(n)`, bright in
+  both themes; status as soft chips plus a word; three text levels; accent, chart and
+  status colours identical in light and dark (only neutrals change); no sticky
+  top bar unless the reference has one; only what changed moves.
+- Follow a reference's layout pattern and contrast, never its colours.
+
+## 8. Ask first, check after
 
 - Before building, call `start_project` and ask the person its intake
   questions: branding assets, customizations, corner radius (show both
   options), themes, density.
-- After every deploy, run `npx windesign-ds check <url>` and fix every failure
+- After every deploy, run `npx agenticuix check <url>` and fix every failure
   (`get_review_checklist`).

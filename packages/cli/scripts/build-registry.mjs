@@ -5,8 +5,8 @@
 // (e.g. "AnimatedNumber" → "animated-number"). Its files are the modules that
 // define what it imports, plus every module those reach through relative
 // imports (cx, focus-ring recipes, motion tokens…). Bare imports become the
-// npm packages the item needs, with the version ranges @windesign-ds/react uses.
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+// npm packages the item needs, with the version ranges @agenticuix/react uses.
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -35,7 +35,16 @@ const kebab = (s) =>
 
 /* ── 1. Which file defines each export of the package ───────────────────── */
 
-const program = ts.createProgram([join(srcRoot, "index.ts")], {
+// all.ts is the free index plus Smart UI Pro (pro.ts, from the private repo via
+// tools/pro/overlay.mjs). Without the Pro checkout pro.ts is a stub and the Pro
+// entries can't be built, which is fine for a free build but not for a release.
+const proManifest = join(srcRoot, "pro-files.json");
+const hasPro = existsSync(proManifest) && JSON.parse(readFileSync(proManifest, "utf8")).pro === true;
+if (!hasPro && process.argv.includes("--require-pro")) {
+  console.error("agenticuix registry: Smart UI Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
+  process.exit(1);
+}
+const program = ts.createProgram([join(srcRoot, "all.ts")], {
   target: ts.ScriptTarget.ES2022,
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -44,7 +53,7 @@ const program = ts.createProgram([join(srcRoot, "index.ts")], {
   noEmit: true,
 });
 const checker = program.getTypeChecker();
-const indexSymbol = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "index.ts")));
+const indexSymbol = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "all.ts")));
 /** @type {Map<string, string>} export name → defining file, relative to src */
 const exportFile = new Map();
 for (const symbol of checker.getExportsOfModule(indexSymbol)) {
@@ -103,7 +112,7 @@ const closure = (entryFiles) => {
   const dependencies = {};
   for (const p of [...packages].sort()) {
     if (PEERS.has(p)) continue;
-    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @windesign-ds/react`);
+    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @agenticuix/react`);
     dependencies[p] = VERSIONS[p];
   }
   return { files: [...files].sort(), dependencies };
@@ -165,20 +174,76 @@ for (const [name, file] of [...exportFile].sort(([a], [b]) => a.localeCompare(b)
   exportsIndex[name] = { item: kebab(name), file, ...closure([file]) };
 }
 
-/* ── 5. Write it out ────────────────────────────────────────────────────── */
+/* ── 5. Free and Pro ────────────────────────────────────────────────────── */
 
+// tools/pro/tier.json says which entries are Smart UI Pro. Pro source never goes
+// into the npm package: the free registry lists Pro entries by name and summary
+// only, and their files go to registry-pro/, which the licence server serves to
+// a licensed CLI or MCP (apps/license-server).
+const tier = JSON.parse(readFileSync(join(repo, "tools/pro/tier.json"), "utf8"));
+const isPro = (entry) => tier.proGroups.includes(entry.group) && !tier.free.includes(entry.name);
+const freeItems = items.filter((i) => !isPro(i));
+const proItems = items.filter(isPro);
+// A Pro entry's own folders (where its exports are defined) are Pro; an export
+// is free unless it needs a Pro file.
+const entryDirs = (entry) => entry.exports.map((name) => exportFile.get(name)).filter(Boolean).map((f) => dirname(f));
+const freeDirs = new Set(freeItems.flatMap(entryDirs));
+const proDirs = new Set(proItems.flatMap(entryDirs).filter((d) => !freeDirs.has(d) && d !== "."));
+// A file a free entry needs is free even inside a Pro folder (Chat Starter uses
+// the composer), so a free entry always installs without a licence.
+const freeItemFiles = new Set(freeItems.flatMap((i) => i.files));
+const isProFile = (f) => proDirs.has(dirname(f)) && !freeItemFiles.has(f);
+const freeExports = {};
+const proExports = {};
+for (const [name, e] of Object.entries(exportsIndex)) (e.files.some(isProFile) ? proExports : freeExports)[name] = e;
+const freeFiles = new Set([...freeItems, ...Object.values(freeExports)].flatMap((i) => i.files));
+
+/* ── 6. Write it out ────────────────────────────────────────────────────── */
+
+const outPro = join(cliRoot, "registry-pro");
 rmSync(out, { recursive: true, force: true });
-const allFiles = new Set([...items.flatMap((i) => i.files), ...Object.values(exportsIndex).flatMap((e) => e.files)]);
-for (const f of allFiles) {
+rmSync(outPro, { recursive: true, force: true });
+for (const f of freeFiles) {
   mkdirSync(dirname(join(out, "files", f)), { recursive: true });
   cpSync(join(srcRoot, f), join(out, "files", f));
 }
-// The design-team rules (intake, motion, visual QA…) travel with the CLI, so
-// `init` can put them in the project for whoever builds there next.
-cpSync(join(srcRoot, "../rules"), join(out, "rules"), { recursive: true });
+const meta = ({ name, title, group, summary, aliases, exports }) => ({ name, title, group, summary, aliases, exports, pro: true });
 writeFileSync(
   join(out, "index.json"),
-  `${JSON.stringify({ version: reactPkg.version, styles: { name: "@windesign-ds/styles", version: stylesVersion }, items, exports: exportsIndex }, null, 2)}\n`,
+  `${JSON.stringify(
+    {
+      version: reactPkg.version,
+      styles: { name: "@agenticuix/styles", version: stylesVersion },
+      items: freeItems,
+      exports: freeExports,
+      pro: {
+        items: proItems.map(meta),
+        exports: Object.fromEntries(Object.entries(proExports).map(([name, e]) => [name, { item: e.item, file: e.file }])),
+        features: tier.proFeatures,
+      },
+    },
+    null,
+    2,
+  )}\n`,
 );
-console.log(`windesign-ds registry: ${items.length} entries, ${Object.keys(exportsIndex).length} exports, ${allFiles.size} files`);
+
+// One JSON file per Pro entry and per Pro export, with every file it needs inline.
+const bundle = (entry) => ({
+  ...entry,
+  contents: Object.fromEntries(entry.files.map((f) => [f, readFileSync(join(srcRoot, f), "utf8")])),
+});
+mkdirSync(join(outPro, "items"), { recursive: true });
+mkdirSync(join(outPro, "exports"), { recursive: true });
+for (const item of proItems) writeFileSync(join(outPro, "items", `${item.name}.json`), JSON.stringify(bundle(item)));
+for (const [name, e] of Object.entries(proExports)) writeFileSync(join(outPro, "exports", `${name}.json`), JSON.stringify(bundle({ name, ...e })));
+// The design-team rules (intake, motion, visual QA…) are part of the agentic
+// setup, which is Pro: a licensed `init` puts them in the project.
+const rulesDir = join(srcRoot, "../rules");
+const rules = Object.fromEntries((existsSync(rulesDir) ? readdirSync(rulesDir) : []).filter((f) => f.endsWith(".md")).map((f) => [f, readFileSync(join(rulesDir, f), "utf8")]));
+writeFileSync(join(outPro, "rules.json"), JSON.stringify({ version: reactPkg.version, contents: rules }));
+writeFileSync(join(outPro, "index.json"), JSON.stringify({ version: reactPkg.version, items: proItems.map((i) => i.name), exports: Object.keys(proExports) }));
+
+console.log(
+  `agenticuix registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
+);
 if (skipped.length) console.log(`  (no source to copy for: ${skipped.join(", ")})`);

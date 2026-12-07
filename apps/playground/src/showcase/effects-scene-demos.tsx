@@ -1,19 +1,6 @@
 import { useRef } from "react";
 import type { ReactNode } from "react";
-import {
-  RiCloudLine,
-  RiCodeSSlashLine,
-  RiDatabase2Line,
-  RiFileTextLine,
-  RiGitBranchLine,
-  RiImageLine,
-  RiMailLine,
-  RiRobot2Line,
-  RiShieldCheckLine,
-  RiChat3Line,
-  RiSparkling2Line,
-  RiTerminalBoxLine,
-} from "@remixicon/react";
+import { BotIcon, ChatIcon, CloudIcon, CodeIcon, DatabaseIcon, FileTextIcon, GitBranchIcon, ImageIcon, MailIcon, ShieldCheckIcon, SparklesIcon, TerminalIcon } from "@agenticuix/react";
 import {
   AnimatedBeam,
   AuroraBackground,
@@ -41,8 +28,8 @@ import {
   TargetCursor,
   TiltedMarquee,
   WorldMap,
-} from "@windesign-ds/react";
-import type { IconComponent } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { IconComponent } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { Art, Stage, StageTitle, effect } from "./effects-kit";
 
@@ -195,7 +182,7 @@ const ROUTES: [number, number][] = [
   [1, 5],
 ];
 
-const TOOL_ICONS: IconComponent[] = [RiCodeSSlashLine, RiDatabase2Line, RiCloudLine, RiGitBranchLine, RiShieldCheckLine, RiTerminalBoxLine, RiMailLine, RiImageLine, RiFileTextLine, RiChat3Line, RiRobot2Line, RiSparkling2Line];
+const TOOL_ICONS: IconComponent[] = [CodeIcon, DatabaseIcon, CloudIcon, GitBranchIcon, ShieldCheckIcon, TerminalIcon, MailIcon, ImageIcon, FileTextIcon, ChatIcon, BotIcon, SparklesIcon];
 
 const Bubble = ({ icon: Icon, size = "size-10" }: { icon: IconComponent; size?: string }) => (
   <span className={`flex ${size} items-center justify-center rounded-full border border-line bg-surface text-fg shadow-raised`}>
@@ -208,7 +195,7 @@ function Orbits({ compact = false }: { compact?: boolean }) {
     <div className={compact ? "relative size-44" : "relative size-96"}>
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-accent-600 text-on-action shadow-overlay">
-          <RiSparkling2Line aria-hidden className="size-7" />
+          <SparklesIcon aria-hidden className="size-7" />
         </span>
       </div>
       <OrbitingCircles radius={compact ? 12 : 22}>
@@ -232,7 +219,7 @@ function BeamHub() {
   const hub = useRef<HTMLDivElement>(null);
   const left = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)];
   const right = useRef<HTMLDivElement>(null);
-  const sources: IconComponent[] = [RiMailLine, RiDatabase2Line, RiFileTextLine];
+  const sources: IconComponent[] = [MailIcon, DatabaseIcon, FileTextIcon];
   return (
     <div ref={box} className="relative flex h-64 w-full max-w-lg items-center justify-between px-6">
       <div className="flex flex-col gap-8">
@@ -243,10 +230,10 @@ function BeamHub() {
         ))}
       </div>
       <div ref={hub} className="relative z-10 flex size-16 items-center justify-center rounded-full bg-accent-600 text-on-action shadow-overlay">
-        <RiRobot2Line aria-hidden className="size-8" />
+        <BotIcon aria-hidden className="size-8" />
       </div>
       <div ref={right} className="relative z-10">
-        <Bubble icon={RiChat3Line} size="size-12" />
+        <Bubble icon={ChatIcon} size="size-12" />
       </div>
       {left.map((ref, i) => (
         <AnimatedBeam key={i} containerRef={box} fromRef={ref} toRef={hub} curvature={(i - 1) * -40} delay={i * 0.4} />

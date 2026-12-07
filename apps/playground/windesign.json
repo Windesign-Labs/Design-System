@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "Smart UI marketing website (home page)",
+    "mode": "revamp",
+    "revamp": {
+      "stack": "React 19, Tailwind CSS 4, Vite (already on the system stack)",
+      "order": "Home page first: hero, dashboards showcase, supported technologies",
+      "mustNotChange": ["Routes and hash URLs", "Sign-in gate on code", "Pricing and plan copy", "Header and footer"],
+      "beforeAfter": "Screenshots of the live home page before the change, light and dark, 1440 and 390"
+    },
+    "reference": {
+      "source": "Jitu's mockup: the current hero with five 3D mascots along the bottom of the headline card",
+      "layoutPattern": "Component wall on the flat canvas, headline in one central framed card that fades into the canvas at the bottom, five 3D agents standing where it ends (names on hover). Dashboards carousel runs the full width of the screen. No sticky top bar added.",
+      "contrast": "Canvas, grey card shell, white panel; accent only on the primary button, the key word and a few marks"
+    },
+    "brandAssets": { "has": true, "note": "Own Smart UI logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork." },
+    "customizations": ["Accent used a little more boldly on the marketing page (Jitu: poppier colours), same accent step in light and dark"],
+    "radius": "standard",
+    "themes": ["light", "dark"],
+    "density": "marketing page, airy",
+    "deployUrl": "https://design-system.189.72.183.155.sslip.io (Coolify from main, after Jitu's OK)",
+    "answeredBy": {
+      "mode, reference, customizations": "Jitu's message and mockup in the project chat",
+      "radius": "Standard Cawar, Jitu's standing project rule",
+      "themes, density, deployUrl": "project instructions"
+    }
+  },
+  "check": { "ignore": [] }
+}

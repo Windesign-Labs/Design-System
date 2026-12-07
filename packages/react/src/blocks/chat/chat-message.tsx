@@ -1,8 +1,10 @@
 "use client";
 
+import { CopiedTick } from "../../icons/animated-tick";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { RiCheckLine, RiFileCopyLine, RiSideBarLine } from "@remixicon/react";
+import { CopyIcon } from "../../icons/generated/copy";
+import { SidebarIcon } from "../../icons/generated/sidebar";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 import type { ChatMessageData } from "./chat-session";
@@ -83,7 +85,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
       }}
       className={cx("flex size-7 items-center justify-center rounded-lg text-icon-secondary transition-colors hover:bg-surface-hover hover:text-fg", focusRingNative)}
     >
-      {copied ? <RiCheckLine aria-hidden className="size-4" /> : <RiFileCopyLine aria-hidden className="size-4" />}
+      {copied ? <CopiedTick className="size-4 text-status-success-fg" /> : <CopyIcon aria-hidden className="size-4" />}
     </button>
   );
 }
@@ -101,7 +103,7 @@ function CodeFence({ block, onOpen }: { block: ChatCodeBlock; onOpen?: (block: C
               onClick={() => onOpen({ language: block.language, code: block.code })}
               className={cx("flex size-7 items-center justify-center rounded-lg text-icon-secondary transition-colors hover:bg-surface-hover hover:text-fg", focusRingNative)}
             >
-              <RiSideBarLine aria-hidden className="size-4 rtl:-scale-x-100" />
+              <SidebarIcon aria-hidden className="size-4 rtl:-scale-x-100" />
             </button>
           )}
           <CopyButton text={block.code} label="Copy code" />

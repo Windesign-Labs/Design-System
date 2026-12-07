@@ -5,6 +5,7 @@ import { MenuTrigger } from "react-aria-components";
 import { mergeProps, usePress } from "react-aria";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
+import { HoverHighlight } from "../../motion/hover-highlight";
 import { MenubarMenuContext } from "./menu";
 
 /**
@@ -88,7 +89,8 @@ export function Menubar({ children, className, "aria-label": ariaLabel }: Menuba
 
   return (
     <MenubarContext.Provider value={value}>
-      <div ref={ref} role="menubar" aria-label={ariaLabel} className={cx("flex items-center gap-0.5 rounded-surface border border-line bg-surface p-1", className)}>
+      <div ref={ref} role="menubar" aria-label={ariaLabel} className={cx("relative flex items-center gap-0.5 rounded-surface border border-line bg-surface p-1", className)}>
+        <HoverHighlight entry='[role="menuitem"]' rest="[data-open]" restKey={openIndex} className="rounded-control-sm" />
         {items.map((child, index) => (
           <MenubarIndexContext.Provider key={child.key ?? index} value={index}>
             {child}
@@ -162,10 +164,14 @@ function MenubarTrigger({ index, isDisabled, children }: { index: number; isDisa
         },
       })}
       data-open={isOpen || undefined}
+      data-pressed={isPressed || undefined}
       className={cx(
-        "flex h-control-sm cursor-pointer items-center rounded-control-sm px-2.5 text-body-md-strong text-fg",
-        "transition-colors duration-(--ds-motion-duration-fast) hover:bg-surface-hover",
-        (isOpen || isPressed) && "bg-surface-pressed",
+        "relative flex h-control-sm cursor-pointer items-center rounded-control-sm px-2.5 text-body-md-strong text-fg",
+        // The hover tile slides behind the titles (HoverHighlight); a press
+        // shrinks the title a little (a transform, so the bar never reflows)
+        // and an open menu deepens it with a quick ease-out.
+        "press-motion [--ds-motion-press-scale:0.94]",
+        (isOpen || isPressed) && "bg-surface-hover",
         "disabled:cursor-not-allowed disabled:text-fg-disabled",
         focusRingNative,
       )}

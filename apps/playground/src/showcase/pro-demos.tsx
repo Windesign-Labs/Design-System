@@ -1,20 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Key } from "react-aria-components";
-import {
-  RiBarChartBoxLine,
-  RiCheckLine,
-  RiCommandLine,
-  RiFileTextLine,
-  RiHome5Line,
-  RiLogoutBoxRLine,
-  RiMoneyDollarCircleLine,
-  RiMoonLine,
-  RiSettings3Line,
-  RiShuffleLine,
-  RiUserAddLine,
-  RiUserHeartLine,
-  RiUserUnfollowLine,
-} from "@remixicon/react";
+import { BarChartIcon, CheckIcon, CommandIcon, DollarCircleIcon, FileTextIcon, HomeIcon, LogOutIcon, MoonIcon, SettingsIcon, ShuffleIcon, UserHeartIcon, UserMinusIcon, UserPlusIcon } from "@agenticuix/react";
 import {
   Button,
   CommandGroup,
@@ -32,7 +18,7 @@ import {
   WizardStep,
   createToastQueue,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const isApplePlatform = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
@@ -53,29 +39,29 @@ function Commands() {
   return (
     <>
       <CommandGroup title="Navigate">
-        <CommandItem id="home" icon={RiHome5Line} shortcut={["G", "H"]}>
+        <CommandItem id="home" icon={HomeIcon} shortcut={["G", "H"]}>
           {COMMAND_LABELS.home!}
         </CommandItem>
-        <CommandItem id="reports" icon={RiBarChartBoxLine} keywords={["analytics", "charts"]}>
+        <CommandItem id="reports" icon={BarChartIcon} keywords={["analytics", "charts"]}>
           {COMMAND_LABELS.reports!}
         </CommandItem>
-        <CommandItem id="settings" icon={RiSettings3Line} keywords={["preferences"]} shortcut={["⌘", ","]}>
+        <CommandItem id="settings" icon={SettingsIcon} keywords={["preferences"]} shortcut={["⌘", ","]}>
           {COMMAND_LABELS.settings!}
         </CommandItem>
       </CommandGroup>
       <CommandGroup title="Create">
-        <CommandItem id="new-doc" icon={RiFileTextLine} description="A blank page in this workspace" shortcut={["⌘", "N"]}>
+        <CommandItem id="new-doc" icon={FileTextIcon} description="A blank page in this workspace" shortcut={["⌘", "N"]}>
           {COMMAND_LABELS["new-doc"]!}
         </CommandItem>
-        <CommandItem id="invite" icon={RiUserAddLine} keywords={["team", "member", "share"]}>
+        <CommandItem id="invite" icon={UserPlusIcon} keywords={["team", "member", "share"]}>
           {COMMAND_LABELS.invite!}
         </CommandItem>
       </CommandGroup>
       <CommandGroup title="Account">
-        <CommandItem id="theme" icon={RiMoonLine} keywords={["dark", "light", "appearance"]}>
+        <CommandItem id="theme" icon={MoonIcon} keywords={["dark", "light", "appearance"]}>
           {COMMAND_LABELS.theme!}
         </CommandItem>
-        <CommandItem id="logout" icon={RiLogoutBoxRLine} keywords={["sign out"]}>
+        <CommandItem id="logout" icon={LogOutIcon} keywords={["sign out"]}>
           {COMMAND_LABELS.logout!}
         </CommandItem>
       </CommandGroup>
@@ -86,10 +72,10 @@ function Commands() {
 export function CommandPalettePreview() {
   return (
     <CommandMenu hideFooter aria-label="Commands preview" className="w-full max-w-72 shadow-raised">
-      <CommandItem id="home" icon={RiHome5Line} shortcut={["G", "H"]}>
+      <CommandItem id="home" icon={HomeIcon} shortcut={["G", "H"]}>
         Go to dashboard
       </CommandItem>
-      <CommandItem id="new-doc" icon={RiFileTextLine} shortcut={["⌘", "N"]}>
+      <CommandItem id="new-doc" icon={FileTextIcon} shortcut={["⌘", "N"]}>
         New document
       </CommandItem>
     </CommandMenu>
@@ -100,7 +86,7 @@ export function CommandPaletteDemo() {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="flex flex-col items-center gap-3">
-      <Button leadingIcon={RiCommandLine} onPress={() => setIsOpen(true)}>
+      <Button leadingIcon={CommandIcon} onPress={() => setIsOpen(true)}>
         Open command palette
       </Button>
       <p className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
@@ -209,7 +195,7 @@ export function StepWizardDemo() {
       renderComplete={() => (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-status-success text-status-success-text">
-            <RiCheckLine aria-hidden className="size-6" />
+            <CheckIcon aria-hidden className="size-6" />
           </span>
           <h3 className="text-title-sm-emphasis text-fg">{name.trim() || "Your workspace"} is ready</h3>
           <p className="text-body-md text-fg-secondary">
@@ -284,7 +270,7 @@ export function StatCardPreview() {
     <StatCard
       className="w-60 shrink-0 scale-85"
       label="Revenue"
-      icon={RiMoneyDollarCircleLine}
+      icon={DollarCircleIcon}
       value={data[data.length - 1]!}
       format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
       change={change(data)}
@@ -309,7 +295,7 @@ export function StatCardsDemo() {
       <div className="grid w-full gap-4 md:grid-cols-2 xl:grid-cols-3">
         <StatCard
           label="Revenue"
-          icon={RiMoneyDollarCircleLine}
+          icon={DollarCircleIcon}
           value={data.revenue[data.revenue.length - 1]!}
           format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
           change={change(data.revenue)}
@@ -319,7 +305,7 @@ export function StatCardsDemo() {
         />
         <StatCard
           label="Active users"
-          icon={RiUserHeartLine}
+          icon={UserHeartIcon}
           value={data.users[data.users.length - 1]!}
           change={change(data.users)}
           comparison="vs 2 weeks ago"
@@ -328,7 +314,7 @@ export function StatCardsDemo() {
         />
         <StatCard
           label="Churn rate"
-          icon={RiUserUnfollowLine}
+          icon={UserMinusIcon}
           value={data.churn[data.churn.length - 1]!}
           format={{ style: "percent", maximumFractionDigits: 1 }}
           change={change(data.churn)}
@@ -338,7 +324,7 @@ export function StatCardsDemo() {
           dataLabels={DAY_LABELS}
         />
       </div>
-      <Button variant="secondary" leadingIcon={RiShuffleLine} onPress={() => setSeed((s) => s + 1)}>
+      <Button variant="secondary" leadingIcon={ShuffleIcon} onPress={() => setSeed((s) => s + 1)}>
         Shuffle data
       </Button>
       <p className="text-center text-body-sm text-fg-secondary">Hover or drag across a sparkline to read each day.</p>

@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider } from "@windesign-ds/react";
+import { ThemeProvider } from "@agenticuix/react";
 import { DemoApp } from "./demo-app";
 import "./demo.css";
 

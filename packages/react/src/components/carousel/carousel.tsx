@@ -14,7 +14,8 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
+import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { IconButton } from "../buttons/icon-button";
 import { useDirection } from "../../foundations/direction";
 import { inlineScrollOffset, scrollOffsetForItem } from "../../utils/scroll-direction";
@@ -53,6 +54,14 @@ export interface CarouselProps
   align?: "start" | "center";
   /** Gap between cards, in px. */
   gap?: number;
+  /**
+   * Classes for the scrolling track. A full-bleed carousel pads the track
+   * here (and sets the matching `scroll-px-*`), so the first and last cards
+   * line up with the page column while their neighbours run to the screen edge.
+   */
+  trackClassName?: string;
+  /** Classes for the arrow row and the position ruler, to keep them in the page column of a full-bleed carousel. */
+  controlsClassName?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -86,6 +95,8 @@ export function Carousel({
   showDots = true,
   align = "start",
   gap = 16,
+  trackClassName,
+  controlsClassName,
   className,
   ref,
   ...props
@@ -179,16 +190,16 @@ export function Carousel({
       {...props}
     >
       {showArrows && count > 0 ? (
-        <div className="flex items-center justify-end gap-2">
+        <div className={cx("flex items-center justify-end gap-2", controlsClassName)}>
           <IconButton
-            icon={RiArrowLeftSLine}
+            icon={ChevronLeftIcon}
             size="small"
             aria-label="Previous slide"
             disabled={atStart}
             onClick={() => scrollToIndex(active - 1)}
           />
           <IconButton
-            icon={RiArrowRightSLine}
+            icon={ChevronRightIcon}
             size="small"
             aria-label="Next slide"
             disabled={atEnd}
@@ -209,6 +220,7 @@ export function Carousel({
           "snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
           align === "center" && "[&>*]:snap-center",
+          trackClassName,
         )}
         style={{ gap }}
       >
@@ -225,7 +237,7 @@ export function Carousel({
         // A ruler: one short rule per slide, the current one longer and in
         // ink, with the folio ("02 / 05") beside it. Each rule sits in a 12px
         // tall button so it stays easy to hit.
-        <div className="flex items-center justify-center gap-3">
+        <div className={cx("flex items-center justify-center gap-3", controlsClassName)}>
           <div className="flex items-center gap-1">
             {Array.from({ length: count }, (_, index) => (
               <button
@@ -235,7 +247,7 @@ export function Carousel({
                 aria-current={index === active}
                 onClick={() => scrollToIndex(index)}
                 className={cx(
-                  "group/rule flex h-3 cursor-pointer items-center rounded-control-xs",
+                  "group/rule relative flex h-3 cursor-pointer items-center rounded-control-xs before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-['']",
                   "transition-[width] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   index === active ? "w-8" : "w-4",

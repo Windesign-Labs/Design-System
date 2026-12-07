@@ -102,7 +102,7 @@ export function Blockquote({ children, cite, source, className }: BlockquoteProp
 }
 
 export interface ProseProps extends HTMLAttributes<HTMLDivElement> {
-  /** Sets the first letter of the first paragraph as a terracotta drop cap. */
+  /** Sets the first letter of the first paragraph as an ink drop cap, three lines deep. */
   dropCap?: boolean;
 }
 
@@ -117,7 +117,8 @@ export function Prose({ dropCap = false, className, ...props }: ProseProps) {
         "[&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-title-md-strong",
         "[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-body-md-strong",
         "[&_p]:my-4",
-        "[&_a]:underline [&_a]:decoration-accent-600 [&_a]:underline-offset-4 [&_a:hover]:decoration-2",
+        // Links read as links: accent text with a soft underline that firms up on hover, like Link.
+        "[&_a]:text-fg-accent [&_a]:underline [&_a]:decoration-accent-600/35 [&_a]:underline-offset-4 [&_a]:transition-[text-decoration-color] [&_a]:duration-(--ds-motion-duration-moderate) [&_a]:ease-out [&_a:hover]:decoration-accent-600",
         "[&_strong]:text-body-md-strong",
         "[&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:ps-6",
         "[&_li]:my-1.5 [&_li]:ps-1 [&_li]:marker:text-fg-tertiary",
@@ -129,7 +130,8 @@ export function Prose({ dropCap = false, className, ...props }: ProseProps) {
         "[&_figure]:my-6 [&_figcaption]:mt-2 [&_figcaption]:font-mono [&_figcaption]:text-caption [&_figcaption]:text-fg-secondary",
         "[&_a]:rounded-xs [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-focus",
         dropCap &&
-          "[&>p:first-of-type]:first-letter:float-start [&>p:first-of-type]:first-letter:me-2 [&>p:first-of-type]:first-letter:text-display-lg [&>p:first-of-type]:first-letter:text-accent-600",
+          // An ink capital set three lines deep, not an accent-coloured letter that reads as a shape.
+          "[&>p:first-of-type]:first-letter:float-start [&>p:first-of-type]:first-letter:me-2.5 [&>p:first-of-type]:first-letter:mt-1 [&>p:first-of-type]:first-letter:text-[4.25rem] [&>p:first-of-type]:first-letter:leading-[0.8] [&>p:first-of-type]:first-letter:font-semibold [&>p:first-of-type]:first-letter:text-fg",
         className,
       )}
     />

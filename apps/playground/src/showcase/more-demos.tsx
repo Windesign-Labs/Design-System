@@ -1,16 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { CalendarDate, Time, getLocalTimeZone, isWeekend, today } from "@internationalized/date";
-import {
-  RiCompass3Fill,
-  RiCompass3Line,
-  RiHome5Fill,
-  RiHome5Line,
-  RiInboxFill,
-  RiInboxLine,
-  RiSearchLine,
-  RiUser3Fill,
-  RiUser3Line,
-} from "@remixicon/react";
+import { CompassIcon, CompassSolidIcon, HomeIcon, HomeSolidIcon, InboxIcon, InboxSolidIcon, SearchIcon, UserIcon, UserSolidIcon } from "@agenticuix/react";
 import {
   Avatar,
   AvatarGroup,
@@ -44,8 +34,8 @@ import {
   VirtualList,
   VisuallyHidden,
   toast,
-} from "@windesign-ds/react";
-import type { PhoneValue } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { PhoneValue } from "@agenticuix/react";
 import { useLocale } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 
@@ -54,19 +44,28 @@ import type { CatalogEntry } from "./catalog";
 function CalendarDemo() {
   const { locale } = useLocale();
   const [date, setDate] = useState(new CalendarDate(2026, 11, 12));
+  const [birthday, setBirthday] = useState(new CalendarDate(1994, 6, 18));
   return (
-    <Stack gap={3} align="center">
-      <Calendar
-        aria-label="Delivery day"
-        value={date}
-        onChange={setDate}
-        minValue={today(getLocalTimeZone())}
-        isDateUnavailable={(d) => isWeekend(d, locale)}
-      />
-      <Text size="sm" tone="secondary">
-        Weekends are unavailable. Delivery on <strong className="text-body-sm-strong text-fg">{date.toString()}</strong>.
-      </Text>
-    </Stack>
+    <div className="flex flex-wrap items-start justify-center gap-8">
+      <Stack gap={3} align="center">
+        <Calendar
+          aria-label="Delivery day"
+          value={date}
+          onChange={setDate}
+          minValue={today(getLocalTimeZone())}
+          isDateUnavailable={(d) => isWeekend(d, locale)}
+        />
+        <Text size="sm" tone="secondary">
+          Weekends are unavailable. Delivery on <strong className="text-body-sm-strong text-fg">{date.toString()}</strong>.
+        </Text>
+      </Stack>
+      <Stack gap={3} align="center">
+        <Calendar aria-label="Date of birth" value={birthday} onChange={setBirthday} maxValue={today(getLocalTimeZone())} />
+        <Text size="sm" tone="secondary">
+          Click the month to jump years. Born on <strong className="text-body-sm-strong text-fg">{birthday.toString()}</strong>.
+        </Text>
+      </Stack>
+    </div>
   );
 }
 
@@ -130,6 +129,7 @@ function LinkDemo() {
   );
 }
 
+import { portrait } from "./display-demos";
 const TEAM = [
   { name: "Riley Chen", initials: "RC", color: "blue" as const },
   { name: "Sam Patel", initials: "SP", color: "lime" as const },
@@ -149,6 +149,14 @@ function AvatarGroupDemo() {
           ))}
         </AvatarGroup>
       ))}
+      <div className="flex flex-col gap-2">
+        <span className="text-caption text-fg-secondary">Pressable: hover rises, press dips, names show in a tooltip</span>
+        <AvatarGroup aria-label="Editors" size="xl" max={4} total={12} onAvatarPress={(i) => toast.show(`Open ${TEAM[i]!.name}`)} onMorePress={() => toast.show("Show all 12 editors")}>
+          {TEAM.map((p) => (
+            <Avatar key={p.name} aria-label={p.name} initials={p.initials} color={p.color} />
+          ))}
+        </AvatarGroup>
+      </div>
     </Stack>
   );
 }
@@ -175,18 +183,18 @@ function ProgressCircleDemo() {
   );
 }
 
-const SNIPPET = `import { Button } from "@windesign-ds/react";
-import { RiDownloadLine } from "@remixicon/react";
+const SNIPPET = `import { Button } from "@agenticuix/react";
+import { DownloadIcon } from "@agenticuix/react";
 
 export function ExportButton() {
-  return <Button leadingIcon={RiDownloadLine}>Export</Button>;
+  return <Button leadingIcon={DownloadIcon}>Export</Button>;
 }`;
 
 function CodeBlockDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
       <CodeBlock code={SNIPPET} title="export-button.tsx" language="tsx" showLineNumbers highlightLines={[5]} />
-      <CodeBlock code="npm install @windesign-ds/react @windesign-ds/styles" language="bash" />
+      <CodeBlock code="npm install @agenticuix/react @agenticuix/styles" language="bash" />
     </div>
   );
 }
@@ -215,7 +223,7 @@ function TypographyDemo() {
         </Heading>
       </Stack>
       <Stack gap={2}>
-        <Text>Body copy in Inter. Install it with <Code>npm i @windesign-ds/react</Code>, then import what you need.</Text>
+        <Text>Body copy in Inter. Install it with <Code>npm i @agenticuix/react</Code>, then import what you need.</Text>
         <Text size="sm" tone="secondary">
           Secondary, smaller text for supporting detail.
         </Text>
@@ -245,8 +253,8 @@ function ProseDemo() {
   return (
     <Prose dropCap className="w-full">
       <p>
-        One hue does most of the work. Cool blue-grey pages, deep blue-black type and a single harbour-blue accent keep the interface calm, so the
-        content leads. Corners are soft and buttons are pills.
+        Every screen starts from the same few choices. Soft blue-grey surfaces, near-black type and a single Cobalt accent keep the interface
+        calm, so the content leads. Corners are smooth squircles that grow with the size of the thing they round.
       </p>
       <h2>Why one typeface</h2>
       <p>
@@ -406,7 +414,7 @@ function TourDemo() {
     <Stack gap={5} align="center" className="w-full max-w-lg">
       <div className="flex w-full items-center gap-3 rounded-surface border border-line bg-surface p-3">
         <div ref={searchRef} className="flex flex-1 items-center gap-2 rounded-control-md bg-sunken px-3 py-2 text-body-sm text-fg-secondary">
-          <RiSearchLine aria-hidden className="size-4" /> Search boards
+          <SearchIcon aria-hidden className="size-4" /> Search boards
         </div>
         <Button ref={newRef} size="sm">
           New board
@@ -433,10 +441,10 @@ function TourDemo() {
 }
 
 const TABS = [
-  { id: "home", label: "Home", icon: RiHome5Line, activeIcon: RiHome5Fill },
-  { id: "explore", label: "Explore", icon: RiCompass3Line, activeIcon: RiCompass3Fill },
-  { id: "inbox", label: "Inbox", icon: RiInboxLine, activeIcon: RiInboxFill, badge: 3 },
-  { id: "you", label: "You", icon: RiUser3Line, activeIcon: RiUser3Fill },
+  { id: "home", label: "Home", icon: HomeIcon, activeIcon: HomeSolidIcon },
+  { id: "explore", label: "Explore", icon: CompassIcon, activeIcon: CompassSolidIcon },
+  { id: "inbox", label: "Inbox", icon: InboxIcon, activeIcon: InboxSolidIcon, badge: 3 },
+  { id: "you", label: "You", icon: UserIcon, activeIcon: UserSolidIcon },
 ];
 
 function BottomNavigationDemo() {
@@ -483,7 +491,7 @@ function VirtualListDemo() {
           }, 600);
         }}
       >
-        {(p) => <ListItem id={p.id} title={p.name} description={p.email} leading={<Avatar size="sm" initials={p.name.split(" ").map((w) => w[0]).join("")} />} />}
+        {(p) => <ListItem id={p.id} title={p.name} description={p.email} leading={<Avatar size="lg" initials={p.name.split(" ").map((w) => w[0]).join("")} src={p.id % 3 === 0 ? portrait(p.id) : undefined} alt="" />} />}
       </VirtualList>
       <Text size="caption" mono tone="secondary">
         {count.toLocaleString()} of {PEOPLE.length.toLocaleString()} loaded · only the rows in view are rendered
@@ -675,7 +683,7 @@ export const MORE_ENTRIES: CatalogEntry[] = [
     group: "Data display",
     summary: "Code on sunken paper with a file name, line numbers, highlights and a copy button.",
     imports: ["CodeBlock"],
-    preview: () => <CodeBlock code={`<Button leadingIcon={RiDownloadLine}>\n  Export\n</Button>`} title="export.tsx" showLineNumbers className="w-full max-w-72" />,
+    preview: () => <CodeBlock code={`<Button leadingIcon={DownloadIcon}>\n  Export\n</Button>`} title="export.tsx" showLineNumbers className="w-full max-w-72" />,
     demo: () => <CodeBlockDemo />,
   },
   {

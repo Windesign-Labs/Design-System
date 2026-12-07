@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { Card, CardHeader, CardPanel, Chip, cx } from "@windesign-ds/react";
+import { Card, CardHeader, CardPanel, Chip, cx } from "@agenticuix/react";
 import { iconNamed } from "./icon-catalog";
 import { CORNERS, loadCorner, type Corner, type IconRecord } from "./icon-data";
 import type { IconTone } from "./icon-usage";

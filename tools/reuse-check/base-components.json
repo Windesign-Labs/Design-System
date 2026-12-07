@@ -161,7 +161,8 @@
       "CommandGroup",
       "CommandItem"
     ],
-    "summary": "Command palette: a searchable list of actions in a modal, usually opened with \u2318K / Ctrl K."
+    "summary": "Command palette: a searchable list of actions in a modal, usually opened with \u2318K / Ctrl K.",
+    "pro": true
   },
   "copy-button": {
     "components": [
@@ -538,7 +539,8 @@
       "WizardStep",
       "StepWizard"
     ],
-    "summary": "Step wizard: a multi-step form with a progress rail."
+    "summary": "Step wizard: a multi-step form with a progress rail.",
+    "pro": true
   },
   "stepper": {
     "components": [

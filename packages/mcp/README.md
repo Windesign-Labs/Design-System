@@ -1,4 +1,4 @@
-# @windesign-ds/mcp
+# @agenticuix/mcp
 
 An [MCP](https://modelcontextprotocol.io) server for the Windesign design
 system. Add it to your AI coding tool and it can find the right Windesign
@@ -7,14 +7,14 @@ keep generated code on the system (semantic colours only, no arbitrary values,
 the system's focus styles).
 
 It runs locally through `npx` and needs nothing else: the component data ships
-inside the package, matching `@windesign-ds/react` 0.1.
+inside the package, matching `@agenticuix/react` 0.1.
 
 ## Add it to your tool
 
 **Claude Code**
 
 ```sh
-claude mcp add windesign -- npx -y @windesign-ds/mcp
+claude mcp add windesign -- npx -y @agenticuix/mcp
 ```
 
 **Cursor** (`.cursor/mcp.json`), **Windsurf** and **Claude Desktop**
@@ -22,7 +22,7 @@ claude mcp add windesign -- npx -y @windesign-ds/mcp
 ```json
 {
   "mcpServers": {
-    "windesign": { "command": "npx", "args": ["-y", "@windesign-ds/mcp"] }
+    "windesign": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }
 ```
@@ -32,7 +32,7 @@ claude mcp add windesign -- npx -y @windesign-ds/mcp
 ```json
 {
   "servers": {
-    "windesign": { "type": "stdio", "command": "npx", "args": ["-y", "@windesign-ds/mcp"] }
+    "windesign": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }
 ```
@@ -51,13 +51,25 @@ and a theme switch, using Windesign."*
 | `get_rules` | The rules for writing UI with the system |
 | `get_setup` | Setup steps for Vite or Next.js, with the package or the CLI |
 
+**Smart UI Pro.** Components marked PRO install with a licence, and the agentic
+setup is Pro: `start_project` (intake and the design team), `get_motion_rules`,
+`get_design_principles` and `get_review_checklist` come from the licence server
+once a licence is active. The licence is shared with the CLI
+(`npx agenticuix login <key>`).
+
+| Tool | What it does |
+| --- | --- |
+| `activate_license` | Activates a Smart UI Pro key on this computer |
+| `license_status` | Whether this computer has a valid licence |
+| `deactivate_license` | Frees this computer's seat |
+
 Resources: `windesign://rules` and `windesign://tokens`. Prompt:
 `build_with_windesign`.
 
 ## Try it
 
 ```sh
-npx @modelcontextprotocol/inspector npx -y @windesign-ds/mcp
+npx @modelcontextprotocol/inspector npx -y @agenticuix/mcp
 ```
 
 MIT licence. Docs and every component live: https://galactic-deepskyblue-toad-85.hostingersite.com

@@ -10,8 +10,12 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
  * colour of the text around it. Icons are decorative unless they get a label,
  * so they are hidden from assistive technology by default.
  */
-export function IconBase({ size = 24, children, ...props }: IconProps) {
+export function IconBase({ size = 24, children, style, ...props }: IconProps) {
   const labelled = props["aria-label"] != null || props["aria-labelledby"] != null;
+  // Outline icons are drawn at 1.5 but set in the interface at
+  // --ds-icon-stroke (2 by default), the weight the components were designed
+  // around. Set the variable, or pass style.strokeWidth, to change it.
+  const outline = props.stroke != null && Number(props.strokeWidth) === 1.5;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -21,6 +25,7 @@ export function IconBase({ size = 24, children, ...props }: IconProps) {
       aria-hidden={labelled ? undefined : true}
       role={labelled ? "img" : undefined}
       {...props}
+      style={outline ? { strokeWidth: "var(--ds-icon-stroke, 2)", ...style } : style}
     >
       {children}
     </svg>

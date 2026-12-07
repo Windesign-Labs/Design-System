@@ -1,16 +1,6 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  RiAccessibilityLine,
-  RiArrowLeftLine,
-  RiArrowRightLine,
-  RiContrast2Line,
-  RiDropLine,
-  RiExternalLinkLine,
-  RiPaletteLine,
-  RiSearchLine,
-  RiStackLine,
-} from "@remixicon/react";
+import { AccessibilityIcon, ArrowLeftIcon, ArrowRightIcon, ContrastIcon, DropletIcon, ExternalLinkIcon, LayersIcon, PaletteIcon, SearchIcon } from "@agenticuix/react";
 import {
   Badge,
   Breadcrumb,
@@ -29,9 +19,9 @@ import {
   TableOfContents,
   cx,
   focusRingNative,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { CodeBlock } from "./gated-code";
-import type { IconComponent } from "@windesign-ds/react";
+import type { IconComponent } from "@agenticuix/react";
 import { CATALOG, GROUPS } from "../showcase/catalog";
 import { PreviewWindow } from "../showcase/fit-preview";
 import type { CatalogEntry, Group } from "../showcase/catalog";
@@ -139,7 +129,7 @@ function EntryCard({ entry, size = "small" }: { entry: CatalogEntry; size?: "sma
           <a href={`#/components/${entry.slug}`} className="truncate text-body-md-strong text-fg outline-none after:absolute after:inset-0">
             {entry.name}
           </a>
-          <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
+          <ArrowRightIcon aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
         </span>
         <span className="line-clamp-2 text-body-sm text-fg-secondary">{entry.summary}</span>
       </div>
@@ -211,18 +201,18 @@ const STEPS: { title: string; text: string; file: string; language: string; code
     file: "src/styles.css",
     language: "css",
     code: `@import "tailwindcss";
-@import "@windesign-ds/styles/fonts.css";
-@import "@windesign-ds/styles/tailwind.css";
+@import "@agenticuix/styles/fonts.css";
+@import "@agenticuix/styles/tailwind.css";
 
 /* Let Tailwind see the classes the components use. */
-@source "../node_modules/@windesign-ds/react/dist";`,
+@source "../node_modules/@agenticuix/react/dist";`,
   },
   {
     title: "Wrap the app",
     text: "ThemeProvider applies the theme and accent, and remembers each choice between visits.",
     file: "src/main.tsx",
     language: "tsx",
-    code: `import { ThemeProvider } from "@windesign-ds/react";
+    code: `import { ThemeProvider } from "@agenticuix/react";
 import "./styles.css";
 
 createRoot(root).render(
@@ -233,10 +223,10 @@ createRoot(root).render(
   },
   {
     title: "Use the components",
-    text: "Import from @windesign-ds/react. Behaviour comes from React Aria, so keyboard and screen reader support come with it.",
+    text: "Import from @agenticuix/react. Behaviour comes from React Aria, so keyboard and screen reader support come with it.",
     file: "src/save-bar.tsx",
     language: "tsx",
-    code: `import { Button } from "@windesign-ds/react";
+    code: `import { Button } from "@agenticuix/react";
 
 export function SaveBar({ onSave }: { onSave: () => void }) {
   return <Button onPress={onSave}>Save changes</Button>;
@@ -250,7 +240,7 @@ export function QuickStart() {
       <SectionHeading
         id="quick-start"
         title="Quick start"
-        description="Install @windesign-ds/react and @windesign-ds/styles from npm (Tailwind CSS v4 and React 19), then three steps put them in an app. Or copy single components in as source with npx windesign-ds@latest add <name>."
+        description="Install @agenticuix/react and @agenticuix/styles from npm (Tailwind CSS v4 and React 19), then three steps put them in an app. Or copy single components in as source with npx agenticuix@latest add <name>."
       />
       <ol className="flex flex-col">
         {STEPS.map((step, i) => (
@@ -277,22 +267,22 @@ export function QuickStart() {
 
 const PRINCIPLES: { icon: IconComponent; title: string; text: string }[] = [
   {
-    icon: RiAccessibilityLine,
+    icon: AccessibilityIcon,
     title: "Accessible by default",
     text: "Interactive parts wrap React Aria, so focus, keyboard and screen reader behaviour are built in, with one focus ring everywhere.",
   },
   {
-    icon: RiDropLine,
+    icon: DropletIcon,
     title: "Styled only through tokens",
     text: "Components use semantic colours, radius roles, elevation and text styles. No hex values, no palette classes, no one-off sizes.",
   },
   {
-    icon: RiStackLine,
+    icon: LayersIcon,
     title: "Light and dark remap tokens",
     text: "Light and dark swap token values. Components never branch on theme, so a new look needs no component changes.",
   },
   {
-    icon: RiContrast2Line,
+    icon: ContrastIcon,
     title: "Contrast is tested",
     text: "Every text and background pairing is listed and checked for contrast in light and dark as part of the token tests.",
   },
@@ -336,7 +326,7 @@ function GroupSection({ group, entries }: { group: Group; entries: CatalogEntry[
           </h2>
           {blurb && <p className="text-body-md text-fg-secondary">{blurb}</p>}
         </div>
-        <LinkButton href={`#/section/${groupSlug(group)}`} variant="secondary" size="small" trailingIcon={RiArrowRightLine} className="shrink-0">
+        <LinkButton href={`#/section/${groupSlug(group)}`} variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="shrink-0">
           Overview
         </LinkButton>
       </div>
@@ -363,7 +353,7 @@ export function ContentsPage({ groups, title, lead, crumbs }: { groups: Group[];
       </div>
       {shown.length === 0 ? (
         <EmptyState
-          icon={RiSearchLine}
+          icon={SearchIcon}
           variant="ruled"
           title="Nothing matches"
           description={`No page in ${title} matches “${filter.trim()}”. Try a shorter word or another name for it.`}
@@ -423,7 +413,7 @@ function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
         )}
         <div className="flex flex-col gap-0.5">
           <dt className="text-fg-secondary">Package</dt>
-          <dd className="font-code text-caption text-fg">@windesign-ds/react</dd>
+          <dd className="font-code text-caption text-fg">@agenticuix/react</dd>
         </div>
         {source && (
           <div className="flex flex-col gap-0.5">
@@ -450,7 +440,7 @@ function PrevNext({ entry }: { entry: CatalogEntry }) {
       {previous ? (
         <a href={`#/components/${previous.slug}`} className={cx(card, focusRingNative)}>
           <span className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
-            <RiArrowLeftLine aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5 rtl:-scale-x-100" /> Previous
+            <ArrowLeftIcon aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5 rtl:-scale-x-100" /> Previous
           </span>
           <span className="text-body-md-strong text-fg">{previous.name}</span>
         </a>
@@ -460,7 +450,7 @@ function PrevNext({ entry }: { entry: CatalogEntry }) {
       {next && (
         <a href={`#/components/${next.slug}`} className={cx(card, "items-end text-end", focusRingNative)}>
           <span className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
-            Next <RiArrowRightLine aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
+            Next <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
           </span>
           <span className="text-body-md-strong text-fg">{next.name}</span>
         </a>
@@ -474,7 +464,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
   const Demo = entry.demo ?? entry.preview;
   const isFoundation = entry.group === "Foundations";
   const isTemplate = entry.group === "Templates";
-  const snippet = entry.imports.length ? `import { ${entry.imports.join(", ")} } from "@windesign-ds/react";` : "";
+  const snippet = entry.imports.length ? `import { ${entry.imports.join(", ")} } from "@agenticuix/react";` : "";
   const source = sourceUrl(entry);
   const siblings = entriesIn(entry.group);
   const at = siblings.indexOf(entry);
@@ -497,7 +487,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
           {(source || entry.aliases?.length) && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {source && (
-                <LinkButton href={source} target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={RiExternalLinkLine}>
+                <LinkButton href={source} target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={ExternalLinkIcon}>
                   View source
                 </LinkButton>
               )}
@@ -516,7 +506,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
             {/* site-preview: the live preview frame. */}
             <div className="site-preview overflow-hidden rounded-surface border border-line">
               <div className="flex items-center gap-2 border-b border-line bg-sunken px-4 py-2.5 text-body-sm text-fg-secondary">
-                <RiPaletteLine aria-hidden className="size-4 shrink-0" />
+                <PaletteIcon aria-hidden className="size-4 shrink-0" />
                 Live and interactive. It follows the theme set in the header.
               </div>
               <div className={cx("flex min-h-96 items-center justify-center bg-surface", isTemplate ? "p-0" : "p-6 sm:p-10")}>
@@ -541,7 +531,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
             <div className="flex flex-col gap-3">
               <h3 className="text-body-md-strong text-fg">Or install the package</h3>
               <p className="text-body-md text-fg-secondary">Keep the components in node_modules and update them with the package.</p>
-              <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />
+              <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />
               <CodeBlock code={snippet} language="tsx" />
             </div>
           </section>
@@ -564,7 +554,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
                   >
                     <span className="flex items-center justify-between gap-3 text-body-md-strong text-fg">
                       {other.name}
-                      <RiArrowRightLine aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
+                      <ArrowRightIcon aria-hidden className="size-4 shrink-0 text-icon-secondary transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
                     </span>
                     <span className="line-clamp-2 text-body-sm text-fg-secondary">{other.summary}</span>
                   </a>
@@ -592,12 +582,12 @@ export function MissingPage({ path }: { path: string }) {
   return (
     <Page className="py-24">
       <EmptyState
-        icon={RiSearchLine}
+        icon={SearchIcon}
         headingLevel={2}
         title="Page not found"
         description={`There's no page at ${path}. It may have moved; search the docs or start from the home page.`}
         actions={
-          <Button variant="secondary" leadingIcon={RiArrowLeftLine} onPress={go("#/")}>
+          <Button variant="secondary" leadingIcon={ArrowLeftIcon} onPress={go("#/")}>
             Back to the home page
           </Button>
         }

@@ -17,14 +17,16 @@ import {
  * these cannot drift out of sync.
  *
  *   <SocialButton brand="google" />                       Continue with Google
- *   <SocialButton brand="github" appearance="white" />    outlined, colour mark
+ *   <SocialButton brand="github" appearance="colorful" /> filled with the brand colour
  *   <SocialButton brand="apple" iconOnly />               square, logo only
  *   <SocialButton brand="figma" href="/auth/figma" />     renders an anchor
  *
- * Three appearances. `colorful` (default) fills with the brand colour and
- * puts a white glyph on it. `black` is the same shape in high-contrast solid
- * black. `white` is the outlined treatment, and the one that shows each
- * provider's real multi-colour mark, which is what most sign-in screens use.
+ * Three appearances. `white` (default) is the outlined treatment, and the one
+ * that shows each provider's real multi-colour mark, which is what most
+ * sign-in screens use: a stack of providers stays quiet and none of them
+ * looks like the page's primary action. `colorful` fills with the brand
+ * colour and puts a white glyph on it. `black` is the same shape in
+ * high-contrast solid black.
  *
  * One rounding, deliberately: a sign-in stack reads as a set, and mixing pill
  * and square corners across providers is noise rather than expression.
@@ -131,7 +133,7 @@ export function SocialButton({ href, ...props }: SocialButtonProps | SocialButto
     brand,
     config,
     size = "medium",
-    appearance = "colorful",
+    appearance = "white",
     iconOnly = false,
     fullWidth = false,
     children,
