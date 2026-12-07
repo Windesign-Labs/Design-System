@@ -69,7 +69,7 @@ export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed",
       className={cx("relative flex h-12 w-72 max-w-full items-center overflow-hidden bg-muted p-1 ring ring-inset ring-line select-none", corners.track, className)}
     >
       <motion.span aria-hidden className={cx("absolute inset-y-1 start-1 bg-accent-600/15", corners.inner)} style={{ width: fill }} />
-      <motion.span aria-hidden style={{ opacity: labelOpacity }} className="text-shimmer pointer-events-none absolute inset-0 flex items-center justify-center ps-10 text-body-md-strong">
+      <motion.span aria-hidden style={{ opacity: labelOpacity, animationIterationCount: 3 }} className="text-shimmer pointer-events-none absolute inset-0 flex items-center justify-center ps-10 text-body-md-strong">
         {done ? confirmedLabel : label}
       </motion.span>
       <motion.div

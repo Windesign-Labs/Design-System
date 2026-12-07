@@ -69,6 +69,21 @@ export function useOnScreen(ref: RefObject<Element | null>, margin = "64px"): bo
   return visible;
 }
 
+/**
+ * For ambient CSS loops. Returns a ref for the effect's root, and marks the
+ * root `data-offscreen` while it is out of view, so its animations pause
+ * (see `.bui-ambient` in utilities.css, which also pauses them on hover and
+ * focus). Ambient effects rest by default: they never run where nobody looks.
+ */
+export function useAmbientRest<T extends Element>() {
+  const ref = useRef<T>(null);
+  const onScreen = useOnScreen(ref);
+  useEffect(() => {
+    ref.current?.toggleAttribute("data-offscreen", !onScreen);
+  }, [onScreen]);
+  return ref;
+}
+
 export interface CanvasFrame {
   ctx: CanvasRenderingContext2D;
   /** CSS pixels. */
@@ -91,6 +106,12 @@ export interface CanvasEffectOptions {
   colors?: readonly string[];
   /** False draws once (and again on resize or theme change) instead of looping. */
   animate?: boolean;
+  /**
+   * True for a decorative loop that reacts to nothing: it also rests while the
+   * pointer or keyboard focus is on the content it sits behind. Leave it off
+   * for effects that follow the pointer.
+   */
+  ambient?: boolean;
 }
 
 /**
@@ -98,7 +119,7 @@ export interface CanvasEffectOptions {
  * the ref for the canvas. `draw` may change between renders without restarting
  * the loop.
  */
-export function useCanvasEffect(draw: (frame: CanvasFrame) => void, { colors = [], animate = true }: CanvasEffectOptions = {}) {
+export function useCanvasEffect(draw: (frame: CanvasFrame) => void, { colors = [], animate = true, ambient = false }: CanvasEffectOptions = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
   drawRef.current = draw;
@@ -116,17 +137,23 @@ export function useCanvasEffect(draw: (frame: CanvasFrame) => void, { colors = [
     let height = 0;
     let reset = true;
     let resolved = colorKey ? colorKey.split("|").map((c) => resolveColor(canvas, c)) : [];
-    const start = performance.now();
-    let last = start;
+    let last = performance.now();
+    // Time is summed from the frames drawn, so a rest never makes the effect jump ahead.
+    let elapsed = 0;
     let raf = 0;
+    // A background takes no pointer events, so "hovered" is read from the first ancestor that does.
+    let host: Element | null = canvas.parentElement;
+    while (ambient && host && host.parentElement && getComputedStyle(host).pointerEvents === "none") host = host.parentElement;
+    const resting = () => ambient && !!host && host.matches(":hover, :focus-within");
 
     const frame = (now: number, still: boolean) => {
       // A frame's timestamp can predate the effect's start by a hair; never let time run backwards.
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       if (!width || !height) return;
+      elapsed += dt;
       ctx.save();
-      drawRef.current({ ctx, width, height, time: Math.max(0, (now - start) / 1000), dt, colors: resolved, still, reset });
+      drawRef.current({ ctx, width, height, time: elapsed, dt, colors: resolved, still, reset });
       ctx.restore();
       reset = false;
     };
@@ -149,7 +176,8 @@ export function useCanvasEffect(draw: (frame: CanvasFrame) => void, { colors = [
     observer.observe(canvas);
 
     const loop = (now: number) => {
-      if (!document.hidden) frame(now, false);
+      if (!document.hidden && !resting()) frame(now, false);
+      else last = now;
       raf = requestAnimationFrame(loop);
     };
     if (!calm && animate && onScreen) raf = requestAnimationFrame(loop);
@@ -158,7 +186,7 @@ export function useCanvasEffect(draw: (frame: CanvasFrame) => void, { colors = [
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [calm, animate, onScreen, theme, colorKey]);
+  }, [calm, animate, ambient, onScreen, theme, colorKey]);
 
   return canvasRef;
 }

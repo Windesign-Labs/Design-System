@@ -565,11 +565,8 @@ const CARD_ENTRIES: CatalogEntry[] = [
           items={PLACES}
           getKey={(p) => p}
           getLabel={(p) => p}
-          renderItem={(p) => (
-            <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay">
-              <span className="absolute bottom-4 left-4 text-title-md-strong text-on-action">{p}</span>
-            </Art>
-          )}
+          renderItem={(p) => <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay" />}
+          renderCaption={(p) => p}
         />
       </div>
     ),
@@ -578,11 +575,8 @@ const CARD_ENTRIES: CatalogEntry[] = [
         items={PLACES}
         getKey={(p) => p}
         getLabel={(p) => p}
-        renderItem={(p) => (
-          <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay">
-            <span className="absolute bottom-4 left-4 text-title-md-strong text-on-action">{p}</span>
-          </Art>
-        )}
+        renderItem={(p) => <Art seed={p} className="overflow-hidden rounded-surface shadow-overlay" />}
+        renderCaption={(p) => p}
       />
     ),
   }),

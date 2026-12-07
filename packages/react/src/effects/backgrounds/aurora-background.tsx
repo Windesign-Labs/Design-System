@@ -1,4 +1,7 @@
+"use client";
+
 import { cx } from "../../utils/cx";
+import { useAmbientRest } from "../shared";
 
 /**
  * AuroraBackground: soft pools of the theme's effect colours drifting slowly
@@ -21,8 +24,9 @@ const POOLS = [
 ];
 
 export function AuroraBackground({ intensity = 0.55, className }: AuroraBackgroundProps) {
+  const rest = useAmbientRest<HTMLDivElement>();
   return (
-    <div aria-hidden className={cx("pointer-events-none absolute inset-0 overflow-hidden", className)}>
+    <div ref={rest} aria-hidden className={cx("bui-ambient-bg pointer-events-none absolute inset-0 overflow-hidden", className)}>
       {POOLS.map((pool, i) => (
         <span
           key={i}

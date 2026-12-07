@@ -16,13 +16,15 @@ export interface DitherBackgroundProps {
   tone?: "ink" | "accent";
   /** Opacity of the dots, 0–1. */
   strength?: number;
+  /** A soft fade to the page colour behind the content, so dots never cross the text. Default true. */
+  scrim?: boolean;
   className?: string;
 }
 
 // The 4×4 Bayer matrix, as thresholds from 0 to 1.
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
-export function DitherBackground({ pixel = 3, tone = "ink", strength = 0.35, className }: DitherBackgroundProps) {
+export function DitherBackground({ pixel = 3, tone = "ink", strength = 0.35, scrim = true, className }: DitherBackgroundProps) {
   const canvas = useCanvasEffect(
     ({ ctx, width, height, time, colors }) => {
       ctx.clearRect(0, 0, width, height);
@@ -42,7 +44,12 @@ export function DitherBackground({ pixel = 3, tone = "ink", strength = 0.35, cla
         }
       }
     },
-    { colors: [tone === "accent" ? "var(--ds-color-accent-500)" : "var(--ds-color-text-primary)"] },
+    { colors: [tone === "accent" ? "var(--ds-color-accent-500)" : "var(--ds-color-text-primary)"], ambient: true },
   );
-  return <canvas ref={canvas} aria-hidden className={cx("pointer-events-none absolute inset-0 size-full", className)} />;
+  return (
+    <div aria-hidden className={cx("pointer-events-none absolute inset-0", className)}>
+      <canvas ref={canvas} className="absolute inset-0 size-full" />
+      {scrim && <div className="content-scrim" />}
+    </div>
+  );
 }

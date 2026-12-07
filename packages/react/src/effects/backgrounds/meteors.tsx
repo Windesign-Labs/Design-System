@@ -1,6 +1,8 @@
+"use client";
+
 import { useMemo } from "react";
 import { cx } from "../../utils/cx";
-import { seeded } from "../shared";
+import { seeded, useAmbientRest } from "../shared";
 
 /**
  * Meteors: thin streaks of light falling diagonally across a panel, each with a
@@ -20,8 +22,9 @@ export function Meteors({ count = 14, className }: MeteorsProps) {
     return Array.from({ length: count }, () => ({ left: rand() * 110 - 5, delay: rand() * 6, speed: 0.8 + rand() * 1.6 }));
   }, [count]);
 
+  const rest = useAmbientRest<HTMLDivElement>();
   return (
-    <div aria-hidden className={cx("pointer-events-none absolute inset-0 overflow-hidden", className)}>
+    <div ref={rest} aria-hidden className={cx("bui-ambient-bg pointer-events-none absolute inset-0 overflow-hidden", className)}>
       {meteors.map((m, i) => (
         <span
           key={i}

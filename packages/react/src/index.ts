@@ -308,6 +308,7 @@ export * from "./effects/media/animated-list";
 export * from "./effects/media/app-folder";
 export * from "./effects/media/compare-slider";
 export * from "./effects/media/coverflow";
+export * from "./effects/media/media-caption";
 export * from "./effects/media/image-trail";
 export * from "./effects/media/lens";
 export * from "./effects/media/marquee";

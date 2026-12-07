@@ -22,18 +22,26 @@ export interface RotatingTextProps {
   words: string[];
   /** Seconds each word stays. */
   interval?: number;
+  /**
+   * Times the whole list is shown before it rests on the first word. Default 3:
+   * a text effect makes its point and stops. `Infinity` never rests.
+   */
+  cycles?: number;
   className?: string;
 }
 
-export function RotatingText({ words, interval = effectDuration.sweep, className }: RotatingTextProps) {
-  const [index, setIndex] = useState(0);
+export function RotatingText({ words, interval = effectDuration.sweep, cycles = 3, className }: RotatingTextProps) {
+  const [step, setStep] = useState(0);
   const calm = useCalmMotion();
+  // After `cycles` passes the word is back on the first one, and stays there.
+  const last = cycles * words.length;
+  const index = step % words.length;
 
   useEffect(() => {
-    if (calm || words.length < 2) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval * 1000);
-    return () => clearInterval(id);
-  }, [calm, words.length, interval]);
+    if (calm || words.length < 2 || step >= last) return;
+    const id = setTimeout(() => setStep((n) => n + 1), interval * 1000);
+    return () => clearTimeout(id);
+  }, [calm, words.length, interval, step, last]);
 
   return (
     <span className={cx("inline-flex", className)}>

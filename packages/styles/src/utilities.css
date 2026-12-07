@@ -131,6 +131,64 @@
   }
 }
 
+/* A caption on a picture. The dark gradient is part of the caption, so the
+   text passes contrast on any image, light or saturated, in both themes. The
+   text is white in both themes because the scrim is always dark. Never put
+   text straight on an image: use this (MediaCaption). */
+@utility media-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 4) calc(var(--spacing) * 3.5);
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ds-color-black) 80%, transparent),
+    color-mix(in srgb, var(--ds-color-black) 62%, transparent) 55%,
+    transparent
+  );
+  color: var(--ds-color-white);
+  text-align: start;
+  pointer-events: none;
+}
+
+/* The quiet zone of an animated or textured background: a soft fade to the
+   page colour behind the content, so lines, dots and blobs never cross the
+   title and subtitle. The pattern stays strong at the edges. Set
+   --content-scrim to the surface the background sits on when it is not the
+   canvas. */
+@utility content-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse 62% 58% at center,
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 92%, transparent),
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 70%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Ambient effects rest by default. A decorative loop (marquee, beam, orbit,
+   drifting background) runs only while it is on screen, and pauses while the
+   pointer or keyboard focus is on it, so the page comes to rest when someone
+   reads or acts. `.bui-ambient` pauses on its own hover and focus;
+   `.bui-ambient-bg` is for backgrounds that take no pointer events, so it
+   pauses with its parent's hover and focus. `data-offscreen` is set by
+   useAmbientRest. One ambient effect per screen. */
+.bui-ambient:is(:hover, :focus-within),
+:is(:hover, :focus-within) > .bui-ambient-bg,
+:is(.bui-ambient, .bui-ambient-bg)[data-offscreen] {
+  --bui-ambient-play: paused;
+}
+:is(.bui-ambient, .bui-ambient-bg),
+:is(.bui-ambient, .bui-ambient-bg)::before,
+:is(.bui-ambient, .bui-ambient-bg)::after,
+:is(.bui-ambient, .bui-ambient-bg) *,
+:is(.bui-ambient, .bui-ambient-bg) *::before,
+:is(.bui-ambient, .bui-ambient-bg) *::after {
+  animation-play-state: var(--bui-ambient-play, running);
+}
+
 /* Fades the cut edge of a strip that scrolls sideways (timeline, tab strip), so
    a cut item reads as "more this way" and not as a mistake. Pair it with arrow
    buttons that move the strip. The mask is alpha, so black here is not a colour. */

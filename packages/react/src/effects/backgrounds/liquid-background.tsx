@@ -12,10 +12,12 @@ import { EFFECT_PALETTE, useCanvasEffect, usePointer } from "../shared";
  */
 
 export interface LiquidBackgroundProps {
+  /** A soft fade to the page colour behind the content, so the text never sits on a bright blob. Default true. */
+  scrim?: boolean;
   className?: string;
 }
 
-export function LiquidBackground({ className }: LiquidBackgroundProps) {
+export function LiquidBackground({ scrim = true, className }: LiquidBackgroundProps) {
   const host = useRef<HTMLDivElement>(null);
   const pointer = usePointer(host);
   const follow = useRef({ x: 0.5, y: 0.5 });
@@ -53,6 +55,7 @@ export function LiquidBackground({ className }: LiquidBackgroundProps) {
   return (
     <div ref={host} className={cx("absolute inset-0 overflow-hidden", className)}>
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full blur-haze saturate-150" />
+      {scrim && <div aria-hidden className="content-scrim" />}
     </div>
   );
 }
