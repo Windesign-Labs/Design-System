@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, EyeScanIcon, GitBranchSolidIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@windesign-ds/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, GitBranchSolidIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@windesign-ds/react";
 import {
   Button,
   Card,
@@ -22,7 +22,9 @@ import type { IconComponent } from "@windesign-ds/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
 import { InPreview, PreviewWindow } from "../showcase/fit-preview";
 import { AccentSection } from "./accent-section";
+import { AgentMascots } from "./agent-mascots";
 import { AgentTeam } from "./agent-team";
+import { DashboardShowcase } from "./dashboard-showcase";
 import { CodeBlock, SignInGate } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { REPO_URL, SITE_NAME } from "./meta";
@@ -199,36 +201,32 @@ function ComponentWall() {
   );
 }
 
-const TECH: { label: string; icon: IconComponent }[] = [
-  { label: "React 19", icon: AtomIcon },
-  { label: "Tailwind CSS v4", icon: WindSolidIcon },
-  { label: "React Aria", icon: ShieldCheckIcon },
-  { label: "TypeScript", icon: CodeIcon },
-];
 const INSTALL = "npx windesign-ds@latest init";
 
 function Hero() {
   return (
-    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden border-b border-line py-16 sm:min-h-192">
+    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden pt-16 pb-6 sm:min-h-192">
       <ComponentWall />
       {/* The wall fades out towards the centre so the headline card reads, and into the page at the bottom. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-radial from-canvas from-15% via-canvas/60 via-40% to-transparent to-70% max-sm:bg-canvas/70 max-sm:bg-none" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-b from-transparent to-canvas" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-b from-transparent via-canvas via-55% to-canvas" />
 
       <Page className="items-center">
-        <Card variant="framed" className="w-full max-w-3xl shadow-overlay">
+        {/* The card melts into the page: its lower part fades out, and the agents stand where it ends. */}
+        <div className="relative w-full max-w-4xl">
+        <Card variant="framed" className="w-full mask-b-from-60% mask-b-to-95% shadow-overlay">
           <a href="#/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
             <NewChip />
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
-          <CardPanel className="flex flex-col items-center gap-6 px-5 py-10 text-center sm:px-10 sm:py-14">
-            <h1 id="hero" className="max-w-2xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
-              The <span className="whitespace-nowrap">all-in-one</span> <span className="text-accent-600">agentic</span> UI library
+          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-44 text-center sm:px-10 sm:pt-14 sm:pb-64">
+            <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
+              Your <span className="text-fg-accent">agentic</span> design system, with a team of agents
             </h1>
-            <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">
-              {CATALOG.length} React components, charts, templates and agent blocks in one smooth theme. Your AI tool asks before it builds, uses the real
-              components, and checks the result after every deploy.
+            <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
+              {CATALOG.length} React components, charts and templates in one smooth theme, and the agents to use them. They ask before they build, design with
+              the real components, and check every screen in light and dark.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
@@ -246,16 +244,143 @@ function Hero() {
               </div>
             </SignInGate>
           </CardPanel>
-          <ul aria-label="Built with" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-3 py-2.5">
-            {TECH.map(({ label, icon: Icon }) => (
-              <li key={label} className="flex items-center gap-1.5 text-caption text-fg-secondary">
-                <Icon aria-hidden className="size-3.5 text-icon-secondary" />
-                {label}
-              </li>
-            ))}
-          </ul>
         </Card>
+          <div className="absolute inset-x-0 bottom-4 flex justify-center px-2 sm:px-8">
+            <AgentMascots className="max-w-3xl" />
+          </div>
+        </div>
       </Page>
+    </section>
+  );
+}
+
+/* ── Dashboards built with the system ───────────────────────────────────── */
+
+function Dashboards() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const control = useRef<HTMLDivElement>(null);
+  return (
+    <section aria-labelledby="dashboards" className="relative isolate flex flex-col gap-10 overflow-hidden pt-10 pb-20 sm:pt-12 sm:pb-24">
+      <div aria-hidden className="dot-backdrop -z-10" />
+      <Page className="items-center gap-5 text-center">
+        <Reveal className="flex flex-col items-center gap-5">
+          <Chip variant="caption" color="blue">
+            Designed by the agent team
+          </Chip>
+          <h2 id="dashboards" className="max-w-3xl scroll-mt-24 text-display-sm font-semibold tracking-tight text-balance text-fg sm:text-display-md">
+            Real dashboards, designed and checked by our agents
+          </h2>
+          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
+            Each one started as a brief. Nimbus asked the questions, Pixel built it from the system's components, Flick eased every change, Echo read every label
+            and Scout checked it in light and dark.
+          </p>
+          <div ref={control}>
+            <SegmentedControl
+              aria-label="Theme of the dashboards"
+              selectedKeys={[resolvedTheme]}
+              onSelectionChange={(keys) => {
+                const next = [...keys][0] as "light" | "dark" | undefined;
+                if (!next || next === resolvedTheme) return;
+                const r = control.current?.getBoundingClientRect();
+                setTheme(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+              }}
+            >
+              <SegmentedControlItem id="light">Light</SegmentedControlItem>
+              <SegmentedControlItem id="dark">Dark</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
+        </Reveal>
+      </Page>
+      <Reveal className="min-w-0">
+        <DashboardShowcase />
+      </Reveal>
+    </section>
+  );
+}
+
+/* ── Supported technologies ──────────────────────────────────────────────── */
+
+const STACK: { title: string; text: string; tone: string; items: { label: string; icon: IconComponent }[] }[] = [
+  {
+    title: "Built on",
+    text: "Modern, typed and accessible from the first line.",
+    tone: "bg-tag-blue text-tag-blue-fg",
+    items: [
+      { label: "React 19", icon: AtomIcon },
+      { label: "TypeScript", icon: CodeIcon },
+      { label: "Tailwind CSS v4", icon: WindSolidIcon },
+      { label: "React Aria", icon: ShieldCheckIcon },
+      { label: "Motion", icon: MotionIcon },
+      { label: "Recharts", icon: BarChartIcon },
+    ],
+  },
+  {
+    title: "Runs in",
+    text: "Vite, Next.js or any React framework, with the package manager you already use.",
+    tone: "bg-tag-orange text-tag-orange-fg",
+    items: [
+      { label: "Vite", icon: BoltIcon },
+      { label: "Next.js", icon: LayersIcon },
+      { label: "npm", icon: PackageIcon },
+      { label: "pnpm", icon: PackageIcon },
+      { label: "Yarn", icon: PackageIcon },
+      { label: "Bun", icon: PackageIcon },
+    ],
+  },
+  {
+    title: "Works with your AI tool",
+    text: "One MCP server gives each of them the components, rules and checks.",
+    tone: "bg-tag-purple text-tag-purple-fg",
+    items: [
+      { label: "Claude Code", icon: TerminalIcon },
+      { label: "Cursor", icon: CursorSparkleIcon },
+      { label: "VS Code", icon: CodeIcon },
+      { label: "Claude Desktop", icon: BotIcon },
+      { label: "Windsurf", icon: CodeSparkleIcon },
+      { label: "Any MCP client", icon: PlugIcon },
+    ],
+  },
+];
+
+function Stack() {
+  return (
+    <section aria-labelledby="stack" className="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="stack"
+          title="Works with the stack you already have"
+          description="No new framework to learn. Smart UI drops into a React project and into the AI tool you code with."
+          action={
+            <LinkButton href="#/docs/installation" variant="secondary" trailingIcon={ArrowRightIcon}>
+              Installation
+            </LinkButton>
+          }
+        />
+      </Reveal>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {STACK.map(({ title, text, tone, items }, i) => (
+          <Reveal key={title} delay={i * 80}>
+            <Card variant="framed" className="h-full">
+              <div className="flex flex-col gap-0.5 px-3 py-2.5">
+                <h3 className="text-body-md-strong text-fg">{title}</h3>
+                <p className="text-body-sm text-pretty text-fg-secondary">{text}</p>
+              </div>
+              <CardPanel className="flex-1 p-2">
+                <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {items.map(({ label, icon: Icon }) => (
+                    <li key={label} className="flex min-w-0 items-center gap-2.5 px-2 py-2 text-body-sm text-fg">
+                      <span aria-hidden className={cx("flex size-8 shrink-0 items-center justify-center rounded-control-sm", tone)}>
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="min-w-0 text-pretty">{label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardPanel>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
@@ -698,9 +823,11 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       <Hero />
-      <Page className="gap-24 py-20 sm:gap-32 sm:py-24">
+      <Dashboards />
+      <Page className="gap-24 pt-4 pb-20 sm:gap-32 sm:pb-24">
         <Components />
         <Team />
+        <Stack />
         <AgentKit />
         <Templates />
         <Charts />

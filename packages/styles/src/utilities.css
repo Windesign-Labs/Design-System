@@ -168,6 +168,19 @@
   );
 }
 
+/* A still backdrop for a showcase section: a fine dot grid in the border
+   colour that is strongest in the middle and fades to nothing at the edges,
+   so it never frames the section. Decorative only; it does not move. */
+@utility dot-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot-color, var(--ds-color-border-hover)) 1px, transparent 1.5px);
+  background-size: calc(var(--spacing) * 6) calc(var(--spacing) * 6);
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, black 20%, transparent 78%);
+}
+
 /* Expanding groups. Anything a chevron opens in the flow of the page (a
    navigation group, a tree branch, a list of sources or steps) eases its
    height open and shut, so what sits below glides down and back up, and its

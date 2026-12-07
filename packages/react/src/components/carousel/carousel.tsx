@@ -54,6 +54,14 @@ export interface CarouselProps
   align?: "start" | "center";
   /** Gap between cards, in px. */
   gap?: number;
+  /**
+   * Classes for the scrolling track. A full-bleed carousel pads the track
+   * here (and sets the matching `scroll-px-*`), so the first and last cards
+   * line up with the page column while their neighbours run to the screen edge.
+   */
+  trackClassName?: string;
+  /** Classes for the arrow row and the position ruler, to keep them in the page column of a full-bleed carousel. */
+  controlsClassName?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -87,6 +95,8 @@ export function Carousel({
   showDots = true,
   align = "start",
   gap = 16,
+  trackClassName,
+  controlsClassName,
   className,
   ref,
   ...props
@@ -180,7 +190,7 @@ export function Carousel({
       {...props}
     >
       {showArrows && count > 0 ? (
-        <div className="flex items-center justify-end gap-2">
+        <div className={cx("flex items-center justify-end gap-2", controlsClassName)}>
           <IconButton
             icon={ChevronLeftIcon}
             size="small"
@@ -210,6 +220,7 @@ export function Carousel({
           "snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           "focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
           align === "center" && "[&>*]:snap-center",
+          trackClassName,
         )}
         style={{ gap }}
       >
@@ -226,7 +237,7 @@ export function Carousel({
         // A ruler: one short rule per slide, the current one longer and in
         // ink, with the folio ("02 / 05") beside it. Each rule sits in a 12px
         // tall button so it stays easy to hit.
-        <div className="flex items-center justify-center gap-3">
+        <div className={cx("flex items-center justify-center gap-3", controlsClassName)}>
           <div className="flex items-center gap-1">
             {Array.from({ length: count }, (_, index) => (
               <button
