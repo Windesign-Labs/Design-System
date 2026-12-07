@@ -257,7 +257,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
   };
   return (
     <div className={cx("relative w-full", className)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
-      <div className={cx("flex min-h-10 flex-wrap items-center gap-1.5 rounded-control border border-line-field bg-surface px-3 py-1.5 shadow-raised", EASE_COLOR, "focus-within:ring-2 focus-within:ring-focus")}>
+      <div className={cx("flex min-h-10 flex-wrap items-center gap-1.5 rounded-control-md border border-line-field bg-surface px-3 py-1.5 shadow-raised", EASE_COLOR, "focus-within:ring-2 focus-within:ring-focus")}>
         <SearchIcon className="size-4.5 shrink-0 text-icon-tertiary" aria-hidden />
         {chips.map((c) => {
           const s = scopes.find((x) => x.id === c);
@@ -491,7 +491,7 @@ export function SpendLimit({ spent, cap, onCapChange, day, daysInMonth = 30, max
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-fg-tertiary">
           <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-accent-600" aria-hidden />Spent {fmt.format(spent)}</span>
-          <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-accent-600/40" aria-hidden />Forecast <span key={Math.round(forecast)} className="animate-number-fade tabular-nums text-fg-secondary">{fmt.format(forecast)}</span></span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-xs" aria-hidden style={{ backgroundImage: `repeating-linear-gradient(135deg, color-mix(in oklch, ${over ? "var(--ds-color-status-danger-solid)" : "var(--ds-color-accent-600)"} 70%, transparent) 0 2px, transparent 2px 4px)` }} />Forecast <span key={Math.round(forecast)} className="animate-number-fade tabular-nums text-fg-secondary">{fmt.format(forecast)}</span></span>
           <span className="ms-auto flex items-center gap-1.5"><span className="h-3 w-1 rounded-full bg-fg" aria-hidden />Cap <span key={ownCap} className="animate-number-fade tabular-nums text-fg">{fmt.format(ownCap)}</span></span>
         </div>
       </div>

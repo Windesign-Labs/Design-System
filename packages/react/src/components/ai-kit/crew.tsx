@@ -2,6 +2,7 @@
 // Several agents at work at once, and the moments they hand work to each other.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRightIcon } from "../../icons/generated/arrow-right";
+import { Avatar } from "../avatar/avatar";
 import { Chip } from "../badges/chip";
 import { cx } from "../../utils/cx";
 import { EASE_COLOR, Frame, WASH, type Tone, TONE_CHIP } from "./shared";
@@ -42,7 +43,7 @@ const CREW_STATUS: Record<CrewStatus, { label: string; tone: Tone }> = {
   failed: { label: "Stuck", tone: "danger" },
 };
 /** Each agent keeps one colour everywhere: badge, track and light. */
-const AGENT_BG = ["bg-chart-1", "bg-chart-2", "bg-chart-4", "bg-chart-5", "bg-chart-3"];
+const AGENT_BG = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5"];
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
@@ -81,7 +82,7 @@ export function ParallelAgents({ agents, handoffs = [], variant = "rows", classN
               return (
                 <div key={a.id} className={cx("flex min-w-0 flex-col gap-2 rounded-item border border-line p-3", EASE_COLOR, latest?.to === a.id && "border-accent-600/40 bg-accent-600/5")}>
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className={cx("grid size-8 shrink-0 place-items-center rounded-full text-caption-strong text-on-action", AGENT_BG[i % AGENT_BG.length], live && "ring-2 ring-accent-600/25 ring-offset-2 ring-offset-surface")}>{initials(a.name)}</span>
+                    <Avatar size="md" alt={a.name} initials={initials(a.name)} aria-hidden className={cx(live && "ring-2 ring-accent-600/25 ring-offset-2 ring-offset-surface")} />
                     <span className="min-w-0 flex-1 truncate text-body-sm-strong text-fg">{a.name}</span>
                     <Chip variant="compact" color={TONE_CHIP[CREW_STATUS[a.status].tone]}>{CREW_STATUS[a.status].label}</Chip>
                   </span>
@@ -169,7 +170,7 @@ function RelayRows({ agents, handoffs, index }: { agents: CrewAgent[]; handoffs:
         return (
           <li key={a.id} className={cx("relative flex min-w-0 flex-col rounded-item px-2 py-2", EASE_COLOR, WASH)}>
             <div className="flex min-w-0 items-center gap-3">
-              <span data-badge className={cx("relative z-[1] grid size-8 shrink-0 place-items-center rounded-full text-caption-strong text-on-action ring-4 ring-surface", AGENT_BG[i % AGENT_BG.length])}>{initials(a.name)}</span>
+              <Avatar data-badge size="md" alt={a.name} initials={initials(a.name)} aria-hidden className="relative z-[1] ring-4 ring-surface" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="truncate text-body-sm-strong text-fg">{a.name}</span>

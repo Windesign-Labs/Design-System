@@ -108,8 +108,8 @@ export function TextDiff({ parts, onResolve, className }: TextDiffProps) {
                 p.unsure && "underline decoration-status-warning-solid decoration-dotted decoration-2 underline-offset-4",
               )}
             >
-              {p.before && <del className="rounded-xs bg-status-danger px-0.5 text-status-danger-fg decoration-1">{p.before}</del>}
-              {p.after && <ins className="rounded-xs bg-status-success px-0.5 text-status-success-fg no-underline">{p.after}</ins>}
+              {p.before && <del className="rounded-xs bg-status-danger px-0.5 text-fg line-through decoration-1">{p.before}</del>}
+              {p.after && <ins className="rounded-xs bg-status-success px-0.5 text-fg underline decoration-1 underline-offset-2">{p.after}</ins>}
               {/* Floats above the change once picked, so the copy reads cleanly and nothing reflows. */}
               <span
                 onClick={(e) => e.stopPropagation()}

@@ -9,7 +9,7 @@ import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
 import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { CopyIcon } from "../../icons/generated/copy";
 import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
-import { QuoteOpenIcon } from "../../icons/generated/quote-open";
+import { BlockquoteIcon } from "../../icons/generated/blockquote";
 import { RefreshIcon } from "../../icons/generated/refresh";
 import { StopSolidIcon } from "../../icons/generated/stop";
 import { ThumbDownIcon, ThumbDownSolidIcon } from "../../icons/generated/thumb-down";
@@ -446,7 +446,7 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
                     <span className="w-8 text-end text-caption tabular-nums text-fg-secondary">{Math.round(s.contribution * 100)}%</span>
                   </span>
                 )}
-                {s.quote && <IconButton variant="ghost" size="sm" icon={QuoteOpenIcon} tabIndex={open ? 0 : -1} aria-expanded={quote === i} aria-label={`${quote === i ? "Hide" : "Show"} the passage from ${s.title}`} onClick={() => setQuote(quote === i ? null : i)} />}
+                {s.quote && <IconButton variant="ghost" size="sm" icon={BlockquoteIcon} tabIndex={open ? 0 : -1} aria-expanded={quote === i} aria-label={`${quote === i ? "Hide" : "Show"} the passage from ${s.title}`} onClick={() => setQuote(quote === i ? null : i)} />}
                 {s.url && <IconLinkButton href={s.url} target="_blank" rel="noreferrer" size="sm" variant="ghost" icon={ArrowUpRightIcon} tabIndex={open ? 0 : -1} aria-label={`Open ${s.title}`} />}
               </div>
               {quote === i && s.quote && (

@@ -94,7 +94,7 @@ export function RunInbox({ runs, onOpen, layout = "tabs", onApprove, onRetry, cl
           {(["all", "needs-you", "running", "done"] as const).map((f) => (
             <SegmentedControlItem key={f} id={f}>
               {f === "all" ? "All" : STATUS[f].label}
-              <span className="ms-1 tabular-nums opacity-60">{count(f)}</span>
+              <span className="ms-1 tabular-nums text-fg-secondary">{count(f)}</span>
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
@@ -208,10 +208,11 @@ export interface StepTimelineProps {
 }
 
 const KIND: Record<StepKind, { label: string; bar: string; icon: typeof BotIcon }> = {
-  model: { label: "Model", bar: "bg-accent-600", icon: BotIcon },
-  tool: { label: "Tool", bar: "bg-chart-4", icon: ToolsIcon },
-  app: { label: "App", bar: "bg-chart-2", icon: WindowIcon },
-  human: { label: "You", bar: "bg-status-warning-solid", icon: UserIcon },
+  // Each kind takes its own chart colour, far apart in hue and the same in both themes.
+  model: { label: "Model", bar: "bg-chart-1", icon: BotIcon },
+  tool: { label: "Tool", bar: "bg-chart-2", icon: ToolsIcon },
+  app: { label: "App", bar: "bg-chart-3", icon: WindowIcon },
+  human: { label: "You", bar: "bg-chart-4", icon: UserIcon },
   wait: { label: "Wait", bar: "bg-icon-tertiary/50", icon: ClockIcon },
 };
 
@@ -326,10 +327,11 @@ export interface SpanWaterfallProps {
 }
 
 const SPAN_KIND: Record<SpanKind, { label: string; bar: string }> = {
-  llm: { label: "LLM", bar: "bg-accent-600" },
-  tool: { label: "Tool", bar: "bg-chart-4" },
-  retrieval: { label: "Retrieval", bar: "bg-chart-2" },
-  agent: { label: "Sub-agent", bar: "bg-chart-5" },
+  // Each kind takes its own chart colour, far apart in hue and the same in both themes.
+  llm: { label: "LLM", bar: "bg-chart-1" },
+  tool: { label: "Tool", bar: "bg-chart-2" },
+  retrieval: { label: "Retrieval", bar: "bg-chart-3" },
+  agent: { label: "Sub-agent", bar: "bg-chart-4" },
 };
 
 /**
@@ -727,7 +729,7 @@ export function RunConsole({ steps, log, data = [], defaultTab = "steps", classN
         {tab === "log" && (
           <pre className="m-0 p-4 font-mono text-caption leading-5 whitespace-pre-wrap text-fg-secondary">
             {log.map((l, i) => (
-              <span key={i} className={cx("block", /error|fail/i.test(l) && "text-status-danger-fg")}>
+              <span key={i} className={cx("block", /error|fail/i.test(l) && "text-status-danger-text")}>
                 <span className="me-3 inline-block w-6 text-end text-fg-tertiary select-none">{i + 1}</span>{l}
               </span>
             ))}

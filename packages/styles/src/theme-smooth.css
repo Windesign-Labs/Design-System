@@ -306,7 +306,9 @@
   --ds-color-status-warning-fg: var(--ds-color-amber-700);
   --ds-color-status-warning-text: var(--ds-color-amber-700);
   --ds-color-status-danger-fg: var(--ds-color-red-600);
-  --ds-color-status-danger-text: var(--ds-color-red-600);
+  /* Danger text stays one step darker than the icon, so 12px lines pass
+     4.5:1 on sunken and muted panels too. */
+  --ds-color-status-danger-text: var(--ds-color-red-700);
 }
 
 [data-theme="dark"] {
