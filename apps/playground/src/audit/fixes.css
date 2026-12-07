@@ -104,3 +104,19 @@
   color: var(--ds-color-accent-400) !important;
 }
 .fx-tiny [data-avatar] { font-size: 11px !important; }
+
+/* Pro */
+.fx-wizard .border-t > span[aria-hidden] { visibility: hidden !important; }
+.fx-spark [role="group"] svg { color: var(--ds-color-chart-1) !important; }
+.fx-hold button:has(.bg-status-danger-solid) { border-color: var(--ds-color-border-danger) !important; }
+.fx-hold button:has(.bg-status-danger-solid) > span:first-child { color: var(--ds-color-text-danger) !important; }
+.fx-follow span:has(> button) { margin-inline: 0 !important; }
+.fx-follow span:has(> button) + span:has(> button) { margin-inline-start: -5px !important; }
+.fx-follow [data-avatar] { outline: 2px solid var(--ds-color-bg-surface) !important; }
+.fx-mark mark.highlight-sweep {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ds-color-accent-600) 26%, transparent),
+    color-mix(in srgb, var(--ds-color-accent-600) 26%, transparent)
+  ) !important;
+}
+.fx-subtle .text-fg-tertiary { color: oklch(0.72 0.028 253) !important; }

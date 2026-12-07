@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { Calendar, RadioCard, Tag as DsTag, TagGroup } from "@windesign-ds/react";
+import { Calendar, Card, CardPanel, RadioCard, Tag as DsTag, TagGroup } from "@windesign-ds/react";
 import {
   Avatar,
   Button,
@@ -40,10 +40,16 @@ export interface FixDemo {
   /** Token overrides for the After stage (used for the one-accent previews). */
   afterStyle?: CSSProperties;
   note?: string;
+  /** Stack Now and After one under the other, for wide components. */
+  wide?: boolean;
 }
 
 const bySlug = new Map(CATALOG.map((e) => [e.slug, e]));
 const P = (slug: string) => bySlug.get(slug)?.preview() ?? null;
+const D = (slug: string) => {
+  const e = bySlug.get(slug);
+  return e ? (e.demo ?? e.preview)() : null;
+};
 
 /* The single accent used in the "one accent" previews: the lighter step, which
    dark already uses. White text on it is 4.86:1 and it is 3.7:1 against the dark surface. */
@@ -634,6 +640,74 @@ export const DEMOS: Record<string, FixDemo> = {
     now: () => <ScheduleSketch />,
     after: () => <ScheduleSketch tall />,
   },
+  /* Pro and the newer system-wide issues */
+  "sys:subtle-text-dark": {
+    kind: "live",
+    themes: "dark",
+    now: () => <TrayHeader />,
+    after: () => (
+      <div className="fx-subtle">
+        <TrayHeader />
+      </div>
+    ),
+    note: "The helper line under Plan goes from 3.72:1 to about 5.5:1.",
+  },
+  "sys:image-text": {
+    kind: "sketch",
+    now: () => <CaptionSketch />,
+    after: () => <CaptionSketch scrim />,
+    note: "Artwork drawn for this page. White on this orange is 3.7:1, like the real demo. The scrim is a dark fade under the caption only.",
+  },
+  "sys:bg-text": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <PatternSketch />,
+    after: () => <PatternSketch scrim />,
+    note: "A dot pattern drawn for this page. After: the pattern fades to the surface colour behind the text.",
+  },
+  "step-wizard:position-three-ways": {
+    kind: "live",
+    wide: true,
+    now: () => D("step-wizard"),
+    after: () => <div className="fx-wizard flex w-full justify-center">{D("step-wizard")}</div>,
+  },
+  "stat-card:accent-sparkline": {
+    kind: "live",
+    now: () => P("stat-card"),
+    after: () => <div className="fx-spark flex w-full justify-center">{P("stat-card")}</div>,
+    note: "After uses the first chart colour as it is on main today. The chart colours PR will change that value.",
+  },
+  "text-highlighter:pale-wash": {
+    kind: "live",
+    themes: "light",
+    now: () => P("text-highlighter"),
+    after: () => <div className="fx-mark">{P("text-highlighter")}</div>,
+  },
+  "hold-button:no-danger-cue": {
+    kind: "live",
+    now: () => P("hold-button"),
+    after: () => <div className="fx-hold">{P("hold-button")}</div>,
+  },
+  "follow-tooltip:cut-initials": {
+    kind: "live",
+    now: () => P("follow-tooltip"),
+    after: () => <div className="fx-follow">{P("follow-tooltip")}</div>,
+  },
+  "vanish-input:placeholder-label": {
+    kind: "live",
+    now: () => P("vanish-input"),
+    after: () => (
+      <div className="flex w-full max-w-sm flex-col gap-1.5">
+        <span className="text-body-md-strong text-fg">Ask about this thread</span>
+        {P("vanish-input")}
+      </div>
+    ),
+  },
+  "scan-loader:label-on-pixels": {
+    kind: "sketch",
+    now: () => <ScanSketch />,
+    after: () => <ScanSketch strip />,
+  },
 };
 
 function LongRadioCards() {
@@ -713,5 +787,60 @@ function SkillTags() {
         </DsTag>
       ))}
     </TagGroup>
+  );
+}
+
+function TrayHeader() {
+  return (
+    <Card variant="framed" className="w-72">
+      <div className="flex flex-col px-4 pt-3 pb-2">
+        <span className="text-body-md-strong text-fg">Plan</span>
+        <span className="text-caption text-fg-tertiary">4 steps · edit before it runs</span>
+      </div>
+      <CardPanel className="p-4 text-body-md text-fg">Read last quarter's churn report</CardPanel>
+    </Card>
+  );
+}
+
+function CaptionSketch({ scrim }: { scrim?: boolean }) {
+  return (
+    <div className="relative h-44 w-36 overflow-hidden rounded-surface" style={{ backgroundColor: "rgb(224 92 20)", backgroundImage: "linear-gradient(160deg, rgb(255 170 110 / 0.7), rgb(255 170 110 / 0) 60%)" }}>
+      {scrim && <span className="absolute inset-x-0 bottom-0 h-20" style={{ background: "linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0))" }} />}
+      <span className="absolute bottom-3 left-3 text-title-sm-strong" style={{ color: "#fff" }}>
+        Kyoto
+      </span>
+    </div>
+  );
+}
+
+function PatternSketch({ scrim }: { scrim?: boolean }) {
+  return (
+    <div
+      className="relative flex h-36 w-72 items-center justify-center overflow-hidden rounded-surface border border-line bg-surface"
+      style={{ backgroundImage: "radial-gradient(var(--ds-color-icon-tertiary) 1.4px, transparent 1.6px)", backgroundSize: "7px 7px" }}
+    >
+      {scrim && <span className="absolute inset-0" style={{ background: "radial-gradient(ellipse 62% 70% at center, var(--ds-color-bg-surface) 45%, transparent 100%)" }} />}
+      <span className="relative flex flex-col items-center gap-1">
+        <span className="text-title-md-strong text-fg">Dither Background</span>
+        <span className="text-body-sm text-fg-secondary">Texture rather than colour</span>
+      </span>
+    </div>
+  );
+}
+
+function ScanSketch({ strip }: { strip?: boolean }) {
+  const cells = Array.from({ length: 120 }, (_, i) => (i * 37) % 11);
+  return (
+    <div className="relative h-44 w-52 overflow-hidden rounded-surface border border-line bg-surface">
+      <span className="grid grid-cols-10 gap-1 p-2">
+        {cells.map((v, i) => (
+          <span key={i} className={cx("size-3 rounded-[2px]", v < 3 ? "bg-accent-600/40" : v < 5 ? "bg-accent-600/15" : "bg-transparent")} />
+        ))}
+      </span>
+      <span className={cx("absolute inset-x-0 bottom-0 flex items-center justify-between px-2.5 py-1.5 text-caption text-fg", strip && "border-t border-line bg-surface")}>
+        <span>Generating image…</span>
+        <span>16%</span>
+      </span>
+    </div>
   );
 }

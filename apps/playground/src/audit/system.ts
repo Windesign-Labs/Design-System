@@ -142,4 +142,62 @@ export const SYSTEM: SystemIssue[] = [
     ],
     recommended: 0,
   },
+  {
+    id: "subtle-text-dark",
+    title: "The quietest text is too faint on raised strips in dark",
+    rules: ["C8", "C7"],
+    severity: "medium",
+    problem:
+      "In dark, the third text level on the raised header strip of a framed card is below the contrast minimum. It carries real information: step counts, question numbers, helper lines. The same text passes in light.",
+    evidence: "Plan Review, 4 steps, edit before it runs: 3.72:1 at 12px in dark (4.5:1 needed), 5.41:1 in light. The scan found the same value in 23 Agent UI components.",
+    options: [
+      o("Lighten the third text level in dark", "Raise the token one step so it reaches 4.5:1 on the raised strip as well as on the surface. One token change fixes every component."),
+      o("Use the second text level on raised strips", "Keep the token and change the header helper lines to the secondary colour."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "image-text",
+    title: "Captions sit straight on images",
+    rules: ["C8"],
+    severity: "medium",
+    problem:
+      "White captions are placed directly on photos and bright gradients. On a light or saturated part of the picture the caption falls below the contrast minimum, and the result changes with every image.",
+    evidence: "On the demo artwork: Swipe Deck title 3.7 to 4.2:1 at 20px, Coverflow captions 3.3 to 4.2:1 at 14px.",
+    options: [
+      o("Built-in scrim behind the caption", "A dark gradient under the caption area, part of the component, so any image works."),
+      o("Caption strip under the image", "Move the caption off the image onto the surface, as Focus Cards does."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "bg-text",
+    title: "Animated and textured backgrounds leave no quiet zone for text",
+    rules: ["C8", "L4"],
+    severity: "medium",
+    problem:
+      "The background effects draw their pattern right behind the title and subtitle. Lines, dots and bright blobs cross the letters, so the small subtitle is hard to read.",
+    evidence: "Dither Background subtitle is hard to read in both themes. Retro Grid lines cross the subtitle. Liquid Background subtitle sits on a bright blob in dark.",
+    options: [
+      o("Content scrim built into the background", "A soft fade to the surface colour behind the content slot. The pattern stays strong at the edges and calm behind the text."),
+      o("Lower the pattern strength everywhere", "Simpler, but the effect loses its character."),
+      o("Leave it to the page", "Document that text needs its own card on top."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "ambient-motion",
+    title: "Decorative effects move forever",
+    rules: ["M2", "M1"],
+    severity: "low",
+    problem:
+      "18 Pro effects keep moving while the page is at rest: rotating and curved text, marquees, beams, orbiting icons and the animated backgrounds. All of them stop when reduced motion is on, which is correct. With normal settings nothing ever comes to rest, and two of them on one screen compete for the eye.",
+    evidence: "Measured over 0.7s at rest: Tilted Marquee 10.5% of pixels change, Liquid Background 9.4%, Aurora 8.1%, Marquee 3.7%, Rotating Text 1.3%. Under reduced motion all measure 0.",
+    options: [
+      o("Rest by default", "Loops run only while in view and pause on hover and focus. Text effects (Rotating Text, Curved Text, Slide to Confirm shimmer) stop after a few cycles. Add a usage rule: one ambient effect per screen."),
+      o("Usage rule only", "No code change. The rules file says one ambient effect per screen and never next to text people must read."),
+      o("Leave it", "They are opt-in marketing effects."),
+    ],
+    recommended: 0,
+  },
 ];
