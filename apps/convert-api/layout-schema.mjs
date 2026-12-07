@@ -6,9 +6,9 @@
 // Plain JavaScript on purpose: the API runs it under Node with no build step,
 // and the playground imports the same file (types in layout-schema.d.mts).
 
-export const BLOCK_TYPES = ["kpis", "line", "bar", "donut", "table", "list", "stat", "empty", "text"];
+export const BLOCK_TYPES = ["kpis", "line", "bar", "donut", "table", "list", "stat", "progress", "funnel", "feed", "gauge", "empty", "text"];
 
-const LIMITS = { sections: 8, blocks: 6, kpis: 6, series: 4, points: 40, slices: 8, columns: 6, rows: 12, items: 10, nav: 12 };
+const LIMITS = { sections: 10, blocks: 6, kpis: 6, series: 4, points: 40, slices: 8, columns: 6, rows: 12, items: 10, nav: 12, filters: 4 };
 
 const str = (value, max = 80) => {
   if (value === null || value === undefined) return "";
@@ -38,6 +38,30 @@ const trendOf = (raw, delta) => {
 
 const span = (value, fallback) => (value === 1 || value === 2 || value === 3 ? value : fallback);
 
+/** Width on a 12-column grid: `cols` if given, else the older `span` in thirds. */
+const colsOf = (raw, fallbackSpan) => {
+  const c = Math.round(Number(raw.cols));
+  if (c >= 1 && c <= 12) return c;
+  return span(raw.span, fallbackSpan) * 4;
+};
+
+const num = (value) => {
+  const n = toNumber(value);
+  return n === null ? undefined : n;
+};
+
+/** Fields every block may carry: a subtitle, filter pills and a footer link. */
+const extras = (raw) => {
+  const out = {};
+  const subtitle = str(raw.subtitle, 80);
+  if (subtitle) out.subtitle = subtitle;
+  const filters = (Array.isArray(raw.filters) ? raw.filters : []).slice(0, LIMITS.filters).map((f) => str(f, 24)).filter(Boolean);
+  if (filters.length) out.filters = filters;
+  const footer = str(raw.footer, 40);
+  if (footer) out.footer = footer;
+  return out;
+};
+
 const numbers = (list, max) =>
   (Array.isArray(list) ? list : [])
     .slice(0, max)
@@ -46,34 +70,36 @@ const numbers = (list, max) =>
 
 function block(raw) {
   if (!raw || typeof raw !== "object") return null;
-  const type = BLOCK_TYPES.includes(raw.type) ? raw.type : null;
+  const type = raw.type === "map" ? "list" : BLOCK_TYPES.includes(raw.type) ? raw.type : null;
   if (!type) return null;
-  const title = str(raw.title, 60);
+  const base = (fallbackSpan) => ({ type, title: str(raw.title, 60), span: span(raw.span, fallbackSpan), cols: colsOf(raw, fallbackSpan), ...extras(raw) });
+  const labelsOf = (max = 12) => (Array.isArray(raw.labels) ? raw.labels : []).slice(0, LIMITS.points).map((l) => str(l, max));
+  const metrics = (list, max) =>
+    (Array.isArray(list) ? list : []).slice(0, max).map((item) => ({
+      label: str(item?.label, 40),
+      value: str(item?.value, 16),
+      delta: str(item?.delta, 12),
+      trend: trendOf(item?.trend, item?.delta),
+    }));
 
   switch (type) {
     case "kpis": {
-      const items = (Array.isArray(raw.items) ? raw.items : []).slice(0, LIMITS.kpis).map((item) => ({
-        label: str(item?.label, 32),
-        value: str(item?.value, 16),
-        delta: str(item?.delta, 12),
-        trend: trendOf(item?.trend, item?.delta),
-      })).filter((item) => item.label && item.value);
+      const items = metrics(raw.items, LIMITS.kpis).filter((item) => item.label && item.value);
       if (!items.length) return null;
-      const labels = (Array.isArray(raw.labels) ? raw.labels : []).slice(0, LIMITS.points).map((l) => str(l, 12));
-      const series = seriesOf(raw.series, labels.length);
-      return { type, title, span: span(raw.span, 3), items, labels, series };
+      const labels = labelsOf();
+      return { ...base(3), items, labels, series: seriesOf(raw.series, labels.length), ...range(raw) };
     }
     case "line": {
-      const labels = (Array.isArray(raw.labels) ? raw.labels : []).slice(0, LIMITS.points).map((l) => str(l, 12));
+      const labels = labelsOf();
       const series = seriesOf(raw.series, labels.length);
       if (!series.length) return null;
-      return { type, title, span: span(raw.span, 2), value: str(raw.value, 16), labels, series };
+      return { ...base(2), value: str(raw.value, 16), labels, series, unit: str(raw.unit, 8), ...range(raw) };
     }
     case "bar": {
-      const labels = (Array.isArray(raw.labels) ? raw.labels : []).slice(0, LIMITS.points).map((l) => str(l, 20));
+      const labels = labelsOf(20);
       const values = numbers(raw.values, labels.length);
       if (!labels.length) return null;
-      return { type, title, span: span(raw.span, 1), labels, values };
+      return { ...base(1), labels, values, horizontal: Boolean(raw.horizontal), ...range(raw) };
     }
     case "donut": {
       const slices = (Array.isArray(raw.slices) ? raw.slices : []).slice(0, LIMITS.slices).map((s) => ({
@@ -81,7 +107,7 @@ function block(raw) {
         value: toNumber(s?.value) ?? 0,
       })).filter((s) => s.label && s.value > 0);
       if (!slices.length) return null;
-      return { type, title, span: span(raw.span, 1), slices };
+      return { ...base(1), slices, value: str(raw.value, 12) };
     }
     case "table": {
       const columns = (Array.isArray(raw.columns) ? raw.columns : []).slice(0, LIMITS.columns).map((c) => str(c, 24)).filter(Boolean);
@@ -89,28 +115,57 @@ function block(raw) {
       const rows = (Array.isArray(raw.rows) ? raw.rows : [])
         .slice(0, LIMITS.rows)
         .map((row) => columns.map((_, i) => str(Array.isArray(row) ? row[i] : "", 40)));
-      return { type, title, span: span(raw.span, 3), columns, rows };
+      return { ...base(3), columns, rows };
     }
     case "list": {
-      const items = (Array.isArray(raw.items) ? raw.items : []).slice(0, LIMITS.items).map((item) => ({
-        label: str(item?.label, 40),
-        value: str(item?.value, 16),
-        delta: str(item?.delta, 12),
-        trend: trendOf(item?.trend, item?.delta),
-      })).filter((item) => item.label);
+      const items = metrics(raw.items, LIMITS.items).filter((item) => item.label);
       if (!items.length) return null;
-      return { type, title, span: span(raw.span, 1), columns: [str(raw.columns?.[0], 20), str(raw.columns?.[1], 20)], items };
+      return { ...base(1), columns: [str(raw.columns?.[0], 20), str(raw.columns?.[1], 20)], items };
     }
     case "stat":
       if (!str(raw.value)) return null;
-      return { type, title, span: span(raw.span, 1), value: str(raw.value, 16), caption: str(raw.caption, 80) };
+      return { ...base(1), value: str(raw.value, 16), caption: str(raw.caption, 80), series: seriesOf(raw.series, 0).slice(0, 1) };
+    case "progress": {
+      const items = (Array.isArray(raw.items) ? raw.items : []).slice(0, LIMITS.items).map((item) => {
+        const percent = toNumber(item?.percent ?? item?.value);
+        return { label: str(item?.label, 40), value: str(item?.value, 16), percent: Math.min(100, Math.max(0, percent ?? 0)) };
+      }).filter((item) => item.label);
+      if (!items.length) return null;
+      return { ...base(1), items };
+    }
+    case "funnel": {
+      const steps = (Array.isArray(raw.steps) ? raw.steps : []).slice(0, 8).map((s) => ({ label: str(s?.label, 32), value: toNumber(s?.value) ?? 0 })).filter((s) => s.label);
+      if (steps.length < 2) return null;
+      return { ...base(1), steps };
+    }
+    case "feed": {
+      const items = (Array.isArray(raw.items) ? raw.items : []).slice(0, LIMITS.items).map((item) => ({ title: str(item?.title, 80), meta: str(item?.meta, 60), time: str(item?.time, 20) })).filter((item) => item.title);
+      if (!items.length) return null;
+      return { ...base(1), items };
+    }
+    case "gauge": {
+      const value = toNumber(raw.value);
+      if (value === null) return null;
+      const max = toNumber(raw.max) || (value <= 100 ? 100 : value);
+      return { ...base(1), value, max, label: str(raw.label, 40) };
+    }
     case "empty":
-      return { type, title, span: span(raw.span, 1), text: str(raw.text, 120) || "No data available" };
+      return { ...base(1), text: str(raw.text, 120) || "No data available" };
     case "text":
       if (!str(raw.text)) return null;
-      return { type, title, span: span(raw.span, 3), text: str(raw.text, 280) };
+      return { ...base(3), text: str(raw.text, 280) };
   }
   return null;
+}
+
+/** yMin/yMax from the axis, when the model read them. */
+function range(raw) {
+  const out = {};
+  const lo = num(raw.yMin);
+  const hi = num(raw.yMax);
+  if (hi !== undefined && (lo === undefined || hi > lo)) out.yMax = hi;
+  if (lo !== undefined && (hi === undefined || hi > lo)) out.yMin = lo;
+  return out;
 }
 
 function seriesOf(list, length) {
