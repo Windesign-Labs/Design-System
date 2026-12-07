@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Input as AriaInput, TextField } from "react-aria-components";
 import { ArrowUpIcon } from "../../icons/generated/arrow-up";
 import { easing, effectDuration } from "../../motion/tokens";
-import { focusRing } from "../../recipes/focus-ring";
+import { Button } from "../../components/button/button";
 import { cx } from "../../utils/cx";
 import { useCalmMotion } from "../shared";
 
@@ -118,10 +118,12 @@ export function VanishInput({ "aria-label": label, placeholders, onSubmit, submi
         <AriaInput
           ref={input}
           className={cx(
-            "h-12 w-full rounded-full border border-line-control bg-surface ps-5 pe-14 text-body-md text-fg shadow-raised transition-colors",
-            "data-[hovered]:border-line-control-hover",
+            // The base field rules on a squircle whose corner is the send
+            // button's plus the 6px around it, so the two run concentric.
+            "h-12 w-full rounded-[calc(var(--radius-control-sm)+6px)] bg-surface ps-5 pe-14 text-body-md text-fg shadow-raised ring ring-inset ring-line-field outline-none",
+            "transition-[box-shadow,background-color] duration-(--ds-motion-duration-moderate) ease-in-out motion-reduce:transition-none",
+            "data-[hovered]:not-data-[focused]:ring-line-field-hover data-[focused]:ring-emphasis data-[focused]:ring-focus",
             vanishing && "text-transparent",
-            focusRing,
           )}
         />
       </TextField>
@@ -135,24 +137,22 @@ export function VanishInput({ "aria-label": label, placeholders, onSubmit, submi
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -12, opacity: 0 }}
               transition={{ duration: 0.3, ease: easing.enter }}
-              className="truncate text-body-md text-fg-placeholder"
+              className="truncate text-body-md text-fg-tertiary"
             >
               {placeholders[hint]}
             </motion.span>
           </AnimatePresence>
         </span>
       )}
-      <button
+      <Button
         type="submit"
+        size="sm"
+        iconOnly
+        leadingIcon={ArrowUpIcon}
         aria-label={submitLabel}
-        disabled={!value.trim()}
-        className={cx(
-          "absolute end-2 top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-fg text-canvas transition-opacity disabled:cursor-not-allowed disabled:opacity-30",
-          focusRing,
-        )}
-      >
-        <ArrowUpIcon aria-hidden className="size-4" />
-      </button>
+        isDisabled={!value.trim()}
+        className="absolute end-1.5 top-1/2 -translate-y-1/2"
+      />
     </form>
   );
 }

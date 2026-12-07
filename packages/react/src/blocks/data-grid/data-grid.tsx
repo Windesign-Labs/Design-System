@@ -22,6 +22,7 @@ import { CloseButton } from "../../components/buttons/close-button";
 import { Checkbox } from "../../components/checkbox/checkbox";
 import { Dropdown, DropdownGroup, DropdownItem, DropdownPopover, DropdownTrigger } from "../../components/dropdown/dropdown";
 import { Input } from "../../components/input/input";
+import { SearchField } from "../../components/search-field/search-field";
 import { Select, SelectItem } from "../../components/select/select";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
 import { Tooltip, TooltipTrigger } from "../../components/tooltip/tooltip";
@@ -132,7 +133,7 @@ function GridFilters<T>({ columns, options, filters, onChange }: {
         if (key !== undefined) setColumnKey(String(key) as DataGridColumn<T>["key"]);
         setSearch(""); setScrollTop(0); if (scrollRef.current) scrollRef.current.scrollTop = 0;
       }}>{columns.map((item) => <SegmentedControlItem key={item.key} id={item.key} className="flex-1 gap-1.5">{item.header}{filters[item.key] !== undefined && <span aria-label="Filtered" className="size-1.5 rounded-full bg-accent-500" />}</SegmentedControlItem>)}</SegmentedControl>
-      <Input aria-label={`Search ${column.header} filters`} placeholder={`Search ${column.header.toLowerCase()}`} value={search} onChange={(value) => { setSearch(value); if (scrollRef.current) scrollRef.current.scrollTop = 0; setScrollTop(0); }} leadingIcon={SearchIcon} size="small" className="px-1" fieldClassName="bg-sunken" />
+      <SearchField aria-label={`Search ${column.header} filters`} placeholder={`Search ${column.header.toLowerCase()}`} value={search} onChange={(value) => { setSearch(value); if (scrollRef.current) scrollRef.current.scrollTop = 0; setScrollTop(0); }} size="sm" className="px-1" />
       <div className="relative">
         <div ref={scrollRef} aria-label={`${column.header} filter values`} className="flex max-h-64 flex-col gap-0.5 overflow-y-auto [scrollbar-width:thin]" onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}>
           <DropdownItem className={compactMenuItem} selected={filters[column.key] === undefined} onSelect={() => changeFilter()}><span className="flex-1">All {column.header.toLowerCase()}</span>{filters[column.key] === undefined && <CheckIcon className="size-4" aria-hidden />}</DropdownItem>
@@ -513,7 +514,7 @@ export function DataGrid<T extends object>({
             </Dropdown>
             <TooltipTrigger><Focusable><Button variant="secondary" size="sm" iconOnly leadingIcon={DownloadIcon} aria-label="Export" isDisabled={!rows.length} onPress={exportCsv} /></Focusable><Tooltip>Export</Tooltip></TooltipTrigger>
           </div>
-          <Input aria-label={`Search ${label}`} placeholder="Search" leadingIcon={SearchIcon} value={query} onChange={(value) => { setQuery(value); resetScroll(); }} className="order-2 ms-auto w-40 min-w-24 flex-1 sm:order-3 sm:w-56 sm:flex-none" fieldClassName="rounded-full bg-sunken ring-0" />
+          <SearchField aria-label={`Search ${label}`} placeholder="Search" size="sm" value={query} onChange={(value) => { setQuery(value); resetScroll(); }} className="order-2 ms-auto w-40 min-w-24 flex-1 sm:order-3 sm:w-56 sm:flex-none" />
         </GridToolbarContent>}
         </AnimatePresence>
       </div>

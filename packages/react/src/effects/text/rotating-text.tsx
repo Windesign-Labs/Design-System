@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
-import { easing, effectDuration, layoutSpring } from "../../motion/tokens";
+import { AutoSize } from "../../motion/auto-size";
+import { easing, effectDuration } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 import { useCalmMotion } from "../shared";
 
 /**
  * RotatingText: a word in a sentence that cycles through alternatives
  * ("Design for *teams*, *makers*, *agencies*"). The old word lifts away, the new
- * one rises in, and the slot eases to the new word's width so the sentence
- * doesn't jump.
+ * one rises in, and the slot's real width eases to the new word's, so the
+ * words around it glide over instead of jumping.
  *
  * Changing text every few seconds would be noise to a screen reader, so it
  * hears the whole list once instead. With reduced motion the first word stays.
@@ -37,7 +38,7 @@ export function RotatingText({ words, interval = effectDuration.sweep, className
   return (
     <span className={cx("inline-flex", className)}>
       <VisuallyHidden>{words.join(", ")}</VisuallyHidden>
-      <motion.span aria-hidden layout transition={layoutSpring} className="relative inline-flex overflow-hidden">
+      <AutoSize aria-hidden duration={0.45}>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={words[index]}
@@ -50,7 +51,7 @@ export function RotatingText({ words, interval = effectDuration.sweep, className
             {words[index]}
           </motion.span>
         </AnimatePresence>
-      </motion.span>
+      </AutoSize>
     </span>
   );
 }

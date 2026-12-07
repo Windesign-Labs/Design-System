@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BoltIcon, CameraIcon, CloudArrowUpIcon, CodeIcon, FileTextIcon, MicIcon, PhoneSolidIcon, PlusIcon, SearchIcon, SparklesIcon, TimerIcon, VolumeIcon, VolumeLowIcon } from "@windesign-ds/react";
+import { BoltIcon, CameraIcon, CloudArrowUpIcon, CodeIcon, FileTextIcon, MicIcon, PhoneSolidIcon, PlusIcon, SearchIcon, SparklesIcon, TimerIcon } from "@windesign-ds/react";
 import {
   AnimatedNumber,
   Avatar,
@@ -9,7 +9,6 @@ import {
   ConfettiButton,
   CurvedText,
   DynamicIsland,
-  ElasticSlider,
   ExpandableCards,
   FanMenu,
   FlowingMenu,
@@ -241,11 +240,17 @@ const wait = (ms: number, fail = false) => new Promise<void>((resolve, reject) =
 function SquishDemo() {
   const [on, setOn] = useState(true);
   return (
-    <div className="flex flex-col gap-4">
+    <div className="grid grid-cols-2 gap-x-10 gap-y-4">
+      <p className="font-mono text-eyebrow uppercase text-fg-secondary">Circle</p>
+      <p className="font-mono text-eyebrow uppercase text-fg-secondary">Squircle</p>
       <SquishSwitch isSelected={on} onChange={setOn}>
         Wi-Fi
       </SquishSwitch>
+      <SquishSwitch shape="squircle" isSelected={on} onChange={setOn}>
+        Wi-Fi
+      </SquishSwitch>
       <SquishSwitch defaultSelected={false}>Low power mode</SquishSwitch>
+      <SquishSwitch shape="squircle" defaultSelected={false}>Low power mode</SquishSwitch>
     </div>
   );
 }
@@ -294,7 +299,12 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
     imports: ["SlideToConfirm"],
     aliases: ["Swipe button", "Slide to pay", "Slide to unlock"],
     preview: () => <SlideToConfirm label="Slide to pay $24.00" onConfirm={() => {}} />,
-    demo: () => <SlideToConfirm label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />,
+    demo: () => (
+      <div className="flex flex-col gap-4">
+        <SlideToConfirm label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />
+        <SlideToConfirm shape="circle" label="Slide to pay $24.00" confirmedLabel="Paid" onConfirm={() => {}} />
+      </div>
+    ),
   }),
   effect({
     slug: "magnetic",
@@ -359,15 +369,6 @@ const BUTTON_ENTRIES: CatalogEntry[] = [
     aliases: ["Jelly switch", "Toggle"],
     preview: () => <SquishSwitch defaultSelected>Wi-Fi</SquishSwitch>,
     demo: () => <SquishDemo />,
-  }),
-  effect({
-    slug: "elastic-slider",
-    name: "Elastic Slider",
-    summary: "A slider that stretches like rubber when dragged past either end.",
-    imports: ["ElasticSlider"],
-    aliases: ["Rubber band slider", "Volume slider"],
-    preview: () => <ElasticSlider aria-label="Volume" defaultValue={60} startIcon={VolumeLowIcon} endIcon={VolumeIcon} />,
-    demo: () => <ElasticSlider label="Volume" defaultValue={60} startIcon={VolumeLowIcon} endIcon={VolumeIcon} />,
   }),
 ];
 
@@ -910,7 +911,12 @@ const INPUT_ENTRIES: CatalogEntry[] = [
     imports: ["HaloInput"],
     aliases: ["Glow input", "Gooey input", "AI input"],
     preview: () => <HaloInput aria-label="Search" placeholder="Search everything…" icon={SearchIcon} className="w-72" />,
-    demo: () => <HaloInput label="Ask anything" description="Focus the field to light the halo." placeholder="What should we build today?" icon={SparklesIcon} />,
+    demo: () => (
+      <div className="flex w-full max-w-md flex-col gap-5">
+        <HaloInput label="Squircle" description="Focus the field to light the halo." placeholder="What should we build today?" icon={SparklesIcon} />
+        <HaloInput shape="pill" label="Pill" placeholder="Search everything…" icon={SearchIcon} />
+      </div>
+    ),
   }),
   effect({
     slug: "multi-step-loader",

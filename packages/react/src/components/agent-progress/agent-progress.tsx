@@ -12,8 +12,8 @@ import { cx } from "../../utils/cx";
  * Agent Progress: a multi-step task as a ledger. Steps are numbered in roman
  * numerals; a terracotta rule along the top grows as steps complete; the
  * current step is underlined by a stroke that keeps writing itself, and
- * finished steps get a check that draws in. Collapse it to a single line that
- * keeps counting. A polite status line narrates progress for screen readers.
+ * finished steps are struck through lightly and get a tick that draws in.
+ * Collapse it to a single line that keeps counting. A polite status line narrates progress for screen readers.
  */
 
 export const DEFAULT_AGENT_PROGRESS_STEPS = [
@@ -46,21 +46,30 @@ const START_DELAY = 600;
 const ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
 const numeral = (i: number) => ROMAN[i] ?? String(i + 1);
 
+/** The finished-step tick: a soft disc pops in, then the tick draws itself. */
 function Check({ reduceMotion }: { reduceMotion: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 16 16" className="size-4 text-accent-600">
-      <motion.path
-        d="M3.5 8.5 6.5 11.5 12.5 4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.75}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={reduceMotion ? false : { pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.35, ease: easing.enter }}
-      />
-    </svg>
+    <motion.span
+      aria-hidden
+      className="flex size-5 items-center justify-center rounded-full bg-accent-600/12 text-accent-600"
+      initial={reduceMotion ? false : { scale: 0.4, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.3, ease: easing.overshoot }}
+    >
+      <svg viewBox="0 0 16 16" className="size-3.5">
+        <motion.path
+          d="M3.5 8.5 6.5 11.5 12.5 4.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={reduceMotion ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.4, delay: reduceMotion ? 0 : 0.12, ease: easing.enter }}
+        />
+      </svg>
+    </motion.span>
   );
 }
 
@@ -161,20 +170,32 @@ export function AgentProgress({
                     initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: reduceMotion ? 0 : i * 0.07, ease: easing.enter }}
-                    className="grid grid-cols-[2rem_1fr_1rem] items-baseline gap-2 border-b border-line py-2.5 last:border-b-0"
+                    className="grid grid-cols-[2rem_1fr_1.25rem] items-center gap-2 border-b border-line py-2.5 last:border-b-0"
                   >
                     <span className={cx("font-mono text-caption", isCurrent ? "text-accent-600" : "text-fg-secondary")}>{numeral(i)}.</span>
                     <span className="relative justify-self-start">
+                      {/* One typeface for every state, so nothing reflows as a
+                          step starts or ends; only colour eases. */}
                       <span
                         className={cx(
-                          "text-body-md transition-colors duration-(--ds-motion-duration-moderate)",
-                          isCurrent && "font-display text-fg italic",
-                          isDone && "text-fg-secondary",
+                          "text-body-md transition-colors duration-(--ds-motion-duration-slow) ease-in-out motion-reduce:transition-none",
+                          isCurrent && "text-fg",
+                          isDone && "text-fg-tertiary",
                           !isDone && !isCurrent && "text-fg-secondary",
                         )}
                       >
                         {step}
                       </span>
+                      {isDone && (
+                        // A light strike draws across a finished step.
+                        <motion.span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 top-1/2 h-px origin-left bg-fg-tertiary rtl:origin-right"
+                          initial={reduceMotion ? false : { scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: 0.45, ease: easing.standard }}
+                        />
+                      )}
                       {isDone && <span className="sr-only">, completed</span>}
                       {isCurrent && !isPaused && (
                         // The pen stroke: writes under the active step, lifts, and writes again.

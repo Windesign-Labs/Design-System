@@ -42,13 +42,21 @@ export function CompareSlider({ before, after, beforeLabel = "Before", afterLabe
             <span aria-hidden className="absolute top-3 right-3 rounded-full bg-scrim px-2.5 py-1 text-caption-strong text-on-action">
               {afterLabel}
             </span>
-            <SliderTrack className="absolute inset-0 cursor-ew-resize">
+            {/* React Aria sets the track to position: relative inline, so a
+                wrapper takes the frame and the track fills it; otherwise the
+                track collapses to 0px high and the handle sits on the top edge. */}
+            <div className="absolute inset-0">
+            <SliderTrack className="size-full cursor-ew-resize">
               <span aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-on-action shadow-raised" style={{ left: `${v}%` }} />
               <SliderThumb
-                className={({ isFocusVisible, isDragging }) =>
+                className={({ isFocusVisible, isDragging, isHovered }) =>
                   cx(
-                    "top-1/2 flex size-10 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-overlay transition-transform",
-                    isDragging && "scale-110",
+                    // Centred on both axes (React Aria translates it by half its
+                    // size) with an 8px invisible margin to grab.
+                    "top-1/2 flex size-10 cursor-grab items-center justify-center rounded-control-md bg-surface text-icon-secondary shadow-overlay ring ring-inset",
+                    "before:absolute before:-inset-2 before:content-['']",
+                    "transition-[scale,box-shadow,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+                    isDragging ? "scale-110 cursor-grabbing text-accent-600 ring-emphasis ring-focus" : isHovered ? "text-fg ring-line-field-hover" : "ring-line-field",
                     isFocusVisible && "outline-2 outline-offset-2 outline-focus",
                   )
                 }
@@ -56,6 +64,7 @@ export function CompareSlider({ before, after, beforeLabel = "Before", afterLabe
                 <SwapHorizontalIcon aria-hidden className="size-5" />
               </SliderThumb>
             </SliderTrack>
+            </div>
           </>
         );
       }}

@@ -15,7 +15,6 @@ import { RetroGrid } from "./backgrounds/retro-grid";
 import { ShootingStars } from "./backgrounds/shooting-stars";
 import { ClickSpark } from "./buttons/click-spark";
 import { ConfettiButton } from "./buttons/confetti-button";
-import { ElasticSlider } from "./buttons/elastic-slider";
 import { HoldButton } from "./buttons/hold-button";
 import { Magnetic } from "./buttons/magnetic";
 import { SlideToConfirm } from "./buttons/slide-to-confirm";
@@ -158,21 +157,18 @@ describe("buttons and micro-interactions", () => {
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
-  it("SquishSwitch and ElasticSlider keep their React Aria roles", async () => {
+  it("SquishSwitch keeps its React Aria role in both shapes", async () => {
     const user = userEvent.setup();
     render(
       <>
         <SquishSwitch>Wi-Fi</SquishSwitch>
-        <ElasticSlider label="Volume" defaultValue={40} />
+        <SquishSwitch shape="squircle">Bluetooth</SquishSwitch>
       </>,
     );
     const sw = screen.getByRole("switch", { name: "Wi-Fi" });
     await user.click(sw);
     expect(sw).toBeChecked();
-    const slider = screen.getByRole("slider", { name: "Volume" });
-    slider.focus();
-    await user.keyboard("{ArrowRight}");
-    expect(slider).toHaveValue("41");
+    expect(screen.getByRole("switch", { name: "Bluetooth" })).not.toBeChecked();
   });
 
   it("decorative wrappers render their children", () => {

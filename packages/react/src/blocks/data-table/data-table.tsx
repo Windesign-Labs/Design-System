@@ -9,7 +9,6 @@ import { CopyIcon } from "../../icons/generated/copy";
 import { DownloadIcon } from "../../icons/generated/download";
 import { EditIcon } from "../../icons/generated/edit";
 import { MoreVerticalIcon } from "../../icons/generated/more-vertical";
-import { SearchIcon } from "../../icons/generated/search";
 import { TrashIcon } from "../../icons/generated/trash";
 import { UserIcon } from "../../icons/generated/user";
 import { Focusable } from "react-aria-components";
@@ -33,7 +32,7 @@ import {
   DropdownPopover,
   DropdownTrigger,
 } from "../../components/dropdown/dropdown";
-import { InputBase } from "../../components/input/input";
+import { SearchField } from "../../components/search-field/search-field";
 import { Pagination } from "../../components/pagination/pagination";
 import {
   SegmentedControl,
@@ -487,17 +486,16 @@ export function DataTableExample({
               </SelectItem>
             ))}
           </Select>
-          <InputBase
+          <SearchField
             aria-label="Search customers"
             placeholder="Search"
-            leadingIcon={SearchIcon}
+            size="sm"
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
+            onChange={(value) => {
+              setQuery(value);
               resetPage();
             }}
-            fieldClassName="min-w-38.25 flex-1 rounded-full bg-sunken sm:w-38.25 sm:min-w-0 sm:flex-none"
-            className="text-body-md-strong"
+            className="min-w-38.25 flex-1 sm:w-48 sm:min-w-0 sm:flex-none"
           />
         </div>
       </div>
