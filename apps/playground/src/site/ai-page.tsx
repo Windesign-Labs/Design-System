@@ -88,8 +88,11 @@ function ClientSetup() {
           </PillTab>
         ))}
       </PillTabList>
-      <p className="text-body-md text-fg-secondary">{current.note}</p>
-      <CodeBlock code={current.code} language={current.language} title={current.file} />
+      {/* Keyed, so switching tools cross-fades the note and the code instead of swapping in place. */}
+      <div key={client} className="flex animate-reveal flex-col gap-3">
+        <p className="text-body-md text-fg-secondary">{current.note}</p>
+        <CodeBlock code={current.code} language={current.language} title={current.file} />
+      </div>
     </div>
   );
 }

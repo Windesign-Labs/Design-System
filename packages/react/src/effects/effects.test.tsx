@@ -46,7 +46,6 @@ import { Marquee } from "./media/marquee";
 import { FanMenu } from "./navigation/fan-menu";
 import { FlowingMenu } from "./navigation/flowing-menu";
 import { FollowTooltip } from "./navigation/follow-tooltip";
-import { GooeyTabs } from "./navigation/gooey-tabs";
 import { MegaMenu } from "./navigation/mega-menu";
 import { ScrollNavbar } from "./navigation/scroll-navbar";
 import { Ballpit } from "./physics/ballpit";
@@ -227,25 +226,6 @@ describe("cards and surfaces", () => {
 });
 
 describe("navigation", () => {
-  it("GooeyTabs renders its tabs and moves with the arrow keys", async () => {
-    const user = userEvent.setup();
-    render(
-      <GooeyTabs
-        aria-label="Sections"
-        items={[
-          { id: "a", label: "Overview", content: "Overview panel" },
-          { id: "b", label: "Activity", content: "Activity panel" },
-        ]}
-      />,
-    );
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(2);
-    await user.click(tabs[0]!);
-    await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("tab", { name: "Activity" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("Activity panel");
-  });
-
   it("FanMenu opens its actions, and Escape closes them", async () => {
     const user = userEvent.setup();
     const onAction = vi.fn();

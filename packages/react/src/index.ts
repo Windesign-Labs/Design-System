@@ -296,7 +296,6 @@ export * from "./effects/cards/tilt-card";
 export * from "./effects/navigation/fan-menu";
 export * from "./effects/navigation/flowing-menu";
 export * from "./effects/navigation/follow-tooltip";
-export * from "./effects/navigation/gooey-tabs";
 export * from "./effects/navigation/link-preview";
 export * from "./effects/navigation/mega-menu";
 export * from "./effects/navigation/scroll-navbar";

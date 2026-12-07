@@ -51,7 +51,7 @@ export function AutoSize({ children, axis = "width", duration = 0.35, className,
 
   if (axis === "height") {
     return (
-      <motion.div aria-hidden={ariaHidden} className={cx("overflow-hidden", className)} initial={false} animate={size === null ? undefined : { height: size }} transition={transition}>
+      <motion.div aria-hidden={ariaHidden} className={cx("overflow-hidden", className)} initial={false} animate={{ height: size ?? "auto" }} transition={transition}>
         <div ref={inner as RefObject<HTMLDivElement>} className={cx("flow-root", innerClassName)}>
           {children}
         </div>
@@ -59,7 +59,7 @@ export function AutoSize({ children, axis = "width", duration = 0.35, className,
     );
   }
   return (
-    <motion.span aria-hidden={ariaHidden} className={cx("inline-flex overflow-hidden", className)} initial={false} animate={size === null ? undefined : { width: size }} transition={transition}>
+    <motion.span aria-hidden={ariaHidden} className={cx("inline-flex overflow-hidden", className)} initial={false} animate={{ width: size ?? "auto" }} transition={transition}>
       <span ref={inner as RefObject<HTMLSpanElement>} className={cx("relative inline-flex w-max shrink-0 items-center", innerClassName)}>
         {children}
       </span>

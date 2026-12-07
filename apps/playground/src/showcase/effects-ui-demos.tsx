@@ -14,7 +14,6 @@ import {
   FlowingMenu,
   FocusCards,
   FollowTooltip,
-  GooeyTabs,
   HaloInput,
   HoldButton,
   IconButton,
@@ -637,13 +636,6 @@ function NavbarDemo() {
   );
 }
 
-const TAB_ITEMS = [
-  { id: "overview", label: "Overview", content: <p className="text-body-md text-fg-secondary">Everything at a glance: usage, health and the last deploy.</p> },
-  { id: "activity", label: "Activity", content: <p className="text-body-md text-fg-secondary">Every change, who made it and when.</p> },
-  { id: "settings", label: "Settings", content: <p className="text-body-md text-fg-secondary">Names, domains and who can see what.</p> },
-  { id: "billing", label: "Billing", content: <p className="text-body-md text-fg-secondary">Plan, invoices and payment method.</p> },
-];
-
 const MENU_ITEMS = [
   { label: "Work", href: "#/section/pro", meta: "24 projects" },
   { label: "Studio", href: "#/section/pro", meta: "Since 2014" },
@@ -761,15 +753,6 @@ const NAV_ENTRIES: CatalogEntry[] = [
       </div>
     ),
     demo: () => <NavbarDemo />,
-  }),
-  effect({
-    slug: "gooey-tabs",
-    name: "Gooey Tabs",
-    summary: "Tabs whose selection pill stretches across the gap like a drop of liquid.",
-    imports: ["GooeyTabs"],
-    aliases: ["Fluid tabs", "Elastic tabs", "Animated tabs"],
-    preview: () => <GooeyTabs aria-label="Sections" items={TAB_ITEMS.slice(0, 3)} />,
-    demo: () => <GooeyTabs aria-label="Project" items={TAB_ITEMS} />,
   }),
   effect({
     slug: "flowing-menu",

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@windesign-ds/react";
 import {
@@ -86,7 +86,8 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       aria-label="Search docs"
       aria-keyshortcuts="Meta+K Control+K"
       className={cx(
-        "flex h-8 items-center gap-2 rounded-control-md border border-line-control bg-surface ps-2.5 pe-1.5 text-body-sm text-fg-secondary transition-colors hover:border-line-control-hover hover:text-fg xl:w-64",
+        // Looks and behaves like our SearchField: field edge, darker on hover, eased.
+        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field transition-[box-shadow,color,background-color] duration-(--ds-motion-duration-base) ease-in-out hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
         focusRingNative,
       )}
     >
@@ -135,6 +136,47 @@ function useScrolled(threshold = 8) {
   return scrolled;
 }
 
+/**
+ * The current section's tile: one bordered tile behind the links that slides
+ * to the current one (and eases its size) instead of each link switching its
+ * own fill. It only animates after the first measure, so it never flies in.
+ */
+function NavHighlight({ route, pink }: { route: Route; pink: boolean }) {
+  const self = useRef<HTMLSpanElement>(null);
+  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => {
+    const nav = self.current?.parentElement;
+    if (!nav) return;
+    const measure = () => {
+      const a = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      setBox(a && a.offsetWidth ? { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight } : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [route]);
+  useEffect(() => {
+    if (!box || ready) return;
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, [box, ready]);
+  return (
+    <span
+      ref={self}
+      aria-hidden
+      className={cx(
+        "pointer-events-none absolute start-0 top-0 rounded-control-sm ring ring-inset",
+        pink ? "bg-tag-rose ring-tag-rose-fg/20" : "bg-muted ring-line-field",
+        !box && "opacity-0",
+        ready && "transition-[transform,width,height,background-color,box-shadow,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
+      )}
+      style={box ? { transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h } : undefined}
+    />
+  );
+}
+
 export function SiteHeader({ route }: { route: Route }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -155,7 +197,8 @@ export function SiteHeader({ route }: { route: Route }) {
       <div className="flex h-14 items-center gap-4 px-4 sm:px-6 xl:gap-6">
         <Wordmark />
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Sections" className="relative isolate hidden items-center gap-1 lg:flex">
+          <NavHighlight route={route} pink={NAV.some((item) => item.pink && item.matches(route))} />
           {NAV.map((item) => {
             const current = item.matches(route);
             return (
@@ -164,12 +207,14 @@ export function SiteHeader({ route }: { route: Route }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cx(
-                  "rounded-control-sm px-3 py-1.5 text-body-md whitespace-nowrap transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                  // One weight for every state, so nothing shifts when the
+                  // section changes; the sliding tile marks the current one.
+                  "relative rounded-control-sm px-3 py-1.5 text-body-md-strong whitespace-nowrap transition-[background-color,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                   item.pink
-                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", current ? "bg-tag-rose text-body-md-strong" : "hover:bg-tag-rose/70")
+                    ? cx("flex items-center gap-1.5 text-tag-rose-fg", !current && "hover:bg-tag-rose/50")
                     : current
-                      ? "bg-muted text-body-md-strong text-fg"
-                      : "text-fg-secondary hover:bg-surface-hover hover:text-fg",
+                      ? "text-fg"
+                      : "text-fg-secondary hover:bg-[color-mix(in_oklch,currentColor_6%,transparent)] hover:text-fg",
                   item.wide && "hidden xl:block",
                   focusRingNative,
                 )}

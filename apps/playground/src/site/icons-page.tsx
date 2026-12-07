@@ -22,6 +22,7 @@ import {
   focusRingNative,
   toast,
   type SideNavItem,
+  AutoSize,
 } from "@windesign-ds/react";
 import { useGoogleAuth } from "./google-auth";
 import { iconNamed, useChromeIcons } from "./icon-catalog";
@@ -311,28 +312,33 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                   onChange={setQuery}
                   className="min-w-0 flex-1"
                 />
-                {category !== ANIMATED && selecting && (
-                  <Chip variant="compact" color="neutral" className="shrink-0 tabular-nums">
-                    {`${picked.length} selected`}
-                  </Chip>
-                )}
-                {many && (
-                  <Button variant="tertiary" className="shrink-0" onPress={() => setPicked([])}>
-                    Clear
-                  </Button>
-                )}
-                {category !== ANIMATED && (
-                  <Button
-                    variant={selecting ? "primary" : "secondary"}
-                    className="shrink-0"
-                    onPress={() => {
-                      setSelecting((s) => !s);
-                      setPicked([]);
-                    }}
-                  >
-                    {selecting ? "Done" : "Select"}
-                  </Button>
-                )}
+                {/* The count, Clear and Select/Done ease their combined width,
+                    so the search field shrinks and grows smoothly instead of
+                    jumping when selection mode starts or the count changes. */}
+                <AutoSize className="shrink-0" innerClassName="gap-2">
+                  {category !== ANIMATED && selecting && (
+                    <Chip variant="compact" color="neutral" className="shrink-0 animate-reveal tabular-nums">
+                      {`${picked.length} selected`}
+                    </Chip>
+                  )}
+                  {many && (
+                    <Button variant="tertiary" className="shrink-0 animate-reveal" onPress={() => setPicked([])}>
+                      Clear
+                    </Button>
+                  )}
+                  {category !== ANIMATED && (
+                    <Button
+                      variant={selecting ? "primary" : "secondary"}
+                      className="shrink-0"
+                      onPress={() => {
+                        setSelecting((s) => !s);
+                        setPicked([]);
+                      }}
+                    >
+                      {selecting ? "Done" : "Select"}
+                    </Button>
+                  )}
+                </AutoSize>
               </div>
               <div className="flex gap-2 lg:hidden">
                 <Select
