@@ -260,6 +260,8 @@ export interface InputProps
   hint?: ReactNode;
   /** Show an info icon next to the label. Replace with tooltip when Tooltip lands. */
   tooltip?: boolean | string;
+  /** Adds "(optional)" after the label. Required fields carry no mark. */
+  isOptional?: boolean;
   placeholder?: string;
   /** Direction of the editable value, independent of the label and adornments.
    * Email, URL and telephone inputs default to LTR inside RTL forms. */
@@ -270,6 +272,7 @@ export function Input({
   label,
   hint,
   tooltip,
+  isOptional,
   placeholder,
   inputDir,
   leadingIcon,
@@ -297,6 +300,7 @@ export function Input({
           {label && (
             <Label
               isRequired={isRequired}
+              isOptional={isOptional}
               isInvalid={isInvalid}
               tooltip={tooltip}
             >

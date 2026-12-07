@@ -114,11 +114,6 @@ export function PhoneField({
     <div className={cx("flex w-full flex-col gap-1", className)}>
       <span id={`${id}-label`} className={cx(FIELD_LABEL, "self-start")}>
         {label}
-        {isRequired && (
-          <span aria-hidden className="text-fg-danger">
-            *
-          </span>
-        )}
       </span>
       <div
         ref={shellRef}

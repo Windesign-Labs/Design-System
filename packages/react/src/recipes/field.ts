@@ -62,7 +62,7 @@ export const FIELD_BUTTON = cx(
 );
 
 /** Field label, description and error text, matching Input's Label and HintText. */
-export const FIELD_LABEL = "flex items-center gap-0.5 text-body-md-strong text-fg";
+export const FIELD_LABEL = "flex items-center gap-1 text-body-md-strong text-fg";
 export const FIELD_DESCRIPTION = "pt-px text-caption-strong text-fg-secondary";
 export const FIELD_ERROR = "pt-px text-caption-strong text-fg-danger";
 

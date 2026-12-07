@@ -65,10 +65,13 @@ export interface SpinnerGlyphProps {
 
 /** The bare arc, in `currentColor`, for icon slots and busy controls. Decorative. */
 export function SpinnerGlyph({ size, track = true, className }: SpinnerGlyphProps) {
+  const small = size === "xs" || size === "sm";
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={cx("animate-spinner shrink-0", size && SIZE[size], className)}>
-      {track && <circle cx={CENTRE} cy={CENTRE} r={RADIUS} stroke="currentColor" strokeWidth="1.25" opacity="0.18" />}
-      <path d={NIB_ARC} fill="currentColor" />
+      {/* At 12 and 16px a hairline disappears, so the two small sizes get a
+          heavier track and an outlined arc. */}
+      {track && <circle cx={CENTRE} cy={CENTRE} r={RADIUS} stroke="currentColor" strokeWidth={small ? 2.25 : 1.25} opacity={small ? 0.28 : 0.18} />}
+      <path d={NIB_ARC} fill="currentColor" stroke={small ? "currentColor" : undefined} strokeWidth={small ? 1.5 : undefined} strokeLinejoin="round" />
     </svg>
   );
 }

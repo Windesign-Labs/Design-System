@@ -31,12 +31,11 @@ import { directionalIconClass } from "../../utils/directional-icon";
  * Hover is always a light wash of the text colour; `variant` picks how the
  * selected item reads, so it never looks like a hover:
  *   default  a sunken grey face with an inset shade
- *   accent   a Cobalt tint with Cobalt text
- *   solid    a solid Cobalt face with white text
- *   underline  plain face with a Cobalt bar along the bottom
+ *   solid    a solid Cobalt face with white text, for one strong choice
  */
 
-export type ButtonGroupVariant = "default" | "accent" | "solid" | "underline";
+/** Two selected looks only: the neutral tile, and solid accent for one strong choice. */
+export type ButtonGroupVariant = "default" | "solid";
 const VariantContext = createContext<ButtonGroupVariant>("default");
 
 /** `md` / `sm` match Button; `medium` / `small` are kept as deprecated aliases. */
@@ -86,12 +85,8 @@ const styles = sortCx({
   // Selected faces, each clearly unlike the hover wash.
   selected: {
     default: "bg-[color-mix(in_oklch,var(--ds-color-text-primary)_10%,var(--ds-color-bg-surface))] text-fg shadow-[inset_0_1px_2px_rgb(10_13_18/0.12)]",
-    accent: "bg-accent-600/12 text-fg-accent",
     solid: "bg-accent-600 text-on-action",
-    underline: "relative text-fg after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent-600",
   } as Record<ButtonGroupVariant, string>,
-  // Unselected items in the underline group read quieter, so the bar leads.
-  rest: { underline: "text-fg-secondary hover:text-fg" } as Partial<Record<ButtonGroupVariant, string>>,
 });
 
 /* ------------------------------------------------------------------- group */
@@ -153,7 +148,7 @@ export function ButtonGroupItem({
         styles.item,
         styles.size[normalizeSize(size)],
         iconOnly && styles.iconOnlySize[normalizeSize(size)],
-        selected ? styles.selected[variant] : styles.rest[variant],
+        selected && styles.selected[variant],
         className,
       )}
       {...props}

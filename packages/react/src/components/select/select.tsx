@@ -79,6 +79,8 @@ export interface SelectProps<T extends object> extends Omit<AriaSelectProps<T>, 
   searchPlaceholder?: string;
   /** Visible label above the trigger, wired to it for assistive tech. Without it, pass `aria-label`. */
   label?: ReactNode;
+  /** Adds "(optional)" after the label. Required fields carry no mark. */
+  isOptional?: boolean;
   /** Custom trigger content. Falls back to the selected item's own content. */
   renderValue?: ReactNode | ((values: AriaSelectValueRenderProps<T>) => ReactNode);
   ref?: Ref<HTMLDivElement>;
@@ -93,6 +95,7 @@ export function Select<T extends object>({
   items,
   renderValue,
   label,
+  isOptional,
   isSearchable = false,
   searchPlaceholder = "Search",
   ref,
@@ -116,7 +119,7 @@ export function Select<T extends object>({
     >
       {({ isOpen, isInvalid, isRequired }) => (
         <>
-          {label != null && <Label isRequired={isRequired}>{label}</Label>}
+          {label != null && <Label isRequired={isRequired} isOptional={isOptional}>{label}</Label>}
           <AriaButton
             ref={triggerRef}
             className={cx(
@@ -152,6 +155,8 @@ export function Select<T extends object>({
             offset={4}
             className={cx(
               MENU_POPOVER_WIDTH,
+              // Never narrower than the field, so the two right edges line up.
+              "min-w-(--trigger-width)",
               MENU_POPOVER_SURFACE,
               // Listbox rows already sit 4px apart, so this surface is a touch tighter than a menu's.
               "p-2",

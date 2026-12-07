@@ -38,7 +38,7 @@ import { cx } from "../../utils/cx";
  * Aria's `onPress` / `isDisabled`.
  */
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger" | "ink";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "danger" | "ink";
 export type ButtonSize = "md" | "sm" | "xs";
 
 export type IconComponent = ComponentType<{
@@ -118,8 +118,20 @@ const styles = {
       "data-[hovered]:not-data-[pressed]:bg-action-tertiary data-[pressed]:bg-action-tertiary-hover",
       "data-[disabled]:bg-transparent data-[disabled]:text-action-tertiary-fg-disabled",
     ].join(" "),
+    // Neutral and boxless at rest: a tool among other tools, where the accent
+    // is kept for the one that is active.
+    ghost: [
+      "bg-transparent text-fg-secondary transition-colors duration-(--ds-motion-duration-fast)",
+      "data-[hovered]:not-data-[pressed]:bg-muted data-[hovered]:text-fg data-[pressed]:bg-strong data-[pressed]:text-fg",
+      "data-[disabled]:bg-transparent data-[disabled]:text-fg-disabled",
+    ].join(" "),
   },
 } as const;
+
+/** The Button look as a class string, for a trigger that must be its own element (DropdownTrigger). */
+export function buttonClass(variant: ButtonVariant = "secondary", size: ButtonSize = "md") {
+  return cx(styles.base, styles.size[size], styles.variant[variant]);
+}
 
 export function Button(props: ButtonProps) {
   const {

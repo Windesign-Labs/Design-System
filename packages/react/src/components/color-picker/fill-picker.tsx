@@ -189,7 +189,7 @@ const TYPE_PREVIEW: Record<Exclude<TypeKey, "image">, string> = {
 function typeIcon(type: TypeKey) {
   if (type === "image") return ImagePlusIcon;
   return function TypeIcon({ className }: { className?: string }) {
-    return <span aria-hidden className={cx("inline-block rounded-[3px] ring-1 ring-current ring-inset", className)} style={{ background: TYPE_PREVIEW[type] }} />;
+    return <span aria-hidden className={cx("inline-block rounded-control-xs ring-1 ring-current ring-inset", className)} style={{ background: TYPE_PREVIEW[type] }} />;
   };
 }
 const TYPE_ICONS = Object.fromEntries((Object.keys(TYPE_LABEL) as TypeKey[]).map((t) => [t, typeIcon(t)])) as Record<TypeKey, ReturnType<typeof typeIcon>>;
@@ -447,7 +447,7 @@ function GradientBar({ value, active, onActive, onChange }: { value: Gradient; a
               }
             }}
             className={cx(
-              "absolute top-1/2 h-[calc(100%+8px)] w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-[5px] border-2 border-white shadow-raised outline-none active:cursor-grabbing",
+              "absolute top-1/2 h-[calc(100%+8px)] w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-control-xs border-2 border-white shadow-raised outline-none active:cursor-grabbing",
               "transition-[box-shadow,scale] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
               i === active ? "z-10 scale-110 ring-2 ring-accent-600" : "ring-1 ring-black/20",
               "focus-visible:ring-2 focus-visible:ring-focus",

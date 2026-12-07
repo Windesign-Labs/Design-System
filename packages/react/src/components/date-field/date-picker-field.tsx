@@ -132,7 +132,6 @@ export function MonthField({
       {label && (
         <span id={labelId} className={cx(FIELD_LABEL, "cursor-default")}>
           {label}
-          {isRequired && <span aria-hidden className="text-fg-danger">*</span>}
         </span>
       )}
       <DialogTrigger onOpenChange={(open) => open && setYear((current ?? today(getLocalTimeZone())).year)}>

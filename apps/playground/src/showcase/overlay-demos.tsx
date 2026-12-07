@@ -441,7 +441,7 @@ function ToolbarDemo() {
       </ToggleButtonGroup>
       <ToolbarSeparator />
       <ToolbarGroup aria-label="Insert">
-        <CopyButton icon={LinkIcon} label="Link" copiedLabel="Copied" value={() => window.location.href} />
+        <CopyButton icon={LinkIcon} label="Link" copiedLabel="Copied" variant="ghost" value={() => window.location.href} />
       </ToolbarGroup>
     </Toolbar>
   );

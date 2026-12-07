@@ -133,15 +133,15 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
           const hint = invalid ? `Add ${f.label.toLowerCase()}` : undefined;
           if (f.kind === "select") {
             return (
-              <Select key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} placeholder={f.placeholder ?? "Choose one"} selectedKey={values[f.id] ?? null} onSelectionChange={(k) => set(f.id, String(k))}>
+              <Select key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} placeholder={f.placeholder ?? "Choose one"} selectedKey={values[f.id] ?? null} onSelectionChange={(k) => set(f.id, String(k))}>
                 {(f.options ?? []).map((o) => <SelectItem key={o} id={o}>{o}</SelectItem>)}
               </Select>
             );
           }
           if (f.kind === "textarea") {
-            return <Textarea key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} hint={hint} rows={3} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
+            return <Textarea key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} hint={hint} rows={3} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
           }
-          return <Input key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} hint={hint} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
+          return <Input key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} hint={hint} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
         })}
         {drafted.size > 0 && !drafting && (
           <p role="status" className="flex animate-reveal items-center gap-2 rounded-item bg-accent-600/8 px-3 py-2 text-body-sm text-fg-secondary">

@@ -170,7 +170,7 @@
 .bui-toggle-slide .bui-toggle[data-selected] {
   background-color: transparent;
   box-shadow: none;
-  color: var(--ds-color-accent-600);
+  color: var(--ds-color-text-primary);
 }
 .bui-toggle[data-selected][data-disabled] {
   opacity: 0.5;
@@ -200,8 +200,9 @@
 .bui-switch-track {
   --sw-w: 2.75rem;
   --sw-h: 1.5rem;
-  --sw-off: color-mix(in oklch, var(--ds-color-accent-600) 10%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
-  --sw-off-hover: color-mix(in oklch, var(--ds-color-accent-600) 18%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  /* Off is neutral grey, so blue only ever means on. */
+  --sw-off: color-mix(in oklch, var(--ds-color-text-primary) 8%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  --sw-off-hover: color-mix(in oklch, var(--ds-color-text-primary) 16%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
   width: var(--sw-w);
   height: var(--sw-h);
   border-width: 0;

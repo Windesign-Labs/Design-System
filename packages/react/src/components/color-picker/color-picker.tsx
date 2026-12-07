@@ -248,7 +248,7 @@ export interface ColorAreaProps extends Omit<AriaColorAreaProps, "className"> {
 
 export function ColorArea({ className, ...props }: ColorAreaProps) {
   return (
-    <AriaColorArea {...props} className={cx("aspect-square w-full shrink-0 rounded-surface data-[disabled]:opacity-50", className)}>
+    <AriaColorArea {...props} className={cx("aspect-square w-full shrink-0 rounded-control-md data-[disabled]:opacity-50", className)}>
       <ColorThumb className={THUMB} />
     </AriaColorArea>
   );
@@ -303,7 +303,7 @@ export interface ColorSwatchProps extends Omit<AriaColorSwatchProps, "className"
 
 /** The colour itself, drawn with a hairline so pale colours hold their edge. */
 export function ColorSwatch({ className, ...props }: ColorSwatchProps) {
-  return <AriaColorSwatch {...props} className={cx("size-8 shrink-0 rounded-control-sm shadow-hairline", className)} />;
+  return <AriaColorSwatch {...props} className={cx("size-8 shrink-0 rounded-control-xs shadow-hairline", className)} />;
 }
 
 export interface ColorSwatchPickerProps extends Omit<AriaColorSwatchPickerProps, "className"> {
@@ -315,9 +315,12 @@ export function ColorSwatchPicker({ className, ...props }: ColorSwatchPickerProp
 }
 
 export function ColorSwatchPickerItem({ className, ...props }: Omit<ColorSwatchPickerItemProps, "className"> & { className?: string }) {
+  // Every swatch is named: the caller's label, or the colour's own value.
+  const name = props["aria-label"] ?? (typeof props.color === "string" ? props.color : props.color.toString("hex"));
   return (
     <AriaColorSwatchPickerItem
       {...props}
+      aria-label={name}
       className={cx(
         "relative cursor-pointer rounded-control-sm",
         "data-[selected]:outline-2 data-[selected]:outline-offset-2 data-[selected]:outline-fg",
@@ -325,7 +328,8 @@ export function ColorSwatchPickerItem({ className, ...props }: Omit<ColorSwatchP
         className,
       )}
     >
-      <ColorSwatch className="size-5.5 rounded-control-xs" />
+      {/* 24px, the minimum target size. */}
+      <ColorSwatch className="size-6 rounded-control-xs" />
     </AriaColorSwatchPickerItem>
   );
 }

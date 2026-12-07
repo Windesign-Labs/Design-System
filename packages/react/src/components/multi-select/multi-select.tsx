@@ -184,7 +184,7 @@ export function MultiSelect<T extends MultiSelectOption>({
             }}
             className="flex min-w-24 flex-1 items-center"
           >
-            <Group className="flex flex-1 items-center">
+            <Group className="flex min-w-0 flex-1 items-center">
               <Input
                 ref={inputRef}
                 placeholder={chosen.length ? "" : placeholder}
