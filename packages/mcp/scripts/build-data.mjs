@@ -167,7 +167,7 @@ write("tokens.json", { groups: tokens });
 
 const withProps = components.filter((c) => c.api.some((a) => a.props?.length)).length;
 const withExample = components.filter((c) => c.example).length;
-console.log(`@windesign-ds/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
+console.log(`@agenticuix/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
 
 /* ── The design-team rules ─────────────────────────────────────────────── */
 

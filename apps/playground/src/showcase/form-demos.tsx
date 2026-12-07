@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate, Time, today, getLocalTimeZone } from "@internationalized/date";
-import { AlarmIcon, FlagIcon, MapPinIcon, UserIcon } from "@windesign-ds/react";
+import { AlarmIcon, FlagIcon, MapPinIcon, UserIcon } from "@agenticuix/react";
 import {
   Button,
   Checkbox,
@@ -32,7 +32,7 @@ import {
   TagGroup,
   TimeField,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { Key } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 

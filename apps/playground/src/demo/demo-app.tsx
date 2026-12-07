@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowLeftIcon, CloudArrowUpIcon, PhoneSolidIcon, TimerIcon } from "@windesign-ds/react";
-import { Avatar, Button, DynamicIsland, focusRingNative, cx } from "@windesign-ds/react";
+import { ArrowLeftIcon, CloudArrowUpIcon, PhoneSolidIcon, TimerIcon } from "@agenticuix/react";
+import { Avatar, Button, DynamicIsland, focusRingNative, cx } from "@agenticuix/react";
 import { CodeBlock } from "../site/gated-code";
-import type { DynamicIslandSize } from "@windesign-ds/react";
+import type { DynamicIslandSize } from "@agenticuix/react";
 
 /**
  * /demo: a small app built the way someone using the packages would build it.
@@ -62,7 +62,7 @@ export function DemoApp() {
           </a>
           <h1 className="text-display-sm text-fg">Dynamic Island</h1>
           <p className="max-w-xl text-body-lg text-fg-secondary">
-            A small app on <code className="font-code text-body-md text-fg">@windesign-ds/react</code>. Start something and the island reshapes to fit it.
+            A small app on <code className="font-code text-body-md text-fg">@agenticuix/react</code>. Start something and the island reshapes to fit it.
           </p>
         </header>
 
@@ -185,7 +185,7 @@ function IslandContent({
 }
 
 const SNIPPET = `import { useState } from "react";
-import { Button, DynamicIsland } from "@windesign-ds/react";
+import { Button, DynamicIsland } from "@agenticuix/react";
 
 export function UploadStatus() {
   const [uploading, setUploading] = useState(false);

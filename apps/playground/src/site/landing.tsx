@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, GitBranchSolidIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@windesign-ds/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, GitBranchSolidIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@agenticuix/react";
 import {
   Button,
   Card,
@@ -17,8 +17,8 @@ import {
   cx,
   focusRingNative,
   useTheme,
-} from "@windesign-ds/react";
-import type { IconComponent } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { IconComponent } from "@agenticuix/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
 import { InPreview, PreviewWindow } from "../showcase/fit-preview";
 import { AccentSection } from "./accent-section";
@@ -201,7 +201,7 @@ function ComponentWall() {
   );
 }
 
-const INSTALL = "npx windesign-ds@latest init";
+const INSTALL = "npx agenticuix@latest init";
 
 function Hero() {
   return (
@@ -682,7 +682,7 @@ const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode;
     title: "Install the package",
     icon: BoxIcon,
     text: "Keep the components in node_modules and update them with a version bump.",
-    body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />,
+    body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />,
     link: { label: "Installation", href: "#/docs/installation" },
   },
   {
@@ -696,7 +696,7 @@ const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode;
     title: "Hand it to your AI",
     icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
-    body: <CodeBlock code="claude mcp add windesign -- npx -y @windesign-ds/mcp" language="bash" />,
+    body: <CodeBlock code="claude mcp add windesign -- npx -y @agenticuix/mcp" language="bash" />,
     link: { label: "Set up your AI tool", href: "#/ai" },
   },
 ];

@@ -5,7 +5,7 @@
 // (e.g. "AnimatedNumber" → "animated-number"). Its files are the modules that
 // define what it imports, plus every module those reach through relative
 // imports (cx, focus-ring recipes, motion tokens…). Bare imports become the
-// npm packages the item needs, with the version ranges @windesign-ds/react uses.
+// npm packages the item needs, with the version ranges @agenticuix/react uses.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,7 +41,7 @@ const kebab = (s) =>
 const proManifest = join(srcRoot, "pro-files.json");
 const hasPro = existsSync(proManifest) && JSON.parse(readFileSync(proManifest, "utf8")).pro === true;
 if (!hasPro && process.argv.includes("--require-pro")) {
-  console.error("windesign-ds registry: Smart UI Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
+  console.error("agenticuix registry: Smart UI Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
   process.exit(1);
 }
 const program = ts.createProgram([join(srcRoot, "all.ts")], {
@@ -112,7 +112,7 @@ const closure = (entryFiles) => {
   const dependencies = {};
   for (const p of [...packages].sort()) {
     if (PEERS.has(p)) continue;
-    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @windesign-ds/react`);
+    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @agenticuix/react`);
     dependencies[p] = VERSIONS[p];
   }
   return { files: [...files].sort(), dependencies };
@@ -213,7 +213,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       version: reactPkg.version,
-      styles: { name: "@windesign-ds/styles", version: stylesVersion },
+      styles: { name: "@agenticuix/styles", version: stylesVersion },
       items: freeItems,
       exports: freeExports,
       pro: {
@@ -244,6 +244,6 @@ writeFileSync(join(outPro, "rules.json"), JSON.stringify({ version: reactPkg.ver
 writeFileSync(join(outPro, "index.json"), JSON.stringify({ version: reactPkg.version, items: proItems.map((i) => i.name), exports: Object.keys(proExports) }));
 
 console.log(
-  `windesign-ds registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
+  `agenticuix registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
 );
 if (skipped.length) console.log(`  (no source to copy for: ${skipped.join(", ")})`);

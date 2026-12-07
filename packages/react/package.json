@@ -1,5 +1,5 @@
 {
-  "name": "@windesign-ds/react",
+  "name": "@agenticuix/react",
   "version": "0.2.0",
   "description": "Accessible React components on React Aria, styled through Windesign design tokens and Tailwind CSS v4.",
   "keywords": [

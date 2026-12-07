@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BagIcon, CalendarIcon, CameraIcon, ChatIcon, MailIcon, MapPin2Icon, MusicIcon, SettingsIcon, WalletIcon } from "@windesign-ds/react";
+import { BagIcon, CalendarIcon, CameraIcon, ChatIcon, MailIcon, MapPin2Icon, MusicIcon, SettingsIcon, WalletIcon } from "@agenticuix/react";
 import {
   AnimatedList,
   AppFolder,
@@ -18,8 +18,8 @@ import {
   SegmentedControlItem,
   StickyScrollReveal,
   TracingBeam,
-} from "@windesign-ds/react";
-import type { IconComponent, PageTransitionVariant } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { IconComponent, PageTransitionVariant } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { Art, Filler, ScrollBox, effect } from "./effects-kit";
 

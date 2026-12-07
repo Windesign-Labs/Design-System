@@ -1,5 +1,5 @@
 {
-  "name": "@windesign-ds/tokens",
+  "name": "@agenticuix/tokens",
   "version": "0.2.0",
   "description": "Design tokens (DTCG JSON) built to CSS custom properties and flat JSON.",
   "keywords": [

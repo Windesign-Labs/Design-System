@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { InPreview } from "./fit-preview";
-import { EditIcon, FileTextIcon, GitBranchIcon, HashtagIcon, MailIcon, RefreshIcon, SparklesIcon, UserIcon } from "@windesign-ds/react";
+import { EditIcon, FileTextIcon, GitBranchIcon, HashtagIcon, MailIcon, RefreshIcon, SparklesIcon, UserIcon } from "@agenticuix/react";
 import {
   Button,
   CommandGroup,
@@ -13,8 +13,8 @@ import {
   type FileNode,
   type RunDrawerStep,
   type RunLogLine,
-} from "@windesign-ds/react";
-import { CalendarIcon, HomeIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import { CalendarIcon, HomeIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from "@agenticuix/react";
 
 /* ── Story helpers ──────────────────────────────────────────────────────── */
 

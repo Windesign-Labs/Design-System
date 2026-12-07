@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PillTab, PillTabList } from "@windesign-ds/react";
+import { PillTab, PillTabList } from "@agenticuix/react";
 import { CodeBlock } from "./gated-code";
 
 /**
@@ -42,13 +42,13 @@ function usePackageManager() {
   return [manager, choose] as const;
 }
 
-/** `npx windesign-ds@latest add <name>` in each manager's words. */
+/** `npx agenticuix@latest add <name>` in each manager's words. */
 export const cliCommand = (manager: PackageManager, args: string) =>
   ({
-    npm: `npx windesign-ds@latest ${args}`,
-    pnpm: `pnpm dlx windesign-ds@latest ${args}`,
-    yarn: `yarn dlx windesign-ds@latest ${args}`,
-    bun: `bunx --bun windesign-ds@latest ${args}`,
+    npm: `npx agenticuix@latest ${args}`,
+    pnpm: `pnpm dlx agenticuix@latest ${args}`,
+    yarn: `yarn dlx agenticuix@latest ${args}`,
+    bun: `bunx --bun agenticuix@latest ${args}`,
   })[manager];
 
 /** Installing packages in each manager's words. */

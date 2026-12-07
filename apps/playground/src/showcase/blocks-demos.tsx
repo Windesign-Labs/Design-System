@@ -19,9 +19,9 @@ import {
   StatCards,
   Switch,
   DASHBOARD_NAV,
-} from "@windesign-ds/react";
-import type { AuthMode } from "@windesign-ds/react";
-import { ArrowUpIcon, PaperclipIcon, SettingsIcon } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { AuthMode } from "@agenticuix/react";
+import { ArrowUpIcon, PaperclipIcon, SettingsIcon } from "@agenticuix/react";
 import { GoogleSession, useProviderHandler } from "../site/google-auth";
 import { InPreview } from "./fit-preview";
 

@@ -11,7 +11,7 @@ import { findComponent, search, suggest } from "./search.js";
 
 /*
  * The Windesign MCP server. AI coding tools (Claude Code, Cursor, VS Code…)
- * start it with `npx -y @windesign-ds/mcp` and talk to it over stdio. It tells
+ * start it with `npx -y @agenticuix/mcp` and talk to it over stdio. It tells
  * them which components exist, how to use them, which classes are allowed, and
  * the rules that keep generated code on the design system.
  */
@@ -26,14 +26,14 @@ const server = new McpServer(
     { name: "windesign", title: "Windesign design system", version: pkg.version },
     {
         instructions:
-            `Windesign is a React design system (@windesign-ds/react ${data.version}, ${data.components.length} components). ` +
+            `Windesign is a React design system (@agenticuix/react ${data.version}, ${data.components.length} components). ` +
             "Before building anything, call start_project and ask the person its intake questions, starting with whether they want to revamp an existing product or create a new one, then branding assets, " +
             "customizations, corner radius with examples of both options, themes, density; don't build until they answer, " +
             "and save the answers in windesign.json. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
             "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
-            "After every deploy, run get_review_checklist's check (npx windesign-ds check <url>) and fix every failure. " +
+            "After every deploy, run get_review_checklist's check (npx agenticuix check <url>) and fix every failure. " +
             "Components marked PRO, and the agentic setup (start_project, the motion, principles and review rules, check), are Smart UI Pro: " +
             `if a tool says it needs Pro, ask the person for their licence key and call activate_license, or point them to ${PRICING_URL}.`,
     },
@@ -154,7 +154,7 @@ server.registerTool(
             method: z
                 .enum(["package", "cli"])
                 .optional()
-                .describe("'package' installs @windesign-ds/react (default); 'cli' copies component source with npx windesign-ds"),
+                .describe("'package' installs @agenticuix/react (default); 'cli' copies component source with npx agenticuix"),
         },
         annotations: readOnly,
     },
@@ -178,7 +178,7 @@ server.registerTool(
                 [
                     "# Start here",
                     "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
-                    "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx windesign-ds intake`).",
+                    "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx agenticuix intake`).",
                     "3. Work through the roles and gates in the team section, in order.",
                     "",
                     intake,
@@ -223,14 +223,14 @@ server.registerTool(
     {
         title: "Get the review checklist",
         description:
-            "The checks before sign-off: the visual QA run after every deploy (npx windesign-ds check <url>: overflow, " +
+            "The checks before sign-off: the visual QA run after every deploy (npx agenticuix check <url>: overflow, " +
             "clipped text, hover, concentric corners, joined seams, balance, dark theme) and the definition of done for a new component.",
         annotations: readOnly,
     },
     async () => rulesText(([qa, component]) => `${qa}\n\n${component}`, "visual-qa", "new-component"),
 );
 
-// Smart UI Pro: the licence is shared with the CLI (npx windesign-ds login).
+// Smart UI Pro: the licence is shared with the CLI (npx agenticuix login).
 
 server.registerTool(
     "activate_license",
@@ -238,7 +238,7 @@ server.registerTool(
         title: "Activate Smart UI Pro",
         description:
             "Activates a Smart UI Pro licence key on this computer (the key from the purchase email; one developer, up to 3 computers). " +
-            "Unlocks the PRO components for npx windesign-ds add and the agentic setup tools. Only call it with a key the person gave you.",
+            "Unlocks the PRO components for npx agenticuix add and the agentic setup tools. Only call it with a key the person gave you.",
         inputSchema: { key: z.string().min(6).describe("The Smart UI Pro licence key") },
         annotations: { readOnlyHint: false, openWorldHint: true },
     },

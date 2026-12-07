@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Skeleton, SkipLink, Toaster } from "@windesign-ds/react";
+import { Skeleton, SkipLink, Toaster } from "@agenticuix/react";
 import { GROUPS } from "./showcase/catalog";
 import type { Group } from "./showcase/catalog";
 import { DocsSidebar } from "./site/docs-nav";

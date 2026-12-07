@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
-import { LockIcon } from "@windesign-ds/react";
-import { Button, CodeBlock as DsCodeBlock, cx } from "@windesign-ds/react";
+import { LockIcon } from "@agenticuix/react";
+import { Button, CodeBlock as DsCodeBlock, cx } from "@agenticuix/react";
 import { useGoogleAuth } from "./google-auth";
 
 /**

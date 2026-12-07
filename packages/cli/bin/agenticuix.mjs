@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// windesign-ds: copies Windesign components into your project as source.
+// agenticuix: copies Windesign components into your project as source.
 //
-//   npx windesign-ds@latest init
-//   npx windesign-ds@latest add context-menu dynamic-island
-//   npx windesign-ds@latest list [search]
-//   npx windesign-ds@latest check <url>            (Smart UI Pro)
-//   npx windesign-ds@latest login <licence-key>     (Smart UI Pro)
+//   npx agenticuix@latest init
+//   npx agenticuix@latest add context-menu dynamic-island
+//   npx agenticuix@latest list [search]
+//   npx agenticuix@latest check <url>            (Smart UI Pro)
+//   npx agenticuix@latest login <licence-key>     (Smart UI Pro)
 //
 // Free components are copied from the registry inside this package. Smart UI
 // Pro components, the design-team rules, intake and check need a licence: Pro
@@ -15,7 +15,7 @@
 // Each component arrives with the internal modules it needs (cx, focus-ring
 // recipes, motion tokens…), keeping their folder layout so their relative
 // imports work, and any npm packages it uses are installed. Styling still
-// comes from @windesign-ds/styles, which `init` sets up.
+// comes from @agenticuix/styles, which `init` sets up.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
@@ -63,23 +63,23 @@ const cwd = resolve(option("cwd") ?? process.cwd());
 
 const SITE = "https://design-system.189.72.183.155.sslip.io";
 const PRICING_URL = `${SITE}/#/pricing`;
-const LICENSE_SERVER = (process.env.WINDESIGN_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
+const LICENSE_SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
 
 const HELP = `
-${bold("windesign-ds")} ${dim(`v${own.version}`)}  Add Windesign components to your project as source.
+${bold("agenticuix")} ${dim(`v${own.version}`)}  Add Windesign components to your project as source.
 
 ${bold("Usage")}
-  npx windesign-ds@latest init                 Set up styles and choose where components go
-  npx windesign-ds@latest add <name...>        Copy components (and what they need) into your project
-  npx windesign-ds@latest list [search]        Show what you can add
-  npx windesign-ds@latest login <key>          Activate Smart UI Pro on this computer
-  npx windesign-ds@latest logout               Release this computer's Pro seat
-  npx windesign-ds@latest whoami               Show the licence on this computer
+  npx agenticuix@latest init                 Set up styles and choose where components go
+  npx agenticuix@latest add <name...>        Copy components (and what they need) into your project
+  npx agenticuix@latest list [search]        Show what you can add
+  npx agenticuix@latest login <key>          Activate Smart UI Pro on this computer
+  npx agenticuix@latest logout               Release this computer's Pro seat
+  npx agenticuix@latest whoami               Show the licence on this computer
 
 ${bold("Smart UI Pro")} ${dim(`(${PRICING_URL})`)}
-  npx windesign-ds@latest add <pro-name...>    Pro components, blocks, charts and templates
-  npx windesign-ds@latest intake               Answer (or re-answer) the project questions
-  npx windesign-ds@latest check <url>          Check a deployed site: overflow, hover, balance, themes
+  npx agenticuix@latest add <pro-name...>    Pro components, blocks, charts and templates
+  npx agenticuix@latest intake               Answer (or re-answer) the project questions
+  npx agenticuix@latest check <url>          Check a deployed site: overflow, hover, balance, themes
 
 ${bold("Options")}
   --path <dir>     Where components go (default: src/components/windesign)
@@ -93,9 +93,9 @@ ${bold("Options")}
   --out <dir>      check: where screenshots and report.json go (default windesign-check)
 
 ${bold("Examples")}
-  npx windesign-ds@latest add context-menu
-  npx windesign-ds@latest add dynamic-island animated-number
-  npx windesign-ds@latest list chart
+  npx agenticuix@latest add context-menu
+  npx agenticuix@latest add dynamic-island animated-number
+  npx agenticuix@latest list chart
 
 Browse every component: ${own.homepage}
 `;
@@ -142,12 +142,12 @@ function suggest(name) {
 /* ── Licence (Smart UI Pro) ─────────────────────────────────────────────── */
 
 const configHome = process.env.XDG_CONFIG_HOME ?? (process.platform === "win32" ? process.env.APPDATA : undefined) ?? join(homedir(), ".config");
-const LICENSE_FILE = join(process.env.WINDESIGN_CONFIG_DIR ?? join(configHome, "windesign-ds"), "license.json");
+const LICENSE_FILE = join(process.env.AGENTICUIX_CONFIG_DIR ?? join(configHome, "agenticuix"), "license.json");
 
-/** The licence on this computer: WINDESIGN_LICENSE_KEY (CI) or what `login` saved. */
+/** The licence on this computer: AGENTICUIX_LICENSE_KEY (CI) or what `login` saved. */
 function licence() {
-  const fromEnv = process.env.WINDESIGN_LICENSE_KEY?.trim();
-  if (fromEnv) return { key: fromEnv, source: "WINDESIGN_LICENSE_KEY" };
+  const fromEnv = process.env.AGENTICUIX_LICENSE_KEY?.trim();
+  if (fromEnv) return { key: fromEnv, source: "AGENTICUIX_LICENSE_KEY" };
   const saved = readJson(LICENSE_FILE);
   return saved?.key ? { ...saved, source: LICENSE_FILE } : undefined;
 }
@@ -168,7 +168,7 @@ async function server(path, init = {}) {
 function needLicence(what) {
   const lic = licence();
   if (lic) return lic;
-  fail(`${what} is part of ${bold("Smart UI Pro")}.\n  Get a licence: ${PRICING_URL}\n  Then: ${cyan("npx windesign-ds@latest login <licence-key>")}`);
+  fail(`${what} is part of ${bold("Smart UI Pro")}.\n  Get a licence: ${PRICING_URL}\n  Then: ${cyan("npx agenticuix@latest login <licence-key>")}`);
 }
 
 /** A Pro bundle (an entry, an export, or the rules) from the licence server. */
@@ -183,8 +183,8 @@ async function proBundle(kind, name, lic) {
 
 async function login() {
   const key = (names[0] ?? (await ask("Licence key (from your purchase email):"))).trim();
-  if (!key) fail(`Give your licence key: ${cyan("npx windesign-ds@latest login <licence-key>")}`);
-  const name = `${hostname()} (windesign-ds)`.slice(0, 100);
+  if (!key) fail(`Give your licence key: ${cyan("npx agenticuix@latest login <licence-key>")}`);
+  const name = `${hostname()} (agenticuix)`.slice(0, 100);
   const { status, data } = await server("/v1/license/activate", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -196,8 +196,8 @@ async function login() {
     writeFileSync(LICENSE_FILE, `${JSON.stringify({ key, instanceId: data.instanceId, product: data.product, activatedAt: new Date().toISOString() }, null, 2)}\n`, { mode: 0o600 });
   }
   log(`${green("✓")} Smart UI Pro is active on this computer${data.product ? ` (${data.product})` : ""}.`);
-  log(`  Add any Pro component: ${cyan("npx windesign-ds@latest add sankey-chart")}`);
-  log(dim(`  Saved in ${LICENSE_FILE}. Run \`windesign-ds logout\` to free this computer's seat.`));
+  log(`  Add any Pro component: ${cyan("npx agenticuix@latest add sankey-chart")}`);
+  log(dim(`  Saved in ${LICENSE_FILE}. Run \`agenticuix logout\` to free this computer's seat.`));
 }
 
 async function logout() {
@@ -376,7 +376,7 @@ async function intake(existing = {}) {
   if (prev.confirmed && command !== "intake") return prev;
   if (!interactive) {
     log(`${yellow("!")} Project questions not answered yet (no terminal, or --yes). Defaults saved with ${bold('"confirmed": false')}.`);
-    log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx windesign-ds intake")}.`);
+    log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx agenticuix intake")}.`);
     return {
       confirmed: false,
       mode: undefined,
@@ -459,7 +459,7 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
    surfaces stepped by tone, one accent in few places, bright chart colours,
    soft status chips, no sticky top bar unless a reference has one.
 4. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
-5. **After every deploy** run \`npx windesign-ds check <url>\` and fix every
+5. **After every deploy** run \`npx agenticuix check <url>\` and fix every
    failure (\`.windesign/rules/visual-qa.md\`).
 6. Work through the roles and gates in \`.windesign/rules/team.md\`.
 ${AGENTS_END}`;
@@ -508,13 +508,13 @@ async function init({ quiet = false } = {}) {
   if (!deps.tailwindcss)
     log(`${yellow("!")} Tailwind CSS isn't installed. The components are styled with Tailwind v4: https://tailwindcss.com/docs/installation`);
 
-  if (!deps["@windesign-ds/styles"]) install([`${registry.styles.name}@^${registry.styles.version}`]);
+  if (!deps["@agenticuix/styles"]) install([`${registry.styles.name}@^${registry.styles.version}`]);
 
-  const lines = ['@import "@windesign-ds/styles/fonts.css";', '@import "@windesign-ds/styles/tailwind.css";'];
+  const lines = ['@import "@agenticuix/styles/fonts.css";', '@import "@agenticuix/styles/tailwind.css";'];
   if (css) {
     const file = join(cwd, css);
     const text = readFileSync(file, "utf8");
-    if (text.includes("@windesign-ds/styles/tailwind.css")) {
+    if (text.includes("@agenticuix/styles/tailwind.css")) {
       log(`${green("✓")} ${css} already imports the Windesign theme`);
     } else if (/@import\s+["']tailwindcss["'];?/.test(text)) {
       const next = text.replace(/(@import\s+["']tailwindcss["'];?[^\n]*\n?)/, (m) => `${m.endsWith("\n") ? m : `${m}\n`}${lines.join("\n")}\n`);
@@ -534,21 +534,21 @@ async function init({ quiet = false } = {}) {
   await installRules();
   if (projectAnswers) radiusHint(projectAnswers);
   log(`${green("✓")} Components will go in ${bold(path)} ${dim(`(saved in ${CONFIG})`)}`);
-  if (!quiet) log(`\nNext: ${cyan("npx windesign-ds@latest add button")}\n`);
+  if (!quiet) log(`\nNext: ${cyan("npx agenticuix@latest add button")}\n`);
   return config;
 }
 
 /* ── add ────────────────────────────────────────────────────────────────── */
 
 async function add() {
-  if (!names.length) fail(`Name a component to add, e.g. ${cyan("npx windesign-ds@latest add context-menu")}. See them all with ${cyan("list")}.`);
+  if (!names.length) fail(`Name a component to add, e.g. ${cyan("npx agenticuix@latest add context-menu")}. See them all with ${cyan("list")}.`);
 
   const items = [];
   for (const name of names) {
     const item = find(name);
     if (!item) {
       const close = suggest(name);
-      fail(`There's no component called "${name}".${close.length ? ` Did you mean: ${close.join(", ")}?` : ""} See them all with ${cyan("npx windesign-ds@latest list")}.`);
+      fail(`There's no component called "${name}".${close.length ? ` Did you mean: ${close.join(", ")}?` : ""} See them all with ${cyan("npx agenticuix@latest list")}.`);
     }
     items.push(item);
   }
@@ -636,7 +636,7 @@ function list() {
     for (const i of items) log(`  ${cyan(i.name.padEnd(width))}  ${i.pro ? yellow("PRO ") : ""}${dim(i.summary)}`);
   }
   const total = registry.items.length + (registry.pro?.items.length ?? 0);
-  log(`\n${matches.length} of ${total}. Add one with ${cyan("npx windesign-ds@latest add <name>")}`);
+  log(`\n${matches.length} of ${total}. Add one with ${cyan("npx agenticuix@latest add <name>")}`);
   if (matches.some((i) => i.pro)) log(dim(`PRO entries need a Smart UI Pro licence: ${PRICING_URL}`));
   log("");
 }
@@ -670,7 +670,7 @@ else if (command === "intake") {
   if (!data.valid) fail(`This Smart UI Pro licence isn't valid any more. See ${PRICING_URL}`);
   const { check } = await import("./check.mjs");
   const url = names[0] ?? loadConfig()?.project?.deployUrl;
-  if (!url) fail(`Give the deployed URL: ${cyan("npx windesign-ds check https://your-site.example")}`);
+  if (!url) fail(`Give the deployed URL: ${cyan("npx agenticuix check https://your-site.example")}`);
   const code = await check({
     url,
     cwd,

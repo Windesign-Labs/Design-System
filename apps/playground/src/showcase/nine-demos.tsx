@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { BookOpenIcon, CodeIcon, DashboardIcon, EditIcon, PaletteIcon, PlusIcon, SettingsIcon, UsersIcon } from "@windesign-ds/react";
+import { BookOpenIcon, CodeIcon, DashboardIcon, EditIcon, PaletteIcon, PlusIcon, SettingsIcon, UsersIcon } from "@agenticuix/react";
 import {
   Avatar,
   BackToTop,
@@ -22,8 +22,8 @@ import {
   Text,
   TreeSelect,
   toast,
-} from "@windesign-ds/react";
-import type { MentionOption, ScheduleEvent, SideNavSection, TreeNode } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { MentionOption, ScheduleEvent, SideNavSection, TreeNode } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 
 // ─── Data ──────────────────────────────────────────────────────────────────

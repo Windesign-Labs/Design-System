@@ -19,7 +19,7 @@ export const VERSION = pkg.version;
 const PRO_FILES = new Set<string>(proFiles.src);
 
 /**
- * Every source file in @windesign-ds/react, by path. The modules are already in the
+ * Every source file in @agenticuix/react, by path. The modules are already in the
  * bundle through the package's index, so the lazy imports add no chunks; only
  * the paths are used, to link each page to its source.
  */

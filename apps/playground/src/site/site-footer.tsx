@@ -1,9 +1,9 @@
-import { ArrowUpIcon, GitBranchSolidIcon, PackageSolidIcon } from "@windesign-ds/react";
-import { Button, CopyButton, IconLinkButton, Link } from "@windesign-ds/react";
+import { ArrowUpIcon, GitBranchSolidIcon, PackageSolidIcon } from "@agenticuix/react";
+import { Button, CopyButton, IconLinkButton, Link } from "@agenticuix/react";
 import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
-const NPM_URL = "https://www.npmjs.com/package/@windesign-ds/react";
-const INSTALL = "npm install @windesign-ds/react @windesign-ds/styles";
+const NPM_URL = "https://www.npmjs.com/package/@agenticuix/react";
+const INSTALL = "npm install @agenticuix/react @agenticuix/styles";
 import { PATTERN_GROUPS, groupSlug } from "./routes";
 import { Wordmark } from "./site-header";
 import { SignInGate } from "./gated-code";
@@ -113,7 +113,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           </SignInGate>
           <div className="flex items-center gap-2">
             <IconLinkButton icon={GitBranchSolidIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" />
-            <IconLinkButton icon={PackageSolidIcon} size="small" href={NPM_URL} target="_blank" rel="noreferrer" aria-label="@windesign-ds/react on npm" />
+            <IconLinkButton icon={PackageSolidIcon} size="small" href={NPM_URL} target="_blank" rel="noreferrer" aria-label="@agenticuix/react on npm" />
           </div>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">

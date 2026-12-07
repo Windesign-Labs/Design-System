@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { CalendarDate, Time, getLocalTimeZone, isWeekend, today } from "@internationalized/date";
-import { CompassIcon, CompassSolidIcon, HomeIcon, HomeSolidIcon, InboxIcon, InboxSolidIcon, SearchIcon, UserIcon, UserSolidIcon } from "@windesign-ds/react";
+import { CompassIcon, CompassSolidIcon, HomeIcon, HomeSolidIcon, InboxIcon, InboxSolidIcon, SearchIcon, UserIcon, UserSolidIcon } from "@agenticuix/react";
 import {
   Avatar,
   AvatarGroup,
@@ -34,8 +34,8 @@ import {
   VirtualList,
   VisuallyHidden,
   toast,
-} from "@windesign-ds/react";
-import type { PhoneValue } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { PhoneValue } from "@agenticuix/react";
 import { useLocale } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 
@@ -183,8 +183,8 @@ function ProgressCircleDemo() {
   );
 }
 
-const SNIPPET = `import { Button } from "@windesign-ds/react";
-import { DownloadIcon } from "@windesign-ds/react";
+const SNIPPET = `import { Button } from "@agenticuix/react";
+import { DownloadIcon } from "@agenticuix/react";
 
 export function ExportButton() {
   return <Button leadingIcon={DownloadIcon}>Export</Button>;
@@ -194,7 +194,7 @@ function CodeBlockDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
       <CodeBlock code={SNIPPET} title="export-button.tsx" language="tsx" showLineNumbers highlightLines={[5]} />
-      <CodeBlock code="npm install @windesign-ds/react @windesign-ds/styles" language="bash" />
+      <CodeBlock code="npm install @agenticuix/react @agenticuix/styles" language="bash" />
     </div>
   );
 }
@@ -223,7 +223,7 @@ function TypographyDemo() {
         </Heading>
       </Stack>
       <Stack gap={2}>
-        <Text>Body copy in Inter. Install it with <Code>npm i @windesign-ds/react</Code>, then import what you need.</Text>
+        <Text>Body copy in Inter. Install it with <Code>npm i @agenticuix/react</Code>, then import what you need.</Text>
         <Text size="sm" tone="secondary">
           Secondary, smaller text for supporting detail.
         </Text>

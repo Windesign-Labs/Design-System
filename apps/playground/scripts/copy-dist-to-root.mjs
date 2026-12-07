@@ -12,4 +12,4 @@ const to = fileURLToPath(new URL("../../../dist", import.meta.url));
 
 rmSync(to, { recursive: true, force: true });
 cpSync(from, to, { recursive: true });
-console.log(`@windesign-ds/playground: copied build output to ${to}`);
+console.log(`@agenticuix/playground: copied build output to ${to}`);

@@ -88,7 +88,7 @@ for (const file of [...walk(join(root, "packages")), ...walk(join(root, "apps"))
   if (names.some((n) => !map[n])) continue;
   // Inside the React package the icons are a relative import; everywhere else they come from the package.
   const inReact = file.startsWith(join(root, "packages", "react", "src") + sep);
-  const from = inReact ? relative(dirname(file), iconsDir).split(sep).join("/").replace(/^(?!\.)/, "./") : "@windesign-ds/react";
+  const from = inReact ? relative(dirname(file), iconsDir).split(sep).join("/").replace(/^(?!\.)/, "./") : "@agenticuix/react";
   src = src.replace(/import\s*(type\s*)?\{([^}]*)\}\s*from\s*["']@remixicon\/react["'];?/g, (_, type, list) => {
     const parts = list.split(",").map((s) => s.trim()).filter(Boolean);
     const icons = [...new Set(parts.filter((p) => /^Ri[A-Z]/.test(p)).map((p) => map[p]))].sort();

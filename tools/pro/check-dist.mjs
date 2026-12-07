@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run before @windesign-ds/react is packed: the npm package is the free
+// Run before @agenticuix/react is packed: the npm package is the free
 // components only. Fails if a Smart UI Pro module or the design-team rules
 // made it into dist/.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -26,7 +26,7 @@ const leaked = pro
   .filter((base) => dist.has(`${base}.js`) || dist.has(`${base}.d.ts`));
 if (dist.has("pro.js") || dist.has("pro.d.ts")) leaked.push("pro");
 if (leaked.length) {
-  console.error(`@windesign-ds/react: Smart UI Pro is in dist/ (${leaked.slice(0, 5).join(", ")}${leaked.length > 5 ? "…" : ""}). The npm package is free only.`);
+  console.error(`@agenticuix/react: Smart UI Pro is in dist/ (${leaked.slice(0, 5).join(", ")}${leaked.length > 5 ? "…" : ""}). The npm package is free only.`);
   process.exit(1);
 }
-console.log(`@windesign-ds/react: dist/ is free only (${pro.length} Pro files checked).`);
+console.log(`@agenticuix/react: dist/ is free only (${pro.length} Pro files checked).`);

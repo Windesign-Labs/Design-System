@@ -1,5 +1,5 @@
 {
-  "name": "@windesign-ds/license-server",
+  "name": "@agenticuix/license-server",
   "private": true,
   "type": "module",
   "description": "Checks Smart UI Pro licence keys with Dodo Payments and serves Pro source to the CLI and MCP.",

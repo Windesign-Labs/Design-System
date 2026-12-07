@@ -4,18 +4,18 @@ import { dirname, join } from "node:path";
 
 /*
  * Smart UI Pro, for the MCP server. The licence is the same file the CLI keeps
- * (`npx windesign-ds login`), so activating in either place unlocks both. The
+ * (`npx agenticuix login`), so activating in either place unlocks both. The
  * agentic setup (design-team rules, intake, motion, principles, review
  * checklist) comes from the licence server, which checks the key with Dodo
  * Payments; it isn't in this package.
  */
 
 export const PRICING_URL = "https://design-system.189.72.183.155.sslip.io/#/pricing";
-const SERVER = (process.env.WINDESIGN_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
+const SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
 
 const configHome =
     process.env.XDG_CONFIG_HOME ?? (process.platform === "win32" ? process.env.APPDATA : undefined) ?? join(homedir(), ".config");
-const LICENSE_FILE = join(process.env.WINDESIGN_CONFIG_DIR ?? join(configHome, "windesign-ds"), "license.json");
+const LICENSE_FILE = join(process.env.AGENTICUIX_CONFIG_DIR ?? join(configHome, "agenticuix"), "license.json");
 
 export interface Licence {
     key: string;
@@ -24,7 +24,7 @@ export interface Licence {
 }
 
 export function currentLicence(): Licence | undefined {
-    const fromEnv = process.env.WINDESIGN_LICENSE_KEY?.trim();
+    const fromEnv = process.env.AGENTICUIX_LICENSE_KEY?.trim();
     if (fromEnv) return { key: fromEnv };
     if (!existsSync(LICENSE_FILE)) return undefined;
     try {
@@ -57,7 +57,7 @@ export async function activate(key: string): Promise<{ ok: boolean; message: str
         { mode: 0o600 },
     );
     rulesCache = undefined;
-    return { ok: true, message: `Smart UI Pro is active on this computer${data.product ? ` (${String(data.product)})` : ""}. Pro components install with npx windesign-ds@latest add <name>.` };
+    return { ok: true, message: `Smart UI Pro is active on this computer${data.product ? ` (${String(data.product)})` : ""}. Pro components install with npx agenticuix@latest add <name>.` };
 }
 
 export async function status(): Promise<{ licensed: boolean; valid: boolean; product?: string | null }> {

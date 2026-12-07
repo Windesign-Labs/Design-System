@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import tailwindBridge from "@windesign-ds/styles/tailwind.css?raw";
-import lightTokens from "@windesign-ds/tokens/json/light.json";
-import { cx, focusRingNative } from "@windesign-ds/react";
+import tailwindBridge from "@agenticuix/styles/tailwind.css?raw";
+import lightTokens from "@agenticuix/tokens/json/light.json";
+import { cx, focusRingNative } from "@agenticuix/react";
 
 /**
  * Foundation pages: the colour and type tokens, read straight from the

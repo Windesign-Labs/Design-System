@@ -1,7 +1,7 @@
 # Writing UI with Windesign
 
-Rules for code that uses the Windesign design system (`@windesign-ds/react`
-and `@windesign-ds/styles`). Follow them so what you build looks and behaves
+Rules for code that uses the Windesign design system (`@agenticuix/react`
+and `@agenticuix/styles`). Follow them so what you build looks and behaves
 like the rest of the system, in light and dark.
 
 ## 1. Use the components
@@ -9,8 +9,8 @@ like the rest of the system, in light and dark.
 - Before building a control, search for it (`search_components`) and use the
   component: Button, Select, Dialog, Menu, Tabs, DatePicker, Toast and the rest.
   Don't rebuild one from `<div>`s and classes.
-- Import everything from `@windesign-ds/react`, or from the copied source if
-  the project added components with `npx windesign-ds@latest add <name>`.
+- Import everything from `@agenticuix/react`, or from the copied source if
+  the project added components with `npx agenticuix@latest add <name>`.
 - Wrap the app once in `<ThemeProvider defaultTheme="light">`. It applies the
   theme and accent and remembers them.
 
@@ -56,7 +56,7 @@ like the rest of the system, in light and dark.
 ## 5. Accessibility
 
 - Use the system's focus styles: `focusRing`, `focusRingNative` and
-  `focusRingInset` from `@windesign-ds/react`. Never remove an outline
+  `focusRingInset` from `@agenticuix/react`. Never remove an outline
   (`outline-none`) without one of them.
 - Interactive pieces are built on React Aria. Style their states with its data
   attributes: `data-[hovered]`, `data-[pressed]`, `data-[selected]`,
@@ -67,7 +67,7 @@ like the rest of the system, in light and dark.
 ## 6. Motion
 
 - For the `motion` library, take easing and springs from `easing` and
-  `layoutSpring` in `@windesign-ds/react`, not inline bezier arrays.
+  `layoutSpring` in `@agenticuix/react`, not inline bezier arrays.
 - Respect reduced motion: the components already do.
 - Durations and easings only from the motion tokens (`duration-(--ds-motion-duration-*)`,
   `ease-standard`, `ease-enter`, `ease-glide`…); never `duration-300` or
@@ -89,5 +89,5 @@ like the rest of the system, in light and dark.
 - Before building, call `start_project` and ask the person its intake
   questions: branding assets, customizations, corner radius (show both
   options), themes, density.
-- After every deploy, run `npx windesign-ds check <url>` and fix every failure
+- After every deploy, run `npx agenticuix check <url>` and fix every failure
   (`get_review_checklist`).

@@ -23,7 +23,7 @@ import {
   toast,
   type SideNavItem,
   AutoSize,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { useGoogleAuth } from "./google-auth";
 import { iconNamed, useChromeIcons } from "./icon-catalog";
 import { FRAMEWORKS, MONO, NOTES, fileFor, snippet, type CodeInput, type Framework } from "./icon-code";
