@@ -125,8 +125,11 @@ adds to it rather than repeating it.
 - **Big areas never take a deep accent shade.** Dark accent shades (700+) on
   large fills read heavy and muddy. Large areas stay neutral; the accent is
   for small, interactive marks.
-- **The accent does not change between themes.** Same hue, same places.
-  (Reference; our accent ramp may adjust lightness for contrast, but not hue.)
+- **The base colour does not change between themes.** Same colour value,
+  same places, in light and dark (reference, and Jitu's standing direction:
+  one app, one base colour). Data and status colours stay the same too; they
+  are chosen to work on both. Only neutrals (surfaces, text greys, borders)
+  change tone between themes.
 
 ### 3.4 Data colours are separate from the brand
 - Charts use their own bright, clearly separated series colours, not shades of
@@ -140,7 +143,10 @@ adds to it rather than repeating it.
 
 ### 3.5 Status chips
 - **Light:** pastel background with dark text of the same hue.
-- **Dark:** deep, low-opacity tint of the hue with bright text of the same hue.
+- **Dark:** the reference switches to a deep, low-opacity tint with bright
+  text. **Our rule:** the chip's base colour stays the same value in both
+  themes; it sits at low opacity over the surface with readable text, so only
+  the surface under it changes.
 - This is what makes a mostly grey page feel lively: a few soft colour
   chips, not coloured cards.
 - Status colours: at least danger, warning, success (and info). If the

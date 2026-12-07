@@ -79,7 +79,8 @@ like the rest of the system, in light and dark.
   neutral surfaces stepped by tone (canvas, card shell, sunken panel,
   control); one accent in three to five interactive places per screen, never
   a deep accent on a big area; chart series from `seriesColor(n)`, bright in
-  both themes; status as soft chips plus a word; three text levels; no sticky
+  both themes; status as soft chips plus a word; three text levels; accent, chart and
+  status colours identical in light and dark (only neutrals change); no sticky
   top bar unless the reference has one; only what changed moves.
 - Follow a reference's layout pattern and contrast, never its colours.
 

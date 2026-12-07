@@ -75,8 +75,9 @@ come from [principles.md](principles.md); a "no" is a failure:
   places per screen, all interactive? No large area in a deep accent shade?
 - **Data and status (C5, C6):** chart series bright and separated in both
   themes? Status shown with soft chips plus a word, never coloured cards?
-- **Dark (C9):** each higher layer lighter, accent and chart colours the same
-  hue as in light, chips readable?
+- **Dark (C9):** each higher layer lighter, and the accent, chart and status
+  colours exactly the same values as in light (no brighter or darker version
+  per theme), chips readable?
 - **Layout (L3, L4, L6):** no sticky top bar unless the reference has one;
   title and key numbers top left; nothing reachable two ways on one screen?
 - Is the first screen balanced, with the most important content above 800px?

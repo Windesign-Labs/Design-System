@@ -94,8 +94,10 @@ consumes them.
     - **Colour:** neutral surfaces stepped by tone (surface order); one accent
       in three to five interactive places per screen, never a deep accent on a
       big area; chart series bright from `seriesColor(n)`, not accent shades;
-      status as soft chips plus a word; three text levels; dark is its own
-      theme where each higher layer is lighter. We take a reference's
+      status as soft chips plus a word; three text levels. The accent, chart
+      and status colours are the same values in light and dark (one app, one
+      base colour); only neutral surfaces, text greys and borders change, and
+      in dark each higher layer is lighter. We take a reference's
       contrast and layering, never its colours.
     - **Motion:** only what changed moves; a screen at rest is still; the
       transition matches what changed (cross-fade, grow from trigger, slide).

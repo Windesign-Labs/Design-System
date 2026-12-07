@@ -71,11 +71,15 @@ rule files say *how* the system is used; this one says *what good looks like*.
   controls 3:1, in light and dark, in every state. Judge colours on their real
   neighbours (a colour looks different on canvas, surface and sunken). New
   pairs go into `contrast-pairs.json`. (KB §3.1, §3.6)
-- **C9. Dark is its own theme.** In dark each higher layer is lighter, the
-  accent keeps its hue and its places, data colours stay bright, chips switch
-  to deep tint with bright text, borders do the separating. Never an inverted
-  light theme, never saturated colour on near-black. All of it through tokens,
-  never `dark:` classes. (KB §3.2, §3.6)
+- **C9. One base colour in both themes.** It is one app, so the accent, the
+  chart series and the status colours are the **same colour values in light
+  and dark**. Never a darker green in light and a brighter, "poppier" green in
+  dark, and no per-theme accent shades. Only the neutrals change between
+  themes: surfaces, text greys and borders. In dark each higher layer is
+  lighter and borders do the separating; it is never an inverted light theme.
+  A status chip is the base colour at low opacity over the surface with
+  readable text, built the same way in both themes. All of it through tokens,
+  never `dark:` classes. (KB §3.2, §3.3, §3.6)
 - **C10. Grayscale first.** Hierarchy must read in grayscale and in a 5–10px
   blur before colour is judged. If the important thing only stands out
   because of colour, fix size, weight or space. (KB §2, §3.1)
