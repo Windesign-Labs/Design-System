@@ -61,7 +61,8 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
     >
       <div className="flex flex-wrap items-center gap-3">
         <RadioGroup aria-label={ariaLabel} orientation="horizontal" value={isPreset ? accent : null} onChange={(value) => setAccent(value, origin())} className="flex flex-wrap gap-2.5">
-          {ACCENT_PRESETS.map((preset) => (
+          {/* Status hues are not offered as an accent; a custom colour is still possible. */}
+          {ACCENT_PRESETS.filter((preset) => !preset.hidden).map((preset) => (
             <Radio
               key={preset.id}
               value={preset.id}

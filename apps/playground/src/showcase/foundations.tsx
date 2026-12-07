@@ -29,15 +29,38 @@ const TEXT_STYLES = [...tailwindBridge.matchAll(TEXT_LINE)].map((m) => m[1]!).fi
 
 const GROUPS: { title: string; blurb: string; test: (name: string) => boolean }[] = [
   { title: "Surfaces", blurb: "Page, cards, wells and overlays. Use with bg-*.", test: (n) => /^(canvas|surface|sunken|muted|strong|scrim)/.test(n) },
-  { title: "Text and icons", blurb: "Use with text-*. Secondary text meets 4.5:1 on surfaces.", test: (n) => /^(fg|on-action|icon)/.test(n) },
+  { title: "Text and icons", blurb: "Use with text-*. Secondary text meets 4.5:1 on surfaces.", test: (n) => /^(fg|on-action|on-chart|icon)/.test(n) },
   { title: "Borders and focus", blurb: "Use with border-* and outline-*.", test: (n) => /^(line|separator|focus)/.test(n) },
   { title: "Status", blurb: "Success, danger and info: tinted backgrounds, foregrounds, solids and text.", test: (n) => n.startsWith("status-") },
   { title: "Tags", blurb: "Category pills: each pairs a background with its foreground.", test: (n) => n.startsWith("tag-") },
   { title: "Accent", blurb: "The one ramp exposed directly, for interactive emphasis. Follows the theme.", test: (n) => n.startsWith("accent-") },
-  { title: "Charts", blurb: "Categorical series 1–9 with hover shades, plus track, cursor and neutral.", test: (n) => n.startsWith("chart-") },
+  { title: "Charts", blurb: "Categorical series 1–9, one row each: the colour, its active step (hover, and fills under a white label) and its text step. Then track, cursor and neutral.", test: (n) => n.startsWith("chart-") },
 ];
 
-const grouped = GROUPS.map((g) => ({ ...g, tokens: COLORS.filter((c) => g.test(c.name)) }));
+/**
+ * Status and Charts are families, so each family gets its own row: a status
+ * with its tint, foreground, solid and text; a chart colour with its active
+ * and text steps. In raw order one family is split over several rows.
+ */
+const STATUS_ORDER = ["success", "warning", "danger", "info"];
+const STATUS_PART = ["", "-fg", "-solid", "-text"];
+const familyRows = (title: string, tokens: ColorToken[]): { columns: string; tokens: (ColorToken | null)[] } | null => {
+  const find = (name: string) => tokens.find((t) => t.name === name) ?? null;
+  if (title === "Status") {
+    return { columns: "sm:grid-cols-2 lg:grid-cols-4", tokens: STATUS_ORDER.flatMap((s) => STATUS_PART.map((part) => find(`status-${s}${part}`))) };
+  }
+  if (title === "Charts") {
+    const series = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => [find(`chart-${n}`), find(`chart-${n}-active`), find(`chart-${n}-text`)]);
+    const rest = tokens.filter((t) => !/^chart-\d/.test(t.name));
+    return { columns: "sm:grid-cols-3", tokens: [...series, ...rest] };
+  }
+  return null;
+};
+
+const grouped = GROUPS.map((g) => {
+  const tokens = COLORS.filter((c) => g.test(c.name));
+  return { ...g, tokens, rows: familyRows(g.title, tokens) };
+});
 const componentTokens = COLORS.filter((c) => !GROUPS.some((g) => g.test(c.name)));
 
 /** Primitive ramps, e.g. blue → [50…950]. */
@@ -115,11 +138,17 @@ export function ColorFoundation() {
             </h2>
             <p className="text-body-sm text-fg-secondary">{group.blurb}</p>
           </div>
-          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
-            {group.tokens.map((token) => (
-              <Swatch key={token.name} token={token} version={version} />
-            ))}
-          </ul>
+          {group.rows ? (
+            <ul className={cx("grid grid-cols-1 gap-1", group.rows.columns)}>
+              {group.rows.tokens.map((token, i) => (token ? <Swatch key={token.name} token={token} version={version} /> : <li key={i} aria-hidden />))}
+            </ul>
+          ) : (
+            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
+              {group.tokens.map((token) => (
+                <Swatch key={token.name} token={token} version={version} />
+              ))}
+            </ul>
+          )}
         </section>
       ))}
 
@@ -209,7 +238,12 @@ const styleOf = (name: string) => ({
   letterSpacing: `var(--ds-text-${name}-tracking)`,
 });
 
+// The largest styles get two or three words, so the sample is seen whole and never cut.
 const SPECIMEN: Record<string, string> = {
+  "display-2xl": "Good morning",
+  "display-xl": "Good morning",
+  "display-lg": "Good morning",
+  "display-md": "Sales this week",
   "display-sm": "$48,213",
   "title-lg-strong": "Quarterly revenue",
   "title-md-strong": "Workspace settings",

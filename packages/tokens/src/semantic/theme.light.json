@@ -14,7 +14,7 @@
       },
       "surface-hover": {
         "$type": "color",
-        "$value": "{color.paper.50}",
+        "$value": "{color.paper.100}",
         "$description": "background-primary-hover, dropdown-item-hover-background"
       },
       "surface-pressed": {
@@ -93,7 +93,7 @@
       },
       "danger": {
         "$type": "color",
-        "$value": "{color.red.600}"
+        "$value": "{color.red.700}"
       },
       "danger-placeholder": {
         "$type": "color",

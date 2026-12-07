@@ -427,7 +427,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Icons",
     group: "Foundations",
-    summary: "Remix Icon, line style, in three sizes, with the rules for naming and hiding them.",
+    summary: "Smart Icons, line style, in three sizes, with the rules for naming and hiding them.",
     imports: [],
     preview: () => <IconsPreview />,
     demo: () => <IconsFoundation />,
