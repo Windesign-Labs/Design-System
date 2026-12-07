@@ -10,6 +10,7 @@
     "prebuild": "npm run tokens && node scripts/icon-data.mjs --force",
     "build": "tsc -p tsconfig.json && vite build",
     "build:review": "vite build -c vite.review.config.ts",
+    "build:audit": "vite build -c vite.audit.config.ts",
     "postbuild": "node scripts/copy-dist-to-root.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",

@@ -26,3 +26,4 @@ packages/mcp/data/
 apps/playground/public/icon-data/
 tools/icon-forge/out/
 dist-review/
+dist-audit/
