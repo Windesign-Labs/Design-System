@@ -193,7 +193,7 @@ export function PillTab({
       )}
       <span
         className={cx(
-          "relative z-10 text-body-md-strong whitespace-nowrap",
+          "relative z-10 text-body-md-strong whitespace-nowrap transition-colors duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
           isSelected ? styles.selectedLabel[variant] : "text-fg-secondary",
         )}
       >

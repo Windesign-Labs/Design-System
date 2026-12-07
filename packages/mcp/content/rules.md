@@ -23,6 +23,11 @@ like the rest of the system, in light and dark.
   down, a well); controls in a panel `bg-surface` again. `<Card
   variant="framed">` with `<CardPanel>` does this by default, so don't
   recolour the shell or the panel.
+- One base colour in both themes: the brand colour (primary button, logo
+  tile, hero card, selected marks) is the same accent step in light and dark.
+  Use the `action-primary` tokens or `accent-600`; never a darker step in
+  light and a brighter one in dark. Data and status hues stay the same too;
+  only surfaces, text and soft tints change with the theme.
 - Text: `text-fg`, `text-fg-secondary`, `text-fg-tertiary`,
   `text-fg-disabled`, and `text-on-action` on filled buttons.
 - Borders: `border-line`, `border-line-control`; focus: `outline-focus`.

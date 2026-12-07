@@ -256,7 +256,9 @@
    on hover the edge stays put and the face fills one step, like the
    secondary Button. Inking the edge to full text colour read as too loud. */
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
-  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--ds-motion-duration-moderate);
+  transition-timing-function: var(--ds-motion-easing-out);
 }
 
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):hover:not(:disabled, [data-disabled]) {

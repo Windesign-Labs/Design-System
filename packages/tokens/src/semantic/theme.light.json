@@ -721,15 +721,15 @@
       "primary": {
         "default": {
           "$type": "gradient",
-          "$value": "linear-gradient({color.accent.700}, {color.accent.700})"
+          "$value": "linear-gradient({color.accent.600}, {color.accent.600})"
         },
         "hover": {
           "$type": "gradient",
-          "$value": "linear-gradient({color.accent.800}, {color.accent.800})"
+          "$value": "linear-gradient({color.accent.700}, {color.accent.700})"
         },
         "pressed": {
           "$type": "gradient",
-          "$value": "linear-gradient({color.accent.900}, {color.accent.900})"
+          "$value": "linear-gradient({color.accent.800}, {color.accent.800})"
         },
         "disabled": {
           "$type": "gradient",

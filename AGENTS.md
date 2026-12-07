@@ -22,6 +22,12 @@ consumes them.
    in a panel go back to `bg-surface`. `<Card variant="framed">` and
    `<CardPanel>` do this by default: don't give a card shell `bg-muted` or
    another grey, and don't put a `bg-surface` panel in a `bg-surface` shell.
+   **One base colour in both themes.** The brand colour of an app (primary
+   button, logo tile, hero card, selected marks) is the same accent step in
+   light and dark: the `action-primary` tokens do this, so use them, or
+   `accent-600`, and never a darker step in light and a brighter one in dark.
+   Data series and status colours stay the same hue in both themes too; only
+   surfaces, text and soft tints change with the theme.
    Charts take series colours from `seriesColor(n)` / `SERIES_SWATCH` (the
    `color.chart.*` tokens) in `@windesign-ds/react`, and build cards on `ChartCard`.
 3. **No arbitrary design values.** No `p-[13px]`, `rounded-[7px]`,
