@@ -733,12 +733,19 @@
   [data-theme="dark"] .bui-card-framed .bui-card-panel {
     background-color: var(--ds-color-bg-sunken);
   }
+  /* Dark only: on the darker panel a table row answers with a light wash, not the brighter surface step. */
+  [data-theme="dark"] .bui-card-framed .bui-card-panel .bui-table tbody tr[data-hovered] {
+    background-color: color-mix(in oklab, var(--ds-color-text-primary) 4%, transparent);
+  }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .bui-card-framed {
       background-color: var(--ds-color-bg-surface);
     }
     :root:not([data-theme="light"]) .bui-card-framed .bui-card-panel {
       background-color: var(--ds-color-bg-sunken);
+    }
+    :root:not([data-theme="light"]) .bui-card-framed .bui-card-panel .bui-table tbody tr[data-hovered] {
+      background-color: color-mix(in oklab, var(--ds-color-text-primary) 4%, transparent);
     }
   }
   /* Anything else that sits in the shell's 4px inset (a metric tile, a
