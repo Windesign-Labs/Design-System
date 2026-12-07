@@ -231,7 +231,7 @@ function AnimatedTreeCollection({ collection, ...props }: ComponentProps<typeof 
   return (
     <AnimatePresence initial={false}>
       {Array.from(collection).filter((node) => node.type !== "content").map((node) => (
-        <AnimatedTreeRow key={node.key} state={state}>
+        <AnimatedTreeRow key={node.key} state={state} order={node.index}>
           {node.render?.(node)}
         </AnimatedTreeRow>
       ))}
@@ -298,7 +298,7 @@ function TreeGuides({ state, id, level, expanded, branchWidth, direction }: {
   );
 }
 
-function AnimatedTreeRow({ state, children }: { state: TreeState; children: ReactNode }) {
+function AnimatedTreeRow({ state, order = 0, children }: { state: TreeState; order?: number; children: ReactNode }) {
   const isPresent = useIsPresent();
   const reduceMotion = useReducedMotion();
   const [lastPresentState, setLastPresentState] = useState(state);
@@ -316,7 +316,13 @@ function AnimatedTreeRow({ state, children }: { state: TreeState; children: Reac
       initial={reduceMotion ? false : { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -4, filter: "blur(4px)" }}
       animate={{ height: "auto", paddingTop: 1, paddingBottom: 1, opacity: 1, y: 0, filter: "blur(0px)" }}
       exit={{ height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
-      transition={{ duration: reduceMotion ? 0 : 0.28, ease: [...easing.enter] }}
+      // Height opens at once so the rows below glide; each row then fades in
+      // a beat after the one above it. Leaving, they go together.
+      transition={(() => {
+        const base = { duration: reduceMotion ? 0 : 0.28, ease: [...easing.enter] as [number, number, number, number] };
+        const late = { ...base, delay: reduceMotion || !isPresent ? 0 : Math.min(order, 8) * 0.035 };
+        return { ...base, opacity: late, y: late, filter: late };
+      })()}
     >
       <TreeStateContext.Provider value={isPresent ? state : lastPresentState}>
         {children}

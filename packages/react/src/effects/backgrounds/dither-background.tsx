@@ -48,7 +48,7 @@ export function DitherBackground({ pixel = 3, tone = "ink", strength = 0.35, scr
   );
   return (
     <div aria-hidden className={cx("pointer-events-none absolute inset-0", className)}>
-      <canvas ref={canvas} className="absolute inset-0 size-full" />
+      <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
       {scrim && <div className="content-scrim" />}
     </div>
   );

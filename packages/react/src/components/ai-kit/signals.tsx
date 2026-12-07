@@ -259,7 +259,7 @@ export function StepLoader({ steps, current, variant = "ring", defaultOpen = fal
       </button>
       <div className={cx("grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
         <ol className="min-h-0 overflow-hidden" aria-label="Steps">
-          <div className="flex flex-col gap-1 border-t border-line px-3 py-2.5">
+          <div data-open={open} className="bui-stagger flex flex-col gap-1 border-t border-line px-3 py-2.5">
             {steps.map((s, i) => (
               <li key={s} className={cx("flex items-center gap-2.5 py-0.5 text-body-sm", EASE_COLOR, i < current ? "text-fg-secondary" : i === current ? "text-fg" : "text-fg-tertiary")}>
                 <span className="grid size-4 shrink-0 place-items-center">
@@ -410,7 +410,7 @@ export function ThinkingSteps({ steps, summary, foldWhenDone = true, className }
         {/* Folding is the grid track; inside it the list eases to its new height as steps and details arrive. */}
         <div className="min-h-0 overflow-hidden">
         <AutoSize axis="height">
-        <ol className="ps-2" aria-label="Thinking steps">
+        <ol data-open={open} className="bui-stagger ps-2" aria-label="Thinking steps">
           {steps.map((s, i) => {
             const next = steps[i + 1];
             const tone = s.status === "done" ? "bg-status-success-solid" : s.status === "retrying" ? "bg-status-warning-solid" : s.status === "running" ? "bg-accent-600" : "bg-line-field";
@@ -532,7 +532,7 @@ export function JobToast({ state, title, detail, steps, fix, action, onClose, cl
       {steps?.length ? (
         <div className={cx("grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <ol className="min-h-0 overflow-hidden">
-            <div className="mt-2.5 flex flex-col gap-1 border-t border-line ps-8 pt-2.5">
+            <div data-open={open} className="bui-stagger mt-2.5 flex flex-col gap-1 border-t border-line ps-8 pt-2.5">
               {steps.map((s) => (
                 <li key={s.label} className={cx("flex items-center gap-2 text-caption", EASE_COLOR, s.done ? "text-fg-secondary" : "text-fg-tertiary")}>
                   {s.done ? <CheckIcon className="size-3.5 shrink-0 text-status-success-fg" aria-label="Done" /> : <span className="grid size-3.5 shrink-0 place-items-center"><span className="size-1.5 rounded-full bg-line-field" /></span>}

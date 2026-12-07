@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNo
 import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import type { IconComponent } from "../button/button";
 import { focusRingNative } from "../../recipes/focus-ring";
+import { Expand } from "../../motion/expand";
 import { cx } from "../../utils/cx";
 
 /**
@@ -56,7 +57,7 @@ const ROW = cx(
 /* Hover fades in and out on the row itself; only the current-page tile slides. */
 const ROW_HOVER = "hover:bg-fg/5 hover:text-fg";
 
-function NavRow({ item, depth, currentId, onNavigate, order = 0, shown = true }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"]; order?: number; shown?: boolean }) {
+function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
   const childrenId = useId();
   const [open, setOpen] = useState(() => contains(item, currentId) && item.id !== currentId);
   const Icon = item.icon;
@@ -70,17 +71,10 @@ function NavRow({ item, depth, currentId, onNavigate, order = 0, shown = true }:
     </>
   );
 
-  // Rows inside a group fade and drop in one after another as it opens, and leave together as it closes.
-  const appear = cx(
-    "transition-[opacity,translate] ease-enter motion-reduce:transition-none",
-    shown ? "translate-y-0 opacity-100 duration-(--ds-motion-duration-move)" : "-translate-y-1 opacity-0 duration-(--ds-motion-duration-base)",
-  );
-  const appearDelay = depth > 0 && shown ? { transitionDelay: `${60 + order * 35}ms` } : undefined;
-
   if (item.items?.length) {
     const holdsCurrent = contains(item, currentId);
     return (
-      <li className={depth > 0 ? appear : undefined} style={appearDelay}>
+      <li>
         <button
           type="button"
           aria-expanded={open}
@@ -92,27 +86,18 @@ function NavRow({ item, depth, currentId, onNavigate, order = 0, shown = true }:
           {body}
           <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
         </button>
-        {/* The group's height eases open and shut (0fr to 1fr) instead of popping. */}
-        <div
-          data-slot="group"
-          inert={!open}
-          className={cx(
-            "grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
-            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-          )}
-        >
-          <ul id={childrenId} className="flex min-h-0 flex-col gap-0.5 overflow-hidden pt-0.5">
-            {item.items.map((child, i) => (
-              <NavRow key={child.id} item={child} depth={depth + 1} currentId={currentId} onNavigate={onNavigate} order={i} shown={open && shown} />
-            ))}
-          </ul>
-        </div>
+        {/* Height eases open and shut; the rows arrive one after another and leave together. */}
+        <Expand as="ul" id={childrenId} open={open} className="flex flex-col gap-0.5 [&>li:first-child]:mt-0.5">
+          {item.items.map((child) => (
+            <NavRow key={child.id} item={child} depth={depth + 1} currentId={currentId} onNavigate={onNavigate} />
+          ))}
+        </Expand>
       </li>
     );
   }
 
   return (
-    <li className={depth > 0 ? appear : undefined} style={appearDelay}>
+    <li>
       <a
         href={item.href ?? "#"}
         aria-current={current ? "page" : undefined}

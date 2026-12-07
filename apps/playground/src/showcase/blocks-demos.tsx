@@ -188,7 +188,18 @@ export const SettingsPreview = () => (
 // ─── Sidebar ───────────────────────────────────────────────────────────────
 
 // In-page anchors, so picking a row changes the selection instead of leaving the docs.
-const DEMO_NAV = DASHBOARD_NAV.map((item) => ({ ...item, href: `#nav-${item.key}` }));
+const DEMO_NAV = DASHBOARD_NAV.map((item) => ({
+  ...item,
+  href: `#nav-${item.key}`,
+  // One group, to show a row that opens: its pages arrive one after another.
+  ...(item.key === "finance" && {
+    items: [
+      { key: "finance-history", label: "History", href: "#nav-finance-history" },
+      { key: "finance-invoices", label: "Invoices", href: "#nav-finance-invoices" },
+      { key: "finance-reports", label: "Reports", href: "#nav-finance-reports" },
+    ],
+  }),
+}));
 
 export function SidebarDemo() {
   const [selected, setSelected] = useState("home");
@@ -199,7 +210,7 @@ export function SidebarDemo() {
     setSelected(link.getAttribute("href")!.slice("#nav-".length));
   };
   return (
-    <div className="h-183 w-65" onClickCapture={onClickCapture}>
+    <div className="h-200 w-65" onClickCapture={onClickCapture}>
       <DashboardSidebar fluid showThemeToggle={false} items={DEMO_NAV} selected={selected} />
     </div>
   );

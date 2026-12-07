@@ -168,6 +168,40 @@
   );
 }
 
+/* Expanding groups. Anything a chevron opens in the flow of the page (a
+   navigation group, a tree branch, a list of sources or steps) eases its
+   height open and shut, so what sits below glides down and back up, and its
+   options arrive one after another (35ms apart) and leave together.
+   `.bui-stagger` goes on the list, with `data-open` following the group; the
+   <Expand> helper sets both. */
+.bui-stagger > * {
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition-property: opacity, translate, color, background-color;
+  transition-duration: var(--ds-motion-duration-base);
+  transition-timing-function: var(--ds-motion-easing-enter);
+}
+.bui-stagger[data-open="true"] > * {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: var(--ds-motion-duration-move);
+  transition-delay: calc(60ms + var(--bui-stagger-i, 8) * 35ms), calc(60ms + var(--bui-stagger-i, 8) * 35ms), 0ms, 0ms;
+}
+.bui-stagger > :nth-child(1) { --bui-stagger-i: 0; }
+.bui-stagger > :nth-child(2) { --bui-stagger-i: 1; }
+.bui-stagger > :nth-child(3) { --bui-stagger-i: 2; }
+.bui-stagger > :nth-child(4) { --bui-stagger-i: 3; }
+.bui-stagger > :nth-child(5) { --bui-stagger-i: 4; }
+.bui-stagger > :nth-child(6) { --bui-stagger-i: 5; }
+.bui-stagger > :nth-child(7) { --bui-stagger-i: 6; }
+.bui-stagger > :nth-child(8) { --bui-stagger-i: 7; }
+@media (prefers-reduced-motion: reduce) {
+  .bui-stagger > * {
+    translate: 0 0;
+    transition: none;
+  }
+}
+
 /* Ambient effects rest by default. A decorative loop (marquee, beam, orbit,
    drifting background) runs only while it is on screen, and pauses while the
    pointer or keyboard focus is on it, so the page comes to rest when someone

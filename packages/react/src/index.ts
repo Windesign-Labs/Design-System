@@ -68,6 +68,7 @@ export { ChevronDownSmall, ChevronLeft16, ChevronRight16, ChevronRightSmall, Che
 export * from "./icons";
 export { duration, easing, effectDuration, layoutSpring } from "./motion/tokens";
 export { AutoSize, type AutoSizeProps } from "./motion/auto-size";
+export { Expand, EXPAND_TRACK, type ExpandProps } from "./motion/expand";
 export { focusRing, focusRingInset, focusRingNative } from "./recipes/focus-ring";
 export { cx } from "./utils/cx";
 

@@ -494,7 +494,7 @@ function AgentRow({ node, depth, open, onToggle, active, grand, showCost }: { no
       </div>
       {kids.length > 0 && (
         <div className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-          <ul className="relative min-h-0 overflow-hidden">
+          <ul data-open={isOpen} className="bui-stagger relative min-h-0 overflow-hidden">
             <span aria-hidden className="absolute top-0 bottom-3 w-px bg-line" style={{ insetInlineStart: `calc(1.125rem + ${depth} * var(--tree-indent))` }} />
             {kids.map((c) => <AgentRow key={c.id} node={c} depth={depth + 1} open={open} onToggle={onToggle} active={active} grand={grand} showCost={showCost} />)}
           </ul>

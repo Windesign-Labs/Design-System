@@ -428,7 +428,7 @@ export function SourcePile({ sources, peek = 4, defaultOpen = false, className }
             {kinds.map((k) => <SegmentedControlItem key={k} id={k}>{k}</SegmentedControlItem>)}
           </SegmentedControl>
         )}
-        <ol className="flex flex-col gap-1" aria-label="Sources">
+        <ol data-open={open} className="bui-stagger flex flex-col gap-1" aria-label="Sources">
           {sources.map((s, i) => kind !== "all" && s.kind !== kind ? null : (
             <li key={`${s.title}-${i}`} className="min-w-0 animate-reveal">
               <div className="flex w-full min-w-0 items-center gap-2.5 rounded-item px-2 py-1.5">
