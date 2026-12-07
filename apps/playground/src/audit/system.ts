@@ -1,0 +1,145 @@
+import type { SystemIssue } from "./types";
+
+const o = (label: string, detail: string) => ({ label, detail });
+
+/* Issues that show up in many components. Decided once here; each component
+   that shows the issue links back. */
+export const SYSTEM: SystemIssue[] = [
+  {
+    id: "accent-theme",
+    title: "The accent is a different blue in light and dark",
+    rules: ["C9"],
+    severity: "high",
+    problem:
+      "Primary buttons and other accent fills use one blue in light and a lighter blue in dark. Your direction is one base colour for the whole app, with only the neutral tones changing.",
+    evidence: "Measured fill: light rgb(39, 69, 245) (accent-600), dark rgb(56, 97, 255) (accent-500).",
+    options: [
+      o("One accent value in both themes", "Pick the step that passes contrast with white text on both surfaces and use it everywhere. The analytics redesign PR already moves this way, so this records the decision for every component."),
+      o("Keep two steps", "Leave it as it is and reword rule C9 to allow a lighter accent in dark."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "two-accents",
+    title: "Two accent blues inside the light theme",
+    rules: ["C3", "C9"],
+    severity: "medium",
+    problem:
+      "In light, Button fills with the darker blue while Checkbox, Radio, Switch, Slider and Stepper fill with the lighter blue. Side by side (a form with a Save button, a drawer with radios) the two blues are visible.",
+    evidence: "Light theme: Button rgb(39, 69, 245), Radio and Stepper rgb(56, 97, 255).",
+    options: [
+      o("Selection controls use the Button blue", "Checkbox, Radio, Switch, Slider and Stepper move to the same token as the primary Button."),
+      o("Everything moves to the lighter blue", "Button changes instead. White text on it must still pass 4.5:1, which needs checking."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "accent-text-dark",
+    title: "Accent text and icons: three different answers in dark",
+    rules: ["C8", "C9"],
+    severity: "high",
+    problem:
+      "Accent-coloured text on a dark surface fails contrast, and components solve it three ways. Links keep the accent and fail. Tabs and tertiary buttons switch to a pale lavender. Alert and Tour actions, the copy icon and the Schedule arrows drop the accent and go white or grey. So the same kind of element looks different from one component to the next, and some are hard to read.",
+    evidence: "Link, Link Button, Hover Card mention and the Stepper number measure 3.44:1 in dark (4.5:1 needed).",
+    options: [
+      o("One text-accent token", "The same hue, one lighter step in dark, used only for text and icons (links, tertiary buttons, selected tab, copy icon). Fills stay identical in both themes. This bends rule C9 for text only, because one value cannot pass on both white and dark."),
+      o("Neutral text, accent underline", "Links and tertiary actions use the normal text colour in both themes and show the accent as an underline or icon. Fully consistent, but links are quieter."),
+      o("Leave it", "Accept the 3.44:1 links in dark."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "status-theme",
+    title: "Status colours change between light and dark",
+    rules: ["C9", "C6"],
+    severity: "medium",
+    problem:
+      "Warning is dark orange in light and yellow in dark. Danger, success and info also shift. Chips go from pale tint with dark text to deep tint with bright text. The status reads as a different colour in each theme.",
+    evidence: "Meter and Timeline warning: light rgb(187, 77, 0), dark rgb(255, 185, 0). Danger: light rgb(231, 0, 11), dark rgb(251, 44, 54).",
+    options: [
+      o("Same value for icons, dots and bars", "One mid-tone per status that passes 3:1 on both surfaces, like the new chart palette. Chip text keeps a theme-specific step, because text on a tint cannot use one value in both themes and still pass 4.5:1."),
+      o("Keep per-theme values", "Reword rule C9 to say the hue stays and the lightness may shift for contrast."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "selected-states",
+    title: "Selected looks different in almost every component",
+    rules: ["C3", "K7", "C9"],
+    severity: "medium",
+    problem:
+      "The same state, selected, has many looks. Segmented Control, Toggle Button and Side Navigation use a bordered tile. Tabs use accent text with an underline. Pill Tabs and Calendar use a pale wash in light and a deep solid block in dark. Tag Group uses solid accent. Pagination uses a wash that is almost invisible. Button Group offers four looks.",
+    options: [
+      o("Two patterns only", "Bordered tile for switchers and pickers (segmented, pills, pagination, tags, button group). Accent underline for page-level tabs. Solid accent only for a single strong choice, such as the chosen day in a calendar."),
+      o("Solid accent everywhere", "Every selected item is a solid accent fill. Simple, but it puts many accent marks on a screen, against rule C3."),
+      o("Leave it", "Each component keeps its own look."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "small-targets",
+    title: "Small click targets on close, remove and link elements",
+    rules: ["S3"],
+    severity: "medium",
+    problem: "Close and remove buttons are 20×20 and text links are 20px tall. The rule is at least 24×24, and 44 on touch.",
+    evidence: "Close Button xs 20×20, tag remove 20×20, Tree View chevron 20×20, Citation marker 16×16, links 20px tall.",
+    options: [
+      o("Keep the look, grow the hit area", "An invisible 24×24 hit area around each small control (44 on touch). Nothing moves visually."),
+      o("Raise the visual minimum to 24", "The xs sizes become 24px. Slightly larger chips and notification headers."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "tiny-text",
+    title: "Text smaller than 11px",
+    rules: ["T1", "C8"],
+    severity: "low",
+    problem: "A few components set 9 or 10px text, below the smallest step of the type scale.",
+    evidence: "Avatar initials 9 and 10px on xs and sm, Bottom Navigation badge 10px, Progress Circle label 10px.",
+    options: [
+      o("Minimum 11px", "Raise these to the caption step. On the xs avatar show an icon instead of initials."),
+      o("Accept for the smallest sizes", "Leave them and note the exception in the type rule."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "disabled-accent",
+    title: "Disabled accent controls stay blue in light",
+    rules: ["C3", "C9"],
+    severity: "low",
+    problem: "A disabled primary or tertiary action is a pale blue in light but neutral grey in dark. In light it still reads as an accent mark and can look clickable.",
+    evidence: "Button (disabled primary), Countdown (Reset), Feedback Sheet (Send feedback).",
+    options: [
+      o("Neutral disabled in both themes", "Muted fill and muted text, no accent hue."),
+      o("Keep the accent hue in both", "Make dark match light with a dimmed accent."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "required-mark",
+    title: "Required fields use a red asterisk",
+    rules: ["K3"],
+    severity: "low",
+    problem: "Required fields are marked with a red asterisk. The rule from the books is the opposite: most fields are required, so mark the optional ones. The asterisk is also a colour-only cue.",
+    evidence: "Form, Checkbox Group, Date Field.",
+    options: [
+      o("Mark optional instead", "Labels show (optional) where it applies. No asterisk."),
+      o("Keep the asterisk", "Add a one-line legend to forms and reword rule K3."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "neutral-tint",
+    title: "Neutrals carry a blue tint",
+    rules: ["C2"],
+    severity: "low",
+    problem:
+      "The neutral scale is a cool blue-grey by design. In light, sunken panels and borders look bluish. In dark, the surfaces read as navy more than grey. This does not break a rule as written, so it is your call as the designer.",
+    options: [
+      o("Keep the cool tint", "It is part of the look. No change."),
+      o("Halve the tint", "Lower the chroma of the neutral scale so surfaces read as grey with a slight cool cast."),
+      o("Pure grey", "Remove the tint fully."),
+    ],
+    recommended: 0,
+  },
+];
