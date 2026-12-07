@@ -10,8 +10,8 @@ import { dirname, join } from "node:path";
  * Payments; it isn't in this package.
  */
 
-export const PRICING_URL = "https://design-system.189.72.183.155.sslip.io/#/pricing";
-const SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
+export const PRICING_URL = "https://agenticuid.dev/#/pricing";
+const SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.agenticuid.dev").replace(/\/$/, "");
 
 const configHome =
     process.env.XDG_CONFIG_HOME ?? (process.platform === "win32" ? process.env.APPDATA : undefined) ?? join(homedir(), ".config");
