@@ -471,35 +471,35 @@
       },
       "2": {
         "$type": "color",
-        "$value": "{color.terracotta.600}"
+        "$value": "{color.orange.600}"
       },
       "3": {
         "$type": "color",
-        "$value": "{color.yellow.700}"
+        "$value": "{color.violet.500}"
       },
       "4": {
         "$type": "color",
-        "$value": "{color.sky.700}"
+        "$value": "{color.amber.600}"
       },
       "5": {
         "$type": "color",
-        "$value": "{color.purple.600}"
+        "$value": "{color.sky.600}"
       },
       "6": {
         "$type": "color",
-        "$value": "{color.emerald.700}"
+        "$value": "{color.pink.500}"
       },
       "7": {
         "$type": "color",
-        "$value": "{color.rose.600}"
+        "$value": "{color.green.600}"
       },
       "8": {
         "$type": "color",
-        "$value": "{color.lime.800}"
+        "$value": "{color.fuchsia.500}"
       },
       "9": {
         "$type": "color",
-        "$value": "{color.indigo.600}"
+        "$value": "{color.red.500}"
       },
       "track": {
         "$type": "color",
@@ -523,42 +523,42 @@
       },
       "2-active": {
         "$type": "color",
-        "$value": "{color.terracotta.700}",
+        "$value": "{color.orange.700}",
         "$description": "Hover emphasis for series 2"
       },
       "3-active": {
         "$type": "color",
-        "$value": "{color.yellow.800}",
+        "$value": "{color.violet.600}",
         "$description": "Hover emphasis for series 3"
       },
       "4-active": {
         "$type": "color",
-        "$value": "{color.sky.800}",
+        "$value": "{color.amber.700}",
         "$description": "Hover emphasis for series 4"
       },
       "5-active": {
         "$type": "color",
-        "$value": "{color.purple.700}",
+        "$value": "{color.sky.700}",
         "$description": "Hover emphasis for series 5"
       },
       "6-active": {
         "$type": "color",
-        "$value": "{color.emerald.800}",
+        "$value": "{color.pink.600}",
         "$description": "Hover emphasis for series 6"
       },
       "7-active": {
         "$type": "color",
-        "$value": "{color.rose.700}",
+        "$value": "{color.green.700}",
         "$description": "Hover emphasis for series 7"
       },
       "8-active": {
         "$type": "color",
-        "$value": "{color.lime.900}",
+        "$value": "{color.fuchsia.600}",
         "$description": "Hover emphasis for series 8"
       },
       "9-active": {
         "$type": "color",
-        "$value": "{color.indigo.700}",
+        "$value": "{color.red.600}",
         "$description": "Hover emphasis for series 9"
       }
     },
