@@ -25,8 +25,15 @@ COPY tools/pro/overlay.mjs tools/pro/
 RUN npm ci --no-audit --no-fund
 
 COPY . .
-# Pro previews need the Smart UI Pro source: the private `pro` submodule, which
-# Coolify checks out with the repository. Fail loudly without it.
+# The Smart UI Pro source is in the private repo Windesign-Labs/smart-ui-pro.
+# Coolify clones only this public repo, so fetch Pro with a read-only deploy key
+# (build variable PRO_DEPLOY_KEY; PRO_REF picks a branch or tag), then copy it
+# into packages/react. The build fails without it. This stage is thrown away,
+# so the key never reaches the image that runs.
+RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client ca-certificates && rm -rf /var/lib/apt/lists/*
+ARG PRO_DEPLOY_KEY=""
+ARG PRO_REF="main"
+RUN PRO_DEPLOY_KEY="$PRO_DEPLOY_KEY" PRO_REF="$PRO_REF" node tools/pro/fetch.mjs
 RUN node tools/pro/overlay.mjs --require
 
 ARG VITE_GOOGLE_CLIENT_ID=""
