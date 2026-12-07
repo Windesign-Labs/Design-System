@@ -949,7 +949,7 @@ export const AUDIT: Record<string, Audit> = {
   "splash-cursor": clean("Nothing shows at rest.", "Pointer-driven effect: the scan looked at the resting state only."),
   "pixel-trail": clean("Nothing shows at rest.", "Pointer-driven effect: the scan looked at the resting state only."),
   globe: { good: "Stops under reduced motion.", findings: [S("ambient-motion", "The globe turns forever.")] },
-  "world-map": clean("Labels are 11px, the smallest allowed size, and readable."),
+  "world-map": clean("Labels are 11px and readable."),
   "icon-cloud": { good: "Stops under reduced motion.", findings: [S("ambient-motion", "The cloud turns forever.")] },
   "orbiting-circles": { findings: [S("ambient-motion", "The icons orbit forever."), S("two-accents", "The centre uses the lighter blue.")] },
   "tilted-marquee": { good: "Stops under reduced motion.", findings: [S("ambient-motion", "The largest moving area in the system: 10.5% of pixels change at rest.")] },
@@ -1219,4 +1219,429 @@ export const AUDIT: Record<string, Audit> = {
     unchecked: "Event names are cut at this width (Design revi…); a wider layout was not checked.",
   },
   composer: { good: "The field, the model picker and the context meter are one compact row, and the hint line says the keys.", findings: [S("disabled-accent", "Send is a pale accent while the field is empty.")] },
+  // ─── Charts ──────────────────────────────────────────────
+  "revenue-chart": {
+    good: "The headline number, the change chip and last year's value sit together, and last year is a quiet dashed line.",
+    findings: [S("chart-status-hues", "The Orders card next to Revenue draws This year in red while the chip says +20%.")],
+  },
+  "activity-rings": {
+    good: "Each ring has a named row with the value and the goal next to it.",
+    findings: [
+      F(
+        "overlaps",
+        "T3 L5",
+        "medium",
+        "Two things sit on top of each other. The 71.6% in the middle is wider than the hole, so the inner ring runs through the number. In the calendar card the October 2026 chip covers the first two weekday letters.",
+        "Seen in light and dark at 1440px. The header above the rings already says 71.6%.",
+        [
+          ["Take the number out of the hole", "The header already shows 71.6%, so the hole stays empty. The month chip moves above the weekday row."],
+          ["Thinner rings", "Keep the number in the middle and make the rings thinner so the hole fits it."],
+        ],
+      ),
+      S("chart-oranges", "Active minutes and Water are orange and amber, side by side."),
+      S("tiny-text", "The day numbers inside the small rings are 10px."),
+    ],
+  },
+  "area-chart": clean("Three series with a legend, and Stacked, Overlap and 100% are one switch."),
+  "bar-list": clean("Each bar has its label inside, with the value and the share at the right in tabular digits."),
+  "combo-chart": {
+    good: "Bars and a dashed line are easy to tell apart, and three summary tiles give the numbers.",
+    findings: [
+      F(
+        "unnamed-axes",
+        "K5 L4",
+        "medium",
+        "The chart has two scales: a count on the left and a percent on the right. Nothing says which series belongs to which side, so the dashed line can be read against the wrong scale.",
+        "",
+        [
+          ["Name each axis", "A small title above each axis, with the series dot: Signups on the left, Converted on the right."],
+          ["Colour the axis numbers", "The tick numbers take the colour of their series."],
+        ],
+      ),
+    ],
+  },
+  contributions: clean("One colour in five steps with a Less to More key, and months and weekdays are labelled."),
+  "earnings-chart": clean("This year is the series colour and last year is neutral grey, so the eye goes to the current period."),
+  "funnel-chart": clean("One colour for one measure, and the step-to-step rates are written above the flow."),
+  "heatmap-chart": clean("One colour in steps with a scale key, and the busiest slot is named in the subtitle."),
+  "line-chart": {
+    good: "One series, with range and shape switches that are clearly labelled.",
+    findings: [
+      F(
+        "unlabelled-target",
+        "K5",
+        "low",
+        "A dashed line crosses the chart at the target, but it has no label. The subtitle says target 250 ms, and the axis has no 250 tick, so a person has to guess what the line is.",
+        "",
+        [
+          ["Label the line", "Target 250 ms is written at the right end of the dashed line."],
+          ["Add it to a legend", "A legend row: a dashed sample and the word Target."],
+        ],
+      ),
+    ],
+  },
+  "most-active-days": {
+    good: "The selected day is marked and its date is the headline.",
+    findings: [
+      F(
+        "day-hover",
+        "K4",
+        "low",
+        "Each day is a button, but in light pointing at one changes almost nothing. The hover tone is white and the card behind it is almost white.",
+        "QA hover check, light, 1440px: 16 day buttons change almost nothing on hover. In dark the same check passes.",
+        [
+          ["Muted hover tone", "The day takes the muted tone on hover, which shows on the card in both themes."],
+          ["Ring on hover", "A thin outline appears around the day."],
+        ],
+      ),
+      S("chart-oranges", "Active minutes and Water are orange and amber, side by side."),
+      S("tiny-text", "The day numbers inside the small rings are 10px."),
+    ],
+    unchecked: "This entry shows the same two cards as Activity Rings. The overlap finding is written there.",
+  },
+  "radar-chart": {
+    good: "Six named axes, and Filled and Lines are one switch.",
+    findings: [
+      F(
+        "overlap",
+        "C5 C10",
+        "medium",
+        "The two versions are sky and teal, both filled. Where they overlap the fills mix into one blue-green and it is hard to see which outline is which. In grayscale they are the same.",
+        "Sky-600 and teal-600: 57 degrees apart in hue, 1 point apart in lightness.",
+        [
+          ["Current filled, previous as an outline", "v3.0 keeps its fill. v2.8, the comparison, becomes a dashed neutral outline with no fill."],
+          ["Two far colours", "Keep both fills and use teal and orange."],
+        ],
+      ),
+    ],
+  },
+  "radial-chart": clean("Rings, legend and the three summary tiles agree, and the middle number fits the hole."),
+  "sankey-chart": {
+    good: "Flows keep the colour of where they end, and every node is labelled.",
+    findings: [
+      F(
+        "headline-format",
+        "K5",
+        "low",
+        "The headline reads $1,000k. A thousand thousands is a million, so the number makes a person stop and convert.",
+        "",
+        [
+          ["Write $1.0M", "Values from one million up use M."],
+          ["Write $1,000,000", "The full number with commas."],
+        ],
+      ),
+      S("chart-oranges", "Salaries is orange, and Infrastructure, Cloud and Tools are amber."),
+    ],
+  },
+  "scatter-chart": {
+    good: "Axes carry units, and Dots and Seats are one switch.",
+    findings: [
+      F(
+        "hue-only",
+        "C10 C5",
+        "medium",
+        "New business and Expansion are pink and violet dots of the same shape and size. Colour is the only difference, and in grayscale the two groups are one.",
+        "Pink-500 and violet-500: 5 points apart in lightness.",
+        [
+          ["Add a second cue", "One group stays a filled circle, the other becomes a ring. The legend shows the same shapes."],
+          ["Two far colours", "Keep the same shape and use teal and orange."],
+        ],
+      ),
+    ],
+  },
+  "sleep-score": {
+    good: "The score, the word Good and four named measures with values.",
+    findings: [S("chart-status-hues", "The ring and all four bars are red while the score reads 82, Good.")],
+  },
+  "stage-bars": {
+    good: "One colour that gets lighter down the stages, with the count and the rate for each.",
+    findings: [S("chart-mark-labels", "The counts inside the bars measure 3.57:1 in dark.")],
+  },
+  "steps-chart": {
+    good: "Days that met the goal are green and the rest are neutral, and the goal is a dashed line named in the legend.",
+    findings: [
+      F(
+        "axis-labels",
+        "K5 T3",
+        "low",
+        "The top number on the axis is cut on the left: 16.5K shows without part of its first digit. The steps are also odd numbers (5.5K, 11K, 16.5K), so the 10K goal line sits between two ticks.",
+        "Seen in light at 1440px.",
+        [
+          ["Round ticks, wider axis", "The axis reads 0, 5K, 10K, 15K, with room for the longest label. The goal line then sits on a tick."],
+          ["Wider axis only", "Keep the numbers and give the axis more room."],
+        ],
+      ),
+    ],
+  },
+  "donut-chart": {
+    good: "The legend carries the share for each slice, and the total sits in the hole.",
+    findings: [S("chart-oranges", "Organic search and Social are orange and amber.")],
+  },
+  "multi-line-chart": {
+    good: "Lines have point markers, and a shaded band marks the campaign with its name.",
+    findings: [S("chart-oranges", "iOS and Desktop are orange and amber.")],
+  },
+  "time-series-chart": clean("One series with a range switch and a small overview strip to pick the window."),
+  "range-chart": clean("The band and the dashed average are named in the legend and read as one measure."),
+  "streamgraph-chart": {
+    good: "Six sections with a legend below, and Stream and Stack are one switch.",
+    findings: [S("chart-oranges", "Blog and Changelog are orange and amber.")],
+  },
+  "negative-area-chart": clean("Green above zero and red below match In and Out, and the zero line is drawn."),
+  "sparkline-table": clean("Each row has a trend line and a change chip with a sign, and red is used only for a fall."),
+  "column-chart": {
+    good: "Grouped, Stacked and 100% are one switch, and value labels can be turned on.",
+    findings: [S("chart-oranges", "South and West are orange and amber in every group.")],
+  },
+  "population-pyramid": clean("Two sides share one centre axis, and both scales read the same."),
+  "drilldown-chart": {
+    good: "Bars are labelled, and the subtitle says a click opens the versions.",
+    findings: [
+      F(
+        "headline-100",
+        "K5 L4",
+        "low",
+        "The headline is 100.0%. A share chart always adds up to 100, so the biggest text on the card says nothing.",
+        "Chrome, the largest bar, is 61.4%.",
+        [
+          ["Lead with the leader", "The headline becomes Chrome 61.4%, the largest share."],
+          ["No headline number", "Only the title, and the chart speaks for itself."],
+        ],
+      ),
+      S("chart-oranges", "Safari and Firefox are orange and amber."),
+    ],
+  },
+  "variwide-chart": {
+    good: "Width and height both carry a value, and every team is labelled.",
+    findings: [
+      F(
+        "subtitle",
+        "K5 K7",
+        "low",
+        "The subtitle reads Height k per person, width people. It is the only explanation of an unusual chart and it is hard to parse.",
+        "",
+        [
+          ["Two plain sentences", "Bar height is revenue per person, in $K. Bar width is team size."],
+          ["Axis titles", "Name the two axes on the chart and drop the subtitle."],
+        ],
+      ),
+      S("chart-oranges", "Support and Marketing are orange and amber."),
+    ],
+  },
+  "bar-race-chart": {
+    good: "Bars are sorted, the leader is named in the subtitle, and play is a named button.",
+    findings: [
+      S("chart-mark-labels", "The white values inside the bars measure 3.42 to 4.20:1 in light."),
+      S("chart-oranges", "Beacon and Delta are orange and amber."),
+    ],
+  },
+  "semi-donut-chart": {
+    good: "Slices are separated by a gap and named in the legend.",
+    findings: [
+      F(
+        "headline-100",
+        "K5 L4",
+        "low",
+        "The middle of the chart says 100%. The slices always add up to 100, so the most visible number says nothing.",
+        "",
+        [
+          ["Lead with the leader", "The middle shows the largest method and its share."],
+          ["Show the count only", "Keep 5 methods and drop the 100%."],
+        ],
+      ),
+      S("chart-oranges", "Wallet and Buy now, pay later are orange and amber."),
+    ],
+  },
+  "variable-pie-chart": {
+    good: "Angle and reach both carry a value, and the subtitle says which is which.",
+    findings: [S("chart-oranges", "Eastmoor and Southreach are orange and amber.")],
+  },
+  "item-chart": {
+    good: "One dot per seat, the majority line is in the subtitle, and every party is in the legend.",
+    findings: [S("chart-oranges", "Civic party and Independents are orange and amber.")],
+  },
+  "packed-bubble-chart": {
+    good: "Bubble size carries the value, and the continents are in the legend.",
+    findings: [
+      S("chart-mark-labels", "Country names are white text on the bubble colours."),
+      S("chart-oranges", "Asia and Africa are orange and amber, and the bubbles touch."),
+    ],
+  },
+  "multi-axis-chart": {
+    good: "Bars for rain and lines for the other two, with a legend that can hide a series.",
+    findings: [
+      F(
+        "three-axes",
+        "K5 L4",
+        "medium",
+        "The chart has three scales: one on the left and two on the right. None has a title, and Temperature and Pressure are orange and amber, so the two lines and their two scales are easy to mix up.",
+        "Temperature uses slot 2 and Pressure uses slot 4.",
+        [
+          ["Name the axes, move Pressure to sky", "Each axis gets a short title with its unit: mm, hPa, °C. Pressure takes sky so the two lines differ."],
+          ["Two small charts", "Rain in one chart, temperature and pressure in a second one below, on the same months."],
+        ],
+      ),
+      S("chart-oranges", "Temperature and Pressure are orange and amber."),
+    ],
+  },
+  "pareto-chart": {
+    good: "The vital few are solid and the rest are faded, and the headline says how many reasons make most tickets.",
+    findings: [S("chart-status-hues", "The Running share line is green, which reads as success.")],
+  },
+  "live-chart": clean("A live dot, an average in the subtitle and a pause button."),
+  "gauge-chart": {
+    good: "The needle, the number and a chip with a word (Watch) say the same thing.",
+    findings: [S("status-theme", "The three bands use the status colours, which differ between light and dark.")],
+  },
+  "bullet-chart": clean("Actual, target and the ranges are three clear layers, and the headline counts how many met the target."),
+  "treemap-chart": {
+    good: "Groups are named above their tiles, and tiles in a group share one hue.",
+    findings: [
+      S("chart-mark-labels", "Tile labels measure 2.77 to 3.50:1 in light, and small tiles cut their names (Analyt…, Moni…)."),
+      S("chart-oranges", "Storage and Network are orange and amber, next to each other."),
+    ],
+  },
+  "sunburst-chart": {
+    good: "Children take a lighter step of their parent's colour.",
+    findings: [
+      F(
+        "centre-label",
+        "T3",
+        "low",
+        "The word Company in the middle is wider than the hole, so it runs over the first ring.",
+        "",
+        [
+          ["Number only in the hole", "The hole shows 137. The name of the level sits in the subtitle."],
+          ["Bigger hole", "Make the hole wide enough for the longest name."],
+        ],
+      ),
+      S("chart-oranges", "Two of the four branches are orange and amber."),
+    ],
+  },
+  "org-chart": {
+    good: "Each person has a name and a role, and the lines are quiet.",
+    findings: [S("tiny-text", "The initials in the small avatars are 10px.")],
+  },
+  "network-graph": {
+    good: "Node size shows importance, and the four groups are in the legend.",
+    findings: [
+      F(
+        "lines-through-labels",
+        "C8 T3",
+        "low",
+        "Connection lines run through several node names (Postgres, Orders, Gateway), which makes them hard to read.",
+        "",
+        [
+          ["Halo behind labels", "Each name gets a soft outline in the card colour, so lines stop at the text."],
+          ["Names on hover only", "Only the largest nodes are named at rest."],
+        ],
+      ),
+      S("chart-oranges", "Core and Jobs are orange and amber."),
+    ],
+  },
+  "dependency-wheel": {
+    good: "Ribbons take the colour of their source, and every section is named on the rim.",
+    findings: [S("chart-oranges", "Pricing and Blog are orange and amber.")],
+  },
+  "arc-diagram": {
+    good: "Arc thickness shows volume, and every city is named.",
+    findings: [S("chart-oranges", "Millbrook and Ashford are orange and amber.")],
+  },
+  "box-plot-chart": clean("One colour for one measure, with outliers drawn as open dots."),
+  "waterfall-chart": {
+    good: "Increase and Decrease are green and red, which is what they mean here, and connectors link the steps.",
+    findings: [
+      F(
+        "total-colour",
+        "C5 C6",
+        "low",
+        "The Total bars are teal and the Increase bars are green. The two are close, so totals and increases are hard to tell apart at a glance.",
+        "",
+        [
+          ["Neutral totals", "Start, Q1 end and Q2 end become neutral dark bars. Only the changes are coloured."],
+          ["Keep teal", "Leave it and rely on the legend."],
+        ],
+      ),
+      S("status-theme", "Increase and Decrease use the status colours, which differ between light and dark."),
+    ],
+  },
+  "pyramid-chart": {
+    good: "Each stage has its name and value at the side.",
+    findings: [
+      F(
+        "one-measure-colours",
+        "C5 C3",
+        "medium",
+        "The five stages are five unrelated colours. They are steps of one measure, so the colours suggest five different things, and two of them are orange and amber.",
+        "Stage Bars and Funnel Chart draw the same kind of data in one colour.",
+        [
+          ["One colour, lighter by stage", "All stages take teal, one step lighter at each stage, as Stage Bars does."],
+          ["One flat colour", "All stages take the same teal, with a gap between them."],
+        ],
+      ),
+    ],
+  },
+  "word-cloud": {
+    good: "Word size carries the count.",
+    findings: [
+      F(
+        "colour-meaning",
+        "C5 C8",
+        "medium",
+        "Words are painted in five colours that mean nothing: the colour comes from the word's position in the list. In dark the same colours are also below the contrast minimum for text.",
+        "The words use the active step of slots 1 to 5. On the dark surface they measure 3.09 to 3.59:1.",
+        [
+          ["One text colour", "All words take the normal text colour. Size alone shows the count, and contrast passes in both themes."],
+          ["Colour by group", "Colour means a topic group, with a legend, and the dark theme uses the base step."],
+        ],
+      ),
+    ],
+  },
+  "timeline-chart": {
+    good: "Cards alternate above and below the line, so dates do not collide.",
+    findings: [
+      F(
+        "cut-card",
+        "L7 K5",
+        "low",
+        "The last milestone card is cut by the right edge of the card. Nothing shows that the timeline scrolls sideways.",
+        "Seen at 1440px in light and dark: the seventh card shows only its first letters.",
+        [
+          ["Fade and arrows", "The cut edge fades out, and two arrow buttons move the timeline."],
+          ["Fit all milestones", "Shrink the spacing so all seven fit the card width."],
+        ],
+      ),
+      S("chart-oranges", "Two of the milestone dots are orange and amber."),
+    ],
+  },
+  "gantt-chart": clean("Done and planned parts of a bar differ in strength, milestones are diamonds, and a Today line is labelled."),
+  "venn-chart": clean("Every region has its number, and the three sets are named."),
+  "histogram-chart": {
+    good: "One colour for the bars, and the bin count is a switch.",
+    findings: [S("chart-status-hues", "The bell curve is green, which reads as success.")],
+  },
+  "dumbbell-chart": clean("Last quarter is a quiet dot and this quarter is solid, and the one row that got worse is red."),
+  "lollipop-chart": clean("One colour for one measure, sorted from high to low.", "The last city name is cut at this width (Mexico C…). A wider layout was not checked."),
+  "polar-chart": {
+    good: "Compass points are labelled, and the subtitle names the main direction.",
+    findings: [
+      F(
+        "ordered-bands",
+        "C5 C10",
+        "medium",
+        "The four wind speed bands go from slow to fast, but they are teal, orange, violet and amber. The colours do not say which band is stronger, and two of them are orange and amber.",
+        "",
+        [
+          ["One colour, stronger with speed", "The four bands are four steps of teal. Fast wind is the deepest step in light and the brightest step in dark, so it stands out on both surfaces."],
+          ["Keep four hues", "Leave it and rely on the legend order."],
+        ],
+      ),
+    ],
+  },
+  "parallel-coordinates": clean("Each axis has its name and its range, and the three vendors are in the legend."),
+  "candlestick-chart": clean("Green and red follow the market convention, with volume bars below and range and style switches."),
+  "orders-chart": {
+    good: "Last year is neutral grey next to this year, and the change chip has a sign.",
+    findings: [S("chart-status-hues", "This year is drawn in red while the chip says +20%.")],
+  },
 };

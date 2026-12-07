@@ -91,14 +91,14 @@ export const SYSTEM: SystemIssue[] = [
   },
   {
     id: "tiny-text",
-    title: "Text smaller than 11px",
+    title: "Text smaller than 12px",
     rules: ["T1", "C8"],
     severity: "low",
-    problem: "A few components set 9 or 10px text, below the smallest step of the type scale.",
+    problem: "A few components set 9 or 10px text. The type scale has one 10px style, text-micro-emphasis, and 9px is outside the scale. At these sizes initials, badges and day numbers are hard to read.",
     evidence: "Avatar initials 9 and 10px on xs and sm, Bottom Navigation badge 10px, Progress Circle label 10px.",
     options: [
-      o("Minimum 11px", "Raise these to the caption step. On the xs avatar show an icon instead of initials."),
-      o("Accept for the smallest sizes", "Leave them and note the exception in the type rule."),
+      o("Minimum 12px", "Raise these to the caption step, 12px. On the xs avatar show an icon instead of initials."),
+      o("Keep 10px, drop 9px", "The 10px micro style stays for the smallest marks. Only the 9px sizes go."),
     ],
     recommended: 0,
   },
@@ -197,6 +197,68 @@ export const SYSTEM: SystemIssue[] = [
       o("Rest by default", "Loops run only while in view and pause on hover and focus. Text effects (Rotating Text, Curved Text, Slide to Confirm shimmer) stop after a few cycles. Add a usage rule: one ambient effect per screen."),
       o("Usage rule only", "No code change. The rules file says one ambient effect per screen and never next to text people must read."),
       o("Leave it", "They are opt-in marketing effects."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "chart-palette",
+    title: "Chart colours change with the theme on main",
+    rules: ["C5", "C9"],
+    severity: "high",
+    problem:
+      "On main today every chart series has one colour in light and another in dark: a dark step in light and a pale step in dark. The same series is a different colour when the theme changes, which goes against one base colour in both themes. PR 15 replaces this with one bright set of nine that stays the same in both themes. It is open and not merged.",
+    evidence:
+      "Main, light: teal-600, terracotta-600, yellow-700, sky-700, purple-600, emerald-700, rose-600, lime-800, indigo-600. Main, dark: the 400 step of each. PR 15, both themes: teal-600, orange-600, violet-500, amber-600, sky-600, pink-500, green-600, fuchsia-500, red-500. Every PR 15 colour measures at least 3:1 against both the white and the dark surface.",
+    options: [
+      o("Merge PR 15", "One bright set of nine in both themes. The three issues below are then decided on top of it."),
+      o("Keep two sets", "Leave main as it is and reword rule C9 to leave charts out."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "chart-oranges",
+    title: "Two oranges sit next to each other in the PR 15 chart colours",
+    rules: ["C5"],
+    severity: "medium",
+    problem:
+      "In the PR 15 set, colour 2 is orange and colour 4 is amber. They are close in hue and almost equal in lightness, so in any chart with four or more series two of them look like the same colour.",
+    evidence:
+      "Orange-600 is oklch(64.6% 0.222 41) and amber-600 is oklch(66.6% 0.179 58): 17 degrees apart in hue, 2 points apart in lightness. Seen in Donut, Semi Donut, Drilldown, Sunburst, Treemap, Column, Multi Line, Streamgraph, Item, Variwide, Bar Race, Packed Bubble, Polar, Pyramid, Network Graph, Timeline, Multi Axis and Activity Rings.",
+    options: [
+      o("Move amber to slot 7", "The order becomes teal, orange, violet, sky, pink, green, amber, fuchsia, red. The first six are then at least 36 degrees apart in hue, so a chart with up to six series never shows two close colours. No colour value changes."),
+      o("Swap amber for dark yellow", "Slot 4 becomes yellow-700. It is darker than orange, so the two also differ in grayscale. Checked: 4.92:1 on white, 3.69:1 on the dark surface."),
+      o("Keep the order", "Leave it as it is and accept that orange and amber look alike."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "chart-status-hues",
+    title: "Red and green series that are not a status",
+    rules: ["C5", "C6"],
+    severity: "medium",
+    problem:
+      "The PR 15 set has red in slot 9 and green in slot 7, and a few charts are wired to those slots. So good news is drawn in red (Orders up 20%, a Good sleep score) and a neutral line is drawn in green. Red and green already mean danger and success in the system, so here they say something the data does not.",
+    evidence:
+      "Orders Chart uses chart-9 for This year. Sleep Score uses seriesColor(9) for the ring and all four bars. Pareto and Histogram draw the line with slot 7. On main today slot 9 is indigo and slot 7 is rose, so the red and green only appear with PR 15.",
+    options: [
+      o("One measure uses slot 1", "A chart that shows one measure takes teal, slot 1, by default. Red and green are used only when the data means bad or good, as Gauge and Waterfall already do."),
+      o("Take red and green out", "The set becomes seven colours, and red and green stay with the status tokens only."),
+      o("Keep as is", "Leave it and accept red for good news."),
+    ],
+    recommended: 0,
+  },
+  {
+    id: "chart-mark-labels",
+    title: "White labels on chart colours are below the contrast minimum",
+    rules: ["C8"],
+    severity: "medium",
+    problem:
+      "Several charts write a white label inside a coloured bar, tile, bubble or avatar. The chart colours are mid-tones, picked so they show on both surfaces, so white text on them falls below 4.5:1.",
+    evidence:
+      "White on the nine PR 15 colours measures 3.19:1 to 4.40:1. Dark ink on the same colours measures about 4.4:1 to 6.0:1. Measured in place: Bar Race labels 3.42 to 4.20:1, Treemap labels 2.77 to 3.50:1, Stage Bars 3.57:1 in dark.",
+    options: [
+      o("Label outside, ink inside", "Where there is room the label sits outside the mark in normal text colour. Where it must sit inside, it is dark ink in both themes."),
+      o("Darker fills under labels", "Marks that carry a label use the active step of the colour, which is darker, and keep white text. Checked: white on the nine active steps measures 4.54:1 to 5.88:1. But those darker steps are only 3.1:1 to 3.6:1 against the dark surface."),
     ],
     recommended: 0,
   },

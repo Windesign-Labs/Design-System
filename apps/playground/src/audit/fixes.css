@@ -103,7 +103,7 @@
 [data-theme="dark"] .fx-text-accent :is(a, button, [role="tab"][data-selected]) * {
   color: var(--ds-color-accent-400) !important;
 }
-.fx-tiny [data-avatar] { font-size: 11px !important; }
+.fx-tiny [data-avatar] { font-size: 12px !important; }
 
 /* Pro */
 .fx-wizard .border-t > span[aria-hidden] { visibility: hidden !important; }

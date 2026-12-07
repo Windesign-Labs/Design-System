@@ -362,7 +362,7 @@ export const DEMOS: Record<string, FixDemo> = {
         <Avatar size="sm" initials="SP" color="lime" />
       </Row>
     ),
-    note: "The smallest avatar shows an icon, and the next size sets its initials at 11px.",
+    note: "The smallest avatar shows an icon, and the next size sets its initials at 12px, the caption step.",
   },
   "sys:disabled-accent": {
     kind: "live",
@@ -885,6 +885,149 @@ export const DEMOS: Record<string, FixDemo> = {
     after: () => <HoverSketch kind="arrow" fixed />,
     note: "Each pair shows the arrow at rest and with the pointer on it. After is the Icon Button hover tone.",
   },
+  // ─── Charts ──────────────────────────────────────────────
+  "sys:chart-palette": {
+    kind: "sketch",
+    themes: "both",
+    now: (theme) => <PaletteSketch set={theme === "light" ? "main-light" : "main-dark"} />,
+    after: () => <PaletteSketch set="pr15" />,
+    note: "Nine swatches in slot order. Now is main today: a different set in each theme. After is PR 15: the same nine in both themes.",
+  },
+  "sys:chart-oranges": {
+    kind: "sketch",
+    now: () => <OrangesSketch order={[1, 2, 3, 4, 5, 6]} />,
+    after: () => <OrangesSketch order={[1, 2, 3, 5, 6, 7]} />,
+    note: "Six series in slot order. Now: slots 2 and 4, Search and Social, are orange and amber. After: amber moves to slot 7, so the first six are teal, orange, violet, sky, pink and green.",
+  },
+  "sys:chart-status-hues": {
+    kind: "sketch",
+    now: () => <OrdersSketch color="var(--ds-color-chart-9-active)" />,
+    after: () => <OrdersSketch color={cv(1)} />,
+    note: "A small copy of the Orders card. After uses slot 1, teal.",
+  },
+  "sys:chart-mark-labels": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <LabelBars />,
+    after: () => <LabelBars fixed />,
+    note: "Four bars in PR 15 colours. Now: white values inside the bar, 3.58:1 to 4.40:1. After: the value sits outside in the normal text colour.",
+  },
+  "activity-rings:overlaps": {
+    kind: "sketch",
+    now: () => <RingsSketch />,
+    after: () => <RingsSketch fixed />,
+    note: "The rings and the weekday row are redrawn to show the two overlaps.",
+  },
+  "most-active-days:day-hover": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <DayHoverSketch />,
+    after: () => <DayHoverSketch fixed />,
+    note: "Each pair shows a day at rest and with the pointer on it, on the card tone of the block.",
+  },
+  "combo-chart:unnamed-axes": {
+    kind: "sketch",
+    now: () => <AxesSketch {...COMBO_AXES} />,
+    after: () => <AxesSketch {...COMBO_AXES} named />,
+    note: "After: each axis has a small title with the mark of its series.",
+  },
+  "line-chart:unlabelled-target": {
+    kind: "sketch",
+    now: () => <TargetSketch />,
+    after: () => <TargetSketch labelled />,
+  },
+  "radar-chart:overlap": {
+    kind: "sketch",
+    now: () => <RadarSketch />,
+    after: () => <RadarSketch fixed />,
+    note: "After: v3.0 keeps its fill and v2.8 is a dashed neutral outline.",
+  },
+  "sankey-chart:headline-format": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Headline", "$1,000k"]]} />,
+    after: () => <CopySketch lines={[["Headline", "$1.0M"]]} />,
+    note: "Only the number format changes.",
+  },
+  "scatter-chart:hue-only": {
+    kind: "sketch",
+    now: () => <ScatterSketch />,
+    after: () => <ScatterSketch fixed />,
+    note: "After: Expansion is a ring, in the chart and in the legend. Colours stay the same.",
+  },
+  "steps-chart:axis-labels": {
+    kind: "sketch",
+    now: () => <StepsSketch />,
+    after: () => <StepsSketch fixed />,
+    note: "After: ticks at 0, 5K, 10K and 15K, so the 10K goal line sits on a tick and no label is cut.",
+  },
+  "drilldown-chart:headline-100": {
+    kind: "sketch",
+    now: () => <HeadlineSketch title="Browser share" headline="100.0%" />,
+    after: () => <HeadlineSketch title="Browser share" headline="Chrome 61.4%" />,
+    note: "The bars use the values of the demo.",
+  },
+  "semi-donut-chart:headline-100": {
+    kind: "sketch",
+    now: () => <HeadlineSketch title="Payment methods" headline="100%" sub="5 methods" />,
+    after: () => <HeadlineSketch title="Payment methods" headline="Card 58.9%" sub="largest of 5 methods" />,
+    note: "Only the words in the middle change. Drawn as text here, not as the half ring.",
+  },
+  "variwide-chart:subtitle": {
+    kind: "sketch",
+    now: () => <CopySketch lines={[["Subtitle", "Height k per person, width people"]]} />,
+    after: () => <CopySketch lines={[["Subtitle", "Bar height is revenue per person, in $K. Bar width is team size."]]} />,
+    note: "Only the words change.",
+  },
+  "multi-axis-chart:three-axes": {
+    kind: "sketch",
+    wide: true,
+    now: () => <AxesSketch {...MULTI_AXES} lines={MULTI_AXES.lines.map((l) => (l.dashed ? { ...l, color: "var(--ds-color-chart-4-active)" } : l))} right={MULTI_AXES.right.map((a, i) => (i === 0 ? { ...a, color: "var(--ds-color-chart-4-active)" } : a))} />,
+    after: () => <AxesSketch {...MULTI_AXES} named />,
+    note: "After: each axis has a title with its unit, and Pressure is sky.",
+  },
+  "sunburst-chart:centre-label": {
+    kind: "sketch",
+    now: () => <HoleSketch />,
+    after: () => <HoleSketch fixed />,
+    note: "The hole is drawn at the size of the demo.",
+  },
+  "network-graph:lines-through-labels": {
+    kind: "sketch",
+    now: () => <NetSketch />,
+    after: () => <NetSketch halo />,
+    note: "After: each name has the card colour behind it, so the lines stop at the text.",
+  },
+  "waterfall-chart:total-colour": {
+    kind: "sketch",
+    now: () => <WaterfallSketch />,
+    after: () => <WaterfallSketch neutral />,
+  },
+  "pyramid-chart:one-measure-colours": {
+    kind: "sketch",
+    now: () => <FunnelSketch />,
+    after: () => <FunnelSketch ramp />,
+    note: "After: one teal, a step lighter at each stage.",
+  },
+  "word-cloud:colour-meaning": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <WordsSketch />,
+    after: () => <WordsSketch ink />,
+    note: "Ten words from the demo. After: the normal text colour, with size alone showing the count.",
+  },
+  "timeline-chart:cut-card": {
+    kind: "sketch",
+    now: () => <TimelineSketch />,
+    after: () => <TimelineSketch fixed />,
+    note: "After: the edge fades out and two arrow buttons move the timeline.",
+  },
+  "polar-chart:ordered-bands": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <BandsSketch />,
+    after: (theme) => <BandsSketch ramp={theme} />,
+    note: "Three directions drawn as bars to show the idea. After: four steps of teal that get stronger with speed, deeper in light and brighter in dark.",
+  },
 };
 
 function LongRadioCards() {
@@ -1294,5 +1437,602 @@ function LegendSketch({ legend }: { legend?: boolean }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/* ─── Charts ─────────────────────────────────────────────── */
+
+const cv = (n: number) => `var(--ds-color-chart-${n})`;
+const raw = (name: string) => `var(--ds-color-${name})`;
+
+const Box = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <div className={cx("flex w-72 max-w-full flex-col gap-3 rounded-control-md border border-line bg-surface p-3", className)}>{children}</div>
+);
+
+function Mark({ color, kind = "dot" }: { color: string; kind?: "dot" | "ring" | "dash" }) {
+  if (kind === "dash") return <span aria-hidden className="w-4 shrink-0 border-t-2 border-dashed" style={{ borderColor: color }} />;
+  return <span aria-hidden className="size-2 shrink-0 rounded-full" style={kind === "ring" ? { boxShadow: `inset 0 0 0 2px ${color}` } : { background: color }} />;
+}
+
+function Legend({ items, className }: { items: [string, string, ("dot" | "ring" | "dash")?][]; className?: string }) {
+  return (
+    <ul className={cx("flex flex-wrap gap-x-3 gap-y-1 text-caption text-fg-secondary", className)}>
+      {items.map(([name, color, kind]) => (
+        <li key={name} className="flex items-center gap-1.5">
+          <Mark color={color} kind={kind} />
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PaletteSketch({ set }: { set: "main-light" | "main-dark" | "pr15" }) {
+  const hues = ["teal", "terracotta", "yellow", "sky", "purple", "emerald", "rose", "lime", "indigo"];
+  const lightSteps = [600, 600, 700, 700, 600, 700, 600, 800, 600];
+  const colors =
+    set === "pr15" ? hues.map((_, i) => cv(i + 1)) : hues.map((h, i) => raw(`${h}-${set === "main-light" ? lightSteps[i] : 400}`));
+  return (
+    <Col className="items-center">
+      <div className="flex flex-wrap justify-center gap-1.5">
+        {colors.map((c, i) => (
+          <span key={i} aria-hidden className="size-6 rounded-control-xs" style={{ background: c }} />
+        ))}
+      </div>
+      <Tag>{set === "pr15" ? "PR 15, both themes" : set === "main-light" ? "main, light" : "main, dark"}</Tag>
+    </Col>
+  );
+}
+
+function OrangesSketch({ order }: { order: number[] }) {
+  const heights = [56, 44, 36, 30, 22, 16];
+  const names = ["Direct", "Search", "Referral", "Social", "Email", "Ads"];
+  return (
+    <Col className="items-center">
+      <div aria-hidden className="flex h-14 items-end gap-1.5">
+        {order.map((n, i) => (
+          <span key={n} className="w-6 rounded-t-control-xs" style={{ height: heights[i], background: cv(n) }} />
+        ))}
+      </div>
+      <Legend items={order.map((n, i) => [names[i], cv(n)] as [string, string])} className="max-w-60 justify-center" />
+    </Col>
+  );
+}
+
+function OrdersSketch({ color }: { color: string }) {
+  const pairs = [
+    [30, 34],
+    [31, 37],
+    [34, 41],
+    [35, 44],
+    [37, 47],
+    [38, 50],
+    [36, 48],
+    [37, 49],
+  ];
+  return (
+    <Box>
+      <div className="flex items-start justify-between gap-3">
+        <Col className="gap-1">
+          <span className="text-caption text-fg-secondary">Orders</span>
+          <span className="flex items-center gap-2">
+            <span className="text-heading-sm text-fg">25,162</span>
+            <Chip variant="bold" color="lime">
+              +20%
+            </Chip>
+          </span>
+        </Col>
+        <Legend items={[["This year", color], ["Last year", "var(--ds-color-chart-neutral)"]]} className="justify-end" />
+      </div>
+      <div className="flex h-14 items-end justify-between">
+        {pairs.map(([last, now], i) => (
+          <span key={i} aria-hidden className="flex items-end gap-0.5">
+            <span className="w-1.5 rounded-t-full" style={{ height: last, background: "var(--ds-color-chart-neutral)" }} />
+            <span className="w-1.5 rounded-t-full" style={{ height: now, background: color }} />
+          </span>
+        ))}
+      </div>
+    </Box>
+  );
+}
+
+function LabelBars({ fixed }: { fixed?: boolean }) {
+  // PR 15 fills written as rgb() so the white labels can be measured.
+  const rows: [string, number, string][] = [
+    ["Cinder", 710, "rgb(142, 81, 255)"],
+    ["Aurora", 590, "rgb(0, 150, 137)"],
+    ["Fjord", 560, "rgb(246, 51, 154)"],
+    ["Beacon", 410, "rgb(245, 73, 0)"],
+  ];
+  return (
+    <div className="flex w-64 max-w-full flex-col gap-1.5 text-caption">
+      {rows.map(([name, value, color]) => (
+        <div key={name} className="flex items-center gap-2">
+          <span className="w-12 shrink-0 text-fg-secondary">{name}</span>
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="flex h-5 items-center justify-end rounded-full px-2" style={{ width: `${(value / 710) * (fixed ? 78 : 100)}%`, background: color }}>
+              {!fixed && <span className="text-caption-strong tabular-nums" style={{ color: "rgb(255, 255, 255)" }}>{value}</span>}
+            </span>
+            {fixed && <span className="text-caption-strong tabular-nums text-fg">{value}</span>}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function RingsSketch({ fixed }: { fixed?: boolean }) {
+  const ring = (r: number, color: string, part: number) => {
+    const c = 2 * Math.PI * r;
+    return (
+      <g key={r}>
+        <circle cx="60" cy="60" r={r} fill="none" stroke={color} strokeOpacity="0.2" strokeWidth="12" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke={color} strokeWidth="12" strokeLinecap="round" strokeDasharray={`${c * part} ${c}`} transform="rotate(-90 60 60)" />
+      </g>
+    );
+  };
+  return (
+    <Row className="items-start gap-6">
+      <Box className="w-40 items-center">
+        <span className="self-start text-heading-sm text-fg">71.6%</span>
+        <span className="relative flex size-[7.5rem] items-center justify-center">
+          <svg aria-hidden viewBox="0 0 120 120" className="absolute inset-0 size-full">
+            {ring(52, cv(3), 0.63)}
+            {ring(38, cv(2), 0.71)}
+            {ring(24, cv(4), 0.67)}
+          </svg>
+          {!fixed && (
+            <span className="relative flex flex-col items-center leading-none">
+              <span className="text-body-lg text-fg">71.6%</span>
+              <span className="text-caption text-fg-secondary">overall</span>
+            </span>
+          )}
+        </span>
+      </Box>
+      <Box className="w-48">
+        {fixed && <span className="self-start rounded-full border border-line bg-surface px-2 py-0.5 text-caption-strong text-fg">October 2026</span>}
+        <span className="relative grid grid-cols-7 text-center text-caption text-fg-secondary">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+            <span key={i}>{d}</span>
+          ))}
+          {!fixed && <span className="absolute -left-1 top-0.5 rounded-full border border-line bg-surface px-2 py-0.5 text-caption-strong text-fg">October 2026</span>}
+        </span>
+        <span aria-hidden className="grid grid-cols-7 justify-items-center gap-y-1.5 pt-2">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className="size-4 rounded-full border-2" style={{ borderColor: cv(5) }} />
+          ))}
+        </span>
+      </Box>
+    </Row>
+  );
+}
+
+interface AxisSpec {
+  ticks: string[];
+  title: string;
+  color: string;
+  kind?: "dot" | "dash";
+}
+interface AxesSpec {
+  left: AxisSpec;
+  right: AxisSpec[];
+  bars: number[];
+  lines: { color: string; d: string; dashed?: boolean }[];
+}
+
+const COMBO_AXES: AxesSpec = {
+  left: { ticks: ["1.5K", "1K", "500", "0"], title: "Signups", color: cv(6) },
+  right: [{ ticks: ["15%", "10%", "5%", "0%"], title: "Converted", color: "var(--ds-color-chart-3-active)", kind: "dash" }],
+  bars: [44, 50, 58, 54, 66, 70, 76, 74, 84],
+  lines: [{ color: "var(--ds-color-chart-3-active)", dashed: true, d: "M6 30 C 30 22, 50 34, 76 24 S 130 20, 160 16 S 200 14, 214 12" }],
+};
+
+const MULTI_AXES: AxesSpec = {
+  left: { ticks: ["220", "110", "0"], title: "Rain, mm", color: cv(1) },
+  right: [
+    { ticks: ["1025", "1014", "1000"], title: "Pressure, hPa", color: "var(--ds-color-chart-5-active)", kind: "dash" },
+    { ticks: ["28°", "14°", "0°"], title: "Temp, °C", color: "var(--ds-color-chart-2-active)", kind: "dash" },
+  ],
+  bars: [20, 28, 42, 52, 58, 70, 54, 60, 88, 78, 38, 22],
+  lines: [
+    { color: "var(--ds-color-chart-2-active)", d: "M6 70 C 40 72, 70 40, 110 22 S 160 4, 180 30 S 205 56, 214 62" },
+    { color: "var(--ds-color-chart-5-active)", dashed: true, d: "M6 34 C 40 30, 60 44, 100 50 S 150 58, 180 34 S 205 28, 214 32" },
+  ],
+};
+
+function AxesSketch({ left, right, bars, lines, named }: AxesSpec & { named?: boolean }) {
+  const axis = (a: AxisSpec, align: "items-end" | "items-start") => (
+    <span key={a.title} className={cx("flex shrink-0 flex-col gap-1", align)}>
+      {named && (
+        <span className="flex h-4 items-center gap-1 whitespace-nowrap text-caption-strong text-fg">
+          <Mark color={a.color} kind={a.kind === "dash" ? "dash" : "dot"} />
+          {a.title}
+        </span>
+      )}
+      <span className={cx("flex h-20 flex-col justify-between text-caption tabular-nums text-fg-secondary", align)}>
+        {a.ticks.map((t) => (
+          <span key={t} className="leading-none">
+            {t}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+  return (
+    <Box className="w-auto">
+      <div className="flex items-end gap-2">
+        {axis(left, "items-end")}
+        <span className="relative flex h-20 w-56 items-end justify-between border-b border-line">
+          {bars.map((h, i) => (
+            <span key={i} aria-hidden className="w-3 rounded-t-control-xs" style={{ height: `${h}%`, background: left.color }} />
+          ))}
+          <svg aria-hidden viewBox="0 0 220 80" preserveAspectRatio="none" className="absolute inset-0 size-full">
+            {lines.map((l, i) => (
+              <path key={i} d={l.d} fill="none" stroke={l.color} strokeWidth="2" strokeDasharray={l.dashed ? "4 3" : undefined} />
+            ))}
+          </svg>
+        </span>
+        {right.map((a) => axis(a, "items-start"))}
+      </div>
+    </Box>
+  );
+}
+
+function TargetSketch({ labelled }: { labelled?: boolean }) {
+  return (
+    <Box>
+      <Col className="gap-0.5">
+        <span className="text-caption text-fg-secondary">API latency (p95)</span>
+        <span className="text-heading-sm text-fg">208 ms</span>
+      </Col>
+      <div className="flex gap-2">
+        <span className="flex h-20 flex-col justify-between text-caption tabular-nums leading-none text-fg-secondary">
+          <span>361</span>
+          <span>298</span>
+          <span>233</span>
+          <span>168</span>
+        </span>
+        <span className="relative h-20 flex-1">
+          <svg aria-hidden viewBox="0 0 200 80" preserveAspectRatio="none" className="absolute inset-0 size-full">
+            <line x1="0" y1="46" x2="200" y2="46" stroke="var(--ds-color-border-control)" strokeWidth="1.5" strokeDasharray="4 3" />
+            <path d="M0 22 C 20 30, 24 8, 34 8 S 50 30, 66 32 S 80 22, 92 30 S 112 46, 128 42 S 150 50, 164 52 S 190 60, 200 62" fill="none" stroke="var(--ds-color-chart-4-active)" strokeWidth="2" />
+          </svg>
+          {labelled && <span className="absolute right-0 top-[1.55rem] bg-surface pl-1 text-caption-strong text-fg-secondary">Target 250 ms</span>}
+        </span>
+      </div>
+    </Box>
+  );
+}
+
+function RadarSketch({ fixed }: { fixed?: boolean }) {
+  const pt = (i: number, r: number) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return `${60 + r * Math.cos(a)},${60 + r * Math.sin(a)}`;
+  };
+  const poly = (rs: number[]) => rs.map((r, i) => pt(i, r)).join(" ");
+  const v3 = [44, 40, 46, 30, 34, 42];
+  const v28 = [34, 42, 28, 40, 38, 30];
+  const neutral = "var(--ds-color-border-control)";
+  return (
+    <Col className="items-center">
+      <Legend items={[["v3.0", cv(5)], ["v2.8", fixed ? neutral : cv(1), fixed ? "dash" : "dot"]]} />
+      <svg aria-hidden viewBox="0 0 120 120" className="size-32">
+        {[50, 34, 18].map((r) => (
+          <polygon key={r} points={poly(Array(6).fill(r))} fill="none" stroke="var(--ds-color-border-default)" />
+        ))}
+        {fixed ? (
+          <polygon points={poly(v28)} fill="none" stroke={neutral} strokeWidth="1.75" strokeDasharray="4 3" />
+        ) : (
+          <polygon points={poly(v28)} fill={cv(1)} fillOpacity="0.4" stroke={cv(1)} strokeWidth="1.5" />
+        )}
+        <polygon points={poly(v3)} fill={cv(5)} fillOpacity="0.4" stroke={cv(5)} strokeWidth="1.5" />
+      </svg>
+    </Col>
+  );
+}
+
+function ScatterSketch({ fixed }: { fixed?: boolean }) {
+  const a = [
+    [36, 60],
+    [70, 52],
+    [96, 40],
+    [128, 30],
+    [150, 34],
+    [176, 14],
+  ];
+  const b = [
+    [18, 66],
+    [30, 58],
+    [48, 54],
+    [62, 56],
+    [84, 48],
+    [100, 42],
+  ];
+  return (
+    <Col className="items-center">
+      <Legend items={[["New business", cv(6)], ["Expansion", cv(3), fixed ? "ring" : "dot"]]} />
+      <svg aria-hidden viewBox="0 0 200 80" className="h-24 w-60 border-b border-l border-line">
+        {a.map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="4" fill={cv(6)} />
+        ))}
+        {b.map(([x, y]) => (fixed ? <circle key={x} cx={x} cy={y} r="3.25" fill="none" stroke={cv(3)} strokeWidth="2" /> : <circle key={x} cx={x} cy={y} r="4" fill={cv(3)} />))}
+      </svg>
+    </Col>
+  );
+}
+
+function StepsSketch({ fixed }: { fixed?: boolean }) {
+  const top = fixed ? 15 : 16.5;
+  const ticks = fixed ? ["15K", "10K", "5K", "0"] : ["16.5K", "11K", "5.5K", "0"];
+  const days = [9, 10.5, 7.5, 11.5, 9.8, 14.8, 8];
+  return (
+    <Box>
+      <div className="flex gap-2">
+        <span className={cx("flex h-24 shrink-0 flex-col items-end justify-between overflow-hidden text-caption tabular-nums leading-none text-fg-secondary", fixed ? "w-7" : "w-[1.7rem]")}>
+          {ticks.map((t) => (
+            <span key={t} className="whitespace-nowrap">
+              {t}
+            </span>
+          ))}
+        </span>
+        <span className="relative flex h-24 flex-1 items-end justify-around">
+          {days.map((d, i) => (
+            <span key={i} aria-hidden className="w-2.5 rounded-t-full" style={{ height: `${(d / top) * 100}%`, background: d >= 10 ? cv(7) : "var(--ds-color-chart-neutral)" }} />
+          ))}
+          <span aria-hidden className="absolute inset-x-0 border-t border-dashed border-line-control" style={{ bottom: `${(10 / top) * 100}%` }} />
+        </span>
+      </div>
+      <Legend items={[["Goal met", cv(7)], ["Goal 10K", "var(--ds-color-border-control)", "dash"]]} />
+    </Box>
+  );
+}
+
+function HeadlineSketch({ title, headline, sub }: { title: string; headline: string; sub?: string }) {
+  const bars: [number, number][] = [
+    [61.4, 1],
+    [19.4, 2],
+    [6, 3],
+    [3, 4],
+    [10.2, 5],
+  ];
+  return (
+    <Box className="w-56">
+      <Col className="gap-0.5">
+        <span className="text-caption text-fg-secondary">{title}</span>
+        <span className="text-heading-sm text-fg">{headline}</span>
+        {sub && <span className="text-caption text-fg-secondary">{sub}</span>}
+      </Col>
+      {!sub && (
+        <span aria-hidden className="flex h-12 items-end gap-3 border-b border-line">
+          {bars.map(([v, n]) => (
+            <span key={n} className="w-5 rounded-t-control-xs" style={{ height: `${(v / 61.4) * 100}%`, background: cv(n) }} />
+          ))}
+        </span>
+      )}
+    </Box>
+  );
+}
+
+function HoleSketch({ fixed }: { fixed?: boolean }) {
+  return (
+    <Col className="items-center">
+      <span className="relative flex size-28 items-center justify-center">
+        <svg aria-hidden viewBox="0 0 112 112" className="absolute inset-0 size-full">
+          <circle cx="56" cy="56" r="38" fill="none" stroke={cv(1)} strokeWidth="30" strokeDasharray="110 239" />
+          <circle cx="56" cy="56" r="38" fill="none" stroke={cv(2)} strokeWidth="30" strokeDasharray="70 239" strokeDashoffset="-112" />
+          <circle cx="56" cy="56" r="38" fill="none" stroke={cv(3)} strokeWidth="30" strokeDasharray="53 239" strokeDashoffset="-184" />
+        </svg>
+        <span className="relative flex flex-col items-center leading-tight">
+          {!fixed && <span className="text-caption-strong text-fg">Company</span>}
+          <span className={fixed ? "text-body-md-strong tabular-nums text-fg" : "text-caption tabular-nums text-fg-secondary"}>137</span>
+        </span>
+      </span>
+      <Tag>{fixed ? "Company, 137 people" : "137 people"}</Tag>
+    </Col>
+  );
+}
+
+function NetSketch({ halo }: { halo?: boolean }) {
+  const nodes: [string, number, number, number][] = [
+    ["Gateway", 50, 22, 1],
+    ["Postgres", 120, 40, 3],
+    ["Orders", 104, 78, 2],
+    ["Billing", 44, 88, 2],
+    ["Search", 170, 14, 2],
+  ];
+  const lines = [
+    [50, 22, 104, 78],
+    [50, 22, 190, 62],
+    [44, 88, 170, 14],
+    [44, 88, 120, 40],
+    [20, 50, 150, 50],
+    [60, 96, 160, 96],
+    [104, 78, 170, 14],
+  ];
+  return (
+    <span className="relative block h-32 w-56">
+      <svg aria-hidden viewBox="0 0 224 128" className="absolute inset-0 size-full">
+        {lines.map(([x1, y1, x2, y2], i) => (
+          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--ds-color-border-control)" />
+        ))}
+        {nodes.map(([name, x, y, n]) => (
+          <circle key={name} cx={x} cy={y} r="6" fill={cv(n)} />
+        ))}
+      </svg>
+      {nodes.map(([name, x, y]) => (
+        <span key={name} className={cx("absolute -translate-x-1/2 rounded-control-xs px-0.5 text-caption leading-tight text-fg", halo && "bg-surface")} style={{ left: x, top: y + 8 }}>
+          {name}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function WaterfallSketch({ neutral }: { neutral?: boolean }) {
+  const up = "var(--ds-color-status-success-solid)";
+  const down = "var(--ds-color-status-danger-solid)";
+  const total = neutral ? "var(--ds-color-text-secondary)" : cv(1);
+  // bottom %, height %, colour, label
+  const bars: [number, number, string, string][] = [
+    [0, 56, total, "Start"],
+    [56, 22, up, "New"],
+    [78, 10, up, "Expansion"],
+    [74, 14, down, "Churn"],
+    [0, 74, total, "Q1 end"],
+  ];
+  return (
+    <Col className="items-center">
+      <Legend items={[["Increase", up], ["Decrease", down], ["Total", total]]} />
+      <span className="flex h-24 w-60 items-stretch justify-between border-b border-line">
+        {bars.map(([bottom, height, color, label]) => (
+          <span key={label} className="relative w-8">
+            <span aria-hidden className="absolute inset-x-0 rounded-control-xs" style={{ bottom: `${bottom}%`, height: `${height}%`, background: color }} />
+          </span>
+        ))}
+      </span>
+      <span className="flex w-60 justify-between text-caption text-fg-secondary">
+        {bars.map(([, , , label]) => (
+          <span key={label} className="w-8 whitespace-nowrap text-center">
+            {label === "Expansion" ? "Exp." : label}
+          </span>
+        ))}
+      </span>
+    </Col>
+  );
+}
+
+function FunnelSketch({ ramp }: { ramp?: boolean }) {
+  const stages: [string, string, number][] = [
+    ["Website visits", "15.7K", 100],
+    ["Downloads", "4.1K", 78],
+    ["Requested quote", "2K", 56],
+    ["Invoice sent", "976", 36],
+    ["Closed", "846", 30],
+  ];
+  const teal = [600, 500, 400, 300, 200];
+  return (
+    <div className="flex w-72 max-w-full flex-col gap-0.5 text-caption">
+      {stages.map(([name, value, width], i) => (
+        <div key={name} className="flex items-center gap-3">
+          <span className="flex w-28 shrink-0 justify-center">
+            <span aria-hidden className="h-5 rounded-control-xs" style={{ width: `${width}%`, background: ramp ? raw(`teal-${teal[i]}`) : cv(i + 1) }} />
+          </span>
+          <span className="text-fg-secondary">
+            {name} <span className="tabular-nums text-fg">{value}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function WordsSketch({ ink }: { ink?: boolean }) {
+  const words: [string, number][] = [
+    ["mobile", 15],
+    ["simple", 24],
+    ["onboarding", 14],
+    ["pricing", 17],
+    ["fast", 26],
+    ["support", 19],
+    ["reliable", 21],
+    ["API", 13],
+    ["export", 15],
+    ["dark mode", 15],
+  ];
+  return (
+    <span className="flex w-64 max-w-full flex-wrap items-baseline justify-center gap-x-2.5 gap-y-0.5 font-semibold leading-tight">
+      {words.map(([w, size], i) => (
+        <span key={w} className={ink ? "text-fg" : undefined} style={{ fontSize: size, color: ink ? undefined : `var(--ds-color-chart-${(i % 5) + 1}-active)` }}>
+          {w}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function TimelineSketch({ fixed }: { fixed?: boolean }) {
+  const items: [string, string, number][] = [
+    ["Aug 2024", "Private beta", 2],
+    ["Mar 2025", "Public launch", 5],
+    ["Sep 2025", "Mobile app", 6],
+  ];
+  return (
+    <Box className="relative overflow-hidden pr-0">
+      <div className="flex items-center justify-between pr-3">
+        <span className="text-body-md-strong text-fg">7 milestones</span>
+        {fixed && (
+          <span aria-hidden className="flex gap-1">
+            {["rotate-90", "-rotate-90"].map((r) => (
+              <span key={r} className="flex size-6 items-center justify-center rounded-control-sm border border-line text-icon-secondary">
+                <ChevronDownIcon className={cx("size-4", r)} />
+              </span>
+            ))}
+          </span>
+        )}
+      </div>
+      <div className="relative flex w-[21rem] gap-3">
+        {items.map(([date, name, n]) => (
+          <span key={name} className="flex w-28 shrink-0 flex-col items-center gap-2">
+            <span className="flex w-full flex-col items-center rounded-control-sm border border-line bg-surface px-2 py-1">
+              <span className="text-caption text-fg-secondary">{date}</span>
+              <span className="whitespace-nowrap text-caption-strong text-fg">{name}</span>
+            </span>
+            <span aria-hidden className="size-2 rounded-full" style={{ background: cv(n) }} />
+          </span>
+        ))}
+        <span aria-hidden className="absolute inset-x-0 bottom-[3px] -z-0 border-t border-line" />
+      </div>
+      {fixed && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-16" style={{ background: "linear-gradient(to right, transparent, var(--ds-color-bg-surface))" }} />}
+    </Box>
+  );
+}
+
+function BandsSketch({ ramp }: { ramp?: "light" | "dark" }) {
+  const names = ["< 2 m/s", "2–4 m/s", "4–6 m/s", "> 6 m/s"];
+  const teal = ramp === "dark" ? [800, 600, 400, 200] : [200, 400, 600, 800];
+  const color = (i: number) => (ramp ? raw(`teal-${teal[i]}`) : cv(i + 1));
+  const rows: [string, number[]][] = [
+    ["N", [14, 20, 12, 6]],
+    ["SW", [18, 30, 26, 18]],
+    ["S", [16, 24, 18, 10]],
+  ];
+  return (
+    <Col className="w-64 max-w-full">
+      <Legend items={names.map((n, i) => [n, color(i)] as [string, string])} />
+      <div className="flex flex-col gap-1.5 text-caption text-fg-secondary">
+        {rows.map(([dir, parts]) => (
+          <div key={dir} className="flex items-center gap-2">
+            <span className="w-6 shrink-0">{dir}</span>
+            <span aria-hidden className="flex h-4 flex-1 gap-px">
+              {parts.map((p, i) => (
+                <span key={i} className="first:rounded-l-control-xs last:rounded-r-control-xs" style={{ width: `${p}%`, background: color(i) }} />
+              ))}
+            </span>
+          </div>
+        ))}
+      </div>
+    </Col>
+  );
+}
+
+function DayHoverSketch({ fixed }: { fixed?: boolean }) {
+  const day = (hover: boolean) => (
+    <span className={cx("flex size-10 items-center justify-center rounded-control-sm", hover && (fixed ? "bg-muted" : "bg-surface"))}>
+      <span className="flex size-6 items-center justify-center rounded-full border-2 text-caption tabular-nums text-fg" style={{ borderColor: cv(5) }}>
+        7
+      </span>
+    </span>
+  );
+  return (
+    <span className="flex gap-4 rounded-control-md bg-sunken p-3">
+      <Col className="items-center gap-1">
+        {day(false)}
+        <Tag>rest</Tag>
+      </Col>
+      <Col className="items-center gap-1">
+        {day(true)}
+        <Tag>hover</Tag>
+      </Col>
+    </span>
   );
 }
