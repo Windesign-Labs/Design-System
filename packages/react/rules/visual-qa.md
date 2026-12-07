@@ -64,11 +64,26 @@ These are standing rules. Nobody should have to point them out twice.
 
 ## What the checker can't see
 
-After the automated run, look at the screenshots yourself and answer:
+After the automated run, look at the screenshots yourself and answer. These
+come from [principles.md](principles.md); a "no" is a failure:
+- **Blur and grayscale (C10):** blurred 5–10px and in grayscale, does the most
+  important thing still stand out first?
+- **Surface order (C1, C2):** canvas, card shell, sunken panel, control, one
+  step each, in the same order in light and dark? Are the surfaces neutral,
+  with no accent tint on the canvas or cards?
+- **Accent count (C3, C4):** does the accent appear in about three to five
+  places per screen, all interactive? No large area in a deep accent shade?
+- **Data and status (C5, C6):** chart series bright and separated in both
+  themes? Status shown with soft chips plus a word, never coloured cards?
+- **Dark (C9):** each higher layer lighter, accent and chart colours the same
+  hue as in light, chips readable?
+- **Layout (L3, L4, L6):** no sticky top bar unless the reference has one;
+  title and key numbers top left; nothing reachable two ways on one screen?
 - Is the first screen balanced, with the most important content above 800px?
 - Does every page use the same card pattern, radius and spacing?
 - Do the numbers make sense, and do long names and big numbers still fit?
-- Does motion feel calm (no jumps, nothing slower than 300ms for a response)?
+- Does motion feel calm (no jumps, nothing slower than 300ms for a response,
+  nothing moving at rest; principles M1, M2)?
 
 ## Exceptions
 

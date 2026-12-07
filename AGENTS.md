@@ -85,3 +85,19 @@ consumes them.
     - **Check after every deploy** (`visual-qa.md`):
       `npx windesign-ds check <url>`, zero failures.
     - **New components** meet `new-component.md` before they are used.
+12. **Apply the design principles.** `packages/react/rules/principles.md`
+    (served by the MCP's `get_design_principles`) turns the design study in
+    `docs/design-knowledge-base.md` into rules every role cites by ID:
+    - **Layout:** follow a reference's layout pattern; no sticky top bar
+      unless the reference has one; title and key numbers top left; one way to
+      reach each place.
+    - **Colour:** neutral surfaces stepped by tone (surface order); one accent
+      in three to five interactive places per screen, never a deep accent on a
+      big area; chart series bright from `seriesColor(n)`, not accent shades;
+      status as soft chips plus a word; three text levels; dark is its own
+      theme where each higher layer is lighter. We take a reference's
+      contrast and layering, never its colours.
+    - **Motion:** only what changed moves; a screen at rest is still; the
+      transition matches what changed (cross-fade, grow from trigger, slide).
+    - **Check:** blur and grayscale the screenshot; the important thing must
+      still stand out.

@@ -27,7 +27,7 @@ test("the server introduces itself and tells the model how to use it", () => {
 
 test("it offers the nine tools, all read-only", async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["get_component", "get_motion_rules", "get_review_checklist", "get_rules", "get_setup", "get_tokens", "list_components", "search_components", "start_project"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["get_component", "get_design_principles", "get_motion_rules", "get_review_checklist", "get_rules", "get_setup", "get_tokens", "list_components", "search_components", "start_project"]);
   for (const t of tools) assert.equal(t.annotations?.readOnlyHint, true, t.name);
 });
 
@@ -98,4 +98,5 @@ test("start_project, get_motion_rules and get_review_checklist return the team r
   assert.match(start, /Design manager/);
   assert.match((await call("get_motion_rules")).text, /duration-\(--ds-motion-duration-move\)/);
   assert.match((await call("get_review_checklist")).text, /npx windesign-ds check/);
+  assert.match((await call("get_design_principles")).text, /One accent, few places/);
 });

@@ -5,6 +5,25 @@ timing comes from the motion tokens. These rules are built into the
 components and enforced by `npm test` (`packages/react/src/motion-check.test.ts`),
 so a new component gets them by default.
 
+## 0. Principles: when to move at all
+
+From the design study ([principles.md](principles.md) M1 to M7, reasoning in
+`docs/design-knowledge-base.md` §9):
+- **Motion is attention.** The eye goes to movement before anything else, so
+  animate only what changed, arrived or answered the person. One change in
+  focus at a time.
+- **Rest is part of the design.** After its entrance a screen is still; no
+  idle loops in product UI.
+- **Never linear, short and overlapped.** Everything eases; prefer the
+  shortest token that reads; sequences stagger so they read as one gesture.
+- **Pair position with a second property** (opacity, scale, a slight blur);
+  bare translation looks rigid.
+- **The transition says what changed.** Same place, new data: cross-fade.
+  Opened from a trigger: grow from it. Another place: slide. One meaning per
+  kind.
+- **Hold time follows information.** Toasts and anything that auto-advances
+  stay long enough to read.
+
 ## 1. Tokens: the only allowed values
 
 ### Durations

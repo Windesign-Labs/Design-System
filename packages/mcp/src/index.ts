@@ -31,7 +31,7 @@ const server = new McpServer(
             "and save the answers in windesign.json. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
-            "Use get_setup if the project doesn't have Windesign yet. Every transition follows get_motion_rules. " +
+            "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
             "After every deploy, run get_review_checklist's check (npx windesign-ds check <url>) and fix every failure.",
     },
 );
@@ -174,6 +174,8 @@ server.registerTool(
                 loadTeamRule("intake"),
                 "",
                 loadTeamRule("team"),
+                "",
+                "Every role applies the design principles: call get_design_principles.",
             ].join("\n"),
         ),
 );
@@ -188,6 +190,20 @@ server.registerTool(
         annotations: readOnly,
     },
     async () => text(loadTeamRule("motion")),
+);
+
+server.registerTool(
+    "get_design_principles",
+    {
+        title: "Get the design principles",
+        description:
+            "What good Windesign UI looks like, as rules with IDs every team role cites: layout (follow a reference's " +
+            "pattern, no sticky top bar by default), colour (neutral surfaces stepped by tone, one accent in few places, " +
+            "bright chart series, soft status chips, three text levels, dark as its own theme), type, shape, components " +
+            "and motion principles. Read before laying out any screen.",
+        annotations: readOnly,
+    },
+    async () => text(loadTeamRule("principles")),
 );
 
 server.registerTool(

@@ -337,10 +337,13 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
    customizations, corner radius (show both options), light and dark, density. Save
    the answers there.
 2. **Reuse** components from Windesign; never hand-build a look-alike.
-3. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
-4. **After every deploy** run \`npx windesign-ds check <url>\` and fix every
+3. **Design principles** in \`.windesign/rules/principles.md\`: neutral
+   surfaces stepped by tone, one accent in few places, bright chart colours,
+   soft status chips, no sticky top bar unless a reference has one.
+4. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
+5. **After every deploy** run \`npx windesign-ds check <url>\` and fix every
    failure (\`.windesign/rules/visual-qa.md\`).
-5. Work through the roles and gates in \`.windesign/rules/team.md\`.
+6. Work through the roles and gates in \`.windesign/rules/team.md\`.
 ${AGENTS_END}`;
 
 /** Copies the rules into .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
