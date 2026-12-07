@@ -23,6 +23,7 @@ import {
 } from "@windesign-ds/react";
 import { ArrowLeftIcon, ArrowRightIcon, MoonIcon, SunIcon } from "@windesign-ds/react";
 import { CATALOG, type CatalogEntry, type Group } from "../showcase/catalog";
+import { DEMOS, type FixDemo } from "./demos";
 import { AUDIT } from "./findings";
 import { SYSTEM } from "./system";
 import { RULES, type Finding, type Severity } from "./types";
@@ -113,9 +114,10 @@ const subscribeHash = (l: () => void) => {
 function usePage(): string {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
   const slug = hash.replace(/^#c-/, "");
+  if (hash === "#previews") return "previews";
   return hash.startsWith("#c-") && AUDIT[slug] && BY_SLUG.has(slug) ? slug : "overview";
 }
-const href = (page: string) => (page === "overview" ? "#overview" : `#c-${page}`);
+const href = (page: string) => (page === "overview" || page === "previews" ? `#${page}` : `#c-${page}`);
 const go = (page: string) => {
   window.location.hash = href(page);
   window.scrollTo({ top: 0 });
@@ -175,7 +177,81 @@ function Rules({ ids }: { ids: string[] }) {
 }
 
 /** A finding with its options. `pick` is the chosen option's index, or undefined. */
-function FindingCard({ title, finding, pick, onPick, children }: { title?: string; finding: Finding; pick?: number; onPick: (i: number) => void; children?: ReactNode }) {
+const THEME_LABEL = { light: "Light", dark: "Dark" } as const;
+
+/* One stage of a preview. A forced theme re-declares the theme tokens on this
+   element, so the stage shows that theme whatever the page theme is. */
+function Stage({ theme, style, children }: { theme?: "light" | "dark"; style?: FixDemo["afterStyle"]; children: ReactNode }) {
+  return (
+    <div data-theme={theme} style={style} className="relative flex min-h-28 min-w-0 flex-col items-center justify-center overflow-x-auto rounded-control-md border border-line bg-surface p-5 text-fg">
+      {theme && <span className="absolute top-2 left-3 text-caption text-fg-secondary">{THEME_LABEL[theme]}</span>}
+      <Boundary>{children}</Boundary>
+    </div>
+  );
+}
+
+function FixPreview({ demo, option }: { demo: FixDemo; option?: string }) {
+  const page = useTheme().resolvedTheme === "dark" ? "dark" : "light";
+  const themes: ("light" | "dark")[] = demo.themes === "both" ? ["light", "dark"] : [demo.themes ?? page];
+  const forced = demo.themes !== undefined;
+  const cols: [string, FixDemo["now"], FixDemo["afterStyle"]][] = [
+    ["Now", demo.now, undefined],
+    ["After the fix", demo.after, demo.afterStyle],
+  ];
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="text-caption-strong text-fg-secondary">Preview of the recommended fix{option ? ` (option ${option})` : ""}</span>
+      <div className="grid gap-3 md:grid-cols-2">
+        {cols.map(([label, render, style]) => (
+          <div key={label} className="flex min-w-0 flex-col gap-1.5">
+            <span className="text-caption text-fg-secondary">{label}</span>
+            {themes.map((t) => (
+              <Stage key={t} theme={forced || style ? t : undefined} style={style}>
+                {render(t)}
+              </Stage>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p className="max-w-3xl text-caption text-fg-secondary">
+        {demo.kind === "live" ? "The real component, with the fix applied on this page only." : "A sketch drawn for this page, to show the idea."}
+        {demo.note ? ` ${demo.note}` : ""}
+      </p>
+    </div>
+  );
+}
+
+function Gallery() {
+  const rows: { key: string; title: string; href: string; finding: Finding }[] = [];
+  for (const s of SYSTEM) if (DEMOS[`sys:${s.id}`]) rows.push({ key: `sys:${s.id}`, title: `System-wide: ${s.title}`, href: "#overview", finding: s });
+  for (const e of ENTRIES) for (const f of AUDIT[e.slug]?.findings ?? []) if (DEMOS[`${e.slug}:${f.id}`]) rows.push({ key: `${e.slug}:${f.id}`, title: e.name, href: href(e.slug), finding: f });
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <a href="#overview" className="text-body-sm-strong text-fg -mx-1 self-start rounded-control-xs px-1 underline decoration-line-control underline-offset-4 transition-colors hover:bg-muted">
+          Back to the overview
+        </a>
+        <h1 className="text-title-lg-strong text-fg">All fix previews</h1>
+        <p className="max-w-3xl text-body-md text-fg-secondary">Every recommended fix, shown as now and after. Open the component to pick an option.</p>
+      </div>
+      {rows.map((r) => (
+        <Card key={r.key} variant="framed">
+          <div className="flex flex-wrap items-center gap-2 px-4 pt-3 pb-2">
+            <a href={r.href} className="text-body-md-strong text-fg -mx-1 rounded-control-xs px-1 underline decoration-line-control underline-offset-4 transition-colors hover:bg-surface">
+              {r.title}
+            </a>
+          </div>
+          <CardPanel className="flex flex-col gap-3 p-4">
+            <p className="max-w-3xl text-body-sm text-fg-secondary">{r.finding.options?.[r.finding.recommended ?? 0]?.label}: {r.finding.options?.[r.finding.recommended ?? 0]?.detail}</p>
+            <FixPreview demo={DEMOS[r.key]!} />
+          </CardPanel>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function FindingCard({ title, finding, pick, onPick, demoKey, children }: { title?: string; finding: Finding; pick?: number; onPick: (i: number) => void; demoKey?: string; children?: ReactNode }) {
   const sev = SEVERITY[finding.severity];
   return (
     <Card variant="framed">
@@ -210,6 +286,7 @@ function FindingCard({ title, finding, pick, onPick, children }: { title?: strin
             ))}
           </RadioGroup>
         )}
+        {demoKey && DEMOS[demoKey] && <FixPreview demo={DEMOS[demoKey]} option={String.fromCharCode(65 + (finding.recommended ?? 0))} />}
         {children}
       </CardPanel>
     </Card>
@@ -321,7 +398,9 @@ export function AuditApp() {
           </Select>
           <ThemeButton />
         </div>
-        {page === "overview" ? (
+        {page === "previews" ? (
+          <Gallery />
+        ) : page === "overview" ? (
           <Overview key={`overview-${map.system?.updatedAt ?? ""}`} state={state} decision={map.system} decisions={map} />
         ) : (
           <ComponentPage key={`${page}-${map[page]?.updatedAt ?? ""}`} entry={BY_SLUG.get(page)!} state={state} decision={map[page]} system={map.system} />
@@ -400,7 +479,7 @@ function Overview({ state, decision, decisions }: { state: DbState; decision?: D
           const where = seenIn(s.id);
           return (
             <div key={s.id} id={`sys-${s.id}`}>
-              <FindingCard title={s.title} finding={s} pick={picks[s.id]} onPick={(i) => setPicks({ ...picks, [s.id]: i })}>
+              <FindingCard title={s.title} finding={s} demoKey={`sys:${s.id}`} pick={picks[s.id]} onPick={(i) => setPicks({ ...picks, [s.id]: i })}>
                 {where.length > 0 && (
                   <div className="flex flex-col gap-1.5">
                     <span className="text-caption-strong text-fg-secondary">Seen in {where.length} checked components so far</span>
@@ -445,6 +524,16 @@ function Overview({ state, decision, decisions }: { state: DbState; decision?: D
             })}
           </CardPanel>
         </Card>
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-title-sm-strong">Fix previews</h2>
+        <p className="max-w-3xl text-body-md text-fg-secondary">
+          Every finding with a visual change shows the recommended fix as now and after, inside its card. Live previews use the real component with an override that exists only on this page. Sketches are drawn by hand where the fix needs an open menu or a code change.{" "}
+          <a href="#previews" className="text-body-md-strong text-fg -mx-1 rounded-control-xs px-1 underline decoration-line-control underline-offset-4 transition-colors hover:bg-muted">
+            See all previews on one page
+          </a>
+        </p>
       </section>
 
       <section className="flex flex-col gap-2">
@@ -531,7 +620,7 @@ function ComponentPage({ entry, state, decision, system }: { entry: CatalogEntry
         {audit.unchecked && <p className="max-w-3xl text-body-md text-status-warning-text">{audit.unchecked}</p>}
 
         {mine.map((f) => (
-          <FindingCard key={f.id} finding={f} pick={picks[f.id]} onPick={(i) => setPicks({ ...picks, [f.id]: i })} />
+          <FindingCard key={f.id} finding={f} demoKey={`${entry.slug}:${f.id}`} pick={picks[f.id]} onPick={(i) => setPicks({ ...picks, [f.id]: i })} />
         ))}
 
         {fromSystem.length > 0 && (

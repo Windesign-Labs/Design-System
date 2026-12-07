@@ -28,10 +28,10 @@ export const SYSTEM: SystemIssue[] = [
       "In light, Button fills with the darker blue while Checkbox, Radio, Switch, Slider and Stepper fill with the lighter blue. Side by side (a form with a Save button, a drawer with radios) the two blues are visible.",
     evidence: "Light theme: Button rgb(39, 69, 245), Radio and Stepper rgb(56, 97, 255).",
     options: [
-      o("Selection controls use the Button blue", "Checkbox, Radio, Switch, Slider and Stepper move to the same token as the primary Button."),
-      o("Everything moves to the lighter blue", "Button changes instead. White text on it must still pass 4.5:1, which needs checking."),
+      o("Selection controls use the Button blue", "Checkbox, Radio, Switch, Slider and Stepper move to the darker blue of the primary Button. Checked: that darker blue is only 2.8:1 against the dark surface, so it cannot also be the one value for both themes."),
+      o("Everything moves to the lighter blue", "Only the Button changes. Checked: white text on the lighter blue is 4.86:1, and it is the step that also works in dark, so it fits the one-accent decision above."),
     ],
-    recommended: 0,
+    recommended: 1,
   },
   {
     id: "accent-text-dark",
