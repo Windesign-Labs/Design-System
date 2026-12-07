@@ -247,9 +247,10 @@ async function hoverChecks(page) {
     const info = await h.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
-      // Something else on top (a sticky header over a scrolled list) takes the pointer, so there is no hover to judge.
+      // Something else takes the pointer (a sticky header over a scrolled list, or the element lets the
+      // pointer through to its parent), so there is no hover to judge.
       const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      const reachable = !top || top === el || el.contains(top) || top.contains(el);
+      const reachable = !top || top === el || el.contains(top);
       const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden" && !el.closest("[inert]") && reachable;
       const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
       const dur = s.transitionDuration.split(",").some((d) => parseFloat(d) > 0);
@@ -262,10 +263,14 @@ async function hoverChecks(page) {
     const box = await h.boundingBox();
     if (!box) continue;
     const clip = { x: Math.max(0, box.x - 2), y: Math.max(0, box.y - 2), width: box.width + 4, height: box.height + 4 };
-    const before = (await page.screenshot({ clip })).toString("base64");
+    // A row that has moved off the page since it was measured (a scrolling board) has nothing to compare.
+    const shot = () => page.screenshot({ clip }).then((b) => b.toString("base64"), () => null);
+    const before = await shot();
+    if (!before) continue;
     await h.hover({ timeout: 1000 }).catch(() => {});
     await page.waitForTimeout(350);
-    const after = (await page.screenshot({ clip })).toString("base64");
+    const after = await shot();
+    if (!after) continue;
     const d = await page.evaluate(diffImages, [`data:image/png;base64,${before}`, `data:image/png;base64,${after}`]);
     if (d.changed < INVISIBLE) out.push({ check: "hover-invisible", selector: info.label, detail: "hover changes almost nothing" });
     else if (d.mean > LOUD) out.push({ check: "hover-loud", selector: info.label, detail: `hover changes ${(d.mean * 100).toFixed(1)}% on average` });
