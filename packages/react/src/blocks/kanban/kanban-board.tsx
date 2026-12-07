@@ -159,7 +159,7 @@ function Column({
               <AriaButton
                 slot="drag"
                 aria-label={`Move ${card.title}`}
-                className={cx("relative -ms-1 mt-0.5 flex cursor-grab rounded text-icon-secondary opacity-60 group-hover:opacity-100 before:absolute before:-inset-1 before:content-['']", focusRing)}
+                className={cx("relative -ms-1 mt-0.5 flex cursor-grab rounded text-icon-secondary opacity-60 transition-[opacity,color] duration-(--ds-motion-duration-base) motion-reduce:transition-none group-hover:text-icon group-hover:opacity-100 before:absolute before:-inset-1 before:content-['']", focusRing)}
               >
                 <GripIcon aria-hidden className="size-4" />
               </AriaButton>
