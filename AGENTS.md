@@ -5,7 +5,8 @@ look-alikes. They apply to `packages/react`, `packages/styles` and any app that
 consumes them.
 
 1. **Use the components.** Import from `@windesign-ds/react`; the full list is in
-   `packages/react/src/index.ts` and the showcase at `#/components` in the
+   `packages/react/src/index.ts` (free) and `src/pro.ts` (Pro, from the
+   private `pro` repo, see `tools/pro/README.md`) and the showcase at `#/components` in the
    playground. Don't rebuild a control with raw elements and classes.
    Motion values for the `motion` library come from `easing` and
    `layoutSpring` in `@windesign-ds/react`, never inline bezier arrays.
@@ -70,8 +71,9 @@ consumes them.
       folders not listed in `base-components.json`. See every finding with
       `node tools/reuse-check/scan.mjs`. Legacy blocks have a baseline that
       may only go down. A reviewed exception carries `// reuse-ok: <reason>`.
-11. **Work as the design team.** The rules in `packages/react/rules/` (shipped
-    in the npm package, served by the MCP's `start_project`,
+11. **Work as the design team.** The rules in `packages/react/rules/` (Smart UI
+    Pro: copied in from the private `pro` repo by `npm install`, see
+    `tools/pro/README.md`; served by the MCP's `start_project`,
     `get_motion_rules` and `get_review_checklist`, and copied into projects by
     `npx windesign-ds init`) apply to every build:
     - **Ask first** (`intake.md`): branding assets, customizations, corner

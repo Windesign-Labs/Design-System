@@ -10,6 +10,36 @@ agentic setup (the design-team rules, `intake`, `check`) is Pro too. The CLI
 registry build, the MCP data build, the licence server and the site's pricing
 page all read this file, so changing it changes them all.
 
+## Where the Pro source lives
+
+Not in this repository. Pro components, blocks, charts, effects, templates,
+their tests, the Pro exports and the design-team rules are in the private repo
+[Windesign-Labs/smart-ui-pro](https://github.com/Windesign-Labs/smart-ui-pro),
+checked out here as the `pro` submodule. `tools/pro/overlay.mjs` (run by
+`npm install`, or `npm run pro:sync`) copies it into `packages/react` at the
+usual paths, git-ignored, so imports and tests work as before:
+
+```sh
+git clone --recurse-submodules https://github.com/Windesign-Labs/Design-System
+npm ci                    # copies Pro in when ./pro is checked out
+npm run pro:save          # after editing a Pro copy: copies it back into pro/
+npm run pro:off           # free files only
+```
+
+Without access to the private repo you get the free build: `pro.ts` is a stub,
+the free components, tests and npm packages all work, and the site and the
+licence server refuse to build (`--require`). What reads what:
+
+- `packages/react/src/index.ts`: the free exports. This is what
+  `@windesign-ds/react` publishes; `tools/pro/check-dist.mjs` fails the pack if
+  a Pro file reaches `dist/`.
+- `packages/react/src/all.ts`: free plus Pro. The playground, the CLI registry
+  build and the MCP data build read it.
+- Releases of `windesign-ds` and `@windesign-ds/mcp` need Pro checked out
+  (`--require-pro`) so they can list Pro entries by name.
+
+Pro code from before the move is still in this repository's git history.
+
 ## Buying
 
 Each paid plan is a Dodo Payments product with a License Key entitlement:

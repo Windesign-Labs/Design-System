@@ -2,6 +2,7 @@
 // so a new component gets the system's timing without anyone remembering it.
 // Run `node tools/motion-check/scan.mjs` to see every finding.
 import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 // @ts-expect-error plain .mjs tool without types
 import { BASELINE_FILE, scan } from "../../../tools/motion-check/scan.mjs";
 
@@ -22,7 +23,8 @@ describe("motion rule", () => {
 
   it("the legacy baseline only goes down", () => {
     const now = new Set(soft.map((f) => f.file));
-    const stale = Object.keys(baseline).filter((f) => !now.has(f));
+    // Smart UI Pro files are only here when the private source is checked out.
+    const stale = Object.keys(baseline).filter((f) => !now.has(f) && existsSync(join(__dirname, f)));
     expect(stale, `Fixed, so remove from the baseline: node tools/motion-check/scan.mjs --baseline\n${stale.join("\n")}`).toEqual([]);
   });
 });

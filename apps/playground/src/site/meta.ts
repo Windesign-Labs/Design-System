@@ -1,4 +1,6 @@
 import pkg from "../../../../packages/react/package.json";
+// Written by tools/pro/overlay.mjs: which source files are Smart UI Pro.
+import proFiles from "../../../../packages/react/src/pro-files.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
 /**
@@ -14,6 +16,8 @@ export const REPO_URL = "https://github.com/Windesign-Labs/Design-System";
 /** The component library's version, shown beside the wordmark. */
 export const VERSION = pkg.version;
 
+const PRO_FILES = new Set<string>(proFiles.src);
+
 /**
  * Every source file in @windesign-ds/react, by path. The modules are already in the
  * bundle through the package's index, so the lazy imports add no chunks; only
@@ -21,7 +25,10 @@ export const VERSION = pkg.version;
  */
 const SOURCES = Object.keys(
   import.meta.glob(["../../../../packages/react/src/**/*.tsx", "!../../../../packages/react/src/**/*.test.tsx"]),
-).map((path) => path.slice(path.indexOf("packages/")));
+)
+  .map((path) => path.slice(path.indexOf("packages/")))
+  // Pro source lives in the private repo, so it has no public page to link to.
+  .filter((path) => !PRO_FILES.has(path.slice("packages/react/src/".length)));
 
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 

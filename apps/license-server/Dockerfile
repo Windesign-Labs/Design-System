@@ -22,7 +22,8 @@ COPY apps/playground/package.json apps/playground/
 COPY apps/license-server/package.json apps/license-server/
 RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY . .
-RUN node packages/cli/scripts/build-registry.mjs
+# The Pro source comes from the private `pro` submodule (Windesign-Labs/smart-ui-pro).
+RUN node tools/pro/overlay.mjs --require && node packages/cli/scripts/build-registry.mjs --require-pro
 
 # ── Serve ────────────────────────────────────────────────────────────────────
 FROM node:22-slim

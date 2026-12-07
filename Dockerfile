@@ -20,9 +20,14 @@ COPY packages/cli/package.json packages/cli/
 COPY packages/mcp/package.json packages/mcp/
 COPY apps/playground/package.json apps/playground/
 COPY apps/license-server/package.json apps/license-server/
+# postinstall runs the Pro overlay (a stub until the source is copied in below).
+COPY tools/pro/overlay.mjs tools/pro/
 RUN npm ci --no-audit --no-fund
 
 COPY . .
+# Pro previews need the Smart UI Pro source: the private `pro` submodule, which
+# Coolify checks out with the repository. Fail loudly without it.
+RUN node tools/pro/overlay.mjs --require
 
 ARG VITE_GOOGLE_CLIENT_ID=""
 ENV VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID

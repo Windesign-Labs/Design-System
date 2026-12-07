@@ -20,7 +20,11 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @windesign-ds/playground",
-    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "postinstall": "node tools/pro/overlay.mjs",
+    "pro:sync": "node tools/pro/overlay.mjs",
+    "pro:save": "node tools/pro/overlay.mjs --save",
+    "pro:off": "node tools/pro/overlay.mjs --off"
   },
   "engines": {
     "node": ">=20.19"

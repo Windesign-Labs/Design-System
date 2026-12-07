@@ -39,7 +39,7 @@
   },
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
-    "prepack": "node ../../tools/release/copy-legal.mjs && node scripts/build-registry.mjs",
+    "prepack": "node ../../tools/release/copy-legal.mjs && node scripts/build-registry.mjs --require-pro",
     "test": "node scripts/build-registry.mjs && node --test test/cli.test.mjs"
   },
   "devDependencies": {
