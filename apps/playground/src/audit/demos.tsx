@@ -7,6 +7,7 @@ import {
   ButtonGroup,
   ButtonGroupItem,
   Checkbox,
+  Chip,
   CheckIcon,
   ChevronDownIcon,
   CloseButton,
@@ -17,6 +18,7 @@ import {
   Link,
   Radio,
   RadioGroup,
+  SocialButton,
   Switch,
   Tab,
   TabList,
@@ -405,15 +407,21 @@ export const DEMOS: Record<string, FixDemo> = {
       </Col>
     ),
   },
-  "social-button:crash": {
-    kind: "sketch",
+  "social-button:brand-fills": {
+    kind: "live",
     now: () => (
-      <span className="max-w-64 rounded-control-md border border-line-danger bg-danger-subtle px-3 py-2 font-mono text-caption text-fg-danger">
-        Error: useGoogleAuth must be used inside GoogleAuthProvider
-      </span>
+      <Col className="w-64">
+        <SocialButton brand="google" fullWidth />
+        <SocialButton brand="github" fullWidth />
+      </Col>
     ),
-    after: () => <Button variant="secondary">Continue with Google</Button>,
-    note: "After: with no provider the button still renders and calls onPress.",
+    after: () => (
+      <Col className="w-64">
+        <SocialButton brand="google" appearance="white" fullWidth />
+        <SocialButton brand="github" appearance="white" fullWidth />
+      </Col>
+    ),
+    note: "After is the appearance the component already has, used as the default.",
   },
   "toolbar:link-accent": {
     kind: "live",
@@ -675,7 +683,7 @@ export const DEMOS: Record<string, FixDemo> = {
     kind: "live",
     now: () => P("stat-card"),
     after: () => <div className="fx-spark flex w-full justify-center">{P("stat-card")}</div>,
-    note: "After uses the first chart colour as it is on main today. The chart colours PR will change that value.",
+    note: "After uses the first chart colour, teal. It is the same on main and in PR 15.",
   },
   "text-highlighter:pale-wash": {
     kind: "live",
@@ -740,7 +748,7 @@ export const DEMOS: Record<string, FixDemo> = {
     wide: true,
     now: () => D("period-stats"),
     after: () => <div className="fx-spark flex w-full justify-center">{D("period-stats")}</div>,
-    note: "After uses the first chart colour as it is on main today.",
+    note: "After uses the first chart colour, teal. It is the same on main and in PR 15.",
   },
   "team-memory:category-colours": {
     kind: "live",
@@ -770,7 +778,7 @@ export const DEMOS: Record<string, FixDemo> = {
     kind: "sketch",
     now: () => <SpanSketch colors={["rgb(56,97,255)", "rgb(230,126,0)", "rgb(240,80,20)"]} labels={["Model", "Tool", "App"]} />,
     after: () => <SpanSketch colors={["var(--ds-color-chart-1)", "var(--ds-color-chart-2)", "var(--ds-color-chart-3)"]} labels={["Model", "Tool", "App"]} />,
-    note: "After uses the first three chart colours as they are on main today.",
+    note: "After uses the first three chart colours from PR 15.",
   },
   "trace-view:close-hues": {
     kind: "sketch",
@@ -778,7 +786,7 @@ export const DEMOS: Record<string, FixDemo> = {
     after: () => (
       <SpanSketch colors={["var(--ds-color-chart-1)", "var(--ds-color-chart-2)", "var(--ds-color-chart-3)", "var(--ds-color-chart-5)"]} labels={["LLM", "Tool", "Retrieval", "Sub-agent"]} />
     ),
-    note: "After uses four chart colours from main that are far apart in hue (1, 2, 3 and 5).",
+    note: "After uses four chart colours from PR 15 that are far apart in hue (1, 2, 3 and 5).",
   },
   "parallel-agents:avatar-contrast": {
     kind: "sketch",
@@ -791,6 +799,91 @@ export const DEMOS: Record<string, FixDemo> = {
     now: () => <SolidAvatars stacked />,
     after: () => <PastelAvatars stacked />,
     note: "Now is drawn with the measured colours. After is the real Avatar with the smaller overlap.",
+  },
+  /* Blocks */
+  "data-grid:faint-active-cell": {
+    kind: "sketch",
+    themes: "both",
+    now: () => <GridSketch ring="ring-line-pressed" />,
+    after: () => <GridSketch ring="ring-focus" />,
+    note: "Northwind Freight is the active cell.",
+  },
+  "data-grid:header-hover": {
+    kind: "sketch",
+    now: () => <HoverSketch kind="header" />,
+    after: () => <HoverSketch kind="header" fixed />,
+    note: "Each pair shows the header at rest and with the pointer on it.",
+  },
+  "data-table:price-format": {
+    kind: "sketch",
+    now: () => <PriceSketch boxed />,
+    after: () => <PriceSketch />,
+  },
+  "table-card:team-colours": {
+    kind: "sketch",
+    now: () => <TeamChips />,
+    after: () => <TeamChips neutral />,
+    note: "Drawn with the real Chip. The green Active chip is the only colour left in the row.",
+  },
+  "table-card:hidden-selection": {
+    kind: "sketch",
+    now: () => <SelectionSketch />,
+    after: () => <SelectionSketch where />,
+  },
+  "settings-modal:copy": {
+    kind: "sketch",
+    now: () => (
+      <CopySketch
+        lines={[
+          ["Plan card", "You are on 7x more usage than Regular."],
+          ["Limits", "You are on 7x more usage than Premium"],
+          ["Side list", "General, and again General"],
+          ["Notifications", "Get notified when the mode needs to make a critical decision"],
+        ]}
+      />
+    ),
+    after: () => (
+      <CopySketch
+        lines={[
+          ["Plan card", "You are on 7x more usage than Regular."],
+          ["Limits", "Set how much each agent can use."],
+          ["Side list", "General, and Desktop"],
+          ["Notifications", "Get notified when the model needs to make a critical decision"],
+        ]}
+      />
+    ),
+    note: "Only the words change. The new Limits line is a suggestion.",
+  },
+  "agent-limits:accent-meters": {
+    kind: "live",
+    wide: true,
+    now: () => D("agent-limits"),
+    after: () => <div className="fx-limits flex w-full justify-center">{D("agent-limits")}</div>,
+  },
+  "questionnaire:cut-description": {
+    kind: "live",
+    wide: true,
+    now: () => D("questionnaire"),
+    after: () => <div className="fx-wrap2 flex w-full justify-center">{D("questionnaire")}</div>,
+  },
+  "month-calendar:colour-mismatch": {
+    kind: "sketch",
+    now: () => <LegendSketch />,
+    after: () => <LegendSketch legend />,
+    note: "Drawn with the block's own pill and bar colours. Read each pill against the bar of the same event.",
+  },
+  "table-card:row-action-hover": {
+    kind: "sketch",
+    now: () => <HoverSketch kind="edit" />,
+    after: () => <HoverSketch kind="edit" fixed />,
+    note: "Each pair shows the Edit button at rest and with the pointer on it. After is the ghost Icon Button hover tone.",
+  },
+  "month-calendar:arrow-hover": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <HoverSketch kind="arrow" />,
+    after: () => <HoverSketch kind="arrow" fixed />,
+    note: "Each pair shows the arrow at rest and with the pointer on it. After is the Icon Button hover tone.",
   },
 };
 
@@ -1019,6 +1112,187 @@ function PastelAvatars({ stacked }: { stacked?: boolean }) {
           <Avatar size="md" initials={t} color={color} />
         </span>
       ))}
+    </div>
+  );
+}
+
+function HoverSketch({ kind, fixed }: { kind: "header" | "arrow" | "edit"; fixed?: boolean }) {
+  const cell = (hover: boolean) =>
+    kind === "edit" ? (
+      <span
+        className={cx("flex size-8 items-center justify-center rounded-control-sm", hover ? "text-fg" : "text-icon-secondary")}
+        style={hover && fixed ? { background: "color-mix(in oklch, currentColor 8%, transparent)" } : undefined}
+      >
+        <EditIcon aria-hidden className="size-4" />
+      </span>
+    ) : kind === "header" ? (
+      <span className={cx("flex w-28 items-center justify-between border border-line px-3 py-2 text-body-sm text-fg-secondary", hover && fixed ? "bg-sunken-hover" : "bg-sunken")}>
+        Account
+      </span>
+    ) : (
+      <span className={cx("flex size-8 items-center justify-center rounded-control-sm text-icon-secondary", hover ? (fixed ? "bg-muted" : "bg-surface-hover") : "bg-surface")}>
+        <ChevronDownIcon aria-hidden className="size-5 -rotate-90" />
+      </span>
+    );
+  return (
+    <Row>
+      <Col className="items-center">
+        {cell(false)}
+        <Tag>rest</Tag>
+      </Col>
+      <Col className="items-center">
+        {cell(true)}
+        <Tag>hover</Tag>
+      </Col>
+    </Row>
+  );
+}
+
+function GridSketch({ ring }: { ring: "ring-line-pressed" | "ring-focus" }) {
+  const rows = [
+    ["Northwind Freight", "Owen Park", "Europe"],
+    ["Lumen Freight", "Tyler Hayes", "Europe"],
+    ["Cedar Freight", "Daniel Kim", "Asia Pacific"],
+  ];
+  return (
+    <div className="grid w-full max-w-md grid-cols-3 overflow-hidden rounded-control-md border border-line bg-surface text-body-sm text-fg">
+      {["Account", "Owner", "Region"].map((h) => (
+        <span key={h} className="border-b border-line bg-sunken px-3 py-2 text-fg-secondary">
+          {h}
+        </span>
+      ))}
+      {rows.map((row, r) =>
+        row.map((cell, c) => (
+          <span key={`${r}-${c}`} className={cx("truncate border-b border-line px-3 py-2 last:border-b-0", r === 0 && c === 0 && cx("ring-2 ring-inset", ring))}>
+            {cell}
+          </span>
+        )),
+      )}
+    </div>
+  );
+}
+
+function PriceSketch({ boxed }: { boxed?: boolean }) {
+  const rows: [string, string, string][] = [
+    ["Jordan Lee", "$3.412", "$3,412"],
+    ["Aspen Lubin", "$1.899", "$1,899"],
+    ["Kianna Vaccaro", "$145", "$145"],
+  ];
+  return (
+    <div className="flex w-56 flex-col rounded-control-md border border-line bg-surface text-body-sm text-fg">
+      <div className="flex justify-between border-b border-line px-3 py-2 text-fg-secondary">
+        <span>Customer</span>
+        <span>Price</span>
+      </div>
+      {rows.map(([name, dot, comma]) => (
+        <div key={name} className="flex items-center justify-between border-b border-line px-3 py-2 last:border-b-0">
+          <span>{name}</span>
+          {boxed ? <span className="rounded-control-xs border border-line px-1.5 py-0.5">{dot}</span> : <span className="tabular-nums">{comma}</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TeamChips({ neutral }: { neutral?: boolean }) {
+  const teams: [string, "blue" | "rose" | "purple" | "orange" | "cyan"][] = [
+    ["Product", "blue"],
+    ["Finance", "rose"],
+    ["Design", "purple"],
+    ["Engineering", "orange"],
+    ["Marketing", "cyan"],
+  ];
+  return (
+    <Col className="items-start">
+      <Row>
+        <Chip color="lime" className="text-caption-strong">
+          Active
+        </Chip>
+        <span className="text-body-sm text-fg-secondary">Status</span>
+      </Row>
+      <Row className="flex-wrap">
+        {teams.map(([team, color]) => (
+          <Chip key={team} color={neutral ? "soft" : color} className="text-caption-strong">
+            {team}
+          </Chip>
+        ))}
+      </Row>
+    </Col>
+  );
+}
+
+function SelectionSketch({ where }: { where?: boolean }) {
+  return (
+    <div className="flex w-96 max-w-full flex-col gap-2 rounded-control-md border border-line bg-surface p-3 text-body-sm text-fg">
+      <Row className="flex-nowrap whitespace-nowrap">
+        <span className="text-body-md-strong">Team members</span>
+        <span className="text-fg-secondary">{where ? "1 selected, on page 2" : "1 selected"}</span>
+        {where && (
+          <Button variant="tertiary" size="xs">
+            Clear
+          </Button>
+        )}
+      </Row>
+      {["Andi Lane", "Ava Wright", "Candice Wu"].map((name) => (
+        <Row key={name}>
+          <span aria-hidden className="size-4 rounded-control-xs border border-line-control bg-surface" />
+          <span>{name}</span>
+        </Row>
+      ))}
+    </div>
+  );
+}
+
+function CopySketch({ lines }: { lines: [string, string][] }) {
+  return (
+    <dl className="flex w-full max-w-xs flex-col gap-2 text-body-sm">
+      {lines.map(([where, text]) => (
+        <div key={where} className="flex flex-col">
+          <dt className="text-caption text-fg-secondary">{where}</dt>
+          <dd className="text-fg">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function LegendSketch({ legend }: { legend?: boolean }) {
+  // name, pill classes, the bar the block draws today, the matching ink for After, sample title, agenda time
+  const cats: [string, string, string, string, string, string][] = [
+    ["Team", "bg-tag-purple text-tag-purple-fg", "bg-chart-5", "text-tag-purple-fg", "Team lunch", "12:30"],
+    ["Deadline", "bg-tag-rose text-tag-rose-fg", "bg-chart-3", "text-tag-rose-fg", "Release v3.0", "16:00"],
+    ["Work", "bg-tag-blue text-tag-blue-fg", "bg-chart-6", "text-tag-blue-fg", "Customer call", "17:30"],
+    ["Personal", "bg-tag-lime text-tag-lime-fg", "bg-chart-2", "text-tag-lime-fg", "Dentist", "08:30"],
+  ];
+  return (
+    <div className="flex w-64 flex-col gap-3 rounded-control-md border border-line bg-surface p-3">
+      <span className="text-body-md-strong text-fg">October 2026</span>
+      {legend && (
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-caption text-fg-secondary">
+          {cats.map(([name, , , ink]) => (
+            <li key={name} className="flex items-center gap-1.5">
+              <span aria-hidden className={cx("size-2 rounded-full bg-current", ink)} />
+              <span className="text-fg-secondary">{name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="grid grid-cols-2 gap-1.5">
+        {cats.map(([name, pill, , , title]) => (
+          <span key={name} className={cx("truncate rounded-control-xs px-1.5 py-0.5 text-caption-strong", pill)}>
+            {title}
+          </span>
+        ))}
+      </div>
+      <ul className="flex flex-col gap-1.5 border-t border-line pt-3 text-body-sm text-fg">
+        {cats.map(([name, , bar, ink, title, time]) => (
+          <li key={name} className="flex items-center gap-2">
+            <span aria-hidden className={cx("h-4 w-1 rounded-full", legend ? cx("bg-current", ink) : bar)} />
+            <span className="tabular-nums text-fg-secondary">{time}</span>
+            <span>{title}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

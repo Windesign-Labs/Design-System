@@ -46,19 +46,20 @@ export const AUDIT: Record<string, Audit> = {
     ],
   },
   "social-button": {
-    good: "Brand marks and labels follow each provider's wording.",
+    good: "The provider name, logo and label come from one prop, so a sign-in stack stays consistent.",
     findings: [
       F(
-        "crash",
-        "K4",
-        "high",
-        "The demo crashes with an error instead of showing a button. When the Google provider is missing, the whole component fails. A missing setup should give a working fallback or a clear state, not a crash.",
-        "Console: useGoogleAuth must be used inside GoogleAuthProvider.",
+        "brand-fills",
+        "C3 K1",
+        "low",
+        "By default each button is filled with a solid colour: blue for Google, black for GitHub. A sign-in stack then has several loud buttons, and the blue one looks like the primary action of the page. Auth Card shows the same providers as quiet outlined buttons.",
+        "The Google fill is the system accent: rgb(39, 69, 245) in light, rgb(56, 97, 255) in dark.",
         [
-          ["Work without the provider", "Render the plain button and call onPress. The Google flow starts only when the provider is present."],
-          ["Keep the requirement", "Wrap the demo in the provider and say so in the docs. The crash stays for anyone who forgets."],
+          ["Outlined by default", "The white appearance, with each provider's own colour mark, becomes the default. The solid fills stay as an option."],
+          ["Keep the fills", "Document that a page with its own primary button should use the outlined look."],
         ],
       ),
+      S("accent-theme", "The Google fill is a different blue in light and dark."),
     ],
   },
   "toggle-button": clean("Selected is a bordered tile, the same look as Segmented Control."),
@@ -999,10 +1000,10 @@ export const AUDIT: Record<string, Audit> = {
   "activity-pill": clean("Says what the agent is doing, for how long, and offers Stop."),
   "run-cost": { good: "The amount is the largest thing on the card and the cap sits next to it.", findings: [S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
   "approval-queue": { good: "Grouped by what needs you, with one action per row.", findings: [F("count-contrast", "C8", "low", "The small counts next to Needs you, Running and Done are below the contrast minimum.", "3.89:1 in light and 3.44:1 in dark at 12px (4.5:1 needed).", [["Secondary text colour for counts", "Same size, readable."], ["Leave it", "They repeat what the list shows."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
-  "agent-run-timeline": { good: "A live marker shows the current time, and pending steps are muted.", findings: [F("close-hues", "C5 C10", "medium", "Tool and App are two oranges that are hard to tell apart, and Model is the accent blue.", "", [["Use the chart palette", "Each type takes its own chart colour, spaced apart in hue, the same in both themes."], ["Colour and shape", "Keep fewer colours and add a pattern or icon per type."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
-  "trace-view": { good: "Spans nest, with latency and tokens in their own columns.", findings: [F("close-hues", "C5 C10", "medium", "Four span types use two pairs of similar colours: LLM and Sub-agent are both blue, Tool and Retrieval are both orange.", "", [["Use the chart palette", "Each type takes its own chart colour, spaced apart in hue, the same in both themes."], ["Colour and shape", "Keep fewer colours and add a pattern or icon per type."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
+  "agent-run-timeline": { good: "A live marker shows the current time, and pending steps are muted.", findings: [F("close-hues", "C5 C10", "medium", "Tool and App are two oranges that are hard to tell apart, and Model is the accent blue.", "Seen with the PR 15 chart colours. With the colours on main today the close pair is Model and Tool, two blues.", [["Use the chart palette", "Each type takes its own chart colour, spaced apart in hue, the same in both themes."], ["Colour and shape", "Keep fewer colours and add a pattern or icon per type."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
+  "trace-view": { good: "Spans nest, with latency and tokens in their own columns.", findings: [F("close-hues", "C5 C10", "medium", "Four span types use two pairs of similar colours: LLM and Sub-agent are both blue, Tool and Retrieval are both orange.", "Seen with the PR 15 chart colours. With the colours on main today the close pair is LLM and Tool, two blues.", [["Use the chart palette", "Each type takes its own chart colour, spaced apart in hue, the same in both themes."], ["Colour and shape", "Keep fewer colours and add a pattern or icon per type."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
   "delegation-tree": { good: "The tree shows who handed work to whom, and the cost adds up at the top.", findings: [S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
-  "parallel-agents": { good: "Each agent has a state chip with a word.", findings: [F("avatar-contrast", "C8 L6", "medium", "The agent marks are solid colours with white initials that are below the contrast minimum. They are drawn here and do not use Avatar.", "R 3.50:1, CK 3.42:1 at 12px (4.5:1 needed).", [["Use Avatar", "The system Avatar with its pastel colours and dark initials, which pass contrast."], ["Darker solid colours", "Keep white initials and move each colour to a step that reaches 4.5:1."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
+  "parallel-agents": { good: "Each agent has a state chip with a word.", findings: [F("avatar-contrast", "C8 L6", "medium", "The agent marks are solid colours with white initials that are below the contrast minimum. They are drawn here and do not use Avatar.", "R 3.50:1, CK 3.42:1 at 12px (4.5:1 needed). Measured with the PR 15 chart colours; on main today the dark theme is worse, with white on pale colours.", [["Use Avatar", "The system Avatar with its pastel colours and dark initials, which pass contrast."], ["Darker solid colours", "Keep white initials and move each colour to a step that reaches 4.5:1."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
   "job-toast": clean("Title, current step and a step count that opens the detail."),
   "toast-stack": clean("The newest toast is in front and the stack fans out on hover or focus."),
   "web-search-trail": { good: "Each result says whether it was read or skipped, and why.", findings: [S("tiny-text", "The Read and Skipped chips are 10px."), S("subtle-text-dark", "Skipped is 3.72:1 at 10px in dark.")] },
@@ -1011,7 +1012,211 @@ export const AUDIT: Record<string, Audit> = {
   "pace-chart": { good: "Today is solid and yesterday is dashed, so the lines differ by more than colour.", findings: [F("today-accent", "C5", "low", "The Today line is drawn in the accent blue. Data should use the chart palette.", "", [["First chart colour for Today", "Yesterday stays dashed, so the two lines differ by more than colour."], ["Leave it", "Keep the accent for the current period."]]), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
   "health-score": { good: "The score, the trend and one next step are together at the top.", findings: [F("dot-only", "C6", "medium", "Each factor row shows its state with a coloured dot only: green, amber or red. There is no word, so the state depends on colour.", "", [["Dot and a word", "A short word after the value: On track, Watch or At risk."], ["Icon shapes", "Tick, dash and cross in place of the dot."]]), S("status-theme", "The ring is dark orange in light and yellow in dark."), S("subtle-text-dark", "The helper line in the header strip is 3.72:1 in dark.")] },
   "period-stats": { good: "Good and bad changes use an arrow and a sign as well as colour.", findings: [F("accent-sparkline", "C5 C3", "medium", "The sparklines are drawn in the accent blue, the same as Stat Card. Four cards add four large accent marks that are not clickable.", "", [["Use the first chart colour", "Same fix as Stat Card."], ["Neutral ink line", "A grey line. The change chip already carries good or bad."]])] },
-  "meeting-card": { findings: [F("avatar-contrast", "C8 L6", "medium", "The people marks are solid colours with 10px white initials, below the contrast minimum, and they overlap so the initials are cut.", "SA 3.50:1, PR 3.42:1, LE 3.06:1, AN 3.84:1 at 10px.", [["Use Avatar", "The system Avatar with its pastel colours and dark initials, which pass contrast."], ["Darker solid colours", "Keep white initials and move each colour to a step that reaches 4.5:1."]]), F("cut-labels", "T1 C8", "low", "The meetings on the day strip are cut to a few letters at 10px: S., Pricin\u2026, Design \u2026.", "", [["Blocks without text, names on hover", "The strip shows where the day is busy. The current meeting is named in the title."], ["Taller strip with 11px labels", "Room for whole words."]]), S("subtle-text-dark", "The time under the title is 3.72:1 in dark.")] },
+  "meeting-card": { findings: [F("avatar-contrast", "C8 L6", "medium", "The people marks are solid colours with 10px white initials, below the contrast minimum, and they overlap so the initials are cut.", "SA 3.50:1, PR 3.42:1, LE 3.06:1, AN 3.84:1 at 10px. Measured with the PR 15 chart colours.", [["Use Avatar", "The system Avatar with its pastel colours and dark initials, which pass contrast."], ["Darker solid colours", "Keep white initials and move each colour to a step that reaches 4.5:1."]]), F("cut-labels", "T1 C8", "low", "The meetings on the day strip are cut to a few letters at 10px: S., Pricin\u2026, Design \u2026.", "", [["Blocks without text, names on hover", "The strip shows where the day is busy. The current meeting is named in the title."], ["Taller strip with 11px labels", "Room for whole words."]]), S("subtle-text-dark", "The time under the title is 3.72:1 in dark.")] },
   "smart-date-picker": { good: "Typed phrases and quick chips sit above the calendar.", findings: [F("today-not-marked", "L7", "medium", "Today is not marked in the calendar. It looks like every other day, so it is hard to see where you are in the month.", "Checked on 7 December 2026: the cell is tagged as today but has no style of its own.", [["Ring around today", "A thin neutral ring, kept when another day is selected."], ["Dot under the number", "A small accent dot under today."]])] },
   "event-calendar": clean("Today is marked in the header, and events show their name and start time."),
+  // ─── Blocks ──────────────────────────────────────────────
+  "agent-thinking": clean("Four looks, and each one has words and a timer next to the animation."),
+  "composer-loader": clean("The travelling border shows work without covering the field, and it stops under reduced motion."),
+  "auth-card": {
+    good: "One primary action, visible labels, and the providers are quiet outlined buttons under a divider.",
+    findings: [
+      S("required-mark", "Email and Password use the red asterisk."),
+      S("accent-text-dark", "Forgot password and Create an account measure 3.73:1 in dark."),
+      S("small-targets", "Forgot password and Create an account are 20px tall."),
+    ],
+    unchecked: "Only the Sign in view was looked at. Sign up and Verify were not opened.",
+  },
+  "data-grid": {
+    good: "Row numbers, frozen first column, a status bar with sum and count, and keyboard help for screen readers.",
+    findings: [
+      F(
+        "faint-active-cell",
+        "L7 C8",
+        "medium",
+        "The active cell is hard to find. Its ring uses a pale border colour, so in light it almost disappears into the grid lines. In a spreadsheet the active cell is where typing goes, so it must be the clearest thing in the grid.",
+        "Ring against the cell: 1.47:1 in light and 2.73:1 in dark (3:1 needed).",
+        [
+          ["Focus colour ring", "The 2px ring uses the focus colour, the same as every other focused control."],
+          ["Ink ring", "The ring uses the primary text colour. No accent, still clear."],
+        ],
+      ),
+      F(
+        "header-hover",
+        "K4 M6",
+        "low",
+        "Column headers are buttons that sort, but pointing at one gives almost no feedback, and what little there is switches on with no transition.",
+        "QA hover check, light, 1440px: Account, Owner, Region, Stage, Seats and ARR have no hover transition; Health changes almost nothing on hover.",
+        [
+          ["Tint on hover, with the base transition", "The header cell takes the sunken hover tone, the same as a table row."],
+          ["Show the sort arrow on hover", "A faint arrow appears in the header that would sort."],
+        ],
+      ),
+    ],
+    unchecked: "Filter, column and density menus were not opened. The grid scrolls sideways; only the first columns were looked at.",
+  },
+  "data-table": {
+    good: "Filters sit above the table, the two states use a dot or a chip with a word, and Normal and Compact are one switch.",
+    findings: [
+      F(
+        "price-format",
+        "K5 K7",
+        "low",
+        "Prices are written with a dot, $3.412, which reads as three dollars. Each price also sits in a bordered box that looks like a field you can edit.",
+        "",
+        [
+          ["Plain number, comma, right-aligned", "$3,412 as plain text with tabular digits, aligned to the right so amounts can be compared."],
+          ["Keep the box", "Fix only the separator."],
+        ],
+      ),
+      S("tiny-text", "Avatar initials are 10px."),
+      S("status-theme", "Status chips are pale tints in light and deep tints in dark."),
+    ],
+    unchecked: "The filter menus and the row menus were not opened.",
+  },
+  "table-card": {
+    good: "Title, count and actions are in the header, there is one primary action, and Avatar is reused.",
+    findings: [
+      F(
+        "team-colours",
+        "C6 C3",
+        "low",
+        "Team chips use five colours. Finance is red, which reads as an error next to the green Active chip. The colours are not a status, so the Teams column is decoration that competes with the real status.",
+        "",
+        [
+          ["Neutral team chips", "All team chips are neutral. Colour is left for the Status column."],
+          ["Keep colours, drop red", "Use only hues that are not status colours."],
+        ],
+      ),
+      F(
+        "hidden-selection",
+        "K5 L7",
+        "low",
+        "The header says 1 selected, but no row on the page is ticked. The selected person is on page 2.",
+        "",
+        [
+          ["Say where", "1 selected, on another page, with a Clear action next to it."],
+          ["Clear on page change", "Selection belongs to the page that is open."],
+        ],
+      ),
+      F(
+        "row-action-hover",
+        "K4 M6",
+        "low",
+        "Pointing at the Edit button in a row changes almost nothing, so it does not feel clickable. The help icon next to Role changes colour with no transition.",
+        "QA hover check, light and dark, 1440px: Edit Andi Lane changes almost nothing on hover; About Role has no hover transition. The Edit button is the outlined Icon Button with its border and shadow removed in the example.",
+        [
+          ["Use the ghost Icon Button", "Edit becomes the ghost Icon Button, which shows a soft tint on hover. The help icon gets the base transition."],
+          ["Keep the outline", "Edit stays the outlined Icon Button as it comes, with its border."],
+        ],
+      ),
+      S("small-targets", "The help icon next to Role is 16×16."),
+      S("status-theme", "Chips are pale tints in light and deep tints in dark."),
+    ],
+    unchecked: "The table scrolls sideways; the Teams column is cut at this width.",
+  },
+  "notification-center": {
+    good: "Tabs carry counts, unread rows have a dot, and each notification has at most one primary action.",
+    findings: [S("accent-text-dark", "Mark all read is accent text.")],
+  },
+  "settings-modal": {
+    good: "Sections are grouped in the side list and each row has a title, one line of help and one control.",
+    findings: [
+      F(
+        "copy",
+        "K5 K2",
+        "low",
+        "The sample copy contradicts itself. One line says 7x more usage than Regular and the next says than Premium. The side list has two items called General with the same icon.",
+        "Also: “when the mode needs to make a critical decision” (model), and Github next to GitHub.",
+        [
+          ["One plan name, unique labels", "Use one plan name in both lines, and call the second item Desktop."],
+          ["Leave it", "It is sample copy."],
+        ],
+      ),
+    ],
+    unchecked: "The switch off state here is the same pale track as Switch. Only the General page was looked at.",
+  },
+  sidebar: {
+    good: "Groups are separated by space, the account sits at the top and the workspace at the bottom.",
+    findings: [S("selected-states", "The current item is a white tile with a border and a blue bar: one more selected look."), S("small-targets", "The collapse button is 20×20.")],
+  },
+  "stat-cards": {
+    good: "The number is the largest thing on the card and the change has a sign as well as a colour.",
+    findings: [S("status-theme", "Change chips are pale tints in light and deep tints in dark.")],
+  },
+  "composer-panel": { good: "One field with the mode pickers inside it.", findings: [S("disabled-accent", "Send is a pale accent while the field is empty.")] },
+  "composer-attachments": { good: "Each file shows its type, name and size, and images show a thumbnail.", findings: [S("disabled-accent", "Send is a pale accent while the field is empty.")] },
+  "web-search": { good: "The query, the sources and the reading state are on one card.", findings: [S("tiny-text", "The letters in the source marks are 10px.")] },
+  "task-list": clean("Done, running and waiting steps differ by icon, and the header counts them."),
+  "agent-progress": {
+    good: "The header says how many steps are left, and the current step is darker and underlined.",
+    findings: [S("accent-text-dark", "The numeral of the current step is 3.44:1 in dark at 12px.")],
+  },
+  "agent-limits": {
+    good: "Each meter has its numbers next to it, the legend has words, and the reset time is under each limit.",
+    findings: [
+      F(
+        "accent-meters",
+        "C5 C3",
+        "low",
+        "The two limit meters are filled with a light accent blue, right under a meter that also has a blue part. Progress Bar uses a neutral fill, so the same job has two looks.",
+        "The fill is the accent-500 step, written directly and not through a role.",
+        [
+          ["Neutral fill, as Progress Bar", "Both limit meters use the Progress Bar fill. Colour is kept for the context window breakdown."],
+          ["Leave it", "Keep the accent for limits."],
+        ],
+      ),
+    ],
+  },
+  questionnaire: {
+    good: "One question at a time, with the count and the kind of answer above it.",
+    findings: [
+      F(
+        "cut-description",
+        "T3 K5",
+        "medium",
+        "The help line on an option is cut with three dots: First-run flow and empty st… It is the same cut as Checkbox Card.",
+        "",
+        [
+          ["Wrap to two lines", "Same fix as Checkbox Card."],
+          ["Shorter copy", "Keep one line and write shorter help."],
+        ],
+      ),
+      S("disabled-accent", "Next is a pale accent until an option is picked."),
+    ],
+  },
+  "agent-creator": {
+    good: "Every choice updates the preview at once, and the selected colour, shape and face have a clear ring.",
+    findings: [S("two-accents", "The switch and slider use the lighter blue, the button the darker one.")],
+    unchecked: "The slider has the thin track from Slider, and the text area shows the browser resize grip.",
+  },
+  "month-calendar": {
+    good: "The selected day opens its agenda under the grid, with times.",
+    findings: [
+      F(
+        "colour-mismatch",
+        "K5 C6",
+        "medium",
+        "The same event has one colour in the month and another in the agenda under it. Team lunch is a purple pill and a blue bar. Release v3.0 is a red pill and a purple bar, and purple is the Team colour in the month. There is also no legend, so colour is the only cue for the category.",
+        "The pills and the agenda bars read two different colour lists in the block.",
+        [
+          ["One colour per category, with a legend", "The agenda bar uses the pill colour, and four dots with words sit under the month title: Team, Deadline, Work, Personal."],
+          ["Neutral agenda", "The agenda shows time and title only. Colour stays in the month."],
+        ],
+      ),
+      F(
+        "arrow-hover",
+        "K4",
+        "low",
+        "In light, pointing at the month arrows changes almost nothing. The hover tone is nearly the same white as the card.",
+        "QA hover check, light, 1440px: Previous and Next are reported as hover changes almost nothing.",
+        [
+          ["Use Icon Button", "The arrows become the system Icon Button, which has a visible hover."],
+          ["Stronger hover tone", "Keep the custom buttons and use the muted tone on hover."],
+        ],
+      ),
+    ],
+    unchecked: "Event names are cut at this width (Design revi…); a wider layout was not checked.",
+  },
+  composer: { good: "The field, the model picker and the context meter are one compact row, and the hint line says the keys.", findings: [S("disabled-accent", "Send is a pale accent while the field is empty.")] },
 };

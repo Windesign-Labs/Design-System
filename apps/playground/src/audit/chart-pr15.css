@@ -1,0 +1,25 @@
+/* The audit page shows charts with the bright chart colours from PR 15
+   ("Bright chart colours, same in light and dark"), which is not on main yet.
+   This file exists only for this page. Delete it once PR 15 is merged. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --ds-color-chart-1: var(--ds-color-teal-600);
+  --ds-color-chart-2: var(--ds-color-orange-600);
+  --ds-color-chart-3: var(--ds-color-violet-500);
+  --ds-color-chart-4: var(--ds-color-amber-600);
+  --ds-color-chart-5: var(--ds-color-sky-600);
+  --ds-color-chart-6: var(--ds-color-pink-500);
+  --ds-color-chart-7: var(--ds-color-green-600);
+  --ds-color-chart-8: var(--ds-color-fuchsia-500);
+  --ds-color-chart-9: var(--ds-color-red-500);
+  --ds-color-chart-1-active: var(--ds-color-teal-700);
+  --ds-color-chart-2-active: var(--ds-color-orange-700);
+  --ds-color-chart-3-active: var(--ds-color-violet-600);
+  --ds-color-chart-4-active: var(--ds-color-amber-700);
+  --ds-color-chart-5-active: var(--ds-color-sky-700);
+  --ds-color-chart-6-active: var(--ds-color-pink-600);
+  --ds-color-chart-7-active: var(--ds-color-green-700);
+  --ds-color-chart-8-active: var(--ds-color-fuchsia-600);
+  --ds-color-chart-9-active: var(--ds-color-red-600);
+}

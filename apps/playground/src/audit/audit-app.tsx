@@ -984,9 +984,10 @@ function Overview({
             use and corner radii to back up what was seen.
           </li>
           <li>
-            The demos come from the main branch as it is today. The analytics
-            redesign PR and the chart colours PR are not merged yet, so their
-            changes are not in these demos.
+            The demos come from the main branch as it is today, with one
+            exception: chart colours. Charts are shown with the bright colours
+            from the chart colours PR (PR 15), which is not merged yet. The
+            analytics redesign PR is not in these demos.
           </li>
           <li>
             Motion was measured for every component: how much of the picture
@@ -1087,8 +1088,9 @@ function ComponentPage({
 
       <div className="overflow-hidden rounded-surface border border-line">
         <div className="border-b border-line bg-sunken px-4 py-2.5 text-body-sm text-fg-secondary">
-          Live demo from the main branch, unchanged. Use the moon button to see
-          it in dark.
+          Live demo from the main branch, unchanged. Chart colours are shown
+          as in PR 15, which is not merged yet. Use the moon button to see it
+          in dark.
         </div>
         <div
           className={cx(

@@ -128,3 +128,6 @@
   color: var(--ds-color-text-secondary) !important;
 }
 .fx-diff :is(del, ins) { color: var(--ds-color-text-primary) !important; }
+
+/* Blocks */
+.fx-limits .bg-accent-500 { background: var(--ds-color-progress-fill) !important; }
