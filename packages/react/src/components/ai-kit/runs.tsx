@@ -807,7 +807,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
         <span className="flex min-w-0 items-center gap-1.5">
           {cwd && <span className="min-w-0 truncate font-mono" title={cwd}>{cwd}</span>}
           {cwd && <span aria-hidden>·</span>}
-          <span key={state} className={cx("flex shrink-0 animate-reveal items-center gap-1", state === "Failed" ? "text-status-danger-text" : state === "Done" ? "text-status-success-text" : "text-accent-600")} aria-live="polite">
+          <span key={state} className={cx("flex shrink-0 animate-reveal items-center gap-1", state === "Failed" ? "text-status-danger-text" : state === "Done" ? "text-status-success-text" : "text-fg-accent")} aria-live="polite">
             <StatusDot color={state === "Failed" ? TONE_DOT.danger : state === "Done" ? TONE_DOT.success : TONE_DOT.accent} pulse={state === "Running"} />
             {state}
           </span>

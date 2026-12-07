@@ -137,7 +137,7 @@ export function ToolRail({ value, defaultValue, onChange, groups = TOOL_RAIL_GRO
                   aria-keyshortcuts={tool.shortcut}
                   className={cx(
                     "relative bg-transparent",
-                    "data-[selected]:bg-transparent data-[selected]:text-accent-600 data-[selected]:ring-0",
+                    "data-[selected]:bg-transparent data-[selected]:text-fg-accent data-[selected]:ring-0",
                     "transition-colors duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                   )}
                 />

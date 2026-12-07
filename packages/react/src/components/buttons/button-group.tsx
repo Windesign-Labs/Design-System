@@ -86,7 +86,7 @@ const styles = sortCx({
   // Selected faces, each clearly unlike the hover wash.
   selected: {
     default: "bg-[color-mix(in_oklch,var(--ds-color-text-primary)_10%,var(--ds-color-bg-surface))] text-fg shadow-[inset_0_1px_2px_rgb(10_13_18/0.12)]",
-    accent: "bg-accent-600/12 text-accent-600 dark:text-accent-400",
+    accent: "bg-accent-600/12 text-fg-accent",
     solid: "bg-accent-600 text-on-action",
     underline: "relative text-fg after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-accent-600",
   } as Record<ButtonGroupVariant, string>,

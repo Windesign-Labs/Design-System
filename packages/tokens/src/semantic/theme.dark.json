@@ -62,7 +62,12 @@
       },
       "tertiary": {
         "$type": "color",
-        "$value": "{color.paper.500}"
+        "$value": "{color.paper.450}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.accent.400}",
+        "$description": "Accent text and icons: links, tertiary buttons, the selected tab. One lighter step in dark so it passes 4.5:1; fills stay the same in both themes."
       },
       "disabled": {
         "$type": "color",
@@ -194,15 +199,15 @@
       "tertiary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.accent.900}"
+          "$value": "{color.accent.950}"
         },
         "bg-hover": {
           "$type": "color",
-          "$value": "{color.accent.800}"
+          "$value": "{color.accent.900}"
         },
         "bg-pressed": {
           "$type": "color",
-          "$value": "{color.accent.700}"
+          "$value": "{color.accent.800}"
         },
         "bg-disabled": {
           "$type": "color",
@@ -210,7 +215,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.accent.300}"
+          "$value": "{color.text.accent}"
         },
         "fg-disabled": {
           "$type": "color",
@@ -301,7 +306,7 @@
         },
         "solid": {
           "$type": "color",
-          "$value": "{color.green.500}"
+          "$value": "{color.green.600}"
         },
         "text": {
           "$type": "color",
@@ -320,7 +325,7 @@
         },
         "solid": {
           "$type": "color",
-          "$value": "{color.amber.400}"
+          "$value": "{color.amber.600}"
         },
         "text": {
           "$type": "color",
@@ -441,19 +446,19 @@
       },
       "4": {
         "$type": "color",
-        "$value": "{color.amber.600}"
+        "$value": "{color.sky.600}"
       },
       "5": {
         "$type": "color",
-        "$value": "{color.sky.600}"
+        "$value": "{color.pink.500}"
       },
       "6": {
         "$type": "color",
-        "$value": "{color.pink.500}"
+        "$value": "{color.green.600}"
       },
       "7": {
         "$type": "color",
-        "$value": "{color.green.600}"
+        "$value": "{color.amber.600}"
       },
       "8": {
         "$type": "color",
@@ -495,22 +500,22 @@
       },
       "4-active": {
         "$type": "color",
-        "$value": "{color.amber.700}",
+        "$value": "{color.sky.700}",
         "$description": "Hover emphasis for series 4"
       },
       "5-active": {
         "$type": "color",
-        "$value": "{color.sky.700}",
+        "$value": "{color.pink.600}",
         "$description": "Hover emphasis for series 5"
       },
       "6-active": {
         "$type": "color",
-        "$value": "{color.pink.600}",
+        "$value": "{color.green.700}",
         "$description": "Hover emphasis for series 6"
       },
       "7-active": {
         "$type": "color",
-        "$value": "{color.green.700}",
+        "$value": "{color.amber.700}",
         "$description": "Hover emphasis for series 7"
       },
       "8-active": {

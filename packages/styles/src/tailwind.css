@@ -51,6 +51,7 @@
   --color-fg: var(--ds-color-text-primary);
   --color-fg-secondary: var(--ds-color-text-secondary);
   --color-fg-tertiary: var(--ds-color-text-tertiary);
+  --color-fg-accent: var(--ds-color-text-accent);
   --color-fg-disabled: var(--ds-color-text-disabled);
   --color-on-action: var(--ds-color-text-on-action);
   --color-icon: var(--ds-color-icon-primary);

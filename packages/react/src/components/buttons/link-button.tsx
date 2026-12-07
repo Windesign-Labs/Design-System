@@ -88,7 +88,7 @@ const styles = sortCx({
     // Hover keeps the resting color — the pen rule is the hover cue; only
     // the press darkens.
     primary: [
-      "text-accent-600 active:text-accent-800",
+      "text-fg-accent active:text-accent-800",
       "disabled:text-fg-tertiary aria-disabled:text-fg-tertiary",
     ].join(" "),
     secondary: [

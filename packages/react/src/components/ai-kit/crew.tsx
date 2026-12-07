@@ -105,7 +105,7 @@ function HandoffNote({ h, agents }: { h: CrewHandoff; agents: CrewAgent[] }) {
   return (
     <p role="status" className="flex min-w-0 animate-reveal items-center gap-1.5 rounded-item bg-accent-600/8 px-3 py-2 text-caption text-fg-secondary">
       <span className="truncate"><span className="text-fg">{from}</span> handed {h.what} to <span className="text-fg">{to}</span></span>
-      <ArrowRightIcon aria-hidden className="size-3.5 shrink-0 text-accent-600" />
+      <ArrowRightIcon aria-hidden className="size-3.5 shrink-0 text-fg-accent" />
     </p>
   );
 }

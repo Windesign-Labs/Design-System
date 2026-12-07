@@ -91,7 +91,7 @@ export function ContextMeter({ parts, limit, onCompact, className }: ContextMete
   const [open, setOpen] = useState<ContextKind | null>(null);
   const [freed, setFreed] = useState<number | null>(null);
   const [compacting, setCompacting] = useState(false);
-  const tone = pct >= 0.95 ? "text-status-danger-fg" : pct >= 0.8 ? "text-status-warning-fg" : "text-accent-600";
+  const tone = pct >= 0.95 ? "text-status-danger-fg" : pct >= 0.8 ? "text-status-warning-fg" : "text-fg-accent";
   const compact = async () => {
     if (!onCompact) return;
     setCompacting(true);

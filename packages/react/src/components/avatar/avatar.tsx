@@ -37,7 +37,7 @@ const styles = sortCx({
   // Initials sit at about 40% of the circle, so they have air around them
   // instead of filling it edge to edge.
   size: {
-    xs: "size-5 text-[0.5625rem] leading-none font-semibold",
+    xs: "size-5 text-micro-emphasis leading-none font-semibold",
     sm: "size-6 text-micro-emphasis leading-none font-semibold",
     md: "size-8 text-body-sm-strong leading-none",
     lg: "size-10 text-headline-emphasis leading-none",

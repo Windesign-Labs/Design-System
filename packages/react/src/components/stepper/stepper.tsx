@@ -62,7 +62,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                   "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate) motion-reduce:transition-none",
                   state === "done" && "bg-accent-600 text-on-action",
                   // The next step lights up as the rule reaches it.
-                  state === "current" && "bg-surface text-accent-600 ring-emphasis ring-accent-600 delay-250",
+                  state === "current" && "bg-surface text-fg-accent ring-emphasis ring-accent-600 delay-250",
                   state === "upcoming" && "bg-surface text-fg-secondary ring ring-line-control",
                 )}
               >

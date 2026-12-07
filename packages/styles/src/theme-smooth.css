@@ -127,15 +127,11 @@
   }
 }
 
-/* Disabled buttons: Untitled UI keeps the button's own colours at half
-   opacity rather than swapping to a grey fill. */
-:is(.bui-button-solid, .bui-button-secondary)[data-disabled] {
+/* Disabled buttons. The primary goes neutral (muted fill, muted text) in both
+   themes so it never reads as an accent mark; danger and secondary keep their
+   own colours at half opacity. */
+:is(.bui-button-solid, .bui-button-secondary)[data-disabled]:not(.bg-action-primary) {
   opacity: 0.5;
-}
-
-.bg-action-primary[data-disabled] {
-  background-image: var(--ds-gradient-action-primary-default);
-  color: var(--ds-color-text-on-action);
 }
 
 .bg-action-danger[data-disabled] {

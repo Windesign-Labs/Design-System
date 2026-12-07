@@ -122,7 +122,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
                     {({ isSelected }) => (
                       <>
                         <span className="flex-1">{format.format(new Date(2000, 0, 1, time.hour, time.minute))}</span>
-                        {isSelected && <CheckIcon aria-hidden className="size-4 text-accent-600" />}
+                        {isSelected && <CheckIcon aria-hidden className="size-4 text-fg-accent" />}
                       </>
                     )}
                   </ListBoxItem>

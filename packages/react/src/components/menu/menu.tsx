@@ -145,7 +145,7 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
       {({ selectionMode, isSelected, hasSubmenu }) => (
         <>
           {selectionMode !== "none" && (
-            <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center text-accent-600">
+            <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center text-fg-accent">
               {isSelected && <CheckIcon className="size-4" />}
             </span>
           )}

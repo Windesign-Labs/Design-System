@@ -64,7 +64,7 @@ function NavRow({ item, depth, currentId, onNavigate, order = 0, shown = true }:
   const indent = depth > 0 ? { paddingInlineStart: `calc(0.625rem + ${depth} * 1.25rem)` } : undefined;
   const body = (
     <>
-      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-accent-600" : "text-icon-secondary")} />}
+      {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-fg-accent" : "text-icon-secondary")} />}
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {item.badge != null && <span className="shrink-0 rounded-chip bg-muted px-1.5 font-mono text-caption tabular-nums text-fg-secondary">{item.badge}</span>}
     </>

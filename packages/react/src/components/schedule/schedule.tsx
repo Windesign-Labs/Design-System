@@ -335,7 +335,7 @@ export function Schedule({
                         className="absolute inset-x-0.5 z-[5] flex animate-reveal flex-col justify-center gap-1 overflow-hidden rounded-xs border border-dashed border-accent-600 bg-accent-600/8 p-1"
                         style={{ top: `${(top / span) * 100}%`, height: `calc(${((bottom - top) / span) * 100}% - 2px)` }}
                       >
-                        {bottom - top >= 75 && <span className="truncate text-caption-strong text-accent-600">{g.label ?? "Suggested"} {timeFmt.format(g.start)}</span>}
+                        {bottom - top >= 75 && <span className="truncate text-caption-strong text-fg-accent">{g.label ?? "Suggested"} {timeFmt.format(g.start)}</span>}
                         {onSuggestion && (
                           <span className="flex flex-wrap gap-1">
                             <Button size="xs" onPress={() => onSuggestion(g, "book")}>Book</Button>

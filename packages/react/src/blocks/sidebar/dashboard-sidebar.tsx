@@ -121,7 +121,7 @@ function NavItem({
     >
       <span className="flex min-w-0 items-center gap-2">
         <Icon
-          className={cx("size-5 shrink-0", isSelected ? "text-accent-600" : "text-icon-secondary")}
+          className={cx("size-5 shrink-0", isSelected ? "text-fg-accent" : "text-icon-secondary")}
           aria-hidden
         />
         <Collapsible collapsed={collapsed}>

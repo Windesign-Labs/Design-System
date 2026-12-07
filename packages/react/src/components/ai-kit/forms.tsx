@@ -112,7 +112,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
   const label = (f: BriefField) => (
     <span className="inline-flex items-center gap-1">
       {f.label}
-      {drafted.has(f.id) && <SparklesSolidIcon key="s" className="size-3.5 animate-reveal text-accent-600" aria-label="drafted by the agent" />}
+      {drafted.has(f.id) && <SparklesSolidIcon key="s" className="size-3.5 animate-reveal text-fg-accent" aria-label="drafted by the agent" />}
     </span>
   );
   return (
@@ -145,7 +145,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
         })}
         {drafted.size > 0 && !drafting && (
           <p role="status" className="flex animate-reveal items-center gap-2 rounded-item bg-accent-600/8 px-3 py-2 text-body-sm text-fg-secondary">
-            <SparklesSolidIcon className="size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="size-4 shrink-0 text-fg-accent" aria-hidden />
             The agent drafted {drafted.size} {drafted.size === 1 ? "field" : "fields"}. Check them, then send.
           </p>
         )}
@@ -296,7 +296,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
       >
         {results && !at && (
           <div className="mb-1 flex min-h-12 items-start gap-2.5 rounded-item bg-accent-600/6 px-3 py-2.5" aria-live="polite">
-            <SparklesSolidIcon className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="mt-0.5 size-4 shrink-0 text-fg-accent" aria-hidden />
             {answered ? <p key={answered} className="animate-reveal text-body-sm text-fg">{answered}</p> : <span className="text-body-sm text-shimmer">Asking the agent…</span>}
           </div>
         )}
@@ -350,7 +350,7 @@ export interface BannerProps {
 }
 
 const BANNER: Record<BannerTone, { bg: string; ink: string }> = {
-  accent: { bg: "bg-accent-600/8", ink: "text-accent-600" },
+  accent: { bg: "bg-accent-600/8", ink: "text-fg-accent" },
   violet: { bg: "bg-tag-purple", ink: "text-tag-purple-fg" },
   green: { bg: "bg-status-success", ink: "text-status-success-fg" },
   warning: { bg: "bg-status-warning", ink: "text-status-warning-fg" },

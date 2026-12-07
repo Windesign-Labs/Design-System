@@ -23,7 +23,7 @@ import { cx } from "../../utils/cx";
 export type LinkVariant = "inline" | "standalone" | "quiet";
 
 const VARIANT: Record<LinkVariant, string> = {
-  inline: "text-accent-600 underline decoration-accent-600/35 decoration-1 underline-offset-4 data-[hovered]:decoration-accent-600",
+  inline: "text-fg-accent underline decoration-accent-600/35 decoration-1 underline-offset-4 data-[hovered]:decoration-accent-600",
   // The underline is always there but transparent at rest, so hover eases it in
   // instead of switching it on.
   standalone: "text-body-md-strong text-fg underline decoration-transparent underline-offset-4 data-[hovered]:decoration-accent-600",
@@ -58,7 +58,7 @@ export function Link({ variant = "inline", isExternal = false, className, childr
       {children}
       {isExternal && (
         <>
-          <ArrowUpRightIcon aria-hidden className="size-3.5 shrink-0 self-center text-accent-600 rtl:-scale-x-100" />
+          <ArrowUpRightIcon aria-hidden className="size-3.5 shrink-0 self-center text-fg-accent rtl:-scale-x-100" />
           <span className="sr-only"> (opens in a new tab)</span>
         </>
       )}

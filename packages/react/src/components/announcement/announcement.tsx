@@ -82,7 +82,7 @@ const styles = sortCx({
     "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-accent-600",
   ].join(" "),
   content: "flex w-full flex-col items-start gap-1",
-  icon: "size-5 shrink-0 text-accent-600",
+  icon: "size-5 shrink-0 text-fg-accent",
   close: "absolute end-3 top-3",
   text: "flex w-full flex-col items-start gap-0.5",
   title: "w-full font-display text-body-md-strong text-fg",

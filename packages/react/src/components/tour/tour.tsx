@@ -115,7 +115,7 @@ export function Tour({ steps, isOpen, onOpenChange, onFinish, step: controlledSt
           <PopoverArrow />
           <AriaDialog className={cx("flex flex-col gap-3 rounded-overlay p-4", focusRingNative)}>
             <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-eyebrow uppercase text-accent-600">
+              <span className="font-mono text-eyebrow uppercase text-fg-accent">
                 Step {String(index + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
               </span>
               <span aria-hidden className="flex gap-1">

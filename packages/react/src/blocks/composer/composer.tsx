@@ -291,7 +291,7 @@ export function Composer({
                     key={`frame-${fid}`}
                     className="inline-flex h-7 max-w-56 animate-reveal items-center gap-1.5 rounded-chip border border-accent-600/30 bg-accent-600/8 ps-2 pe-0.5 text-caption-strong text-fg"
                   >
-                    <FrameIcon aria-hidden className="size-3.5 shrink-0 text-accent-600" />
+                    <FrameIcon aria-hidden className="size-3.5 shrink-0 text-fg-accent" />
                     <span className="truncate" title={name}>
                       {name}
                     </span>
@@ -379,7 +379,7 @@ export function Composer({
                         focusRing,
                       )}
                     >
-                      {modeItem?.icon && <modeItem.icon aria-hidden className="size-4 shrink-0 text-accent-600" />}
+                      {modeItem?.icon && <modeItem.icon aria-hidden className="size-4 shrink-0 text-fg-accent" />}
                       <span key={mode} className="max-w-28 animate-reveal truncate max-sm:hidden">
                         {modeItem?.label}
                       </span>
@@ -436,7 +436,7 @@ export function Composer({
             </span>
           )}
           {status.mode && <span className="rounded-chip border border-line px-1.5">{status.mode}</span>}
-          <span aria-live="polite" className={cx(isWorking ? "text-accent-600" : "sr-only")}>
+          <span aria-live="polite" className={cx(isWorking ? "text-fg-accent" : "sr-only")}>
             {isWorking ? "Working…" : ""}
           </span>
           {status.context !== undefined && (
