@@ -1,5 +1,21 @@
 /* Base document styles. Framework-agnostic: needs only @windesign-ds/tokens/css. */
 @layer base {
+  /* Every button gives under the finger. Zero specificity (:where), so a
+     component that styles its own press (press-motion, a sliding group that
+     turns it off) wins. Field triggers, tabs, radios and other choice
+     controls keep still: they select, they don't fire. */
+  :where(button, [role="button"]):where([data-pressed], :active:not([data-rac])):where(
+      :not(:disabled, [data-disabled], [aria-disabled="true"], [aria-haspopup="listbox"], [role="radio"], [role="tab"], [role="switch"], [role="checkbox"], [role="option"], [role="menuitem"], [data-no-press])
+    ) {
+    scale: var(--bui-press-scale, 0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(button, [role="button"]) {
+      scale: none;
+    }
+  }
+
   html,
   body {
     -webkit-font-smoothing: antialiased;

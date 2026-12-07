@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CheckIcon } from "../../icons/generated/check";
 import { CloseIcon } from "../../icons/generated/close";
 import { SkipForwardIcon } from "../../icons/generated/skip-forward";
+import { AutoSize } from "../../motion/auto-size";
 import { easing, layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 
@@ -11,7 +12,8 @@ import { cx } from "../../utils/cx";
  * Task List: an agent's work as a log that grows while it runs. Steps appear
  * as the agent starts them (slide and unblur in), the running step shimmers,
  * and each step settles into done, failed or skipped with an optional detail
- * line. The header counts progress and is announced politely.
+ * line. The card's height eases as it grows. The header counts progress and
+ * is announced politely.
  */
 
 export type TaskStatus = "pending" | "running" | "done" | "failed" | "skipped";
@@ -83,6 +85,8 @@ export function TaskList({ tasks, title = "Working on it", className }: TaskList
         </p>
       </header>
 
+      {/* The card's height eases as steps and detail lines arrive. */}
+      <AutoSize axis="height" duration={0.4}>
       <ol className="flex flex-col">
         <AnimatePresence initial={false}>
           {tasks.map((task, i) => {
@@ -122,6 +126,7 @@ export function TaskList({ tasks, title = "Working on it", className }: TaskList
           })}
         </AnimatePresence>
       </ol>
+      </AutoSize>
     </section>
   );
 }

@@ -104,13 +104,13 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
           <Heading className="flex-1 text-title-sm-emphasis text-fg" />
           <AriaButton
             slot="previous"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
+            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary press-motion press-small data-[hovered]:bg-surface-hover", focusRing)}
           >
             <ChevronLeftIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>
           <AriaButton
             slot="next"
-            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover motion-reduce:transition-none", focusRing)}
+            className={cx("flex size-8 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary press-motion press-small data-[hovered]:bg-surface-hover", focusRing)}
           >
             <ChevronRightIcon aria-hidden className="size-5 rtl:rotate-180" />
           </AriaButton>

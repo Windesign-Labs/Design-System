@@ -44,10 +44,13 @@
     border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+    scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
 
+  /* The individual scale property, so a press composes with any translate or
+     transform the component already has. --bui-press-scale lets a small
+     target press deeper (IconButton, icon-only Button). */
   &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
-    transform: scale(var(--ds-motion-press-scale));
+    scale: var(--bui-press-scale, var(--ds-motion-press-scale));
     transition-duration:
       var(--ds-motion-duration-base),
       var(--ds-motion-duration-base),
@@ -57,13 +60,24 @@
   }
 
   &[data-disabled] {
-    transform: none;
+    scale: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    transform: none;
+    scale: none;
   }
+}
+
+/* A deeper press for small square targets, where 2% doesn't read. */
+@utility press-small {
+  --bui-press-scale: 0.9;
+}
+
+/* transition-colors also eases scale, so the global press below eases back
+   out on every button that already eases its colours. */
+@utility transition-colors {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, scale;
 }
 
 /* In-progress text: a soft highlight sweeps across secondary text. With reduced
@@ -1508,6 +1522,9 @@
 @utility progressive-blur {
   pointer-events: none;
 
+  /* Four bands, each blurring harder toward the edge (2 → 8 → 16 → 32px),
+     plus a light wash of the surface colour so the softening reads even over
+     flat or gradient art, where blur alone barely shows. */
   & > * {
     position: absolute;
     inset: 0;
@@ -1517,16 +1534,26 @@
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 0%, #000 12.5%, #000 37.5%, transparent 50%);
   }
   & > :nth-child(2) {
-    backdrop-filter: blur(var(--ds-motion-blur-enter-strong));
+    backdrop-filter: blur(var(--ds-motion-blur-soft));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 12.5%, #000 37.5%, #000 62.5%, transparent 75%);
   }
   & > :nth-child(3) {
-    backdrop-filter: blur(var(--ds-motion-blur-soft));
+    backdrop-filter: blur(var(--ds-motion-blur-glow));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 37.5%, #000 62.5%, #000 87.5%, transparent 100%);
   }
   & > :nth-child(4) {
-    backdrop-filter: blur(var(--ds-motion-blur-glow));
+    backdrop-filter: blur(calc(var(--ds-motion-blur-glow) * 2));
     mask-image: linear-gradient(var(--pb-dir, to bottom), transparent 62.5%, #000 87.5%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--pb-dir, to bottom),
+      transparent 0%,
+      color-mix(in oklch, var(--pb-tint, var(--ds-color-bg-canvas)) var(--pb-tint-strength, 55%), transparent) 100%
+    );
   }
 }
 

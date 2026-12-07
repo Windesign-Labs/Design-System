@@ -407,8 +407,15 @@ const SCROLL_ENTRIES: CatalogEntry[] = [
     imports: ["ProgressiveBlur"],
     aliases: ["Edge blur", "Gradient blur"],
     preview: () => (
-      <div className="relative h-40 w-64 overflow-hidden rounded-surface">
-        <Art seed="progressive blur preview" />
+      <div className="relative h-40 w-64 overflow-hidden rounded-surface bg-canvas ring ring-inset ring-line">
+        <div className="flex flex-col gap-2 p-3">
+          {["Quarterly report", "Design review", "Launch checklist", "Team offsite", "Budget draft"].map((t, i) => (
+            <div key={t} className="flex h-9 shrink-0 items-center gap-2 rounded-control-sm bg-surface px-2 ring ring-inset ring-line">
+              <span className="size-5 shrink-0 rounded-chip" style={{ background: `var(--ds-color-accent-${[300, 500, 600, 400, 700][i]})` }} />
+              <span className="truncate text-body-sm-strong text-fg">{t}</span>
+            </div>
+          ))}
+        </div>
         <ProgressiveBlur className="h-20" />
       </div>
     ),
@@ -417,8 +424,14 @@ const SCROLL_ENTRIES: CatalogEntry[] = [
         <div className="scrollbar-thin h-full overflow-y-auto">
           <div className="flex flex-col gap-3 p-4 pb-24">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="h-20 shrink-0 overflow-hidden rounded-surface">
-                <Art seed={`row ${i}`} />
+              <div key={i} className="flex h-20 shrink-0 items-center gap-3 overflow-hidden rounded-surface bg-surface p-3 ring ring-inset ring-line">
+                <div className="size-14 shrink-0 overflow-hidden rounded-tile">
+                  <Art seed={`row ${i}`} />
+                </div>
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <span className="truncate text-body-md-strong text-fg">Sample item {i + 1}</span>
+                  <span className="truncate text-body-sm text-fg-secondary">Scroll to see it soften under the edge</span>
+                </div>
               </div>
             ))}
           </div>

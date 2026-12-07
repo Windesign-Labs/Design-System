@@ -9,13 +9,15 @@ import { Button } from "../../components/button/button";
 import type { ButtonSize, ButtonVariant } from "../../components/button/button";
 import { SpinnerGlyph } from "../../components/spinner/spinner";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
+import { AutoSize } from "../../motion/auto-size";
 import { easing } from "../../motion/tokens";
 
 /**
  * StatefulButton: a button that shows its own outcome. Press it and the label
  * gives way to a spinner while `onPress`'s promise runs, then to a tick (or a
  * warning if it rejected), then back to the label. The button can't be pressed
- * again while it's busy, and a polite live region says each state aloud.
+ * again while it's busy, and a polite live region says each state aloud. The
+ * button's width eases between labels, so the buttons beside it glide too.
  */
 
 export type StatefulButtonState = "idle" | "pending" | "success" | "error";
@@ -94,13 +96,13 @@ export function StatefulButton({
   return (
     <>
       <Button variant={variant} size={size} onPress={run} isDisabled={isDisabled} aria-disabled={state === "pending" || undefined} className={className}>
-        <span className="relative inline-flex overflow-hidden">
+        <AutoSize>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span key={state} {...swap} className="inline-flex items-center gap-1.5">
               {content}
             </motion.span>
           </AnimatePresence>
-        </span>
+        </AutoSize>
       </Button>
       <VisuallyHidden aria-live="polite">{state === "pending" ? pendingLabel : state === "success" ? successLabel : state === "error" ? errorLabel : ""}</VisuallyHidden>
     </>

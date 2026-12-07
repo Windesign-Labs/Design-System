@@ -66,7 +66,7 @@ const GLYPH_INSET: Record<CloseButtonSize, number> = {
 
 const styles = sortCx({
   base: [
-    "relative inline-flex shrink-0 items-center justify-center rounded-control-xs press-motion",
+    "relative inline-flex shrink-0 items-center justify-center rounded-control-xs press-motion press-small",
     "bg-muted text-icon-secondary",
     "select-none cursor-pointer",
     "hover:bg-muted-hover hover:text-fg",

@@ -98,7 +98,7 @@ export interface ComposerProps {
 
 const ICON_BUTTON = cx(
   "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-icon-secondary",
-  "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
+  "press-motion press-small data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
   focusRing,
 );
 

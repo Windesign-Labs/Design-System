@@ -15,16 +15,29 @@ import { cx } from "../../utils/cx";
  * phone's slide-to-pay. Let go short of the end and it springs back. The thumb
  * is a real button: from the keyboard, Enter or Space confirms, since dragging
  * isn't something everyone can do. A click alone doesn't, which is the point.
+ *
+ * Two shapes: `squircle` (the default) follows the theme's control corners,
+ * with the track's corner the thumb's plus the 4px gap so they run
+ * concentric; `circle` is a full pill with a round thumb.
  */
+
+export type SlideToConfirmShape = "squircle" | "circle";
+
+const SHAPES: Record<SlideToConfirmShape, { track: string; inner: string }> = {
+  squircle: { track: "rounded-[calc(var(--radius-control-md)+4px)]", inner: "rounded-control-md" },
+  circle: { track: "rounded-full", inner: "rounded-full" },
+};
 
 export interface SlideToConfirmProps {
   label: string;
   onConfirm: () => void;
   confirmedLabel?: string;
+  /** Corner style. Default `squircle`. */
+  shape?: SlideToConfirmShape;
   className?: string;
 }
 
-export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed", className }: SlideToConfirmProps) {
+export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed", shape = "squircle", className }: SlideToConfirmProps) {
   const track = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -41,6 +54,8 @@ export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed",
     return () => observer.disconnect();
   }, []);
 
+  const corners = SHAPES[shape];
+
   const confirm = () => {
     if (done) return;
     setDone(true);
@@ -51,9 +66,9 @@ export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed",
   return (
     <div
       ref={track}
-      className={cx("relative flex h-12 w-72 max-w-full items-center overflow-hidden rounded-full bg-muted p-1 select-none", className)}
+      className={cx("relative flex h-12 w-72 max-w-full items-center overflow-hidden bg-muted p-1 ring ring-inset ring-line select-none", corners.track, className)}
     >
-      <motion.span aria-hidden className="absolute inset-y-1 start-1 rounded-full bg-accent-600/20" style={{ width: fill }} />
+      <motion.span aria-hidden className={cx("absolute inset-y-1 start-1 bg-accent-600/15", corners.inner)} style={{ width: fill }} />
       <motion.span aria-hidden style={{ opacity: labelOpacity }} className="text-shimmer pointer-events-none absolute inset-0 flex items-center justify-center ps-10 text-body-md-strong">
         {done ? confirmedLabel : label}
       </motion.span>
@@ -71,7 +86,7 @@ export function SlideToConfirm({ label, onConfirm, confirmedLabel = "Confirmed",
           aria-label={done ? confirmedLabel : `${label}. Press Enter to confirm`}
           // Only keyboard and assistive tech confirm by pressing; a pointer has to slide.
           onPress={(e) => (e.pointerType === "keyboard" || e.pointerType === "virtual") && confirm()}
-          className={cx("flex size-10 cursor-grab items-center justify-center rounded-full bg-accent-600 text-on-action shadow-raised active:cursor-grabbing", focusRing)}
+          className={cx("bui-button-solid flex size-10 cursor-grab items-center justify-center bg-action-primary text-on-action shadow-raised active:cursor-grabbing", corners.inner, focusRing)}
         >
           {done ? <CheckIcon aria-hidden className="size-5" /> : <ArrowRightIcon aria-hidden className="size-5 rtl:-scale-x-100" />}
         </AriaButton>

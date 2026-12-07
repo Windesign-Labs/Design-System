@@ -29,9 +29,8 @@ import { SidebarSolidIcon } from "../../icons/generated/sidebar";
 import { UserHeartIcon } from "../../icons/generated/user-heart";
 import { SettingsModal } from "../settings/settings-modal";
 import { ThemeToggle } from "../theme-toggle/theme-toggle";
-import { CloseButton } from "../../components/buttons/close-button";
 import { Kbd } from "../../components/kbd/kbd";
-import { FIELD_RULE } from "../../recipes/field";
+import { SearchField } from "../../components/search-field/search-field";
 import { cx } from "../../utils/cx";
 import { DashboardTeamMenu } from "./dashboard-team-menu";
 import { DashboardUserMenu } from "./dashboard-user-menu";
@@ -179,7 +178,7 @@ function NavHighlight({ selected, collapsed }: { selected: string; collapsed: bo
       ref={self}
       aria-hidden
       className={cx(
-        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface",
+        "pointer-events-none absolute start-0 top-0 rounded-control-md bg-surface ring ring-inset ring-line-field",
         !box && "invisible",
         "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-accent-600",
         ready && "transition-[transform,width,height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
@@ -299,7 +298,6 @@ export function DashboardSidebar({
   const [query, setQuery] = useState("");
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const searchFieldRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const collapsed = mobile ? false : collapsedState;
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matches = (label: string) => label.toLocaleLowerCase().includes(normalizedQuery);
@@ -318,12 +316,6 @@ export function DashboardSidebar({
       window.requestAnimationFrame(() => searchTriggerRef.current?.focus());
     }
   }, []);
-
-  useEffect(() => {
-    if (!searchActive) return;
-    const frame = window.requestAnimationFrame(() => searchInputRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
-  }, [searchActive]);
 
   useEffect(() => {
     if (!searchActive) return;
@@ -410,56 +402,38 @@ export function DashboardSidebar({
             />
           </div>
           {mobile && flat ? (
+            // The search grows from a 36px button into our SearchField.
             <div
               ref={searchFieldRef}
               className={cx(
-                "relative flex h-9 items-center overflow-hidden rounded-control-md transition-[width,box-shadow,background-color] duration-(--ds-motion-duration-slow) ease-standard",
-                FIELD_RULE,
-                searchActive
-                  ? "w-full gap-2 bg-surface pe-2.5 ps-2 ring ring-inset ring-focus after:scale-x-100"
-                  : "w-9 gap-0 bg-muted px-2",
+                "flex h-9 shrink-0 items-center transition-[width] duration-(--ds-motion-duration-slow) ease-standard motion-reduce:transition-none",
+                searchActive ? "w-full" : "w-9",
               )}
             >
-              <button
-                ref={searchTriggerRef}
-                type="button"
-                aria-label="Search"
-                onClick={activateSearch}
-                className="flex size-5 shrink-0 cursor-pointer items-center justify-center text-icon-secondary"
-              >
-                <SearchIcon className="size-5" aria-hidden />
-              </button>
-              <input
-                ref={searchInputRef}
-                type="search"
-                aria-label="Filter template navigation"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    deactivateSearch(true);
-                  }
-                }}
-                placeholder="Search..."
-                tabIndex={searchActive ? 0 : -1}
-                className={cx(
-                  "min-w-0 bg-transparent text-body-md-strong tracking-[-0.015em] text-fg outline-none placeholder:text-fg-tertiary",
-                  "transition-[width,opacity] duration-(--ds-motion-duration-moderate) ease-standard",
-                  searchActive
-                    ? "w-full flex-1 opacity-100 delay-100"
-                    : "pointer-events-none w-0 flex-none opacity-0 delay-0",
-                )}
-              />
-              <CloseButton
-                size="2xs"
-                aria-label="Clear navigation search"
-                onClick={() => deactivateSearch(true)}
-                className={cx(
-                  "shrink-0 bg-muted-hover transition-opacity duration-(--ds-motion-duration-base)",
-                  searchActive ? "opacity-100 delay-150" : "pointer-events-none opacity-0 delay-0",
-                )}
-              />
+              {searchActive ? (
+                <SearchField
+                  autoFocus
+                  aria-label="Filter template navigation"
+                  placeholder="Search…"
+                  size="sm"
+                  value={query}
+                  onChange={setQuery}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") deactivateSearch(true);
+                  }}
+                  className="animate-reveal"
+                />
+              ) : (
+                <button
+                  ref={searchTriggerRef}
+                  type="button"
+                  aria-label="Search"
+                  onClick={activateSearch}
+                  className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-control-md bg-muted text-icon-secondary transition-colors duration-(--ds-motion-duration-base) ease-in-out hover:bg-muted-hover"
+                >
+                  <SearchIcon className="size-5" aria-hidden />
+                </button>
+              )}
             </div>
           ) : mobile ? (
             <button
@@ -497,36 +471,17 @@ export function DashboardSidebar({
         <div className="flex w-full flex-col gap-3">
           {/* Quick search */}
           {!flat && (searchActive && !collapsed ? (
-            <div
-              ref={searchFieldRef}
-              className={cx(
-                "relative flex w-full items-center gap-2 rounded-control-md bg-surface py-2 pe-2.5 ps-2 ring ring-inset ring-focus",
-                "transition-[background-color,box-shadow] duration-(--ds-motion-duration-base) ease-out",
-                FIELD_RULE,
-                "after:scale-x-100",
-              )}
-            >
-              <SearchIcon className="size-5 shrink-0 text-icon-secondary" aria-hidden />
-              <input
-                ref={searchInputRef}
-                type="search"
+            <div ref={searchFieldRef} className="w-full">
+              <SearchField
+                autoFocus
                 aria-label="Filter template navigation"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    deactivateSearch(true);
-                  }
-                }}
                 placeholder="Search navigation…"
-                className="min-w-0 flex-1 bg-transparent text-body-md-strong text-fg outline-none placeholder:text-fg-tertiary"
-              />
-              <CloseButton
-                size="2xs"
-                aria-label="Clear navigation search"
-                onClick={() => deactivateSearch(true)}
-                className="bg-muted-hover"
+                value={query}
+                onChange={setQuery}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") deactivateSearch(true);
+                }}
+                className="animate-reveal"
               />
             </div>
           ) : (

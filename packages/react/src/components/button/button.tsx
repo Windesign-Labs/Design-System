@@ -137,7 +137,7 @@ export function Button(props: ButtonProps) {
     <AriaButton
       {...rest}
       className={composeRenderProps(className, (className) =>
-        cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], className),
+        cx(styles.base, styles.size[size], styles.variant[variant], iconOnly && styles.iconOnlySize[size], iconOnly && "press-small", className),
       )}
     >
       {/* Pending (isPending): React Aria blocks further presses and announces the
