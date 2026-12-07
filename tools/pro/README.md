@@ -38,11 +38,10 @@ licence server refuse to build (`--require`). What reads what:
 - Releases of `agenticuix` and `@agenticuix/mcp` need Pro checked out
   (`--require-pro`) so they can list Pro entries by name.
 
-Docker builds (the site and the licence server on Coolify) get only the public
-repo, so `tools/pro/fetch.mjs` clones Pro with a read-only deploy key on
-smart-ui-pro, passed as the build variable `PRO_DEPLOY_KEY` (`PRO_REF` picks
-the branch, default `main`). Turn off Coolify's git submodule checkout for
-these apps: it has no access to the private repo.
+Docker builds need Pro in the build context at `./pro`. On Coolify the site
+and the licence server are built from the private repo with its
+`deploy/*.Dockerfile`, which clone this public repository at `main` and add Pro;
+see the private repo's README.
 
 Pro code from before the move is still in this repository's git history.
 
