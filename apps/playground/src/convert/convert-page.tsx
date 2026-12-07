@@ -100,14 +100,14 @@ export function ConvertPage() {
       )}
 
       {pending && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid animate-reveal gap-4 lg:grid-cols-2">
           <img src={pending} alt="Your screenshot" className="max-h-80 w-full rounded-surface border border-line object-contain object-top" />
           <AgentProgress steps={STEPS} stepDuration={900} aria-label="Converting your screenshot" />
         </div>
       )}
 
       {result && !pending && (
-        <section aria-label="Result" className="flex flex-col gap-3">
+        <section aria-label="Result" className="flex animate-reveal flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-body-sm text-fg-secondary">
               {result.provider ? `Read by ${result.provider} in ${((result.ms ?? 0) / 1000).toFixed(1)}s, built with Smart UI.` : "Sample layout, built with Smart UI."}
@@ -128,7 +128,7 @@ export function ConvertPage() {
           </div>
           <div className={cx("grid gap-4", showSplit && "xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]")}>
             {showSplit && (
-              <figure className="flex flex-col gap-2">
+              <figure className="flex animate-reveal flex-col gap-2">
                 <img src={result.original} alt="Your original screenshot" className="w-full rounded-surface border border-line" />
                 <figcaption className="text-caption text-fg-tertiary">Your screenshot</figcaption>
               </figure>
