@@ -56,8 +56,8 @@ export type Stat = {
 
 const DEFAULT_STATS: Stat[] = [
   { icon: UsersIcon, label: "Customers", value: "14,592", delta: "+5.3%", deltaColor: "lime" },
-  { icon: BoxIcon, label: "Unit sold", value: "385", delta: "-2.1%", deltaColor: "rose" },
-  { icon: ShoppingBasketIcon, label: "Orders", value: "1,394", delta: "0.00%", deltaColor: "neutral" },
+  { icon: BoxIcon, label: "Units sold", value: "385", delta: "-2.1%", deltaColor: "rose" },
+  { icon: ShoppingBasketIcon, label: "Orders, this month", value: "1,394", delta: "No change", deltaColor: "neutral" },
   { icon: MessageSmileIcon, label: "Support tickets", value: "708", delta: "+12.8%", deltaColor: "lime" },
 ];
 

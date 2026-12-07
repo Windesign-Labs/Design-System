@@ -84,7 +84,7 @@ function Drop({ onAdd, accept, slim, full }: { onAdd: (files: File[]) => void; a
     >
       {({ isDropTarget }) => (
         <>
-          <span className={cx("grid shrink-0 place-items-center rounded-item bg-sunken text-icon-secondary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", slim ? "size-7" : "size-10", isDropTarget && "-translate-y-0.5 text-accent-600")}>
+          <span className={cx("grid shrink-0 place-items-center rounded-item bg-sunken text-icon-secondary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", slim ? "size-7" : "size-10", isDropTarget && "-translate-y-0.5 text-fg-accent")}>
             <CloudArrowUpIcon aria-hidden className={slim ? "size-4" : "size-5"} />
           </span>
           <span className={cx("flex min-w-0 items-center gap-1 text-body-sm text-fg-secondary", !slim && "flex-col")}>
@@ -191,8 +191,9 @@ export function AttachmentTray({ files, onAdd, onRemove, variant = "default", ma
           {over && <p role="status" className="animate-reveal text-caption text-status-danger-text">Over the budget: the agent will skim the largest files.</p>}
         </div>
       )}
+      {/* Rows keep a gap, so an uploading row's wash never touches the next row. */}
       {files.length > 0 && (
-        <ul aria-label="Attached files" className="-mx-1 flex flex-col">
+        <ul aria-label="Attached files" className="-mx-1 flex flex-col gap-1.5">
           {files.map((f) => <Row key={f.id} file={f} onRemove={onRemove} budget={variant === "budget" ? budget : undefined} />)}
         </ul>
       )}

@@ -39,7 +39,7 @@ export function FallingText({ text, highlight = [], className }: FallingTextProp
             data-body
             className={cx(
               "cursor-grab touch-none text-title-lg-strong select-none active:cursor-grabbing",
-              marked.has(word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")) ? "text-accent-600" : "text-fg",
+              marked.has(word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")) ? "text-fg-accent" : "text-fg",
             )}
           >
             {word}

@@ -68,9 +68,10 @@ After the automated run, look at the screenshots yourself and answer. These
 come from [principles.md](principles.md); a "no" is a failure:
 - **Blur and grayscale (C10):** blurred 5–10px and in grayscale, does the most
   important thing still stand out first?
-- **Surface order (C1, C2):** canvas, card shell, sunken panel, control, one
-  step each, in the same order in light and dark? Are the surfaces neutral,
-  with no accent tint on the canvas or cards?
+- **Surface order (C1, C2):** light: canvas, `bg-muted` card shell, white
+  panel; dark: canvas, `bg-surface` card shell, `bg-sunken` panel; controls
+  `bg-surface` in both? Are the surfaces neutral, with no accent tint on the
+  canvas or cards?
 - **Accent count (C3, C4):** does the accent appear in about three to five
   places per screen, all interactive? No large area in a deep accent shade?
 - **Data and status (C5, C6):** chart series bright and separated in both

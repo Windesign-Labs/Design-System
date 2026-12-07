@@ -26,11 +26,12 @@ export const CHART_ENTER = { duration: effectDuration.reveal, ease: easing.enter
 /** State changes after entry: highlight, re-layout, swaps. */
 export const CHART_MOVE = { duration: duration.move, ease: easing.glide } as const;
 /**
- * Highlighting a part on hover: quick and never delayed, so the part answers
- * the pointer at once and still eases. Use it for opacity and colour changes,
- * even on elements whose entry is staggered.
+ * Highlighting a part on hover: never delayed, so the part answers the
+ * pointer at once, and eased in and out over 250ms so it never jumps. Use it
+ * for opacity and colour changes, even on elements whose entry is staggered.
+ * The CSS rule for recharts marks in base.css uses the same timing.
  */
-export const CHART_HOVER = { duration: duration.base, ease: easing.standard, delay: 0 } as const;
+export const CHART_HOVER = { duration: duration.slow, ease: easing.standard, delay: 0 } as const;
 /** Opacity of a series that is not the one being looked at. */
 export const DIM_OPACITY = 0.2;
 

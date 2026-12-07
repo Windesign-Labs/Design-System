@@ -24,6 +24,8 @@ const HEART_RATE = ["Oct 15", "Oct 16", "Oct 17", "Oct 18", "Oct 19", "Oct 20", 
   (label, i) => ({ label, value: Math.round(68 - i * 0.5 + Math.sin(i * 1.3) * 3) }),
 );
 
+const HEART_RATE_AVERAGE = Math.round(HEART_RATE.reduce((sum, d) => sum + d.value, 0) / HEART_RATE.length);
+
 const MEDICATIONS = [
   { name: "Lisinopril", dose: "10 mg", schedule: "Once daily, morning" },
   { name: "Atorvastatin", dose: "20 mg", schedule: "Once daily, evening" },
@@ -64,14 +66,15 @@ export function MedicalProfile({ className }: TemplateProps) {
         </section>
 
         <div className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
-          <StatCard label="Resting heart rate" icon={HeartPulseIcon} value={62} change={-0.06} invertTrend comparison="bpm, vs 2 weeks ago" data={HEART_RATE.map((d) => d.value)} />
+          {/* The tile is the 14-day average; the chart below is the daily reading. Each says so. */}
+          <StatCard label="Resting heart rate" icon={HeartPulseIcon} value={HEART_RATE_AVERAGE} change={-0.06} invertTrend comparison="bpm, 14-day average" />
           <StatCard label="Blood pressure" icon={DropletIcon} value={128} change={-0.04} invertTrend comparison="systolic mmHg" />
           <StatCard label="Oxygen saturation" icon={LungsIcon} value={0.97} format={{ style: "percent" }} change={0} comparison="SpO₂" />
           <StatCard label="Temperature" icon={ThermometerIcon} value={36.8} format={{ maximumFractionDigits: 1 }} comparison="°C, this morning" />
         </div>
 
         <div className="grid gap-4 @4xl:grid-cols-2">
-          <LineChartCard title="Resting heart rate" unit="bpm" target={65} data={HEART_RATE} color={3} />
+          <LineChartCard title="Resting heart rate, daily" unit="bpm" target={65} data={HEART_RATE} />
           <SleepScoreCard />
         </div>
 

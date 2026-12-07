@@ -224,7 +224,7 @@ export interface CatalogEntry {
 
 // ─── Stateful demos ────────────────────────────────────────────────────────
 
-function RangeGroup({ variant = "default" }: { variant?: "default" | "accent" | "solid" | "underline" }) {
+function RangeGroup({ variant = "default" }: { variant?: "default" | "solid" }) {
   const [range, setRange] = useState("week");
   return (
     <ButtonGroup aria-label="Range" variant={variant}>
@@ -427,7 +427,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Icons",
     group: "Foundations",
-    summary: "Remix Icon, line style, in three sizes, with the rules for naming and hiding them.",
+    summary: "Smart Icons, line style, in three sizes, with the rules for naming and hiding them.",
     imports: [],
     preview: () => <IconsPreview />,
     demo: () => <IconsFoundation />,
@@ -576,7 +576,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     preview: () => <RangeGroup />,
     demo: () => (
       <div className="grid gap-5">
-        {(["default", "accent", "solid", "underline"] as const).map((variant) => (
+        {(["default", "solid"] as const).map((variant) => (
           <div key={variant} className="flex flex-wrap items-center gap-4">
             <span className="w-20 font-mono text-caption text-fg-secondary">{variant}</span>
             <RangeGroup variant={variant} />
@@ -630,7 +630,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     group: "Forms",
     summary: "One-time-code boxes with paste support.",
     imports: ["InputOtp"],
-    preview: () => <InputOtp length={6} aria-label="Verification code" />,
+    preview: () => <InputOtp length={6} label="Enter the 6-digit code" hint="We sent it to the email on your account." />,
   },
   {
     slug: "file-upload",

@@ -42,7 +42,7 @@ export function HeatmapChartCard({
   columns = HEATMAP_COLUMNS,
   title = "Orders by hour",
   unit = "orders",
-  color = 6,
+  color = 1,
   className,
 }: HeatmapChartCardProps) {
   const RAMP = SERIES_RAMP[(Math.max(1, Math.min(9, color)) - 1)]!;

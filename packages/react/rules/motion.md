@@ -78,7 +78,8 @@ A reviewed exception (a one-off effect with its own curve) carries
 1. **Hover eases in and out.** Every hoverable row, tile, link and button uses
    a colour transition (`transition-[background-color,color]
    duration-(--ds-motion-duration-moderate) ease-out`). Never an instant or
-   unstyled hover.
+   unstyled hover. A hover must also be **seen**: on a white surface it moves
+   one step down (`bg-surface-hover` is the muted tone in light).
 2. **Selection indicators slide.** Tabs, segmented controls, sidebar nav,
    metric tabs and filter pills use one highlight that moves with
    `transform`, `width` and `height` over `move` with `glide`. Measure the
@@ -125,14 +126,49 @@ A reviewed exception (a one-off effect with its own curve) carries
     alone, never a static check.
 14. **Overlays grow from their trigger.** Tooltips scale from 90% and fade in
     from the side facing the trigger, and shrink a little as they leave.
-15. **Groups open smoothly.** Navigation groups and accordions open with the
-    grid-rows pattern, and the rows inside fade and drop in one after another
-    (35ms apart); they leave together.
+15. **Everything a chevron opens, opens smoothly and in order.** This holds
+    for every group that expands in the flow of the page: a navigation group
+    in a sidebar, a tree branch, an accordion, a list of sources, steps or
+    tools. Three things happen together, and no group may skip one:
+    - **The height eases open and shut** (the grid-rows 0fr to 1fr track,
+      `duration.move`, `ease-glide`), so everything below glides down and
+      comes back up. Nothing jumps and nothing is covered.
+    - **The options arrive one after another**: first, second, third, each
+      35ms after the one before, fading in and dropping 4px into place. They
+      leave together, faster than they came.
+    - **The chevron turns** with the same timing.
+    Use `<Expand open>` from `motion/expand` (or `.bui-stagger` with
+    `data-open` on an existing list); do not write a new open-and-close by
+    hand, and never show or hide a group with a bare conditional. With reduced
+    motion the group opens at once. (Jitu, Dec 2026)
 16. **Loaded content rises in.** When a `SkeletonGroup` finishes loading, its
     text, images and avatars fade up out of a slight blur in reading order.
 17. **Chips grow and shrink.** Chips joining or leaving a row (TagGroup,
     MultiSelect) animate their width with `useChipMotion`, so the chips
     beside them slide over.
+18. **Chart hover eases in and out.** Dimming the other bars, slices and
+    rows takes 250ms on `standard` (`CHART_HOVER`, and the same rule in
+    base.css for recharts marks). The tooltip card **fades in and out**; it
+    never pops or vanishes (`ChartTooltip` keeps its last point so it fades
+    out full). The hover band fades in.
+19. **A card that gains a line grows.** When a list gets a row, a detail or a
+    notice while the person watches (thinking steps, a search trail, a spend
+    notice), the height eases: wrap the growing part in
+    `<AutoSize axis="height">`, or open a single line with the grid-rows
+    pattern. New text enters with `animate-reveal`. Never a height jump.
+20. **Reordered rows glide.** A list that can be reordered (drag, arrow keys)
+    moves its rows with `motion` `layout` on `layoutSpring`. Put native
+    `draggable` on an inner element; `motion` keeps `onDrag*` for itself.
+21. **Done ticks draw in.** A finished step shows `AnimatedTick` on the
+    success tint (`bg-status-success text-status-success-text`), not a static
+    check. A selected tag opens room for its tick and the tick draws in; the
+    tag never jumps wider.
+22. **Ambient loops rest.** A decorative loop takes `bui-ambient` (pauses on
+    its own hover and focus) or `bui-ambient-bg` (a background: pauses with
+    its parent), and `useAmbientRest()` so it pauses off screen. Canvas loops
+    that react to nothing pass `ambient: true` to `useCanvasEffect`. Text
+    effects run three cycles (`cycles`, `turns`) and stop. One ambient effect
+    per screen.
 
 ## 3. Reduced motion
 

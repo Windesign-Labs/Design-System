@@ -35,15 +35,6 @@ type Member = {
   color: "neutral" | "blue" | "lime" | "pink";
 };
 
-const TEAM_COLORS: Record<string, "blue" | "purple" | "cyan" | "orange" | "rose" | "neutral"> = {
-  Design: "purple",
-  Product: "blue",
-  Marketing: "cyan",
-  Engineering: "orange",
-  Finance: "rose",
-  Operations: "neutral",
-};
-
 const MEMBERS: Member[] = [
   { id: "1", name: "Olivia Rhye", handle: "@olivia", email: "olivia@windesign.io", role: "Product Designer", active: true, teams: ["Design", "Product", "Marketing"], color: "pink" },
   { id: "2", name: "Phoenix Baker", handle: "@phoenix", email: "phoenix@windesign.io", role: "Product Manager", active: true, teams: ["Product", "Engineering"], color: "blue" },
@@ -102,6 +93,8 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
   const totalPages = Math.ceil(sorted.length / PAGE_SIZE);
   const rows = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const count = selected === "all" ? MEMBERS.length : selected.size;
+  // Selected rows that are not on this page: say so, or "1 selected" with no tick in sight reads as a bug.
+  const hidden = selected === "all" ? MEMBERS.length - rows.length : [...selected].filter((id) => !rows.some((r) => r.id === id)).length;
 
   return (
     <TableCard variant={variant} className={className}>
@@ -110,8 +103,13 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
         badge={
           <>
             <Badge>{MEMBERS.length} users</Badge>
-            <span className="text-body-sm text-fg-tertiary" role="status">
-              {count > 0 ? `${count} selected` : ""}
+            <span className="flex items-center gap-1 text-body-sm text-fg-secondary" role="status">
+              {count > 0 ? `${count} selected${hidden > 0 ? (hidden === count ? ", on another page" : `, ${hidden} on another page`) : ""}` : ""}
+              {count > 0 && (
+                <Button variant="tertiary" size="xs" onPress={() => setSelected(new Set())}>
+                  Clear
+                </Button>
+              )}
             </span>
           </>
         }
@@ -164,7 +162,7 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
               <TableCell>
                 <div className="flex gap-1">
                   {m.teams.slice(0, 2).map((team) => (
-                    <Chip key={team} color={TEAM_COLORS[team]} className="text-caption-strong">
+                    <Chip key={team} color="neutral" className="text-caption-strong">
                       {team}
                     </Chip>
                   ))}
@@ -178,7 +176,7 @@ export function TableCardExample({ variant, className }: { variant?: TableCardVa
               <TableCell>
                 <div className="flex justify-end gap-1">
                   <IconButton icon={TrashIcon} size="sm" aria-label={`Delete ${m.name}`} className="border-transparent shadow-none" />
-                  <IconButton icon={EditIcon} size="sm" aria-label={`Edit ${m.name}`} className="border-transparent shadow-none" />
+                  <IconButton variant="ghost" icon={EditIcon} size="sm" aria-label={`Edit ${m.name}`} />
                 </div>
               </TableCell>
             </TableRow>

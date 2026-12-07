@@ -21,7 +21,7 @@ export interface BorderBeamProps {
 
 export function BorderBeam({ children, isActive = true, as: Tag = "div", className }: BorderBeamProps) {
   return (
-    <Tag data-paused={isActive ? undefined : ""} className={cx("border-beam rounded-surface", className)}>
+    <Tag data-paused={isActive ? undefined : ""} className={cx("bui-ambient border-beam rounded-surface", className)}>
       {children}
     </Tag>
   );

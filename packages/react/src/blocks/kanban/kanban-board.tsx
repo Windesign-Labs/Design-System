@@ -63,12 +63,33 @@ const TAG: Record<NonNullable<KanbanCard["tag"]>["tone"], string> = {
   cyan: "bg-tag-cyan text-tag-cyan-fg",
 };
 
-const PRIORITY: Record<Priority, { label: string; className: string }> = {
-  low: { label: "Low priority", className: "bg-chart-neutral" },
-  medium: { label: "Medium priority", className: "bg-chart-4" },
-  high: { label: "High priority", className: "bg-chart-8" },
-  urgent: { label: "Urgent", className: "bg-status-danger-solid" },
+const PRIORITY: Record<Priority, { label: string; level: 1 | 2 | 3; urgent?: boolean }> = {
+  low: { label: "Low priority", level: 1 },
+  medium: { label: "Medium priority", level: 2 },
+  high: { label: "High priority", level: 3 },
+  urgent: { label: "Urgent", level: 3, urgent: true },
 };
+
+const LEVEL_BAR = ["h-1.5", "h-2.5", "h-3.5"] as const;
+
+/**
+ * Priority as a three-bar level mark: one, two or three bars filled. The order
+ * reads from the shape, not from a colour. Urgent is the full mark in red
+ * with the word beside it.
+ */
+function PriorityMark({ priority }: { priority: Priority }) {
+  const p = PRIORITY[priority];
+  return (
+    <span title={p.label} className={cx("mt-0.5 flex shrink-0 items-center gap-1", p.urgent ? "text-status-danger-text" : "text-fg-secondary")}>
+      <span aria-hidden className="flex items-end gap-0.5">
+        {LEVEL_BAR.map((h, i) => (
+          <span key={h} className={cx("w-1 rounded-full", h, i < p.level ? "bg-current" : "bg-line-control")} />
+        ))}
+      </span>
+      {p.urgent ? <span className="text-caption-strong">Urgent</span> : <span className="sr-only">{p.label}</span>}
+    </span>
+  );
+}
 
 const DRAG_TYPE = "application/x-ds-kanban-card";
 
@@ -138,16 +159,12 @@ function Column({
               <AriaButton
                 slot="drag"
                 aria-label={`Move ${card.title}`}
-                className={cx("-ms-1 mt-0.5 flex cursor-grab rounded text-icon-secondary opacity-60 group-hover:opacity-100", focusRing)}
+                className={cx("relative -ms-1 mt-0.5 flex cursor-grab rounded text-icon-secondary opacity-60 transition-[opacity,color] duration-(--ds-motion-duration-base) motion-reduce:transition-none group-hover:text-icon group-hover:opacity-100 before:absolute before:-inset-1 before:content-['']", focusRing)}
               >
                 <GripIcon aria-hidden className="size-4" />
               </AriaButton>
               <span className="flex-1 text-body-md-strong text-fg">{card.title}</span>
-              {card.priority && (
-                <span title={PRIORITY[card.priority].label} className={cx("mt-1.5 size-2 shrink-0 rounded-full", PRIORITY[card.priority].className)}>
-                  <span className="sr-only">{PRIORITY[card.priority].label}</span>
-                </span>
-              )}
+              {card.priority && <PriorityMark priority={card.priority} />}
             </div>
             <div className="flex items-center gap-2 ps-5">
               {card.ref && <span className="font-mono text-caption text-fg-secondary">{card.ref}</span>}

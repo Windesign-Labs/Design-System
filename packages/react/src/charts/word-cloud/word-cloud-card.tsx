@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ChartCard, seriesActiveColor } from "../shared/chart-card";
+import { ChartCard, SERIES_SWATCH, seriesTextColor } from "../shared/chart-card";
 import { svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
@@ -14,17 +14,19 @@ import { svgOrigin, useChartMotion, useElementSize } from "../shared/chart-kit";
 export interface CloudWord {
   text: string;
   weight: number;
+  /** Topic group. Colour means the group, and the legend names it. */
+  group?: string;
 }
 
 /** Words from a round of customer feedback. */
 export const WORD_CLOUD_DATA: CloudWord[] = [
-  { text: "fast", weight: 96 }, { text: "simple", weight: 88 }, { text: "reliable", weight: 71 }, { text: "support", weight: 66 },
-  { text: "pricing", weight: 58 }, { text: "export", weight: 49 }, { text: "mobile", weight: 46 }, { text: "dark mode", weight: 41 },
-  { text: "search", weight: 38 }, { text: "onboarding", weight: 35 }, { text: "invoices", weight: 31 }, { text: "API", weight: 29 },
-  { text: "templates", weight: 27 }, { text: "sync", weight: 25 }, { text: "charts", weight: 23 }, { text: "teams", weight: 21 },
-  { text: "shortcuts", weight: 19 }, { text: "calendar", weight: 17 }, { text: "offline", weight: 15 }, { text: "SSO", weight: 14 },
-  { text: "audit log", weight: 12 }, { text: "comments", weight: 11 }, { text: "webhooks", weight: 10 }, { text: "tags", weight: 9 },
-  { text: "filters", weight: 9 }, { text: "reports", weight: 8 }, { text: "roles", weight: 7 }, { text: "backups", weight: 6 },
+  { text: "fast", weight: 96, group: "Experience" }, { text: "simple", weight: 88, group: "Experience" }, { text: "reliable", weight: 71, group: "Experience" }, { text: "support", weight: 66, group: "Experience" },
+  { text: "pricing", weight: 58, group: "Billing" }, { text: "export", weight: 49, group: "Features" }, { text: "mobile", weight: 46, group: "Platform" }, { text: "dark mode", weight: 41, group: "Features" },
+  { text: "search", weight: 38, group: "Features" }, { text: "onboarding", weight: 35, group: "Experience" }, { text: "invoices", weight: 31, group: "Billing" }, { text: "API", weight: 29, group: "Platform" },
+  { text: "templates", weight: 27, group: "Features" }, { text: "sync", weight: 25, group: "Platform" }, { text: "charts", weight: 23, group: "Features" }, { text: "teams", weight: 21, group: "Platform" },
+  { text: "shortcuts", weight: 19, group: "Experience" }, { text: "calendar", weight: 17, group: "Features" }, { text: "offline", weight: 15, group: "Platform" }, { text: "SSO", weight: 14, group: "Platform" },
+  { text: "audit log", weight: 12, group: "Platform" }, { text: "comments", weight: 11, group: "Features" }, { text: "webhooks", weight: 10, group: "Platform" }, { text: "tags", weight: 9, group: "Features" },
+  { text: "filters", weight: 9, group: "Features" }, { text: "reports", weight: 8, group: "Billing" }, { text: "roles", weight: 7, group: "Platform" }, { text: "backups", weight: 6, group: "Platform" },
 ];
 
 const HEIGHT = 260;
@@ -69,13 +71,17 @@ export function WordCloudCard({ data = WORD_CLOUD_DATA, title = "What customers 
   const words = useMemo(() => (width ? place(data, width) : []), [data, width]);
   const hit = data.find((w) => w.text === active);
   const total = data.reduce((s, w) => s + w.weight, 0);
+  // Colour means the topic group, in the order groups first appear. Words with no group stay ink.
+  const groups = [...new Set(data.map((w) => w.group).filter((g): g is string => Boolean(g)))];
+  const colorOf = (w: CloudWord) => (w.group ? seriesTextColor(groups.indexOf(w.group) + 1) : "var(--ds-color-text-primary)");
 
   return (
     <ChartCard
       title={hit ? `“${hit.text}”` : title}
       value={hit ? `${hit.weight} mentions` : `${total} mentions`}
       valueKey={active ?? "all"}
-      caption={hit ? `${Math.round((hit.weight / total) * 1000) / 10}% of all mentions` : `${data.length} topics`}
+      caption={hit ? `${hit.group ? `${hit.group}, ` : ""}${Math.round((hit.weight / total) * 1000) / 10}% of all mentions` : `${data.length} topics`}
+      legend={groups.map((g, i) => ({ label: g, swatch: SERIES_SWATCH[i % 9]! }))}
       summary={`${title}, most mentioned first: ${[...data].sort((a, b) => b.weight - a.weight).map((w) => `${w.text} ${w.weight}`).join(", ")}.`}
       plotClassName="h-auto"
       className={className}
@@ -90,7 +96,7 @@ export function WordCloudCard({ data = WORD_CLOUD_DATA, title = "What customers 
                 y={w.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill={seriesActiveColor((w.i % 5) + 1)}
+                fill={colorOf(w)}
                 style={{ fontSize: w.size, fontWeight: 600, cursor: "default", ...svgOrigin(w.x, w.y) }}
                 initial={m.reduce ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: active === null || active === w.text ? 1 : 0.3, scale: 1 }}

@@ -10,6 +10,7 @@ import { IconButton } from "../../components/buttons/icon-button";
 import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden";
 import { layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
+import { MediaCaption } from "../media/media-caption";
 import { useCalmMotion } from "../shared";
 
 /**
@@ -27,6 +28,8 @@ export interface SwipeDeckProps<T> {
   /** Short name for the card, for the buttons and announcements. */
   getLabel: (item: T) => string;
   renderItem: (item: T) => ReactNode;
+  /** A caption for the card, drawn over it on a built-in dark scrim, so it reads on any image. */
+  renderCaption?: (item: T) => ReactNode;
   onSwipe?: (item: T, direction: SwipeDirection) => void;
   leftLabel?: string;
   rightLabel?: string;
@@ -54,7 +57,7 @@ function TopCard({ children, onSwipe }: { children: ReactNode; onSwipe: (dir: Sw
   );
 }
 
-export function SwipeDeck<T>({ items, getKey, getLabel, renderItem, onSwipe, leftLabel = "Pass", rightLabel = "Keep", className }: SwipeDeckProps<T>) {
+export function SwipeDeck<T>({ items, getKey, getLabel, renderItem, renderCaption, onSwipe, leftLabel = "Pass", rightLabel = "Keep", className }: SwipeDeckProps<T>) {
   const [index, setIndex] = useState(0);
   const [exit, setExit] = useState<SwipeDirection>("left");
   const calm = useCalmMotion();
@@ -67,6 +70,17 @@ export function SwipeDeck<T>({ items, getKey, getLabel, renderItem, onSwipe, lef
     onSwipe?.(top, direction);
     setIndex((i) => i + 1);
   };
+
+  const card = (item: T) => (
+    <>
+      {renderItem(item)}
+      {renderCaption && (
+        <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-surface">
+          <MediaCaption>{renderCaption(item)}</MediaCaption>
+        </span>
+      )}
+    </>
+  );
 
   return (
     <div className={cx("flex flex-col items-center gap-5", className)}>
@@ -83,7 +97,7 @@ export function SwipeDeck<T>({ items, getKey, getLabel, renderItem, onSwipe, lef
                 transition={layoutSpring}
                 style={{ zIndex: 10 - depth }}
               >
-                {depth === 0 ? <TopCard onSwipe={swipe}>{renderItem(item)}</TopCard> : <div className="absolute inset-0">{renderItem(item)}</div>}
+                {depth === 0 ? <TopCard onSwipe={swipe}>{card(item)}</TopCard> : <div className="absolute inset-0">{card(item)}</div>}
               </motion.div>
             ))
             .reverse()}

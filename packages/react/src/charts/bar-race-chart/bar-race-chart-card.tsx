@@ -6,7 +6,7 @@ import { PlayIcon } from "../../icons/generated/play";
 import { motion } from "motion/react";
 import { IconButton } from "../../components/buttons/icon-button";
 import { Slider } from "../../components/slider/slider";
-import { ChartCard, SERIES_SWATCH, format } from "../shared/chart-card";
+import { ChartCard, SERIES_ACTIVE_SWATCH, format } from "../shared/chart-card";
 import { useChartMotion } from "../shared/chart-kit";
 import { effectDuration } from "../../motion/tokens";
 
@@ -111,12 +111,12 @@ export function BarRaceChartCard({ data = RACE_DATA, frames = RACE_FRAMES, title
             <span className="w-16 shrink-0 truncate text-body-sm-strong text-fg-secondary">{s.label}</span>
             <div className="relative h-7 min-w-0 flex-1">
               <motion.div
-                className={`flex h-full items-center justify-end rounded-lg pe-2 ${SERIES_SWATCH[s.color % 9]}`}
+                className={`flex h-full items-center justify-end rounded-lg pe-2 ${SERIES_ACTIVE_SWATCH[s.color % 9]}`}
                 initial={false}
                 animate={{ width: `${Math.max(6, (s.value / max) * 100)}%` }}
                 transition={m.move}
               >
-                <span className="text-caption-strong text-canvas tabular-nums">{format.number(s.value)}</span>
+                <span className="text-caption-strong text-on-chart tabular-nums">{format.number(s.value)}</span>
               </motion.div>
             </div>
           </motion.li>

@@ -223,7 +223,7 @@ export function FileUpload({
           d={edge.track}
           className={cx(
             "fill-none",
-            busy ? "text-line" : dragOver ? "text-focus" : "text-line-hover group-hover:text-accent-600",
+            busy ? "text-line" : dragOver ? "text-focus" : "text-line-hover group-hover:text-fg-accent",
             "transition-[color] duration-(--ds-motion-duration-moderate) ease-out",
           )}
           stroke="currentColor"

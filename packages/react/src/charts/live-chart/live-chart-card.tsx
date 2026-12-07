@@ -32,7 +32,7 @@ export interface LiveChartCardProps {
   className?: string;
 }
 
-export function LiveChartCard({ title = "Requests per second", unit = "req/s", window: size = 60, interval = 1000, next, color = 4, className }: LiveChartCardProps) {
+export function LiveChartCard({ title = "Requests per second", unit = "req/s", window: size = 60, interval = 1000, next, color = 1, className }: LiveChartCardProps) {
   const rand = useRef(seeded(42));
   const step = next ?? ((last: number) => Math.max(40, Math.min(260, last + (rand.current() - 0.5) * 34)));
   const [running, setRunning] = useState(true);

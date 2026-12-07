@@ -122,7 +122,7 @@ export function TimePicker({ label, description, errorMessage, size = "md", clas
                     {({ isSelected }) => (
                       <>
                         <span className="flex-1">{format.format(new Date(2000, 0, 1, time.hour, time.minute))}</span>
-                        {isSelected && <CheckIcon aria-hidden className="size-4 text-accent-600" />}
+                        {isSelected && <CheckIcon aria-hidden className="size-4 text-fg-accent" />}
                       </>
                     )}
                   </ListBoxItem>
@@ -171,14 +171,18 @@ export function DateTimePicker<T extends DateValue>({ label, description, errorM
       {description && <FieldDescription>{description}</FieldDescription>}
       <FieldError>{errorMessage}</FieldError>
       {/* The same panel as DatePicker: a sunken popover holding the month card, with the time and Done below. */}
-      <AriaPopover placement="bottom start" offset={4} className={popoverClassName}>
-        <AriaDialog aria-label="Choose a date and time" className={cx("outline-none", focusRingNative)}>
+      {/* The popover flips to the side with more room. If neither side fits,
+          only the calendar scrolls: the Time row and Done stay in view. */}
+      <AriaPopover placement="bottom start" offset={4} className={cx(popoverClassName, "flex flex-col overflow-hidden")}>
+        <AriaDialog aria-label="Choose a date and time" className={cx("flex min-h-0 flex-1 flex-col outline-none", focusRingNative)}>
           {({ close }) => (
-            <div className="flex flex-col p-2 pb-3">
-              <AriaCalendar>
-                <MonthPanel offset={0} showPrev showNext />
-              </AriaCalendar>
-              <div className="flex items-end gap-3 px-2 pt-3">
+            <div className="flex min-h-0 flex-1 flex-col p-2 pb-3">
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <AriaCalendar>
+                  <MonthPanel offset={0} showPrev showNext />
+                </AriaCalendar>
+              </div>
+              <div className="flex shrink-0 items-end gap-3 px-2 pt-3">
                 <div className="flex-1">
                   <PickerTime />
                 </div>

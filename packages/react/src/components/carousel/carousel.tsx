@@ -236,7 +236,7 @@ export function Carousel({
                 aria-current={index === active}
                 onClick={() => scrollToIndex(index)}
                 className={cx(
-                  "group/rule flex h-3 cursor-pointer items-center rounded-control-xs",
+                  "group/rule relative flex h-3 cursor-pointer items-center rounded-control-xs before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-['']",
                   "transition-[width] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   index === active ? "w-8" : "w-4",

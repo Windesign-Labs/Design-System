@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TextArea, TextField } from "react-aria-components";
 import { PlusIcon } from "../icons/generated/plus";
 import { Avatar } from "../components/avatar/avatar";
+import { AvatarGroup } from "../components/avatar-group/avatar-group";
 import { Button } from "../components/button/button";
 import { CloseButton } from "../components/buttons/close-button";
 import { Select, SelectItem } from "../components/select/select";
@@ -74,11 +75,11 @@ export function ProjectBoard({ className }: TemplateProps) {
           <p className="text-body-sm text-fg-secondary">Design system · ends Nov 7</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex -space-x-2">
+          <AvatarGroup aria-label="People on this sprint" size="sm">
             {Object.values(PEOPLE).map((p) => (
-              <Avatar key={p.name} size="sm" initials={p.initials} alt={p.name} className="ring-emphasis ring-canvas" />
+              <Avatar key={p.name} initials={p.initials} alt={p.name} />
             ))}
-          </div>
+          </AvatarGroup>
           <Button size="sm" leadingIcon={PlusIcon}>
             New ticket
           </Button>

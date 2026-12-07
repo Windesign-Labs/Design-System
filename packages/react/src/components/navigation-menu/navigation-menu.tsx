@@ -210,7 +210,7 @@ export function NavigationMenuPanelLink({ href, title, description, icon: Icon, 
         )}
       >
         {Icon && (
-          <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-control-md border border-line bg-surface text-icon-secondary group-hover:text-accent-600">
+          <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-control-md border border-line bg-surface text-icon-secondary group-hover:text-fg-accent">
             <Icon className="size-4.5" />
           </span>
         )}

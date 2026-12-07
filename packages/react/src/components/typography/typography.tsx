@@ -118,7 +118,7 @@ export function Prose({ dropCap = false, className, ...props }: ProseProps) {
         "[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-body-md-strong",
         "[&_p]:my-4",
         // Links read as links: accent text with a soft underline that firms up on hover, like Link.
-        "[&_a]:text-accent-600 [&_a]:underline [&_a]:decoration-accent-600/35 [&_a]:underline-offset-4 [&_a]:transition-[text-decoration-color] [&_a]:duration-(--ds-motion-duration-moderate) [&_a]:ease-out [&_a:hover]:decoration-accent-600",
+        "[&_a]:text-fg-accent [&_a]:underline [&_a]:decoration-accent-600/35 [&_a]:underline-offset-4 [&_a]:transition-[text-decoration-color] [&_a]:duration-(--ds-motion-duration-moderate) [&_a]:ease-out [&_a:hover]:decoration-accent-600",
         "[&_strong]:text-body-md-strong",
         "[&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:ps-6",
         "[&_li]:my-1.5 [&_li]:ps-1 [&_li]:marker:text-fg-tertiary",

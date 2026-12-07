@@ -131,6 +131,121 @@
   }
 }
 
+/* A caption on a picture. The dark gradient is part of the caption, so the
+   text passes contrast on any image, light or saturated, in both themes. The
+   text is white in both themes because the scrim is always dark. Never put
+   text straight on an image: use this (MediaCaption). */
+@utility media-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 4) calc(var(--spacing) * 3.5);
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ds-color-black) 80%, transparent),
+    color-mix(in srgb, var(--ds-color-black) 62%, transparent) 55%,
+    transparent
+  );
+  color: var(--ds-color-white);
+  text-align: start;
+  pointer-events: none;
+}
+
+/* The quiet zone of an animated or textured background: a soft fade to the
+   page colour behind the content, so lines, dots and blobs never cross the
+   title and subtitle. The pattern stays strong at the edges. Set
+   --content-scrim to the surface the background sits on when it is not the
+   canvas. */
+@utility content-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    ellipse 62% 58% at center,
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 92%, transparent),
+    color-mix(in oklab, var(--content-scrim, var(--ds-color-bg-canvas)) 70%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Expanding groups. Anything a chevron opens in the flow of the page (a
+   navigation group, a tree branch, a list of sources or steps) eases its
+   height open and shut, so what sits below glides down and back up, and its
+   options arrive one after another (35ms apart) and leave together.
+   `.bui-stagger` goes on the list, with `data-open` following the group; the
+   <Expand> helper sets both. */
+.bui-stagger > * {
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition-property: opacity, translate, color, background-color;
+  transition-duration: var(--ds-motion-duration-base);
+  transition-timing-function: var(--ds-motion-easing-enter);
+}
+.bui-stagger[data-open="true"] > * {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: var(--ds-motion-duration-move);
+  transition-delay: calc(60ms + var(--bui-stagger-i, 8) * 35ms), calc(60ms + var(--bui-stagger-i, 8) * 35ms), 0ms, 0ms;
+}
+.bui-stagger > :nth-child(1) { --bui-stagger-i: 0; }
+.bui-stagger > :nth-child(2) { --bui-stagger-i: 1; }
+.bui-stagger > :nth-child(3) { --bui-stagger-i: 2; }
+.bui-stagger > :nth-child(4) { --bui-stagger-i: 3; }
+.bui-stagger > :nth-child(5) { --bui-stagger-i: 4; }
+.bui-stagger > :nth-child(6) { --bui-stagger-i: 5; }
+.bui-stagger > :nth-child(7) { --bui-stagger-i: 6; }
+.bui-stagger > :nth-child(8) { --bui-stagger-i: 7; }
+@media (prefers-reduced-motion: reduce) {
+  .bui-stagger > * {
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* Ambient effects rest by default. A decorative loop (marquee, beam, orbit,
+   drifting background) runs only while it is on screen, and pauses while the
+   pointer or keyboard focus is on it, so the page comes to rest when someone
+   reads or acts. `.bui-ambient` pauses on its own hover and focus;
+   `.bui-ambient-bg` is for backgrounds that take no pointer events, so it
+   pauses with its parent's hover and focus. `data-offscreen` is set by
+   useAmbientRest. One ambient effect per screen. */
+.bui-ambient:is(:hover, :focus-within),
+:is(:hover, :focus-within) > .bui-ambient-bg,
+:is(.bui-ambient, .bui-ambient-bg)[data-offscreen] {
+  --bui-ambient-play: paused;
+}
+:is(.bui-ambient, .bui-ambient-bg),
+:is(.bui-ambient, .bui-ambient-bg)::before,
+:is(.bui-ambient, .bui-ambient-bg)::after,
+:is(.bui-ambient, .bui-ambient-bg) *,
+:is(.bui-ambient, .bui-ambient-bg) *::before,
+:is(.bui-ambient, .bui-ambient-bg) *::after {
+  animation-play-state: var(--bui-ambient-play, running);
+}
+
+/* Fades the cut edge of a strip that scrolls sideways (timeline, tab strip), so
+   a cut item reads as "more this way" and not as a mistake. Pair it with arrow
+   buttons that move the strip. The mask is alpha, so black here is not a colour. */
+@utility scroll-fade-end {
+  mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-start {
+  mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+}
+
 /* Action fills (primary and danger). The hover shade sits on ::before and
    wicks up from the bottom edge, like ink drawn into paper; pressed and
    disabled swap instantly. Fills are background-image so a theme can use a
@@ -1129,7 +1244,10 @@
 
 /* A marker stroke drawn behind text, across line breaks: TextHighlighter. */
 @utility highlight-sweep {
-  background-image: linear-gradient(var(--ds-color-selection-range), var(--ds-color-selection-range));
+  /* About double the old tint in light, so the marked words stand out; body
+     text still passes contrast on it in both themes. */
+  --hl: color-mix(in oklch, var(--ds-color-accent-500) 28%, var(--ds-color-bg-surface));
+  background-image: linear-gradient(var(--hl), var(--hl));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 0% 40%;

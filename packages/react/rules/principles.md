@@ -37,10 +37,13 @@ rule files say *how* the system is used; this one says *what good looks like*.
 
 ## C. Colour (contrast, layering, restraint)
 
-- **C1. Surface order.** Page `bg-canvas`; bars and card shells `bg-surface`;
-  panels inside a card `bg-sunken` (one step down); controls in a panel
-  `bg-surface` again; the same in light and dark. Separate layers by tone
-  steps; add borders only where the step is too small to see (mostly dark).
+- **C1. Surface order.** Page `bg-canvas`. **Light:** framed card shells
+  `bg-muted`, panels inside `bg-surface` (white). **Dark:** card shells
+  `bg-surface` (the same as the top bar and side bar), panels inside
+  `bg-sunken` (one step down). Controls in a panel are `bg-surface` in both.
+  `Card variant="framed"` and `CardPanel` do this for you. Separate layers by
+  tone steps; add borders only where the step is too small to see (mostly
+  dark).
   (KB §3.2)
 - **C2. Neutrals stay neutral.** Canvas, cards and panels use the neutral
   surface tokens, never accent tints or `accent-50` washes as page or card
@@ -83,6 +86,41 @@ rule files say *how* the system is used; this one says *what good looks like*.
 - **C10. Grayscale first.** Hierarchy must read in grayscale and in a 5–10px
   blur before colour is judged. If the important thing only stands out
   because of colour, fix size, weight or space. (KB §2, §3.1)
+- **C11. Accent text has its own step.** Text and icons in the accent colour
+  use `text-fg-accent` (a darker step in light, a lighter one in dark), never
+  `text-accent-600`, which is for fills and marks. The primary button is one
+  flat accent fill, the same in both themes. (Audit, Dec 2026)
+- **C12. Disabled is neutral.** A disabled control is grey in both themes,
+  never a pale accent: a pale blue button still looks clickable. (Audit)
+- **C13. Two looks for selected.** A switcher or picker (segmented control,
+  pill tabs, pagination, tags, button group, tool rail) shows its choice as
+  the **bordered tile**: surface fill, field edge, ink text. Page-level tabs
+  use the **accent underline**. A solid accent fill is only for one strong
+  choice, such as the chosen day in a calendar. No pale wash, no fourth look.
+  (Audit)
+- **C14. Chart colour carries meaning.**
+  - One series uses slot 1. Slots go in order; orange and amber are never
+    neighbours.
+  - Steps of **one measure** (funnel stages, speed bands) are one colour at
+    falling strength (`rampOpacity`, `RAMP_SWATCH`), never unrelated hues.
+  - A mark with a **label inside** is filled with the active step
+    (`seriesActiveColor`, `SERIES_ACTIVE_SWATCH`) and the label is white
+    (`ON_FILL`, `text-on-chart`). White on the base step fails 4.5:1.
+  - **Text** in a series colour (axis ticks, word clouds) uses
+    `seriesTextColor(n)`, which passes 4.5:1 in both themes.
+  - **Never hue alone.** Two groups also differ by shape or line: filled and
+    ring, solid and dashed. A comparison series is a dashed neutral outline.
+  - Totals are neutral; only changes are coloured.
+  - Colour that means nothing is removed: a colour is a group with a legend,
+    or it is ink.
+  (Audit)
+- **C15. Text never sits straight on a picture or a pattern.** A caption on
+  an image uses `MediaCaption` (its own dark scrim, white text in both
+  themes). An animated or textured background keeps a quiet zone behind the
+  content (`content-scrim`, on by default in the background effects). (Audit)
+- **C16. One colour per category on a screen.** A calendar, a tag or a team
+  has one colour everywhere it shows: the dot in a list is the colour of the
+  pill in the grid. (Audit)
 
 ## T. Type
 
@@ -94,6 +132,14 @@ rule files say *how* the system is used; this one says *what good looks like*.
 - **T3. Readable measure.** Body text 52–80 characters per line; left
   aligned. Numbers and dates right-aligned in tables with tabular figures.
   (KB §4)
+- **T4. Nothing under 10px.** The smallest text is `text-micro-emphasis`
+  (10px), for the smallest marks only: avatar initials, badges, day numbers.
+  No 9px text anywhere. Status chips use `Chip variant="compact"` (12px).
+  (Audit, Dec 2026)
+- **T5. The words that name a thing are never cut.** A tile label wraps to a
+  second line; a role or description wraps. In a chart a name is shown whole
+  or not at all (hover puts it in the header). Three dots are for long free
+  text, with a `title`. (Audit)
 
 ## S. Shape, depth and size
 
@@ -103,7 +149,11 @@ rule files say *how* the system is used; this one says *what good looks like*.
   `shadow-overlay`; one light direction. Cards on the canvas separate by tone,
   not by heavy shadow. (KB §6)
 - **S3. Targets.** Icon buttons at least 24×24 (normally a 32×32 tile);
-  touch targets 44px; desktop buttons 32–40px tall. (KB §5)
+  touch targets 44px; desktop buttons 32–40px tall. A control that looks
+  smaller (close, remove, chevron, citation, text link, carousel dot, drag
+  grip) keeps its look and gets an **invisible 24×24 hit area**:
+  `relative before:absolute before:-inset-0.5 before:content-['']`, sized to
+  reach 24px. (KB §5; Audit, Dec 2026)
 
 ## K. Components and content
 
@@ -115,7 +165,8 @@ rule files say *how* the system is used; this one says *what good looks like*.
   invoice"); dialogs never answer with Yes/No. One word per action across the
   product. (KB §7, §8)
 - **K3. Forms.** Visible labels; placeholders only show the format; mark
-  optional fields, not required ones; inline errors that say how to fix, with
+  optional fields with the word "(optional)" (`isOptional`), never required
+  ones with an asterisk; inline errors that say how to fix, with
   an icon; a success state; long forms in steps. Never pre-tick consent.
   (KB §7)
 - **K4. Every state is designed.** Empty, loading (skeleton), error, success,
@@ -127,6 +178,24 @@ rule files say *how* the system is used; this one says *what good looks like*.
   and an `aria-label`. (KB §7)
 - **K7. Familiar first (MAYA).** A new pattern needs a familiar metaphor and
   a fallback; otherwise use the standard component. (KB §1)
+- **K8. Every number says what it is.** Two numbers for one measure on a
+  screen each name their period or kind ("Orders, this month", "Orders, this
+  year"; "14-day average", "Latest"). A zero change is written **No change**,
+  never 0%, which reads as the value. A million is $1.0M, not $1,000k. A
+  headline that is always 100% leads with the largest part instead. (Audit,
+  Dec 2026)
+- **K9. Even rows.** In a row of tiles every tile has a sparkline or none
+  has. A wide card is filled by its content (a full year, not half), and a
+  key sits next to what it explains. (Audit)
+- **K10. Order is a shape, not a colour.** A level (priority, strength) is a
+  level mark, such as one to three filled bars, with a word for the top
+  level. Never a row of coloured dots. (Audit)
+- **K11. A strip that scrolls sideways says so.** The cut edge fades
+  (`scroll-fade-end`, `scroll-fade-x`) and two arrow buttons move it. A cut
+  card with nothing else reads as a mistake. (Audit)
+- **K12. Two axes at most.** A chart has one or two scales, each with a
+  title in its series colour. A third measure gets its own small chart on the
+  same time axis. An unusual chart names its axes on the chart. (Audit)
 
 ## M. Motion principles (the "why" behind motion.md)
 
@@ -135,7 +204,14 @@ rule files say *how* the system is used; this one says *what good looks like*.
   decorative moves in the work area. (KB §9.1)
 - **M2. Rest is part of the design.** After entering, a screen is still.
   No idle loops in product UI (decorative effects only on marketing pages).
-  (KB §9.1)
+  Where an ambient effect is used it **rests by default**: it runs only while
+  on screen, pauses while the pointer or focus is on it, and a text effect
+  stops after three cycles. **One ambient effect per screen.** (KB §9.1;
+  Audit, Dec 2026)
+- **M2a. Groups open in the flow.** Anything a chevron expands eases its
+  height open and shut so the content below glides with it, and its options
+  arrive one after another (1, 2, 3) and leave together. See motion pattern
+  15. (Jitu, Dec 2026)
 - **M3. Never linear.** Every movement eases (the motion tokens); things
   leaving use `exit` and speed away. (KB §9.2)
 - **M4. Short and overlapped.** Prefer the shortest token that reads;

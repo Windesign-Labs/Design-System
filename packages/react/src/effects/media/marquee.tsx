@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { useOnScreen } from "../shared";
 
 /**
  * Marquee: a row (or column) of content that scrolls endlessly: logo walls,
@@ -31,8 +32,12 @@ export interface MarqueeProps {
 export function Marquee({ children, vertical = false, reverse = false, speed = 1, gap = 6, repeat = 2, pauseOnHover = true, fade = true, className }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
   const edge = vertical ? "to bottom" : "to right";
+  // Rests while off screen, as every ambient loop does; hover and focus pause it below.
+  const rest = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(rest);
   return (
     <div
+      ref={rest}
       onPointerEnter={() => pauseOnHover && setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -54,7 +59,7 @@ export function Marquee({ children, vertical = false, reverse = false, speed = 1
           // the tab order and the accessibility tree, so each item is reached once.
           aria-hidden={i > 0 || undefined}
           inert={i > 0 || undefined}
-          style={{ gap: "var(--marquee-gap)", animationDirection: reverse ? "reverse" : undefined, animationPlayState: paused ? "paused" : undefined }}
+          style={{ gap: "var(--marquee-gap)", animationDirection: reverse ? "reverse" : undefined, animationPlayState: paused || !onScreen ? "paused" : undefined }}
           className={cx("flex shrink-0 justify-around", vertical ? "animate-marquee-y flex-col" : "animate-marquee flex-row")}
         >
           {children}

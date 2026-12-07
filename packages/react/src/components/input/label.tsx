@@ -12,16 +12,20 @@ import { cx } from "../../utils/cx";
  * automatically wires `htmlFor` / `aria-labelledby`.
  *
  * Look: text-body-md-strong in fg; a 2px gap between the label, the
- * required asterisk (fg-danger) and the 16px info icon (icon-quaternary).
+ * optional mark (fg-tertiary) and the 16px info icon (icon-quaternary).
  *
- * Pass `isRequired` to show the asterisk. Pass `tooltip` to show the info
+ * Required fields carry no mark; pass `isOptional` to add "(optional)".
+ * Pass `tooltip` to show the info
  * icon (currently a static glyph — when the Tooltip component lands it'll
  * wire up here).
  */
 
 export interface LabelProps extends AriaLabelProps {
   children: ReactNode;
+  /** Sets aria-required on the field. Draws nothing: most fields are required, so the optional ones are marked instead. */
   isRequired?: boolean;
+  /** Adds "(optional)" after the label. */
+  isOptional?: boolean;
   /** Reserved for invalid-aware styling (asterisk color, etc.) once we need it. */
   isInvalid?: boolean;
   /** Show the info icon next to the label. */
@@ -29,8 +33,14 @@ export interface LabelProps extends AriaLabelProps {
   ref?: Ref<HTMLLabelElement>;
 }
 
+/** The quiet "(optional)" after a label. Required fields carry no mark. */
+export function OptionalMark() {
+  return <span className="text-body-md font-normal text-fg-tertiary">(optional)</span>;
+}
+
 export function Label({
-  isRequired = false,
+  isRequired: _isRequired,
+  isOptional = false,
   isInvalid: _isInvalid,
   tooltip,
   className,
@@ -38,25 +48,19 @@ export function Label({
   ...props
 }: LabelProps) {
   void _isInvalid;
+  void _isRequired;
   return (
     <AriaLabel
       data-label="true"
       {...props}
       className={cx(
-        "flex cursor-default items-center gap-0.5",
+        "flex cursor-default items-center gap-1",
         "text-body-md-strong text-fg",
         className,
       )}
     >
       {children}
-      {isRequired && (
-        <span
-          aria-hidden="true"
-          className="text-body-md-strong text-fg-danger"
-        >
-          *
-        </span>
-      )}
+      {isOptional && <OptionalMark />}
       {tooltip && (
         <InfoCircleSolidIcon
           className="size-4 shrink-0 text-icon-quaternary"

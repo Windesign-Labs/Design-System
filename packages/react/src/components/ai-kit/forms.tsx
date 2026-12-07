@@ -112,7 +112,7 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
   const label = (f: BriefField) => (
     <span className="inline-flex items-center gap-1">
       {f.label}
-      {drafted.has(f.id) && <SparklesSolidIcon key="s" className="size-3.5 animate-reveal text-accent-600" aria-label="drafted by the agent" />}
+      {drafted.has(f.id) && <SparklesSolidIcon key="s" className="size-3.5 animate-reveal text-fg-accent" aria-label="drafted by the agent" />}
     </span>
   );
   return (
@@ -133,19 +133,19 @@ export function BriefForm({ fields, onDraft, onSubmit, title = "Project brief", 
           const hint = invalid ? `Add ${f.label.toLowerCase()}` : undefined;
           if (f.kind === "select") {
             return (
-              <Select key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} placeholder={f.placeholder ?? "Choose one"} selectedKey={values[f.id] ?? null} onSelectionChange={(k) => set(f.id, String(k))}>
+              <Select key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} placeholder={f.placeholder ?? "Choose one"} selectedKey={values[f.id] ?? null} onSelectionChange={(k) => set(f.id, String(k))}>
                 {(f.options ?? []).map((o) => <SelectItem key={o} id={o}>{o}</SelectItem>)}
               </Select>
             );
           }
           if (f.kind === "textarea") {
-            return <Textarea key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} hint={hint} rows={3} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
+            return <Textarea key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} hint={hint} rows={3} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
           }
-          return <Input key={f.id} label={label(f)} isRequired={f.required} isInvalid={invalid} hint={hint} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
+          return <Input key={f.id} label={label(f)} isRequired={f.required} isOptional={!f.required} isInvalid={invalid} hint={hint} placeholder={f.placeholder} value={values[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
         })}
         {drafted.size > 0 && !drafting && (
           <p role="status" className="flex animate-reveal items-center gap-2 rounded-item bg-accent-600/8 px-3 py-2 text-body-sm text-fg-secondary">
-            <SparklesSolidIcon className="size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="size-4 shrink-0 text-fg-accent" aria-hidden />
             The agent drafted {drafted.size} {drafted.size === 1 ? "field" : "fields"}. Check them, then send.
           </p>
         )}
@@ -257,7 +257,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
   };
   return (
     <div className={cx("relative w-full", className)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
-      <div className={cx("flex min-h-10 flex-wrap items-center gap-1.5 rounded-control border border-line-field bg-surface px-3 py-1.5 shadow-raised", EASE_COLOR, "focus-within:ring-2 focus-within:ring-focus")}>
+      <div className={cx("flex min-h-10 flex-wrap items-center gap-1.5 rounded-control-md border border-line-field bg-surface px-3 py-1.5 shadow-raised", EASE_COLOR, "focus-within:ring-2 focus-within:ring-focus")}>
         <SearchIcon className="size-4.5 shrink-0 text-icon-tertiary" aria-hidden />
         {chips.map((c) => {
           const s = scopes.find((x) => x.id === c);
@@ -296,7 +296,7 @@ export function AgentSearch({ scopes = [], recents = [], search, onSelect, place
       >
         {results && !at && (
           <div className="mb-1 flex min-h-12 items-start gap-2.5 rounded-item bg-accent-600/6 px-3 py-2.5" aria-live="polite">
-            <SparklesSolidIcon className="mt-0.5 size-4 shrink-0 text-accent-600" aria-hidden />
+            <SparklesSolidIcon className="mt-0.5 size-4 shrink-0 text-fg-accent" aria-hidden />
             {answered ? <p key={answered} className="animate-reveal text-body-sm text-fg">{answered}</p> : <span className="text-body-sm text-shimmer">Asking the agent…</span>}
           </div>
         )}
@@ -350,7 +350,7 @@ export interface BannerProps {
 }
 
 const BANNER: Record<BannerTone, { bg: string; ink: string }> = {
-  accent: { bg: "bg-accent-600/8", ink: "text-accent-600" },
+  accent: { bg: "bg-accent-600/8", ink: "text-fg-accent" },
   violet: { bg: "bg-tag-purple", ink: "text-tag-purple-fg" },
   green: { bg: "bg-status-success", ink: "text-status-success-fg" },
   warning: { bg: "bg-status-warning", ink: "text-status-warning-fg" },
@@ -375,7 +375,7 @@ export function Banner({ tone = "accent", eyebrow, title, children, action, link
           <div className="mt-2 flex flex-wrap items-center gap-3">
             {action && <Button size="sm" onPress={action.onPress}>{action.label}</Button>}
             {link && (
-              <a href={link.href} className={cx("inline-flex items-center gap-1 rounded-xs text-body-sm-strong text-fg-secondary underline-offset-4 transition-colors duration-(--ds-motion-duration-fast) hover:text-fg hover:underline", focusRing)}>
+              <a href={link.href} className={cx("relative inline-flex items-center gap-1 rounded-xs text-body-sm-strong text-fg-secondary before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] underline-offset-4 transition-colors duration-(--ds-motion-duration-fast) hover:text-fg hover:underline", focusRing)}>
                 {link.label}<ArrowRightIcon className="size-4" aria-hidden />
               </a>
             )}
@@ -491,7 +491,7 @@ export function SpendLimit({ spent, cap, onCapChange, day, daysInMonth = 30, max
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-fg-tertiary">
           <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-accent-600" aria-hidden />Spent {fmt.format(spent)}</span>
-          <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-accent-600/40" aria-hidden />Forecast <span key={Math.round(forecast)} className="animate-number-fade tabular-nums text-fg-secondary">{fmt.format(forecast)}</span></span>
+          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-xs" aria-hidden style={{ backgroundImage: `repeating-linear-gradient(135deg, color-mix(in oklch, ${over ? "var(--ds-color-status-danger-solid)" : "var(--ds-color-accent-600)"} 70%, transparent) 0 2px, transparent 2px 4px)` }} />Forecast <span key={Math.round(forecast)} className="animate-number-fade tabular-nums text-fg-secondary">{fmt.format(forecast)}</span></span>
           <span className="ms-auto flex items-center gap-1.5"><span className="h-3 w-1 rounded-full bg-fg" aria-hidden />Cap <span key={ownCap} className="animate-number-fade tabular-nums text-fg">{fmt.format(ownCap)}</span></span>
         </div>
       </div>

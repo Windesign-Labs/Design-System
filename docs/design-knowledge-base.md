@@ -113,9 +113,11 @@ adds to it rather than repeating it.
   dull. Keep neutrals neutral unless the brand asks for a tint, and then keep
   it under the "dash of primary" level (5–15% overlay, Kuleszo).
 - Our version of this is the **surface order** rule (team.md, AGENTS.md rule
-  2): page `bg-canvas`; bars and card shells `bg-surface`; panels inside a card
-  `bg-sunken`, one step down; controls in a panel `bg-surface` again; the same
-  in light and dark. We keep our own palette; we borrow only the stepping.
+  2, principles C1): page `bg-canvas`. In light, framed card shells keep
+  `bg-muted` with white `bg-surface` panels inside. In dark, card shells are
+  `bg-surface` (like the top and side bars) with `bg-sunken` panels one step
+  down. Controls in a panel are `bg-surface` in both. We keep our own palette;
+  we borrow only the stepping.
 
 ### 3.3 Accent restraint
 - **One accent, very few places.** In the reference the brand colour appears

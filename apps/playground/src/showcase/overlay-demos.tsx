@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { BarChartIcon, BoldIcon, CopyIcon, EditIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@windesign-ds/react";
+import { ListIcon, KanbanIcon, CalendarIcon, BarChartIcon, BoldIcon, CopyIcon, EditIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@windesign-ds/react";
 import {
   CopyButton,
   Link,
@@ -441,7 +441,7 @@ function ToolbarDemo() {
       </ToggleButtonGroup>
       <ToolbarSeparator />
       <ToolbarGroup aria-label="Insert">
-        <CopyButton icon={LinkIcon} label="Link" copiedLabel="Copied" value={() => window.location.href} />
+        <CopyButton icon={LinkIcon} label="Link" copiedLabel="Copied" variant="ghost" value={() => window.location.href} />
       </ToolbarGroup>
     </Toolbar>
   );
@@ -467,6 +467,23 @@ function ToggleButtonDemo() {
         <ToggleButton id="month" size="sm">
           Month
         </ToggleButton>
+      </ToggleButtonGroup>
+      {/* With icons: an icon before each label, and an icon-only group. */}
+      <ToggleButtonGroup aria-label="View" selectionMode="single" disallowEmptySelection defaultSelectedKeys={["board"]}>
+        <ToggleButton id="list" size="sm" icon={ListIcon}>
+          List
+        </ToggleButton>
+        <ToggleButton id="board" size="sm" icon={KanbanIcon}>
+          Board
+        </ToggleButton>
+        <ToggleButton id="calendar" size="sm" icon={CalendarIcon}>
+          Calendar
+        </ToggleButton>
+      </ToggleButtonGroup>
+      <ToggleButtonGroup aria-label="Text alignment" selectionMode="single" disallowEmptySelection defaultSelectedKeys={["left"]}>
+        <ToggleButton id="left" size="sm" icon={TextAlignLeftIcon} aria-label="Align left" />
+        <ToggleButton id="center" size="sm" icon={TextAlignCenterIcon} aria-label="Align center" />
+        <ToggleButton id="right" size="sm" icon={TextAlignRightIcon} aria-label="Align right" />
       </ToggleButtonGroup>
     </div>
   );

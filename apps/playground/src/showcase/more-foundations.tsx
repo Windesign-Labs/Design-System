@@ -131,6 +131,13 @@ const RADIUS_USE: Record<string, string> = {
   surface: "Cards, alerts, panels",
   overlay: "Popovers, menus, dialogs",
   panel: "Large framed panels",
+  dialog: "Modal dialogs and drawers",
+  action: "The action that commits a panel, such as Apply",
+};
+
+const roleValue = (name: string) => {
+  const role = RADII.find((r) => r.name === name);
+  return role ? readVar(role.variable) : "";
 };
 
 function RadiusRow({ name, variable, use, version }: { name: string; variable: string; use?: string; version: number }) {
@@ -152,7 +159,8 @@ export function RadiusFoundation() {
   const version = useThemeVersion();
   return (
     <div className="grid w-full max-w-4xl gap-8 lg:grid-cols-2">
-      <Section title="Roles" blurb="Use a role, which says what the corner is for. Corners are crisp: 4px on controls, 6px on surfaces.">
+      {/* The two numbers are read from the tokens, so the sentence cannot go out of date. */}
+      <Section key={version} title="Roles" blurb={`Use a role, which says what the corner is for. Right now: ${roleValue("control-md")} on controls, ${roleValue("surface")} on surfaces.`}>
         <div className="flex flex-col">
           {ROLE_RADII.map((r) => (
             <RadiusRow key={r.name} {...r} use={RADIUS_USE[r.name]} version={version} />
@@ -261,6 +269,13 @@ const DURATION_USE: Record<string, string> = {
   shimmer: "One loading sweep",
   "row-enter": "Rows sliding in",
   "row-exit": "Rows leaving",
+  move: "Selection highlights sliding, panels expanding, content cross-fades",
+  reveal: "Text and content fading up out of a blur, word by word",
+  hold: "How long a hold-to-confirm control must be held",
+  sweep: "One pass of a scan line, a meteor or a travelling sheen",
+  loop: "One lap of a beam around a border, or a slow pulse",
+  ambient: "Slow background drift: auroras, orbits, retro grids",
+  marquee: "One full pass of a marquee row",
 };
 
 export function MotionFoundation() {

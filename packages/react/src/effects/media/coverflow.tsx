@@ -10,6 +10,7 @@ import { VisuallyHidden } from "../../components/visually-hidden/visually-hidden
 import { layoutSpring } from "../../motion/tokens";
 import { focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
+import { MediaCaption } from "./media-caption";
 import { useCalmMotion } from "../shared";
 
 /**
@@ -23,6 +24,8 @@ export interface CoverflowItem {
   id: string;
   label: string;
   content: ReactNode;
+  /** Shown over the cover on a built-in dark scrim, so it reads on any image. */
+  caption?: ReactNode;
 }
 
 export interface CoverflowProps {
@@ -76,6 +79,7 @@ export function Coverflow({ items, "aria-label": label, defaultIndex = 0, classN
               className={cx("absolute top-0 left-1/2 -ms-24 h-56 w-48 cursor-pointer overflow-hidden rounded-surface shadow-overlay", focusRingNative)}
             >
               {item.content}
+              {item.caption != null && <MediaCaption size="sm">{item.caption}</MediaCaption>}
             </motion.button>
           );
         })}

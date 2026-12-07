@@ -14,9 +14,9 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
  * kept for compatibility):
  *
  *   tab       px 8, py 5, gap 4, rounded-control-md (crisp, not a pill)
- *   blue      the accent tone: selected sits on the tertiary tint with
- *             tertiary text and icon (a contrast-checked pairing)
- *   gray      the quiet tone: selected sits on the muted fill in fg
+ *   selected  a bordered tile (surface, field edge, xs shadow) with fg text,
+ *             the same look as Segmented Control, in light and dark. The
+ *             `blue` and `gray` tones now share it.
  *   idle      fg-secondary label and icon-secondary glyph, surface-hover on
  *             hover (both tones)
  *   icon      optional 20px leading glyph
@@ -39,20 +39,22 @@ const styles = sortCx({
     blue: "rounded-control-md",
     gray: "rounded-control-md",
   },
+  // One selected look in both themes and both tones: the bordered tile the
+  // Segmented Control uses.
   thumb: {
-    blue: "bg-action-tertiary",
-    gray: "bg-muted",
+    blue: "bg-surface shadow-raised ring ring-inset ring-line-field",
+    gray: "bg-surface shadow-raised ring ring-inset ring-line-field",
   },
   hover: {
     blue: "bg-surface-hover",
     gray: "bg-surface-hover",
   },
   selectedIcon: {
-    blue: "text-action-tertiary-fg",
+    blue: "text-icon",
     gray: "text-icon",
   },
   selectedLabel: {
-    blue: "text-action-tertiary-fg",
+    blue: "text-fg",
     gray: "text-fg",
   },
 });

@@ -490,12 +490,13 @@ export function SpendMeter({ spent, cap, tokensIn = 0, tokensOut = 0, running = 
           Pause runs at the cap
         </Switch>
       )}
-      {atCap && (
-        <p className="flex animate-reveal items-center gap-2 text-caption text-status-danger-fg">
+      {/* The notice opens with the card's height easing, so the card grows instead of jumping. */}
+      <div className={cx("grid transition-[grid-template-rows,opacity,margin] duration-(--ds-motion-duration-move) ease-standard motion-reduce:transition-none", atCap ? "grid-rows-[1fr] opacity-100" : "-mt-3 grid-rows-[0fr] opacity-0")} aria-hidden={!atCap}>
+        <p className="flex min-h-0 items-center gap-2 overflow-hidden text-caption text-status-danger-text">
           <SparklesIcon className="size-4 shrink-0" aria-hidden />
           The run is paused so it can't spend more than you set.
         </p>
-      )}
+      </div>
     </Frame>
   );
 }

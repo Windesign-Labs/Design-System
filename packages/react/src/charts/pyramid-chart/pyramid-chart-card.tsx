@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ChartCard, ChartToggle, format, seriesColor } from "../shared/chart-card";
+import { ChartCard, ChartToggle, format, rampOpacity, seriesColor } from "../shared/chart-card";
 import { useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
@@ -92,7 +92,9 @@ export function PyramidChartCard({ data = PYRAMID_DATA, title = "Sales pipeline"
                 <g key={d.label} onMouseEnter={() => setActive(i)}>
                   <motion.path
                     d={path}
-                    fill={seriesColor(i + 1)}
+                    // Stages are steps of one measure: one colour, lighter at each stage.
+                    fill={seriesColor(1)}
+                    fillOpacity={rampOpacity(i, data.length)}
                     initial={m.reduce ? false : { opacity: 0, y: -12 }}
                     animate={{ opacity: active === null || active === i ? 1 : 0.35, y: 0 }}
                     transition={m.enterHover(k, 0.08)}

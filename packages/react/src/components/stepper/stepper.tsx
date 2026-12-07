@@ -62,7 +62,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                   "transition-[background-color,color,box-shadow] duration-(--ds-motion-duration-moderate) motion-reduce:transition-none",
                   state === "done" && "bg-accent-600 text-on-action",
                   // The next step lights up as the rule reaches it.
-                  state === "current" && "bg-surface text-accent-600 ring-emphasis ring-accent-600 delay-250",
+                  state === "current" && "bg-surface text-fg-accent ring-emphasis ring-accent-600 delay-250",
                   state === "upcoming" && "bg-surface text-fg-secondary ring ring-line-control",
                 )}
               >
@@ -90,7 +90,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
               className={cx("relative flex-1", vertical ? (last ? "" : "pb-6") : "sm:pe-4")}
             >
               {!last && (
-                // The rule to the next step: once this step is done, the accent
+                // The rule to the next step stays neutral: once this step is done a
                 // draws along it toward the next step (down when stacked).
                 <span
                   aria-hidden
@@ -101,7 +101,7 @@ export function Stepper({ steps, currentStep, onStepChange, orientation = "horiz
                 >
                   <span
                     className={cx(
-                      "absolute inset-0 bg-accent-600 transition-[scale] duration-(--ds-motion-duration-move) ease-out motion-reduce:transition-none",
+                      "absolute inset-0 bg-line-control-hover transition-[scale] duration-(--ds-motion-duration-move) ease-out motion-reduce:transition-none",
                       vertical ? "origin-top" : "origin-top sm:origin-left sm:rtl:origin-right",
                       state === "done"
                         ? "scale-100"

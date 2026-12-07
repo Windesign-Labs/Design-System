@@ -62,15 +62,34 @@ These are standing rules. Nobody should have to point them out twice.
   send) shows the button's loader and a pending label ("Saving…",
   "Deleting…"), and the dialog waits for it.
 
+### Audit rules to check by eye or script (Dec 2026)
+
+- No text under 10px, and no 9px anywhere.
+- Open and close every chevron group: the height eases both ways, the rows
+  below glide, and the options arrive one after another. A group that pops is
+  a failure.
+- Every clickable thing is at least 24×24 to the pointer, counting its
+  invisible hit area.
+- Selected states use the bordered tile, or the accent underline on page tabs.
+- Disabled controls are grey in both themes.
+- A zero change reads "No change"; two numbers for one measure name their
+  period.
+- Captions on images sit on `MediaCaption`; backgrounds keep a quiet zone
+  behind text.
+- Chart hover and tooltips ease in and out; a card that gains a line grows
+  smoothly.
+- Ambient effects stop while hovered and off screen; only one per screen.
+
 ## What the checker can't see
 
 After the automated run, look at the screenshots yourself and answer. These
 come from [principles.md](principles.md); a "no" is a failure:
 - **Blur and grayscale (C10):** blurred 5–10px and in grayscale, does the most
   important thing still stand out first?
-- **Surface order (C1, C2):** canvas, card shell, sunken panel, control, one
-  step each, in the same order in light and dark? Are the surfaces neutral,
-  with no accent tint on the canvas or cards?
+- **Surface order (C1, C2):** light: canvas, `bg-muted` card shell, white
+  panel; dark: canvas, `bg-surface` card shell, `bg-sunken` panel; controls
+  `bg-surface` in both? Are the surfaces neutral, with no accent tint on the
+  canvas or cards?
 - **Accent count (C3, C4):** does the accent appear in about three to five
   places per screen, all interactive? No large area in a deep accent shade?
 - **Data and status (C5, C6):** chart series bright and separated in both

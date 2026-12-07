@@ -50,6 +50,10 @@ export function StepsChartCard({ data: all = STEPS_DATA, goal = 10000, title = "
   const data = weeks[Number(week)] ?? all;
   const average = data.reduce((sum, d) => sum + d.value, 0) / Math.max(1, data.length);
   const hits = data.filter((d) => d.value >= goal).length;
+  // Round ticks in steps of half the goal (0, 5K, 10K, 15K), so the goal line sits on a tick.
+  const tickStep = goal / 2;
+  const tickTop = Math.ceil(Math.max(goal, ...data.map((d) => d.value)) / tickStep) * tickStep;
+  const ticks = Array.from({ length: Math.round(tickTop / tickStep) + 1 }, (_, i) => i * tickStep);
   const point = active !== null ? data[active] : undefined;
 
   return (
@@ -72,7 +76,7 @@ export function StepsChartCard({ data: all = STEPS_DATA, goal = 10000, title = "
       valueKey={active ?? "avg"}
       caption={point ? (point.value >= goal ? "Goal reached" : `${format.number(goal - point.value)} short of the goal`) : `Daily average · goal met ${hits} of ${data.length} days`}
       legend={[
-        { label: "Goal met", swatch: SERIES_SWATCH[6]! },
+        { label: "Goal met", swatch: SERIES_SWATCH[0]! },
         { label: `Goal ${format.compact(goal)}`, swatch: "bg-chart-neutral", dashed: true },
       ]}
       summary={`${title} for ${data.length} days. Average ${format.number(average)} ${unit}; the ${format.number(goal)} goal was met on ${hits} days.`}
@@ -89,14 +93,14 @@ export function StepsChartCard({ data: all = STEPS_DATA, goal = 10000, title = "
           onMouseLeave={() => setActive(null)}
         >
           <XAxis dataKey="label" {...quietAxis} tickMargin={10} interval={0} />
-          <YAxis {...quietAxis} width={36} tickCount={4} tickFormatter={format.compact} />
+          <YAxis {...quietAxis} width={44} ticks={ticks} domain={[0, tickTop]} tickFormatter={format.compact} />
           <Tooltip cursor={false} content={(props) => <ChartTooltip {...props} formatValue={(v) => `${format.number(v)} ${unit}`} />} />
           <ReferenceLine y={goal} stroke={chartColors.neutral} strokeDasharray="5 5" strokeWidth={1.5} />
           <Bar activeBar dataKey="value" name="Steps" radius={[6, 6, 6, 6]} maxBarSize={20} animationDuration={500}>
             {data.map((d, i) => (
               <Cell
                 key={i}
-                fill={d.value >= goal ? (active === i ? seriesActiveColor(7) : seriesColor(7)) : active === i ? chartColors.cursor : chartColors.track}
+                fill={d.value >= goal ? (active === i ? seriesActiveColor(1) : seriesColor(1)) : active === i ? chartColors.cursor : chartColors.track}
               />
             ))}
           </Bar>

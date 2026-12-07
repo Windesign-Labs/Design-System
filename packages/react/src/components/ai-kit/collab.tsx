@@ -180,7 +180,7 @@ export function CommentThread({ pin = 1, title = "Comment", comments: initial, m
             )
           ) : null}
           <div className={cx("flex items-center gap-1 transition-opacity duration-(--ds-motion-duration-fast) ease-in-out motion-reduce:transition-none", n || agreed.has(c.id) ? "opacity-100" : "opacity-0 group-hover/comment:opacity-100 group-focus-within/comment:opacity-100 max-sm:opacity-100")}>
-            <Button size="xs" variant="tertiary" leadingIcon={ThumbUpIcon} aria-pressed={agreed.has(c.id)} onPress={() => setAgreed((s) => { const x = new Set(s); if (x.has(c.id)) x.delete(c.id); else x.add(c.id); return x; })} className={cx("-ms-2", agreed.has(c.id) && "text-accent-600")}>
+            <Button size="xs" variant="tertiary" leadingIcon={ThumbUpIcon} aria-pressed={agreed.has(c.id)} onPress={() => setAgreed((s) => { const x = new Set(s); if (x.has(c.id)) x.delete(c.id); else x.add(c.id); return x; })} className={cx("-ms-2", agreed.has(c.id) && "text-fg-accent")}>
               Agree{n ? <span key={n} className="animate-number-fade tabular-nums"> · {n}</span> : null}
             </Button>
           </div>

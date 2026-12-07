@@ -92,7 +92,7 @@ export function SettingsGeneral({ planArtSrc }: { planArtSrc?: string }) {
 
       {/* Limits */}
       <SettingsCard>
-        <SettingsRow label="Limits" description="You are on 7x more usage than Premium">
+        <SettingsRow label="Limits" description="You are on 7x more usage than Regular">
           <Button variant="secondary" size="sm">
             Manage limits
           </Button>
@@ -105,7 +105,7 @@ export function SettingsGeneral({ planArtSrc }: { planArtSrc?: string }) {
         <SettingsCard>
           <SettingsRow
             label="Review provider"
-            description="Select Github or other providers for reviews"
+            description="Select GitHub or other providers for reviews"
           >
             <Select
               aria-label="Review provider"
@@ -139,7 +139,7 @@ export function SettingsGeneral({ planArtSrc }: { planArtSrc?: string }) {
         <SettingsCard>
           <SettingsRow
             label="Critical requests"
-            description="Get notified when the mode needs to make a critical decision"
+            description="Get notified when the model needs to make a critical decision"
           >
             <Switch
               aria-label="Critical requests"

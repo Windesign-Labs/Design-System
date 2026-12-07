@@ -48,7 +48,7 @@ export interface ContributionsCardProps {
 const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", weekday: "short" });
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short" });
 
-export function ContributionsCard({ days: given, weeks: demoWeeks = 26, color = 7, title = "Contributions", unit = "commits", className }: ContributionsCardProps) {
+export function ContributionsCard({ days: given, weeks: demoWeeks = 26, color = 1, title = "Contributions", unit = "commits", className }: ContributionsCardProps) {
   const days = useMemo(() => given ?? demoContributions(demoWeeks), [given, demoWeeks]);
   const ramp = SERIES_RAMP[Math.max(1, Math.min(9, color)) - 1]!;
   const LEVEL_CLASS = ["bg-chart-track", ramp[1], ramp[3], ramp[4], ramp[5]] as const;
@@ -75,7 +75,8 @@ export function ContributionsCard({ days: given, weeks: demoWeeks = 26, color = 
       plotClassName="h-auto"
       className={className}
     >
-      <div className="flex flex-col gap-3 pb-1">
+      {/* As wide as the grid, so the Less to More key ends where the grid ends. */}
+      <div className="flex w-fit max-w-full flex-col gap-3 pb-1">
         <div aria-hidden className="flex gap-1 overflow-x-auto" onMouseLeave={() => setHover(null)}>
           <div className="flex flex-col gap-1 pe-1 pt-5">
             {WEEKDAYS.map((d, i) => (

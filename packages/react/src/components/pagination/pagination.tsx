@@ -14,8 +14,9 @@ import { cx } from "../../utils/cx";
  * Pagination, set like folios:
  *   - Previous / Next are the secondary small `Button` with arrow icons.
  *   - Page numbers are mono figures in 32×32 cells (rounded-control-sm). The
- *     current page is a block of ink, like the chosen Segmented Control
+ *     current page is a bordered tile, like the chosen Segmented Control
  *     option; the others are quiet and take the sunken fill on hover.
+ *   - The arrows sit next to the numbers, as one centred group.
  *   - Overflow collapses to leading/trailing dots around a sibling window.
  *
  * Below `COMPACT_WIDTH`, a `ResizeObserver` on the nav switches to a compact
@@ -112,7 +113,7 @@ export function Pagination({
     <nav
       ref={navRef}
       aria-label={ariaLabel}
-      className={cx("flex w-full items-center justify-between gap-2", className)}
+      className={cx("flex w-full items-center justify-center gap-2", className)}
     >
       <Button
         variant="secondary"
@@ -147,7 +148,7 @@ export function Pagination({
                   cell,
                   "cursor-pointer press-motion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   item === page
-                    ? "bg-surface-hover text-fg"
+                    ? "bg-surface text-fg shadow-raised ring ring-inset ring-line-field"
                     : "text-fg-tertiary hover:bg-surface-hover hover:text-fg-secondary",
                 )}
               >

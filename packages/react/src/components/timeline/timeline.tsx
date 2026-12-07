@@ -26,7 +26,7 @@ const DOT: Record<TimelineTone, string> = {
 
 const ICON: Record<TimelineTone, string> = {
   neutral: "text-icon-secondary",
-  accent: "text-accent-600",
+  accent: "text-fg-accent",
   success: "text-status-success-text",
   warning: "text-status-warning-text",
   danger: "text-status-danger-text",

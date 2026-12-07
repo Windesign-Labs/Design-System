@@ -62,11 +62,16 @@
       },
       "tertiary": {
         "$type": "color",
-        "$value": "{color.paper.500}"
+        "$value": "{color.paper.450}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.accent.400}",
+        "$description": "Accent text and icons: links, tertiary buttons, the selected tab. One lighter step in dark so it passes 4.5:1; fills stay the same in both themes."
       },
       "disabled": {
         "$type": "color",
-        "$value": "{color.paper.800}"
+        "$value": "{color.paper.600}"
       },
       "on-action": {
         "$type": "color",
@@ -194,15 +199,15 @@
       "tertiary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.accent.900}"
+          "$value": "{color.accent.950}"
         },
         "bg-hover": {
           "$type": "color",
-          "$value": "{color.accent.800}"
+          "$value": "{color.accent.900}"
         },
         "bg-pressed": {
           "$type": "color",
-          "$value": "{color.accent.700}"
+          "$value": "{color.accent.800}"
         },
         "bg-disabled": {
           "$type": "color",
@@ -210,7 +215,7 @@
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.accent.300}"
+          "$value": "{color.text.accent}"
         },
         "fg-disabled": {
           "$type": "color",
@@ -301,7 +306,7 @@
         },
         "solid": {
           "$type": "color",
-          "$value": "{color.green.500}"
+          "$value": "{color.green.600}"
         },
         "text": {
           "$type": "color",
@@ -320,7 +325,7 @@
         },
         "solid": {
           "$type": "color",
-          "$value": "{color.amber.400}"
+          "$value": "{color.amber.600}"
         },
         "text": {
           "$type": "color",
@@ -429,39 +434,39 @@
     "chart": {
       "1": {
         "$type": "color",
-        "$value": "{color.teal.400}"
+        "$value": "{color.teal.600}"
       },
       "2": {
         "$type": "color",
-        "$value": "{color.terracotta.400}"
+        "$value": "{color.orange.600}"
       },
       "3": {
         "$type": "color",
-        "$value": "{color.yellow.400}"
+        "$value": "{color.violet.500}"
       },
       "4": {
         "$type": "color",
-        "$value": "{color.sky.400}"
+        "$value": "{color.sky.600}"
       },
       "5": {
         "$type": "color",
-        "$value": "{color.purple.400}"
+        "$value": "{color.pink.500}"
       },
       "6": {
         "$type": "color",
-        "$value": "{color.emerald.400}"
+        "$value": "{color.green.600}"
       },
       "7": {
         "$type": "color",
-        "$value": "{color.rose.400}"
+        "$value": "{color.amber.600}"
       },
       "8": {
         "$type": "color",
-        "$value": "{color.lime.400}"
+        "$value": "{color.fuchsia.500}"
       },
       "9": {
         "$type": "color",
-        "$value": "{color.indigo.400}"
+        "$value": "{color.red.500}"
       },
       "track": {
         "$type": "color",
@@ -480,48 +485,98 @@
       },
       "1-active": {
         "$type": "color",
-        "$value": "{color.teal.300}",
+        "$value": "{color.teal.700}",
         "$description": "Hover emphasis for series 1"
       },
       "2-active": {
         "$type": "color",
-        "$value": "{color.terracotta.300}",
+        "$value": "{color.orange.700}",
         "$description": "Hover emphasis for series 2"
       },
       "3-active": {
         "$type": "color",
-        "$value": "{color.yellow.300}",
+        "$value": "{color.violet.600}",
         "$description": "Hover emphasis for series 3"
       },
       "4-active": {
         "$type": "color",
-        "$value": "{color.sky.300}",
+        "$value": "{color.sky.700}",
         "$description": "Hover emphasis for series 4"
       },
       "5-active": {
         "$type": "color",
-        "$value": "{color.purple.300}",
+        "$value": "{color.pink.600}",
         "$description": "Hover emphasis for series 5"
       },
       "6-active": {
         "$type": "color",
-        "$value": "{color.emerald.300}",
+        "$value": "{color.green.700}",
         "$description": "Hover emphasis for series 6"
       },
       "7-active": {
         "$type": "color",
-        "$value": "{color.rose.300}",
+        "$value": "{color.amber.700}",
         "$description": "Hover emphasis for series 7"
       },
       "8-active": {
         "$type": "color",
-        "$value": "{color.lime.300}",
+        "$value": "{color.fuchsia.600}",
         "$description": "Hover emphasis for series 8"
       },
       "9-active": {
         "$type": "color",
-        "$value": "{color.indigo.300}",
+        "$value": "{color.red.600}",
         "$description": "Hover emphasis for series 9"
+      },
+      "1-text": {
+        "$type": "color",
+        "$value": "{color.teal.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "2-text": {
+        "$type": "color",
+        "$value": "{color.orange.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "3-text": {
+        "$type": "color",
+        "$value": "{color.violet.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "4-text": {
+        "$type": "color",
+        "$value": "{color.sky.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "5-text": {
+        "$type": "color",
+        "$value": "{color.pink.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "6-text": {
+        "$type": "color",
+        "$value": "{color.green.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "7-text": {
+        "$type": "color",
+        "$value": "{color.amber.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "8-text": {
+        "$type": "color",
+        "$value": "{color.fuchsia.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "9-text": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Label inside a mark filled with the active step of a series colour."
       }
     },
     "glass": {

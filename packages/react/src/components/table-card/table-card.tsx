@@ -142,7 +142,7 @@ export function TableHead({ label, tooltip, hideLabel = false, className, ...pro
           <span className={cx(hideLabel && "sr-only")}>{label}</span>
           {tooltip && (
             <TooltipTrigger delay={200}>
-              <AriaButton aria-label={`About ${label}`} className="inline-flex rounded-full text-icon-tertiary outline-none hover:text-icon-secondary data-[focus-visible]:ring-2 data-[focus-visible]:ring-focus">
+              <AriaButton aria-label={`About ${label}`} className="relative inline-flex cursor-pointer rounded-full text-icon-tertiary outline-none transition-colors duration-(--ds-motion-duration-base) ease-out before:absolute before:-inset-1 before:content-[''] hover:text-fg motion-reduce:transition-none data-[focus-visible]:ring-2 data-[focus-visible]:ring-focus">
                 <QuestionCircleIcon aria-hidden className="size-4" />
               </AriaButton>
               <Tooltip>{tooltip}</Tooltip>

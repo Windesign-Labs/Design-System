@@ -1,6 +1,8 @@
+"use client";
+
 import { useId, useMemo } from "react";
 import { cx } from "../../utils/cx";
-import { seeded } from "../shared";
+import { seeded, useAmbientRest } from "../shared";
 
 /**
  * BackgroundBeams: faint curved paths sweeping across the panel, with dashes of
@@ -11,10 +13,12 @@ import { seeded } from "../shared";
 
 export interface BackgroundBeamsProps {
   count?: number;
+  /** A soft fade to the page colour behind the content, so beams never cross the text. Default true. */
+  scrim?: boolean;
   className?: string;
 }
 
-export function BackgroundBeams({ count = 14, className }: BackgroundBeamsProps) {
+export function BackgroundBeams({ count = 14, scrim = true, className }: BackgroundBeamsProps) {
   const id = useId().replace(/:/g, "");
   const paths = useMemo(() => {
     const rand = seeded(42);
@@ -29,8 +33,11 @@ export function BackgroundBeams({ count = 14, className }: BackgroundBeamsProps)
     });
   }, [count]);
 
+  const rest = useAmbientRest<HTMLDivElement>();
+
   return (
-    <svg aria-hidden viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" fill="none" className={cx("pointer-events-none absolute inset-0 size-full", className)}>
+    <div ref={rest} aria-hidden className={cx("bui-ambient-bg pointer-events-none absolute inset-0", className)}>
+    <svg viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" fill="none" className="absolute inset-0 size-full">
       <defs>
         <linearGradient id={`beam-${id}`} x1="0" y1="1" x2="1" y2="0">
           <stop offset="0%" style={{ stopColor: "var(--ds-color-effect-1)" }} />
@@ -53,5 +60,7 @@ export function BackgroundBeams({ count = 14, className }: BackgroundBeamsProps)
         </g>
       ))}
     </svg>
+    {scrim && <div className="content-scrim" />}
+    </div>
   );
 }

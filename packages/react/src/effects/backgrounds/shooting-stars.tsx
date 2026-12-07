@@ -67,7 +67,7 @@ export function ShootingStars({ density = 1.2, className }: ShootingStarsProps) 
         }
       }
     },
-    { colors: ["var(--ds-color-text-primary)", "var(--ds-color-effect-1)"] },
+    { colors: ["var(--ds-color-text-primary)", "var(--ds-color-effect-1)"], ambient: true },
   );
 
   return <canvas ref={canvas} aria-hidden className={cx("pointer-events-none absolute inset-0 size-full", className)} />;

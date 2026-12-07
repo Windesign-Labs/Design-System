@@ -1,6 +1,9 @@
+"use client";
+
 import { Children } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../utils/cx";
+import { useAmbientRest } from "../shared";
 
 /**
  * OrbitingCircles: small things (logos, avatars, icons) travelling round a
@@ -25,8 +28,9 @@ export interface OrbitingCirclesProps {
 export function OrbitingCircles({ children, radius = 24, speed = 1, reverse = false, path = true, className }: OrbitingCirclesProps) {
   const items = Children.toArray(children);
   const r = `calc(var(--spacing) * ${radius})`;
+  const rest = useAmbientRest<HTMLDivElement>();
   return (
-    <div aria-hidden className={cx("pointer-events-none absolute inset-0 flex items-center justify-center", className)}>
+    <div ref={rest} aria-hidden className={cx("bui-ambient-bg pointer-events-none absolute inset-0 flex items-center justify-center", className)}>
       {path && <span className="absolute rounded-full border border-line" style={{ width: `calc(${r} * 2)`, height: `calc(${r} * 2)` }} />}
       {items.map((item, i) => (
         <span

@@ -51,7 +51,7 @@ function Check({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.span
       aria-hidden
-      className="flex size-5 items-center justify-center rounded-full bg-accent-600/12 text-accent-600"
+      className="flex size-5 items-center justify-center rounded-full bg-accent-600/12 text-fg-accent"
       initial={reduceMotion ? false : { scale: 0.4, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.3, ease: easing.overshoot }}
@@ -172,7 +172,7 @@ export function AgentProgress({
                     transition={{ duration: 0.4, delay: reduceMotion ? 0 : i * 0.07, ease: easing.enter }}
                     className="grid grid-cols-[2rem_1fr_1.25rem] items-center gap-2 border-b border-line py-2.5 last:border-b-0"
                   >
-                    <span className={cx("font-mono text-caption", isCurrent ? "text-accent-600" : "text-fg-secondary")}>{numeral(i)}.</span>
+                    <span className={cx("font-mono text-caption", isCurrent ? "text-fg-accent" : "text-fg-secondary")}>{numeral(i)}.</span>
                     <span className="relative justify-self-start">
                       {/* One typeface for every state, so nothing reflows as a
                           step starts or ends; only colour eases. */}

@@ -53,7 +53,7 @@ export function SwitchCard({
       className={(state) =>
         cx(
           "group flex w-full items-center justify-between gap-3 rounded-surface border py-3 pe-5 ps-4 select-none",
-          state.isSelected ? "border-accent-600" : "border-line",
+          state.isSelected ? "border-accent-600" : "border-line-field",
           "transition-colors duration-(--ds-motion-duration-base) ease-out",
           state.isHovered && !state.isDisabled
             ? "bg-surface-hover"
@@ -68,9 +68,9 @@ export function SwitchCard({
           <span className="flex min-w-0 items-center gap-3">
             {Icon && <Icon className="size-6 shrink-0 text-icon-secondary" aria-hidden />}
             <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="truncate text-body-md-strong text-fg">{title}</span>
+              <span className="line-clamp-2 text-body-md-strong text-fg">{title}</span>
               {description !== undefined && description !== null && (
-                <span className="truncate text-body-md text-fg-secondary">{description}</span>
+                <span className="line-clamp-2 text-body-md text-fg-secondary">{description}</span>
               )}
             </span>
           </span>

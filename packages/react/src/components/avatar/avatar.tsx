@@ -23,6 +23,7 @@ type AvatarColor = "neutral" | "blue" | "lime" | "pink";
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;
+  /** Tint of the initials disc. Default: a pastel picked from the name, the same one every time. */
   color?: AvatarColor;
   /** Photo URL. Wins over `initials`. */
   src?: string;
@@ -37,7 +38,7 @@ const styles = sortCx({
   // Initials sit at about 40% of the circle, so they have air around them
   // instead of filling it edge to edge.
   size: {
-    xs: "size-5 text-[0.5625rem] leading-none font-semibold",
+    xs: "size-5 text-micro-emphasis leading-none font-semibold",
     sm: "size-6 text-micro-emphasis leading-none font-semibold",
     md: "size-8 text-body-sm-strong leading-none",
     lg: "size-10 text-headline-emphasis leading-none",
@@ -52,9 +53,18 @@ const styles = sortCx({
   },
 });
 
+const PASTELS: AvatarColor[] = ["blue", "lime", "pink"];
+
+/** The same name always lands on the same pastel. */
+function pastelFor(name: string): AvatarColor {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  return PASTELS[hash % PASTELS.length]!;
+}
+
 export function Avatar({
   size = "md",
-  color = "neutral",
+  color: colorProp,
   src,
   alt,
   initials,
@@ -62,6 +72,11 @@ export function Avatar({
   ref,
   ...props
 }: AvatarProps) {
+  // No colour given: a pastel picked from the name (alt, else the initials),
+  // so every initials avatar is tinted by one rule. Pass `color="neutral"`
+  // for the grey disc.
+  const name = alt || initials;
+  const color = colorProp ?? (name ? pastelFor(name) : "neutral");
   return (
     <span
       ref={ref}

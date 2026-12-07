@@ -87,7 +87,7 @@ export function Terminal({ lines, title = "Terminal", typingSpeed = 38, loop = f
           const text = typing ? l.text.slice(0, chars) : l.text;
           return (
             <div key={i} className={l.kind === "output" ? "text-fg-secondary" : undefined}>
-              {l.kind === "command" && <span className="text-accent-600">$ </span>}
+              {l.kind === "command" && <span className="text-fg-accent">$ </span>}
               {text}
               {typing && <span className="animate-caret ms-px inline-block h-4 w-2 translate-y-0.5 bg-fg" />}
             </div>

@@ -94,7 +94,7 @@ export function RunInbox({ runs, onOpen, layout = "tabs", onApprove, onRetry, cl
           {(["all", "needs-you", "running", "done"] as const).map((f) => (
             <SegmentedControlItem key={f} id={f}>
               {f === "all" ? "All" : STATUS[f].label}
-              <span className="ms-1 tabular-nums opacity-60">{count(f)}</span>
+              <span className="ms-1 tabular-nums text-fg-secondary">{count(f)}</span>
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
@@ -208,10 +208,11 @@ export interface StepTimelineProps {
 }
 
 const KIND: Record<StepKind, { label: string; bar: string; icon: typeof BotIcon }> = {
-  model: { label: "Model", bar: "bg-accent-600", icon: BotIcon },
-  tool: { label: "Tool", bar: "bg-chart-4", icon: ToolsIcon },
-  app: { label: "App", bar: "bg-chart-2", icon: WindowIcon },
-  human: { label: "You", bar: "bg-status-warning-solid", icon: UserIcon },
+  // Each kind takes its own chart colour, far apart in hue and the same in both themes.
+  model: { label: "Model", bar: "bg-chart-1", icon: BotIcon },
+  tool: { label: "Tool", bar: "bg-chart-2", icon: ToolsIcon },
+  app: { label: "App", bar: "bg-chart-3", icon: WindowIcon },
+  human: { label: "You", bar: "bg-chart-4", icon: UserIcon },
   wait: { label: "Wait", bar: "bg-icon-tertiary/50", icon: ClockIcon },
 };
 
@@ -326,10 +327,11 @@ export interface SpanWaterfallProps {
 }
 
 const SPAN_KIND: Record<SpanKind, { label: string; bar: string }> = {
-  llm: { label: "LLM", bar: "bg-accent-600" },
-  tool: { label: "Tool", bar: "bg-chart-4" },
-  retrieval: { label: "Retrieval", bar: "bg-chart-2" },
-  agent: { label: "Sub-agent", bar: "bg-chart-5" },
+  // Each kind takes its own chart colour, far apart in hue and the same in both themes.
+  llm: { label: "LLM", bar: "bg-chart-1" },
+  tool: { label: "Tool", bar: "bg-chart-2" },
+  retrieval: { label: "Retrieval", bar: "bg-chart-3" },
+  agent: { label: "Sub-agent", bar: "bg-chart-4" },
 };
 
 /**
@@ -492,7 +494,7 @@ function AgentRow({ node, depth, open, onToggle, active, grand, showCost }: { no
       </div>
       {kids.length > 0 && (
         <div className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-          <ul className="relative min-h-0 overflow-hidden">
+          <ul data-open={isOpen} className="bui-stagger relative min-h-0 overflow-hidden">
             <span aria-hidden className="absolute top-0 bottom-3 w-px bg-line" style={{ insetInlineStart: `calc(1.125rem + ${depth} * var(--tree-indent))` }} />
             {kids.map((c) => <AgentRow key={c.id} node={c} depth={depth + 1} open={open} onToggle={onToggle} active={active} grand={grand} showCost={showCost} />)}
           </ul>
@@ -727,7 +729,7 @@ export function RunConsole({ steps, log, data = [], defaultTab = "steps", classN
         {tab === "log" && (
           <pre className="m-0 p-4 font-mono text-caption leading-5 whitespace-pre-wrap text-fg-secondary">
             {log.map((l, i) => (
-              <span key={i} className={cx("block", /error|fail/i.test(l) && "text-status-danger-fg")}>
+              <span key={i} className={cx("block", /error|fail/i.test(l) && "text-status-danger-text")}>
                 <span className="me-3 inline-block w-6 text-end text-fg-tertiary select-none">{i + 1}</span>{l}
               </span>
             ))}
@@ -807,7 +809,7 @@ export function ShellLog({ commands, stream = true, cwd, onStop, foldAfter = 5, 
         <span className="flex min-w-0 items-center gap-1.5">
           {cwd && <span className="min-w-0 truncate font-mono" title={cwd}>{cwd}</span>}
           {cwd && <span aria-hidden>·</span>}
-          <span key={state} className={cx("flex shrink-0 animate-reveal items-center gap-1", state === "Failed" ? "text-status-danger-text" : state === "Done" ? "text-status-success-text" : "text-accent-600")} aria-live="polite">
+          <span key={state} className={cx("flex shrink-0 animate-reveal items-center gap-1", state === "Failed" ? "text-status-danger-text" : state === "Done" ? "text-status-success-text" : "text-fg-accent")} aria-live="polite">
             <StatusDot color={state === "Failed" ? TONE_DOT.danger : state === "Done" ? TONE_DOT.success : TONE_DOT.accent} pulse={state === "Running"} />
             {state}
           </span>

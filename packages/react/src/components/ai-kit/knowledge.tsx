@@ -62,10 +62,12 @@ export interface MemoryListProps {
 }
 
 const MEMORY_KIND: Record<MemoryKind, { label: string; color: ChipColor }> = {
-  preference: { label: "Preference", color: "purple" },
-  fact: { label: "Fact", color: "blue" },
-  process: { label: "Process", color: "cyan" },
-  person: { label: "Person", color: "orange" },
+  // All neutral: a category is not a status, and the icon at the start of the
+  // row already shows where the memory came from.
+  preference: { label: "Preference", color: "neutral" },
+  fact: { label: "Fact", color: "neutral" },
+  process: { label: "Process", color: "neutral" },
+  person: { label: "Person", color: "neutral" },
 };
 const FROM_ICON = { chat: ChatIcon, doc: FileTextIcon, agent: SparklesIcon, person: UserIcon };
 const FROM_LABEL = { chat: "Learned in a chat", doc: "Learned from a document", agent: "Noticed by the agent", person: "Told by a teammate" };
@@ -380,7 +382,7 @@ export function ToolAccess({ tools: incoming, onChange, available, onTest, onRec
         const result = tests[t.id];
         return (
           <div key={t.id} className="flex min-w-0 animate-reveal flex-wrap items-center gap-3 px-4 py-3">
-            <span className={cx("grid size-9 shrink-0 place-items-center rounded-item text-caption-strong uppercase", EASE_COLOR, t.failed ? "bg-status-danger-bg text-status-danger-fg" : on ? "bg-accent-600 text-on-action" : "bg-sunken text-fg-tertiary")} aria-hidden>{t.mark ?? t.name.slice(0, 2)}</span>
+            <span className={cx("grid size-9 shrink-0 place-items-center rounded-item text-caption-strong uppercase", EASE_COLOR, t.failed ? "bg-status-danger-bg text-status-danger-fg" : on ? "bg-muted text-fg" : "bg-sunken text-fg-tertiary")} aria-hidden>{t.mark ?? t.name.slice(0, 2)}</span>
             <div className="flex min-w-32 flex-1 flex-col">
               <span className="truncate text-body-sm-strong text-fg">{t.name}</span>
               {t.failed ? (

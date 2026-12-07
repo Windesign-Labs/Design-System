@@ -62,7 +62,7 @@ export function MultiStepLoader({ steps, current, interval = effectDuration.swee
                       <CheckIcon aria-hidden className="size-4" />
                     </motion.span>
                   ) : state === "current" ? (
-                    <motion.span key="current" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex text-accent-600">
+                    <motion.span key="current" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex text-fg-accent">
                       <SpinnerGlyph size="md" />
                     </motion.span>
                   ) : (

@@ -43,7 +43,7 @@ const SHAPES = [
   { id: "bars", label: "Bars" },
 ] as const;
 
-export function FunnelChartCard({ data = FUNNEL_DATA, title = "Checkout funnel", color = 6, defaultShape = "flow", className }: FunnelChartCardProps) {
+export function FunnelChartCard({ data = FUNNEL_DATA, title = "Checkout funnel", color = 1, defaultShape = "flow", className }: FunnelChartCardProps) {
   const [shape, setShape] = useState<"flow" | "bars">(defaultShape);
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);

@@ -68,6 +68,7 @@ export { ChevronDownSmall, ChevronLeft16, ChevronRight16, ChevronRightSmall, Che
 export * from "./icons";
 export { duration, easing, effectDuration, layoutSpring } from "./motion/tokens";
 export { AutoSize, type AutoSizeProps } from "./motion/auto-size";
+export { Expand, EXPAND_TRACK, type ExpandProps } from "./motion/expand";
 export { focusRing, focusRingInset, focusRingNative } from "./recipes/focus-ring";
 export { cx } from "./utils/cx";
 
@@ -308,6 +309,7 @@ export * from "./effects/media/animated-list";
 export * from "./effects/media/app-folder";
 export * from "./effects/media/compare-slider";
 export * from "./effects/media/coverflow";
+export * from "./effects/media/media-caption";
 export * from "./effects/media/image-trail";
 export * from "./effects/media/lens";
 export * from "./effects/media/marquee";

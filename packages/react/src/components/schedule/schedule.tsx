@@ -230,8 +230,8 @@ export function Schedule({
         <Button size="sm" variant="secondary" onPress={() => setAnchor(todayDate)}>
           Today
         </Button>
-        <Button size="sm" variant="tertiary" iconOnly leadingIcon={ChevronLeftIcon} aria-label={view === "week" ? "Previous week" : "Previous day"} onPress={() => step(-1)} className="rtl:-scale-x-100" />
-        <Button size="sm" variant="tertiary" iconOnly leadingIcon={ChevronRightIcon} aria-label={view === "week" ? "Next week" : "Next day"} onPress={() => step(1)} className="rtl:-scale-x-100" />
+        <Button size="sm" variant="ghost" iconOnly leadingIcon={ChevronLeftIcon} aria-label={view === "week" ? "Previous week" : "Previous day"} onPress={() => step(-1)} className="rtl:-scale-x-100" />
+        <Button size="sm" variant="ghost" iconOnly leadingIcon={ChevronRightIcon} aria-label={view === "week" ? "Next week" : "Next day"} onPress={() => step(1)} className="rtl:-scale-x-100" />
         {showViewSwitch && (
           <ToggleButtonGroup aria-label="View" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(keys) => setView([...keys][0] as "week" | "day")}>
             <ToggleButton id="day" size="sm">
@@ -314,12 +314,15 @@ export function Schedule({
                         style={{
                           top: `${(top / span) * 100}%`,
                           height: `calc(${((bottom - top) / span) * 100}% - 2px)`,
+                          // Never thinner than 20px, so a 15-minute event can still be read and hit.
+                          minHeight: 24,
                           insetInlineStart: `calc(${(column / columns) * 100}% + 2px)`,
                           width: `calc(${100 / columns}% - 4px)`,
                         }}
                       >
                         <span className="min-w-0 truncate text-caption-strong">{event.title}</span>
-                        <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
+                        {/* Under 30 minutes there is room for the title only; the time is in the tooltip. */}
+                        {bottom - top >= 30 && <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>}
                       </button>
                     );
                   })}
@@ -335,7 +338,7 @@ export function Schedule({
                         className="absolute inset-x-0.5 z-[5] flex animate-reveal flex-col justify-center gap-1 overflow-hidden rounded-xs border border-dashed border-accent-600 bg-accent-600/8 p-1"
                         style={{ top: `${(top / span) * 100}%`, height: `calc(${((bottom - top) / span) * 100}% - 2px)` }}
                       >
-                        {bottom - top >= 75 && <span className="truncate text-caption-strong text-accent-600">{g.label ?? "Suggested"} {timeFmt.format(g.start)}</span>}
+                        {bottom - top >= 75 && <span className="truncate text-caption-strong text-fg-accent">{g.label ?? "Suggested"} {timeFmt.format(g.start)}</span>}
                         {onSuggestion && (
                           <span className="flex flex-wrap gap-1">
                             <Button size="xs" onPress={() => onSuggestion(g, "book")}>Book</Button>

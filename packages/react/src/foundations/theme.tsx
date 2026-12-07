@@ -44,6 +44,11 @@ export interface AccentPreset {
   /** The primitive ramp it maps onto, e.g. "blue". */
   hue: string;
   /**
+   * Kept so a stored choice still resolves, but not offered in the picker. Red
+   * is one: as the accent it makes Save look like Delete.
+   */
+  hidden?: boolean;
+  /**
    * Steps to darken by (0 or 100), so text on the 600 stop stays readable.
    * Every preset is checked for 4.5:1 button text and 3:1 marks and rings in
    * both themes.
@@ -57,7 +62,7 @@ export const ACCENT_PRESETS: AccentPreset[] = [
   { id: "harbor", label: "Harbor", hue: "harbor", shift: 0 },
   { id: "lagoon", label: "Lagoon", hue: "lagoon", shift: 0 },
   { id: "terracotta", label: "Terracotta", hue: "terracotta", shift: 0 },
-  { id: "red", label: "Red", hue: "red", shift: 0 },
+  { id: "red", label: "Red", hue: "red", shift: 0, hidden: true },
   { id: "orange", label: "Orange", hue: "orange", shift: 100 },
   { id: "emerald", label: "Emerald", hue: "emerald", shift: 100 },
   { id: "teal", label: "Teal", hue: "teal", shift: 100 },

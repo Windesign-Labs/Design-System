@@ -137,7 +137,7 @@ export function OrdersChartCard({
         </div>
         <dl className="flex shrink-0 items-center gap-4 text-body-sm-strong text-fg-secondary">
           <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-chart-9-active" aria-hidden />
+            <span className="size-2 rounded-full bg-chart-1-active" aria-hidden />
             <dt>This year</dt>
           </div>
           <div className="flex items-center gap-1.5">
@@ -190,7 +190,7 @@ export function OrdersChartCard({
             <Bar
               activeBar
               dataKey="current"
-              fill="var(--ds-color-chart-9-active)"
+              fill="var(--ds-color-chart-1-active)"
               radius={[4, 4, 0, 0]}
               isAnimationActive
               animationDuration={450}

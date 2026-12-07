@@ -43,7 +43,7 @@ export interface RangeChartCardProps {
   className?: string;
 }
 
-export function RangeChartCard({ data = RANGE_DATA, title = "Temperature range", unit = "°C", defaultShape = "area", color = 5, className }: RangeChartCardProps) {
+export function RangeChartCard({ data = RANGE_DATA, title = "Temperature range", unit = "°C", defaultShape = "area", color = 1, className }: RangeChartCardProps) {
   const motion = useChartMotion();
   const [shape, setShape] = useState<"area" | "column">(defaultShape);
   const [active, setActive] = useState<number | null>(null);
@@ -60,8 +60,8 @@ export function RangeChartCard({ data = RANGE_DATA, title = "Temperature range",
       valueKey={active ?? "all"}
       caption={point ? `Average ${f(point.average)}` : "Coldest low to warmest high"}
       legend={[
-        { label: "Range", swatch: "bg-chart-5/40" },
-        { label: "Average", swatch: "bg-chart-5-active", dashed: true },
+        { label: "Range", swatch: "bg-chart-1/40" },
+        { label: "Average", swatch: "bg-chart-1-active", dashed: true },
       ]}
       actions={<ChartToggle label="Shape" value={shape} onChange={setShape} options={SHAPES} />}
       summary={`${title} by month: ${data.map((d) => `${d.label} ${f(d.low)} to ${f(d.high)}`).join(", ")}.`}

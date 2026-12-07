@@ -238,7 +238,7 @@ function ServerRow({ server }: { server: McpServer }) {
           )}
         >
           <div className="overflow-hidden">
-            <div className="flex flex-wrap gap-1.5 pt-2 ps-10.5">
+            <div data-open={expanded} className="bui-stagger flex flex-wrap gap-1.5 pt-2 ps-10.5">
               {server.tools.map((tool) => (
                 <Chip key={tool} variant="caption" color="soft">
                   {tool}

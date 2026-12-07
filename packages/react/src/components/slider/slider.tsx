@@ -103,9 +103,10 @@ function SliderBase<T extends SliderValue>({
                   <span
                     aria-hidden
                     className={cx(
-                      "bui-slider-rail absolute top-1/2 end-0 start-0 h-0.5 -translate-y-1/2 rounded-full",
+                      // A 4px muted bar, so the unfilled part is easy to see.
+                      "bui-slider-rail absolute top-1/2 end-0 start-0 h-1 -translate-y-1/2 rounded-full",
                       "transition-colors duration-(--ds-motion-duration-base) ease-standard",
-                      isHovered ? "bg-line-control-hover" : "bg-line-control",
+                      isHovered ? "bg-line-pressed" : "bg-strong",
                     )}
                   />
                   {(["start-0", "end-0"] as const).map((edge) => (
@@ -145,7 +146,8 @@ function SliderBase<T extends SliderValue>({
                         }
                         className={({ isDragging, isFocusVisible, isDisabled }) =>
                           cx(
-                            "bui-slider-thumb top-1/2 flex items-center justify-center bg-surface outline-none",
+                            // The pseudo-element grows the hit area to 26px without moving anything.
+                            "bui-slider-thumb top-1/2 flex items-center justify-center bg-surface outline-none before:absolute before:-inset-1 before:content-['']",
                             thumb === "bar"
                               ? "h-6 w-3.5 gap-0.5 rounded-control-xs shadow-raised ring ring-line-field ring-inset"
                               : "size-4.5 rounded-full border-emphasis border-accent-600",

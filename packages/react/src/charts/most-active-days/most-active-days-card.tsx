@@ -55,7 +55,7 @@ function MiniRing({ progress, selected }: { progress: number; selected: boolean 
         cy="16"
         r={r}
         fill="none"
-        stroke={selected ? "var(--ds-color-text-primary)" : seriesColor(5)}
+        stroke={selected ? "var(--ds-color-text-primary)" : seriesColor(1)}
         strokeWidth={4}
         strokeLinecap="round"
         strokeDasharray={`${c * progress} ${c}`}
@@ -132,7 +132,7 @@ export function MostActiveDaysCard({
               <motion.div
                 className={cx(
                   "absolute inset-x-0 bottom-0 rounded-xl transition-colors duration-(--ds-motion-duration-base)",
-                  i === shown ? "bg-chart-5" : "bg-chart-neutral",
+                  i === shown ? "bg-chart-1" : "bg-chart-neutral",
                 )}
                 initial={reduceMotion ? false : { height: 0 }}
                 animate={{ height: `${(d.value / max) * 100}%` }}
@@ -195,11 +195,6 @@ function ActiveDaysCalendar({
       plotClassName="h-auto"
       className={className}
     >
-      <div aria-hidden className="-mb-3 grid grid-cols-7 gap-1 text-center text-caption-strong text-fg-secondary">
-        {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-          <span key={i}>{d}</span>
-        ))}
-      </div>
       <div className="scrollbar-thin -mx-1 max-h-72 overflow-y-auto px-1" onMouseLeave={() => setHover(null)}>
         {[...months].reverse().map((month) => (
           <section key={month.key} aria-label={month.label} className="pb-3">
@@ -207,6 +202,12 @@ function ActiveDaysCalendar({
             <h4 className="sticky top-0 z-10 mb-2 inline-flex rounded-full border border-line bg-surface px-2.5 py-0.5 text-caption-strong text-fg shadow-raised">
               {month.label}
             </h4>
+            {/* The weekday row sits under the month chip, so the chip never covers it. */}
+            <div aria-hidden className="mb-1 grid grid-cols-7 gap-1 text-center text-caption-strong text-fg-secondary">
+              {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+                <span key={i}>{d}</span>
+              ))}
+            </div>
             <div className="grid grid-cols-7 gap-1">
               {month.cells.map((cell, i) => {
                 if (!cell) return <span key={i} />;
@@ -225,8 +226,8 @@ function ActiveDaysCalendar({
                       onSelectDay?.(cell);
                     }}
                     className={cx(
-                      "relative flex cursor-pointer items-center justify-center rounded-lg py-1 transition-colors duration-(--ds-motion-duration-fast) hover:bg-surface",
-                      isSelected && "bg-surface",
+                      "relative flex cursor-pointer items-center justify-center rounded-lg py-1 transition-colors duration-(--ds-motion-duration-base) ease-out hover:bg-muted motion-reduce:transition-none",
+                      isSelected && "bg-muted",
                       focusRingNative,
                     )}
                   >

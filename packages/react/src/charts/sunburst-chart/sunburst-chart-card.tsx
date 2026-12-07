@@ -87,7 +87,7 @@ export function SunburstChartCard({ data = SUNBURST_DATA, title = "Headcount", u
       title={hit && hit.depth > 0 ? hit.label : path.length ? `${title}: ${root.label}` : title}
       value={`${hit ? hit.value : rootValue} ${unit}`}
       valueKey={`${rootId}-${active}`}
-      caption={hit && hit.depth > 0 ? `${format.percent(hit.value / rootValue)} of ${root.label}` : path.length ? "Click the centre to step out" : "Click a slice to zoom in"}
+      caption={hit && hit.depth > 0 ? `${format.percent(hit.value / rootValue)} of ${root.label}` : path.length ? `${root.label}. Click the centre to step out` : `${root.label}. Click a slice to zoom in`}
       summary={`${title} by department: ${(data.children ?? []).map((d) => `${d.label} ${total(d)}`).join(", ")}.`}
       plotClassName="h-auto"
       className={className}
@@ -126,10 +126,8 @@ export function SunburstChartCard({ data = SUNBURST_DATA, title = "Headcount", u
                 />
               );
             })}
-            <text x={c} y={c - 6} textAnchor="middle" className="pointer-events-none fill-fg text-body-sm-strong">
-              {root.label}
-            </text>
-            <text x={c} y={c + 12} textAnchor="middle" className="pointer-events-none fill-fg-secondary text-caption tabular-nums">
+            {/* Only the number sits in the hole; a word is wider than the hole. */}
+            <text x={c} y={c} textAnchor="middle" dominantBaseline="central" className="pointer-events-none fill-fg text-body-md-strong tabular-nums">
               {rootValue}
             </text>
           </svg>

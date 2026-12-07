@@ -37,10 +37,14 @@ export interface VariwideChartCardProps {
   title?: string;
   valueLabel?: string;
   weightLabel?: string;
+  /** Title of the vertical axis: what the bar height means. */
+  valueAxisTitle?: string;
+  /** Title of the horizontal axis: what the bar width means. */
+  weightAxisTitle?: string;
   className?: string;
 }
 
-export function VariwideChartCard({ data = VARIWIDE_DATA, title = "Revenue per person by team", valueLabel = "k per person", weightLabel = "people", className }: VariwideChartCardProps) {
+export function VariwideChartCard({ data = VARIWIDE_DATA, title = "Revenue per person by team", valueLabel = "k per person", weightLabel = "people", valueAxisTitle = "Height: revenue per person, $k", weightAxisTitle = "Width: team size, people", className }: VariwideChartCardProps) {
   const m = useChartMotion();
   const [ref, { width }] = useElementSize();
   const [active, setActive] = useState<number | null>(null);
@@ -57,11 +61,13 @@ export function VariwideChartCard({ data = VARIWIDE_DATA, title = "Revenue per p
       title={item ? item.label : title}
       value={item ? format.money(item.value * 1000) : format.money(data.reduce((s, d) => s + d.value * d.weight, 0) * 1000)}
       valueKey={active ?? "all"}
-      caption={item ? `${item.weight} ${weightLabel}, ${format.money(item.value * item.weight * 1000)} in total` : `Height ${valueLabel}, width ${weightLabel}`}
+      caption={item ? `${item.weight} ${weightLabel}, ${format.money(item.value * item.weight * 1000)} in total` : undefined}
       summary={`${title}: ${data.map((d) => `${d.label} ${d.value}${valueLabel} across ${d.weight} ${weightLabel}`).join("; ")}.`}
       plotClassName="h-auto"
       className={className}
     >
+      {/* The two axes are named on the chart, in place of a subtitle. */}
+      <p className="mb-2 text-caption-strong text-fg-secondary">{valueAxisTitle}</p>
       <div ref={ref} className="relative w-full" style={{ height: PLOT + 28 }} onMouseLeave={() => setActive(null)}>
         {width > 0 && (
           <svg aria-hidden width={width} height={PLOT + 28} className="overflow-visible">
@@ -103,6 +109,7 @@ export function VariwideChartCard({ data = VARIWIDE_DATA, title = "Revenue per p
           </svg>
         )}
       </div>
+      <p className="mt-2 text-center text-caption-strong text-fg-secondary">{weightAxisTitle}</p>
     </ChartCard>
   );
 }

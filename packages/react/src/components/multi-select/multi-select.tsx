@@ -184,7 +184,7 @@ export function MultiSelect<T extends MultiSelectOption>({
             }}
             className="flex min-w-24 flex-1 items-center"
           >
-            <Group className="flex flex-1 items-center">
+            <Group className="flex min-w-0 flex-1 items-center">
               <Input
                 ref={inputRef}
                 placeholder={chosen.length ? "" : placeholder}
@@ -210,7 +210,7 @@ export function MultiSelect<T extends MultiSelectOption>({
                   >
                     {item.id === CREATE_KEY ? (
                       <>
-                        <PlusIcon aria-hidden className="size-4 shrink-0 text-accent-600" />
+                        <PlusIcon aria-hidden className="size-4 shrink-0 text-fg-accent" />
                         <span className="truncate">Create “{item.label}”</span>
                       </>
                     ) : (

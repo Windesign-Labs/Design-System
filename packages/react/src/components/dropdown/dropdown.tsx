@@ -17,6 +17,8 @@ import {
   MENU_POPOVER_SURFACE,
   MENU_POPOVER_WIDTH,
 } from "../../recipes/menu";
+import { ChevronDownSmall } from "../../icons/chevrons";
+import { buttonClass } from "../button/button";
 import { cx } from "../../utils/cx";
 import { useDismissOnOutsidePress, useTriggerToggle } from "../../utils/use-dismiss-on-outside-press";
 
@@ -104,18 +106,33 @@ export function Dropdown({ isOpen: controlledOpen, onOpenChange, children }: Dro
   );
 }
 
-/** The element that opens the menu. Style it entirely via className. */
-export function DropdownTrigger({ className, ...props }: ComponentProps<typeof AriaButton>) {
+/**
+ * The element that opens the menu. With no `className` it is a secondary
+ * Button with a chevron, so it looks pressable out of the box. Pass
+ * `className` to style it entirely yourself (an icon button, a row, a chip).
+ */
+export function DropdownTrigger({ className, children, ...props }: ComponentProps<typeof AriaButton>) {
   const context = useContext(DropdownContext);
+  const isDefault = className === undefined;
   return (
     <AriaButton
       ref={context?.triggerRef}
       {...props}
       className={cx(
         "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        isDefault && buttonClass("secondary", "md"),
         className as string,
       )}
-    />
+    >
+      {isDefault && typeof children !== "function" ? (
+        <>
+          {children}
+          <ChevronDownSmall aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+        </>
+      ) : (
+        children
+      )}
+    </AriaButton>
   );
 }
 

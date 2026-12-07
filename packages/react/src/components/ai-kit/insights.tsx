@@ -8,6 +8,8 @@ import { ArrowUpRightIcon } from "../../icons/generated/arrow-up-right";
 import { ChevronDownIcon } from "../../icons/generated/chevron-down";
 import { SparklesIcon } from "../../icons/generated/sparkles";
 import { VideoIcon } from "../../icons/generated/video";
+import { Avatar } from "../avatar/avatar";
+import { AvatarGroup } from "../avatar-group/avatar-group";
 import { Button } from "../button/button";
 import { Chip } from "../badges/chip";
 import { Calendar } from "../calendar/calendar";
@@ -99,7 +101,7 @@ export function PaceChart({ title, current, previous, slots, slotLabel = (i) => 
   return (
     <Frame title={title} meta={<span className="flex items-center gap-1.5"><span className="tabular-nums">{format(total)} so far</span><span className={cx("flex items-center tabular-nums", change >= 0 ? "text-status-success-text" : "text-status-danger-text")}>{change >= 0 ? <ArrowUpRightIcon className="size-3.5" aria-hidden /> : <ArrowDownRightIcon className="size-3.5" aria-hidden />}{Math.abs(change * 100).toFixed(1)}% vs {previousLabel.toLowerCase()}</span></span>} action={action} className={className} panelClassName="flex flex-col gap-2 p-3">
       <div className="flex flex-wrap items-center gap-2">
-        {([["current", currentLabel, "bg-accent-600"], ["previous", previousLabel, "bg-chart-3"]] as const).map(([k, label, dot]) => (
+        {([["current", currentLabel, "bg-chart-1"], ["previous", previousLabel, "bg-chart-3"]] as const).map(([k, label, dot]) => (
           // reuse-ok: a legend key that toggles its series; a Button's chrome would outweigh the chart
           <button
             key={k}
@@ -137,12 +139,12 @@ export function PaceChart({ title, current, previous, slots, slotLabel = (i) => 
           <svg width={size.w} height={size.h} className="absolute inset-0 overflow-visible" aria-hidden>
             <defs>
               <linearGradient id={`${gid}-a`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="var(--ds-color-accent-600)" stopOpacity={0.22} />
-                <stop offset="100%" stopColor="var(--ds-color-accent-600)" stopOpacity={0} />
+                <stop offset="0%" stopColor="var(--ds-color-chart-1)" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="var(--ds-color-chart-1)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id={`${gid}-p`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="var(--ds-color-accent-600)" stopOpacity={0.08} />
-                <stop offset="100%" stopColor="var(--ds-color-accent-600)" stopOpacity={0} />
+                <stop offset="0%" stopColor="var(--ds-color-chart-1)" stopOpacity={0.08} />
+                <stop offset="100%" stopColor="var(--ds-color-chart-1)" stopOpacity={0} />
               </linearGradient>
             </defs>
             {[0.25, 0.5, 0.75].map((f) => <line key={f} x1={pad.l} x2={size.w - pad.r} y1={y(max * f)} y2={y(max * f)} stroke="var(--ds-color-border-default)" strokeDasharray="2 4" />)}
@@ -151,16 +153,16 @@ export function PaceChart({ title, current, previous, slots, slotLabel = (i) => 
             </g>
             <g className={cx("transition-opacity duration-(--ds-motion-duration-moderate) ease-in-out", !show.current && "opacity-0")}>
               <path d={`${projPath} L${x(slots - 1)},${base} L${x(now)},${base} Z`} fill={`url(#${gid}-p)`} />
-              <path d={projPath} fill="none" stroke="var(--ds-color-accent-600)" strokeOpacity={0.6} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />
+              <path d={projPath} fill="none" stroke="var(--ds-color-chart-1)" strokeOpacity={0.6} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />
               <path d={`${curPath} L${x(now)},${base} L${x(0)},${base} Z`} fill={`url(#${gid}-a)`} />
-              <path d={curPath} fill="none" stroke="var(--ds-color-accent-600)" strokeWidth={2.25} strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx={x(now)} cy={y(current[now]!)} r={5} fill="var(--ds-color-bg-surface)" stroke="var(--ds-color-accent-600)" strokeWidth={2} />
+              <path d={curPath} fill="none" stroke="var(--ds-color-chart-1)" strokeWidth={2.25} strokeLinejoin="round" strokeLinecap="round" />
+              <circle cx={x(now)} cy={y(current[now]!)} r={5} fill="var(--ds-color-bg-surface)" stroke="var(--ds-color-chart-1)" strokeWidth={2} />
               <text x={x(now)} y={y(current[now]!) - 11} textAnchor="middle" className="fill-fg text-caption-strong">Now</text>
             </g>
             {hover != null && (
               <g>
                 <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={base} stroke="var(--ds-color-chart-cursor)" />
-                {valueAt(hover) != null && show.current && <circle cx={x(hover)} cy={y(valueAt(hover)!)} r={3.5} fill="var(--ds-color-accent-600)" />}
+                {valueAt(hover) != null && show.current && <circle cx={x(hover)} cy={y(valueAt(hover)!)} r={3.5} fill="var(--ds-color-chart-1)" />}
                 {previous[hover] != null && show.previous && <circle cx={x(hover)} cy={y(previous[hover]!)} r={3} fill="var(--ds-color-chart-3)" />}
               </g>
             )}
@@ -200,6 +202,8 @@ export interface HealthScoreProps {
 
 const VERDICT = (s: number): { label: string; tone: Tone } => (s >= 75 ? { label: "Healthy", tone: "success" } : s >= 50 ? { label: "Watch", tone: "warning" } : { label: "At risk", tone: "danger" });
 const FACTOR: Record<HealthFactor["status"], Tone> = { good: "success", watch: "warning", risk: "danger" };
+// The state is said in a word next to the dot, so it never depends on colour.
+const FACTOR_WORD: Record<HealthFactor["status"], string> = { good: "On track", watch: "Watch", risk: "At risk" };
 
 function useCount(target: number, ms = 600) {
   const [v, setV] = useState(target);
@@ -287,6 +291,7 @@ export function HealthScore({ title = "Account health", score, change, factors, 
               <StatusDot color={TONE_DOT[FACTOR[f.status]]} />
               <span className="line-clamp-2 min-w-0 flex-1 break-words text-body-sm text-fg" title={f.label}>{f.label}</span>
               <span key={f.value} className="animate-number-fade text-body-sm-strong tabular-nums text-fg">{f.value}</span>
+              <span className="w-14 shrink-0 text-caption text-fg-secondary">{FACTOR_WORD[f.status]}</span>
               <ChevronDownIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open === f.id && "rotate-180")} />
             </button>
             <div className={cx("grid transition-[grid-template-rows] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open === f.id ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
@@ -413,11 +418,11 @@ export function MeetingCard({ title, start, end, now, people = [], track = [], t
             <span
               key={m.id}
               title={`${m.title}, ${hhmm(m.start)} to ${hhmm(m.end)}`}
-              className={cx("absolute inset-y-1 flex items-center overflow-hidden rounded-xs px-1.5 text-micro-emphasis whitespace-nowrap", m.id === "this" ? "bg-accent-600 text-on-action" : "bg-surface text-fg-secondary ring-1 ring-line ring-inset")}
+              // Blocks only: the strip shows where the day is busy. Each name is in
+              // the tooltip, and the current meeting is named in the title.
+              className={cx("absolute inset-y-1 rounded-xs", m.id === "this" ? "bg-accent-600" : "bg-surface ring-1 ring-line-field ring-inset")}
               style={{ insetInlineStart: pct(m.start), width: `calc(${pct(m.end)} - ${pct(m.start)})` }}
-            >
-              <span className="truncate">{m.title}</span>
-            </span>
+            />
           ))}
           <span aria-hidden className="absolute inset-y-0 w-0.5 bg-fg transition-[left] duration-(--ds-motion-duration-move) ease-linear motion-reduce:transition-none" style={{ left: pct(now) }} />
         </div>
@@ -425,11 +430,11 @@ export function MeetingCard({ title, start, end, now, people = [], track = [], t
       </div>
       <div className="flex flex-wrap items-center gap-3">
         {people.length > 0 && (
-          <span className="flex -space-x-1.5 rtl:space-x-reverse" aria-label={people.join(", ")}>
-            {people.slice(0, 4).map((p, i) => (
-              <span key={p} className={cx("grid size-7 place-items-center rounded-full text-micro-emphasis text-on-action ring-2 ring-surface", ["bg-chart-1", "bg-chart-2", "bg-chart-4", "bg-chart-5"][i % 4])}>{p.slice(0, 2).toUpperCase()}</span>
+          <AvatarGroup aria-label={people.join(", ")} size="md" max={4}>
+            {people.map((p) => (
+              <Avatar key={p} alt={p} initials={p.slice(0, 2).toUpperCase()} />
             ))}
-          </span>
+          </AvatarGroup>
         )}
         <span className="min-w-0 flex-1 truncate text-caption text-fg-tertiary">{people.length ? `${people.length} people` : ""}</span>
         <Button size="sm" leadingIcon={VideoIcon} isDisabled={!live} onPress={onJoin}>Join</Button>

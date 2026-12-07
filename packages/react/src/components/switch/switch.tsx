@@ -66,6 +66,7 @@ export interface SwitchVisualState {
   isDisabled: boolean;
   isFocusVisible: boolean;
   isHovered?: boolean;
+  isPressed?: boolean;
 }
 
 /**
@@ -76,10 +77,13 @@ export function SwitchTrack({
   state,
   size = "md",
   shape = "pill",
+  squish = false,
 }: {
   state: SwitchVisualState;
   size?: SwitchSize;
   shape?: SwitchShape;
+  /** The knob stretches while pressed and lands with a small overshoot. */
+  squish?: boolean;
 }) {
   const s = switchSizes[size];
   const r = shapes[shape];
@@ -99,6 +103,8 @@ export function SwitchTrack({
       data-moved={moved.current || undefined}
       data-size={size}
       data-shape={shape}
+      data-squish={squish || undefined}
+      data-pressed={(squish && state.isPressed && !state.isDisabled) || undefined}
       className={cx(
         "bui-switch-track relative shrink-0 overflow-hidden border bg-muted transition-[border-color]",
         motion,
@@ -143,10 +149,12 @@ export interface SwitchProps extends Omit<AriaSwitchProps, "children"> {
   children?: ReactNode;
   size?: SwitchSize;
   shape?: SwitchShape;
+  /** Soft knob: it stretches while pressed and lands with a small overshoot. Same look, livelier motion. */
+  squish?: boolean;
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Switch({ className, children, size = "md", shape = "pill", ref, ...props }: SwitchProps) {
+export function Switch({ className, children, size = "md", shape = "pill", squish = false, ref, ...props }: SwitchProps) {
   return (
     <AriaSwitch
       ref={ref}
@@ -161,7 +169,7 @@ export function Switch({ className, children, size = "md", shape = "pill", ref, 
     >
       {(state) => (
         <>
-          <SwitchTrack state={state} size={size} shape={shape} />
+          <SwitchTrack state={state} size={size} shape={shape} squish={squish} />
           {children != null && children !== false && (
             <span className="text-body-md-strong text-fg">{children}</span>
           )}

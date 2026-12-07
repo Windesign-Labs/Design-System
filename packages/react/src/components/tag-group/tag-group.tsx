@@ -4,6 +4,7 @@ import { createContext, useContext, useRef, type ReactNode } from "react";
 import { Button as AriaButton, Tag as AriaTag, TagGroup as AriaTagGroup, TagList, Text } from "react-aria-components";
 import type { TagGroupProps as AriaTagGroupProps, TagListProps, TagProps as AriaTagProps } from "react-aria-components";
 import { CloseIcon } from "../../icons/generated/close";
+import { AnimatedTick } from "../../icons/animated-tick";
 import type { IconComponent } from "../button/button";
 import { focusRing } from "../../recipes/focus-ring";
 import { FIELD_ERROR } from "../../recipes/field";
@@ -88,15 +89,31 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
         "group-data-[size=sm]/tags:h-6 group-data-[size=sm]/tags:px-1.5 group-data-[size=sm]/tags:text-caption-strong",
         state.selectionMode !== "none" && "cursor-pointer",
         "data-[hovered]:border-line-field-hover data-[hovered]:bg-surface-hover",
-        "data-[selected]:border-accent-600 data-[selected]:bg-accent-600 data-[selected]:text-on-action",
+        // Selected: the same tile with an accent edge and a tick, so several
+        // selected tags stay quiet and the state is not colour-only.
+        "data-[selected]:border-accent-600 data-[selected]:bg-surface data-[selected]:text-fg",
         "data-[disabled]:cursor-not-allowed data-[disabled]:border-line data-[disabled]:text-fg-disabled",
         "data-[allows-removing]:pe-0.5",
         focusRing,
         className,
       )}
     >
-      {({ allowsRemoving }) => (
+      {({ allowsRemoving, isSelected, selectionMode }) => (
         <>
+          {/* The tick's slot opens smoothly, so the row never jumps; the tick
+              then draws in. Closed, the negative margin cancels the gap. */}
+          {selectionMode !== "none" && (
+            <span
+              aria-hidden
+              className={cx(
+                "flex shrink-0 items-center overflow-hidden text-fg-accent",
+                "transition-[width,margin] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+                isSelected ? "w-3.5" : "-me-1 w-0",
+              )}
+            >
+              {isSelected && <AnimatedTick className="size-3.5" delay={80} />}
+            </span>
+          )}
           {Icon && <Icon aria-hidden className="size-3.5 shrink-0" />}
           <span className="truncate">{children}</span>
           {allowsRemoving && (
@@ -106,7 +123,6 @@ export function Tag({ children, icon: Icon, className, textValue, ...props }: Ta
                 // Remove: 20px visible, 24px hit area; same as MultiSelect's.
                 "relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary before:absolute before:start-1/2 before:top-1/2 before:size-6 before:-translate-1/2 rtl:before:translate-x-1/2",
                 "press-icon data-[hovered]:bg-muted data-[hovered]:text-fg",
-                "group-data-[selected]:text-on-action",
               )}
             >
               <CloseIcon aria-hidden className="size-3.5" />

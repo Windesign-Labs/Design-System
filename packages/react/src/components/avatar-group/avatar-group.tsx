@@ -19,12 +19,13 @@ import { cx } from "../../utils/cx";
 type Size = NonNullable<AvatarProps["size"]>;
 
 const OVERLAP: Record<Size, string> = {
-  xs: "*:not-first:-ms-1.5",
-  sm: "*:not-first:-ms-2",
-  md: "*:not-first:-ms-2.5",
-  lg: "*:not-first:-ms-3",
-  xl: "*:not-first:-ms-3.5",
-  "2xl": "*:not-first:-ms-4",
+  // About a fifth of the disc, so the initials of the avatar underneath stay whole.
+  xs: "*:not-first:-ms-1",
+  sm: "*:not-first:-ms-1",
+  md: "*:not-first:-ms-1.5",
+  lg: "*:not-first:-ms-2",
+  xl: "*:not-first:-ms-2.5",
+  "2xl": "*:not-first:-ms-3",
 };
 
 /* A pressable avatar rises out of the stack on hover (over its neighbours,
@@ -71,22 +72,22 @@ export function AvatarGroup({ "aria-label": ariaLabel, children, size = "md", ma
             key: avatar.key ?? i,
             size,
             role: label ? "img" : undefined,
-            className: cx("ring-emphasis ring-surface", avatar.props.className),
+            className: cx("ring-2 ring-surface outline-0", avatar.props.className),
           });
         }
         return (
           <Pressable key={avatar.key ?? i} label={label ?? `Person ${i + 1}`} onPress={() => onAvatarPress(i)}>
-            {cloneElement(avatar, { size, "aria-label": undefined, className: cx("ring-emphasis ring-surface", avatar.props.className) })}
+            {cloneElement(avatar, { size, "aria-label": undefined, className: cx("ring-2 ring-surface outline-0", avatar.props.className) })}
           </Pressable>
         );
       })}
       {rest > 0 &&
         (onMorePress ? (
           <Pressable label={`${rest} more`} onPress={onMorePress}>
-            <Avatar size={size} initials={`+${rest}`} className="ring-emphasis ring-surface tabular-nums" />
+            <Avatar size={size} initials={`+${rest}`} className="ring-2 ring-surface outline-0 tabular-nums" />
           </Pressable>
         ) : (
-          <Avatar size={size} role="img" aria-label={`${rest} more`} initials={`+${rest}`} className="ring-emphasis ring-surface tabular-nums" />
+          <Avatar size={size} role="img" aria-label={`${rest} more`} initials={`+${rest}`} className="ring-2 ring-surface outline-0 tabular-nums" />
         ))}
     </div>
   );

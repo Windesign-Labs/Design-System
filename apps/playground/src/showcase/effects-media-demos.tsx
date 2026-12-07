@@ -69,11 +69,9 @@ const WORDMARKS = ["Northwind", "Tidal", "Arbor", "Helix", "Quanta", "Lumen"];
 const COVERS = ["Midnight", "Coastline", "Afterglow", "Paper Moon", "Static", "Low Tide", "Ember"].map((label) => ({
   id: label,
   label,
-  content: (
-    <Art seed={label}>
-      <span className="absolute bottom-3 left-3 text-body-md-strong text-on-action">{label}</span>
-    </Art>
-  ),
+  content: <Art seed={label} />,
+  // The caption sits on the component's own dark scrim, so it reads on any cover.
+  caption: label,
 }));
 
 const APPS: { id: string; label: string; icon: IconComponent; seed: string }[] = [

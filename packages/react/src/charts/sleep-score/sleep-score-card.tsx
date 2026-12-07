@@ -74,7 +74,7 @@ export function SleepScoreCard({ score = 82, factors = SLEEP_FACTORS, title = "S
               cy={88}
               r={R}
               fill="none"
-              stroke={seriesColor(9)}
+              stroke={seriesColor(1)}
               strokeWidth={14}
               strokeLinecap="round"
               initial={reduceMotion ? false : { strokeDasharray: `0 ${C}` }}
@@ -108,7 +108,7 @@ export function SleepScoreCard({ score = 82, factors = SLEEP_FACTORS, title = "S
               </div>
               <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-chart-track">
                 <motion.div
-                  className="h-full origin-left rounded-full bg-chart-9 rtl:origin-right"
+                  className="h-full origin-left rounded-full bg-chart-1 rtl:origin-right"
                   initial={reduceMotion ? false : { scaleX: 0 }}
                   animate={{ scaleX: f.score }}
                   transition={{ duration: 0.8, delay: 0.3 + i * 0.08, ease: easing.enter }}

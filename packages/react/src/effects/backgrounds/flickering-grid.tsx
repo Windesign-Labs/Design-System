@@ -48,7 +48,7 @@ export function FlickeringGrid({ square = 4, gap = 6, tone = "ink", maxOpacity =
         }
       }
     },
-    { colors: [tone === "accent" ? "var(--ds-color-accent-500)" : "var(--ds-color-text-primary)"] },
+    { colors: [tone === "accent" ? "var(--ds-color-accent-500)" : "var(--ds-color-text-primary)"], ambient: true },
   );
 
   return (

@@ -124,7 +124,7 @@ export function ComboBoxItem({ children, description, icon: Icon, className, tex
               </Text>
             )}
           </span>
-          <CheckIcon aria-hidden className={cx("mt-0.5 size-4 shrink-0 text-accent-600", !isSelected && "invisible")} />
+          <CheckIcon aria-hidden className={cx("mt-0.5 size-4 shrink-0 text-fg-accent", !isSelected && "invisible")} />
         </>
       )}
     </ListBoxItem>

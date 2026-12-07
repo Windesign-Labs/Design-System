@@ -122,7 +122,8 @@ function makeRng(seed: number) {
 }
 
 function formatPrice(n: number) {
-  return n >= 1000 ? `$${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : `$${n}`;
+  // A comma for thousands: "$3,412". A dot would read as three dollars.
+  return "$" + n.toLocaleString("en-US");
 }
 
 function initialsOf(name: string) {
@@ -365,11 +366,10 @@ export function DataTableExample({
       },
       {
         accessorKey: "price",
-        header: "Price",
+        // Plain text with tabular digits, right-aligned so amounts can be compared.
+        header: () => <span className="block w-full text-end">Price</span>,
         cell: ({ row }) => localize((
-          <Chip variant={size === "sm" ? "caption" : "subtle"} color="gray">
-            {formatPrice(row.original.price)}
-          </Chip>
+          <span className="block text-end text-body-md tabular-nums text-fg">{formatPrice(row.original.price)}</span>
         )),
       },
       {

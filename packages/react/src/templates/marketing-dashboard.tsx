@@ -35,14 +35,17 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 export function MarketingDashboard({ className }: TemplateProps) {
   const spend = trend(9800, 0.03);
   const signups = trend(1200, 0.04);
+  // Every tile in the row has a sparkline, so no tile has an empty lower half.
+  const costPerSignup = Array.from({ length: 10 }, (_, i) => Number((37.4 - i * 0.24 + Math.cos(i) * 0.5).toFixed(2)));
+  const returnOnSpend = Array.from({ length: 10 }, (_, i) => Number((3.0 + i * 0.045 + Math.cos(i) * 0.06).toFixed(2)));
   return (
     <TemplateRoot className={className}>
       <TemplatePage title="Marketing" description="Last 10 weeks across all channels" actions={<Button size="sm">New campaign</Button>}>
         <div className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
           <StatCard label="Spend" icon={MegaphoneIcon} value={45200} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} change={0.08} invertTrend data={spend} />
           <StatCard label="Signups" icon={UserPlusIcon} value={1285} change={0.14} data={signups} />
-          <StatCard label="Cost per signup" icon={CoinsIcon} value={35.17} format={{ style: "currency", currency: "USD" }} change={-0.05} invertTrend />
-          <StatCard label="Return on spend" icon={SwapHorizontalIcon} value={3.4} format={{ maximumFractionDigits: 1 }} change={0.09} />
+          <StatCard label="Cost per signup" icon={CoinsIcon} value={35.17} format={{ style: "currency", currency: "USD" }} change={-0.05} invertTrend data={costPerSignup} />
+          <StatCard label="Return on spend" icon={SwapHorizontalIcon} value={3.4} format={{ maximumFractionDigits: 1 }} change={0.09} data={returnOnSpend} />
         </div>
         <div className="grid gap-4 @4xl:grid-cols-2">
           <FunnelChartCard title="Acquisition funnel" />
