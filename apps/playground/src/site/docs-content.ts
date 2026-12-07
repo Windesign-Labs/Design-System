@@ -314,7 +314,9 @@ The free tier is MIT licensed. You can use it in personal and commercial project
 
 ## Pro
 
-A Pro licence is for one developer. Designers, testers and clients who only use the finished product don't need a seat.
+A Pro licence is for one developer, on up to three computers. Designers, testers and clients who only use the finished product don't need a seat.
+
+Activate it with \`npx windesign-ds login <licence-key>\`, using the key from your purchase email. The same licence unlocks Pro in the MCP server (\`activate_license\`). In CI, set \`WINDESIGN_LICENSE_KEY\`. \`npx windesign-ds logout\` frees a computer's seat.
 
 **You can**
 
@@ -331,7 +333,7 @@ A Pro licence is for one developer. Designers, testers and clients who only use 
 
 ## Teams
 
-A team licence covers the number of developers you choose at checkout. Each developer gets a seat.
+A Team licence covers up to five developers in one company (15 computers). Each developer gets a seat.
 
 ## Updates
 
@@ -345,11 +347,15 @@ Parts of the library are adapted from other MIT projects. Their notices ship in 
 const faq = `
 ## Is it really free to start?
 
-Yes. The base components, the theme, the CLI, the MCP server and the design-team rules are free and MIT licensed. No account and no card.
+Yes. The base components, the theme, every Smart Icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
 
 ## What does Pro add?
 
-Blocks, charts, templates, the agent kit and the effects, plus updates for as long as your plan says.
+The agent kit, blocks, the rest of the charts, templates and effects, animated icons, and the agentic setup (design-team rules, intake questions and the visual check for AI agents), plus updates for as long as your plan says.
+
+## How do I get Pro into my project?
+
+Buy a plan; your licence key arrives by email. Run \`npx windesign-ds login <key>\`, then \`npx windesign-ds add <name>\` for any Pro component. The CLI fetches Pro source from the licence server, which checks your key on every download.
 
 ## Is it a subscription?
 

@@ -1,5 +1,6 @@
 import { ArrowRightIcon, CheckIcon, MinusIcon } from "@windesign-ds/react";
 import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@windesign-ds/react";
+import tier from "../../../../tools/pro/tier.json";
 import { CATALOG } from "../showcase/catalog";
 import type { Group } from "../showcase/catalog";
 import { FAQ_ITEMS } from "./docs-content";
@@ -9,15 +10,31 @@ import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
  * Plans: a free tier that is useful by itself, then one-time Pro plans. No
- * subscription. The numbers of components come from the catalogue, so the page
- * can't go stale. Prices are in one place (PLANS) and checkout isn't connected
- * yet: the paid buttons say so.
+ * subscription. Which entries are Pro comes from tools/pro/tier.json, the same
+ * file the CLI, the MCP server and the licence server read, and the counts come
+ * from the catalogue, so the page can't go stale. Checkout is Dodo Payments:
+ * each paid plan is a Dodo product with a License Key entitlement, and the key
+ * from the purchase email unlocks Pro in the CLI and the MCP server.
  */
 
-export const PRO_GROUPS: Group[] = ["Pro", "Blocks", "Agent UI", "Charts", "Templates"];
-const count = (group: Group) => CATALOG.filter((entry) => entry.group === group).length;
-export const FREE_COUNT = CATALOG.filter((entry) => !PRO_GROUPS.includes(entry.group) && entry.group !== "Foundations").length;
-export const PRO_COUNT = CATALOG.filter((entry) => PRO_GROUPS.includes(entry.group)).length;
+export const PRO_GROUPS = tier.proGroups as Group[];
+/** Smart UI Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
+export const isProEntry = (entry: { slug: string; group: Group }) => PRO_GROUPS.includes(entry.group) && !tier.free.includes(entry.slug);
+const countPro = (group: Group) => CATALOG.filter((entry) => entry.group === group && isProEntry(entry)).length;
+export const FREE_COUNT = CATALOG.filter((entry) => !isProEntry(entry) && entry.group !== "Foundations").length;
+export const PRO_COUNT = CATALOG.filter(isProEntry).length;
+
+/**
+ * Dodo Payments checkout links. Test mode until the live products exist: set
+ * VITE_DODO_MODE=live and the live product IDs (VITE_DODO_PRODUCT_PRO,
+ * VITE_DODO_PRODUCT_LIFETIME, VITE_DODO_PRODUCT_TEAM) at build time.
+ */
+const DODO_LIVE = import.meta.env.VITE_DODO_MODE === "live";
+const CHECKOUT_BASE = DODO_LIVE ? "https://checkout.dodopayments.com/buy" : "https://test.checkout.dodopayments.com/buy";
+const PRODUCTS: Record<string, string | undefined> = DODO_LIVE
+  ? { pro: import.meta.env.VITE_DODO_PRODUCT_PRO, lifetime: import.meta.env.VITE_DODO_PRODUCT_LIFETIME, team: import.meta.env.VITE_DODO_PRODUCT_TEAM }
+  : { pro: "pdt_0NtaSNZQGRwE8AlXhnw6F", lifetime: "pdt_0NtaSEPDAAD1x3z6u7Yrx", team: "pdt_0NtaSUPZT7eVNHzVDrm6Z" };
+export const checkoutUrl = (planId: string) => (PRODUCTS[planId] ? `${CHECKOUT_BASE}/${PRODUCTS[planId]}?quantity=1` : undefined);
 
 interface Plan {
   id: string;
@@ -45,8 +62,8 @@ export const PLANS: Plan[] = [
       `${FREE_COUNT} base components`,
       "Smooth design theme, light and dark",
       "Design tokens and both corner options",
-      "CLI and MCP server",
-      "Design-team and motion rules",
+      "Every Smart Icon, in every style",
+      "CLI and basic MCP server",
       "MIT licence, commercial use",
     ],
     cta: "Start for free",
@@ -55,17 +72,19 @@ export const PLANS: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    price: "$149",
+    price: "$99",
+    was: "$129",
     period: "one-time",
     blurb: "The full library, with a year of new releases.",
-    seats: "1 developer",
+    seats: "1 developer, up to 3 computers",
     features: [
       "Everything in Starter",
-      `${count("Blocks")} blocks and the agent kit`,
-      `${count("Charts")} charts`,
-      `${count("Templates")} full-screen templates`,
-      `${count("Pro")} Pro components and effects`,
-      "Visual check after every deploy",
+      `${countPro("Agent UI") + countPro("Blocks")} agent kit pieces and blocks`,
+      `${countPro("Charts")} more charts`,
+      `${countPro("Templates")} full-screen templates`,
+      `${countPro("Pro")} Pro components and effects`,
+      "Agentic setup: design-team rules, intake, visual check",
+      "Animated icons",
       "1 year of updates",
     ],
     cta: "Get Pro",
@@ -73,23 +92,24 @@ export const PLANS: Plan[] = [
   {
     id: "lifetime",
     name: "Lifetime",
-    price: "$199",
-    was: "$249",
+    price: "$149",
+    was: "$199",
     period: "one-time",
     blurb: "Pro, with every future release included.",
-    seats: "1 developer",
-    features: ["Everything in Pro", "Updates forever", "New templates as they ship", "Priority answers by email"],
+    seats: "1 developer, up to 3 computers",
+    features: ["Everything in Pro", "Updates forever", "New templates and animated icons as they ship"],
     cta: "Get Lifetime",
     featured: true,
   },
   {
     id: "team",
     name: "Team",
-    price: "$499",
+    price: "$399",
+    was: "$499",
     period: "one-time",
     blurb: "Lifetime for the whole product team.",
-    seats: "Up to 10 developers",
-    features: ["Everything in Lifetime", "10 developer seats", "Use in an internal design system", "Help setting up the agent rules"],
+    seats: "Up to 5 developers",
+    features: ["Everything in Lifetime", "5 developer seats (15 computers)", "Use in an internal design system", "Priority support"],
     cta: "Get Team",
   },
 ];
@@ -99,8 +119,10 @@ const startFree = () => {
 };
 
 const buy = (plan: Plan) => () => {
-  if (plan.free) startFree();
-  else toast.show(`Checkout for ${plan.name} opens at launch. Until then, everything in the free tier is ready to use.`);
+  if (plan.free) return startFree();
+  const url = checkoutUrl(plan.id);
+  if (url) window.location.assign(url);
+  else toast.show(`Checkout for ${plan.name} isn't connected yet. Everything in the free tier is ready to use.`);
 };
 
 function PlanCard({ plan }: { plan: Plan }) {
@@ -158,15 +180,18 @@ export function PlanGrid() {
 const COMPARE: { feature: string; values: [string | boolean, string | boolean, string | boolean, string | boolean] }[] = [
   { feature: "Base components", values: [true, true, true, true] },
   { feature: "Smooth design theme and tokens", values: [true, true, true, true] },
-  { feature: "CLI and MCP server", values: [true, true, true, true] },
-  { feature: "Design-team, intake and motion rules", values: [true, true, true, true] },
-  { feature: "Blocks and agent kit", values: [false, true, true, true] },
-  { feature: "Charts", values: [false, true, true, true] },
+  { feature: "Every Smart Icon, all styles", values: [true, true, true, true] },
+  { feature: "CLI and basic MCP server", values: [true, true, true, true] },
+  { feature: "Chat Starter and the first charts", values: [true, true, true, true] },
+  { feature: "Agent kit and blocks", values: [false, true, true, true] },
+  { feature: "All charts", values: [false, true, true, true] },
   { feature: "Templates", values: [false, true, true, true] },
   { feature: "Effects", values: [false, true, true, true] },
+  { feature: "Design-team, intake and motion rules for agents", values: [false, true, true, true] },
   { feature: "Visual check command", values: [false, true, true, true] },
+  { feature: "Animated icons", values: [false, true, true, true] },
   { feature: "Updates", values: ["Free tier", "1 year", "Forever", "Forever"] },
-  { feature: "Developers", values: ["Unlimited", "1", "1", "Up to 10"] },
+  { feature: "Developers", values: ["Unlimited", "1", "1", "Up to 5"] },
   { feature: "Commercial and client work", values: [true, true, true, true] },
 ];
 
@@ -226,7 +251,7 @@ export function Faq({ limit }: { limit?: number }) {
 const HOW: { title: string; text: string }[] = [
   { title: "Start free", text: "Install from npm or with the CLI. No account, no card, no key." },
   { title: "Buy once", text: "Pro is a single payment. Nothing renews by itself." },
-  { title: "Activate", text: "Your licence key unlocks Pro in the CLI and the MCP server." },
+  { title: "Activate", text: "Run npx windesign-ds login with the key from your email. It unlocks Pro in the CLI and the MCP server." },
   { title: "Keep it", text: "What you installed stays yours, even after the update period ends." },
 ];
 

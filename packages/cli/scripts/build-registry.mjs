@@ -165,20 +165,76 @@ for (const [name, file] of [...exportFile].sort(([a], [b]) => a.localeCompare(b)
   exportsIndex[name] = { item: kebab(name), file, ...closure([file]) };
 }
 
-/* ── 5. Write it out ────────────────────────────────────────────────────── */
+/* ── 5. Free and Pro ────────────────────────────────────────────────────── */
 
+// tools/pro/tier.json says which entries are Smart UI Pro. Pro source never goes
+// into the npm package: the free registry lists Pro entries by name and summary
+// only, and their files go to registry-pro/, which the licence server serves to
+// a licensed CLI or MCP (apps/license-server).
+const tier = JSON.parse(readFileSync(join(repo, "tools/pro/tier.json"), "utf8"));
+const isPro = (entry) => tier.proGroups.includes(entry.group) && !tier.free.includes(entry.name);
+const freeItems = items.filter((i) => !isPro(i));
+const proItems = items.filter(isPro);
+// A Pro entry's own folders (where its exports are defined) are Pro; an export
+// is free unless it needs a Pro file.
+const entryDirs = (entry) => entry.exports.map((name) => exportFile.get(name)).filter(Boolean).map((f) => dirname(f));
+const freeDirs = new Set(freeItems.flatMap(entryDirs));
+const proDirs = new Set(proItems.flatMap(entryDirs).filter((d) => !freeDirs.has(d) && d !== "."));
+// A file a free entry needs is free even inside a Pro folder (Chat Starter uses
+// the composer), so a free entry always installs without a licence.
+const freeItemFiles = new Set(freeItems.flatMap((i) => i.files));
+const isProFile = (f) => proDirs.has(dirname(f)) && !freeItemFiles.has(f);
+const freeExports = {};
+const proExports = {};
+for (const [name, e] of Object.entries(exportsIndex)) (e.files.some(isProFile) ? proExports : freeExports)[name] = e;
+const freeFiles = new Set([...freeItems, ...Object.values(freeExports)].flatMap((i) => i.files));
+
+/* ── 6. Write it out ────────────────────────────────────────────────────── */
+
+const outPro = join(cliRoot, "registry-pro");
 rmSync(out, { recursive: true, force: true });
-const allFiles = new Set([...items.flatMap((i) => i.files), ...Object.values(exportsIndex).flatMap((e) => e.files)]);
-for (const f of allFiles) {
+rmSync(outPro, { recursive: true, force: true });
+for (const f of freeFiles) {
   mkdirSync(dirname(join(out, "files", f)), { recursive: true });
   cpSync(join(srcRoot, f), join(out, "files", f));
 }
-// The design-team rules (intake, motion, visual QA…) travel with the CLI, so
-// `init` can put them in the project for whoever builds there next.
-cpSync(join(srcRoot, "../rules"), join(out, "rules"), { recursive: true });
+const meta = ({ name, title, group, summary, aliases, exports }) => ({ name, title, group, summary, aliases, exports, pro: true });
 writeFileSync(
   join(out, "index.json"),
-  `${JSON.stringify({ version: reactPkg.version, styles: { name: "@windesign-ds/styles", version: stylesVersion }, items, exports: exportsIndex }, null, 2)}\n`,
+  `${JSON.stringify(
+    {
+      version: reactPkg.version,
+      styles: { name: "@windesign-ds/styles", version: stylesVersion },
+      items: freeItems,
+      exports: freeExports,
+      pro: {
+        items: proItems.map(meta),
+        exports: Object.fromEntries(Object.entries(proExports).map(([name, e]) => [name, { item: e.item, file: e.file }])),
+        features: tier.proFeatures,
+      },
+    },
+    null,
+    2,
+  )}\n`,
 );
-console.log(`windesign-ds registry: ${items.length} entries, ${Object.keys(exportsIndex).length} exports, ${allFiles.size} files`);
+
+// One JSON file per Pro entry and per Pro export, with every file it needs inline.
+const bundle = (entry) => ({
+  ...entry,
+  contents: Object.fromEntries(entry.files.map((f) => [f, readFileSync(join(srcRoot, f), "utf8")])),
+});
+mkdirSync(join(outPro, "items"), { recursive: true });
+mkdirSync(join(outPro, "exports"), { recursive: true });
+for (const item of proItems) writeFileSync(join(outPro, "items", `${item.name}.json`), JSON.stringify(bundle(item)));
+for (const [name, e] of Object.entries(proExports)) writeFileSync(join(outPro, "exports", `${name}.json`), JSON.stringify(bundle({ name, ...e })));
+// The design-team rules (intake, motion, visual QA…) are part of the agentic
+// setup, which is Pro: a licensed `init` puts them in the project.
+const rulesDir = join(srcRoot, "../rules");
+const rules = Object.fromEntries(readdirSync(rulesDir).filter((f) => f.endsWith(".md")).map((f) => [f, readFileSync(join(rulesDir, f), "utf8")]));
+writeFileSync(join(outPro, "rules.json"), JSON.stringify({ version: reactPkg.version, contents: rules }));
+writeFileSync(join(outPro, "index.json"), JSON.stringify({ version: reactPkg.version, items: proItems.map((i) => i.name), exports: Object.keys(proExports) }));
+
+console.log(
+  `windesign-ds registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
+);
 if (skipped.length) console.log(`  (no source to copy for: ${skipped.join(", ")})`);

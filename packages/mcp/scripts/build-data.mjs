@@ -11,7 +11,7 @@
 // The server reads these at start-up, so answers never need the repo or the
 // network and always match the version the server was published with.
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -145,7 +145,8 @@ const tokens = tokenGroups
 
 /* ── 5. Write it out ────────────────────────────────────────────────────── */
 
-const components = registry.items.map((item) => ({
+const proItems = registry.pro.items.map((item) => ({ ...item, files: [], dependencies: {} }));
+const components = [...registry.items, ...proItems].map((item) => ({
   name: item.name,
   title: item.title,
   group: item.group ?? "Other",
@@ -156,6 +157,7 @@ const components = registry.items.map((item) => ({
   dependencies: item.dependencies,
   api: item.exports.map((name) => ({ name, ...(exportInfo.get(name) ?? { kind: "value", description: "" }) })),
   example: examples.get(item.name),
+  ...(item.pro ? { pro: true } : {}),
 }));
 
 mkdirSync(join(mcpRoot, "data"), { recursive: true });
@@ -167,7 +169,7 @@ const withProps = components.filter((c) => c.api.some((a) => a.props?.length)).l
 const withExample = components.filter((c) => c.example).length;
 console.log(`@windesign-ds/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
 
-/* ── The design-team rules (intake, team, motion, visual QA, new component) ── */
+/* ── The design-team rules ─────────────────────────────────────────────── */
 
-// One source of truth in packages/react/rules; the server ships a copy.
-cpSync(join(repo, "packages/react/rules"), join(mcpRoot, "content/team"), { recursive: true });
+// They are part of Smart UI Pro (the agentic setup), so they aren't shipped in
+// this package: the server fetches them from the licence server (src/licence.ts).

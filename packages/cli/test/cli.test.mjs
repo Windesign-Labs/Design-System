@@ -1,17 +1,62 @@
 // Runs the CLI against throwaway projects. `npm test` builds the registry first.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { test } from "node:test";
+import { after, before, test } from "node:test";
+import { promisify } from "node:util";
+import { createLicenseServer } from "../../../apps/license-server/server.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const bin = join(root, "bin/windesign-ds.mjs");
 const registry = JSON.parse(readFileSync(join(root, "registry/index.json"), "utf8"));
 
-const run = (cwd, ...args) => spawnSync(process.execPath, [bin, ...args, "--cwd", cwd], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+// Every run gets its own empty licence folder, so a licence on this machine never leaks in.
+const noLicence = mkdtempSync(join(tmpdir(), "windesign-licence-none-"));
+const baseEnv = { ...process.env, NO_COLOR: "1", WINDESIGN_CONFIG_DIR: noLicence, WINDESIGN_LICENSE_KEY: "" };
+const run = (cwd, ...args) => spawnSync(process.execPath, [bin, ...args, "--cwd", cwd], { encoding: "utf8", env: baseEnv });
+
+/* A real licence server (apps/license-server) in front of a stand-in for Dodo. */
+const GOOD_KEY = "SMARTUI-TEST-KEY-0001";
+let dodo;
+let licenseServer;
+let licenseUrl;
+const listen = (srv) => new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(`http://127.0.0.1:${srv.address().port}`)));
+before(async () => {
+  dodo = createServer(async (req, res) => {
+    let body = "";
+    for await (const c of req) body += c;
+    const json = JSON.parse(body || "{}");
+    const good = json.license_key === GOOD_KEY;
+    res.writeHead(good ? (req.url === "/licenses/activate" ? 201 : 200) : req.url === "/licenses/validate" ? 200 : 404, { "content-type": "application/json" });
+    if (req.url === "/licenses/activate") res.end(JSON.stringify(good ? { id: "lki_test", name: json.name, product: { name: "Smart UI Pro Lifetime" } } : {}));
+    else if (req.url === "/licenses/validate") res.end(JSON.stringify({ valid: good }));
+    else res.end("{}");
+  });
+  licenseServer = createLicenseServer({ dodoBaseUrl: await listen(dodo), registryDir: join(root, "registry-pro"), log: () => {} });
+  licenseUrl = await listen(licenseServer);
+});
+after(() => {
+  licenseServer?.close();
+  dodo?.close();
+  rmSync(noLicence, { recursive: true, force: true });
+});
+
+/** Runs the CLI without blocking, so the licence server above can answer it. */
+async function runPro(cwd, configDir, ...args) {
+  try {
+    const { stdout, stderr } = await promisify(execFile)(process.execPath, [bin, ...args, "--cwd", cwd], {
+      encoding: "utf8",
+      env: { ...baseEnv, WINDESIGN_CONFIG_DIR: configDir, WINDESIGN_LICENSE_SERVER: licenseUrl },
+    });
+    return { status: 0, stdout, stderr };
+  } catch (error) {
+    return { status: error.code, stdout: error.stdout, stderr: error.stderr };
+  }
+}
 
 /** A project that already has every package, so `add` never calls a package manager. */
 function project() {
@@ -24,7 +69,7 @@ function project() {
 }
 
 test("every registry file exists and every item has files", () => {
-  assert.ok(registry.items.length > 200);
+  assert.ok(registry.items.length > 100);
   for (const item of registry.items) {
     assert.ok(item.files.length, `${item.name} has no files`);
     for (const f of item.files) assert.ok(existsSync(join(root, "registry/files", f)), `${item.name}: missing ${f}`);
@@ -47,9 +92,9 @@ test("init adds the theme to the CSS file and saves the config", () => {
     const config = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
     assert.equal(config.path, "src/components/windesign");
     assert.equal(config.css, "src/index.css");
-    // With --yes nobody answered the intake, so the defaults are marked unconfirmed for the next builder to ask.
-    assert.equal(config.project.confirmed, false);
-    assert.equal(config.project.radius, "smaller");
+    // Without a licence there are no intake questions: they are part of Smart UI Pro.
+    assert.equal(config.project, undefined);
+    assert.match(r.stdout, /come with Smart UI Pro/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -85,7 +130,7 @@ test("add copies a component with the files it imports, and keeps changed files"
 test("names resolve by alias and by export, and unknown names suggest others", () => {
   const dir = project();
   try {
-    assert.match(run(dir, "add", "AnimatedNumber", "--dry-run", "--yes").stdout, /stat-card\/stat-card/);
+    assert.match(run(dir, "add", "ContextMenuArea", "--dry-run", "--yes").stdout, /menu\/context-menu/);
     const miss = run(dir, "add", "context-menuu", "--yes");
     assert.equal(miss.status, 1);
     assert.match(miss.stderr, /Did you mean: .*context-menu/);
@@ -94,29 +139,86 @@ test("names resolve by alias and by export, and unknown names suggest others", (
   }
 });
 
-test("init puts the design-team rules in the project and links them from AGENTS.md once", () => {
+test("the free registry lists Pro entries by name only, with no Pro source", () => {
+  assert.ok(registry.pro.items.length > 100);
+  for (const item of registry.pro.items) assert.equal(item.files, undefined, item.name);
+  assert.ok(!existsSync(join(root, "registry/rules")), "rules are Pro");
+  const sankey = registry.pro.items.find((i) => i.name === "sankey-chart");
+  assert.ok(sankey && !registry.items.some((i) => i.name === "sankey-chart"));
+  assert.ok(registry.items.some((i) => i.name === "chat-starter"), "Chat Starter is free");
+});
+
+test("a Pro entry without a licence says how to get one", () => {
   const dir = project();
   try {
-    writeFileSync(join(dir, "CLAUDE.md"), "# My app\n");
-    assert.equal(run(dir, "init", "--yes").status, 0);
-    assert.equal(run(dir, "init", "--yes").status, 0);
-    for (const f of ["README.md", "intake.md", "team.md", "motion.md", "visual-qa.md", "new-component.md", "principles.md"])
-      assert.ok(existsSync(join(dir, ".windesign/rules", f)), f);
-    const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
-    assert.equal(agents.split("windesign-rules:start").length, 2, "block written once");
-    assert.match(agents, /intake questions/);
-    assert.match(readFileSync(join(dir, "CLAUDE.md"), "utf8"), /^# My app\n\n<!-- windesign-rules:start -->/);
+    const r = run(dir, "add", "sankey-chart", "--yes");
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /Smart UI Pro/);
+    assert.match(r.stderr, /login <licence-key>/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });
 
-test("check without a URL explains what it needs", () => {
+test("login, Pro add, rules and logout with a licence", async () => {
   const dir = project();
+  const configDir = mkdtempSync(join(tmpdir(), "windesign-licence-"));
   try {
-    const r = run(dir, "check");
+    let r = await runPro(dir, configDir, "login", "SMARTUI-WRONG-0000");
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /No licence with that key/);
+
+    r = await runPro(dir, configDir, "login", GOOD_KEY);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /Smart UI Pro is active/);
+    assert.equal(JSON.parse(readFileSync(join(configDir, "license.json"), "utf8")).instanceId, "lki_test");
+
+    r = await runPro(dir, configDir, "whoami");
+    assert.match(r.stdout, /valid/);
+
+    writeFileSync(join(dir, "CLAUDE.md"), "# My app\n");
+    assert.equal((await runPro(dir, configDir, "init", "--yes")).status, 0);
+    assert.equal((await runPro(dir, configDir, "init", "--yes")).status, 0);
+    for (const f of ["README.md", "intake.md", "team.md", "motion.md", "visual-qa.md", "new-component.md"])
+      assert.ok(existsSync(join(dir, ".windesign/rules", f)), f);
+    const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
+    assert.equal(agents.split("windesign-rules:start").length, 2, "block written once");
+    assert.match(agents, /intake questions/);
+    assert.match(readFileSync(join(dir, "CLAUDE.md"), "utf8"), /^# My app\n\n<!-- windesign-rules:start -->/);
+    // Licensed, --yes saves the intake defaults unconfirmed for the next builder to ask.
+    assert.equal(JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")).project.confirmed, false);
+
+    const item = JSON.parse(readFileSync(join(root, "registry-pro/items/sankey-chart.json"), "utf8"));
+    for (const name of Object.keys(item.dependencies)) {
+      mkdirSync(join(dir, "node_modules", name), { recursive: true });
+      writeFileSync(join(dir, "node_modules", name, "package.json"), JSON.stringify({ version: "99.0.0" }));
+    }
+    r = await runPro(dir, configDir, "add", "sankey-chart", "--yes");
+    assert.equal(r.status, 0, r.stderr);
+    for (const f of item.files) assert.ok(existsSync(join(dir, "src/components/windesign", f)), f);
+    assert.match(r.stdout, /import \{ .*SankeyChart/);
+
+    r = await runPro(dir, configDir, "logout");
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(join(configDir, "license.json")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(configDir, { recursive: true, force: true });
+  }
+});
+
+test("check is Pro, and without a URL explains what it needs", async () => {
+  const dir = project();
+  const configDir = mkdtempSync(join(tmpdir(), "windesign-licence-"));
+  try {
+    let r = run(dir, "check");
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /Smart UI Pro/);
+    await runPro(dir, configDir, "login", GOOD_KEY);
+    r = await runPro(dir, configDir, "check");
     assert.equal(r.status, 1);
     assert.match(r.stderr, /deployed URL/);
+    rmSync(configDir, { recursive: true, force: true });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

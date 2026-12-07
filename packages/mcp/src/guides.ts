@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { teamRules } from "./licence.js";
 
 /** The rules for writing UI with the system (content/rules.md, shipped with the package). */
 export function loadRules(): string {
@@ -7,9 +8,11 @@ export function loadRules(): string {
 
 export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component" | "principles";
 
-/** One of the design-team rule files (content/team, copied from packages/react/rules at build time). */
-export function loadTeamRule(name: TeamRule): string {
-  return readFileSync(new URL(`../content/team/${name}.md`, import.meta.url), "utf8");
+/** The design-team rule files (Smart UI Pro), from the licence server. */
+export async function loadTeamRules(names: TeamRule[]): Promise<{ text?: string[]; error?: string }> {
+  const { rules, error } = await teamRules();
+  if (!rules) return { error };
+  return { text: names.map((name) => rules[`${name}.md`] ?? "") };
 }
 
 export type Framework = "vite" | "next";

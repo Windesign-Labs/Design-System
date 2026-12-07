@@ -11,7 +11,8 @@
     "packages/react",
     "packages/cli",
     "apps/playground",
-    "packages/mcp"
+    "packages/mcp",
+    "apps/license-server"
   ],
   "scripts": {
     "build:tokens": "npm run build -w @windesign-ds/tokens",
