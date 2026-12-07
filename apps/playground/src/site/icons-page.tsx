@@ -302,12 +302,38 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
         ) : (
           <>
             <div className="sticky top-14 z-20 flex flex-col gap-2 border-b border-line bg-canvas/85 px-4 py-3 backdrop-blur-md sm:px-6 lg:top-0">
-              <SearchField
-                aria-label="Search icons"
-                placeholder={`Search ${total ? total.toLocaleString("en") : "1,374"} icons by name or tag`}
-                value={query}
-                onChange={setQuery}
-              />
+              {/* Select sits beside the search so it stays in reach while the grid scrolls. */}
+              <div className="flex items-center gap-2">
+                <SearchField
+                  aria-label="Search icons"
+                  placeholder={`Search ${total ? total.toLocaleString("en") : "1,374"} icons by name or tag`}
+                  value={query}
+                  onChange={setQuery}
+                  className="min-w-0 flex-1"
+                />
+                {category !== ANIMATED && selecting && (
+                  <Chip variant="compact" color="neutral" className="shrink-0 tabular-nums">
+                    {`${picked.length} selected`}
+                  </Chip>
+                )}
+                {many && (
+                  <Button variant="tertiary" className="shrink-0" onPress={() => setPicked([])}>
+                    Clear
+                  </Button>
+                )}
+                {category !== ANIMATED && (
+                  <Button
+                    variant={selecting ? "primary" : "secondary"}
+                    className="shrink-0"
+                    onPress={() => {
+                      setSelecting((s) => !s);
+                      setPicked([]);
+                    }}
+                  >
+                    {selecting ? "Done" : "Select"}
+                  </Button>
+                )}
+              </div>
               <div className="flex gap-2 lg:hidden">
                 <Select
                   aria-label="Category"
@@ -342,28 +368,11 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                     </span>
                   }
                   action={
-                    <span className="flex items-center gap-2">
-                      {category !== ANIMATED && (
-                        <Chip variant="compact" color="neutral" className="tabular-nums">
-                          {selecting ? `${picked.length} selected` : shown.length.toLocaleString("en")}
-                        </Chip>
-                      )}
-                      {many && (
-                        <Button size="xs" variant="tertiary" onPress={() => setPicked([])}>
-                          Clear
-                        </Button>
-                      )}
-                      {category !== ANIMATED && <Button
-                        size="xs"
-                        variant={selecting ? "primary" : "secondary"}
-                        onPress={() => {
-                          setSelecting((s) => !s);
-                          setPicked([]);
-                        }}
-                      >
-                        {selecting ? "Done" : "Select"}
-                      </Button>}
-                    </span>
+                    category !== ANIMATED ? (
+                      <Chip variant="compact" color="neutral" className="tabular-nums">
+                        {shown.length.toLocaleString("en")}
+                      </Chip>
+                    ) : undefined
                   }
                 />
                 <CardPanel className="p-2">
