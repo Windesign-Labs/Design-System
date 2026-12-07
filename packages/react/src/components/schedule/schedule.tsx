@@ -230,8 +230,8 @@ export function Schedule({
         <Button size="sm" variant="secondary" onPress={() => setAnchor(todayDate)}>
           Today
         </Button>
-        <Button size="sm" variant="tertiary" iconOnly leadingIcon={ChevronLeftIcon} aria-label={view === "week" ? "Previous week" : "Previous day"} onPress={() => step(-1)} className="rtl:-scale-x-100" />
-        <Button size="sm" variant="tertiary" iconOnly leadingIcon={ChevronRightIcon} aria-label={view === "week" ? "Next week" : "Next day"} onPress={() => step(1)} className="rtl:-scale-x-100" />
+        <Button size="sm" variant="ghost" iconOnly leadingIcon={ChevronLeftIcon} aria-label={view === "week" ? "Previous week" : "Previous day"} onPress={() => step(-1)} className="rtl:-scale-x-100" />
+        <Button size="sm" variant="ghost" iconOnly leadingIcon={ChevronRightIcon} aria-label={view === "week" ? "Next week" : "Next day"} onPress={() => step(1)} className="rtl:-scale-x-100" />
         {showViewSwitch && (
           <ToggleButtonGroup aria-label="View" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(keys) => setView([...keys][0] as "week" | "day")}>
             <ToggleButton id="day" size="sm">

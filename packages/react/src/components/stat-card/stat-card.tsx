@@ -263,7 +263,8 @@ export function StatCard({
             <Icon aria-hidden className="size-4 text-icon-secondary" />
           </span>
         )}
-        <span id={labelId} className="min-w-0 flex-1 truncate text-body-md-strong text-fg-secondary">
+        {/* The label wraps: it is the only thing that says what the number is, so it is never cut. */}
+        <span id={labelId} className="min-w-0 flex-1 text-body-md-strong text-fg-secondary">
           {label}
         </span>
         {change !== undefined && (
@@ -276,8 +277,9 @@ export function StatCard({
             )}
           >
             {change !== 0 && <TrendIcon aria-hidden className="size-3.5" />}
-            <span className="sr-only">{isUp ? "Up" : change === 0 ? "No change" : "Down"} </span>
-            {percent.format(change)}
+            {change !== 0 && <span className="sr-only">{isUp ? "Up" : "Down"} </span>}
+            {/* 0% beside a label can be read as the value (oxygen at 0%), so zero is a word. */}
+            {change === 0 ? "No change" : percent.format(change)}
             {comparison && <span className="sr-only"> {comparison}</span>}
           </span>
         )}

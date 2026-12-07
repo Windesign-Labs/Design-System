@@ -46,7 +46,7 @@ export function HomeDashboard({ className }: TemplateProps) {
         <StatCards variant="plain" columns={2} />
         <div className="grid gap-4 @4xl:grid-cols-2">
           <RevenueChartCard />
-          <OrdersChartCard />
+          <OrdersChartCard title="Orders, this year" />
         </div>
         <DataTableExample pageSize={6} />
       </TemplatePage>

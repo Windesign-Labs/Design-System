@@ -100,7 +100,7 @@ export function AiProfile({ className }: TemplateProps) {
           </Button>
         </section>
 
-        <ContributionsCard title="Activity" unit="prompts" />
+        <ContributionsCard title="Activity" unit="prompts" weeks={53} />
 
         <div className="grid gap-4 @4xl:grid-cols-2">
           <RadarChartCard title="Strengths" data={STRENGTHS} labels={{ a: "Mia", b: "Team average" }} />

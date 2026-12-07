@@ -30,10 +30,11 @@ interface CalendarSource {
 }
 
 const CALENDARS: CalendarSource[] = [
-  { id: "work", label: "Work", tone: "blue", dot: "bg-chart-6" },
-  { id: "team", label: "Team", tone: "purple", dot: "bg-chart-5" },
-  { id: "personal", label: "Personal", tone: "lime", dot: "bg-chart-2" },
-  { id: "deadline", label: "Deadlines", tone: "rose", dot: "bg-chart-3" },
+  // The dot is the colour of that calendar's events in the grid: blue, purple, green, pink.
+  { id: "work", label: "Work", tone: "blue", dot: "bg-chart-4" },
+  { id: "team", label: "Team", tone: "purple", dot: "bg-chart-3" },
+  { id: "personal", label: "Personal", tone: "lime", dot: "bg-chart-6" },
+  { id: "deadline", label: "Deadlines", tone: "rose", dot: "bg-chart-5" },
 ];
 
 type AppEvent = ScheduleEvent & { calendar: EventCategory };
@@ -113,7 +114,7 @@ export function CalendarTemplate({ className }: TemplateProps) {
   return (
     <TemplateRoot className={cx("@container/cal", className)}>
       <aside aria-label="Calendars" className="hidden w-84 shrink-0 flex-col gap-6 overflow-y-auto border-e border-line p-3 @3xl/cal:flex">
-        <Button leadingIcon={PlusIcon} onPress={newEventAtNextHour} className="self-start">
+        <Button leadingIcon={PlusIcon} onPress={newEventAtNextHour} className="shrink-0 self-start">
           New event
         </Button>
         <Calendar aria-label="Go to date" value={toCalendarDate(fromDate(date, tz))} onChange={(d) => setDate(d.toDate(tz))} className="w-full border-0 p-0" />
