@@ -315,7 +315,7 @@ export function Schedule({
                           top: `${(top / span) * 100}%`,
                           height: `calc(${((bottom - top) / span) * 100}% - 2px)`,
                           // Never thinner than 20px, so a 15-minute event can still be read and hit.
-                          minHeight: 20,
+                          minHeight: 24,
                           insetInlineStart: `calc(${(column / columns) * 100}% + 2px)`,
                           width: `calc(${100 / columns}% - 4px)`,
                         }}

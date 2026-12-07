@@ -182,7 +182,7 @@ export function TreeViewItem<T extends object = object>({
                   <AriaButton
                     slot="chevron"
                     isDisabled={isDisabled}
-                    className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-tertiary transition-colors hover:text-icon data-[focus-visible]:outline-2 data-[focus-visible]:outline-focus"
+                    className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-tertiary before:absolute before:-inset-0.5 before:content-[''] transition-colors hover:text-icon data-[focus-visible]:outline-2 data-[focus-visible]:outline-focus"
                   >
                     <ChevronRightIcon
                       aria-hidden

@@ -191,8 +191,9 @@ export function AttachmentTray({ files, onAdd, onRemove, variant = "default", ma
           {over && <p role="status" className="animate-reveal text-caption text-status-danger-text">Over the budget: the agent will skim the largest files.</p>}
         </div>
       )}
+      {/* Rows keep a gap, so an uploading row's wash never touches the next row. */}
       {files.length > 0 && (
-        <ul aria-label="Attached files" className="-mx-1 flex flex-col">
+        <ul aria-label="Attached files" className="-mx-1 flex flex-col gap-1.5">
           {files.map((f) => <Row key={f.id} file={f} onRemove={onRemove} budget={variant === "budget" ? budget : undefined} />)}
         </ul>
       )}

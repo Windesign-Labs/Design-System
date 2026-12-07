@@ -12,6 +12,7 @@ import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { Spinner } from "../spinner/spinner";
 import { IconButton } from "../buttons/icon-button";
+import { AutoSize } from "../../motion/auto-size";
 import { cx } from "../../utils/cx";
 import { EASE_COLOR, fmtTokens, WASH } from "./shared";
 
@@ -102,8 +103,11 @@ export function ContextMeter({ parts, limit, onCompact, className }: ContextMete
   return (
     <PopoverTrigger onOpenChange={(o) => !o && setFreed(null)}>
       <Button variant="secondary" size="sm" className={cx("gap-2 tabular-nums", className)} aria-label={`Context ${Math.round(pct * 100)}% full`}>
-        <Ring value={pct} className={cx(EASE_COLOR, tone)} />
-        <span key={Math.round(pct * 100)} className="animate-number-fade">{Math.round(pct * 100)}%</span>
+        {/* The ring and the number sit in their own row with a gap; the Button's label slot has none. */}
+        <span className="inline-flex items-center gap-2">
+          <Ring value={pct} className={cx(EASE_COLOR, tone)} />
+          <span key={Math.round(pct * 100)} className="animate-number-fade">{Math.round(pct * 100)}%</span>
+        </span>
       </Button>
       <Popover title="Context" placement="bottom start" className="w-80">
         <div className="flex flex-col gap-3">
@@ -403,7 +407,10 @@ export function ThinkingSteps({ steps, summary, foldWhenDone = true, className }
         </span>
       </Button>
       <div className={cx("grid transition-[grid-template-rows,opacity] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-        <ol className="min-h-0 overflow-hidden ps-2" aria-label="Thinking steps">
+        {/* Folding is the grid track; inside it the list eases to its new height as steps and details arrive. */}
+        <div className="min-h-0 overflow-hidden">
+        <AutoSize axis="height">
+        <ol className="ps-2" aria-label="Thinking steps">
           {steps.map((s, i) => {
             const next = steps[i + 1];
             const tone = s.status === "done" ? "bg-status-success-solid" : s.status === "retrying" ? "bg-status-warning-solid" : s.status === "running" ? "bg-accent-600" : "bg-line-field";
@@ -429,6 +436,8 @@ export function ThinkingSteps({ steps, summary, foldWhenDone = true, className }
             );
           })}
         </ol>
+        </AutoSize>
+        </div>
       </div>
     </div>
   );

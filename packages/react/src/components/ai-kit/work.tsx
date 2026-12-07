@@ -27,7 +27,8 @@ import { Spinner } from "../spinner/spinner";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
 import { StatusDot } from "../status-dot/status-dot";
 import { motion, useReducedMotion } from "motion/react";
-import { easing } from "../../motion/tokens";
+import { AnimatedTick } from "../../icons/animated-tick";
+import { easing, layoutSpring } from "../../motion/tokens";
 import { cx } from "../../utils/cx";
 import {EASE_COLOR, EASE_MOVE, Frame, WASH, TONE_CHIP, TONE_DOT } from "./shared";
 
@@ -176,6 +177,7 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
   const [skipped, setSkipped] = useState<Set<string>>(new Set());
   const [ownAt, setOwnAt] = useState(0);
   const seq = useRef(0);
+  const reduce = useReducedMotion() ?? false;
   const runList = steps.filter((x) => !skipped.has(x.id));
   const at = current ?? ownAt;
   const done = running && at >= runList.length;
@@ -215,13 +217,15 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
     >
       <ol className="flex flex-col gap-0.5" aria-label="Plan steps">
         {steps.map((s, i) => (
-          <li
-            key={s.id}
+          // The row glides to its new place when the order changes (drag, or arrow
+          // keys on the grip), on the system layout spring. Native drag events
+          // live on the inner row, because `motion` keeps onDrag* for its own gesture.
+          <motion.li key={s.id} layout={reduce ? false : "position"} transition={layoutSpring} aria-current={running && runList.indexOf(s) === at ? "step" : undefined}>
+          <div
             draggable={!running && editing !== s.id}
             onDragStart={() => setDrag(s.id)}
             onDragEnd={() => setDrag(null)}
             onDragOver={(e) => { e.preventDefault(); if (drag && drag !== s.id) { const from = steps.findIndex((x) => x.id === drag); move(drag, i - from); } }}
-            aria-current={running && runList.indexOf(s) === at ? "step" : undefined}
             className={cx(
               "group/step flex min-w-0 items-center gap-2 rounded-item px-2 py-1.5",
               EASE_COLOR,
@@ -233,9 +237,14 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
             {running ? (
               <span className="grid size-8 shrink-0 place-items-center" aria-hidden>
                 {skipped.has(s.id) ? <SkipForwardIcon className="size-4 text-icon-tertiary" />
-                  : runList.indexOf(s) < at ? <CheckIcon key="d" className="size-4 animate-reveal text-status-success-fg" />
+                  : runList.indexOf(s) < at ? (
+                    // A finished step: the system tick drawn in, on the success tint the status chips use.
+                    <span key="d" className="grid size-5 animate-reveal place-items-center rounded-full bg-status-success text-status-success-text">
+                      <AnimatedTick className="size-3.5" delay={80} />
+                    </span>
+                  )
                   : runList.indexOf(s) === at ? <Spinner size="sm" className="size-4" />
-                  : <span className="size-2 rounded-full bg-muted" />}
+                  : <span className="size-2 rounded-full bg-strong" />}
               </span>
             ) : (
               <IconButton
@@ -283,7 +292,8 @@ export function PlanEditor({ steps: initial, onRun, current, stepMs = 1100, clas
                 <IconButton variant="ghost" size="sm" icon={TrashIcon} aria-label={`Remove step ${i + 1}`} onClick={() => setSteps((x) => x.filter((y) => y.id !== s.id))} />
               </span>
             )}
-          </li>
+          </div>
+          </motion.li>
         ))}
       </ol>
       {!running && (

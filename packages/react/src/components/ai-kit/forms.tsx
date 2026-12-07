@@ -375,7 +375,7 @@ export function Banner({ tone = "accent", eyebrow, title, children, action, link
           <div className="mt-2 flex flex-wrap items-center gap-3">
             {action && <Button size="sm" onPress={action.onPress}>{action.label}</Button>}
             {link && (
-              <a href={link.href} className={cx("inline-flex items-center gap-1 rounded-xs text-body-sm-strong text-fg-secondary underline-offset-4 transition-colors duration-(--ds-motion-duration-fast) hover:text-fg hover:underline", focusRing)}>
+              <a href={link.href} className={cx("relative inline-flex items-center gap-1 rounded-xs text-body-sm-strong text-fg-secondary before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] underline-offset-4 transition-colors duration-(--ds-motion-duration-fast) hover:text-fg hover:underline", focusRing)}>
                 {link.label}<ArrowRightIcon className="size-4" aria-hidden />
               </a>
             )}

@@ -456,7 +456,7 @@ export function DashboardSidebar({
                 setSuppressUserHover(isExpanding);
               }}
               className={cx(
-                "cursor-pointer text-icon-secondary transition-transform duration-(--ds-motion-duration-slow) ease-standard",
+                "relative cursor-pointer text-icon-secondary transition-transform duration-(--ds-motion-duration-slow) ease-standard before:absolute before:-inset-0.5 before:content-['']",
                 collapsed && "flex w-9 items-center justify-center",
               )}
             >

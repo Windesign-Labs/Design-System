@@ -7,6 +7,8 @@ import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { GlobeIcon } from "../../icons/generated/globe";
 import { RefreshIcon } from "../../icons/generated/refresh";
 import { SearchIcon } from "../../icons/generated/search";
+import { Chip } from "../../components/badges/chip";
+import { AutoSize } from "../../motion/auto-size";
 import { easing } from "../../motion/tokens";
 import { focusRing, focusRingNative } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
@@ -111,6 +113,8 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
             transition={{ duration: 0.25, ease: easing.standard }}
             className="overflow-hidden"
           >
+            {/* New searches and sources grow the panel with its height easing, never in a jump. */}
+            <AutoSize axis="height">
             <ol className="flex flex-col gap-4 border-t border-line px-3.5 pt-3 pb-3.5">
               {steps.map((step, s) => (
                 <li key={`${s}-${step.query}`} className="flex flex-col gap-2">
@@ -146,9 +150,9 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
                             <a href={source.url} target="_blank" rel="noopener noreferrer" title={source.title} className={cx("min-w-0 flex-1 truncate rounded-xs text-body-sm text-fg hover:underline", focusRingNative)}>{source.title}</a>
                             <span className="hidden shrink-0 text-caption text-fg-tertiary sm:inline">{domain}</span>
                             {source.read && (
-                              <span title={source.reason} className={cx("shrink-0 rounded-full px-1.5 text-micro-emphasis", source.read === "read" ? "bg-tag-lime text-tag-lime-fg" : source.read === "skimmed" ? "bg-tag-blue text-tag-blue-fg" : "bg-muted text-fg-tertiary")}>
+                              <Chip variant="compact" title={source.reason} color={source.read === "read" ? "lime" : source.read === "skimmed" ? "blue" : "neutral"} className="shrink-0">
                                 {source.read === "read" ? "Read" : source.read === "skimmed" ? "Skimmed" : "Skipped"}
-                              </span>
+                              </Chip>
                             )}
                           </li>
                         );
@@ -202,6 +206,7 @@ export function WebSearch({ steps, status = "done", defaultExpanded = true, clas
                 </li>
               ))}
             </ol>
+            </AutoSize>
           </motion.div>
         )}
       </AnimatePresence>
