@@ -205,6 +205,9 @@ export function domChecks() {
 
   // 8. Pickers that show nothing.
   for (const el of document.querySelectorAll('[aria-haspopup="listbox"], select')) {
+    // A custom picker keeps a clipped native <select> for forms and autofill inside an
+    // aria-hidden wrapper. Nobody sees it, so it is not a picker that shows nothing.
+    if (el.closest('[aria-hidden="true"]')) continue;
     if (visible(el) && !(el.textContent || "").trim() && !el.getAttribute("aria-label"))
       out.push({ check: "empty-control", selector: sel(el), detail: "picker shows no value" });
   }
@@ -297,7 +300,8 @@ export async function check({ url, cwd, pages, themes, widths, out, ignore, log,
           await page.goto(target, { waitUntil: "load", timeout: 30000 }).catch(() => {});
         }
         await page.evaluate((t) => { if (document.documentElement.dataset.theme) document.documentElement.dataset.theme = t; }, theme);
-        await page.waitForTimeout(800);
+        // Long enough for boot skeletons and chart entrances to finish, so the screenshot shows the settled page.
+        await page.waitForTimeout(2000);
         const name = `${path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"}-${theme}-${width}`;
         await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
         const found = [...(await page.evaluate(domChecks)), ...(width >= 600 ? await hoverChecks(page) : [])];

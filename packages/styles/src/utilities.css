@@ -733,6 +733,8 @@
   .bui-card-framed > .bui-card-header {
     padding: 0.5rem 0.75rem 0.625rem;
     align-items: center;
+    /* As tall as a header that holds a 32px control, so titles line up across a row of cards. */
+    min-height: 3.125rem;
   }
   .bui-card-framed > .bui-card-header :is(h2, h3, h4) {
     font-size: var(--ds-text-body-md-strong-size);
