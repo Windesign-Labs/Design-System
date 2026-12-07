@@ -16,12 +16,15 @@ consumes them.
    `oklch()` or `bg-blue-500`-style classes. The one ramp exposed directly is
    `accent-50…950`, for interactive emphasis (checked controls, slider fill,
    selection); it follows the accent when it is re-pointed.
-   **Surface order, the same in light and dark:** the page is `bg-canvas`;
-   bars (top bar, side bar) and the shell of a card are `bg-surface`; a panel
-   inside a card is `bg-sunken`, one step down, so it reads as a well; controls
-   in a panel go back to `bg-surface`. `<Card variant="framed">` and
-   `<CardPanel>` do this by default: don't give a card shell `bg-muted` or
-   another grey, and don't put a `bg-surface` panel in a `bg-surface` shell.
+   **Surface order of a card.** Light: the shell of a framed card is
+   `bg-muted` and the panels inside are `bg-surface` (white). Dark: the shell
+   is `bg-surface`, the same as the top bar and side bar, and the panels are
+   `bg-sunken`, one step down, so they read as wells. Controls in a panel are
+   `bg-surface` in both. `<Card variant="framed">` and `<CardPanel>` do this by
+   default: don't set a background on a card shell or a panel yourself.
+   A change asked for one theme stays in that theme: never carry a dark fix
+   over to light, or a light fix to dark, unless it was asked for both. Before
+   publishing, compare each theme with its last approved screenshot.
    **One base colour in both themes.** The brand colour of an app (primary
    button, logo tile, hero card, selected marks) is the same accent step in
    light and dark: the `action-primary` tokens do this, so use them, or

@@ -22,6 +22,7 @@ loads light and dark, at 1440 and 390 wide, then:
 | **Instant hover** | A hoverable element has no transition. |
 | **Concentric corners** | A tile in a framed card's inset doesn't use the panel's radius. |
 | **Base colour drift** | The brand colour (primary button, logo tile, hero card) is a different shade in light and in dark. Compare the two screenshots side by side. |
+| **Theme spill** | A change asked for dark also changed light, or the other way round: card shells or panels in a theme differ from its last approved screenshot. Light is a muted shell with white panels; dark is a bar-coloured shell with sunken panels. |
 | **Joined seams** | Two bordered boxes meet edge to edge (stacked, or side by side) and any corner where they join is round, or both draw the shared edge so it shows as a double line. |
 | **Theme** | The page has light-only fills or text that disappears in dark. |
 | **Balance** | Two side-by-side cards in one row end more than 48px apart, or a card has a tall empty area. |
