@@ -107,7 +107,7 @@
 
 /* Pro */
 .fx-wizard .border-t > span[aria-hidden] { visibility: hidden !important; }
-.fx-spark [role="group"] svg { color: var(--ds-color-chart-1) !important; }
+.fx-spark svg:has(linearGradient) { color: var(--ds-color-chart-1) !important; }
 .fx-hold button:has(.bg-status-danger-solid) { border-color: var(--ds-color-border-danger) !important; }
 .fx-hold button:has(.bg-status-danger-solid) > span:first-child { color: var(--ds-color-text-danger) !important; }
 .fx-follow span:has(> button) { margin-inline: 0 !important; }
@@ -120,3 +120,11 @@
   ) !important;
 }
 .fx-subtle .text-fg-tertiary { color: oklch(0.72 0.028 253) !important; }
+
+/* Agent UI */
+.fx-cal-today [data-today] .relative.flex.size-8 { box-shadow: inset 0 0 0 1.5px var(--ds-color-icon-secondary) !important; }
+.fx-neutral-chips .bui-chip {
+  background: var(--ds-color-bg-muted) !important;
+  color: var(--ds-color-text-secondary) !important;
+}
+.fx-diff :is(del, ins) { color: var(--ds-color-text-primary) !important; }

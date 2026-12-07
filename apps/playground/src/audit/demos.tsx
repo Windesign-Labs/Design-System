@@ -708,6 +708,90 @@ export const DEMOS: Record<string, FixDemo> = {
     now: () => <ScanSketch />,
     after: () => <ScanSketch strip />,
   },
+  /* Agent UI */
+  "calendar:today-not-marked": {
+    kind: "live",
+    now: () => <TodayCalendar />,
+    after: () => (
+      <div className="fx-cal-today">
+        <TodayCalendar />
+      </div>
+    ),
+    note: "The calendar opens on the current month. After: today has a thin ring.",
+  },
+  "smart-date-picker:today-not-marked": {
+    kind: "live",
+    now: () => <TodayCalendar />,
+    after: () => (
+      <div className="fx-cal-today">
+        <TodayCalendar />
+      </div>
+    ),
+    note: "Shown on the Calendar that the picker uses. After: today has a thin ring.",
+  },
+  "citation-card:tiny-marker": {
+    kind: "live",
+    themes: "both",
+    now: () => P("citation-card"),
+    after: () => <div className="fx-citation">{P("citation-card")}</div>,
+  },
+  "period-stats:accent-sparkline": {
+    kind: "live",
+    wide: true,
+    now: () => D("period-stats"),
+    after: () => <div className="fx-spark flex w-full justify-center">{D("period-stats")}</div>,
+    note: "After uses the first chart colour as it is on main today.",
+  },
+  "team-memory:category-colours": {
+    kind: "live",
+    wide: true,
+    now: () => D("team-memory"),
+    after: () => <div className="fx-neutral-chips flex w-full justify-center">{D("team-memory")}</div>,
+  },
+  "inline-text-diff:diff-text-contrast": {
+    kind: "live",
+    wide: true,
+    themes: "light",
+    now: () => D("inline-text-diff"),
+    after: () => <div className="fx-diff flex w-full justify-center">{D("inline-text-diff")}</div>,
+  },
+  "decision-prompt:faint-progress": {
+    kind: "sketch",
+    themes: "light",
+    now: () => <SegmentsSketch />,
+    after: () => <SegmentsSketch marked />,
+  },
+  "health-score:dot-only": {
+    kind: "sketch",
+    now: () => <FactorSketch />,
+    after: () => <FactorSketch words />,
+  },
+  "agent-run-timeline:close-hues": {
+    kind: "sketch",
+    now: () => <SpanSketch colors={["rgb(56,97,255)", "rgb(230,126,0)", "rgb(240,80,20)"]} labels={["Model", "Tool", "App"]} />,
+    after: () => <SpanSketch colors={["var(--ds-color-chart-1)", "var(--ds-color-chart-2)", "var(--ds-color-chart-3)"]} labels={["Model", "Tool", "App"]} />,
+    note: "After uses the first three chart colours as they are on main today.",
+  },
+  "trace-view:close-hues": {
+    kind: "sketch",
+    now: () => <SpanSketch colors={["rgb(56,97,255)", "rgb(230,126,0)", "rgb(240,80,20)", "rgb(0,140,220)"]} labels={["LLM", "Tool", "Retrieval", "Sub-agent"]} />,
+    after: () => (
+      <SpanSketch colors={["var(--ds-color-chart-1)", "var(--ds-color-chart-2)", "var(--ds-color-chart-3)", "var(--ds-color-chart-5)"]} labels={["LLM", "Tool", "Retrieval", "Sub-agent"]} />
+    ),
+    note: "After uses four chart colours from main that are far apart in hue (1, 2, 3 and 5).",
+  },
+  "parallel-agents:avatar-contrast": {
+    kind: "sketch",
+    now: () => <SolidAvatars />,
+    after: () => <PastelAvatars />,
+    note: "Now is drawn with the measured colours. After is the real Avatar.",
+  },
+  "meeting-card:avatar-contrast": {
+    kind: "sketch",
+    now: () => <SolidAvatars stacked />,
+    after: () => <PastelAvatars stacked />,
+    note: "Now is drawn with the measured colours. After is the real Avatar with the smaller overlap.",
+  },
 };
 
 function LongRadioCards() {
@@ -841,6 +925,100 @@ function ScanSketch({ strip }: { strip?: boolean }) {
         <span>Generating image…</span>
         <span>16%</span>
       </span>
+    </div>
+  );
+}
+
+function TodayCalendar() {
+  return (
+    <div className="-my-10">
+      <Calendar aria-label="Day" className="origin-center scale-75" />
+    </div>
+  );
+}
+
+function SegmentsSketch({ marked }: { marked?: boolean }) {
+  return (
+    <div className="flex w-64 flex-col gap-2">
+      <span className="text-body-md-strong text-fg">A few questions first</span>
+      <span className="text-caption text-fg-secondary">Question 2 of 3</span>
+      <span className="flex gap-1">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className={cx("h-1 flex-1 rounded-full", marked && i < 2 ? "bg-fg" : "bg-muted")} />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+const FACTORS: [string, string, string, string][] = [
+  ["Weekly active seats", "82%", "rgb(0,150,80)", "On track"],
+  ["Open support tickets", "6", "rgb(217,119,6)", "Watch"],
+  ["New feature adoption", "18%", "rgb(236,40,48)", "At risk"],
+];
+function FactorSketch({ words }: { words?: boolean }) {
+  return (
+    <div className="flex w-72 flex-col rounded-control-md border border-line bg-surface">
+      {FACTORS.map(([label, value, color, word], i) => (
+        <div key={label} className={cx("flex items-center gap-2 px-3 py-2 text-body-sm text-fg", i > 0 && "border-t border-line")}>
+          <span className="size-2 rounded-full" style={{ background: color }} />
+          <span className="flex-1">{label}</span>
+          {words && <span className="text-caption text-fg-secondary">{word}</span>}
+          <span className="w-9 text-end text-body-sm-strong">{value}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SpanSketch({ colors, labels }: { colors: string[]; labels: string[] }) {
+  return (
+    <div className="flex w-72 flex-col gap-3">
+      <div className="flex flex-wrap gap-3">
+        {labels.map((l, i) => (
+          <span key={l} className="flex items-center gap-1.5 text-caption text-fg-secondary">
+            <span className="size-2 rounded-full" style={{ background: colors[i] }} />
+            {l}
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-col gap-2">
+        {labels.map((l, i) => (
+          <span key={l} className="h-2 rounded-full" style={{ background: colors[i], width: `${38 + i * 9}%`, marginInlineStart: `${i * 16}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const PEOPLE_MARKS: [string, string, "blue" | "lime" | "pink"][] = [
+  ["R", "rgb(0,150,137)", "lime"],
+  ["CK", "rgb(245,74,0)", "pink"],
+  ["BC", "rgb(225,113,0)", "blue"],
+];
+function SolidAvatars({ stacked }: { stacked?: boolean }) {
+  return (
+    <div className="flex items-center" style={{ gap: stacked ? 0 : 8 }}>
+      {PEOPLE_MARKS.map(([t, bg], i) => (
+        <span
+          key={t}
+          className="flex size-8 items-center justify-center rounded-full text-caption-strong"
+          style={{ backgroundColor: bg, color: "#fff", marginInlineStart: stacked && i > 0 ? -12 : 0 }}
+        >
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+}
+function PastelAvatars({ stacked }: { stacked?: boolean }) {
+  return (
+    <div className="fx-avatars flex items-center" style={{ gap: stacked ? 0 : 8 }}>
+      {PEOPLE_MARKS.map(([t, , color], i) => (
+        <span key={t} style={{ marginInlineStart: stacked && i > 0 ? -5 : 0 }}>
+          <Avatar size="md" initials={t} color={color} />
+        </span>
+      ))}
     </div>
   );
 }
