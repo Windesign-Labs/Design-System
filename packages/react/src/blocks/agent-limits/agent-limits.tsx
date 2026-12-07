@@ -45,7 +45,7 @@ export interface AgentLimitsProps {
 
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
-const PART_FILLS = ["bg-chart-6", "bg-chart-5", "bg-chart-1", "bg-chart-3"] as const;
+const PART_FILLS = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4"] as const;
 
 const levelOf = (share: number, warnAt: number) => (share >= 1 ? "full" : share >= warnAt ? "warn" : "ok");
 const LEVEL_FILL = { ok: "bg-progress-fill", warn: "bg-status-warning-solid", full: "bg-status-danger-solid" } as const;

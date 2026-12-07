@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ChartCard, ChartToggle, SERIES_SWATCH, format, seriesColor } from "../shared/chart-card";
+import { ChartCard, ChartToggle, SERIES_ACTIVE_SWATCH, format, seriesActiveColor } from "../shared/chart-card";
 import { SeriesLegend, useChartMotion, useElementSize, useSeriesState } from "../shared/chart-kit";
 
 /**
@@ -127,7 +127,7 @@ export function PackedBubbleChartCard({ data = PACKED_BUBBLE_DATA, title = "Emis
       actions={<ChartToggle label="Layout" value={mode} onChange={setMode} options={MODES} />}
       summary={`${title}: ${data.map((g) => `${g.label}: ${g.items.map((i) => `${i.label} ${i.value}`).join(", ")}`).join("; ")}.`}
       plotClassName="h-auto"
-      footer={<SeriesLegend items={data.map((g, i) => ({ key: g.label, label: g.label, swatch: SERIES_SWATCH[i % 9]! }))} state={state} />}
+      footer={<SeriesLegend items={data.map((g, i) => ({ key: g.label, label: g.label, swatch: SERIES_ACTIVE_SWATCH[i % 9]! }))} state={state} />}
       className={className}
     >
       <div ref={ref} className="w-full" style={{ height: HEIGHT }} onMouseLeave={() => setActive(null)}>
@@ -145,10 +145,11 @@ export function PackedBubbleChartCard({ data = PACKED_BUBBLE_DATA, title = "Emis
                   transition={m.reduce ? { duration: 0 } : { ...m.move, delay: i * 0.015, opacity: m.hover }}
                   onMouseEnter={() => setActive(it.label)}
                 >
-                  <circle r={c.r} fill={seriesColor(it.gi + 1)} fillOpacity={0.85} />
-                  {c.r > 22 && (
-                    <text textAnchor="middle" dominantBaseline="middle" className="pointer-events-none fill-canvas text-caption-strong">
-                      {it.label.length * 6.5 < c.r * 2 - 6 ? it.label : it.label.slice(0, 3)}
+                  <circle r={c.r} fill={seriesActiveColor(it.gi + 1)} />
+                  {/* A name is shown whole or not at all; hover puts it in the header. */}
+                  {c.r > 22 && it.label.length * 6.5 < c.r * 2 - 6 && (
+                    <text textAnchor="middle" dominantBaseline="middle" className="pointer-events-none fill-on-chart text-caption-strong">
+                      {it.label}
                     </text>
                   )}
                 </motion.g>

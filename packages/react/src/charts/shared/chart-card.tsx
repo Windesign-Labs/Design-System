@@ -21,6 +21,21 @@ import { cx } from "../../utils/cx";
 export const seriesColor = (n: number) => `var(--ds-color-chart-${((n - 1) % 9) + 1})`;
 /** The hover / emphasis shade of series `n`. */
 export const seriesActiveColor = (n: number) => `var(--ds-color-chart-${((n - 1) % 9) + 1}-active)`;
+/** Text written in series colour `n` (axis ticks, word clouds). Passes 4.5:1 on the surface in both themes. */
+export const seriesTextColor = (n: number) => `var(--ds-color-chart-${((n - 1) % 9) + 1}-text)`;
+/**
+ * Label inside a filled mark. A mark that carries a label is filled with
+ * `seriesActiveColor`, never the base step: white on the base step fails 4.5:1.
+ */
+export const ON_FILL = "var(--ds-color-chart-on-fill)";
+/**
+ * Steps of ONE measure (stages, speed bands) take one colour at falling
+ * strength, never unrelated hues. `rampOpacity(i, n)` is the fill opacity of
+ * step `i` of `n`, strongest first.
+ */
+export const rampOpacity = (i: number, n: number) => 1 - (Math.min(i, n - 1) / Math.max(1, n - 1)) * 0.62;
+/** Legend swatches for a four or five step ramp of series 1, strongest first. */
+export const RAMP_SWATCH = ["bg-chart-1", "bg-chart-1/80", "bg-chart-1/65", "bg-chart-1/50", "bg-chart-1/40"] as const;
 
 export const chartColors = {
   track: "var(--ds-color-chart-track)",
@@ -43,6 +58,19 @@ export const SERIES_SWATCH = [
   "bg-chart-7",
   "bg-chart-8",
   "bg-chart-9",
+] as const;
+
+/** The active step of each series, for marks that carry a white label, and their legends. */
+export const SERIES_ACTIVE_SWATCH = [
+  "bg-chart-1-active",
+  "bg-chart-2-active",
+  "bg-chart-3-active",
+  "bg-chart-4-active",
+  "bg-chart-5-active",
+  "bg-chart-6-active",
+  "bg-chart-7-active",
+  "bg-chart-8-active",
+  "bg-chart-9-active",
 ] as const;
 
 /**

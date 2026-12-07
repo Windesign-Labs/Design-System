@@ -49,8 +49,8 @@ export function RadarChartCard({
       value={`${avg("a")} / 100`}
       caption={`${labels.a} average, ${labels.b} scored ${avg("b")}`}
       legend={[
-        { label: labels.a, swatch: SERIES_SWATCH[4]! },
-        { label: labels.b, swatch: SERIES_SWATCH[0]! },
+        { label: labels.a, swatch: SERIES_SWATCH[0]! },
+        { label: labels.b, swatch: "bg-line-control", dashed: true },
       ]}
       actions={<ChartToggle label="Chart style" value={style} onChange={setStyle} options={STYLES} />}
       summary={`${title} on ${data.length} axes. ${labels.a}: ${data.map((d) => `${d.axis} ${d.a}`).join(", ")}. ${labels.b}: ${data
@@ -65,22 +65,30 @@ export function RadarChartCard({
           <PolarAngleAxis dataKey="axis" />
           <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
           <Tooltip content={(props) => <ChartTooltip {...props} formatValue={(v) => `${v} / 100`} />} />
-          {(["b", "a"] as const).map((key) => {
-            const color = key === "a" ? 5 : 1;
-            return (
-              <Radar
-                key={key}
-                dataKey={key}
-                name={labels[key]}
-                stroke={seriesActiveColor(color)}
-                strokeWidth={2}
-                fill={seriesColor(color)}
-                fillOpacity={filled ? 0.3 : 0}
-                dot={filled ? false : { r: 3, fill: seriesActiveColor(color), strokeWidth: 0 }}
-                animationDuration={500}
-              />
-            );
-          })}
+          {/* The current profile keeps its colour and fill. The comparison is a
+              dashed neutral outline with no fill, so the two never mix into one
+              colour where they overlap, and they differ by more than hue. */}
+          <Radar
+            dataKey="b"
+            name={labels.b}
+            stroke={chartColors.comparison}
+            strokeWidth={2}
+            strokeDasharray="5 4"
+            fill="none"
+            fillOpacity={0}
+            dot={filled ? false : { r: 3, fill: chartColors.comparison, strokeWidth: 0 }}
+            animationDuration={500}
+          />
+          <Radar
+            dataKey="a"
+            name={labels.a}
+            stroke={seriesActiveColor(1)}
+            strokeWidth={2}
+            fill={seriesColor(1)}
+            fillOpacity={filled ? 0.3 : 0}
+            dot={filled ? false : { r: 3, fill: seriesActiveColor(1), strokeWidth: 0 }}
+            animationDuration={500}
+          />
         </RadarChart>
       </ResponsiveContainer>
     </ChartCard>

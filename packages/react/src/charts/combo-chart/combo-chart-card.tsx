@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ChartTiles, ChartCard, ChartTooltip, SERIES_SWATCH, chartColors, describeChange, format, quietAxis, seriesActiveColor, seriesColor } from "../shared/chart-card";
+import { ChartTiles, ChartCard, ChartTooltip, SERIES_SWATCH, chartColors, describeChange, format, quietAxis, seriesActiveColor, seriesColor, seriesTextColor } from "../shared/chart-card";
 
 /**
  * Combo Chart: a count as bars and a rate as a line, each on its own axis
@@ -58,8 +58,8 @@ export function ComboChartCard({
       delta={previous && point ? describeChange(point.count, previous.count) : undefined}
       caption={active !== null ? `${countLabel} and ${rateLabel.toLowerCase()} that month` : `${countLabel} and ${rateLabel.toLowerCase()}, latest month`}
       legend={[
-        { label: countLabel, swatch: SERIES_SWATCH[5]! },
-        { label: rateLabel, swatch: SERIES_SWATCH[2]!, dashed: true },
+        { label: countLabel, swatch: SERIES_SWATCH[0]! },
+        { label: rateLabel, swatch: SERIES_SWATCH[1]!, dashed: true },
       ]}
       summary={`${title}: ${countLabel.toLowerCase()} grew from ${format.number(data[0]?.count ?? 0)} to ${format.number(
         data[data.length - 1]?.count ?? 0,
@@ -89,8 +89,10 @@ export function ComboChartCard({
         >
           <CartesianGrid vertical={false} stroke={chartColors.grid} strokeDasharray="3 4" />
           <XAxis dataKey="label" {...quietAxis} tickMargin={10} />
-          <YAxis yAxisId="count" {...quietAxis} width={40} tickCount={4} tickFormatter={format.compact} />
-          <YAxis yAxisId="rate" orientation="right" {...quietAxis} width={44} tickCount={4} tickFormatter={format.percent} />
+          {/* Two scales: the numbers on each side take the colour of their series,
+              so the dashed line is never read against the wrong scale. */}
+          <YAxis yAxisId="count" {...quietAxis} width={40} tickCount={4} tickFormatter={format.compact} tick={{ fill: seriesTextColor(1), fontWeight: 600 }} />
+          <YAxis yAxisId="rate" orientation="right" {...quietAxis} width={44} tickCount={4} tickFormatter={format.percent} tick={{ fill: seriesTextColor(2), fontWeight: 600 }} />
           <Tooltip
             cursor={{ fill: chartColors.track, opacity: 0.5 }}
             content={(props) => (
@@ -102,7 +104,7 @@ export function ComboChartCard({
             yAxisId="count"
             dataKey="count"
             name={countLabel}
-            fill={seriesColor(6)}
+            fill={seriesColor(1)}
             radius={[6, 6, 2, 2]}
             maxBarSize={28}
             shape={(props: { index?: number; x?: number; y?: number; width?: number; height?: number }) => (
@@ -112,7 +114,7 @@ export function ComboChartCard({
                 width={props.width}
                 height={props.height}
                 rx={5}
-                fill={active === null || active === props.index ? seriesColor(6) : chartColors.neutral}
+                fill={active === null || active === props.index ? seriesColor(1) : chartColors.neutral}
                 className="transition-[fill] duration-(--ds-motion-duration-base)"
               />
             )}
@@ -122,11 +124,11 @@ export function ComboChartCard({
             dataKey="rate"
             name={rateLabel}
             type="monotone"
-            stroke={seriesActiveColor(3)}
+            stroke={seriesActiveColor(2)}
             strokeWidth={2.5}
             strokeDasharray="6 4"
             dot={false}
-            activeDot={{ r: 5, stroke: chartColors.surface, strokeWidth: 2, fill: seriesActiveColor(3) }}
+            activeDot={{ r: 5, stroke: chartColors.surface, strokeWidth: 2, fill: seriesActiveColor(2) }}
           />
         </ComposedChart>
       </ResponsiveContainer>

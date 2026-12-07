@@ -39,7 +39,7 @@ export interface HistogramChartCardProps {
   className?: string;
 }
 
-export function HistogramChartCard({ data = HISTOGRAM_DATA, title = "Response time spread", unit = "ms", color = 3, className }: HistogramChartCardProps) {
+export function HistogramChartCard({ data = HISTOGRAM_DATA, title = "Response time spread", unit = "ms", color = 1, className }: HistogramChartCardProps) {
   const motion = useChartMotion();
   const [bins, setBins] = useState<"10" | "20" | "30">("20");
   const [curve, setCurve] = useState(true);
@@ -84,7 +84,7 @@ export function HistogramChartCard({ data = HISTOGRAM_DATA, title = "Response ti
           <YAxis {...quietAxis} width={36} />
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={(props) => <ChartTooltip {...props} formatValue={(v) => String(Math.round(v))} />} />
           <Bar activeBar dataKey="count" name="Requests" fill={seriesColor(color)} radius={[4, 4, 0, 0]} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
-          {curve && <Line dataKey="normal" name="Normal" type="monotone" stroke={seriesActiveColor(7)} strokeWidth={2.25} dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />}
+          {curve && <Line dataKey="normal" name="Normal" type="monotone" stroke={seriesActiveColor(2)} strokeWidth={2.25} dot={false} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

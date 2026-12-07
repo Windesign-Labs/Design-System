@@ -53,7 +53,8 @@ export interface SankeyChartCardProps {
 export function SankeyChartCard({
   data = SANKEY_DATA,
   title = "Where revenue went",
-  formatValue = (v) => `$${format.number(v)}k`,
+  // Values are in $k; from a million up they read as $1.0M, not $1,000k.
+  formatValue = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}M` : `$${format.number(v)}k`),
   className,
 }: SankeyChartCardProps) {
   const [hover, setHover] = useState<Hover>(null);

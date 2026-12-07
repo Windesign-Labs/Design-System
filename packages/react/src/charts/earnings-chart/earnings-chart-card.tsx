@@ -52,7 +52,7 @@ export function EarningsChartCard({ data = EARNINGS_DATA, title = "Payouts", cla
       delta={describeChange(current, previous)}
       caption={`${format.money(previous)} in the same months last year`}
       legend={[
-        { label: "This year", swatch: SERIES_SWATCH[4]! },
+        { label: "This year", swatch: SERIES_SWATCH[0]! },
         { label: "Last year", swatch: "bg-chart-neutral" },
       ]}
       actions={<ChartToggle label="Range" value={range} onChange={setRange} options={RANGES} />}
@@ -66,7 +66,7 @@ export function EarningsChartCard({ data = EARNINGS_DATA, title = "Payouts", cla
           <YAxis {...quietAxis} width={44} tickCount={4} tickFormatter={(v: number) => `$${format.compact(v)}`} />
           <Tooltip cursor={{ fill: chartColors.track, opacity: 0.5 }} content={(props) => <ChartTooltip {...props} formatValue={format.money} />} />
           <Bar activeBar dataKey="previous" name="Last year" fill={chartColors.neutral} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
-          <Bar activeBar dataKey="current" name="This year" fill={seriesColor(5)} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
+          <Bar activeBar dataKey="current" name="This year" fill={seriesColor(1)} radius={[5, 5, 2, 2]} maxBarSize={18} animationDuration={500} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

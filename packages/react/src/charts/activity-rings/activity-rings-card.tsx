@@ -47,8 +47,10 @@ export function ActivityRingsCard({ goals = RING_GOALS, title = "Today's goals",
   return (
     <ChartCard
       title={title}
-      value={format.percent(overall)}
-      caption={`Average progress across ${goals.length} goals`}
+      // The header carries the number: the overall average, or the goal under the
+      // pointer. The hole in the rings stays empty, so nothing runs through a number.
+      value={focused ? format.percent(Math.min(1, focused.value / focused.goal)) : format.percent(overall)}
+      caption={focused ? focused.label : `Average progress across ${goals.length} goals`}
       summary={`${title}: ${goals.map((g) => `${g.label} ${g.value} of ${g.goal} ${g.unit}`).join(", ")}.`}
       plotClassName="h-auto"
       className={className}
@@ -79,12 +81,6 @@ export function ActivityRingsCard({ goals = RING_GOALS, title = "Today's goals",
               );
             })}
           </svg>
-          <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span key={active ?? "all"} className="animate-number-fade text-title-md-strong text-fg tabular-nums">
-              {focused ? format.percent(Math.min(1, focused.value / focused.goal)) : format.percent(overall)}
-            </span>
-            <span className="text-body-sm text-fg-secondary">{focused ? focused.label : "overall"}</span>
-          </div>
         </div>
 
         <ul className="flex w-full flex-col gap-1">

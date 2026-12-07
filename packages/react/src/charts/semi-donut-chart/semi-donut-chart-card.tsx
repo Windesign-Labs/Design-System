@@ -36,6 +36,9 @@ export function SemiDonutChartCard({ data = SEMI_DONUT_DATA, title = "Payment me
   const shown = data.map((d, i) => ({ ...d, i })).filter((d) => !state.isHidden(d.label));
   const total = shown.reduce((s, d) => s + d.value, 0);
   const hovered = shown.find((d) => d.label === state.hovered);
+  // The slices always add up to 100%, so the middle leads with the largest one.
+  const leader = shown.reduce<(typeof shown)[number] | undefined>((a, b) => (!a || b.value > a.value ? b : a), undefined);
+  const centre = hovered ?? leader;
   const [ref, size] = useElementSize();
   // The half ring fills the height, or the width on a narrow card.
   const outer = Math.max(0, Math.min(size.height - 6, size.width / 2 - 4));
@@ -80,10 +83,10 @@ export function SemiDonutChartCard({ data = SEMI_DONUT_DATA, title = "Payment me
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-x-0 bottom-1 flex flex-col items-center">
-          <span key={hovered?.label ?? "all"} className="animate-number-fade text-title-lg-strong text-fg tabular-nums">
-            {format.percent((hovered?.value ?? total) / total)}
+          <span key={centre?.label ?? "all"} className="animate-number-fade text-title-lg-strong text-fg tabular-nums">
+            {format.percent(total ? (centre?.value ?? 0) / total : 0)}
           </span>
-          <span className="max-w-40 truncate text-body-sm text-fg-secondary">{hovered?.label ?? `${shown.length} methods`}</span>
+          <span className="max-w-40 truncate text-body-sm text-fg-secondary">{centre?.label ?? `${shown.length} methods`}</span>
         </div>
       </div>
     </ChartCard>

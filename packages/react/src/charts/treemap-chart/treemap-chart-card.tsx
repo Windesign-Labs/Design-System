@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeftIcon } from "../../icons/generated/arrow-left";
 import { motion } from "motion/react";
 import { Button } from "../../components/button/button";
-import { ChartCard, format, seriesColor } from "../shared/chart-card";
+import { ChartCard, format, seriesActiveColor } from "../shared/chart-card";
 import { useChartMotion, useElementSize } from "../shared/chart-kit";
 
 /**
@@ -128,14 +128,14 @@ export function TreemapChartCard({ data = TREEMAP_DATA, title = "Cloud spend", f
               key={key}
               aria-label={`${key}, ${formatValue(c.value)}`}
               className="absolute flex cursor-pointer flex-col items-start justify-start overflow-hidden rounded-lg p-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
-              style={{ background: seriesColor(c.gi + 1) }}
+              style={{ background: seriesActiveColor(c.gi + 1) }}
               initial={m.reduce ? false : { opacity: 0, scale: 0.9 }}
               animate={{
                 left: c.x + GAP / 2,
                 top: c.y + GAP / 2,
                 width: Math.max(0, c.w - GAP),
                 height: Math.max(0, c.h - GAP),
-                opacity: active === null || active === key ? 1 - c.rank * 0.45 : 0.3,
+                opacity: active === null || active === key ? 1 : 0.3,
                 scale: 1,
               }}
               transition={m.reduce ? { duration: 0 } : { ...m.move, delay: open === null ? i * 0.02 : 0, opacity: m.hover }}
@@ -143,10 +143,11 @@ export function TreemapChartCard({ data = TREEMAP_DATA, title = "Cloud spend", f
               onFocus={() => setActive(key)}
               onClick={() => open === null && setOpen(c.gi)}
             >
-              {c.w > 56 && c.h > 36 && (
+              {/* A name is shown whole or not at all: a cut name (Analyt…) reads as a mistake. */}
+              {c.h > 36 && c.label.length * 7 + 20 <= c.w && (
                 <>
-                  <span className="max-w-full truncate text-caption-strong text-canvas">{c.label}</span>
-                  <span className="max-w-full truncate text-caption text-canvas/80 tabular-nums">{format.compact(c.value)}</span>
+                  <span className="max-w-full truncate text-caption-strong text-on-chart">{c.label}</span>
+                  <span className="max-w-full truncate text-caption text-on-chart tabular-nums">{format.compact(c.value)}</span>
                 </>
               )}
             </motion.button>

@@ -47,7 +47,7 @@ export interface BoxPlotChartCardProps {
   className?: string;
 }
 
-export function BoxPlotChartCard({ data = BOX_PLOT_DATA, title = "Page load by region", unit = "ms", color = 4, className }: BoxPlotChartCardProps) {
+export function BoxPlotChartCard({ data = BOX_PLOT_DATA, title = "Page load by region", unit = "ms", color = 1, className }: BoxPlotChartCardProps) {
   const m = useChartMotion();
   const [ref, { width }] = useElementSize();
   const [view, setView] = useState<"box" | "error">("box");

@@ -56,7 +56,7 @@ export interface BarListCardProps {
   className?: string;
 }
 
-export function BarListCard({ data = BAR_LIST_DATA, title = "Top sources", barClassName = "bg-chart-4/35", className }: BarListCardProps) {
+export function BarListCard({ data = BAR_LIST_DATA, title = "Top sources", barClassName = "bg-chart-1/35", className }: BarListCardProps) {
   const keys = Object.keys(data);
   const [tab, setTab] = useState(keys[0] ?? "");
   const reduceMotion = useReducedMotion() ?? false;

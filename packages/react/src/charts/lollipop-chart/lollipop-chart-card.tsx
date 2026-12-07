@@ -40,7 +40,7 @@ export interface LollipopChartCardProps {
   className?: string;
 }
 
-export function LollipopChartCard({ data = LOLLIPOP_DATA, title = "Active users by city", color = 8, className }: LollipopChartCardProps) {
+export function LollipopChartCard({ data = LOLLIPOP_DATA, title = "Active users by city", color = 1, className }: LollipopChartCardProps) {
   const m = useChartMotion();
   const [ref, { width }] = useElementSize();
   const [active, setActive] = useState<number | null>(null);

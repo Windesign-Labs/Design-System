@@ -57,8 +57,8 @@ export function ParetoChartCard({ data = PARETO_DATA, title = "Tickets by reason
       valueKey={active ?? "all"}
       caption={row ? `${format.percent(row.share)} of tickets up to here` : `reasons make ${format.percent(rows[vital - 1]?.share ?? 0)} of ${format.number(total)} tickets`}
       legend={[
-        { label: "Tickets", swatch: "bg-chart-2" },
-        { label: "Running share", swatch: "bg-chart-7-active", dashed: false },
+        { label: "Tickets", swatch: "bg-chart-1" },
+        { label: "Running share", swatch: "bg-chart-2-active", dashed: false },
       ]}
       summary={`${title}, most to least: ${rows.map((r) => `${r.label} ${r.value}`).join(", ")}. The top ${vital} make ${format.percent(rows[vital - 1]?.share ?? 0)}.`}
       plotClassName="h-64"
@@ -82,10 +82,10 @@ export function ParetoChartCard({ data = PARETO_DATA, title = "Tickets by reason
           <Tooltip cursor={{ fill: chartColors.cursor, fillOpacity: 0.25 }} content={() => null} />
           <Bar activeBar yAxisId="count" dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS}>
             {rows.map((r, i) => (
-              <Cell key={r.label} fill={seriesColor(2)} fillOpacity={i < vital ? 1 : 0.4} />
+              <Cell key={r.label} fill={seriesColor(1)} fillOpacity={i < vital ? 1 : 0.4} />
             ))}
           </Bar>
-          <Line yAxisId="share" dataKey="share" type="monotone" stroke={seriesActiveColor(7)} strokeWidth={2.25} dot={{ r: 3, strokeWidth: 0, fill: seriesActiveColor(7) }} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
+          <Line yAxisId="share" dataKey="share" type="monotone" stroke={seriesActiveColor(2)} strokeWidth={2.25} dot={{ r: 3, strokeWidth: 0, fill: seriesActiveColor(2) }} isAnimationActive={motion.animate} animationDuration={CHART_ENTER_MS} />
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>

@@ -24,7 +24,9 @@ export const STAGE_DATA: Stage[] = [
 ];
 
 /** Pill fills from strongest to faintest, so later stages read as narrower in tone too. */
-const FILLS = ["bg-chart-5", "bg-chart-5/80", "bg-chart-5/65", "bg-chart-5/50", "bg-chart-5/40"] as const;
+// The count sits inside the bar, so every bar is the active step of series 1
+// with a white label. Bar length already shows the drop from stage to stage.
+const FILL = "bg-chart-1-active";
 
 export interface StageBarsCardProps {
   data?: Stage[];
@@ -54,12 +56,12 @@ export function StageBarsCard({ data = STAGE_DATA, title = "Hiring pipeline", cl
               <span className="truncate text-body-sm-strong text-fg-secondary">{stage.label}</span>
               <div className="h-7">
                 <motion.div
-                  className={`flex h-full min-w-10 items-center justify-end rounded-full pe-2.5 ${FILLS[Math.min(i, FILLS.length - 1)]}`}
+                  className={`flex h-full min-w-10 items-center justify-end rounded-full pe-2.5 ${FILL}`}
                   initial={reduceMotion ? false : { width: 0 }}
                   animate={{ width: `${Math.max(8, (stage.value / first) * 100)}%` }}
                   transition={{ duration: 0.7, delay: i * 0.08, ease: easing.enter }}
                 >
-                  <span className="text-caption-strong text-fg tabular-nums">{format.number(stage.value)}</span>
+                  <span className="text-caption-strong text-on-chart tabular-nums">{format.number(stage.value)}</span>
                 </motion.div>
               </div>
               <span className="text-end text-body-sm text-fg-secondary tabular-nums">{prev ? format.percent(stage.value / prev.value) : "—"}</span>

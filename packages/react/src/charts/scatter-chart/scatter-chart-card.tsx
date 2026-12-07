@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
-import { ChartCard, ChartToggle, SERIES_SWATCH, chartColors, format, quietAxis, seriesColor } from "../shared/chart-card";
+import { ChartCard, ChartToggle, SERIES_SWATCH, chartColors, format, quietAxis, seriesActiveColor, seriesColor } from "../shared/chart-card";
 
 /**
  * Scatter Chart: two measures per record to show correlation, in two groups.
@@ -90,7 +90,7 @@ export function ScatterChartCard({
       title={title}
       value={`${format.money(avgPerDay)} / day`}
       caption={`Average value per day of cycle, ${all.length} deals`}
-      legend={data.map((g, i) => ({ label: g.label, swatch: SERIES_SWATCH[i === 0 ? 5 : 2]! }))}
+      legend={data.map((g, i) => ({ label: g.label, swatch: i === 0 ? SERIES_SWATCH[0]! : "border-2 border-chart-3 bg-transparent" }))}
       actions={
         <ChartToggle
           label="Point size"
@@ -121,8 +121,12 @@ export function ScatterChartCard({
               key={group.label}
               name={group.label}
               data={group.points}
-              fill={seriesColor(i === 0 ? 6 : 3)}
-              fillOpacity={bubbles === "bubbles" ? 0.6 : 0.9}
+              // First group: a filled circle. Second group: a ring. Shape carries
+              // the difference, so it survives grayscale and colour blindness.
+              fill={i === 0 ? seriesColor(1) : seriesColor(3)}
+              fillOpacity={i === 0 ? (bubbles === "bubbles" ? 0.6 : 0.9) : 0.08}
+              stroke={i === 0 ? undefined : seriesActiveColor(3)}
+              strokeWidth={i === 0 ? undefined : 2}
               animationDuration={500}
             />
           ))}

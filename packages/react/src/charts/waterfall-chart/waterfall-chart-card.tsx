@@ -36,7 +36,8 @@ const AXIS = 48;
 const TONE = {
   up: "var(--ds-color-status-success-solid)",
   down: "var(--ds-color-status-danger-solid)",
-  total: "var(--ds-color-chart-1)",
+  // Totals are neutral dark bars, so they are never mistaken for an increase.
+  total: "var(--ds-color-text-secondary)",
 } as const;
 
 export interface WaterfallChartCardProps {
@@ -75,7 +76,7 @@ export function WaterfallChartCard({ data = WATERFALL_DATA, title = "Recurring r
       legend={[
         { label: "Increase", swatch: "bg-status-success-solid" },
         { label: "Decrease", swatch: "bg-status-danger-solid" },
-        { label: "Total", swatch: "bg-chart-1" },
+        { label: "Total", swatch: "bg-fg-secondary" },
       ]}
       summary={`${title}: ${steps.map((st) => `${st.label} ${formatValue(st.total ? st.to : st.to - st.from)}`).join(", ")}.`}
       plotClassName="h-auto"

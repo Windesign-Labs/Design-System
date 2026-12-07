@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChartCard, ChartToggle, SERIES_SWATCH, chartColors, seriesColor } from "../shared/chart-card";
+import { ChartCard, ChartToggle, RAMP_SWATCH, chartColors, rampOpacity, seriesColor } from "../shared/chart-card";
 import { AnimatedArc, SeriesLegend, arcPath, polar, useChartMotion, useElementSize, useSeriesState } from "../shared/chart-kit";
 
 /**
@@ -68,7 +68,7 @@ export function PolarChartCard({ data = POLAR_DATA, directions = POLAR_DIRECTION
       actions={<ChartToggle label="Layout" value={mode} onChange={setMode} options={MODES} />}
       summary={`${title}: ${directions.map((d, i) => `${d} ${sums[i]!.toFixed(1)}${unit}`).join(", ")}.`}
       plotClassName="h-auto"
-      footer={<SeriesLegend items={data.map((s, i) => ({ key: s.key, label: s.label, swatch: SERIES_SWATCH[i % 9]! }))} state={state} className="justify-center" />}
+      footer={<SeriesLegend items={data.map((s, i) => ({ key: s.key, label: s.label, swatch: RAMP_SWATCH[Math.min(data.length - 1 - i, RAMP_SWATCH.length - 1)]! }))} state={state} className="justify-center" />}
       className={className}
     >
       <div ref={ref} className="flex w-full justify-center" onMouseLeave={() => setActive(null)}>
@@ -118,7 +118,9 @@ export function PolarChartCard({ data = POLAR_DATA, directions = POLAR_DIRECTION
                         end={end}
                         grow={m.reduce ? undefined : { inner: 0, outer: 0.5 }}
                         arcTransition={m.enter(d, 0.02)}
-                        fill={seriesColor(s.i + 1)}
+                        // Bands are ordered slow to fast: one colour, the fastest band at full strength.
+                        fill={seriesColor(1)}
+                        fillOpacity={rampOpacity(data.length - 1 - s.i, data.length)}
                         initial={false}
                         animate={{ opacity: dim ? 0.3 : 1 }}
                         transition={m.hover}

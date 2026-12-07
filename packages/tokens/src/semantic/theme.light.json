@@ -565,6 +565,56 @@
         "$type": "color",
         "$value": "{color.red.600}",
         "$description": "Hover emphasis for series 9"
+      },
+      "1-text": {
+        "$type": "color",
+        "$value": "{color.teal.700}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "2-text": {
+        "$type": "color",
+        "$value": "{color.orange.700}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "3-text": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "4-text": {
+        "$type": "color",
+        "$value": "{color.sky.700}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "5-text": {
+        "$type": "color",
+        "$value": "{color.pink.600}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "6-text": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "7-text": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "8-text": {
+        "$type": "color",
+        "$value": "{color.fuchsia.600}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "9-text": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Text in this series colour (axis ticks, word clouds). Passes 4.5:1 on the surface."
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Label inside a mark filled with the active step of a series colour."
       }
     },
     "glass": {

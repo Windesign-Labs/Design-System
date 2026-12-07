@@ -131,6 +131,29 @@
   }
 }
 
+/* Fades the cut edge of a strip that scrolls sideways (timeline, tab strip), so
+   a cut item reads as "more this way" and not as a mistake. Pair it with arrow
+   buttons that move the strip. The mask is alpha, so black here is not a colour. */
+@utility scroll-fade-end {
+  mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-start {
+  mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent);
+
+  &:dir(rtl) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+}
+
 /* Action fills (primary and danger). The hover shade sits on ::before and
    wicks up from the bottom edge, like ink drawn into paper; pressed and
    disabled swap instantly. Fills are background-image so a theme can use a

@@ -59,11 +59,13 @@ export function DrilldownChartCard({ data = DRILLDOWN_DATA, title = "Browser sha
   };
   const fade = (i: number) => (hover === null || hover === i ? 1 : 0.35);
   const hoverRow = hover !== null ? rows[hover] : undefined;
+  // A share chart always adds up to 100, so the headline names the largest share instead.
+  const leader = rows.reduce((a, b) => (b.value > a.value ? b : a), rows[0]!);
 
   return (
     <ChartCard
       title={hoverRow ? hoverRow.label : parent ? `${title}: ${parent.label}` : title}
-      value={f(hoverRow ? hoverRow.value : total)}
+      value={hoverRow ? f(hoverRow.value) : `${leader.label} ${f(leader.value)}`}
       valueKey={`${open}-${hover}`}
       caption={parent ? "Versions. Back returns to all browsers." : "Click a browser to see its versions"}
       actions={
