@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRightIcon, DownloadIcon, LogOutIcon, TrashIcon, UserIcon, UserShieldIcon } from "@windesign-ds/react";
+import { ArrowRightIcon, DownloadIcon, LogOutIcon, TrashIcon, UserIcon, UserShieldIcon } from "@agenticuix/react";
 import {
   AlertDialog,
   Avatar,
@@ -14,7 +14,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   useTheme,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { useGoogleAuth } from "./google-auth";
 import { FREE_ICONS, TONES, clearIconHistory, remaining, setDefaultTone, useIconUsage, type IconTake, type IconTone } from "./icon-usage";
 import { iconNamed, useChromeIcons } from "./icon-catalog";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { ListIcon, KanbanIcon, CalendarIcon, BarChartIcon, BoldIcon, CopyIcon, EditIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@windesign-ds/react";
+import { ListIcon, KanbanIcon, CalendarIcon, BarChartIcon, BoldIcon, CopyIcon, EditIcon, FileTextIcon, FilterIcon, ItalicIcon, LinkIcon, MailIcon, PinIcon, ShareIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon, UsersIcon, WalletIcon, ZoomInIcon, ZoomOutIcon } from "@agenticuix/react";
 import {
   CopyButton,
   Link,
@@ -43,7 +43,7 @@ import {
   ToolbarSeparator,
   focusRingNative,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { Selection } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 

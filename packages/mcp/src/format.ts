@@ -15,7 +15,7 @@ export function componentLine(c: Component, i?: number): string {
         `${i === undefined ? "-" : `${i + 1}.`} ${c.title} (${c.name}), ${c.group}${c.pro ? " · PRO" : ""}`,
         `   ${c.summary}`,
         c.aliases.length ? `   Also called: ${c.aliases.join(", ")}` : "",
-        `   import { ${c.exports.join(", ")} } from "@windesign-ds/react";`,
+        `   import { ${c.exports.join(", ")} } from "@agenticuix/react";`,
     ]
         .filter(Boolean)
         .join("\n");
@@ -26,7 +26,7 @@ export function componentDetails(c: Component): string {
     const out = [`# ${c.title} (${c.name})`, `Group: ${c.group}${c.pro ? " · Smart UI Pro" : ""}`, "", c.summary];
     if (c.aliases.length) out.push(`Also called: ${c.aliases.join(", ")}`);
 
-    out.push("", "## Import", `import { ${c.exports.join(", ")} } from "@windesign-ds/react";`);
+    out.push("", "## Import", `import { ${c.exports.join(", ")} } from "@agenticuix/react";`);
 
     for (const entry of c.api) {
         out.push("", `## ${entry.name}${entry.kind === "component" ? "" : ` (${entry.kind})`}`);
@@ -53,8 +53,8 @@ export function componentDetails(c: Component): string {
         out.push(
             "",
             "## Add it to a project (Smart UI Pro)",
-            `npx windesign-ds@latest add ${c.name}`,
-            `This is a Pro component: it needs a Smart UI Pro licence on this computer (npx windesign-ds@latest login <key>, or activate_license). Plans: ${PRICING}`,
+            `npx agenticuix@latest add ${c.name}`,
+            `This is a Pro component: it needs a Smart UI Pro licence on this computer (npx agenticuix@latest login <key>, or activate_license). Plans: ${PRICING}`,
             "",
             `Docs: ${DOCS}/#/components/${c.name}`,
         );
@@ -65,8 +65,8 @@ export function componentDetails(c: Component): string {
     out.push(
         "",
         "## Add it to a project",
-        "Package: npm install @windesign-ds/react @windesign-ds/styles",
-        `Or copy the source: npx windesign-ds@latest add ${c.name}`,
+        "Package: npm install @agenticuix/react @agenticuix/styles",
+        `Or copy the source: npx agenticuix@latest add ${c.name}`,
         `   (copies ${c.files.length} file${c.files.length === 1 ? "" : "s"}${packages.length ? ` and installs ${packages.join(", ")}` : ""})`,
         "",
         `Docs: ${DOCS}/#/components/${c.name}`,

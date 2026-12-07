@@ -1,4 +1,4 @@
-import { Card, CardPanel, Carousel, CarouselItem, Chip, cx, useTheme } from "@windesign-ds/react";
+import { Card, CardPanel, Carousel, CarouselItem, Chip, cx, useTheme } from "@agenticuix/react";
 
 /**
  * The dashboards built with the system, one at a time in a carousel that

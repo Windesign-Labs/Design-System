@@ -36,7 +36,7 @@ before(async () => {
     log: () => {},
   });
   const licenseUrl = await listen(licenseServer);
-  const env = { ...process.env, WINDESIGN_CONFIG_DIR: configDir, WINDESIGN_LICENSE_SERVER: licenseUrl, WINDESIGN_LICENSE_KEY: "" };
+  const env = { ...process.env, AGENTICUIX_CONFIG_DIR: configDir, AGENTICUIX_LICENSE_SERVER: licenseUrl, AGENTICUIX_LICENSE_KEY: "" };
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], stderr: "ignore", env }));
 });
 after(async () => {
@@ -80,7 +80,7 @@ test("get_component returns props, an example and how to add it, by any name", a
   assert.match(text, /- value: number/);
   assert.match(text, /- format\?: NumberFormatOptions/);
   assert.match(text, /## Example[\s\S]*<AnimatedNumber/);
-  assert.match(text, /npx windesign-ds@latest add animated-number/);
+  assert.match(text, /npx agenticuix@latest add animated-number/);
   // Animated Number is Pro: the answer says so and how to unlock it.
   assert.match(text, /Smart UI Pro/);
   const free = (await call("get_component", { name: "context-menu" })).text;
@@ -110,10 +110,10 @@ test("get_tokens returns the semantic utilities, filtered by kind", async () => 
 test("get_rules and get_setup return the guides", async () => {
   assert.match((await call("get_rules")).text, /Never write hex/);
   const vite = (await call("get_setup", { framework: "vite" })).text;
-  assert.match(vite, /npm install @windesign-ds\/react @windesign-ds\/styles/);
-  assert.match(vite, /@source "\.\.\/node_modules\/@windesign-ds\/react\/dist"/);
+  assert.match(vite, /npm install @agenticuix\/react @agenticuix\/styles/);
+  assert.match(vite, /@source "\.\.\/node_modules\/@agenticuix\/react\/dist"/);
   const next = (await call("get_setup", { framework: "next", method: "cli" })).text;
-  assert.match(next, /npx windesign-ds@latest add/);
+  assert.match(next, /npx agenticuix@latest add/);
   assert.match(next, /app\/layout\.tsx/);
 });
 
@@ -143,7 +143,7 @@ test("the agentic setup needs Smart UI Pro, and works once a licence is active",
   assert.match(start, /corner radius/i);
   assert.match(start, /Design manager/);
   assert.match((await call("get_motion_rules")).text, /duration-\(--ds-motion-duration-move\)/);
-  assert.match((await call("get_review_checklist")).text, /npx windesign-ds check/);
+  assert.match((await call("get_review_checklist")).text, /npx agenticuix check/);
   assert.match((await call("get_design_principles")).text, /One accent, few places/);
 
   assert.match((await call("deactivate_license")).text, /Logged out/);

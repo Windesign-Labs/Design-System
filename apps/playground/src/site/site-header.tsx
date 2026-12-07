@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@windesign-ds/react";
+import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@agenticuix/react";
 import {
   Badge,
   CommandGroup,
@@ -12,7 +12,7 @@ import {
   cx,
   focusRingNative,
   useTheme,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";

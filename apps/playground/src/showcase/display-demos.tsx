@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, CloudArrowUpIcon, CopyButton, FolderOpenIcon, GitCommitIcon, InboxIcon, MoreHorizontalIcon, SearchIcon } from "@windesign-ds/react";
+import { CheckIcon, CloudArrowUpIcon, CopyButton, FolderOpenIcon, GitCommitIcon, InboxIcon, MoreHorizontalIcon, SearchIcon } from "@agenticuix/react";
 import {
   Accordion,
   AccordionItem,
@@ -33,7 +33,7 @@ import {
   Timeline,
   TimelineItem,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { Selection } from "react-aria-components";
 import type { CatalogEntry } from "./catalog";
 

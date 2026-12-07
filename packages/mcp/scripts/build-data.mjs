@@ -28,12 +28,12 @@ const posix = (p) => p.split("\\").join("/");
 /* ── 1. The CLI's registry: every entry, its exports, files and packages ── */
 
 // Always rebuild it, so the MCP data never lags behind the source.
-execFileSync(process.execPath, [join(cliRoot, "scripts/build-registry.mjs")], { stdio: "inherit" });
+execFileSync(process.execPath, [join(cliRoot, "scripts/build-registry.mjs"), ...process.argv.slice(2)], { stdio: "inherit" });
 const registry = JSON.parse(readFileSync(registryFile, "utf8"));
 
 /* ── 2. Props and descriptions, from the TypeScript types ───────────────── */
 
-const program = ts.createProgram([join(srcRoot, "index.ts")], {
+const program = ts.createProgram([join(srcRoot, "all.ts")], {
   target: ts.ScriptTarget.ES2022,
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -43,7 +43,7 @@ const program = ts.createProgram([join(srcRoot, "index.ts")], {
   noEmit: true,
 });
 const checker = program.getTypeChecker();
-const index = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "index.ts")));
+const index = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "all.ts")));
 const ownFile = (node) => posix(node.getSourceFile().fileName).startsWith(posix(srcRoot));
 const docOf = (symbol) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, " ").trim();
 const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
@@ -167,7 +167,7 @@ write("tokens.json", { groups: tokens });
 
 const withProps = components.filter((c) => c.api.some((a) => a.props?.length)).length;
 const withExample = components.filter((c) => c.example).length;
-console.log(`@windesign-ds/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
+console.log(`@agenticuix/mcp: ${components.length} components (${withProps} with props, ${withExample} with examples), ${tokens.length} token groups`);
 
 /* ── The design-team rules ─────────────────────────────────────────────── */
 

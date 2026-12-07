@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button as AriaButton } from "react-aria-components";
-import { Tooltip, TooltipTrigger, cx, focusRing, useTheme } from "@windesign-ds/react";
+import { Tooltip, TooltipTrigger, cx, focusRing, useTheme } from "@agenticuix/react";
 import type { AgentModel, MascotScene } from "./mascot-scene";
 
 /**

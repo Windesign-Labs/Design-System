@@ -11,7 +11,7 @@ npm run build      # out/ only
 `npm run icons` also works from the repository root. It writes one file per
 icon to `packages/react/src/icons/generated`, each with four components:
 `MailIcon`, `MailDuotoneIcon`, `MailTwotoneIcon` and `MailSolidIcon`. They are
-exported from `@windesign-ds/react`, and a bundler keeps only the ones used.
+exported from `@agenticuix/react`, and a bundler keeps only the ones used.
 `node react.mjs --corner pillow` (or `standard`, `sharp`) emits another corner style.
 
 ## When a design needs an icon

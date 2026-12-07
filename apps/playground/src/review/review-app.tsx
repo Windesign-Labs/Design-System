@@ -18,8 +18,8 @@ import {
   toast,
   useTheme,
   type SideNavSection,
-} from "@windesign-ds/react";
-import { ArrowLeftIcon, ArrowRightIcon, MoonIcon, SunIcon } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import { ArrowLeftIcon, ArrowRightIcon, MoonIcon, SunIcon } from "@agenticuix/react";
 import { CATALOG, GROUPS, type CatalogEntry, type Group } from "../showcase/catalog";
 
 /* The review page: every component, basic to advanced, with its live demo and a

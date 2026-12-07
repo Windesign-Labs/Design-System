@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AutomationList, MemoryList, SourceIndex, ToolAccess, type Automation, type KnowledgeSource, type Memory, type ToolConnection } from "@windesign-ds/react";
+import { AutomationList, MemoryList, SourceIndex, ToolAccess, type Automation, type KnowledgeSource, type Memory, type ToolConnection } from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only: names, numbers and tools are made up for the demos. */

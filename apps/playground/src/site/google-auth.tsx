@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { LogOutIcon, ShapesIcon, UserSettingsIcon, UserShieldIcon } from "@windesign-ds/react";
+import { LogOutIcon, ShapesIcon, UserSettingsIcon, UserShieldIcon } from "@agenticuix/react";
 import { Button as AriaButton } from "react-aria-components";
-import { Avatar, Button, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SocialButton, Text, cx, focusRingNative, toast } from "@windesign-ds/react";
-import type { SocialBrand } from "@windesign-ds/react";
+import { Avatar, Button, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SocialButton, Text, cx, focusRingNative, toast } from "@agenticuix/react";
+import type { SocialBrand } from "@agenticuix/react";
 
 /**
  * Google sign-in for the playground, on Google Identity Services.

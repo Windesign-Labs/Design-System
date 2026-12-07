@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FolderIcon, HomeIcon } from "@windesign-ds/react";
+import { FolderIcon, HomeIcon } from "@agenticuix/react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -17,8 +17,8 @@ import {
   TableRow,
   Text,
   toast,
-} from "@windesign-ds/react";
-import type { ComposerMessage } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { ComposerMessage } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { TemplateFrame, TemplatePreview } from "./templates-demos";
 

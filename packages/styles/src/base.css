@@ -1,4 +1,4 @@
-/* Base document styles. Framework-agnostic: needs only @windesign-ds/tokens/css. */
+/* Base document styles. Framework-agnostic: needs only @agenticuix/tokens/css. */
 @layer base {
   /* Every button gives under the finger. Zero specificity (:where), so a
      component that styles its own press (press-motion, a sliding group that

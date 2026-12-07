@@ -11,12 +11,12 @@ import { createLicenseServer } from "../../../apps/license-server/server.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const bin = join(root, "bin/windesign-ds.mjs");
+const bin = join(root, "bin/agenticuix.mjs");
 const registry = JSON.parse(readFileSync(join(root, "registry/index.json"), "utf8"));
 
 // Every run gets its own empty licence folder, so a licence on this machine never leaks in.
 const noLicence = mkdtempSync(join(tmpdir(), "windesign-licence-none-"));
-const baseEnv = { ...process.env, NO_COLOR: "1", WINDESIGN_CONFIG_DIR: noLicence, WINDESIGN_LICENSE_KEY: "" };
+const baseEnv = { ...process.env, NO_COLOR: "1", AGENTICUIX_CONFIG_DIR: noLicence, AGENTICUIX_LICENSE_KEY: "" };
 const run = (cwd, ...args) => spawnSync(process.execPath, [bin, ...args, "--cwd", cwd], { encoding: "utf8", env: baseEnv });
 
 /* A real licence server (apps/license-server) in front of a stand-in for Dodo. */
@@ -50,7 +50,7 @@ async function runPro(cwd, configDir, ...args) {
   try {
     const { stdout, stderr } = await promisify(execFile)(process.execPath, [bin, ...args, "--cwd", cwd], {
       encoding: "utf8",
-      env: { ...baseEnv, WINDESIGN_CONFIG_DIR: configDir, WINDESIGN_LICENSE_SERVER: licenseUrl },
+      env: { ...baseEnv, AGENTICUIX_CONFIG_DIR: configDir, AGENTICUIX_LICENSE_SERVER: licenseUrl },
     });
     return { status: 0, stdout, stderr };
   } catch (error) {
@@ -61,7 +61,7 @@ async function runPro(cwd, configDir, ...args) {
 /** A project that already has every package, so `add` never calls a package manager. */
 function project() {
   const dir = mkdtempSync(join(tmpdir(), "windesign-cli-"));
-  const deps = { react: "^19.2.0", "react-dom": "^19.2.0", tailwindcss: "^4.1.0", "@windesign-ds/styles": "^0.1.0" };
+  const deps = { react: "^19.2.0", "react-dom": "^19.2.0", tailwindcss: "^4.1.0", "@agenticuix/styles": "^0.1.0" };
   writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "app", dependencies: deps }));
   mkdirSync(join(dir, "src"));
   writeFileSync(join(dir, "src/index.css"), '@import "tailwindcss";\n');
@@ -79,7 +79,7 @@ test("every registry file exists and every item has files", () => {
 test("items never depend on React itself or on the published package", () => {
   for (const item of registry.items) {
     assert.ok(!("react" in item.dependencies) && !("react-dom" in item.dependencies), item.name);
-    assert.ok(!Object.keys(item.dependencies).some((d) => d.startsWith("@windesign-ds/")), item.name);
+    assert.ok(!Object.keys(item.dependencies).some((d) => d.startsWith("@agenticuix/")), item.name);
   }
 });
 
@@ -88,7 +88,7 @@ test("init adds the theme to the CSS file and saves the config", () => {
   try {
     const r = run(dir, "init", "--yes");
     assert.equal(r.status, 0, r.stderr);
-    assert.match(readFileSync(join(dir, "src/index.css"), "utf8"), /@import "tailwindcss";\n@import "@windesign-ds\/styles\/fonts\.css";\n@import "@windesign-ds\/styles\/tailwind\.css";/);
+    assert.match(readFileSync(join(dir, "src/index.css"), "utf8"), /@import "tailwindcss";\n@import "@agenticuix\/styles\/fonts\.css";\n@import "@agenticuix\/styles\/tailwind\.css";/);
     const config = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
     assert.equal(config.path, "src/components/windesign");
     assert.equal(config.css, "src/index.css");

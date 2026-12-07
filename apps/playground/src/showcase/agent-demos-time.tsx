@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { BagIcon, DollarCircleIcon, SparklesIcon, TimerIcon, UserPlusIcon } from "@windesign-ds/react";
+import { BagIcon, DollarCircleIcon, SparklesIcon, TimerIcon, UserPlusIcon } from "@agenticuix/react";
 import {
   Button, HealthScore, MeetingCard, PaceChart, PeriodStats, Schedule, Select, SelectItem, SegmentedControl, SegmentedControlItem, SmartDatePicker,
   type HealthFactor, type ScheduleEvent, type ScheduleSuggestion,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only. */

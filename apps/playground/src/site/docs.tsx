@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeftIcon, ArrowRightIcon } from "@windesign-ds/react";
-import { Card, CardPanel, Link, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, focusRingNative } from "@windesign-ds/react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@agenticuix/react";
+import { Card, CardPanel, Link, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, focusRingNative } from "@agenticuix/react";
 import { AgentTeam } from "./agent-team";
 import { DOC_PAGES } from "./docs-content";
 import type { DocPage } from "./docs-content";

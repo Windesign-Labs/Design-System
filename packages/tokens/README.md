@@ -1,4 +1,4 @@
-# @windesign-ds/tokens
+# @agenticuix/tokens
 
 The Windesign design tokens, written in the [DTCG](https://www.designtokens.org/)
 format and built with Style Dictionary into CSS custom properties and flat JSON.
@@ -7,19 +7,19 @@ Primitives (colour ramps, spacing, radii, type, motion) feed semantic tokens
 modes, in the Smooth design theme.
 
 ```sh
-npm install @windesign-ds/tokens
+npm install @agenticuix/tokens
 ```
 
 ```css
-@import "@windesign-ds/tokens/css"; /* every --ds-* variable, light and dark */
+@import "@agenticuix/tokens/css"; /* every --ds-* variable, light and dark */
 ```
 
 ```js
 // Resolved values per mode: light and dark.
-import light from "@windesign-ds/tokens/json/light.json" with { type: "json" };
+import light from "@agenticuix/tokens/json/light.json" with { type: "json" };
 ```
 
-Most apps don't import this directly: `@windesign-ds/styles` loads it and maps the
+Most apps don't import this directly: `@agenticuix/styles` loads it and maps the
 tokens onto Tailwind CSS utilities.
 
 MIT licence.

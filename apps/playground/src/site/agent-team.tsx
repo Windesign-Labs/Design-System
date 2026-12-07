@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { CheckIcon, PauseIcon, PlayIcon, RefreshIcon } from "@windesign-ds/react";
-import { Avatar, Button, Card, CardHeader, CardPanel, Chip, SegmentedControl, SegmentedControlItem, Spinner, StatusDot } from "@windesign-ds/react";
+import { CheckIcon, PauseIcon, PlayIcon, RefreshIcon } from "@agenticuix/react";
+import { Avatar, Button, Card, CardHeader, CardPanel, Chip, SegmentedControl, SegmentedControlItem, Spinner, StatusDot } from "@agenticuix/react";
 
 /**
  * The design team, as a live demo: five agents in their hierarchy, each
@@ -67,7 +67,7 @@ const STEPS: Step[] = [
     [0, "Build zip ready. Waiting for you to deploy"],
   ] },
   { id: "qa1", gate: 7, role: "qa", label: "Visual QA", dur: 4600, events: [
-    [0, "windesign-ds check: light and dark, 1440 and 390"],
+    [0, "agenticuix check: light and dark, 1440 and 390"],
     [1800, "Found: amount column clips at 390px"],
     [3000, "Found: Export button hover is invisible in dark"],
   ] },

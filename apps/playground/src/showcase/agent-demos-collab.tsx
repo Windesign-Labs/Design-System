@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { BoldIcon, CalendarIcon, ChatIcon, CodeIcon, CopyIcon, CornerUpLeftIcon, EditIcon, FileTextIcon, GridIcon, ItalicIcon, LinkIcon, ListIcon, SparklesIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon } from "@windesign-ds/react";
+import { BoldIcon, CalendarIcon, ChatIcon, CodeIcon, CopyIcon, CornerUpLeftIcon, EditIcon, FileTextIcon, GridIcon, ItalicIcon, LinkIcon, ListIcon, SparklesIcon, TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TrashIcon, UnderlineIcon } from "@agenticuix/react";
 import {
   AgentInbox, AgentSearch, AlertDialog, Banner, BriefForm, CommentThread, ContextMenu, ContextMenuArea, IconButton, Menu, MenuItem, MenuSection, MenuSeparator,
   PersonCard, ProfileMenu, SegmentedControl, SegmentedControlItem, SpendLimit, StreamingReply, SubmenuTrigger, Tooltip, TooltipTrigger,
   type BannerTone, type InboxItem, type Person, type ThemeChoice,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only: made-up people, projects and numbers. */

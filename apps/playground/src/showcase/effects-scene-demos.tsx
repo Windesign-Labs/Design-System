@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { ReactNode } from "react";
-import { BotIcon, ChatIcon, CloudIcon, CodeIcon, DatabaseIcon, FileTextIcon, GitBranchIcon, ImageIcon, MailIcon, ShieldCheckIcon, SparklesIcon, TerminalIcon } from "@windesign-ds/react";
+import { BotIcon, ChatIcon, CloudIcon, CodeIcon, DatabaseIcon, FileTextIcon, GitBranchIcon, ImageIcon, MailIcon, ShieldCheckIcon, SparklesIcon, TerminalIcon } from "@agenticuix/react";
 import {
   AnimatedBeam,
   AuroraBackground,
@@ -28,8 +28,8 @@ import {
   TargetCursor,
   TiltedMarquee,
   WorldMap,
-} from "@windesign-ds/react";
-import type { IconComponent } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import type { IconComponent } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 import { Art, Stage, StageTitle, effect } from "./effects-kit";
 

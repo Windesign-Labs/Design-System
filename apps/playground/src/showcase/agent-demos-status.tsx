@@ -3,8 +3,8 @@ import {
   ActivityPill, AgentHierarchy, AgentSwimlanes, Button, ContextMeter, ParallelAgents, RunInbox, SegmentedControl, SegmentedControlItem, SpanWaterfall, SpendMeter,
   StepLoader, StepTimeline, ThinkingIndicator, JobToast, Toaster, createToastQueue, WebSearch, ThinkingSteps, ThoughtLog,
   type AgentNode, type JobState, type ResearchStep, type ThinkingStep, type ContextMeterPart, type CrewAgent, type CrewHandoff, type InboxRun, type Lane, type LoaderMarkVariant, type Span, type ThinkingVariant, type TimelineStep,
-} from "@windesign-ds/react";
-import { StopSolidIcon } from "@windesign-ds/react";
+} from "@agenticuix/react";
+import { StopSolidIcon } from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only. */

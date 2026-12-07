@@ -142,7 +142,7 @@ export function createLicenseServer({
       if (instanceId && !INSTANCE.test(instanceId)) return send(res, 400, { error: "Bad instance id." }, corsHeaders());
 
       if (path === "/v1/license/activate") {
-        const name = String(body.name ?? "windesign-ds").slice(0, 100);
+        const name = String(body.name ?? "agenticuix").slice(0, 100);
         const { status, data } = await dodo("/licenses/activate", { license_key: key, name });
         log({ event: "activate", key: tail(key), status });
         if (status === 200 || status === 201) {
@@ -154,7 +154,7 @@ export function createLicenseServer({
             : status === 403
               ? "This licence isn't active (refunded, disabled or expired)."
               : status === 422
-                ? "This licence is already on as many computers as it allows. Run `windesign-ds logout` on one you no longer use."
+                ? "This licence is already on as many computers as it allows. Run `agenticuix logout` on one you no longer use."
                 : (data.message ?? "Couldn't reach the licence service.");
         return send(res, status >= 400 && status < 500 ? status : 502, { error }, corsHeaders());
       }
@@ -184,7 +184,7 @@ export function createLicenseServer({
       const key = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
       const instanceHeader = req.headers["x-license-instance"];
       const instanceId = instanceHeader ? String(instanceHeader) : undefined;
-      if (!KEY.test(key)) return send(res, 401, { error: "Smart UI Pro needs a licence. Run `npx windesign-ds login <key>`." });
+      if (!KEY.test(key)) return send(res, 401, { error: "Smart UI Pro needs a licence. Run `npx agenticuix login <key>`." });
       if (instanceId && !INSTANCE.test(instanceId)) return send(res, 400, { error: "Bad instance id." });
       if (limited(req)) return send(res, 429, { error: "Too many requests. Try again in a minute." });
       const body = proFile(kind, name);

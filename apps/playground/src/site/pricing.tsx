@@ -1,5 +1,5 @@
-import { ArrowRightIcon, CheckIcon, MinusIcon } from "@windesign-ds/react";
-import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@windesign-ds/react";
+import { ArrowRightIcon, CheckIcon, MinusIcon } from "@agenticuix/react";
+import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
 import tier from "../../../../tools/pro/tier.json";
 import { CATALOG } from "../showcase/catalog";
 import type { Group } from "../showcase/catalog";
@@ -251,7 +251,7 @@ export function Faq({ limit }: { limit?: number }) {
 const HOW: { title: string; text: string }[] = [
   { title: "Start free", text: "Install from npm or with the CLI. No account, no card, no key." },
   { title: "Buy once", text: "Pro is a single payment. Nothing renews by itself." },
-  { title: "Activate", text: "Run npx windesign-ds login with the key from your email. It unlocks Pro in the CLI and the MCP server." },
+  { title: "Activate", text: "Run npx agenticuix login with the key from your email. It unlocks Pro in the CLI and the MCP server." },
   { title: "Keep it", text: "What you installed stays yours, even after the update period ends." },
 ];
 

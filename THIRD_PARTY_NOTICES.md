@@ -128,6 +128,6 @@ SOFTWARE.
 
 ## Fonts
 
-`@windesign-ds/styles/fonts.css` loads Fraunces, Instrument Sans, DM Sans, Inter and
+`@agenticuix/styles/fonts.css` loads Fraunces, Instrument Sans, DM Sans, Inter and
 JetBrains Mono through Fontsource. All are under the SIL Open Font License 1.1,
 shipped with each `@fontsource-variable/*` package.

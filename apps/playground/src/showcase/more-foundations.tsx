@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import tailwindBridge from "@windesign-ds/styles/tailwind.css?raw";
-import lightTokens from "@windesign-ds/tokens/json/light.json";
-import { ArrowRightIcon, BellIcon, CalendarIcon, CheckIcon, ClockIcon, CloseIcon, DownloadIcon, EditIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, FilterIcon, FolderIcon, HeartIcon, HomeIcon, ImageIcon, InfoCircleIcon, LinkIcon, LockIcon, MailIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, SettingsIcon, ShareIcon, StarIcon, TrashIcon, UploadIcon, UserIcon } from "@windesign-ds/react";
-import { AccentPicker, Button, Grid, Stack, Text, ThemeScope, cx, useTheme } from "@windesign-ds/react";
+import tailwindBridge from "@agenticuix/styles/tailwind.css?raw";
+import lightTokens from "@agenticuix/tokens/json/light.json";
+import { ArrowRightIcon, BellIcon, CalendarIcon, CheckIcon, ClockIcon, CloseIcon, DownloadIcon, EditIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, FilterIcon, FolderIcon, HeartIcon, HomeIcon, ImageIcon, InfoCircleIcon, LinkIcon, LockIcon, MailIcon, MoreHorizontalIcon, PlusIcon, SearchIcon, SettingsIcon, ShareIcon, StarIcon, TrashIcon, UploadIcon, UserIcon } from "@agenticuix/react";
+import { AccentPicker, Button, Grid, Stack, Text, ThemeScope, cx, useTheme } from "@agenticuix/react";
 import { CodeBlock } from "../site/gated-code";
 import { AccentSpecimen } from "../site/accent-section";
 
@@ -11,7 +11,7 @@ const centreOf = (el: Element) => {
   const r = el.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
-import type { IconComponent, ThemeChoice } from "@windesign-ds/react";
+import type { IconComponent, ThemeChoice } from "@agenticuix/react";
 
 /**
  * More foundation pages: spacing, radius, elevation, motion, icons,
@@ -368,8 +368,8 @@ const ICONS: [string, IconComponent][] = [
   ["User", UserIcon],
 ];
 
-const ICON_USAGE = `import { DownloadIcon } from "@windesign-ds/react";
-import { Button } from "@windesign-ds/react";
+const ICON_USAGE = `import { DownloadIcon } from "@agenticuix/react";
+import { Button } from "@agenticuix/react";
 
 // Pass the component, not an element: the button sizes it.
 <Button leadingIcon={DownloadIcon}>Export</Button>
@@ -383,7 +383,7 @@ import { Button } from "@windesign-ds/react";
 export function IconsFoundation() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-8">
-      <Section title="Set" blurb="Icons come from Smart Icons, our own set: 24px grid, 1.5 stroke, squircle corners on closed shapes. Each is imported on its own from @windesign-ds/react, so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
+      <Section title="Set" blurb="Icons come from Smart Icons, our own set: 24px grid, 1.5 stroke, squircle corners on closed shapes. Each is imported on its own from @agenticuix/react, so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
         <Grid minItemWidth={112} gap={2}>
           {ICONS.map(([name, Icon]) => (
             <div key={name} className="flex flex-col items-center gap-2 rounded-surface border border-line bg-surface px-2 py-4">
@@ -489,7 +489,7 @@ export function BreakpointsPreview() {
 /*                                   Theming                                  */
 /* -------------------------------------------------------------------------- */
 
-const THEME_USAGE = `import { AccentPicker, ThemeProvider, ThemeScope, useTheme } from "@windesign-ds/react";
+const THEME_USAGE = `import { AccentPicker, ThemeProvider, ThemeScope, useTheme } from "@agenticuix/react";
 
 <ThemeProvider defaultTheme="light">
   <App />

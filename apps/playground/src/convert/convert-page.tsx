@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AgentProgress, Alert, Button, CopyButton, FileUpload, MoonIcon, SegmentedControl, SegmentedControlItem, SunIcon, cx } from "@windesign-ds/react";
+import { AgentProgress, Alert, Button, CopyButton, FileUpload, MoonIcon, SegmentedControl, SegmentedControlItem, SunIcon, cx } from "@agenticuix/react";
 import { normalizeLayout } from "../../../convert-api/layout-schema.mjs";
 import type { Layout } from "../../../convert-api/layout-schema.mjs";
 import { LayoutView } from "./layout-view";

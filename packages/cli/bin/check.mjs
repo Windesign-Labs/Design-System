@@ -1,4 +1,4 @@
-// windesign-ds check <url>: the visual QA run after every deploy
+// agenticuix check <url>: the visual QA run after every deploy
 // (rules/visual-qa.md). Opens each page in light and dark, at desktop and
 // phone width, and fails on what a design lead would send back: sideways
 // scroll, clipped text, text touching edges, invisible, loud or instant
@@ -329,6 +329,6 @@ export async function check({ url, cwd, pages, themes, widths, out, ignore, log,
   writeFileSync(join(out, "report.json"), `${JSON.stringify({ url, at: new Date().toISOString(), runs: report }, null, 2)}\n`);
   const total = report.reduce((n, r) => n + r.findings.length, 0);
   log(`\n${total ? red(`✖ ${total} issue(s)`) : green("✓ No issues")}  ${dim(`screenshots and report.json in ${out}`)}`);
-  if (total) log(`Fix them, deploy, and run ${cyan("npx windesign-ds check")} again. Reviewed exceptions go in windesign.json → check.ignore.\n`);
+  if (total) log(`Fix them, deploy, and run ${cyan("npx agenticuix check")} again. Reviewed exceptions go in windesign.json → check.ignore.\n`);
   return total ? 1 : 0;
 }

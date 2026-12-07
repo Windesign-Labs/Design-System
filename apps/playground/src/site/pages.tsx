@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { AccessibilityIcon, ArrowLeftIcon, ArrowRightIcon, ContrastIcon, DropletIcon, ExternalLinkIcon, LayersIcon, PaletteIcon, SearchIcon } from "@windesign-ds/react";
+import { AccessibilityIcon, ArrowLeftIcon, ArrowRightIcon, ContrastIcon, DropletIcon, ExternalLinkIcon, LayersIcon, PaletteIcon, SearchIcon } from "@agenticuix/react";
 import {
   Badge,
   Breadcrumb,
@@ -19,9 +19,9 @@ import {
   TableOfContents,
   cx,
   focusRingNative,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { CodeBlock } from "./gated-code";
-import type { IconComponent } from "@windesign-ds/react";
+import type { IconComponent } from "@agenticuix/react";
 import { CATALOG, GROUPS } from "../showcase/catalog";
 import { PreviewWindow } from "../showcase/fit-preview";
 import type { CatalogEntry, Group } from "../showcase/catalog";
@@ -201,18 +201,18 @@ const STEPS: { title: string; text: string; file: string; language: string; code
     file: "src/styles.css",
     language: "css",
     code: `@import "tailwindcss";
-@import "@windesign-ds/styles/fonts.css";
-@import "@windesign-ds/styles/tailwind.css";
+@import "@agenticuix/styles/fonts.css";
+@import "@agenticuix/styles/tailwind.css";
 
 /* Let Tailwind see the classes the components use. */
-@source "../node_modules/@windesign-ds/react/dist";`,
+@source "../node_modules/@agenticuix/react/dist";`,
   },
   {
     title: "Wrap the app",
     text: "ThemeProvider applies the theme and accent, and remembers each choice between visits.",
     file: "src/main.tsx",
     language: "tsx",
-    code: `import { ThemeProvider } from "@windesign-ds/react";
+    code: `import { ThemeProvider } from "@agenticuix/react";
 import "./styles.css";
 
 createRoot(root).render(
@@ -223,10 +223,10 @@ createRoot(root).render(
   },
   {
     title: "Use the components",
-    text: "Import from @windesign-ds/react. Behaviour comes from React Aria, so keyboard and screen reader support come with it.",
+    text: "Import from @agenticuix/react. Behaviour comes from React Aria, so keyboard and screen reader support come with it.",
     file: "src/save-bar.tsx",
     language: "tsx",
-    code: `import { Button } from "@windesign-ds/react";
+    code: `import { Button } from "@agenticuix/react";
 
 export function SaveBar({ onSave }: { onSave: () => void }) {
   return <Button onPress={onSave}>Save changes</Button>;
@@ -240,7 +240,7 @@ export function QuickStart() {
       <SectionHeading
         id="quick-start"
         title="Quick start"
-        description="Install @windesign-ds/react and @windesign-ds/styles from npm (Tailwind CSS v4 and React 19), then three steps put them in an app. Or copy single components in as source with npx windesign-ds@latest add <name>."
+        description="Install @agenticuix/react and @agenticuix/styles from npm (Tailwind CSS v4 and React 19), then three steps put them in an app. Or copy single components in as source with npx agenticuix@latest add <name>."
       />
       <ol className="flex flex-col">
         {STEPS.map((step, i) => (
@@ -413,7 +413,7 @@ function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
         )}
         <div className="flex flex-col gap-0.5">
           <dt className="text-fg-secondary">Package</dt>
-          <dd className="font-code text-caption text-fg">@windesign-ds/react</dd>
+          <dd className="font-code text-caption text-fg">@agenticuix/react</dd>
         </div>
         {source && (
           <div className="flex flex-col gap-0.5">
@@ -464,7 +464,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
   const Demo = entry.demo ?? entry.preview;
   const isFoundation = entry.group === "Foundations";
   const isTemplate = entry.group === "Templates";
-  const snippet = entry.imports.length ? `import { ${entry.imports.join(", ")} } from "@windesign-ds/react";` : "";
+  const snippet = entry.imports.length ? `import { ${entry.imports.join(", ")} } from "@agenticuix/react";` : "";
   const source = sourceUrl(entry);
   const siblings = entriesIn(entry.group);
   const at = siblings.indexOf(entry);
@@ -531,7 +531,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
             <div className="flex flex-col gap-3">
               <h3 className="text-body-md-strong text-fg">Or install the package</h3>
               <p className="text-body-md text-fg-secondary">Keep the components in node_modules and update them with the package.</p>
-              <InstallCommand label="Install the package" command={(m) => installCommand(m, "@windesign-ds/react @windesign-ds/styles")} />
+              <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />
               <CodeBlock code={snippet} language="tsx" />
             </div>
           </section>

@@ -5,8 +5,8 @@
 // (e.g. "AnimatedNumber" → "animated-number"). Its files are the modules that
 // define what it imports, plus every module those reach through relative
 // imports (cx, focus-ring recipes, motion tokens…). Bare imports become the
-// npm packages the item needs, with the version ranges @windesign-ds/react uses.
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+// npm packages the item needs, with the version ranges @agenticuix/react uses.
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -35,7 +35,16 @@ const kebab = (s) =>
 
 /* ── 1. Which file defines each export of the package ───────────────────── */
 
-const program = ts.createProgram([join(srcRoot, "index.ts")], {
+// all.ts is the free index plus Smart UI Pro (pro.ts, from the private repo via
+// tools/pro/overlay.mjs). Without the Pro checkout pro.ts is a stub and the Pro
+// entries can't be built, which is fine for a free build but not for a release.
+const proManifest = join(srcRoot, "pro-files.json");
+const hasPro = existsSync(proManifest) && JSON.parse(readFileSync(proManifest, "utf8")).pro === true;
+if (!hasPro && process.argv.includes("--require-pro")) {
+  console.error("agenticuix registry: Smart UI Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
+  process.exit(1);
+}
+const program = ts.createProgram([join(srcRoot, "all.ts")], {
   target: ts.ScriptTarget.ES2022,
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -44,7 +53,7 @@ const program = ts.createProgram([join(srcRoot, "index.ts")], {
   noEmit: true,
 });
 const checker = program.getTypeChecker();
-const indexSymbol = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "index.ts")));
+const indexSymbol = checker.getSymbolAtLocation(program.getSourceFile(join(srcRoot, "all.ts")));
 /** @type {Map<string, string>} export name → defining file, relative to src */
 const exportFile = new Map();
 for (const symbol of checker.getExportsOfModule(indexSymbol)) {
@@ -103,7 +112,7 @@ const closure = (entryFiles) => {
   const dependencies = {};
   for (const p of [...packages].sort()) {
     if (PEERS.has(p)) continue;
-    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @windesign-ds/react`);
+    if (!VERSIONS[p]) throw new Error(`${p} is imported but isn't a dependency of @agenticuix/react`);
     dependencies[p] = VERSIONS[p];
   }
   return { files: [...files].sort(), dependencies };
@@ -204,7 +213,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       version: reactPkg.version,
-      styles: { name: "@windesign-ds/styles", version: stylesVersion },
+      styles: { name: "@agenticuix/styles", version: stylesVersion },
       items: freeItems,
       exports: freeExports,
       pro: {
@@ -230,11 +239,11 @@ for (const [name, e] of Object.entries(proExports)) writeFileSync(join(outPro, "
 // The design-team rules (intake, motion, visual QA…) are part of the agentic
 // setup, which is Pro: a licensed `init` puts them in the project.
 const rulesDir = join(srcRoot, "../rules");
-const rules = Object.fromEntries(readdirSync(rulesDir).filter((f) => f.endsWith(".md")).map((f) => [f, readFileSync(join(rulesDir, f), "utf8")]));
+const rules = Object.fromEntries((existsSync(rulesDir) ? readdirSync(rulesDir) : []).filter((f) => f.endsWith(".md")).map((f) => [f, readFileSync(join(rulesDir, f), "utf8")]));
 writeFileSync(join(outPro, "rules.json"), JSON.stringify({ version: reactPkg.version, contents: rules }));
 writeFileSync(join(outPro, "index.json"), JSON.stringify({ version: reactPkg.version, items: proItems.map((i) => i.name), exports: Object.keys(proExports) }));
 
 console.log(
-  `windesign-ds registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
+  `agenticuix registry: ${freeItems.length} free + ${proItems.length} Pro entries, ${Object.keys(freeExports).length} free + ${Object.keys(proExports).length} Pro exports, ${freeFiles.size} free files`,
 );
 if (skipped.length) console.log(`  (no source to copy for: ${skipped.join(", ")})`);

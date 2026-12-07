@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { BookOpenIcon, ExternalLinkIcon, ListCheckIcon, PaletteIcon, SearchIcon, ShapesIcon, TerminalIcon } from "@windesign-ds/react";
-import { Link, LinkButton, PillTab, PillTabList } from "@windesign-ds/react";
+import { BookOpenIcon, ExternalLinkIcon, ListCheckIcon, PaletteIcon, SearchIcon, ShapesIcon, TerminalIcon } from "@agenticuix/react";
+import { Link, LinkButton, PillTab, PillTabList } from "@agenticuix/react";
 import { CodeBlock } from "./gated-code";
-import type { IconComponent } from "@windesign-ds/react";
+import type { IconComponent } from "@agenticuix/react";
 import { InstallCommand, cliCommand } from "./install-command";
 import { REPO_URL, SITE_NAME } from "./meta";
 import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
  * #/ai: how to use Windesign from an AI coding tool. The MCP server
- * (@windesign-ds/mcp) tells the tool which components exist, their props and
+ * (@agenticuix/mcp) tells the tool which components exist, their props and
  * examples, the allowed classes and the rules; the CLI copies components in.
  */
 
@@ -20,7 +20,7 @@ const CLIENTS = [
     note: "Run once in your project's terminal:",
     file: undefined,
     language: "bash",
-    code: "claude mcp add windesign -- npx -y @windesign-ds/mcp",
+    code: "claude mcp add windesign -- npx -y @agenticuix/mcp",
   },
   {
     id: "cursor",
@@ -30,7 +30,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "windesign": { "command": "npx", "args": ["-y", "@windesign-ds/mcp"] }
+    "windesign": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -42,7 +42,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "servers": {
-    "windesign": { "type": "stdio", "command": "npx", "args": ["-y", "@windesign-ds/mcp"] }
+    "windesign": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -54,7 +54,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "windesign": { "command": "npx", "args": ["-y", "@windesign-ds/mcp"] }
+    "windesign": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -106,8 +106,8 @@ export function AiPage() {
         lead="Connect your AI coding tool to the MCP server and it builds with the real components, their props and the system's tokens, and doesn't guess."
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <LinkButton href="https://www.npmjs.com/package/@windesign-ds/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={ExternalLinkIcon}>
-            @windesign-ds/mcp on npm
+          <LinkButton href="https://www.npmjs.com/package/@agenticuix/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={ExternalLinkIcon}>
+            @agenticuix/mcp on npm
           </LinkButton>
           <span className="text-body-sm text-fg-secondary">Runs on your computer through npx. Nothing to host, no account.</span>
         </div>
@@ -171,7 +171,7 @@ export function AiPage() {
 
       <section aria-labelledby="try" className="flex flex-col gap-8">
         <SectionHeading id="try" title="Try the server on its own" description="The MCP Inspector opens a page where you can call each tool by hand and see the messages." />
-        <CodeBlock code="npx @modelcontextprotocol/inspector npx -y @windesign-ds/mcp" language="bash" />
+        <CodeBlock code="npx @modelcontextprotocol/inspector npx -y @agenticuix/mcp" language="bash" />
       </section>
     </Page>
   );

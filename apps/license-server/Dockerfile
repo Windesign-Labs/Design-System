@@ -22,7 +22,11 @@ COPY apps/playground/package.json apps/playground/
 COPY apps/license-server/package.json apps/license-server/
 RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY . .
-RUN node packages/cli/scripts/build-registry.mjs
+# The Smart UI Pro source must be in the build context at ./pro: build from a
+# checkout with the submodule (git clone --recurse-submodules), or use the
+# Coolify setup in the private repo (smart-ui-pro/deploy/), which clones this
+# repository and adds Pro. The build fails without it.
+RUN node tools/pro/overlay.mjs --require && node packages/cli/scripts/build-registry.mjs --require-pro
 
 # ── Serve ────────────────────────────────────────────────────────────────────
 FROM node:22-slim

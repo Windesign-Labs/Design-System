@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { ArrowRightIcon, BellIcon, DownloadIcon, PlusIcon, SettingsIcon, SparkleIcon, TrashIcon } from "@windesign-ds/react";
+import { ArrowRightIcon, BellIcon, DownloadIcon, PlusIcon, SettingsIcon, SparkleIcon, TrashIcon } from "@agenticuix/react";
 import {
   Announcement,
   Avatar,
@@ -64,7 +64,7 @@ import {
   TooltipTrigger,
   TreeView,
   TreeViewItem,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import {
   CommandPaletteDemo,
   CommandPalettePreview,
@@ -168,7 +168,7 @@ import {
   SleepScoreCard,
   StageBarsCard,
   StepsChartCard,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 
 export type Group =
   | "Foundations"

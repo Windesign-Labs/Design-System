@@ -1,9 +1,21 @@
 # Changelog
 
-All packages are versioned together: `@windesign-ds/tokens`, `@windesign-ds/styles`,
-`@windesign-ds/react`, `@windesign-ds/mcp` and the `windesign-ds` CLI.
+All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
+`@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
+`@windesign-ds/*` and `windesign-ds`).
 
 ## Unreleased
+
+### New names, and Pro moves to a private repo
+
+- The packages moved to a new npm account: the CLI is `agenticuix`
+  (`npx agenticuix add …`, `npx agenticuix login <key>`), and the packages are
+  `@agenticuix/react`, `@agenticuix/mcp`, `@agenticuix/styles` and
+  `@agenticuix/tokens`. The licence file is now `~/.config/agenticuix/license.json`
+  and the CI variable `AGENTICUIX_LICENSE_KEY`.
+- Smart UI Pro source moved to the private repo Windesign-Labs/smart-ui-pro.
+  `@agenticuix/react` on npm is the free components only; Pro comes from the
+  licence server with a key.
 
 ### 54 healthcare icons
 

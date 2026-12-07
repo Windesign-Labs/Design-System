@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Key } from "react-aria-components";
-import { BarChartIcon, CheckIcon, CommandIcon, DollarCircleIcon, FileTextIcon, HomeIcon, LogOutIcon, MoonIcon, SettingsIcon, ShuffleIcon, UserHeartIcon, UserMinusIcon, UserPlusIcon } from "@windesign-ds/react";
+import { BarChartIcon, CheckIcon, CommandIcon, DollarCircleIcon, FileTextIcon, HomeIcon, LogOutIcon, MoonIcon, SettingsIcon, ShuffleIcon, UserHeartIcon, UserMinusIcon, UserPlusIcon } from "@agenticuix/react";
 import {
   Button,
   CommandGroup,
@@ -18,7 +18,7 @@ import {
   WizardStep,
   createToastQueue,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const isApplePlatform = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);

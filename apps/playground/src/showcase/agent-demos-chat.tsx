@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ChatIcon, ListCheckIcon, NoteIcon } from "@windesign-ds/react";
+import { ChatIcon, ListCheckIcon, NoteIcon } from "@agenticuix/react";
 import {
   AttachmentTray, Composer, LiveAnswer, ModelSelect, ReplyActions, ReplyFeedback, ReplyText, SegmentedControl, SegmentedControlItem, VersionSwitcher,
   type LiveTurn, type ModelOption, type ReplySource, type TrayFile,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
 
 /* Sample data only: made-up sites, people and numbers. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PlusIcon, RefreshIcon } from "@windesign-ds/react";
+import { PlusIcon, RefreshIcon } from "@agenticuix/react";
 import {
   AgentCreator,
   AgentProgress,
@@ -14,9 +14,9 @@ import {
   WebSearch,
   attachmentKind,
   toast,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import { PICTURE } from "./display-demos";
-import type { AgentConfig, ComposerAttachment, Question, ResearchStep, TaskItem } from "@windesign-ds/react";
+import type { AgentConfig, ComposerAttachment, Question, ResearchStep, TaskItem } from "@agenticuix/react";
 import { Fit } from "./blocks-demos";
 
 /** Runs `steps` one after another with `delay` ms between them; restarts when `run` changes. */

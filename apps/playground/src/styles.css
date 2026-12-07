@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@windesign-ds/styles/tailwind.css";
+@import "@agenticuix/styles/tailwind.css";
 
 /* Tailwind doesn't scan workspace packages under node_modules; point it at the component source. */
 @source "../../../packages/react/src";

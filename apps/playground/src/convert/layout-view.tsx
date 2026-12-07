@@ -18,7 +18,7 @@ import {
   cx,
   quietAxis,
   seriesColor,
-} from "@windesign-ds/react";
+} from "@agenticuix/react";
 import type { Block, Layout, Metric, Series } from "../../../convert-api/layout-schema.mjs";
 
 /**
