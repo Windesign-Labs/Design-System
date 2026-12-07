@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 import type { ReactNode } from "react";
 import { Chip } from "../../components/badges/chip";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
@@ -271,7 +271,13 @@ export function ChartTooltip({
   formatValue = format.number,
   formatLabel,
 }: ChartTooltipProps) {
-  if (!active || !payload?.length) return null;
+  // The last point is kept, so when the pointer leaves the card fades out with
+  // its content (see .recharts-tooltip-wrapper in base.css) and never vanishes.
+  const last = useRef<Pick<ChartTooltipProps, "payload" | "label"> | null>(null);
+  if (active && payload?.length) last.current = { payload, label };
+  if (!last.current?.payload?.length) return null;
+  ({ payload, label } = last.current);
+  if (!payload) return null;
   return (
     <div className="flex min-w-36 flex-col gap-1.5 rounded-xl border glass-panel px-3 py-2 shadow-overlay">
       {(typeof label === "string" || typeof label === "number") && (
