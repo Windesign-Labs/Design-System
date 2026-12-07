@@ -10,10 +10,10 @@
     },
     "reference": {
       "source": "Jitu's mockup: the current hero with five 3D mascots along the bottom of the headline card",
-      "layoutPattern": "Component wall on the flat canvas, headline in one central framed card, mascots sitting on the card's bottom edge. No sticky top bar added.",
+      "layoutPattern": "Component wall on the flat canvas, headline in one central framed card that fades into the canvas at the bottom, five 3D agents standing where it ends (names on hover). Dashboards carousel runs the full width of the screen. No sticky top bar added.",
       "contrast": "Canvas, grey card shell, white panel; accent only on the primary button, the key word and a few marks"
     },
-    "brandAssets": { "has": true, "note": "Own Smart UI logo and Smart Icons. Agent mascots from Jitu's PNGs (cropped from the mockup until the transparent PNGs arrive)." },
+    "brandAssets": { "has": true, "note": "Own Smart UI logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork." },
     "customizations": ["Accent used a little more boldly on the marketing page (Jitu: poppier colours), same accent step in light and dark"],
     "radius": "standard",
     "themes": ["light", "dark"],

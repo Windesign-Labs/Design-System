@@ -205,20 +205,22 @@ const INSTALL = "npx windesign-ds@latest init";
 
 function Hero() {
   return (
-    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden border-b border-line py-16 sm:min-h-192">
+    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden pt-16 pb-6 sm:min-h-192">
       <ComponentWall />
       {/* The wall fades out towards the centre so the headline card reads, and into the page at the bottom. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-radial from-canvas from-15% via-canvas/60 via-40% to-transparent to-70% max-sm:bg-canvas/70 max-sm:bg-none" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-b from-transparent to-canvas" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-b from-transparent via-canvas via-55% to-canvas" />
 
       <Page className="items-center">
-        <Card variant="framed" className="w-full max-w-4xl shadow-overlay">
+        {/* The card melts into the page: its lower part fades out, and the agents stand where it ends. */}
+        <div className="relative w-full max-w-4xl">
+        <Card variant="framed" className="w-full mask-b-from-60% mask-b-to-95% shadow-overlay">
           <a href="#/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
             <NewChip />
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
-          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-5 text-center sm:px-10 sm:pt-14">
+          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-44 text-center sm:px-10 sm:pt-14 sm:pb-64">
             <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
               Your <span className="text-fg-accent">agentic</span> design system, with a team of agents
             </h1>
@@ -241,9 +243,12 @@ function Hero() {
                 <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
               </div>
             </SignInGate>
-            <AgentMascots className="mt-4 max-w-2xl" />
           </CardPanel>
         </Card>
+          <div className="absolute inset-x-0 bottom-4 flex justify-center px-2 sm:px-8">
+            <AgentMascots className="max-w-3xl" />
+          </div>
+        </div>
       </Page>
     </section>
   );
@@ -252,20 +257,40 @@ function Hero() {
 /* ── Dashboards built with the system ───────────────────────────────────── */
 
 function Dashboards() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const control = useRef<HTMLDivElement>(null);
   return (
-    <section aria-labelledby="dashboards" className="flex flex-col gap-10">
-      <Reveal>
-        <SectionHeading
-          id="dashboards"
-          title="Dashboards our agents designed"
-          description="Whole products, built by the agent team from the system's components. Slide through them, and switch the theme to see each one in dark."
-          action={
-            <LinkButton href="#/section/templates" variant="secondary" trailingIcon={ArrowRightIcon}>
-              Browse templates
-            </LinkButton>
-          }
-        />
-      </Reveal>
+    <section aria-labelledby="dashboards" className="relative isolate flex flex-col gap-10 overflow-hidden pt-10 pb-20 sm:pt-12 sm:pb-24">
+      <div aria-hidden className="dot-backdrop -z-10" />
+      <Page className="items-center gap-5 text-center">
+        <Reveal className="flex flex-col items-center gap-5">
+          <Chip variant="caption" color="blue">
+            Designed by the agent team
+          </Chip>
+          <h2 id="dashboards" className="max-w-3xl scroll-mt-24 text-display-sm font-semibold tracking-tight text-balance text-fg sm:text-display-md">
+            Real dashboards, designed and checked by our agents
+          </h2>
+          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
+            Each one started as a brief. Nimbus asked the questions, Pixel built it from the system's components, Flick eased every change, Echo read every label
+            and Scout checked it in light and dark.
+          </p>
+          <div ref={control}>
+            <SegmentedControl
+              aria-label="Theme of the dashboards"
+              selectedKeys={[resolvedTheme]}
+              onSelectionChange={(keys) => {
+                const next = [...keys][0] as "light" | "dark" | undefined;
+                if (!next || next === resolvedTheme) return;
+                const r = control.current?.getBoundingClientRect();
+                setTheme(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+              }}
+            >
+              <SegmentedControlItem id="light">Light</SegmentedControlItem>
+              <SegmentedControlItem id="dark">Dark</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
+        </Reveal>
+      </Page>
       <Reveal className="min-w-0">
         <DashboardShowcase />
       </Reveal>
@@ -798,8 +823,8 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       <Hero />
-      <Page className="gap-24 py-20 sm:gap-32 sm:py-24">
-        <Dashboards />
+      <Dashboards />
+      <Page className="gap-24 pt-4 pb-20 sm:gap-32 sm:pb-24">
         <Components />
         <Team />
         <Stack />

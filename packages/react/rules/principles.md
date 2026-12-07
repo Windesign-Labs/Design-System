@@ -34,6 +34,12 @@ rule files say *how* the system is used; this one says *what good looks like*.
 - **L7. Orientation.** The current place is always visible (selected nav item,
   breadcrumb or title), and navigation stays in the same place on every page.
   Navigation is quieter than content. (KB §2)
+- **L8. Marketing sections flow into each other.** (Jitu, Dec 2026) A hero
+  card has no hard bottom edge: it fades into the canvas, and what stands on
+  it (mascots, a preview) sits on the page. A showcase carousel runs the full
+  width of the screen, with neighbours carrying on to the screen edge, never
+  clipped by the page column. Names of decorative characters show on hover
+  or focus (a tooltip), not as permanent labels.
 
 ## C. Colour (contrast, layering, restraint)
 

@@ -1,7 +1,9 @@
 import { Card, CardPanel, Carousel, CarouselItem, Chip, cx, useTheme } from "@windesign-ds/react";
 
 /**
- * The dashboards built with the system, one at a time in a carousel. Each
+ * The dashboards built with the system, one at a time in a carousel that
+ * runs the full width of the screen: the current one sits in the middle and
+ * its neighbours carry on to the screen's edges, never cut by the page column. Each
  * slide is a framed card: the name row in the shell, the screenshot in the
  * panel. Both theme pictures are stacked and cross-fade when the theme
  * changes (M6), so the slide never flashes while a picture loads.
@@ -60,15 +62,21 @@ function Slide({ d, index }: { d: Dashboard; index: number }) {
 
 export function DashboardShowcase() {
   return (
-    <div className="flex flex-col gap-3">
-      <Carousel aria-label="Dashboards built with Smart UI" align="center" gap={16}>
+    <div className="flex flex-col gap-4">
+      <Carousel
+        aria-label="Dashboards built with Smart UI"
+        align="center"
+        gap={20}
+        trackClassName="px-[max(1.25rem,calc((100%-80rem)/2))] py-1"
+        controlsClassName="mx-auto w-full max-w-7xl px-5 sm:px-8"
+      >
         {DASHBOARDS.map((d, i) => (
-          <CarouselItem key={d.slug} className="w-full lg:w-11/12">
+          <CarouselItem key={d.slug} className="w-full max-w-7xl">
             <Slide d={d} index={i} />
           </CarouselItem>
         ))}
       </Carousel>
-      <p className="text-center text-caption text-fg-tertiary">Sample brands and sample data. Every screen is built from the system's components.</p>
+      <p className="px-5 text-center text-caption text-fg-tertiary">Sample brands and sample data. Every screen is built from the system's components.</p>
     </div>
   );
 }
