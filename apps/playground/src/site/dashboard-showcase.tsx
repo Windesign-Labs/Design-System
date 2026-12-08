@@ -209,6 +209,15 @@ function Slide({ d, index }: { d: Screen; index: number }) {
 }
 
 /**
+ * One live screen on its own, as a framed card at the page's width: the
+ * Templates page leads with it. Same card as the carousel slide.
+ */
+export function FeaturedScreen({ slug }: { slug: string }) {
+  const d = SCREENS.find((screen) => screen.slug === slug);
+  return d ? <Slide d={d} index={0} /> : null;
+}
+
+/**
  * A slide's width: 16:9 that fits the window's height, up to 84rem (wider than
  * the page column, on purpose), and inside the screen on phones.
  */

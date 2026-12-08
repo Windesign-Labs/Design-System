@@ -333,7 +333,7 @@ function GroupSection({ group, entries }: { group: Group; entries: CatalogEntry[
   );
 }
 
-export function ContentsPage({ groups, title, lead, crumbs }: { groups: Group[]; title: string; lead: string; crumbs?: Crumb[] }) {
+export function ContentsPage({ groups, title, lead, crumbs, featured }: { groups: Group[]; title: string; lead: string; crumbs?: Crumb[]; /** Shown under the header, above the filter and the cards. */ featured?: ReactNode }) {
   const [filter, setFilter] = useState("");
   const query = filter.trim().toLowerCase();
   const total = groups.reduce((n, g) => n + entriesIn(g).length, 0);
@@ -343,6 +343,7 @@ export function ContentsPage({ groups, title, lead, crumbs }: { groups: Group[];
   return (
     <Page className="gap-10 py-8 sm:py-10">
       <PageHeader crumbs={crumbs} title={title} lead={lead} />
+      {featured}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SearchField aria-label={`Filter ${title}`} placeholder={`Filter ${total} pages…`} value={filter} onChange={setFilter} className="w-full sm:max-w-xs" />
         <p aria-live="polite" className="text-body-sm text-fg-secondary tabular-nums">
