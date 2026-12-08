@@ -89,10 +89,11 @@ export function SectionHeading({ id, title, description, action }: { id: string;
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex max-w-2xl flex-col gap-2">
-        <h2 id={id} className="scroll-mt-24 text-display-sm tracking-tight text-fg">
+        {/* Balanced, so a title that wraps never leaves one or two words alone on the last line. */}
+        <h2 id={id} className="scroll-mt-24 text-display-sm tracking-tight text-balance text-fg">
           {title}
         </h2>
-        {description && <p className="text-body-lg text-pretty text-fg-secondary">{description}</p>}
+        {description && <p className="text-body-lg text-balance text-fg-secondary">{description}</p>}
       </div>
       {action}
     </div>

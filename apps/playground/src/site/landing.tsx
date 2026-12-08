@@ -2,27 +2,25 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@agenticuix/react";
 import {
-  AuroraBackground,
+  AccentPicker,
   Button,
   Card,
-  CardHeader,
   CardPanel,
   Chip,
   CopyButton,
   LinkButton,
   Marquee,
-  PillTab,
-  PillTabList,
   SegmentedControl,
   SegmentedControlItem,
   cx,
   focusRingNative,
+  ThemeScope,
   useTheme,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { CATALOG, findEntry } from "../showcase/catalog";
 import { InPreview, PreviewWindow } from "../showcase/fit-preview";
-import { AccentSection } from "./accent-section";
+import { AccentSpecimen } from "./accent-section";
 import { AgentMascots } from "./agent-mascots";
 import { AGENTS } from "./agent-mascots";
 import { AgentTeam } from "./agent-team";
@@ -30,7 +28,7 @@ import { DashboardShowcase } from "./dashboard-showcase";
 import { GitHubButton } from "./github-button";
 import { IconWall } from "./icon-showcase";
 import { ParticleWord } from "./particle-word";
-import { CodeBlock, SignInGate } from "./gated-code";
+import { CodeBlock } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { SITE_NAME } from "./meta";
 import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
@@ -250,13 +248,11 @@ function Hero() {
                 Browse components
               </Button>
             </div>
-            <SignInGate compact className="max-w-full">
-              <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5">
-                <TerminalIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
-                <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
-                <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
-              </div>
-            </SignInGate>
+            <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5">
+              <TerminalIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+              <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
+              <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
+            </div>
           </CardPanel>
         </Card>
           <div className="absolute inset-x-0 bottom-4 flex justify-center px-2 sm:px-8">
@@ -282,9 +278,9 @@ function Dashboards() {
             Designed by the agent team
           </Chip>
           <h2 id="dashboards" className="max-w-3xl scroll-mt-24 text-display-sm font-semibold tracking-tight text-balance text-fg sm:text-display-md">
-            Real dashboards, designed and checked by our agents
+            Real screens, designed and checked by our agents
           </h2>
-          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">From a brief to a checked screen, in light and dark.</p>
+          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">Live dashboards and templates, in light and dark.</p>
           <div ref={control}>
             <SegmentedControl
               aria-label="Theme of the dashboards"
@@ -314,7 +310,7 @@ function Dashboards() {
 const STACK: { title: string; text: string; tone: string; items: { label: string; icon: IconComponent }[] }[] = [
   {
     title: "Built on",
-    text: "Modern, typed and accessible from the first line.",
+    text: "Modern, typed and accessible.",
     tone: "bg-tag-blue text-tag-blue-fg",
     items: [
       { label: "React 19", icon: AtomIcon },
@@ -327,7 +323,7 @@ const STACK: { title: string; text: string; tone: string; items: { label: string
   },
   {
     title: "Runs in",
-    text: "Vite, Next.js or any React framework, with the package manager you already use.",
+    text: "Any React framework or package manager.",
     tone: "bg-tag-orange text-tag-orange-fg",
     items: [
       { label: "Vite", icon: BoltIcon },
@@ -340,7 +336,7 @@ const STACK: { title: string; text: string; tone: string; items: { label: string
   },
   {
     title: "Works with your AI tool",
-    text: "One MCP server gives each of them the components, rules and checks.",
+    text: "One MCP server for every AI tool.",
     tone: "bg-tag-purple text-tag-purple-fg",
     items: [
       { label: "Claude Code", icon: TerminalIcon },
@@ -530,60 +526,6 @@ function AgentKit() {
 
 /* ── 5. Templates ────────────────────────────────────────────────────────── */
 
-const TEMPLATES = ["ai-chat", "multi-agent-chat", "home-dashboard", "finance-dashboard", "project-board", "calendar-template"];
-
-function Templates() {
-  const [slug, setSlug] = useState(TEMPLATES[0]!);
-  const entry = findEntry(slug);
-  return (
-    <section aria-labelledby="templates" className="flex flex-col gap-8">
-      <Reveal>
-        <SectionHeading
-          id="templates"
-          title="Whole screens, ready to ship"
-          description="Full pages that fit a phone or a wide screen."
-          action={
-            <LinkButton href="#/section/templates" variant="secondary" trailingIcon={ArrowRightIcon}>
-              Browse all templates
-            </LinkButton>
-          }
-        />
-      </Reveal>
-      <Reveal className="flex flex-col gap-4">
-        {/* Six names don't fit a phone: the row scrolls sideways there. */}
-        <div className="scrollbar-thin -mx-1 overflow-x-auto px-1 py-1">
-          <PillTabList aria-label="Template">
-            {TEMPLATES.map((id) => (
-              <PillTab key={id} isSelected={slug === id} onSelect={() => setSlug(id)}>
-                {findEntry(id)?.name ?? id}
-              </PillTab>
-            ))}
-          </PillTabList>
-        </div>
-        {entry && (
-          <Card variant="framed">
-            <CardHeader
-              title={entry.name}
-              description={entry.summary}
-              action={
-                <Chip variant="compact" color="blue">
-                  Included with Pro
-                </Chip>
-              }
-            />
-            <CardPanel className="h-128 flex-none overflow-hidden sm:h-160">
-              {/* Keyed, so the new template fades in rather than swapping in place. */}
-              <div key={slug} className="size-full animate-reveal">
-                {(entry.demo ?? entry.preview)()}
-              </div>
-            </CardPanel>
-          </Card>
-        )}
-      </Reveal>
-    </section>
-  );
-}
-
 /* ── 6. Charts ───────────────────────────────────────────────────────────── */
 
 const CHARTS = ["revenue-chart", "funnel-chart", "heatmap-chart", "sankey-chart"];
@@ -656,44 +598,70 @@ function ThemeShowcase() {
   const { resolvedTheme, setTheme } = useTheme();
   const control = useRef<HTMLDivElement>(null);
   return (
-    <section aria-labelledby="themes" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <Reveal className="flex flex-col gap-6 lg:col-span-5">
+    <section aria-labelledby="themes" className="flex flex-col gap-10">
+      <Reveal>
         <SectionHeading
           id="themes"
-          title="One smooth theme. Light and dark."
-          description="Switch it here and the whole page follows."
+          title="One smooth theme, light and dark"
+          description="The same screen in both. Switch the page here."
+          action={
+            <div ref={control} className="flex flex-wrap items-center gap-3">
+              <SegmentedControl
+                aria-label="Theme of the page"
+                selectedKeys={[resolvedTheme]}
+                onSelectionChange={(keys) => {
+                  const next = [...keys][0] as "light" | "dark" | undefined;
+                  if (!next || next === resolvedTheme) return;
+                  const r = control.current?.getBoundingClientRect();
+                  setTheme(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
+                }}
+              >
+                <SegmentedControlItem id="light">Light</SegmentedControlItem>
+                <SegmentedControlItem id="dark">Dark</SegmentedControlItem>
+              </SegmentedControl>
+              <LinkButton href="#/docs/theming" variant="secondary" trailingIcon={ArrowRightIcon}>
+                Theming
+              </LinkButton>
+            </div>
+          }
         />
-        <div ref={control} className="flex flex-col gap-3">
-          <SegmentedControl
-            aria-label="Theme"
-            selectedKeys={[resolvedTheme]}
-            onSelectionChange={(keys) => {
-              const next = [...keys][0] as "light" | "dark" | undefined;
-              if (!next || next === resolvedTheme) return;
-              const r = control.current?.getBoundingClientRect();
-              setTheme(next, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
-            }}
-            className="flex w-full"
-          >
-            <SegmentedControlItem id="light" className="flex-1">
-              Light
-            </SegmentedControlItem>
-            <SegmentedControlItem id="dark" className="flex-1">
-              Dark
-            </SegmentedControlItem>
-          </SegmentedControl>
-          <LinkButton href="#/docs/theming" variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="self-start">
-            Corner radius, accent and tokens
-          </LinkButton>
-        </div>
       </Reveal>
-      <Reveal className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:col-span-7" delay={100}>
-        <HeroSpecimen />
-        <div className="flex flex-col gap-4">
-          <Tile slug="switch-card" />
-          <Tile slug="slide-to-confirm" />
+      {/* The same form twice, one pinned to each theme, so both show whichever the page is in. */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {(["light", "dark"] as const).map((theme, i) => (
+          <Reveal key={theme} delay={i * 80}>
+            <ThemeScope theme={theme} className="flex h-full flex-col gap-4 rounded-surface border border-line bg-canvas p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-body-md-strong text-fg">{theme === "light" ? "Light" : "Dark"}</span>
+                {resolvedTheme === theme && (
+                  <Chip variant="compact" color="blue">
+                    This page
+                  </Chip>
+                )}
+              </div>
+              <HeroSpecimen />
+            </ThemeScope>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** One accent, every control. The heading sits top left like every other section. */
+function AccentSection() {
+  return (
+    <section aria-labelledby="accent" className="flex flex-col gap-10">
+      <SectionHeading id="accent" title="One accent for everything you press" description="Pick a colour and the page re-tints." />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+        <div className="flex flex-col gap-3 rounded-surface border border-line bg-surface p-5 lg:col-span-5">
+          <h3 className="text-body-md-strong text-fg">Accent colour</h3>
+          <AccentPicker />
         </div>
-      </Reveal>
+        <div className="lg:col-span-7">
+          <AccentSpecimen />
+        </div>
+      </div>
     </section>
   );
 }
@@ -850,8 +818,9 @@ function Closing() {
       <Card variant="framed" as="section" aria-labelledby="closing">
         <style>{CLOSING_CSS}</style>
         <CardPanel className="relative isolate flex flex-col items-center gap-6 overflow-hidden px-6 pt-16 text-center sm:pt-20">
-          <AuroraBackground intensity={0.35} className="-z-10" />
-          <div aria-hidden className="dot-backdrop -z-10 opacity-60" />
+          {/* One soft glow in the accent behind the heading; the card stays light and calm. */}
+          <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-full bg-linear-to-b from-accent-600/10 via-accent-600/5 to-transparent" />
+          <div aria-hidden className="dot-backdrop -z-10 opacity-50" />
           <Chip variant="caption" color="blue">
             Five agents, ready when you are
           </Chip>
@@ -900,7 +869,6 @@ export function HomePage() {
         <Team />
         <Stack />
         <AgentKit />
-        <Templates />
         <Charts />
         <Icons />
         <ThemeShowcase />

@@ -6,7 +6,6 @@ import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
 const INSTALL = "npx agenticuix@latest init";
 import { PATTERN_GROUPS, groupSlug } from "./routes";
-import { SignInGate } from "./gated-code";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
@@ -108,12 +107,10 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           </a>
           <p className="max-w-xs text-body-md text-fg-secondary">Your agentic design system, and the agents that check it.</p>
           {/* The one line most people need, ready to copy. */}
-          <SignInGate compact className="w-full max-w-sm">
-            <div className="flex w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-3 pe-1.5">
-              <code className="min-w-0 flex-1 truncate font-code text-body-sm text-fg">{INSTALL}</code>
-              <CopyButton value={INSTALL} iconOnly label="Copy the install command" size="sm" variant="tertiary" />
-            </div>
-          </SignInGate>
+          <div className="flex w-full max-w-sm items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-3 pe-1.5">
+            <code className="min-w-0 flex-1 truncate font-code text-body-sm text-fg">{INSTALL}</code>
+            <CopyButton value={INSTALL} iconOnly label="Copy the install command" size="sm" variant="tertiary" />
+          </div>
           <GitHubButton />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">
