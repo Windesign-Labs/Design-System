@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, GitBranchSolidIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@agenticuix/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@agenticuix/react";
 import {
+  AuroraBackground,
   Button,
   Card,
   CardHeader,
@@ -23,11 +24,15 @@ import { CATALOG, findEntry } from "../showcase/catalog";
 import { InPreview, PreviewWindow } from "../showcase/fit-preview";
 import { AccentSection } from "./accent-section";
 import { AgentMascots } from "./agent-mascots";
+import { AGENTS } from "./agent-mascots";
 import { AgentTeam } from "./agent-team";
 import { DashboardShowcase } from "./dashboard-showcase";
+import { GitHubButton } from "./github-button";
+import { IconWall } from "./icon-showcase";
+import { ParticleWord } from "./particle-word";
 import { CodeBlock, SignInGate } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
-import { REPO_URL, SITE_NAME } from "./meta";
+import { SITE_NAME } from "./meta";
 import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
 import { FREE_COUNT, Faq, PlanGrid, isProEntry } from "./pricing";
 
@@ -203,6 +208,9 @@ function ComponentWall() {
 
 const INSTALL = "npx agenticuix@latest init";
 
+/** The kinds of product the hero names, one after another. */
+const HERO_FOR = ["financial products", "AI products", "SaaS products", "health products", "admin dashboards"];
+
 function Hero() {
   return (
     <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden pt-16 pb-6 sm:min-h-192">
@@ -222,11 +230,17 @@ function Hero() {
           </a>
           <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-44 text-center sm:px-10 sm:pt-14 sm:pb-64">
             <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
-              Your <span className="text-fg-accent">agentic</span> design system, with a team of agents
+              <span className="sr-only">Your agentic design system for {HERO_FOR.join(", ")}</span>
+              <span aria-hidden>
+                Your agentic design system for
+                {/* Each kind of product arrives as a swarm of particles that settles into the words. */}
+                <span className="block">
+                  <ParticleWord words={HERO_FOR} className="text-fg-accent" />
+                </span>
+              </span>
             </h1>
             <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
-              {CATALOG.length} React components, charts and templates in one smooth theme, and the agents to use them. They ask before they build, design with
-              the real components, and check every screen in light and dark.
+              {CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
@@ -270,10 +284,7 @@ function Dashboards() {
           <h2 id="dashboards" className="max-w-3xl scroll-mt-24 text-display-sm font-semibold tracking-tight text-balance text-fg sm:text-display-md">
             Real dashboards, designed and checked by our agents
           </h2>
-          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
-            Each one started as a brief. Nimbus asked the questions, Pixel built it from the system's components, Flick eased every change, Echo read every label
-            and Scout checked it in light and dark.
-          </p>
+          <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">From a brief to a checked screen, in light and dark.</p>
           <div ref={control}>
             <SegmentedControl
               aria-label="Theme of the dashboards"
@@ -349,7 +360,7 @@ function Stack() {
         <SectionHeading
           id="stack"
           title="Works with the stack you already have"
-          description="No new framework to learn. Smart UI drops into a React project and into the AI tool you code with."
+          description="Drops into your React app and your AI tool."
           action={
             <LinkButton href="#/docs/installation" variant="secondary" trailingIcon={ArrowRightIcon}>
               Installation
@@ -394,7 +405,7 @@ function Components() {
         <SectionHeading
           id="live"
           title="Install live, working components"
-          description={`Not screenshots. Each card is the real component: click, type, drag. ${FREE_COUNT} of them are free.`}
+          description={`Real components, not pictures. ${FREE_COUNT} are free.`}
           action={
             <LinkButton href="#/components" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all components
@@ -438,17 +449,17 @@ const TEAM_POINTS: { icon: IconComponent; title: string; text: string }[] = [
   {
     icon: ChatIcon,
     title: "It asks first",
-    text: "Revamp or new? Your branding? Which corner radius? The design manager asks, shows examples, and saves your answers before anything is built.",
+    text: "Nimbus asks about your brand before anything is built.",
   },
   {
     icon: ShapesIcon,
     title: "It builds from the system",
-    text: "The product designer uses the real components only. A test fails the build on hand-made look-alikes and on motion that skips the tokens.",
+    text: "Pixel uses the real components only, never look-alikes.",
   },
   {
     icon: EyeScanIcon,
     title: "It checks after every deploy",
-    text: "The QA checker opens the live site in light and dark, on desktop and phone, and tests overflow, hover, balance and contrast. Zero failures to ship.",
+    text: "Scout tests light, dark, desktop and phone. Zero failures.",
   },
 ];
 
@@ -459,7 +470,7 @@ function Team() {
         <SectionHeading
           id="team"
           title="A design team of agents, in your AI tool"
-          description="Rules and an MCP server that make Claude Code, Cursor or VS Code work like a small design team: a manager, a product designer, a motion designer, a reviewer and a QA checker, in order."
+          description="Five agents that plan, build and check, in order."
           action={
             <LinkButton href="#/docs/design-team" variant="secondary" trailingIcon={ArrowRightIcon}>
               How the team works
@@ -498,7 +509,7 @@ function AgentKit() {
         <SectionHeading
           id="agent-kit"
           title="Build your agent interface in an afternoon"
-          description="The parts every agent product needs: a composer, thinking and progress, task lists, web search and questions back to the person."
+          description="Composer, progress, tasks and questions, ready."
           action={
             <LinkButton href="#/section/blocks" variant="secondary" trailingIcon={ArrowRightIcon}>
               See all blocks
@@ -530,7 +541,7 @@ function Templates() {
         <SectionHeading
           id="templates"
           title="Whole screens, ready to ship"
-          description="Templates are full pages built from the blocks and charts. They fit whatever space they are given, from a phone to a wide monitor."
+          description="Full pages that fit a phone or a wide screen."
           action={
             <LinkButton href="#/section/templates" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all templates
@@ -576,6 +587,8 @@ function Templates() {
 /* ── 6. Charts ───────────────────────────────────────────────────────────── */
 
 const CHARTS = ["revenue-chart", "funnel-chart", "heatmap-chart", "sankey-chart"];
+/** The chart count, rounded down to the ten: "50+" while there are 50 to 59. */
+const CHARTS_PLUS = `${Math.floor(CATALOG.filter((e) => e.group === "Charts").length / 10) * 10}+`;
 
 function Charts() {
   return (
@@ -583,8 +596,8 @@ function Charts() {
       <Reveal>
         <SectionHeading
           id="charts"
-          title="Charts on one shell and one palette"
-          description="Chart cards with tooltips, legends and a written description of the data, in colours that hold up in light and dark."
+          title={`${CHARTS_PLUS} charts, and a growing collection`}
+          description="One shell, one palette, light and dark."
           action={
             <LinkButton href="#/section/charts" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all charts
@@ -603,6 +616,40 @@ function Charts() {
   );
 }
 
+/* ── Icons ───────────────────────────────────────────────────────────────── */
+
+/** 1,374 icons in 16 styles each (four corners, four tones): 21,984 files, so "21,000+". */
+const ICON_VARIANTS = "21,000+";
+
+function Icons() {
+  return (
+    <Reveal>
+      <Card variant="framed" as="section" aria-labelledby="icons">
+        <CardPanel className="grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col items-start gap-4 lg:col-span-5">
+            <Chip variant="caption" color="blue">
+              {SITE_NAME} Icons
+            </Chip>
+            <h2 id="icons" className="text-display-sm tracking-tight text-balance text-fg">
+              {ICON_VARIANTS} icons, drawn to move
+            </h2>
+            <p className="text-body-lg text-pretty text-fg-secondary">1,374 icons in 16 styles. Free.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <LinkButton href="#/icons" variant="secondary" trailingIcon={ArrowRightIcon}>
+                Browse the icons
+              </LinkButton>
+              <Chip variant="compact" color="soft">
+                Animated set with Pro
+              </Chip>
+            </div>
+          </div>
+          <IconWall className="lg:col-span-7" />
+        </CardPanel>
+      </Card>
+    </Reveal>
+  );
+}
+
 /* ── 7. One theme ────────────────────────────────────────────────────────── */
 
 function ThemeShowcase() {
@@ -614,7 +661,7 @@ function ThemeShowcase() {
         <SectionHeading
           id="themes"
           title="One smooth theme. Light and dark."
-          description="Squircle corners that follow the height of each control, framed cards and a Cobalt accent. Switch here and watch the whole page change: same components, same code."
+          description="Switch it here and the whole page follows."
         />
         <div ref={control} className="flex flex-col gap-3">
           <SegmentedControl
@@ -660,7 +707,7 @@ function Pricing() {
         <SectionHeading
           id="pricing"
           title="Buy once. Build forever."
-          description="Free to start, and the base library stays free. Pro is a one-time payment: no subscription and nothing that renews by itself."
+          description="Free to start. Pro is paid once, never renewed."
           action={
             <LinkButton href="#/pricing" variant="secondary" trailingIcon={ArrowRightIcon}>
               Compare plans
@@ -696,7 +743,7 @@ const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode;
     title: "Hand it to your AI",
     icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
-    body: <CodeBlock code="claude mcp add windesign -- npx -y @agenticuix/mcp" language="bash" />,
+    body: <CodeBlock code="claude mcp add agenticui -- npx -y @agenticuix/mcp" language="bash" />,
     link: { label: "Set up your AI tool", href: "#/ai" },
   },
 ];
@@ -705,7 +752,7 @@ function WaysIn() {
   return (
     <section aria-labelledby="ways-in" className="flex flex-col gap-10">
       <Reveal>
-        <SectionHeading id="ways-in" title="Three ways in" description="Pick the one that fits the project. They are the same components and tokens underneath." />
+        <SectionHeading id="ways-in" title="Three ways in" description="Same components, your choice." />
       </Reveal>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {WAYS.map(({ title, icon: Icon, text, body, link }, i) => (
@@ -734,7 +781,7 @@ function WaysIn() {
 
 /* ── 10. The free tier ───────────────────────────────────────────────────── */
 
-const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every Smart Icon, the CLI and the MCP server", "MIT licence, commercial use"];
+const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every AgenticUI icon, the CLI and the MCP server", "MIT licence, commercial use"];
 
 function FreeTier() {
   return (
@@ -745,16 +792,12 @@ function FreeTier() {
             <h2 id="free" className="text-display-sm tracking-tight text-balance text-fg">
               The free tier is real, and it is open source
             </h2>
-            <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">
-              No account, no card and no key. Install it, read the source, change it and ship it in a commercial product.
-            </p>
+            <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">No account, no card, no key.</p>
             <div className="flex flex-wrap gap-3">
               <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
                 Install for free
               </Button>
-              <LinkButton href={REPO_URL} target="_blank" rel="noreferrer" variant="secondary" leadingIcon={GitBranchSolidIcon}>
-                Source on GitHub
-              </LinkButton>
+              <GitHubButton />
             </div>
           </div>
           <ul className="flex flex-col gap-3 lg:col-span-5">
@@ -780,7 +823,7 @@ function Questions() {
         <h2 id="faq" className="text-display-sm tracking-tight text-fg">
           Questions
         </h2>
-        <p className="text-body-lg text-pretty text-fg-secondary">The short answers. The docs have the long ones.</p>
+        <p className="text-body-lg text-pretty text-fg-secondary">The short answers.</p>
         <LinkButton href="#/docs/faq" variant="secondary" trailingIcon={ArrowRightIcon}>
           All questions
         </LinkButton>
@@ -794,15 +837,28 @@ function Questions() {
 
 /* ── 12. Closing call to action ──────────────────────────────────────────── */
 
+const CLOSING_CSS = `
+.closing-agent{transform-origin:50% 100%;animation:closing-bob 2.8s var(--ds-motion-easing-standard) infinite alternate;animation-delay:var(--d)}
+@keyframes closing-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.closing-agent{animation:none}}
+`;
+
+/** The last call to action: the agents gather along the bottom of a glowing card. */
 function Closing() {
   return (
     <Reveal>
       <Card variant="framed" as="section" aria-labelledby="closing">
-        <CardPanel className="flex flex-col items-center gap-6 px-6 py-16 text-center sm:py-20">
-          <h2 id="closing" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg">
-            Start building agentic interfaces with {SITE_NAME}
+        <style>{CLOSING_CSS}</style>
+        <CardPanel className="relative isolate flex flex-col items-center gap-6 overflow-hidden px-6 pt-16 text-center sm:pt-20">
+          <AuroraBackground intensity={0.35} className="-z-10" />
+          <div aria-hidden className="dot-backdrop -z-10 opacity-60" />
+          <Chip variant="caption" color="blue">
+            Five agents, ready when you are
+          </Chip>
+          <h2 id="closing" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
+            Start building agentic interfaces with <span className="text-fg-accent">{SITE_NAME}</span>
           </h2>
-          <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole system, and the team that checks it.</p>
+          <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole team.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
               Start for free
@@ -811,6 +867,21 @@ function Closing() {
               See the plans
             </Button>
           </div>
+          <ul aria-label="The agent team" className="mt-4 grid w-full max-w-2xl grid-cols-5 items-end gap-2 sm:mt-8">
+            {AGENTS.map((a, i) => (
+              <li key={a.name} title={`${a.name}, ${a.role}`} className="flex justify-center">
+                <img
+                  src={`/agents/${a.model}.webp`}
+                  alt={`${a.name}, ${a.role.toLowerCase()}`}
+                  width={320}
+                  height={320}
+                  loading="lazy"
+                  className="closing-agent h-20 w-auto translate-y-2 object-contain sm:h-32"
+                  style={{ ["--d" as string]: `${i * -0.55}s` }}
+                />
+              </li>
+            ))}
+          </ul>
         </CardPanel>
       </Card>
     </Reveal>
@@ -831,6 +902,7 @@ export function HomePage() {
         <AgentKit />
         <Templates />
         <Charts />
+        <Icons />
         <ThemeShowcase />
         <Reveal>
           <AccentSection />

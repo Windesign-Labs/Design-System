@@ -1,22 +1,23 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CheckIcon, PauseIcon, PlayIcon, RefreshIcon } from "@agenticuix/react";
 import { Avatar, Button, Card, CardHeader, CardPanel, Chip, SegmentedControl, SegmentedControlItem, Spinner, StatusDot } from "@agenticuix/react";
 
 /**
- * The design team, as a live demo: five agents in their hierarchy, each
- * working, resting or waiting on the person, with the nine gates beside them.
+ * The design team, as a live demo: the five agents of the hero on a curve,
+ * each working, resting or waiting on the person, with the nine gates beside them.
  * A simulated run of the rules in packages/react/rules; sample data.
  */
 
 /* ------------------------------------------------------------------ team */
 
 type RoleId = "dm" | "pd" | "md" | "cr" | "qa";
-const ROLES: Record<RoleId, { name: string; initials: string; color: "blue" | "lime" | "pink" | "neutral"; job: string }> = {
-  dm: { name: "Design manager", initials: "DM", color: "blue", job: "Intake, plan, sign-off" },
-  pd: { name: "Product designer", initials: "PD", color: "lime", job: "Layout from system components" },
-  md: { name: "Motion designer", initials: "MD", color: "pink", job: "Tokens, easing, reduced motion" },
-  cr: { name: "Content & access", initials: "CA", color: "neutral", job: "Long content, focus, labels" },
-  qa: { name: "QA checker", initials: "QA", color: "blue", job: "Visual check after deploy" },
+// The agents of the hero: the same names and pictures everywhere on the site.
+const ROLES: Record<RoleId, { name: string; role: string; model: string; initials: string; color: "blue" | "lime" | "pink" | "neutral" }> = {
+  dm: { name: "Nimbus", role: "Design manager", model: "manager", initials: "NI", color: "blue" },
+  pd: { name: "Pixel", role: "Product designer", model: "designer", initials: "PX", color: "lime" },
+  md: { name: "Flick", role: "Motion designer", model: "motion", initials: "FL", color: "pink" },
+  cr: { name: "Echo", role: "Content reviewer", model: "reviewer", initials: "EC", color: "neutral" },
+  qa: { name: "Scout", role: "QA checker", model: "checker", initials: "SC", color: "blue" },
 };
 const ROLE_ORDER: RoleId[] = ["dm", "pd", "md", "cr", "qa"];
 
@@ -219,220 +220,60 @@ function stepIndex(id: string) { return STEPS.findIndex((s) => s.id === id); }
 
 /* ------------------------------------------------------------ characters */
 
-// Each agent is a soft character of its own shape. Fills come from the
-// colour primitives; the face ink stays dark in both themes, like the toys.
+// The five agents of the hero, as pictures, standing on a curve with the
+// manager at its top. Each one moves for what it's doing: it bobs while it
+// works, hops when it needs you, breathes while it sleeps and sways at rest.
 type Pose = "working" | "sleeping" | "coffee" | "chilling" | "needs-you";
 
-const INK = "var(--ds-color-neutral-950)";
-const PALE = "var(--ds-color-neutral-50)";
-const LIGHT = "var(--ds-color-bg-surface)";
-
-interface Look {
-  fill: string;
-  deep: string;
-  texture: "ribs" | "knit" | "speck" | "bricks";
-  top: number; // y of the head top, for headphones and bubbles
-  eyes: [number, number][];
-  eyeR: number;
-  hand: [number, number]; // where a held tool sits
-  shape: (fill: string) => ReactNode;
-}
-
-const LOOKS: Record<RoleId, Look> = {
-  dm: {
-    fill: "var(--ds-color-purple-400)", deep: "var(--ds-color-purple-600)", texture: "ribs", top: 38, eyeR: 3.6,
-    eyes: [[70, 70], [88, 70]], hand: [136, 108],
-    shape: (f) => <path d="M26 140V92a54 54 0 0 1 108 0v48h-28V98a26 26 0 0 0-52 0v42z" fill={f} />,
-  },
-  pd: {
-    fill: "var(--ds-color-teal-300)", deep: "var(--ds-color-teal-600)", texture: "bricks", top: 46, eyeR: 3.2,
-    eyes: [[90, 106], [100, 106]], hand: [136, 116],
-    shape: (f) => <path d="M80 44c6 0 10 3 14 9l40 70c6 11 0 17-10 17H36c-10 0-16-6-10-17l40-70c4-6 8-9 14-9z" fill={f} />,
-  },
-  md: {
-    fill: "var(--ds-color-yellow-400)", deep: "var(--ds-color-yellow-600)", texture: "knit", top: 52, eyeR: 3.4,
-    eyes: [[72, 100], [88, 100]], hand: [138, 106],
-    shape: (f) => (
-      <g fill={f}>
-        <circle cx="80" cy="100" r="30" /><circle cx="80" cy="70" r="20" /><circle cx="108" cy="92" r="20" />
-        <circle cx="52" cy="92" r="20" /><circle cx="98" cy="122" r="18" /><circle cx="62" cy="122" r="18" />
-      </g>
-    ),
-  },
-  cr: {
-    fill: "var(--ds-color-indigo-500)", deep: "var(--ds-color-indigo-800)", texture: "speck", top: 42, eyeR: 3,
-    eyes: [[70, 66], [84, 66]], hand: [128, 104],
-    shape: (f) => <rect x="52" y="42" width="56" height="98" rx="26" fill={f} />,
-  },
-  qa: {
-    fill: "var(--ds-color-rose-500)", deep: "var(--ds-color-rose-700)", texture: "speck", top: 46, eyeR: 7,
-    eyes: [[86, 84]], hand: [130, 112],
-    shape: (f) => (
-      <g fill={f}>
-        <path d="M48 140l20-72h24l20 72z" />
-        <path d="M54 72c10-20 46-30 66-24-8 6-10 14-30 18-14 3-26 4-36 6z" />
-        <path d="M44 110c18-10 52-14 74-8-6 7-14 10-34 12-16 2-28 0-40-4z" />
-      </g>
-    ),
-  },
-};
-
-const PAL_CSS = `
-.pal .bod{transform-box:fill-box;transform-origin:50% 100%}
-.pal[data-p=working] .bod{animation:pal-squash .7s var(--ds-motion-easing-standard) infinite alternate}
-.pal[data-p=working] .tool{transform-box:fill-box;transform-origin:50% 100%;animation:pal-wiggle .7s var(--ds-motion-easing-standard) infinite alternate}
-.pal[data-p=working] .spark{animation:pal-rise 1.4s var(--ds-motion-easing-out) infinite}
-.pal[data-p=working] .spark:nth-of-type(2){animation-delay:.5s}
-.pal[data-p=sleeping] .bod{animation:pal-breathe 3s var(--ds-motion-easing-standard) infinite alternate}
-.pal .z{animation:pal-z 3s var(--ds-motion-easing-out) infinite;opacity:0}
-.pal .z:nth-of-type(2){animation-delay:1s}.pal .z:nth-of-type(3){animation-delay:2s}
-.pal[data-p=coffee] .mug{transform-box:fill-box;transform-origin:20% 80%;animation:pal-sip 4s var(--ds-motion-easing-standard) infinite}
-.pal .steam{animation:pal-steam 2.4s var(--ds-motion-easing-out) infinite;opacity:0}
-.pal .steam:nth-of-type(2){animation-delay:1.2s}
-.pal[data-p=chilling] .bod{transform-box:fill-box;transform-origin:50% 100%;animation:pal-sway 2.4s var(--ds-motion-easing-standard) infinite alternate}
-.pal .note{animation:pal-rise 2.4s var(--ds-motion-easing-out) infinite;opacity:0}
-.pal .note:nth-of-type(2){animation-delay:1.2s}
-.pal[data-p=needs-you] .bod{animation:pal-hop 1.1s var(--ds-motion-easing-overshoot) infinite}
-.pal .bubble{transform-box:fill-box;transform-origin:0 100%;animation:pal-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both}
-.pal .badge{transform-box:fill-box;transform-origin:50% 50%;animation:pal-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both}
-.pal .lid{animation:pal-blink 5s steps(1) infinite}
-@keyframes pal-squash{to{transform:scale(1.03,.95)}}
-@keyframes pal-breathe{to{transform:scale(1.015,1.03)}}
-@keyframes pal-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-@keyframes pal-hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
-@keyframes pal-wiggle{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-2px)}}
-@keyframes pal-rise{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
-@keyframes pal-z{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px) scale(1.1)}}
-@keyframes pal-steam{0%{opacity:0;transform:translateY(2px) scaleY(.6)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px) scaleY(1)}}
-@keyframes pal-sip{0%,60%,100%{transform:rotate(0)}70%,85%{transform:rotate(-22deg) translate(4px,-6px)}}
-@keyframes pal-pop{from{opacity:0;transform:scale(.4)}}
-@keyframes pal-blink{0%,92%,100%{opacity:0}94%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.pal *{animation:none!important;opacity:1}}
+const POSE_CSS = `
+.agent .bod{transform-origin:50% 100%}
+.agent[data-p=working] .bod{animation:agent-bob .7s var(--ds-motion-easing-standard) infinite alternate}
+.agent[data-p=needs-you] .bod{animation:agent-hop 1.1s var(--ds-motion-easing-overshoot) infinite}
+.agent[data-p=sleeping] .bod{animation:agent-breathe 3s var(--ds-motion-easing-standard) infinite alternate}
+.agent[data-p=coffee] .bod,.agent[data-p=chilling] .bod{animation:agent-sway 2.6s var(--ds-motion-easing-standard) infinite alternate}
+.agent .z{animation:agent-z 3s var(--ds-motion-easing-out) infinite;opacity:0}
+.agent .z:nth-child(2){animation-delay:1s}.agent .z:nth-child(3){animation-delay:2s}
+.agent .spark{animation:agent-rise 1.4s var(--ds-motion-easing-out) infinite;opacity:0}
+.agent .spark:nth-child(2){animation-delay:.6s}
+.agent .pop{animation:agent-pop var(--ds-motion-duration-move) var(--ds-motion-easing-overshoot) both}
+.agent-flow{animation:agent-flow 1s linear infinite}
+@keyframes agent-bob{to{transform:scale(1.04,.95)}}
+@keyframes agent-hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10%)}}
+@keyframes agent-breathe{to{transform:scale(1.02,1.04)}}
+@keyframes agent-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes agent-z{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.1)}}
+@keyframes agent-rise{0%{opacity:0;transform:translateY(6px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+@keyframes agent-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes agent-flow{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.agent *,.agent-flow{animation:none!important;opacity:1}}
 `;
 
-function Texture({ id, kind, color }: { id: string; kind: Look["texture"]; color: string }) {
-  if (kind === "ribs") return <pattern id={id} width="7" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill={color} opacity=".18" /></pattern>;
-  if (kind === "knit") return <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3l3-2 3 2M0 6l3-2 3 2" fill="none" stroke={color} strokeWidth=".9" opacity=".25" /></pattern>;
-  if (kind === "bricks") return <pattern id={id} width="34" height="22" patternUnits="userSpaceOnUse"><path d="M0 21h34M17 0v11M0 11h34M0 11v10" fill="none" stroke={color} strokeWidth="1.2" opacity=".22" /></pattern>;
-  return <pattern id={id} width="9" height="9" patternUnits="userSpaceOnUse"><path d="M2 2l2 1M6 6l1 2M7 2l-1 1" stroke={color} strokeWidth=".9" opacity=".3" /></pattern>;
-}
-
-function Eyes({ look, pose }: { look: Look; pose: Pose }) {
-  const r = look.eyeR;
+function Agent({ role, pose, done }: { role: RoleId; pose: Pose; done: boolean }) {
   return (
-    <g>
-      {look.eyes.map(([x, y], i) => {
-        if (pose === "sleeping") return <path key={i} d={`M${x - r} ${y}q${r} ${r * 0.9} ${r * 2} 0`} fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />;
-        if (pose === "chilling") return <path key={i} d={`M${x - r} ${y + 1}q${r} ${-r * 1.1} ${r * 2} 0`} fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />;
-        const dx = pose === "working" ? r * 0.35 : 0;
-        const big = pose === "needs-you" ? 1.25 : 1;
-        return (
-          <g key={i}>
-            <circle cx={x + dx} cy={y} r={r * big} fill={INK} />
-            <circle cx={x + dx - r * 0.35} cy={y - r * 0.4} r={r * 0.32} fill={PALE} />
-            {pose === "coffee" ? <rect x={x - r - 0.5} y={y - r - 0.5} width={r * 2 + 1} height={r} fill={look.fill} /> : null}
-            {pose === "working" ? <rect className="lid" x={x - r - 0.5} y={y - r - 0.5} width={r * 2 + 1} height={r * 2 + 1} fill={look.fill} /> : null}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-/** The thing each agent holds while working. */
-function WorkTool({ role, at: [x, y] }: { role: RoleId; at: [number, number] }) {
-  const t = `translate(${x - 12} ${y - 22})`;
-  const card = <rect x="0" y="2" width="24" height="28" rx="4" fill={LIGHT} stroke={INK} strokeWidth="1.4" />;
-  return (
-    <g transform={t}><g className="tool">
-      {role === "dm" ? (<>{card}<rect x="8" y="0" width="8" height="5" rx="2" fill={INK} /><path d="M5 12l2 2 4-4M5 21l2 2 4-4" fill="none" stroke="var(--ds-color-emerald-600)" strokeWidth="1.6" strokeLinecap="round" /><path d="M14 12h6M14 21h6" stroke={INK} strokeWidth="1.4" strokeLinecap="round" opacity=".4" /></>)
-        : role === "pd" ? (<>{card}<rect x="4" y="7" width="7" height="7" rx="2" fill="var(--ds-color-accent-600)" /><rect x="13" y="7" width="7" height="7" rx="2" fill="var(--ds-color-yellow-400)" /><rect x="4" y="17" width="16" height="8" rx="2" fill="var(--ds-color-teal-300)" /></>)
-        : role === "md" ? (<><path d="M-2 22c5-14 10-14 14 0s9 14 14 0" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" /><circle cx="26" cy="20" r="3" fill="var(--ds-color-accent-600)" /></>)
-        : role === "cr" ? (<><circle cx="10" cy="12" r="9" fill={LIGHT} stroke={INK} strokeWidth="1.6" /><path d="M6 12h8M6 9h5" stroke="var(--ds-color-accent-600)" strokeWidth="1.4" strokeLinecap="round" /><path d="m17 19 7 8" stroke={INK} strokeWidth="3" strokeLinecap="round" /></>)
-        : (<>{card}<path d="M5 10l2 2 4-4M5 18l2 2 4-4" fill="none" stroke="var(--ds-color-emerald-600)" strokeWidth="1.6" strokeLinecap="round" /><path d="M5 26h14" stroke="var(--ds-color-rose-500)" strokeWidth="1.6" strokeLinecap="round" /></>)}
-    </g></g>
-  );
-}
-
-function Pal({ role, pose, done }: { role: RoleId; pose: Pose; done: boolean }) {
-  const look = LOOKS[role];
-  const uid = useId().replace(/:/g, "");
-  const [hx, hy] = look.hand;
-  return (
-    <svg viewBox="0 0 160 150" className="pal h-auto w-full" data-p={pose} aria-hidden>
-      <defs>
-        <Texture id={`tx${uid}`} kind={look.texture} color={look.deep} />
-        <radialGradient id={`sh${uid}`} cx="35%" cy="25%" r="85%">
-          <stop offset="0" stopColor={PALE} stopOpacity=".35" />
-          <stop offset=".55" stopColor={PALE} stopOpacity="0" />
-          <stop offset="1" stopColor={INK} stopOpacity=".22" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="80" cy="142" rx="50" ry="5" fill={INK} opacity=".1" />
-      <g className="bod">
-        {look.shape(look.fill)}
-        {look.shape(`url(#tx${uid})`)}
-        {look.shape(`url(#sh${uid})`)}
-        <Eyes look={look} pose={pose} />
-        {pose === "chilling" ? (
-          <g fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round">
-            <path d={`M58 ${look.top + 22}c0-26 44-26 44 0`} />
-            <rect x="52" y={look.top + 18} width="9" height="14" rx="4" fill={INK} />
-            <rect x="99" y={look.top + 18} width="9" height="14" rx="4" fill={INK} />
-          </g>
-        ) : null}
-      </g>
-
-      {pose === "working" ? (
-        <>
-          <WorkTool role={role} at={[hx, hy]} />
-          <path className="spark" d={`M${hx + 8} ${hy - 34}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z`} fill="var(--ds-color-accent-600)" />
-          <path className="spark" d={`M${hx - 10} ${hy - 40}l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z`} fill="var(--ds-color-yellow-500)" />
-        </>
-      ) : null}
-
-      {pose === "sleeping" ? (
-        <g fill={INK} fontWeight="700" fontFamily="inherit">
-          <text className="z" x="112" y={look.top + 6} fontSize="13">z</text>
-          <text className="z" x="118" y={look.top - 2} fontSize="16">z</text>
-          <text className="z" x="124" y={look.top - 10} fontSize="19">Z</text>
-        </g>
-      ) : null}
-
-      {pose === "coffee" ? (
-        <g>
-          <g className="mug">
-            <rect x="18" y="114" width="18" height="20" rx="4" fill={LIGHT} stroke={INK} strokeWidth="1.6" />
-            <path d="M36 119c6 0 6 10 0 10" fill="none" stroke={INK} strokeWidth="1.6" />
-            <rect x="21" y="120" width="12" height="4" rx="2" fill="var(--ds-color-terracotta-500)" />
-          </g>
-          <path className="steam" d="M24 110c-3-4 3-6 0-10" fill="none" stroke={INK} strokeWidth="1.4" strokeLinecap="round" opacity=".5" />
-          <path className="steam" d="M30 110c-3-4 3-6 0-10" fill="none" stroke={INK} strokeWidth="1.4" strokeLinecap="round" opacity=".5" />
-        </g>
-      ) : null}
-
-      {pose === "chilling" ? (
-        <g fill={INK}>
-          <text className="note" x="120" y={look.top + 10} fontSize="14">♪</text>
-          <text className="note" x="128" y={look.top} fontSize="16">♫</text>
-        </g>
-      ) : null}
-
-      {pose === "needs-you" ? (
-        <g className="bubble">
-          <rect x="112" y={look.top - 34} width="34" height="26" rx="11" fill="var(--ds-color-status-warning-solid)" />
-          <path d={`M118 ${look.top - 10}l-6 9 12-7z`} fill="var(--ds-color-status-warning-solid)" />
-          <text x="129" y={look.top - 15} textAnchor="middle" fontSize="17" fontWeight="700" fill={INK}>?</text>
-        </g>
-      ) : null}
-
-      {done ? (
-        <g className="badge">
-          <circle cx="132" cy="128" r="11" fill="var(--ds-color-status-success-solid)" stroke={LIGHT} strokeWidth="2.5" />
-          <path d="m127 128 3.5 3.5 6.5-7" fill="none" stroke={PALE} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      ) : null}
-    </svg>
+    <div className="agent relative mx-auto aspect-square h-full" data-p={pose}>
+      <img src={`/agents/${ROLES[role].model}.webp`} alt="" width={320} height={320} draggable={false} className="bod size-full object-contain object-bottom select-none" />
+      {pose === "working" && (
+        <span aria-hidden className="absolute -top-1 end-0 flex flex-col items-center text-accent-600">
+          <span className="spark text-caption-strong">✦</span>
+          <span className="spark -ms-3 text-caption">✦</span>
+        </span>
+      )}
+      {pose === "sleeping" && (
+        <span aria-hidden className="absolute -top-2 end-0 flex flex-col items-end font-semibold text-fg-tertiary">
+          <span className="z text-caption">z</span>
+          <span className="z text-body-sm">z</span>
+          <span className="z text-body-md">Z</span>
+        </span>
+      )}
+      {pose === "needs-you" && (
+        <span aria-hidden className="pop absolute -top-2 -end-1 grid size-6 place-items-center rounded-full bg-status-warning-solid text-caption-strong text-fg shadow-raised sm:size-7">?</span>
+      )}
+      {done && (
+        <span aria-hidden className="pop absolute end-0 bottom-0 grid size-5 place-items-center rounded-full bg-status-success-solid text-on-action ring-2 ring-surface sm:size-6">
+          <CheckIcon className="size-3.5" />
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -455,50 +296,100 @@ function poseOf(role: RoleId, run: Run): { pose: Pose; done: boolean } {
   return state === "done" ? { pose: REST[role].after, done: true } : { pose: started ? REST[role].after : REST[role].before, done: false };
 }
 
-const TITLE: Record<RoleId, string> = { dm: "Lead", pd: "Reports to the manager", md: "Reports to the designer", cr: "Reports to the designer", qa: "Reports to the designer" };
-
-function Member({ role, run, level }: { role: RoleId; run: Run; level: 1 | 2 | 3 }) {
+function Member({ role, run }: { role: RoleId; run: Run }) {
   const r = ROLES[role];
   const { pose, done } = poseOf(role, run);
-  const last = [...run.log].reverse().find((l) => l.role === role);
   const live = pose === "working" || pose === "needs-you";
-  const chip = done ? { label: <>Done<span className="max-sm:hidden"> · {POSE_LABEL[pose].toLowerCase()}</span></>, color: "lime" as const }
+  const chip = done ? { label: "Done", color: "lime" as const }
     : live ? { label: POSE_LABEL[pose], color: pose === "working" ? ("blue" as const) : ("yellow" as const) }
     : { label: POSE_LABEL[pose], color: "soft" as const };
-  const width = level === 1 ? "max-w-40 sm:max-w-48" : level === 2 ? "max-w-32 sm:max-w-44" : "max-w-28 sm:max-w-40";
   return (
-    <div className={`relative flex w-full min-w-0 flex-col items-center gap-1.5 rounded-item px-2 pt-2 pb-3 text-center transition-[background-color] duration-(--ds-motion-duration-move) ease-out motion-reduce:transition-none ${live ? "bg-accent-600/8" : ""}`}>
-      <div className={`w-full ${width}`}><Pal role={role} pose={pose} done={done} /></div>
-      <p className={`max-w-full truncate text-fg ${level === 1 ? "text-title-md-strong" : "text-body-md-strong"}`} title={r.name}>{r.name}</p>
-      <p className="max-w-full truncate text-caption text-fg-tertiary max-sm:hidden" title={TITLE[role]}>{TITLE[role]}</p>
-      <Chip variant="compact" color={chip.color}>{chip.label}</Chip>
-      <p key={last?.text ?? r.job} className="line-clamp-2 min-h-8 max-w-60 animate-reveal text-caption text-fg-secondary" title={last?.text ?? r.job}>{live || done ? last?.text ?? r.job : r.job}</p>
+    <div className="flex min-w-0 flex-col items-center gap-1 text-center">
+      <div className="h-16 w-full sm:h-24">
+        <Agent role={role} pose={pose} done={done} />
+      </div>
+      <p className="mt-1 max-w-full truncate text-body-sm-strong text-fg sm:text-body-md-strong" title={`${r.name}, ${r.role}`}>
+        {r.name}
+        <span className="sr-only">, {r.role}</span>
+      </p>
+      <p aria-hidden className="max-w-full truncate text-caption text-fg-tertiary max-sm:hidden">{r.role}</p>
+      <Chip variant="compact" color={chip.color} className="max-w-full truncate max-sm:hidden">{chip.label}</Chip>
+      {/* A phone's column is too narrow for the label: a dot says the same, and the label stays for screen readers. */}
+      <span className="sm:hidden">
+        <StatusDot color={done ? "green" : pose === "working" ? "indigo" : pose === "needs-you" ? "yellow" : "gray"} pulse={live} aria-hidden />
+        <span className="sr-only">{chip.label}</span>
+      </span>
     </div>
   );
 }
 
-/** One connector between levels; it turns accent while work flows down it. */
-function Link({ on, className = "" }: { on: boolean; className?: string }) {
-  return <span aria-hidden className={`block transition-colors duration-(--ds-motion-duration-move) ease-out motion-reduce:transition-none ${on ? "bg-accent-600" : "bg-line"} ${className}`} />;
+/** Where each agent stands on the curve, left to right: the manager at the top, the ones who report further down. */
+const CURVE: { role: RoleId; drop: string }[] = [
+  { role: "md", drop: "pt-10 sm:pt-16" },
+  { role: "pd", drop: "pt-2.5 sm:pt-4" },
+  { role: "dm", drop: "" },
+  { role: "cr", drop: "pt-2.5 sm:pt-4" },
+  { role: "qa", drop: "pt-10 sm:pt-16" },
+];
+
+/** How far along each half of the curve, from the top, the line is lit for the agent at work. */
+const LIT: Record<RoleId, { side: "left" | "right" | null; length: number }> = {
+  dm: { side: null, length: 0 },
+  pd: { side: "left", length: 46 },
+  md: { side: "left", length: 100 },
+  cr: { side: "right", length: 46 },
+  qa: { side: "right", length: 100 },
+};
+
+/** The curve the agents stand on. The half that leads to the agent at work turns accent, with work flowing along it. */
+function Curve({ run }: { run: Run }) {
+  const box = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const cur = STEPS[run.step]!;
+  const lit = run.done ? { side: null, length: 0 } : LIT[cur.role];
+  const { w, h } = size;
+  // Two halves of one curve, in pixels, each drawn from the top (the manager) outwards to the outer agents.
+  const halves = { left: `M${w / 2} 0 Q${w * 0.3} 0 ${w * 0.1} ${h}`, right: `M${w / 2} 0 Q${w * 0.7} 0 ${w * 0.9} ${h}` };
+  return (
+    <svg ref={box} aria-hidden viewBox={`0 0 ${w || 1} ${h || 1}`} className="pointer-events-none absolute inset-x-0 top-8 h-10 w-full overflow-visible sm:top-12 sm:h-16">
+      {w > 0 &&
+        (["left", "right"] as const).map((side) => (
+          <g key={side}>
+            <path d={halves[side]} fill="none" className="stroke-line" strokeWidth={2} strokeDasharray="2 6" strokeLinecap="round" />
+            <path
+              d={halves[side]}
+              pathLength={100}
+              fill="none"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              className="stroke-accent-600 transition-[stroke-dashoffset] duration-(--ds-motion-duration-slow) ease-out motion-reduce:transition-none"
+              strokeDasharray="100 100"
+              strokeDashoffset={lit.side === side ? 100 - lit.length : 100}
+            />
+          </g>
+        ))}
+    </svg>
+  );
 }
 
 function Stage({ run }: { run: Run }) {
-  const cur = STEPS[run.step]!;
-  const below = run.done ? false : ["pd", "md", "cr", "qa"].includes(cur.role);
-  const third = run.done ? false : ["md", "cr", "qa"].includes(cur.role);
   return (
-    <div className="flex flex-col items-center px-3 pt-2 pb-4">
-      <style>{PAL_CSS}</style>
-      <Member role="dm" run={run} level={1} />
-      <Link on={below} className="h-6 w-0.5" />
-      <Member role="pd" run={run} level={2} />
-      <Link on={third} className="h-5 w-0.5" />
-      <div className="relative grid w-full max-w-3xl grid-cols-3 gap-2">
-        <Link on={third} className="absolute top-0 left-[16.66%] h-0.5 w-[66.66%]" />
-        {(["md", "cr", "qa"] as RoleId[]).map((role) => (
-          <div key={role} className="flex min-w-0 flex-col items-center">
-            <Link on={!run.done && cur.role === role} className="h-5 w-0.5" />
-            <Member role={role} run={run} level={3} />
+    <div className="relative px-2 pt-4 pb-5 sm:px-6 sm:pt-6">
+      <style>{POSE_CSS}</style>
+      <Curve run={run} />
+      <div className="relative grid grid-cols-5">
+        {CURVE.map(({ role, drop }) => (
+          <div key={role} className={`min-w-0 px-1 ${drop}`}>
+            <Member role={role} run={run} />
           </div>
         ))}
       </div>
@@ -516,7 +407,7 @@ function Ask({ run, answer }: { run: Run; answer: (r?: Run["radius"]) => void })
     <Card variant="framed" className="animate-reveal">
       <CardHeader
         title={run.waiting === "radius" ? "Which corner radius should this use?" : "Ready to deploy"}
-        description={run.waiting === "radius" ? "The manager won't build until you answer." : "Agents never deploy on their own. Deploy, then tell the team."}
+        description={run.waiting === "radius" ? "Nimbus won't build until you answer." : "Agents never deploy on their own. Deploy, then tell the team."}
         action={<Chip variant="compact" color="yellow">Needs you</Chip>}
       />
       <CardPanel className="flex flex-wrap items-center gap-3 p-4">

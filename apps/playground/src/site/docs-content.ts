@@ -41,7 +41,7 @@ It has three parts that work together.
 |---|---|---|
 | npm package | Apps that want updates with a version bump | \`npm install @agenticuix/react @agenticuix/styles\` |
 | CLI | Teams that want to own and edit the source | \`npx agenticuix@latest add button\` |
-| MCP server | Building with Claude Code, Cursor or VS Code | \`claude mcp add windesign -- npx -y @agenticuix/mcp\` |
+| MCP server | Building with Claude Code, Cursor or VS Code | \`claude mcp add agenticui -- npx -y @agenticuix/mcp\` |
 
 All three give the same components and the same tokens.
 
@@ -279,7 +279,7 @@ The MCP server tells an AI coding tool which components exist, their props and e
 ## Connect it
 
 \`\`\`bash
-claude mcp add windesign -- npx -y @agenticuix/mcp
+claude mcp add agenticui -- npx -y @agenticuix/mcp
 \`\`\`
 
 For Cursor, VS Code, Claude Desktop and Windsurf, see [Use with AI](#/ai). It runs on your computer through npx: nothing to host and no account.
@@ -347,7 +347,7 @@ Parts of the library are adapted from other MIT projects. Their notices ship in 
 const faq = `
 ## Is it really free to start?
 
-Yes. The base components, the theme, every Smart Icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
+Yes. The base components, the theme, every AgenticUI icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
 
 ## What does Pro add?
 

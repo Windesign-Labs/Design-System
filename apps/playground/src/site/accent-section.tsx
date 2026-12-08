@@ -38,15 +38,7 @@ export function AccentSection() {
         <h2 id="accent" className="text-display-sm tracking-tight text-fg">
           One accent for everything you can press
         </h2>
-        <p className="text-body-md text-pretty text-fg-secondary">
-          Checked boxes, switches, sliders, selections, focus rings and the dark theme's primary button all read one{" "}
-          <code className="font-mono text-body-sm text-fg">--ds-color-accent</code> ramp. Pick a colour and the page re-tints from where you clicked. Chart and
-          status colours stay as they are, on purpose.
-        </p>
-        <p className="text-body-md text-pretty text-fg-secondary">
-          The presets are checked for readable button text and visible marks in both themes; a custom colour lands on the 600 stop, and the picker warns you if white
-          text on it would be hard to read.
-        </p>
+        <p className="text-body-md text-pretty text-fg-secondary">Pick a colour and the page re-tints.</p>
         <AccentPicker className="pt-2" />
       </header>
       <div className="lg:col-span-7">

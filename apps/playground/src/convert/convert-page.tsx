@@ -6,14 +6,14 @@ import { LayoutView } from "./layout-view";
 import { SAMPLES } from "./samples";
 
 /**
- * Screenshot to Smart UI: upload a dashboard screenshot and see it rebuilt
+ * Screenshot to AgenticUI: upload a dashboard screenshot and see it rebuilt
  * with our components. A vision model only reads the layout (see
  * apps/convert-api); LayoutView draws it without AI.
  */
 
 const API_URL = import.meta.env.VITE_CONVERT_API_URL || "/api/convert";
 
-const STEPS = ["Read the screenshot", "Find metrics, charts and tables", "Match Smart UI blocks", "Build the page"] as const;
+const STEPS = ["Read the screenshot", "Find metrics, charts and tables", "Match AgenticUI blocks", "Build the page"] as const;
 
 type Result = { layout: Layout; original?: string; provider?: string; ms?: number; sample?: string };
 
@@ -34,7 +34,7 @@ export function ConvertPage() {
   const [uploadKey, setUploadKey] = useState(0);
 
   useEffect(() => {
-    document.title = "Screenshot to Smart UI";
+    document.title = "Screenshot to AgenticUI";
   }, []);
 
   async function convert(file: File) {
@@ -61,9 +61,9 @@ export function ConvertPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-8">
       <header className="flex max-w-2xl flex-col gap-3">
         <p className="font-mono text-eyebrow uppercase text-fg-secondary">Agentic design system · demo</p>
-        <h1 className="text-display-sm">Screenshot to Smart UI</h1>
+        <h1 className="text-display-sm">Screenshot to AgenticUI</h1>
         <p className="text-body-lg text-fg-secondary">
-          Upload a screenshot of any dashboard. AI reads its layout, and Smart UI rebuilds it with real components: framed cards, squircle corners, our charts and motion.
+          Upload a screenshot of any dashboard. AI reads its layout, and AgenticUI rebuilds it with real components: framed cards, squircle corners, our charts and motion.
         </p>
       </header>
 
@@ -110,13 +110,13 @@ export function ConvertPage() {
         <section aria-label="Result" className="flex animate-reveal flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-body-sm text-fg-secondary">
-              {result.provider ? `Read by ${result.provider} in ${((result.ms ?? 0) / 1000).toFixed(1)}s, built with Smart UI.` : "Sample layout, built with Smart UI."}
+              {result.provider ? `Read by ${result.provider} in ${((result.ms ?? 0) / 1000).toFixed(1)}s, built with AgenticUI.` : "Sample layout, built with AgenticUI."}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {result.original && (
                 <SegmentedControl aria-label="View" selectedKeys={[view]} onSelectionChange={(keys) => setView(([...keys][0] as "split" | "ours") ?? "split")}>
                   <SegmentedControlItem id="split">Side by side</SegmentedControlItem>
-                  <SegmentedControlItem id="ours">Smart UI only</SegmentedControlItem>
+                  <SegmentedControlItem id="ours">AgenticUI only</SegmentedControlItem>
                 </SegmentedControl>
               )}
               <SegmentedControl aria-label="Theme" selectedKeys={[theme]} onSelectionChange={(keys) => setTheme(([...keys][0] as "light" | "dark") ?? "light")}>
@@ -137,7 +137,7 @@ export function ConvertPage() {
               <div data-theme={theme} className="overflow-hidden rounded-surface border border-line shadow-raised">
                 <LayoutView key={`${result.sample ?? result.ms}-${theme}`} layout={result.layout} />
               </div>
-              <figcaption className="text-caption text-fg-tertiary">Rebuilt with Smart UI</figcaption>
+              <figcaption className="text-caption text-fg-tertiary">Rebuilt with AgenticUI</figcaption>
             </figure>
           </div>
         </section>

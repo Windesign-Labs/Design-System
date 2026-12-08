@@ -1,11 +1,11 @@
-import { ArrowRightIcon, CheckIcon, MinusIcon } from "@agenticuix/react";
+import { ArrowRightIcon, CheckIcon, InfinityIcon, LeafIcon, MinusIcon, RocketIcon, UsersIcon } from "@agenticuix/react";
+import type { IconComponent } from "@agenticuix/react";
 import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
 import tier from "../../../../tools/pro/tier.json";
 import { CATALOG } from "../showcase/catalog";
 import type { Group } from "../showcase/catalog";
 import { FAQ_ITEMS } from "./docs-content";
 import { Markdown } from "./docs";
-import { SITE_NAME } from "./meta";
 import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
@@ -18,7 +18,7 @@ import { Page, PageHeader, SectionHeading } from "./pages";
  */
 
 export const PRO_GROUPS = tier.proGroups as Group[];
-/** Smart UI Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
+/** AgenticUI Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
 export const isProEntry = (entry: { slug: string; group: Group }) => PRO_GROUPS.includes(entry.group) && !tier.free.includes(entry.slug);
 const countPro = (group: Group) => CATALOG.filter((entry) => entry.group === group && isProEntry(entry)).length;
 export const FREE_COUNT = CATALOG.filter((entry) => !isProEntry(entry) && entry.group !== "Foundations").length;
@@ -62,7 +62,7 @@ export const PLANS: Plan[] = [
       `${FREE_COUNT} base components`,
       "Smooth design theme, light and dark",
       "Design tokens and both corner options",
-      "Every Smart Icon, in every style",
+      "Every AgenticUI icon, in every style",
       "CLI and basic MCP server",
       "MIT licence, commercial use",
     ],
@@ -125,34 +125,69 @@ const buy = (plan: Plan) => () => {
   else toast.show(`Checkout for ${plan.name} isn't connected yet. Everything in the free tier is ready to use.`);
 };
 
+/** Each plan's mark and tile colour. */
+const PLAN_LOOK: Record<string, { icon: IconComponent; tone: string }> = {
+  starter: { icon: LeafIcon, tone: "bg-tag-lime text-tag-lime-fg" },
+  pro: { icon: RocketIcon, tone: "bg-tag-blue text-tag-blue-fg" },
+  lifetime: { icon: InfinityIcon, tone: "bg-tag-purple text-tag-purple-fg" },
+  team: { icon: UsersIcon, tone: "bg-tag-orange text-tag-orange-fg" },
+};
+
+const dollars = (price: string) => Number(price.replace(/[^0-9.]/g, ""));
+
 function PlanCard({ plan }: { plan: Plan }) {
+  const look = PLAN_LOOK[plan.id] ?? PLAN_LOOK.starter!;
+  const Icon = look.icon;
+  const saving = plan.was ? dollars(plan.was) - dollars(plan.price) : 0;
   return (
-    <Card variant="framed" as="article" className={cx("h-full", plan.featured && "ring-2 ring-accent-600")}>
-      <div className="flex flex-col gap-3 px-4 pt-4 pb-3">
+    <Card
+      variant="framed"
+      as="article"
+      className={cx(
+        "relative isolate h-full overflow-hidden",
+        plan.featured && "shadow-overlay ring-2 ring-accent-600",
+      )}
+    >
+      {/* The featured plan glows softly from its top corner. */}
+      {plan.featured && <div aria-hidden className="pointer-events-none absolute -start-16 -top-24 -z-10 size-72 bg-radial from-accent-600/20 to-transparent to-70%" />}
+      <div className="flex flex-col gap-4 px-4 pt-4 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-title-sm-strong text-fg">{plan.name}</h3>
-          {plan.featured && (
+          <span className="flex min-w-0 items-center gap-2.5">
+            <span aria-hidden className={cx("grid size-9 shrink-0 place-items-center rounded-control-md", look.tone)}>
+              <Icon className="size-4.5" />
+            </span>
+            <h3 className="truncate text-title-sm-strong text-fg">{plan.name}</h3>
+          </span>
+          {plan.featured ? (
             <Chip variant="compact" color="blue">
               Most popular
             </Chip>
-          )}
+          ) : saving > 0 ? (
+            <Chip variant="compact" color="lime">
+              Save ${saving}
+            </Chip>
+          ) : null}
         </div>
-        <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="text-display-sm font-semibold tracking-tight text-fg tabular-nums">{plan.price}</span>
-          {plan.was && <s className="text-body-md text-fg-tertiary tabular-nums">{plan.was}</s>}
-          <span className="text-body-sm text-fg-secondary">{plan.period}</span>
-        </p>
+        <div className="flex flex-col gap-1">
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-display-md font-semibold tracking-tight text-fg tabular-nums">{plan.price}</span>
+            {plan.was && <s className="text-body-md text-fg-tertiary tabular-nums">{plan.was}</s>}
+          </p>
+          <p className="text-body-sm text-fg-secondary">{plan.period}</p>
+        </div>
         <p className="min-h-10 text-body-sm text-pretty text-fg-secondary">{plan.blurb}</p>
-      </div>
-      <CardPanel className="flex flex-1 flex-col gap-4 p-4">
-        <Button variant={plan.featured ? "primary" : "secondary"} onPress={buy(plan)} className="w-full">
+        <Button variant={plan.featured ? "primary" : "secondary"} onPress={buy(plan)} trailingIcon={plan.free ? undefined : ArrowRightIcon} className="w-full">
           {plan.cta}
         </Button>
-        <p className="text-caption text-fg-tertiary">{plan.seats}</p>
+      </div>
+      <CardPanel className="flex flex-1 flex-col gap-3 p-4">
+        <p className="text-caption-strong text-fg-secondary">{plan.seats}</p>
         <ul className="flex flex-col gap-2.5">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2 text-body-sm text-fg">
-              <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-600" />
+            <li key={feature} className="flex items-start gap-2.5 text-body-sm text-fg">
+              <span aria-hidden className="mt-px grid size-4.5 shrink-0 place-items-center rounded-full bg-accent-600/12 text-accent-600">
+                <CheckIcon className="size-3" />
+              </span>
               <span className="min-w-0">{feature}</span>
             </li>
           ))}
@@ -180,7 +215,7 @@ export function PlanGrid() {
 const COMPARE: { feature: string; values: [string | boolean, string | boolean, string | boolean, string | boolean] }[] = [
   { feature: "Base components", values: [true, true, true, true] },
   { feature: "Smooth design theme and tokens", values: [true, true, true, true] },
-  { feature: "Every Smart Icon, all styles", values: [true, true, true, true] },
+  { feature: "Every AgenticUI icon, all styles", values: [true, true, true, true] },
   { feature: "CLI and basic MCP server", values: [true, true, true, true] },
   { feature: "Chat Starter and the first charts", values: [true, true, true, true] },
   { feature: "Agent kit and blocks", values: [false, true, true, true] },
@@ -261,7 +296,7 @@ export function PricingPage() {
       <PageHeader
         crumbs={[{ label: "Pricing" }]}
         title="Buy once. Build forever."
-        lead={`${SITE_NAME} is free to start and stays free for the base library. Pro is a one-time payment, not a subscription.`}
+        lead="Free to start. Pro is paid once."
       />
 
       <PlanGrid />

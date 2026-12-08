@@ -200,7 +200,7 @@ export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Layout", blurb: "Panels, sections and regions that hold the rest." },
   { name: "Dates", blurb: "Picking days, ranges and meeting slots." },
   { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
-  { name: "Agent UI", blurb: "Chat, agent status, review, sources and workspace pieces for agent-powered products." },
+  { name: "Agent UI", blurb: "Chat, status, review and sources for agent products." },
   { name: "Charts", blurb: "Data cards built on the chart palette." },
   { name: "Templates", blurb: "Whole screens assembled from the blocks and charts." },
 ];
@@ -427,7 +427,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Icons",
     group: "Foundations",
-    summary: "Smart Icons, line style, in three sizes, with the rules for naming and hiding them.",
+    summary: "AgenticUI Icons, line style, in three sizes, with the rules for naming and hiding them.",
     imports: [],
     preview: () => <IconsPreview />,
     demo: () => <IconsFoundation />,

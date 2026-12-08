@@ -16,7 +16,7 @@ import type { DocPage } from "./docs-content";
  *   #/icons                the icon library (#/icons/<category>, #/icons/animated)
  *   #/icons/guidelines     how the icons are drawn (#/icons/guidelines/<section>)
  *   #/account              my account
- *   #/convert              screenshot to Smart UI demo
+ *   #/convert              screenshot to AgenticUI demo
  */
 export type Route =
   | { kind: "home" }

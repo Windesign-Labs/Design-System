@@ -46,7 +46,7 @@ function Slide({ d, index }: { d: Dashboard; index: number }) {
           <img
             key={theme}
             src={`/showcase/${d.slug}-${theme}.webp`}
-            alt={theme === resolvedTheme ? `${d.name}, ${d.kind.toLowerCase()} dashboard built with Smart UI (sample data)` : ""}
+            alt={theme === resolvedTheme ? `${d.name}, ${d.kind.toLowerCase()} dashboard built with AgenticUI (sample data)` : ""}
             aria-hidden={theme !== resolvedTheme}
             width={2160}
             height={1350}
@@ -64,7 +64,7 @@ export function DashboardShowcase() {
   return (
     <div className="flex flex-col gap-4">
       <Carousel
-        aria-label="Dashboards built with Smart UI"
+        aria-label="Dashboards built with AgenticUI"
         align="center"
         gap={20}
         trackClassName="px-[max(1.25rem,calc((100%-80rem)/2))] py-1"
