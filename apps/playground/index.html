@@ -25,17 +25,23 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Apply the stored theme and accent before first paint, so none flash.
-         Mirrors applyAccent in @agenticuix/react (foundations/theme.tsx). -->
+    <!-- Apply the theme and accent before first paint, so none flash.
+         The theme follows the system (light or dark). A choice made on the site
+         lasts for the visit: a new session starts from the system again.
+         The accent part mirrors applyAccent in @agenticuix/react (foundations/theme.tsx). -->
     <script>
       try {
         var root = document.documentElement;
-        // Light unless dark was chosen: the site has no "follow the OS" option.
-        root.dataset.theme = localStorage.getItem("ds-theme") === "dark" ? "dark" : "light";
+        if (!sessionStorage.getItem("ds-session")) {
+          localStorage.removeItem("ds-theme");
+          sessionStorage.setItem("ds-session", "1");
+        }
+        var t = localStorage.getItem("ds-theme");
+        root.dataset.theme = t === "dark" || t === "light" ? t : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         var a = localStorage.getItem("ds-accent");
-        var presets = { lagoon: ["lagoon", 0], terracotta: ["terracotta", 0], red: ["red", 0], orange: ["orange", 100], emerald: ["emerald", 100], teal: ["teal", 100], blue: ["blue", 0], purple: ["purple", 0], fuchsia: ["fuchsia", 0] };
+        var presets = { sky: ["sky", 100], teal: ["teal", 100], emerald: ["emerald", 100], orange: ["orange", 100], pink: ["pink", 100], purple: ["purple", 0], harbor: ["harbor", 0], lagoon: ["lagoon", 0], terracotta: ["terracotta", 0], red: ["red", 0], blue: ["blue", 0], fuchsia: ["fuchsia", 0] };
         var mix = { 50: "white 92%", 100: "white 84%", 200: "white 68%", 300: "white 50%", 400: "white 32%", 500: "white 16%", 600: "", 700: "black 16%", 800: "black 32%", 900: "black 48%", 950: "black 62%" };
-        if (a && a !== "harbor") {
+        if (a && a !== "cobalt") {
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].forEach(function (s) {
             var p = presets[a];
             var v = p ? "var(--ds-color-" + p[0] + "-" + Math.min(950, s + p[1]) + ")" : mix[s] ? "color-mix(in oklab, " + a + ", " + mix[s] + ")" : a;
