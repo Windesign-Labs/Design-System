@@ -157,7 +157,7 @@ export function SegmentedControlItem({
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap",
+          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap pointer-coarse:min-h-11 pointer-coarse:min-w-11",
           iconOnly ? "px-2.5" : "px-3",
           fill && "min-w-fit flex-auto",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",

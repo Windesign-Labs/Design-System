@@ -76,13 +76,13 @@ const styles = {
   size: {
     md: "bui-button-md h-control-md gap-1 rounded-control-md px-3.5 text-body-md-strong",
     sm: "h-control-sm gap-1 rounded-control-sm px-3 text-body-md-strong",
-    xs: "h-control-xs gap-1 rounded-control-xs px-2 text-caption-emphasis",
+    xs: "h-control-xs gap-1 rounded-control-xs px-2 text-caption-emphasis pointer-coarse:h-11 pointer-coarse:px-3",
   },
 
   iconOnlySize: {
     md: "size-control-md p-0",
     sm: "size-control-sm p-0",
-    xs: "size-control-xs p-0",
+    xs: "size-control-xs p-0 pointer-coarse:size-11",
   },
 
   icon: {

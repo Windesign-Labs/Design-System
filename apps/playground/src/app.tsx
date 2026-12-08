@@ -9,6 +9,7 @@ import { BlogIndex, BlogPostPage } from "./site/blog-page";
 import { DocsPage } from "./site/docs";
 import { PricingPage } from "./site/pricing";
 import { HomePage } from "./site/landing";
+import { FeaturedScreen } from "./site/dashboard-showcase";
 import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pages";
 import { COMPONENT_GROUPS, isDocsRoute, navigate, useRoute } from "./site/routes";
 import { useHeadTags } from "./site/seo";
@@ -39,6 +40,23 @@ const SECTION_LEAD: Partial<Record<Group, string>> = {
   Templates: "Whole screens assembled from blocks and charts. They fit whatever space they're given.",
 };
 
+/** Templates lead with a live sample app built from the same components: Mica, running for real. */
+function LiveSample() {
+  return (
+    <section aria-labelledby="live-sample" className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <h2 id="live-sample" className="text-title-md-strong text-fg">
+          Live sample app
+        </h2>
+        <p className="text-body-md text-pretty text-fg-secondary">
+          Mica, an AI assistant workspace made only from AgenticUI components. Click through it here, or open it full screen. The name and the data are made up.
+        </p>
+      </div>
+      <FeaturedScreen slug="assistant" />
+    </section>
+  );
+}
+
 export function App() {
   const route = useRoute();
   useHeadTags(route);
@@ -56,7 +74,16 @@ export function App() {
     );
   else if (route.kind === "section") {
     const lead = SECTION_LEAD[route.group] ?? GROUPS.find((g) => g.name === route.group)?.blurb ?? "";
-    page = <ContentsPage key={route.group} groups={[route.group]} crumbs={sectionCrumbs(route.group)} title={route.group} lead={lead} />;
+    page = (
+      <ContentsPage
+        key={route.group}
+        groups={[route.group]}
+        crumbs={sectionCrumbs(route.group)}
+        title={route.group}
+        lead={lead}
+        featured={route.group === "Templates" ? <LiveSample /> : undefined}
+      />
+    );
   } else if (route.kind === "detail") page = <DetailPage key={route.entry.slug} entry={route.entry} />;
   else if (route.kind === "ai") page = <AiPage />;
   else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;

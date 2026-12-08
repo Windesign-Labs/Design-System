@@ -371,3 +371,16 @@
 .bui-segmented-item[data-hovered]:not([data-selected]) {
   background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
 }
+
+/* Touch screens: every standard control is at least 44px tall (principle S3).
+   Buttons, icon buttons, fields, selects and menu rows take their height from
+   these two sizes, so they grow together. A media query can't live in the
+   token files, so the override is here; `html:root` outranks the token sheet
+   whatever the import order. Tabs, segments, switches, checkboxes and radios
+   carry their own `pointer-coarse:` minimums in the components. */
+@media (pointer: coarse) {
+  html:root {
+    --ds-size-control-sm: 2.75rem;
+    --ds-size-control-md: 2.75rem;
+  }
+}

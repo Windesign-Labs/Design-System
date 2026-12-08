@@ -23,6 +23,7 @@ import { findEntry } from "../showcase/catalog";
 type Screen = { slug: string; name: string; kind: string; tags: string[]; template?: boolean };
 
 const SCREENS: Screen[] = [
+  { slug: "assistant", name: "Mica", kind: "AI assistant workspace", tags: ["Chat", "Search palette", "Settings"] },
   { slug: "analytics-home", name: "Lumen", kind: "Product analytics home", tags: ["Charts", "World map", "Side navigation"] },
   { slug: "finance", name: "Sprout", kind: "Personal finance", tags: ["Stacked bars", "Goals", "KPI tiles"] },
   { slug: "dental", name: "Pearl", kind: "Dental clinic", tags: ["Patient queue", "Calendar", "AI calls"] },
@@ -205,6 +206,15 @@ function Slide({ d, index }: { d: Screen; index: number }) {
       </CardPanel>
     </Card>
   );
+}
+
+/**
+ * One live screen on its own, as a framed card at the page's width: the
+ * Templates page leads with it. Same card as the carousel slide.
+ */
+export function FeaturedScreen({ slug }: { slug: string }) {
+  const d = SCREENS.find((screen) => screen.slug === slug);
+  return d ? <Slide d={d} index={0} /> : null;
 }
 
 /**

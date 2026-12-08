@@ -118,6 +118,7 @@ export function Pagination({
       <Button
         variant="secondary"
         size="sm"
+        className="shrink-0"
         iconOnly={isCompact}
         leadingIcon={ArrowLeftIcon}
         aria-label={previousLabel}
@@ -162,6 +163,7 @@ export function Pagination({
       <Button
         variant="secondary"
         size="sm"
+        className="shrink-0"
         iconOnly={isCompact}
         leadingIcon={isCompact ? ArrowRightIcon : undefined}
         trailingIcon={isCompact ? undefined : ArrowRightIcon}

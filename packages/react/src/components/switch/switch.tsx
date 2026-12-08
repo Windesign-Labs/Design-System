@@ -161,7 +161,7 @@ export function Switch({ className, children, size = "md", shape = "pill", squis
       {...props}
       className={(state) =>
         cx(
-          "group inline-flex items-center gap-2 select-none",
+          "group inline-flex items-center gap-2 select-none pointer-coarse:min-h-11 pointer-coarse:min-w-11",
           state.isDisabled ? "cursor-not-allowed" : "cursor-pointer",
           typeof className === "function" ? className(state) : className,
         )
