@@ -88,7 +88,12 @@ function App() {
     const url = new URL(location.href);
     url.searchParams.set("view", next);
     for (const key of ["settings", "search", "artifact"]) url.searchParams.delete(key);
-    history.replaceState(null, "", url);
+    // An embedding frame may refuse an address change; the screen still changes.
+    try {
+      history.replaceState(null, "", url);
+    } catch {
+      /* keep the address as it is */
+    }
   }, []);
 
   // Cards link by address (?view=…, ?artifact=…); follow those in place.
