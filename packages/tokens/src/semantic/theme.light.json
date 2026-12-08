@@ -188,12 +188,12 @@
       },
       "field": {
         "$type": "color",
-        "$value": "{color.paper.500}",
-        "$description": "Edge of text fields, select triggers and outline buttons. 3:1 against surface, canvas and muted, like border.control (principle C8). Containers use border.default."
+        "$value": "{color.paper.300}",
+        "$description": "Edge of text fields, select triggers and outline buttons (Untitled UI border-primary). Containers use border.default; checkbox, radio and switch use border.control for 3:1."
       },
       "field-hover": {
         "$type": "color",
-        "$value": "{color.paper.600}",
+        "$value": "{color.paper.300}",
         "$description": "Field border on hover. Untitled UI keeps it unchanged."
       }
     },
