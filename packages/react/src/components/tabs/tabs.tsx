@@ -140,7 +140,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
           // Hover is a neutral preview: a grey line of the same 2px weight. Only the selected tab is accent.
           "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-line-hover after:opacity-0 after:transition-opacity after:duration-(--ds-motion-duration-fast)",
           state.isHovered && !state.isSelected && !state.isDisabled && "after:opacity-100",
-          "outline-none transition-colors duration-(--ds-motion-duration-base) ease-standard",
+          "transition-colors duration-(--ds-motion-duration-base) ease-standard",
           "focus-visible:rounded-control-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           state.isDisabled && "cursor-not-allowed opacity-50",
           typeof className === "function" ? className(state) : className,

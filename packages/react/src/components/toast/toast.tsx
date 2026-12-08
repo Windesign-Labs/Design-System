@@ -254,7 +254,7 @@ function ToastRegion({
         animate={{ height: listHeight }}
         transition={reduceMotion ? { duration: 0 } : layoutSpring}
       >
-        <AnimatePresence initial={false} onExitComplete={onExitComplete}>
+        <AnimatePresence onExitComplete={onExitComplete}>
           {toasts.map((t, index) => (
             <ToastItem
               key={t.key}

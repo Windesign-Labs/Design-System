@@ -70,7 +70,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
               style={{ background: `var(--ds-color-${preset.hue}-${600 + preset.shift})` }}
               className={cx(
                 "flex size-9 cursor-pointer items-center justify-center rounded-full shadow-hairline",
-                "transition-[transform,box-shadow] duration-(--ds-motion-duration-base) data-[hovered]:scale-105 data-[pressed]:scale-95 motion-reduce:transition-none",
+                "transition-[scale,box-shadow] duration-(--ds-motion-duration-base) data-[hovered]:scale-105 data-[pressed]:scale-95 motion-reduce:transition-none",
                 "data-[selected]:ring-emphasis data-[selected]:ring-fg data-[selected]:ring-offset-2 data-[selected]:ring-offset-surface",
                 focusRing,
               )}

@@ -17,7 +17,7 @@ export default defineConfig({
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         demo: fileURLToPath(new URL("./demo/index.html", import.meta.url)),
         ...Object.fromEntries(
-          ["analytics-home", "finance", "dental", "users"].map((slug) => [
+          ["analytics-home", "finance", "dental", "users", "assistant"].map((slug) => [
             `dashboard-${slug}`,
             fileURLToPath(new URL(`./dashboards/${slug}.html`, import.meta.url)),
           ]),

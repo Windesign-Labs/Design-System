@@ -66,7 +66,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
   const body = (
     <>
       {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-fg-accent" : "text-icon-secondary")} />}
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
+      <span className="min-w-0 flex-1 truncate" title={typeof item.label === "string" ? item.label : undefined}>{item.label}</span>
       {item.badge != null && <span className="shrink-0 rounded-chip bg-muted px-1.5 font-mono text-caption tabular-nums text-fg-secondary">{item.badge}</span>}
     </>
   );
@@ -84,7 +84,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
           className={cx(ROW, "bui-side-nav-link cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
         >
           {body}
-          <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
+          <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) motion-reduce:transition-none rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
         </button>
         {/* Height eases open and shut; the rows arrive one after another and leave together. */}
         <Expand as="ul" id={childrenId} open={open} className="flex flex-col gap-0.5 [&>li:first-child]:mt-0.5">

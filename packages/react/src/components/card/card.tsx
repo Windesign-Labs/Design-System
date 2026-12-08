@@ -97,7 +97,7 @@ export function CardTitle({ children, href, level = 3, className }: CardTitlePro
   return (
     <Heading className={cx("text-title-sm-strong text-balance text-fg", className)}>
       {href ? (
-        <a href={href} data-card-link="" className="outline-none after:absolute after:inset-0 group-hover/card:underline group-hover/card:decoration-line-control group-hover/card:underline-offset-4">
+        <a href={href} data-card-link="" className="underline decoration-transparent underline-offset-4 outline-none transition-[text-decoration-color] duration-(--ds-motion-duration-base) ease-out after:absolute after:inset-0 group-hover/card:decoration-line-control motion-reduce:transition-none">
           {children}
         </a>
       ) : (
