@@ -55,10 +55,10 @@ A project on React 18 or Tailwind 3 has to upgrade first. In a revamp, the desig
 
 ## Where to go next
 
-1. [Installation](#/docs/installation): add the styles, wrap the app, use a component.
-2. [Theming](#/docs/theming): corner radius, light and dark, accent colour.
-3. [The design team](#/docs/design-team): how agents plan, build and check.
-4. [Components](#/components): every component, live.
+1. [Installation](/docs/installation): add the styles, wrap the app, use a component.
+2. [Theming](/docs/theming): corner radius, light and dark, accent colour.
+3. [The design team](/docs/design-team): how agents plan, build and check.
+4. [Components](/components): every component, live.
 `;
 
 const installation = `
@@ -130,7 +130,7 @@ npx agenticuix@latest init
 npx agenticuix@latest add button select date-picker
 \`\`\`
 
-\`init\` also asks the project questions and installs the design-team rules. See [CLI](#/docs/cli).
+\`init\` also asks the project questions and installs the design-team rules. See [CLI](/docs/cli).
 
 ## Next.js
 
@@ -193,7 +193,7 @@ Files go to \`src/components/windesign\` unless you chose another folder. A file
 npx agenticuix@latest check https://your-site.example/ --pages /,/invoices
 \`\`\`
 
-It needs Playwright in the project. See [Visual check](#/docs/visual-check) for what it tests.
+It needs Playwright in the project. See [Visual check](/docs/visual-check) for what it tests.
 
 ## Options
 
@@ -270,7 +270,7 @@ Put summary numbers, filters and legends in the shell. Put charts, tables and li
 
 ## Colours and tokens
 
-Use the semantic utilities only: \`bg-canvas\`, \`bg-surface\`, \`text-fg\`, \`text-fg-secondary\`, \`border-line\`. Tailwind's default palette is removed on purpose, so \`bg-blue-500\` does nothing. The full list is on the [Color](#/components/color) page.
+Use the semantic utilities only: \`bg-canvas\`, \`bg-surface\`, \`text-fg\`, \`text-fg-secondary\`, \`border-line\`. Tailwind's default palette is removed on purpose, so \`bg-blue-500\` does nothing. The full list is on the [Color](/components/color) page.
 `;
 
 const mcp = `
@@ -282,7 +282,7 @@ The MCP server tells an AI coding tool which components exist, their props and e
 claude mcp add agenticui -- npx -y @agenticuix/mcp
 \`\`\`
 
-For Cursor, VS Code, Claude Desktop and Windsurf, see [Use with AI](#/ai). It runs on your computer through npx: nothing to host and no account.
+For Cursor, VS Code, Claude Desktop and Windsurf, see [Use with AI](/ai). It runs on your computer through npx: nothing to host and no account.
 
 ## Tools
 

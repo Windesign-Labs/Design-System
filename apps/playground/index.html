@@ -16,7 +16,7 @@
     <meta property="og:site_name" content="AgenticUI" />
     <meta property="og:title" content="AgenticUI · Your agentic design system" />
     <meta property="og:description" content="Accessible React components, charts, templates and effects on one set of tokens. One theme, light and dark." />
-    <meta property="og:image" content="https://galactic-deepskyblue-toad-85.hostingersite.com/og-image.png" />
+    <meta property="og:image" content="https://agenticuid.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AgenticUI: accessible React components, one set of tokens" />
@@ -25,6 +25,22 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <!-- Each page's own HTML carries a plain copy of its content for crawlers
+         (scripts/prerender.mjs); the app replaces it when it starts. Until then
+         it reads as a simple page in the site's colours. -->
+    <style>
+      [data-static] { font-family: "Inter Variable", system-ui, sans-serif; line-height: 1.6; color: var(--ds-color-text-secondary, inherit); }
+      [data-static] nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; list-style: none; }
+      [data-static] a { color: inherit; }
+      [data-static] h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 600; color: var(--ds-color-text-primary, inherit); }
+      [data-static] h2 { margin-top: 1.75rem; font-size: 1.5rem; font-weight: 600; color: var(--ds-color-text-primary, inherit); }
+      [data-static] h3 { margin-top: 1rem; font-size: 1.15rem; font-weight: 600; color: var(--ds-color-text-primary, inherit); }
+      [data-static] p, [data-static] pre, [data-static] table { margin: 0.5rem 0; }
+      [data-static] main ul, [data-static] main ol { margin: 0.5rem 0; padding-inline-start: 1.25rem; list-style: disc; }
+      [data-static] main ol { list-style: decimal; }
+      [data-static] pre { overflow-x: auto; }
+    </style>
     <!-- Apply the theme and accent before first paint, so none flash.
          The theme follows the system (light or dark). A choice made on the site
          lasts for the visit: a new session starts from the system again.

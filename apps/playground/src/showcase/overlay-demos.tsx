@@ -258,7 +258,7 @@ function HoverCardDemo() {
       The new corner scale was proposed by{" "}
       <HoverCard
         trigger={
-          <a href="#/components/hover-card" className={`rounded-xs text-accent-600 underline decoration-accent-300 underline-offset-4 hover:decoration-accent-600 ${focusRingNative}`}>
+          <a href="/components/hover-card" className={`rounded-xs text-accent-600 underline decoration-accent-300 underline-offset-4 hover:decoration-accent-600 ${focusRingNative}`}>
             @riley
           </a>
         }
@@ -493,20 +493,20 @@ function NavigationMenuDemo() {
   return (
     <div className="flex h-72 w-full items-start justify-center">
       <NavigationMenu aria-label="Main">
-        <NavigationMenuLink href="#/components/navigation-menu" isCurrent>
+        <NavigationMenuLink href="/components/navigation-menu" isCurrent>
           Overview
         </NavigationMenuLink>
-        <NavigationMenuItem label="Products" footer={<Link href="#/components/navigation-menu" variant="standalone">See every product →</Link>}>
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={BarChartIcon} title="Analytics" description="Dashboards that read like a broadsheet." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={WalletIcon} title="Billing" description="Invoices, plans and receipts." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={UsersIcon} title="Teams" description="Seats, roles and reviews." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" icon={FileTextIcon} title="Docs" description="Guides and the API reference." />
+        <NavigationMenuItem label="Products" footer={<Link href="/components/navigation-menu" variant="standalone">See every product →</Link>}>
+          <NavigationMenuPanelLink href="/components/navigation-menu" icon={BarChartIcon} title="Analytics" description="Dashboards that read like a broadsheet." />
+          <NavigationMenuPanelLink href="/components/navigation-menu" icon={WalletIcon} title="Billing" description="Invoices, plans and receipts." />
+          <NavigationMenuPanelLink href="/components/navigation-menu" icon={UsersIcon} title="Teams" description="Seats, roles and reviews." />
+          <NavigationMenuPanelLink href="/components/navigation-menu" icon={FileTextIcon} title="Docs" description="Guides and the API reference." />
         </NavigationMenuItem>
         <NavigationMenuItem label="Company" columns={1}>
-          <NavigationMenuPanelLink href="#/components/navigation-menu" title="About" description="Who makes this and why." />
-          <NavigationMenuPanelLink href="#/components/navigation-menu" title="Careers" description="Two open roles." />
+          <NavigationMenuPanelLink href="/components/navigation-menu" title="About" description="Who makes this and why." />
+          <NavigationMenuPanelLink href="/components/navigation-menu" title="Careers" description="Two open roles." />
         </NavigationMenuItem>
-        <NavigationMenuLink href="#/components/navigation-menu">Pricing</NavigationMenuLink>
+        <NavigationMenuLink href="/components/navigation-menu">Pricing</NavigationMenuLink>
       </NavigationMenu>
     </div>
   );

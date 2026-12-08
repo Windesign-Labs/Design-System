@@ -546,8 +546,8 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["LinkButton"],
     preview: () => (
       <div className="flex items-center gap-4">
-        <LinkButton href="#/components">Browse components</LinkButton>
-        <LinkButton href="#/components" trailingIcon={ArrowRightIcon}>
+        <LinkButton href="/components">Browse components</LinkButton>
+        <LinkButton href="/components" trailingIcon={ArrowRightIcon}>
           Read the guide
         </LinkButton>
       </div>
@@ -809,8 +809,8 @@ const BASE_CATALOG: CatalogEntry[] = [
     imports: ["Breadcrumb", "BreadcrumbItem"],
     preview: () => (
       <Breadcrumb>
-        <BreadcrumbItem href="#/components">Workspace</BreadcrumbItem>
-        <BreadcrumbItem href="#/components">Projects</BreadcrumbItem>
+        <BreadcrumbItem href="/components">Workspace</BreadcrumbItem>
+        <BreadcrumbItem href="/components">Projects</BreadcrumbItem>
         <BreadcrumbItem current>Roadmap</BreadcrumbItem>
       </Breadcrumb>
     ),

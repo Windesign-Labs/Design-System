@@ -18,7 +18,7 @@ import { HeaderAccount } from "./google-auth";
 import { GitHubButton } from "./github-button";
 import { AgenticLogo } from "./logo";
 import { SITE_NAME, VERSION } from "./meta";
-import { NAV, entriesIn } from "./routes";
+import { NAV, entriesIn, navigate } from "./routes";
 import type { Route } from "./routes";
 
 /** Where a theme change spreads from: the click, or the control's centre from the keyboard. */
@@ -63,7 +63,7 @@ export function SiteSearch({ isOpen, onOpenChange }: { isOpen: boolean; onOpenCh
       aria-label="Search the docs"
       placeholder="Search components, blocks, charts…"
       onAction={(key) => {
-        window.location.hash = `#/components/${String(key)}`;
+        navigate(`/components/${String(key)}`);
       }}
     >
       {GROUPS.map((group) => (
@@ -108,7 +108,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
+      <a href="/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <AgenticLogo className="h-4.5" />
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}

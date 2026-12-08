@@ -7,6 +7,7 @@ import type { Group } from "../showcase/catalog";
 import { FAQ_ITEMS } from "./docs-content";
 import { Markdown } from "./docs";
 import { Page, PageHeader, SectionHeading } from "./pages";
+import { navigate } from "./navigate";
 
 /**
  * Plans: a free tier that is useful by itself, then one-time Pro plans. No
@@ -115,7 +116,7 @@ export const PLANS: Plan[] = [
 ];
 
 const startFree = () => {
-  window.location.hash = "#/docs/installation";
+  navigate("/docs/installation");
 };
 
 const buy = (plan: Plan) => () => {
@@ -322,7 +323,7 @@ export function PricingPage() {
           title="Compare plans"
           description={`The free tier has ${FREE_COUNT} components. Pro adds ${PRO_COUNT} more: blocks, charts, templates and effects.`}
           action={
-            <LinkButton href="#/docs/license" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/docs/license" variant="secondary" trailingIcon={ArrowRightIcon}>
               Read the licence
             </LinkButton>
           }

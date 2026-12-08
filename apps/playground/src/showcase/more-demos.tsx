@@ -105,20 +105,20 @@ function LinkDemo() {
   return (
     <Stack gap={5} className="max-w-md">
       <Text>
-        Tokens live in one package and reach components through the <Link href="#/section/foundations">Tailwind bridge</Link>; read the{" "}
+        Tokens live in one package and reach components through the <Link href="/section/foundations">Tailwind bridge</Link>; read the{" "}
         <Link href="https://react-spectrum.adobe.com/react-aria/" isExternal>
           React Aria docs
         </Link>{" "}
         for the behaviour.
       </Text>
-      <Link href="#/components/link" variant="standalone">
+      <Link href="/components/link" variant="standalone">
         View all invoices →
       </Link>
       <Inline gap={4}>
-        <Link href="#/components/link" variant="quiet">
+        <Link href="/components/link" variant="quiet">
           Privacy
         </Link>
-        <Link href="#/components/link" variant="quiet">
+        <Link href="/components/link" variant="quiet">
           Terms
         </Link>
         <Link isDisabled variant="quiet">
@@ -259,7 +259,7 @@ function ProseDemo() {
       <h2>Why one typeface</h2>
       <p>
         Inter sets both headings and interface, so the page reads as one voice; JetBrains Mono marks figures, code and labels such as{" "}
-        <code>Fig. 03.2</code>. Read more in the <a href="#/components/typography">typography foundation</a>.
+        <code>Fig. 03.2</code>. Read more in the <a href="/components/typography">typography foundation</a>.
       </p>
       <ul>
         <li>One accent, used for emphasis and selection only.</li>
@@ -349,7 +349,7 @@ function SkipLinkDemo() {
         </SkipLink>
         <nav aria-label="Demo" className="flex gap-3 border-b border-line px-4 py-3 text-body-sm">
           {["Home", "Shop", "Journal", "About"].map((l) => (
-            <a key={l} href="#/components/skip-link" className="rounded-xs text-fg-secondary hover:text-fg">
+            <a key={l} href="/components/skip-link" className="rounded-xs text-fg-secondary hover:text-fg">
               {l}
             </a>
           ))}
@@ -620,7 +620,7 @@ export const MORE_ENTRIES: CatalogEntry[] = [
     imports: ["Link"],
     preview: () => (
       <Text className="max-w-60">
-        Read the <Link href="#/components/link">token guide</Link> or the{" "}
+        Read the <Link href="/components/link">token guide</Link> or the{" "}
         <Link href="https://react-spectrum.adobe.com/react-aria/" isExternal>
           React Aria docs
         </Link>

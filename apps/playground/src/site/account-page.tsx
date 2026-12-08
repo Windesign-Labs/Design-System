@@ -143,7 +143,7 @@ export function AccountPage() {
               <li>{user ? "Unlimited icon downloads" : `${FREE_ICONS} free icons without signing in`}</li>
               <li>Pro adds the blocks, charts and templates</li>
             </ul>
-            <LinkButton href="#/pricing" variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="mt-auto self-start">
+            <LinkButton href="/pricing" variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="mt-auto self-start">
               See Pro
             </LinkButton>
           </CardPanel>
@@ -154,7 +154,7 @@ export function AccountPage() {
             title="Icons you've taken"
             description={user ? "Downloads and copies while signed in, in this browser." : "Downloads and copies without an account, in this browser."}
             action={
-              <LinkButton href="#/icons" variant="secondary" size="small" leadingIcon={DownloadIcon}>
+              <LinkButton href="/icons" variant="secondary" size="small" leadingIcon={DownloadIcon}>
                 Browse icons
               </LinkButton>
             }

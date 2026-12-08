@@ -14,32 +14,32 @@ import { DOC_GROUPS, DOC_PAGES } from "./docs-content";
 
 const OVERVIEW = (group: Group) => `section:${groupSlug(group)}`;
 
-const entryItems = (group: Group): SideNavItem[] => entriesIn(group).map((entry) => ({ id: entry.slug, label: entry.name, href: `#/components/${entry.slug}` }));
+const entryItems = (group: Group): SideNavItem[] => entriesIn(group).map((entry) => ({ id: entry.slug, label: entry.name, href: `/components/${entry.slug}` }));
 
 /** A group that opens: its overview first, then each page in it. */
 const groupItem = (group: Group): SideNavItem => ({
   id: `group:${groupSlug(group)}`,
   label: group,
   badge: entriesIn(group).length,
-  items: [{ id: OVERVIEW(group), label: "Overview", href: `#/section/${groupSlug(group)}` }, ...entryItems(group)],
+  items: [{ id: OVERVIEW(group), label: "Overview", href: `/section/${groupSlug(group)}` }, ...entryItems(group)],
 });
 
 const docItems = (group: (typeof DOC_GROUPS)[number]): SideNavItem[] =>
   DOC_PAGES.filter((page) => page.group === group).flatMap((page) => [
-    { id: `docs:${page.slug}`, label: page.title, href: `#/docs/${page.slug}` },
+    { id: `docs:${page.slug}`, label: page.title, href: `/docs/${page.slug}` },
     // The full client setup lives on its own page, right after the MCP overview.
-    ...(page.slug === "mcp" ? [{ id: "ai", label: "Use with AI", href: "#/ai" }] : []),
+    ...(page.slug === "mcp" ? [{ id: "ai", label: "Use with AI", href: "/ai" }] : []),
   ]);
 
 export const DOC_SECTIONS: SideNavSection[] = [
   ...DOC_GROUPS.map((group) => ({ title: group, items: docItems(group) })),
   {
     title: "Foundations",
-    items: [{ id: OVERVIEW("Foundations"), label: "Overview", href: "#/section/foundations" }, ...entryItems("Foundations")],
+    items: [{ id: OVERVIEW("Foundations"), label: "Overview", href: "/section/foundations" }, ...entryItems("Foundations")],
   },
   {
     title: "Components",
-    items: [{ id: "index", label: "All components", href: "#/components" }, ...COMPONENT_GROUPS.map(groupItem)],
+    items: [{ id: "index", label: "All components", href: "/components" }, ...COMPONENT_GROUPS.map(groupItem)],
   },
   { title: "Patterns", items: PATTERN_GROUPS.map(groupItem) },
 ];

@@ -75,7 +75,7 @@ function CursorPanel({ title }: { title: string }) {
           Secondary
         </Button>
       </div>
-      <a href="#/section/pro" className="text-body-sm text-fg-secondary underline underline-offset-4">
+      <a href="/section/pro" className="text-body-sm text-fg-secondary underline underline-offset-4">
         A link
       </a>
     </div>

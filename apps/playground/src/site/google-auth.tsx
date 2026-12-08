@@ -4,6 +4,7 @@ import { LogOutIcon, ShapesIcon, UserSettingsIcon, UserShieldIcon } from "@agent
 import { Button as AriaButton } from "react-aria-components";
 import { Avatar, Button, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SocialButton, Text, cx, focusRingNative, toast } from "@agenticuix/react";
 import type { SocialBrand } from "@agenticuix/react";
+import { navigate } from "./navigate";
 
 /**
  * Google sign-in for the playground, on Google Identity Services.
@@ -270,8 +271,8 @@ export function HeaderAccount({ className }: { className?: string }) {
         placement="bottom end"
         onAction={(key) => {
           if (key === "sign-out") signOut();
-          else if (key === "profile" || key === "account") window.location.hash = "#/account";
-          else if (key === "icons") window.location.hash = "#/icons";
+          else if (key === "profile" || key === "account") navigate("/account");
+          else if (key === "icons") navigate("/icons");
         }}
       >
         {/* Not disabled: a disabled item is drawn faint, and who you are should read clearly. */}

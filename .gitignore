@@ -35,3 +35,6 @@ packages/cli/registry-pro/
 packages/react/src/pro.ts
 packages/react/src/pro-files.json
 packages/react/rules/
+
+# The Node build of the page metadata (apps/playground/vite.ssr.config.ts).
+dist-ssr/

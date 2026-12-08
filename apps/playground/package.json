@@ -8,7 +8,7 @@
     "predev": "npm run tokens && node scripts/icon-data.mjs",
     "dev": "vite",
     "prebuild": "npm run tokens && node scripts/icon-data.mjs --force",
-    "build": "tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && vite build && vite build -c vite.ssr.config.ts && node scripts/prerender.mjs",
     "build:review": "vite build -c vite.review.config.ts",
     "postbuild": "node scripts/copy-dist-to-root.mjs",
     "preview": "vite preview",

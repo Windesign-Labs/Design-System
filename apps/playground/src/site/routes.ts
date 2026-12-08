@@ -1,22 +1,31 @@
 import { useEffect, useState } from "react";
+import { NAVIGATE, moveHashToPath, navigate } from "./navigate";
+
+export { go, moveHashToPath, navigate } from "./navigate";
 import { CATALOG, GROUPS } from "../showcase/catalog";
 import type { CatalogEntry, Group } from "../showcase/catalog";
 import { findDoc } from "./docs-content";
 import type { DocPage } from "./docs-content";
+import { findPost } from "./blog-content";
+import type { BlogPost } from "./blog-content";
 
 /**
- * Hash routes:
- *   #/                     home
- *   #/components           contents of every component group
- *   #/section/<group>      one group (foundations, blocks, charts, templates, …)
- *   #/components/<slug>    one entry
- *   #/ai                   using the system from AI coding tools
- *   #/docs/<slug>          one documentation page (#/docs is the introduction)
- *   #/pricing              the plans
- *   #/icons                the icon library (#/icons/<category>, #/icons/animated)
- *   #/icons/guidelines     how the icons are drawn (#/icons/guidelines/<section>)
- *   #/account              my account
- *   #/convert              screenshot to AgenticUI demo
+ * Path routes (real URLs, so every page can be found, shared and indexed):
+ *   /                     home
+ *   /components           contents of every component group
+ *   /section/<group>      one group (foundations, blocks, charts, templates, …)
+ *   /components/<slug>    one entry
+ *   /ai                   using the system from AI coding tools
+ *   /docs/<slug>          one documentation page (/docs is the introduction)
+ *   /blog                 the blog (/blog/<slug> for one post)
+ *   /pricing              the plans
+ *   /icons                the icon library (/icons/<category>, /icons/animated)
+ *   /icons/guidelines     how the icons are drawn (/icons/guidelines/<section>)
+ *   /account              my account
+ *   /convert              screenshot to AgenticUI demo
+ *
+ * Old links from the hash days (/#/pricing) still work: they are moved to the
+ * path on load and whenever the hash changes.
  */
 export type Route =
   | { kind: "home" }
@@ -25,6 +34,8 @@ export type Route =
   | { kind: "detail"; entry: CatalogEntry }
   | { kind: "ai" }
   | { kind: "docs"; page: DocPage }
+  | { kind: "blog" }
+  | { kind: "post"; post: BlogPost }
   | { kind: "pricing" }
   | { kind: "icons"; view: "library" | "guide"; slug: string }
   | { kind: "account" }
@@ -58,8 +69,8 @@ export const entryNumber = (entry: CatalogEntry) => {
 
 export const entriesIn = (group: Group) => CATALOG.filter((e) => e.group === group);
 
-export function parseRoute(hash: string): Route {
-  const path = hash.replace(/^#/, "") || "/";
+export function parseRoute(pathname: string): Route {
+  const path = pathname.replace(/\/index\.html$/, "/").replace(/(.)\/+$/, "$1") || "/";
   if (path === "/") return { kind: "home" };
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
@@ -68,6 +79,12 @@ export function parseRoute(hash: string): Route {
   const icons = /^\/icons(?:\/(guidelines)(?:\/([a-z0-9-]+))?|\/([a-z0-9-]+))?$/.exec(path);
   if (icons) return icons[1] ? { kind: "icons", view: "guide", slug: icons[2] ?? "" } : { kind: "icons", view: "library", slug: icons[3] ?? "" };
   if (path === "/account") return { kind: "account" };
+  if (path === "/blog") return { kind: "blog" };
+  const post = /^\/blog\/([a-z0-9-]+)$/.exec(path);
+  if (post) {
+    const found = findPost(post[1]!);
+    return found ? { kind: "post", post: found } : { kind: "missing", path };
+  }
   const docs = /^\/docs(?:\/([a-z0-9-]+))?$/.exec(path);
   if (docs) {
     const page = findDoc(docs[1] ?? "introduction");
@@ -86,17 +103,53 @@ export function parseRoute(hash: string): Route {
   return { kind: "missing", path };
 }
 
+/** Links the site handles itself: same origin, a page of the app, not a file or a separate page. */
+function isAppLink(anchor: HTMLAnchorElement, event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+  if (anchor.target && anchor.target !== "_self") return false;
+  if (anchor.hasAttribute("download") || anchor.getAttribute("rel")?.includes("external")) return false;
+  const href = anchor.getAttribute("href");
+  if (!href || href.startsWith("#") || /^(mailto|tel):/.test(href)) return false;
+  const url = new URL(anchor.href, window.location.href);
+  if (url.origin !== window.location.origin) return false;
+  if (/^\/(dashboards|demo|agents|review)(\/|$)/.test(url.pathname) || /\.[a-z0-9]+$/i.test(url.pathname)) return false;
+  return true;
+}
+
 export function useRoute() {
-  const [hash, setHash] = useState(() => window.location.hash);
+  const [path, setPath] = useState(() => {
+    moveHashToPath();
+    return window.location.pathname;
+  });
   useEffect(() => {
-    const onChange = () => {
-      setHash(window.location.hash);
-      window.scrollTo({ top: 0 });
+    const sync = () => setPath(window.location.pathname);
+    const onPop = () => {
+      sync();
     };
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+    const onHash = () => {
+      if (moveHashToPath()) {
+        sync();
+        window.scrollTo({ top: 0 });
+      }
+    };
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement) || !isAppLink(anchor, event)) return;
+      event.preventDefault();
+      navigate(anchor.href);
+    };
+    window.addEventListener(NAVIGATE, sync);
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener(NAVIGATE, sync);
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
-  return parseRoute(hash);
+  return parseRoute(path);
 }
 
 /**
@@ -112,17 +165,18 @@ export const NAV: {
   /** Drawn in pink, so it stands out: the icon library. */
   pink?: boolean;
 }[] = [
-  { label: "Docs", href: "#/docs", matches: (r) => r.kind === "docs" || routeGroup(r) === "Foundations" },
+  { label: "Docs", href: "/docs", matches: (r) => r.kind === "docs" || routeGroup(r) === "Foundations" },
   {
     label: "Components",
-    href: "#/components",
+    href: "/components",
     matches: (r) => {
       const group = routeGroup(r);
       return group !== null && group !== "Foundations" && group !== "Templates";
     },
   },
-  { label: "Templates", href: "#/section/templates", matches: (r) => routeGroup(r) === "Templates" },
-  { label: "Icons", href: "#/icons", matches: (r) => r.kind === "icons", pink: true },
-  { label: "Pricing", href: "#/pricing", matches: (r) => r.kind === "pricing" },
-  { label: "Use with AI", href: "#/ai", matches: (r) => r.kind === "ai", wide: true },
+  { label: "Templates", href: "/section/templates", matches: (r) => routeGroup(r) === "Templates" },
+  { label: "Icons", href: "/icons", matches: (r) => r.kind === "icons", pink: true },
+  { label: "Pricing", href: "/pricing", matches: (r) => r.kind === "pricing" },
+  { label: "Use with AI", href: "/ai", matches: (r) => r.kind === "ai", wide: true },
+  { label: "Blog", href: "/blog", matches: (r) => r.kind === "blog" || r.kind === "post", wide: true },
 ];

@@ -335,7 +335,7 @@ function CardDemo() {
         <CardMedia>
           <Image src={PICTURE} alt="" ratio={16 / 9} rounded={false} />
         </CardMedia>
-        <CardHeader kicker="Project" title={<CardTitle href="#/components/card">Atlas design system</CardTitle>} description="Tokens, components and the docs site." />
+        <CardHeader kicker="Project" title={<CardTitle href="/components/card">Atlas design system</CardTitle>} description="Tokens, components and the docs site." />
         <CardFooter>
           <span>Updated 2h ago</span>
         </CardFooter>
