@@ -22,7 +22,7 @@ import {
 import type { Block, Layout, Metric, Series } from "../../../convert-api/layout-schema.mjs";
 
 /**
- * Draws a Layout (what the vision model read from a screenshot) with Smart UI
+ * Draws a Layout (what the vision model read from a screenshot) with AgenticUI
  * parts only. No AI runs here: the same layout always draws the same page.
  */
 

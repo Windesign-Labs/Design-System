@@ -1,14 +1,14 @@
 import pkg from "../../../../packages/react/package.json";
-// Written by tools/pro/overlay.mjs: which source files are Smart UI Pro.
+// Written by tools/pro/overlay.mjs: which source files are AgenticUI Pro.
 import proFiles from "../../../../packages/react/src/pro-files.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
 /**
- * The product's working name, in one place. The final name isn't chosen yet:
- * change it here and the header, footer, titles and docs follow.
+ * The product's name, in one place: change it here and the header, footer,
+ * titles and docs follow.
  */
-export const SITE_NAME = "Smart UI";
-export const SITE_TAGLINE = "The all-in-one agentic UI library";
+export const SITE_NAME = "AgenticUI";
+export const SITE_TAGLINE = "Your agentic design system";
 
 /** The public repository the site is built from. */
 export const REPO_URL = "https://github.com/Windesign-Labs/Design-System";

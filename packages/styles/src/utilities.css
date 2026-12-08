@@ -900,6 +900,31 @@
   .bui-card-framed .bui-card-panel {
     border-radius: calc(var(--frame-radius) - var(--frame-inset));
   }
+  /* Surface order of a framed card. Light: a muted shell around white panels.
+     Dark: the shell takes the surface colour, the same as a top bar or side
+     bar, and each panel is the sunken step, so it reads as a well. Controls
+     inside a panel keep the surface colour in both themes. */
+  [data-theme="dark"] .bui-card-framed {
+    background-color: var(--ds-color-bg-surface);
+  }
+  [data-theme="dark"] .bui-card-framed .bui-card-panel {
+    background-color: var(--ds-color-bg-sunken);
+  }
+  /* Dark only: on the darker panel a table row answers with a light wash, not the brighter surface step. */
+  [data-theme="dark"] .bui-card-framed .bui-card-panel .bui-table tbody tr[data-hovered] {
+    background-color: color-mix(in oklab, var(--ds-color-text-primary) 4%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .bui-card-framed {
+      background-color: var(--ds-color-bg-surface);
+    }
+    :root:not([data-theme="light"]) .bui-card-framed .bui-card-panel {
+      background-color: var(--ds-color-bg-sunken);
+    }
+    :root:not([data-theme="light"]) .bui-card-framed .bui-card-panel .bui-table tbody tr[data-hovered] {
+      background-color: color-mix(in oklab, var(--ds-color-text-primary) 4%, transparent);
+    }
+  }
   /* Anything else that sits in the shell's 4px inset (a metric tile, a
      sliding highlight) takes the same concentric radius as the panel, so its
      corners follow the shell's instead of a small radius that gets clipped. */
@@ -910,6 +935,8 @@
   .bui-card-framed > .bui-card-header {
     padding: 0.5rem 0.75rem 0.625rem;
     align-items: center;
+    /* As tall as a header that holds a 32px control, so titles line up across a row of cards. */
+    min-height: 3.125rem;
   }
   .bui-card-framed > .bui-card-header :is(h2, h3, h4) {
     font-size: var(--ds-text-body-md-strong-size);

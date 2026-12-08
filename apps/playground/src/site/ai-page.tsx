@@ -8,7 +8,7 @@ import { REPO_URL, SITE_NAME } from "./meta";
 import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
- * #/ai: how to use Windesign from an AI coding tool. The MCP server
+ * #/ai: how to use AgenticUI from an AI coding tool. The MCP server
  * (@agenticuix/mcp) tells the tool which components exist, their props and
  * examples, the allowed classes and the rules; the CLI copies components in.
  */
@@ -20,7 +20,7 @@ const CLIENTS = [
     note: "Run once in your project's terminal:",
     file: undefined,
     language: "bash",
-    code: "claude mcp add windesign -- npx -y @agenticuix/mcp",
+    code: "claude mcp add agenticui -- npx -y @agenticuix/mcp",
   },
   {
     id: "cursor",
@@ -30,7 +30,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "windesign": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agenticui": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -42,7 +42,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "servers": {
-    "windesign": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agenticui": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -54,7 +54,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "windesign": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agenticui": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -103,7 +103,7 @@ export function AiPage() {
       <PageHeader
         crumbs={[{ label: "Docs", href: "#/docs" }, { label: "Use with AI" }]}
         title={`Use ${SITE_NAME} with AI`}
-        lead="Connect your AI coding tool to the MCP server and it builds with the real components, their props and the system's tokens, and doesn't guess."
+        lead="Your AI tool builds with the real components."
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <LinkButton href="https://www.npmjs.com/package/@agenticuix/mcp" target="_blank" rel="noreferrer" variant="secondary" size="small" trailingIcon={ExternalLinkIcon}>

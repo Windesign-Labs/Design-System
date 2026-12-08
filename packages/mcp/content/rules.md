@@ -18,6 +18,16 @@ like the rest of the system, in light and dark.
 
 - Surfaces: `bg-canvas` (the page), `bg-surface` (cards, panels),
   `bg-sunken`, `bg-muted`, `bg-strong`.
+- Surface order of a card. Light: the shell of a framed card is `bg-muted`
+  and its panels are `bg-surface` (white). Dark: the shell is `bg-surface`,
+  like the bars, and its panels are `bg-sunken`, one step down. `<Card
+  variant="framed">` with `<CardPanel>` does this by default, so don't set a
+  background on the shell or the panel.
+- One base colour in both themes: the brand colour (primary button, logo
+  tile, hero card, selected marks) is the same accent step in light and dark.
+  Use the `action-primary` tokens or `accent-600`; never a darker step in
+  light and a brighter one in dark. Data and status hues stay the same too;
+  only surfaces, text and soft tints change with the theme.
 - Text: `text-fg`, `text-fg-secondary`, `text-fg-tertiary`,
   `text-fg-disabled`, and `text-on-action` on filled buttons.
 - Borders: `border-line`, `border-line-control`; focus: `outline-focus`.

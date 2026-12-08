@@ -81,7 +81,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
           aria-controls={childrenId}
           onClick={() => setOpen((o) => !o)}
           style={indent}
-          className={cx(ROW, "cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
+          className={cx(ROW, "bui-side-nav-link cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
         >
           {body}
           <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
@@ -103,7 +103,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
         aria-current={current ? "page" : undefined}
         onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, current ? "text-body-md-strong text-fg" : cx("text-fg-secondary", ROW_HOVER))}
+        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : cx("text-fg-secondary", ROW_HOVER))}
       >
         {body}
       </a>

@@ -322,7 +322,9 @@
    on hover the edge stays put and the face fills one step, like the
    secondary Button. Inking the edge to full text colour read as too loud. */
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
-  transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--ds-motion-duration-moderate);
+  transition-timing-function: var(--ds-motion-easing-out);
 }
 
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):hover:not(:disabled, [data-disabled]) {
@@ -347,4 +349,25 @@
   :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
     transition: none;
   }
+}
+
+/* Side navigation links: the hover wash is 5% of the text colour over
+   transparent, so it shows on the canvas in both themes. A translucent
+   surface token matched the light canvas and vanished. The current link
+   keeps the sliding highlight instead. */
+.bui-side-nav-link:not([aria-current="page"]):hover {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
+}
+
+/* Pill tabs sit on the canvas, a card shell or a bar. The surface-hover token
+   equals some of those in light and vanished, so the hover is a wash of the
+   text colour instead, which shows on any of them in both themes. */
+.bui-pill-tab-hover {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 6%, transparent);
+}
+
+/* An unselected segment answers the pointer with a quiet wash of the text
+   colour, not only a text-colour change, so the hover shows in both themes. */
+.bui-segmented-item[data-hovered]:not([data-selected]) {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
 }

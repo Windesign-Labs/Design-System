@@ -46,8 +46,8 @@ const styles = sortCx({
     gray: "bg-surface shadow-raised ring ring-inset ring-line-field",
   },
   hover: {
-    blue: "bg-surface-hover",
-    gray: "bg-surface-hover",
+    blue: "bui-pill-tab-hover",
+    gray: "bui-pill-tab-hover",
   },
   selectedIcon: {
     blue: "text-icon",
@@ -127,7 +127,7 @@ export function PillTabList({ children, className, ref, ...props }: PillTabListP
           aria-hidden
           className={cx(
             "pointer-events-none absolute left-0 top-0",
-            "transition-[transform,width,height] duration-(--ds-motion-duration-slow)",
+            "transition-[transform,width,height] duration-(--ds-motion-duration-slow) motion-reduce:transition-none",
             "ease-overshoot",
             styles.radius[thumb.variant],
             styles.thumb[thumb.variant],
@@ -169,8 +169,8 @@ export function PillTab({
       className={cx(
         "group relative z-10 flex shrink-0 cursor-pointer items-center gap-1 px-2 py-1.25",
         styles.radius[variant],
-        "outline-none transition-colors duration-(--ds-motion-duration-base) ease-out",
-        "focus-visible:outline-2 focus-visible:outline-focus",
+        "transition-colors duration-(--ds-motion-duration-base) ease-out",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
     >
@@ -195,7 +195,7 @@ export function PillTab({
       )}
       <span
         className={cx(
-          "relative z-10 text-body-md-strong whitespace-nowrap",
+          "relative z-10 text-body-md-strong whitespace-nowrap transition-colors duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
           isSelected ? styles.selectedLabel[variant] : "text-fg-secondary",
         )}
       >

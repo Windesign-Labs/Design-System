@@ -1,11 +1,11 @@
-import { ArrowUpIcon, GitBranchSolidIcon, PackageSolidIcon } from "@agenticuix/react";
-import { Button, CopyButton, IconLinkButton, Link } from "@agenticuix/react";
+import { ArrowUpIcon } from "@agenticuix/react";
+import { Button, CopyButton, Link, cx, focusRingNative } from "@agenticuix/react";
+import { GitHubButton } from "./github-button";
+import { AgenticLogo } from "./logo";
 import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
-const NPM_URL = "https://www.npmjs.com/package/@agenticuix/react";
-const INSTALL = "npm install @agenticuix/react @agenticuix/styles";
+const INSTALL = "npx agenticuix@latest init";
 import { PATTERN_GROUPS, groupSlug } from "./routes";
-import { Wordmark } from "./site-header";
 import { SignInGate } from "./gated-code";
 
 type FooterLink = { label: string; href: string; external?: boolean };
@@ -51,7 +51,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Licence", href: "#/docs/license" },
       { label: "FAQ", href: "#/docs/faq" },
       { label: "Changelog", href: "#/docs/changelog" },
-      { label: "Source on GitHub", href: REPO_URL, external: true },
+      { label: "Get on GitHub", href: REPO_URL, external: true },
     ],
   },
 ];
@@ -102,8 +102,11 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
     <footer className="overflow-hidden border-t border-line bg-sunken">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 lg:grid-cols-12">
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
-          <Wordmark showVersion={false} />
-          <p className="max-w-xs text-body-md text-fg-secondary">The all-in-one agentic UI library: components, a smooth theme, and a design team of agents that checks the result.</p>
+          {/* The wordmark, set large: the link between "agentic" and "ui" keeps changing colour. */}
+          <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-80 motion-reduce:transition-none", focusRingNative)}>
+            <AgenticLogo className="h-10 sm:h-12" />
+          </a>
+          <p className="max-w-xs text-body-md text-fg-secondary">Your agentic design system, and the agents that check it.</p>
           {/* The one line most people need, ready to copy. */}
           <SignInGate compact className="w-full max-w-sm">
             <div className="flex w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-3 pe-1.5">
@@ -111,10 +114,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
               <CopyButton value={INSTALL} iconOnly label="Copy the install command" size="sm" variant="tertiary" />
             </div>
           </SignInGate>
-          <div className="flex items-center gap-2">
-            <IconLinkButton icon={GitBranchSolidIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" />
-            <IconLinkButton icon={PackageSolidIcon} size="small" href={NPM_URL} target="_blank" rel="noreferrer" aria-label="@agenticuix/react on npm" />
-          </div>
+          <GitHubButton />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">
           {COLUMNS.map((column) => (
@@ -147,14 +147,6 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           </Button>
         </div>
       </div>
-      {/* The name, set large and faint along the bottom edge. SVG text scales with the
-          width without a hand-picked font size; it's decoration, so it's hidden from
-          assistive tech. */}
-      <svg aria-hidden viewBox="0 0 1000 150" className="mx-auto -mb-6 block w-full max-w-6xl px-5 text-line select-none sm:-mb-10 sm:px-8">
-        <text x="500" y="135" textAnchor="middle" fontSize={190} className="fill-current font-display" style={{ letterSpacing: "-0.04em" }}>
-          {SITE_NAME}
-        </text>
-      </svg>
     </footer>
   );
 }

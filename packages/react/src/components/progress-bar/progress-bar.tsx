@@ -46,7 +46,7 @@ export function ProgressBar({ label, showValue, size = "md", hint, className, is
               <div className="absolute inset-y-0 start-0 w-1/3 rounded-full bg-progress-fill animate-progress-indeterminate" />
             ) : (
               <div
-                className="h-full rounded-full bg-progress-fill transition-[width] duration-(--ds-motion-duration-slow) ease-out"
+                className="h-full rounded-full bg-progress-fill transition-[width] duration-(--ds-motion-duration-slow) ease-out motion-reduce:transition-none"
                 style={{ width: `${percentage ?? 0}%` }}
               />
             )}

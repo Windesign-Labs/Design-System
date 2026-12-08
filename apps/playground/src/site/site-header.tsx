@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { CloseIcon, GitBranchIcon, MenuIcon, MoonIcon, SearchIcon, ShapesSolidIcon, SunIcon } from "@agenticuix/react";
+import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "@agenticuix/react";
 import {
   Badge,
   CommandGroup,
   CommandItem,
   CommandPalette,
   IconButton,
-  IconLinkButton,
   Kbd,
   cx,
   focusRingNative,
@@ -16,7 +15,9 @@ import {
 import { GROUPS } from "../showcase/catalog";
 import { DocsNav } from "./docs-nav";
 import { HeaderAccount } from "./google-auth";
-import { REPO_URL, SITE_NAME, VERSION } from "./meta";
+import { GitHubButton } from "./github-button";
+import { AgenticLogo } from "./logo";
+import { SITE_NAME, VERSION } from "./meta";
 import { NAV, entriesIn } from "./routes";
 import type { Route } from "./routes";
 
@@ -103,26 +104,18 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 /*                                   Header                                   */
 /* -------------------------------------------------------------------------- */
 
-/** The logo: an accent mark, the name and the library version. */
+/** The logo: the AgenticUI wordmark and the library version. */
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
-        <span aria-hidden className="flex size-7 items-center justify-center rounded-control-sm bg-accent-600 text-on-action">
-          <ShapesSolidIcon className="size-4" />
-        </span>
-        <span className="flex items-baseline gap-1.5">
-          <span className="text-body-md-strong whitespace-nowrap text-fg">{SITE_NAME}</span>
-        </span>
+        <AgenticLogo className="h-4.5" />
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}
     </span>
   );
 }
 
-function GitHubLink({ className }: { className?: string }) {
-  return <IconLinkButton icon={GitBranchIcon} size="small" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="Source on GitHub" className={className} />;
-}
 
 /** True once the page has scrolled off its top, so the header can gain its surface. */
 function useScrolled(threshold = 8) {
@@ -229,7 +222,7 @@ export function SiteHeader({ route }: { route: Route }) {
         <div className="ms-auto flex items-center gap-2">
           <SearchButton onPress={() => setSearchOpen(true)} />
           <ThemeToggle className="hidden sm:inline-flex" />
-          <GitHubLink className="hidden sm:inline-flex" />
+          <GitHubButton size="sm" className="hidden sm:inline-flex" />
           {/* Settings on the left of the rule, your account on the right. */}
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-line sm:block" />
           <HeaderAccount />
@@ -255,7 +248,7 @@ export function SiteHeader({ route }: { route: Route }) {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <ThemeToggle />
-              <GitHubLink />
+              <GitHubButton size="sm" />
             </div>
             <nav aria-label="Sections">
               <ul className="flex flex-col gap-0.5">
