@@ -736,7 +736,17 @@ function Inspector({
               </span>
               {/* Jitu: the custom colour uses the browser's standard picker, not a design-system control. */}
               <label className="flex cursor-pointer items-center gap-2 text-caption text-fg-secondary">
-                <input type="color" value={custom} onChange={(e) => onCustom(e.target.value)} className="h-8 w-12 cursor-pointer" />
+                <input
+                  type="color"
+                  value={custom}
+                  onChange={(e) => onCustom(e.target.value)}
+                  className={cx(
+                    "size-7 cursor-pointer appearance-none overflow-hidden rounded-full border-0 bg-transparent p-0 ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+                    "[&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0",
+                    swatch === "custom" ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
+                    focusRingNative,
+                  )}
+                />
                 <span className={cx(swatch === "custom" ? "font-mono text-fg" : "")}>{swatch === "custom" ? custom.toUpperCase() : "Custom"}</span>
               </label>
             </div>
