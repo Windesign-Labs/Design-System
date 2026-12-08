@@ -18,11 +18,11 @@ import { Page, PageHeader } from "./pages";
 
 /** Where the rule files' links to each other go on the site. */
 const FILE_ROUTES: Record<string, string> = {
-  "intake.md": "#/docs/intake",
-  "motion.md": "#/docs/motion",
-  "team.md": "#/docs/design-team",
-  "visual-qa.md": "#/docs/visual-check",
-  "new-component.md": "#/docs/new-components",
+  "intake.md": "/docs/intake",
+  "motion.md": "/docs/motion",
+  "team.md": "/docs/design-team",
+  "visual-qa.md": "/docs/visual-check",
+  "new-component.md": "/docs/new-components",
 };
 
 /** The rule files name the system by its package's working name; the site shows the product name. */
@@ -251,7 +251,7 @@ function Pager({ page }: { page: DocPage }) {
   const next = DOC_PAGES[index + 1];
   const link = (target: DocPage, label: string, icon: ReactNode, end = false) => (
     <a
-      href={`#/docs/${target.slug}`}
+      href={`/docs/${target.slug}`}
       className={cx(
         "flex min-w-0 flex-1 flex-col gap-1 rounded-surface border border-line bg-surface px-5 py-4 transition-[background-color,border-color] duration-(--ds-motion-duration-base) ease-out hover:border-line-control hover:bg-surface-hover motion-reduce:transition-none",
         end && "items-end text-end",
@@ -270,7 +270,7 @@ function Pager({ page }: { page: DocPage }) {
   );
 }
 
-function OnThisPage({ source }: { source: string }) {
+export function OnThisPage({ source }: { source: string }) {
   const headings = parseMarkdown(source).filter((b): b is Extract<Block, { kind: "heading" }> => b.kind === "heading" && b.level === 2);
   if (headings.length < 3) return null;
   return (
@@ -280,13 +280,13 @@ function OnThisPage({ source }: { source: string }) {
         {headings.map((heading) => (
           <li key={heading.text}>
             <a
-              href={`#/docs/${location.hash.split("/")[2] ?? ""}`}
+              href={`#${slugify(heading.text)}`}
               onClick={(event) => {
                 event.preventDefault();
                 document.getElementById(slugify(heading.text))?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
               className={cx(
-                "-ms-px block border-s border-transparent ps-3 text-body-sm text-fg-secondary transition-colors duration-(--ds-motion-duration-base) ease-out hover:border-line-control hover:text-fg motion-reduce:transition-none",
+                "-ms-px block border-s border-transparent ps-3 pe-2 text-body-sm text-fg-secondary transition-colors duration-(--ds-motion-duration-base) ease-out hover:border-line-control hover:text-fg motion-reduce:transition-none",
                 focusRingNative,
               )}
             >
@@ -302,7 +302,7 @@ function OnThisPage({ source }: { source: string }) {
 export function DocsPage({ page }: { page: DocPage }) {
   return (
     <Page className="gap-10 py-10 sm:py-14">
-      <PageHeader crumbs={[{ label: "Docs", href: "#/docs" }, { label: page.group }, { label: page.title }]} title={page.title} lead={page.lead} />
+      <PageHeader crumbs={[{ label: "Docs", href: "/docs" }, { label: page.group }, { label: page.title }]} title={page.title} lead={page.lead} />
       {page.demo === "team" && <AgentTeam />}
       <div className="flex items-start gap-12">
         <div className="flex min-w-0 flex-1 flex-col">

@@ -586,8 +586,8 @@ const CARD_ENTRIES: CatalogEntry[] = [
     summary: "Pointing at one card brings it forward while the others soften and blur.",
     imports: ["FocusCards"],
     aliases: ["Hover focus", "Gallery"],
-    preview: () => <FocusCards className="w-96 scale-75" items={STORIES.slice(0, 3).map((s) => ({ title: s.title, href: "#/section/pro", media: <Art seed={s.id} /> }))} />,
-    demo: () => <FocusCards className="w-full" items={STORIES.slice(0, 3).map((s) => ({ title: s.title, href: "#/section/pro", media: <Art seed={s.id} /> }))} />,
+    preview: () => <FocusCards className="w-96 scale-75" items={STORIES.slice(0, 3).map((s) => ({ title: s.title, href: "/section/pro", media: <Art seed={s.id} /> }))} />,
+    demo: () => <FocusCards className="w-full" items={STORIES.slice(0, 3).map((s) => ({ title: s.title, href: "/section/pro", media: <Art seed={s.id} /> }))} />,
   }),
   effect({
     slug: "dynamic-island",
@@ -613,7 +613,7 @@ function NavbarDemo() {
             <span className="px-2 text-body-md-strong text-fg">AgenticUI</span>
             <span className="ms-auto flex gap-1">
               {NAV_LINKS.map((l) => (
-                <a key={l} href="#/section/pro" className="rounded-full px-3 py-1 text-body-sm text-fg-secondary hover:text-fg">
+                <a key={l} href="/section/pro" className="rounded-full px-3 py-1 text-body-sm text-fg-secondary hover:text-fg">
                   {l}
                 </a>
               ))}
@@ -631,10 +631,10 @@ function NavbarDemo() {
 }
 
 const MENU_ITEMS = [
-  { label: "Work", href: "#/section/pro", meta: "24 projects" },
-  { label: "Studio", href: "#/section/pro", meta: "Since 2014" },
-  { label: "Journal", href: "#/section/pro", meta: "Weekly" },
-  { label: "Contact", href: "#/section/pro", meta: "Say hello" },
+  { label: "Work", href: "/section/pro", meta: "24 projects" },
+  { label: "Studio", href: "/section/pro", meta: "Since 2014" },
+  { label: "Journal", href: "/section/pro", meta: "Weekly" },
+  { label: "Contact", href: "/section/pro", meta: "Say hello" },
 ];
 
 const PEOPLE = [
@@ -677,7 +677,7 @@ function MegaLinks({ links }: { links: [string, string][] }) {
     <ul className="grid w-max grid-cols-2 gap-1">
       {links.map(([title, text]) => (
         <li key={title}>
-          <a href="#/section/pro" className="flex w-56 flex-col gap-0.5 rounded-control-md p-3 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus">
+          <a href="/section/pro" className="flex w-56 flex-col gap-0.5 rounded-control-md p-3 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus">
             <span className="text-body-md-strong text-fg">{title}</span>
             <span className="text-body-sm text-fg-secondary">{text}</span>
           </a>
@@ -780,11 +780,11 @@ const NAV_ENTRIES: CatalogEntry[] = [
     demo: () => (
       <p className="max-w-md text-body-lg text-fg">
         Start with the{" "}
-        <LinkPreview href="#/components/color" title="Color" description="Semantic colour tokens by role, with live values." media={<Art seed="color-page" />}>
+        <LinkPreview href="/components/color" title="Color" description="Semantic colour tokens by role, with live values." media={<Art seed="color-page" />}>
           colour tokens
         </LinkPreview>
         , then see how{" "}
-        <LinkPreview href="#/components/theming" title="Theming" description="How light, dark and each brand remap the same tokens." media={<Art seed="theming-page" />}>
+        <LinkPreview href="/components/theming" title="Theming" description="How light, dark and each brand remap the same tokens." media={<Art seed="theming-page" />}>
           theming
         </LinkPreview>{" "}
         works.

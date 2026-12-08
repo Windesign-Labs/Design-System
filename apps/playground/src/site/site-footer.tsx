@@ -10,46 +10,47 @@ import { PATTERN_GROUPS, groupSlug } from "./routes";
 type FooterLink = { label: string; href: string; external?: boolean };
 
 const RESOURCES: FooterLink[] = [
-  { label: "Getting started", href: "#/docs" },
-  { label: "Installation", href: "#/docs/installation" },
-  { label: "CLI", href: "#/docs/cli" },
-  { label: "MCP server", href: "#/docs/mcp" },
-  { label: "Use with AI", href: "#/ai" },
-  { label: "Theming", href: "#/docs/theming" },
+  { label: "Getting started", href: "/docs" },
+  { label: "Installation", href: "/docs/installation" },
+  { label: "CLI", href: "/docs/cli" },
+  { label: "MCP server", href: "/docs/mcp" },
+  { label: "Use with AI", href: "/ai" },
+  { label: "Theming", href: "/docs/theming" },
 ];
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Components",
     links: [
-      { label: "Data Table", href: "#/components/data-table" },
-      { label: "Date Picker", href: "#/components/date-picker" },
-      { label: "Select", href: "#/components/select" },
-      { label: "File Upload", href: "#/components/file-upload" },
-      { label: "Command Palette", href: "#/components/command-palette" },
-      { label: "View all", href: "#/components" },
+      { label: "Data Table", href: "/components/data-table" },
+      { label: "Date Picker", href: "/components/date-picker" },
+      { label: "Select", href: "/components/select" },
+      { label: "File Upload", href: "/components/file-upload" },
+      { label: "Command Palette", href: "/components/command-palette" },
+      { label: "View all", href: "/components" },
     ],
   },
   {
     title: "Agentic",
     links: [
-      { label: "The design team", href: "#/docs/design-team" },
-      { label: "Intake questions", href: "#/docs/intake" },
-      { label: "Visual check", href: "#/docs/visual-check" },
-      { label: "Composer", href: "#/components/composer" },
-      { label: "Agent Thinking", href: "#/components/agent-thinking" },
-      { label: "Task List", href: "#/components/task-list" },
+      { label: "The design team", href: "/docs/design-team" },
+      { label: "Intake questions", href: "/docs/intake" },
+      { label: "Visual check", href: "/docs/visual-check" },
+      { label: "Composer", href: "/components/composer" },
+      { label: "Agent Thinking", href: "/components/agent-thinking" },
+      { label: "Task List", href: "/components/task-list" },
     ],
   },
-  { title: "Patterns", links: [...PATTERN_GROUPS.map((g) => ({ label: g, href: `#/section/${groupSlug(g)}` })), { label: "Foundations", href: "#/section/foundations" }, { label: "Motion", href: "#/docs/motion" }] },
+  { title: "Patterns", links: [...PATTERN_GROUPS.map((g) => ({ label: g, href: `/section/${groupSlug(g)}` })), { label: "Foundations", href: "/section/foundations" }, { label: "Motion", href: "/docs/motion" }] },
   { title: "Resources", links: RESOURCES },
   {
     title: "Company",
     links: [
-      { label: "Pricing", href: "#/pricing" },
-      { label: "Licence", href: "#/docs/license" },
-      { label: "FAQ", href: "#/docs/faq" },
-      { label: "Changelog", href: "#/docs/changelog" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Blog", href: "/blog" },
+      { label: "Licence", href: "/docs/license" },
+      { label: "FAQ", href: "/docs/faq" },
+      { label: "Changelog", href: "/docs/changelog" },
       { label: "Get on GitHub", href: REPO_URL, external: true },
     ],
   },
@@ -102,7 +103,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 lg:grid-cols-12">
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
           {/* The wordmark, set large: the link between "agentic" and "ui" keeps changing colour. */}
-          <a href="#/" aria-label={`${SITE_NAME} home`} className={cx("rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-80 motion-reduce:transition-none", focusRingNative)}>
+          <a href="/" aria-label={`${SITE_NAME} home`} className={cx("rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-80 motion-reduce:transition-none", focusRingNative)}>
             <AgenticLogo className="h-10 sm:h-12" />
           </a>
           <p className="max-w-xs text-body-md text-fg-secondary">Your agentic design system, and the agents that check it.</p>

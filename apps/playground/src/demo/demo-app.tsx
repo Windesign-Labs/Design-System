@@ -57,7 +57,7 @@ export function DemoApp() {
     <div className="min-h-dvh bg-canvas text-fg">
       <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6">
         <header className="flex flex-col gap-3">
-          <a href="/#/components/dynamic-island" className={cx("inline-flex w-fit items-center gap-1 rounded-control-sm text-body-sm text-fg-secondary hover:text-fg", focusRingNative)}>
+          <a href="/components/dynamic-island" className={cx("inline-flex w-fit items-center gap-1 rounded-control-sm text-body-sm text-fg-secondary hover:text-fg", focusRingNative)}>
             <ArrowLeftIcon aria-hidden className="size-4" /> Dynamic Island docs
           </a>
           <h1 className="text-display-sm text-fg">Dynamic Island</h1>

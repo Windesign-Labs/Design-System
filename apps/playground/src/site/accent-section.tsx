@@ -24,7 +24,7 @@ export function AccentSpecimen() {
         </TagGroup>
       </div>
       <Text size="sm" tone="secondary" className="sm:col-span-2">
-        Tab through these to see the focus ring take the accent too. <Link href="#/components/theming">How theming works</Link>
+        Tab through these to see the focus ring take the accent too. <Link href="/components/theming">How theming works</Link>
       </Text>
     </div>
   );

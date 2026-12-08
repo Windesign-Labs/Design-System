@@ -31,8 +31,8 @@ import type { CatalogEntry } from "./catalog";
 const NAV: SideNavSection[] = [
   {
     items: [
-      { id: "overview", label: "Overview", href: "#/components/side-navigation", icon: DashboardIcon },
-      { id: "team", label: "Team", href: "#/components/side-navigation", icon: UsersIcon, badge: 12 },
+      { id: "overview", label: "Overview", href: "/components/side-navigation", icon: DashboardIcon },
+      { id: "team", label: "Team", href: "/components/side-navigation", icon: UsersIcon, badge: 12 },
     ],
   },
   {
@@ -43,9 +43,9 @@ const NAV: SideNavSection[] = [
         label: "Foundations",
         icon: PaletteIcon,
         items: [
-          { id: "color", label: "Color", href: "#/components/side-navigation" },
-          { id: "type", label: "Typography", href: "#/components/side-navigation" },
-          { id: "space", label: "Spacing", href: "#/components/side-navigation" },
+          { id: "color", label: "Color", href: "/components/side-navigation" },
+          { id: "type", label: "Typography", href: "/components/side-navigation" },
+          { id: "space", label: "Spacing", href: "/components/side-navigation" },
         ],
       },
       {
@@ -53,14 +53,14 @@ const NAV: SideNavSection[] = [
         label: "Components",
         icon: CodeIcon,
         items: [
-          { id: "button", label: "Button", href: "#/components/side-navigation" },
-          { id: "dialog", label: "Dialog", href: "#/components/side-navigation" },
+          { id: "button", label: "Button", href: "/components/side-navigation" },
+          { id: "dialog", label: "Dialog", href: "/components/side-navigation" },
         ],
       },
-      { id: "guides", label: "Guides", href: "#/components/side-navigation", icon: BookOpenIcon },
+      { id: "guides", label: "Guides", href: "/components/side-navigation", icon: BookOpenIcon },
     ],
   },
-  { title: "Account", items: [{ id: "settings", label: "Settings", href: "#/components/side-navigation", icon: SettingsIcon }] },
+  { title: "Account", items: [{ id: "settings", label: "Settings", href: "/components/side-navigation", icon: SettingsIcon }] },
 ];
 
 const PEOPLE: MentionOption[] = [

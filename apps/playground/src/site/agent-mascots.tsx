@@ -95,7 +95,7 @@ export function AgentMascots({ className }: { className?: string }) {
   }, [resolvedTheme, live]);
 
   return (
-    <div ref={stage} className={cx("relative h-24 w-full sm:h-40", className)}>
+    <div ref={stage} className={cx("relative h-32 w-full sm:h-56", className)}>
       <canvas ref={canvas} aria-hidden className={cx("pointer-events-none absolute -inset-x-6 -top-10 bottom-0 h-[calc(100%+2.5rem)] w-[calc(100%+3rem)]", FADE, live ? "opacity-100" : "opacity-0")} />
       {/* The still pictures: shown until the 3D scene is ready. */}
       <div aria-hidden className={cx("pointer-events-none absolute inset-0 grid grid-cols-5", FADE, live ? "opacity-0" : "opacity-100")}>

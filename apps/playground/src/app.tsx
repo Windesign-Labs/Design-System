@@ -1,14 +1,17 @@
 import { lazy, Suspense } from "react";
+import { RouterProvider } from "react-aria-components";
 import { Skeleton, SkipLink, Toaster } from "@agenticuix/react";
 import { GROUPS } from "./showcase/catalog";
 import type { Group } from "./showcase/catalog";
 import { DocsSidebar } from "./site/docs-nav";
 import { AiPage } from "./site/ai-page";
+import { BlogIndex, BlogPostPage } from "./site/blog-page";
 import { DocsPage } from "./site/docs";
 import { PricingPage } from "./site/pricing";
 import { HomePage } from "./site/landing";
 import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pages";
-import { COMPONENT_GROUPS, isDocsRoute, useRoute } from "./site/routes";
+import { COMPONENT_GROUPS, isDocsRoute, navigate, useRoute } from "./site/routes";
+import { useHeadTags } from "./site/seo";
 import { SiteFooter } from "./site/site-footer";
 import { SiteHeader } from "./site/site-header";
 
@@ -38,6 +41,7 @@ const SECTION_LEAD: Partial<Record<Group, string>> = {
 
 export function App() {
   const route = useRoute();
+  useHeadTags(route);
 
   let page;
   if (route.kind === "home") page = <HomePage />;
@@ -57,6 +61,8 @@ export function App() {
   else if (route.kind === "ai") page = <AiPage />;
   else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;
   else if (route.kind === "pricing") page = <PricingPage />;
+  else if (route.kind === "blog") page = <BlogIndex />;
+  else if (route.kind === "post") page = <BlogPostPage key={route.post.slug} post={route.post} />;
   else if (route.kind === "icons")
     page = (
       <Suspense fallback={<PageSkeleton />}>
@@ -78,6 +84,8 @@ export function App() {
   else page = <MissingPage path={route.path} />;
 
   return (
+    // React Aria links (menus, link buttons) go through the same router as plain links.
+    <RouterProvider navigate={(href) => navigate(href)}>
     <div className="flex min-h-dvh flex-col bg-canvas text-fg">
       <SkipLink href="#main" />
       <SiteHeader route={route} />
@@ -108,5 +116,6 @@ export function App() {
         </>
       )}
     </div>
+    </RouterProvider>
   );
 }

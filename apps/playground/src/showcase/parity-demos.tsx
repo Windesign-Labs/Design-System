@@ -34,10 +34,10 @@ export function BreadcrumbDemo() {
   return (
     <Stack gap={6} className="w-full max-w-xl">
       <Breadcrumb>
-        <BreadcrumbItem href="#/components/breadcrumb" icon={HomeIcon}>
+        <BreadcrumbItem href="/components/breadcrumb" icon={HomeIcon}>
           Home
         </BreadcrumbItem>
-        <BreadcrumbItem href="#/components/breadcrumb">Projects</BreadcrumbItem>
+        <BreadcrumbItem href="/components/breadcrumb">Projects</BreadcrumbItem>
         <BreadcrumbItem current>Roadmap</BreadcrumbItem>
       </Breadcrumb>
       <Stack gap={2}>
@@ -45,15 +45,15 @@ export function BreadcrumbDemo() {
           COLLAPSED · maxItems=3
         </Text>
         <Breadcrumb maxItems={3}>
-          <BreadcrumbItem href="#/components/breadcrumb" icon={HomeIcon}>
+          <BreadcrumbItem href="/components/breadcrumb" icon={HomeIcon}>
             Home
           </BreadcrumbItem>
-          <BreadcrumbItem href="#/components/breadcrumb">Workspace</BreadcrumbItem>
-          <BreadcrumbItem href="#/components/breadcrumb">Design</BreadcrumbItem>
-          <BreadcrumbItem href="#/components/breadcrumb" icon={FolderIcon}>
+          <BreadcrumbItem href="/components/breadcrumb">Workspace</BreadcrumbItem>
+          <BreadcrumbItem href="/components/breadcrumb">Design</BreadcrumbItem>
+          <BreadcrumbItem href="/components/breadcrumb" icon={FolderIcon}>
             Brand
           </BreadcrumbItem>
-          <BreadcrumbItem href="#/components/breadcrumb">Logos</BreadcrumbItem>
+          <BreadcrumbItem href="/components/breadcrumb">Logos</BreadcrumbItem>
           <BreadcrumbItem current>Primary mark.svg</BreadcrumbItem>
         </Breadcrumb>
         <Text size="sm" tone="secondary">

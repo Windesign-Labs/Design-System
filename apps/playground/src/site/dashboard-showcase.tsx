@@ -169,7 +169,7 @@ function Slide({ d, index }: { d: Screen; index: number }) {
             </span>
           )}
           <AriaLink
-            href={d.template ? `#/components/${d.slug}` : pageUrl(d.slug)}
+            href={d.template ? `/components/${d.slug}` : pageUrl(d.slug)}
             {...(d.template ? {} : { target: "_blank", rel: "noopener" })}
             aria-label={d.template ? `Open the ${d.name} template` : `Open ${d.name} full screen, in a new tab`}
             className={cx(buttonStyles.base, buttonStyles.size.sm, buttonStyles.variant.secondary, "gap-1.5")}

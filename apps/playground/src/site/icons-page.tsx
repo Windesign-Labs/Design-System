@@ -31,6 +31,7 @@ import { CORNERS, loadSources, sourceOf, svgString, useIconData, type Corner, ty
 import { IconGuide, GUIDE_SECTIONS } from "./icon-guide";
 import { FREE_ICONS, TONES, newIcons, remaining, takeIcons, useIconUsage, type IconTone } from "./icon-usage";
 import { saveBlob, zip } from "./zip";
+import { navigate } from "./navigate";
 
 /* The icon library, laid out like the icon forge's own page: categories on the
    left, every icon in the middle, and on the right the chosen icon with its
@@ -195,16 +196,16 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
   const navSections = useMemo(() => {
     const catIcon = (c: string) => iconNamed("stroke", CAT_ICON[c] ?? "circle");
     const items: SideNavItem[] = [
-      { id: "", label: "All icons", href: "#/icons", icon: iconNamed("stroke", "grid"), badge: found.length.toLocaleString("en") },
+      { id: "", label: "All icons", href: "/icons", icon: iconNamed("stroke", "grid"), badge: found.length.toLocaleString("en") },
       // Animated icons aren't released yet; they come out ten at a time.
-      { id: ANIMATED, label: "Animated", href: `#/icons/${ANIMATED}`, icon: iconNamed("stroke", "sparkles", "sparkle"), badge: "Soon" },
-      ...categories.map((c) => ({ id: catSlug(c), label: c, href: `#/icons/${catSlug(c)}`, icon: catIcon(c), badge: counts[c] ?? 0 })),
+      { id: ANIMATED, label: "Animated", href: `/icons/${ANIMATED}`, icon: iconNamed("stroke", "sparkles", "sparkle"), badge: "Soon" },
+      ...categories.map((c) => ({ id: catSlug(c), label: c, href: `/icons/${catSlug(c)}`, icon: catIcon(c), badge: counts[c] ?? 0 })),
     ];
     return [{ title: "Categories", items }];
   }, [categories, counts, found]);
 
   const guideSections = useMemo(
-    () => [{ title: "Guidelines", items: GUIDE_SECTIONS.map((s) => ({ id: s.id, label: s.label, href: `#/icons/guidelines/${s.id}`, icon: iconNamed("stroke", s.icon, "circle") })) }],
+    () => [{ title: "Guidelines", items: GUIDE_SECTIONS.map((s) => ({ id: s.id, label: s.label, href: `/icons/guidelines/${s.id}`, icon: iconNamed("stroke", s.icon, "circle") })) }],
     [],
   );
 
@@ -214,7 +215,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
       selectedKeys={[view]}
       onSelectionChange={(k) => {
         const v = [...k][0];
-        if (v) window.location.hash = v === "guide" ? "#/icons/guidelines" : "#/icons";
+        if (v) navigate(v === "guide" ? "/icons/guidelines" : "/icons");
       }}
       className="grid w-full grid-cols-2"
     >
@@ -346,7 +347,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                   selectedKey={category === ANIMATED ? ANIMATED : category ? catSlug(category) : "all"}
                   onSelectionChange={(k) => {
                     const v = String(k);
-                    window.location.hash = v === "all" ? "#/icons" : `#/icons/${v}`;
+                    navigate(v === "all" ? "/icons" : `/icons/${v}`);
                   }}
                   className="min-w-0 flex-1"
                 >
@@ -358,7 +359,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
                     </SelectItem>
                   ))}
                 </Select>
-                <Button variant="secondary" onPress={() => (window.location.hash = "#/icons/guidelines")}>
+                <Button variant="secondary" onPress={() => navigate("/icons/guidelines")}>
                   Guidelines
                 </Button>
               </div>
@@ -805,7 +806,7 @@ function Allowance({ signedIn, left, onSignIn, configured }: { signedIn: boolean
     return (
       <p className="text-caption text-fg-secondary">
         Signed in: no download limit. Your downloads show in{" "}
-        <a href="#/account" className="text-fg underline underline-offset-2">
+        <a href="/account" className="text-fg underline underline-offset-2">
           My account
         </a>
         .

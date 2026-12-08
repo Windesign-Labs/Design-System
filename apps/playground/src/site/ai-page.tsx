@@ -101,7 +101,7 @@ export function AiPage() {
   return (
     <Page className="gap-16 py-10 sm:gap-20 sm:py-14">
       <PageHeader
-        crumbs={[{ label: "Docs", href: "#/docs" }, { label: "Use with AI" }]}
+        crumbs={[{ label: "Docs", href: "/docs" }, { label: "Use with AI" }]}
         title={`Use ${SITE_NAME} with AI`}
         lead="Your AI tool builds with the real components."
       >

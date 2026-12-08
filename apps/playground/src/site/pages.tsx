@@ -27,7 +27,7 @@ import { PreviewWindow } from "../showcase/fit-preview";
 import type { CatalogEntry, Group } from "../showcase/catalog";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { sourceUrl } from "./meta";
-import { PATTERN_GROUPS, entriesIn, groupSlug } from "./routes";
+import { PATTERN_GROUPS, entriesIn, groupSlug, go } from "./routes";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Parts                                   */
@@ -38,9 +38,6 @@ export function Page({ children, className }: { children: ReactNode; className?:
   return <div className={cx("mx-auto flex w-full max-w-6xl flex-col px-5 sm:px-8", className)}>{children}</div>;
 }
 
-const go = (hash: string) => () => {
-  window.location.hash = hash;
-};
 
 /** The trail above a page title. The last item is the page itself. */
 type Crumb = { label: string; href?: string };
@@ -65,11 +62,11 @@ function Crumbs({ items }: { items: Crumb[] }) {
 
 /** The crumbs that lead to a group's overview. */
 function groupTrail(group: Group): Crumb[] {
-  if (group === "Foundations") return [{ label: "Foundations", href: "#/section/foundations" }];
-  if (PATTERN_GROUPS.includes(group)) return [{ label: "Patterns" }, { label: group, href: `#/section/${groupSlug(group)}` }];
+  if (group === "Foundations") return [{ label: "Foundations", href: "/section/foundations" }];
+  if (PATTERN_GROUPS.includes(group)) return [{ label: "Patterns" }, { label: group, href: `/section/${groupSlug(group)}` }];
   return [
-    { label: "Components", href: "#/components" },
-    { label: group, href: `#/section/${groupSlug(group)}` },
+    { label: "Components", href: "/components" },
+    { label: group, href: `/section/${groupSlug(group)}` },
   ];
 }
 
@@ -127,7 +124,7 @@ function EntryCard({ entry, size = "small" }: { entry: CatalogEntry; size?: "sma
       </div>
       <div className="flex flex-col gap-1 border-t border-line px-4 py-3.5">
         <span className="flex items-center justify-between gap-3">
-          <a href={`#/components/${entry.slug}`} className="truncate text-body-md-strong text-fg outline-none after:absolute after:inset-0">
+          <a href={`/components/${entry.slug}`} className="truncate text-body-md-strong text-fg outline-none after:absolute after:inset-0">
             {entry.name}
           </a>
           <ArrowRightIcon aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
@@ -327,7 +324,7 @@ function GroupSection({ group, entries }: { group: Group; entries: CatalogEntry[
           </h2>
           {blurb && <p className="text-body-md text-fg-secondary">{blurb}</p>}
         </div>
-        <LinkButton href={`#/section/${groupSlug(group)}`} variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="shrink-0">
+        <LinkButton href={`/section/${groupSlug(group)}`} variant="secondary" size="small" trailingIcon={ArrowRightIcon} className="shrink-0">
           Overview
         </LinkButton>
       </div>
@@ -395,7 +392,7 @@ function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
         <div className="flex flex-col gap-0.5">
           <dt className="text-fg-secondary">Category</dt>
           <dd>
-            <Link href={`#/section/${groupSlug(entry.group)}`} variant="quiet" className="text-body-sm text-fg">
+            <Link href={`/section/${groupSlug(entry.group)}`} variant="quiet" className="text-body-sm text-fg">
               {entry.group}
             </Link>
           </dd>
@@ -439,7 +436,7 @@ function PrevNext({ entry }: { entry: CatalogEntry }) {
   return (
     <nav aria-label="Previous and next" className="grid grid-cols-1 gap-3 border-t border-line pt-8 sm:grid-cols-2">
       {previous ? (
-        <a href={`#/components/${previous.slug}`} className={cx(card, focusRingNative)}>
+        <a href={`/components/${previous.slug}`} className={cx(card, focusRingNative)}>
           <span className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
             <ArrowLeftIcon aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5 rtl:-scale-x-100" /> Previous
           </span>
@@ -449,7 +446,7 @@ function PrevNext({ entry }: { entry: CatalogEntry }) {
         <span />
       )}
       {next && (
-        <a href={`#/components/${next.slug}`} className={cx(card, "items-end text-end", focusRingNative)}>
+        <a href={`/components/${next.slug}`} className={cx(card, "items-end text-end", focusRingNative)}>
           <span className="flex items-center gap-1.5 text-body-sm text-fg-secondary">
             Next <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
           </span>
@@ -547,7 +544,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
               {related.map((other) => (
                 <li key={other.slug}>
                   <a
-                    href={`#/components/${other.slug}`}
+                    href={`/components/${other.slug}`}
                     className={cx(
                       "group flex h-full flex-col gap-1 rounded-surface border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-line-control hover:shadow-raised",
                       focusRingNative,
@@ -588,7 +585,7 @@ export function MissingPage({ path }: { path: string }) {
         title="Page not found"
         description={`There's no page at ${path}. It may have moved; search the docs or start from the home page.`}
         actions={
-          <Button variant="secondary" leadingIcon={ArrowLeftIcon} onPress={go("#/")}>
+          <Button variant="secondary" leadingIcon={ArrowLeftIcon} onPress={go("/")}>
             Back to the home page
           </Button>
         }

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TerminalIcon, WindSolidIcon } from "@agenticuix/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TableIcon, TerminalIcon, TokensIcon, WindSolidIcon } from "@agenticuix/react";
 import {
   AccentPicker,
   Button,
@@ -32,6 +32,7 @@ import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { SITE_NAME } from "./meta";
 import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
 import { FREE_COUNT, Faq, PlanGrid, isProEntry } from "./pricing";
+import { go } from "./routes";
 
 /**
  * The home page. The hero is a wall of the real components with the headline
@@ -41,9 +42,6 @@ import { FREE_COUNT, Faq, PlanGrid, isProEntry } from "./pricing";
  * Everything on it is the system itself, in the framed card style.
  */
 
-const go = (hash: string) => () => {
-  window.location.hash = hash;
-};
 
 const isPro = (slug: string) => {
   const entry = findEntry(slug);
@@ -99,7 +97,7 @@ function Tile({ slug, className, demo = false, tall = false }: { slug: string; c
   return (
     <Card variant="framed" className={cx("h-full min-w-0", className)}>
       <a
-        href={`#/components/${entry.slug}`}
+        href={`/components/${entry.slug}`}
         className={cx("group flex items-center justify-between gap-3 rounded-item px-3 py-2 text-body-sm-strong text-fg hover:bg-surface/55", HOVER, focusRingNative)}
       >
         <span className="flex min-w-0 items-center gap-2">
@@ -206,15 +204,29 @@ function ComponentWall() {
 /** The kinds of product the hero names, one after another. */
 const HERO_FOR = ["financial products", "AI products", "SaaS products", "health products", "admin dashboards"];
 
-/** Under the agents: everything the system is built on and works with, passing by in one quiet row. */
-function WorksWith() {
-  const items = STACK.flatMap((group) => group.items.map((item) => ({ ...item, tone: group.tone })));
+/** What the system supports, named in the hero. Only what the packages really ship with or run in. */
+const SUPPORT: { label: string; icon: IconComponent; tone: string }[] = [
+  { label: "React 19", icon: AtomIcon, tone: "bg-tag-blue text-tag-blue-fg" },
+  { label: "Next.js", icon: LayersIcon, tone: "bg-tag-yellow text-tag-yellow-fg" },
+  { label: "Vite", icon: BoltIcon, tone: "bg-tag-orange text-tag-orange-fg" },
+  { label: "TypeScript", icon: CodeIcon, tone: "bg-tag-blue text-tag-blue-fg" },
+  { label: "Tailwind CSS v4", icon: WindSolidIcon, tone: "bg-tag-cyan text-tag-cyan-fg" },
+  { label: "React Aria", icon: ShieldCheckIcon, tone: "bg-tag-purple text-tag-purple-fg" },
+  { label: "Recharts", icon: BarChartIcon, tone: "bg-tag-blue text-tag-blue-fg" },
+  { label: "Motion", icon: MotionIcon, tone: "bg-tag-rose text-tag-rose-fg" },
+  { label: "TanStack Table", icon: TableIcon, tone: "bg-tag-orange text-tag-orange-fg" },
+  { label: "Design tokens", icon: TokensIcon, tone: "bg-tag-lime text-tag-lime-fg" },
+  { label: "MCP", icon: PlugIcon, tone: "bg-tag-purple text-tag-purple-fg" },
+];
+
+/** Inside the hero card, under the buttons: everything the system supports, passing by in one quiet row. */
+function SupportFor() {
   return (
-    <div className="flex w-full max-w-5xl flex-col items-center gap-3 pt-6">
-      <p className="text-caption text-fg-tertiary">Works with the stack you already have</p>
-      <Marquee speed={2.4} gap={8} className="w-full">
-        <ul aria-label="Supported technologies" className="flex items-center gap-8">
-          {items.map(({ label, icon: Icon, tone }) => (
+    <div className="flex w-full max-w-2xl flex-col items-center gap-3">
+      <p className="text-caption text-fg-tertiary">Support for</p>
+      <Marquee speed={2.4} gap={8} className="w-full mask-x-from-85% mask-x-to-100%">
+        <ul aria-label="Supported technologies" className="flex items-center gap-7">
+          {SUPPORT.map(({ label, icon: Icon, tone }) => (
             <li key={label} className="flex shrink-0 items-center gap-2 text-body-md text-fg-secondary">
               <span aria-hidden className={cx("flex size-7 items-center justify-center rounded-control-sm", tone)}>
                 <Icon className="size-4" />
@@ -239,13 +251,13 @@ function Hero() {
       <Page className="items-center">
         {/* The card melts into the page: its lower part fades out, and the agents stand where it ends. */}
         <div className="relative w-full max-w-4xl">
-        <Card variant="framed" className="w-full mask-b-from-60% mask-b-to-95% shadow-overlay">
-          <a href="#/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
+        <Card variant="framed" className="w-full mask-b-from-72% mask-b-to-98% shadow-overlay">
+          <a href="/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
             <NewChip />
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
-          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-36 text-center sm:px-10 sm:pt-14 sm:pb-52">
+          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-28 text-center sm:px-10 sm:pt-14 sm:pb-36">
             <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
               <span className="sr-only">Your agentic design system for {HERO_FOR.join(", ")}</span>
               <span aria-hidden>
@@ -260,20 +272,21 @@ function Hero() {
               {CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
+              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("/docs/installation")}>
                 Start for free
               </Button>
-              <Button size="md" variant="secondary" onPress={go("#/components")}>
+              <Button size="md" variant="secondary" onPress={go("/components")}>
                 Browse components
               </Button>
             </div>
+            <SupportFor />
           </CardPanel>
         </Card>
-          <div className="absolute inset-x-0 bottom-4 flex justify-center px-2 sm:px-8">
-            <AgentMascots className="max-w-3xl" />
-          </div>
         </div>
-        <WorksWith />
+        {/* The agents stand where the card melts away, wider than the card itself. */}
+        <div className="relative -mt-20 flex w-full justify-center sm:-mt-32">
+          <AgentMascots className="max-w-6xl" />
+        </div>
       </Page>
     </section>
   );
@@ -373,7 +386,7 @@ function Stack() {
           title="Works with the stack you already have"
           description="Drops into your React app and your AI tool."
           action={
-            <LinkButton href="#/docs/installation" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/docs/installation" variant="secondary" trailingIcon={ArrowRightIcon}>
               Installation
             </LinkButton>
           }
@@ -418,7 +431,7 @@ function Components() {
           title="Install live, working components"
           description={`Real components, not pictures. ${FREE_COUNT} are free.`}
           action={
-            <LinkButton href="#/components" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/components" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all components
             </LinkButton>
           }
@@ -483,7 +496,7 @@ function Team() {
           title="A design team of agents, in your AI tool"
           description="Five agents that plan, build and check, in order."
           action={
-            <LinkButton href="#/docs/design-team" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/docs/design-team" variant="secondary" trailingIcon={ArrowRightIcon}>
               How the team works
             </LinkButton>
           }
@@ -522,7 +535,7 @@ function AgentKit() {
           title="Build your agent interface in an afternoon"
           description="Composer, progress, tasks and questions, ready."
           action={
-            <LinkButton href="#/section/blocks" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/section/blocks" variant="secondary" trailingIcon={ArrowRightIcon}>
               See all blocks
             </LinkButton>
           }
@@ -556,7 +569,7 @@ function Charts() {
           title={`${CHARTS_PLUS} charts, and a growing collection`}
           description="One shell, one palette, light and dark."
           action={
-            <LinkButton href="#/section/charts" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/section/charts" variant="secondary" trailingIcon={ArrowRightIcon}>
               Browse all charts
             </LinkButton>
           }
@@ -592,7 +605,7 @@ function Icons() {
             </h2>
             <p className="text-body-lg text-pretty text-fg-secondary">1,374 icons in 16 styles. Free.</p>
             <div className="flex flex-wrap items-center gap-3">
-              <LinkButton href="#/icons" variant="secondary" trailingIcon={ArrowRightIcon}>
+              <LinkButton href="/icons" variant="secondary" trailingIcon={ArrowRightIcon}>
                 Browse the icons
               </LinkButton>
               <Chip variant="compact" color="soft">
@@ -634,7 +647,7 @@ function ThemeShowcase() {
                 <SegmentedControlItem id="light">Light</SegmentedControlItem>
                 <SegmentedControlItem id="dark">Dark</SegmentedControlItem>
               </SegmentedControl>
-              <LinkButton href="#/docs/theming" variant="secondary" trailingIcon={ArrowRightIcon}>
+              <LinkButton href="/docs/theming" variant="secondary" trailingIcon={ArrowRightIcon}>
                 Theming
               </LinkButton>
             </div>
@@ -692,7 +705,7 @@ function Pricing() {
           title="Buy once. Build forever."
           description="Free to start. Pro is paid once, never renewed."
           action={
-            <LinkButton href="#/pricing" variant="secondary" trailingIcon={ArrowRightIcon}>
+            <LinkButton href="/pricing" variant="secondary" trailingIcon={ArrowRightIcon}>
               Compare plans
             </LinkButton>
           }
@@ -713,21 +726,21 @@ const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode;
     icon: BoxIcon,
     text: "Keep the components in node_modules and update them with a version bump.",
     body: <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />,
-    link: { label: "Installation", href: "#/docs/installation" },
+    link: { label: "Installation", href: "/docs/installation" },
   },
   {
     title: "Copy the source",
     icon: TerminalIcon,
     text: "Add one component, with the files it uses, as code you own and change.",
     body: <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, "add context-menu")} />,
-    link: { label: "CLI", href: "#/docs/cli" },
+    link: { label: "CLI", href: "/docs/cli" },
   },
   {
     title: "Hand it to your AI",
     icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
     body: <CodeBlock code="claude mcp add agenticui -- npx -y @agenticuix/mcp" language="bash" />,
-    link: { label: "Set up your AI tool", href: "#/ai" },
+    link: { label: "Set up your AI tool", href: "/ai" },
   },
 ];
 
@@ -777,7 +790,7 @@ function FreeTier() {
             </h2>
             <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">No account, no card, no key.</p>
             <div className="flex flex-wrap gap-3">
-              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
+              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("/docs/installation")}>
                 Install for free
               </Button>
               <GitHubButton />
@@ -807,7 +820,7 @@ function Questions() {
           Questions
         </h2>
         <p className="text-body-lg text-pretty text-fg-secondary">The short answers.</p>
-        <LinkButton href="#/docs/faq" variant="secondary" trailingIcon={ArrowRightIcon}>
+        <LinkButton href="/docs/faq" variant="secondary" trailingIcon={ArrowRightIcon}>
           All questions
         </LinkButton>
       </Reveal>
@@ -844,10 +857,10 @@ function Closing() {
           </h2>
           <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole team.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("#/docs/installation")}>
+            <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("/docs/installation")}>
               Start for free
             </Button>
-            <Button size="md" variant="secondary" onPress={go("#/pricing")}>
+            <Button size="md" variant="secondary" onPress={go("/pricing")}>
               See the plans
             </Button>
           </div>
