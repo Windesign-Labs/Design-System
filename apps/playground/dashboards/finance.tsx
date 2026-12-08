@@ -489,7 +489,7 @@ function MyCard() {
           <div className="grid grid-cols-5 gap-1">
             {PEOPLE.map((p) => (
               <div key={p.name} className="flex min-w-0 flex-col items-center gap-1.5">
-                <Button variant="tertiary" size="md" aria-label={`Pay ${p.name}`} className="px-1 data-[hovered]:not-data-[pressed]:bg-fg/8 data-[pressed]:bg-fg/12">
+                <Button variant="tertiary" size="md" aria-label={`Pay ${p.name}`} className="px-1 pointer-coarse:min-w-11 data-[hovered]:not-data-[pressed]:bg-fg/8 data-[pressed]:bg-fg/12">
                   <Avatar size="sm" color={p.color} initials={p.initials} alt="" />
                 </Button>
                 <span className="max-w-full truncate text-caption text-fg-secondary" aria-hidden>{p.name}</span>

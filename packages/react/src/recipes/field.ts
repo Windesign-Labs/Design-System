@@ -54,7 +54,7 @@ export const FIELD_INPUT = cx(
 
 /** A small square button inside a field (clear, step, reveal, open). */
 export const FIELD_BUTTON = cx(
-  "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary",
+  "relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-xs text-icon-secondary pointer-coarse:before:absolute pointer-coarse:before:-inset-2.5 pointer-coarse:before:content-['']",
   "press-icon",
   "data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
   "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled",

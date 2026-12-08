@@ -136,7 +136,7 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
       {...props}
       className={(state) =>
         cx(
-          "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-1 pt-1 pb-2.5 whitespace-nowrap",
+          "bui-tab group/tab relative inline-flex cursor-pointer items-center gap-2 px-1 pt-1 pb-2.5 whitespace-nowrap pointer-coarse:min-h-11",
           // Hover is a neutral preview: a grey line of the same 2px weight. Only the selected tab is accent.
           "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-line-hover after:opacity-0 after:transition-opacity after:duration-(--ds-motion-duration-fast)",
           state.isHovered && !state.isSelected && !state.isDisabled && "after:opacity-100",

@@ -165,12 +165,12 @@
       },
       "field": {
         "$type": "color",
-        "$value": "{color.paper.700}",
+        "$value": "{color.paper.500}",
         "$description": "Dark counterpart of border.field."
       },
       "field-hover": {
         "$type": "color",
-        "$value": "{color.paper.700}"
+        "$value": "{color.paper.400}"
       }
     },
     "selection": {

@@ -173,7 +173,7 @@ export function DialogCloseButton({ onPress, className, "aria-label": label = "C
       aria-label={label}
       onPress={onPress}
       className={cx(
-        "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-icon-secondary",
+        "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-icon-secondary pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5 pointer-coarse:before:content-['']",
         "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:bg-surface-hover data-[hovered]:text-fg data-[pressed]:bg-surface-pressed",
         focusRing,
         className,

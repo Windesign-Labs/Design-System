@@ -206,6 +206,9 @@
     {"fg": "color.action.tertiary.fg", "bg": "color.bg.canvas", "min": 4.5, "usage": "Tertiary button at rest on the page"},
     {"fg": "color.border.danger", "bg": "color.bg.surface", "min": 3, "usage": "Invalid field outline and rule"},
     {"fg": "color.border.focus", "bg": "color.bg.surface", "min": 3, "usage": "Focused field outline and pen rule"},
-    {"fg": "color.border.control", "bg": "color.bg.surface", "min": 3, "usage": "Empty rating stars, scroll area thumb"}
+    {"fg": "color.border.control", "bg": "color.bg.surface", "min": 3, "usage": "Empty rating stars, scroll area thumb"},
+    {"fg": "color.border.field", "bg": "color.bg.surface", "min": 3, "usage": "Edge of a field or outline button on a panel"},
+    {"fg": "color.border.field", "bg": "color.bg.canvas", "min": 3, "usage": "Edge of a field or outline button on the canvas"},
+    {"fg": "color.border.field", "bg": "color.bg.muted", "min": 3, "usage": "Edge of a field or outline button on a card shell"}
   ]
 }

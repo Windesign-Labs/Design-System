@@ -192,7 +192,7 @@ function MetricTile({ m, on, onPick }: { m: (typeof METRICS)[number]; on: boolea
       onChange={onPick}
       className={({ isHovered, isFocusVisible }) =>
         `bui-card-inset relative z-10 flex min-w-36 flex-1 cursor-pointer flex-col items-start gap-1 px-4 py-3 text-start outline-none ${HOVER} ${
-          !on && isHovered ? "bg-surface/55" : ""
+          !on && isHovered ? "bg-fg/5" : ""
         } ${isFocusVisible ? "ring-2 ring-focus" : ""}`
       }
     >

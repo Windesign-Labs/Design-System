@@ -66,8 +66,8 @@ const styles = sortCx({
   base: [
     "inline-flex items-center justify-center gap-1 whitespace-nowrap",
     "font-sans select-none cursor-pointer rounded-sm",
-    // The line of text is 20px tall; an invisible box makes the target 24px.
-    "before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-['']",
+    // The line of text is 20px tall; an invisible box makes the target 24px, and 44px on touch screens.
+    "before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-[''] pointer-coarse:before:-inset-y-3",
     "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current after:origin-left after:scale-x-0 after:transition-[scale] after:duration-(--ds-motion-duration-moderate) after:ease-out rtl:after:origin-right motion-reduce:after:transition-none hover:after:scale-x-100",
     "transition-colors duration-(--ds-motion-duration-base) ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",

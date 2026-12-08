@@ -131,6 +131,8 @@ export function DayCell(props: CalendarCellRenderProps & { isRange: boolean }) {
 const monthNavButton = cx(
   // A 16px arrow on a 32×32 squircle tile: the whole tile is the target, and it washes in on hover.
   "relative -my-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--shape-icon,25%)] text-fg-secondary",
+  // Touch screens: the tile keeps its size and an unseen 44px area around it takes the tap.
+  "pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5 pointer-coarse:before:content-['']",
   "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5 hover:text-fg active:bg-fg/8",
   focusRing,
 );
@@ -188,7 +190,8 @@ export function MonthPanel({
                 aria-label={`${title}, choose a year`}
                 onClick={() => setPickingYear((open) => !open)}
                 className={cx(
-                  "-my-1 inline-flex cursor-pointer items-center gap-1 rounded-control-sm py-1 ps-2 pe-1.5 text-body-md-strong text-fg",
+                  "relative -my-1 inline-flex cursor-pointer items-center gap-1 rounded-control-sm py-1 ps-2 pe-1.5 text-body-md-strong text-fg",
+                  "pointer-coarse:before:absolute pointer-coarse:before:-inset-y-2 pointer-coarse:before:inset-x-0 pointer-coarse:before:content-['']",
                   "transition-[background-color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5",
                   pickingYear && "bg-fg/5",
                   focusRingNative,
@@ -226,7 +229,7 @@ export function MonthPanel({
           </CalendarGridHeader>
           <CalendarGridBody>
             {(date) => (
-              <CalendarCell date={date} className="p-0 outline-none">
+              <CalendarCell date={date} className="relative p-0 outline-none pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5 pointer-coarse:before:content-['']">
                 {(cellProps) => <DayCell {...cellProps} isRange={isRange} />}
               </CalendarCell>
             )}
@@ -283,7 +286,7 @@ function YearList({ selected, min, max, onPick, onClose }: { selected: number; m
           aria-pressed={year === selected}
           onClick={() => onPick(year)}
           className={cx(
-            "h-9 cursor-pointer rounded-control-sm text-body-md-strong tabular-nums",
+            "h-9 cursor-pointer rounded-control-sm text-body-md-strong tabular-nums pointer-coarse:h-11",
             "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out",
             year === selected ? "bg-accent-600 text-on-action" : "text-fg hover:bg-fg/5",
             year === thisYear && year !== selected && "ring ring-inset ring-line-field",
@@ -337,7 +340,7 @@ export function DateChipInput({
       }}
       aria-label={label}
       className={cx(
-        "w-26 rounded-control-md border border-line-field bg-surface p-2 text-body-md-strong tabular-nums text-fg outline-none",
+        "w-26 rounded-control-md border border-line-field bg-surface p-2 text-body-md-strong tabular-nums text-fg outline-none pointer-coarse:min-h-11",
         "transition-colors duration-(--ds-motion-duration-fast) ease-out focus-visible:border-focus",
       )}
     />
@@ -359,7 +362,7 @@ export function CalendarActions({ children }: { children: ReactNode }) {
 
 /** Trigger chrome shared by both pickers: calendar icon + value on a paper outline that inks in on hover. */
 export const triggerButtonClassName = cx(
-  "bui-picker-trigger inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-field bg-surface p-2",
+  "bui-picker-trigger inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-control-md border border-line-field bg-surface p-2 pointer-coarse:min-h-11",
   "transition-[background-color,border-color] duration-(--ds-motion-duration-base)",
   "hover:border-fg",
   focusRingNative,

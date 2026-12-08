@@ -98,7 +98,7 @@ function Tile({ slug, className, demo = false, tall = false }: { slug: string; c
     <Card variant="framed" className={cx("h-full min-w-0", className)}>
       <a
         href={`/components/${entry.slug}`}
-        className={cx("group flex items-center justify-between gap-3 rounded-item px-3 py-2 text-body-sm-strong text-fg hover:bg-surface/55", HOVER, focusRingNative)}
+        className={cx("group flex items-center justify-between gap-3 rounded-item px-3 py-2 pointer-coarse:min-h-11 text-body-sm-strong text-fg hover:bg-surface/55", HOVER, focusRingNative)}
       >
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate" title={entry.name}>
@@ -252,7 +252,7 @@ function Hero() {
         {/* The card melts into the page: its lower part fades out, and the agents stand where it ends. */}
         <div className="relative w-full max-w-4xl">
         <Card variant="framed" className="w-full mask-b-from-72% mask-b-to-98% shadow-overlay">
-          <a href="/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
+          <a href="/docs/design-team" className={cx("group flex items-center justify-center gap-2 rounded-item px-3 py-2 pointer-coarse:min-h-11 text-body-sm text-fg-secondary hover:bg-surface/55 hover:text-fg", HOVER, focusRingNative)}>
             <NewChip />
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />

@@ -49,7 +49,7 @@ export interface SideNavigationProps {
 const contains = (item: SideNavItem, id?: string): boolean => !!id && (item.id === id || !!item.items?.some((child) => contains(child, id)));
 
 const ROW = cx(
-  "relative flex w-full items-center gap-2.5 rounded-control-md px-2.5 py-1.75 text-start text-body-md",
+  "relative flex w-full items-center gap-2.5 rounded-control-md px-2.5 py-1.75 text-start text-body-md pointer-coarse:min-h-11",
   "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out",
   focusRingNative,
 );

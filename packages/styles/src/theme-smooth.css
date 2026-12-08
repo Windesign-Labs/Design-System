@@ -193,16 +193,16 @@
 }
 
 /* Switch: a solid track with a white knob, no tick (Untitled UI's toggle).
-   Off is a light grey with a little Cobalt mixed in, so it sits with the
-   theme; as in Untitled UI the knob's shadow draws the edge on white.
+   Off is the neutral control grey, 3:1 against its surface.
    Sizes follow Untitled UI: sm 36×20, md 44×24, lg 52×28; the knob sits
    2px inside and travels the track width less its height. */
 .bui-switch-track {
   --sw-w: 2.75rem;
   --sw-h: 1.5rem;
-  /* Off is neutral grey, so blue only ever means on. */
-  --sw-off: color-mix(in oklch, var(--ds-color-text-primary) 8%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
-  --sw-off-hover: color-mix(in oklch, var(--ds-color-text-primary) 16%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  /* Off is neutral grey, so blue only ever means on. The grey is the control
+     edge colour: 3:1 against the surface it sits on (principle C8). */
+  --sw-off: var(--ds-color-border-control);
+  --sw-off-hover: var(--ds-color-border-control-hover);
   width: var(--sw-w);
   height: var(--sw-h);
   border-width: 0;
@@ -370,4 +370,17 @@
    colour, not only a text-colour change, so the hover shows in both themes. */
 .bui-segmented-item[data-hovered]:not([data-selected]) {
   background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
+}
+
+/* Touch screens: every standard control is at least 44px tall (principle S3).
+   Buttons, icon buttons, fields, selects and menu rows take their height from
+   these two sizes, so they grow together. A media query can't live in the
+   token files, so the override is here; `html:root` outranks the token sheet
+   whatever the import order. Tabs, segments, switches, checkboxes and radios
+   carry their own `pointer-coarse:` minimums in the components. */
+@media (pointer: coarse) {
+  html:root {
+    --ds-size-control-sm: 2.75rem;
+    --ds-size-control-md: 2.75rem;
+  }
 }

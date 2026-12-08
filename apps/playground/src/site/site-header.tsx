@@ -88,7 +88,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       aria-keyshortcuts="Meta+K Control+K"
       className={cx(
         // Looks and behaves like our SearchField: field edge, darker on hover, eased.
-        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field transition-[box-shadow,color,background-color] duration-(--ds-motion-duration-base) ease-in-out hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
+        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:px-3 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field transition-[box-shadow,color,background-color] duration-(--ds-motion-duration-base) ease-in-out hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
         focusRingNative,
       )}
     >
@@ -108,7 +108,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <a href="/" aria-label={`${SITE_NAME} home`} className={cx("flex items-center gap-2.5 rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
+      <a href="/" aria-label={`${SITE_NAME} home`} className={cx("relative flex items-center gap-2.5 rounded-control-sm pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-3.5 pointer-coarse:before:content-[''] transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <AgenticLogo className="h-4.5" />
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}
