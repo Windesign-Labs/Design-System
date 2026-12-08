@@ -9,12 +9,19 @@ export default defineConfig({
   // playground runs on live source instead of a published build.
   resolve: { conditions: ["windesign-source", ...defaultClientConditions] },
   server: { port: 5180, strictPort: true },
-  // Two pages: the docs site, and /demo, a small app built the way a package user would build one.
+  // The docs site, /demo (a small app built the way a package user would build one), and
+  // /dashboards/*, the sample dashboards the home page carousel shows live.
   build: {
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         demo: fileURLToPath(new URL("./demo/index.html", import.meta.url)),
+        ...Object.fromEntries(
+          ["analytics-home", "finance", "dental", "users"].map((slug) => [
+            `dashboard-${slug}`,
+            fileURLToPath(new URL(`./dashboards/${slug}.html`, import.meta.url)),
+          ]),
+        ),
       },
     },
   },

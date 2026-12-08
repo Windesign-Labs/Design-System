@@ -57,18 +57,21 @@ export interface AccentPreset {
 }
 
 export const ACCENT_PRESETS: AccentPreset[] = [
+  // Shown in the picker, in hue order: each is a clear, separate colour that keeps white button text readable.
   { id: "cobalt", label: "Cobalt", hue: "cobalt", shift: 0 },
-  // Earlier accents (the navy, the teal, and before it terracotta): kept, so a stored choice still resolves.
-  { id: "harbor", label: "Harbor", hue: "harbor", shift: 0 },
-  { id: "lagoon", label: "Lagoon", hue: "lagoon", shift: 0 },
-  { id: "terracotta", label: "Terracotta", hue: "terracotta", shift: 0 },
-  { id: "red", label: "Red", hue: "red", shift: 0, hidden: true },
-  { id: "orange", label: "Orange", hue: "orange", shift: 100 },
-  { id: "emerald", label: "Emerald", hue: "emerald", shift: 100 },
+  { id: "sky", label: "Sky", hue: "sky", shift: 100 },
   { id: "teal", label: "Teal", hue: "teal", shift: 100 },
-  { id: "blue", label: "Blue", hue: "blue", shift: 0 },
+  { id: "emerald", label: "Emerald", hue: "emerald", shift: 100 },
+  { id: "orange", label: "Orange", hue: "orange", shift: 100 },
+  { id: "pink", label: "Pink", hue: "pink", shift: 100 },
   { id: "purple", label: "Purple", hue: "purple", shift: 0 },
-  { id: "fuchsia", label: "Fuchsia", hue: "fuchsia", shift: 0 },
+  // Not offered any more (near twins of the ones above, or a status hue): kept, so a stored choice still resolves.
+  { id: "harbor", label: "Harbor", hue: "harbor", shift: 0, hidden: true },
+  { id: "lagoon", label: "Lagoon", hue: "lagoon", shift: 0, hidden: true },
+  { id: "terracotta", label: "Terracotta", hue: "terracotta", shift: 0, hidden: true },
+  { id: "red", label: "Red", hue: "red", shift: 0, hidden: true },
+  { id: "blue", label: "Blue", hue: "blue", shift: 0, hidden: true },
+  { id: "fuchsia", label: "Fuchsia", hue: "fuchsia", shift: 0, hidden: true },
 ];
 
 /** A preset id, or any CSS colour (e.g. "#2f6f4f") for a custom accent. */

@@ -84,11 +84,11 @@ describe("AccentPicker", () => {
     expect(screen.getByRole("radio", { name: "Cobalt" })).toBeChecked();
     expect(screen.getByRole("button", { name: /Reset/ })).toBeDisabled();
 
-    await user.click(screen.getByRole("radio", { name: "Blue" }));
-    expect(screen.getByRole("radio", { name: "Blue" })).toBeChecked();
-    expect(accent600()).toBe("var(--ds-color-blue-600)");
-    expect(localStorage.getItem("test-accent")).toBe("blue");
-    expect(screen.getByText("Accent: Blue")).toHaveAttribute("role", "status");
+    await user.click(screen.getByRole("radio", { name: "Purple" }));
+    expect(screen.getByRole("radio", { name: "Purple" })).toBeChecked();
+    expect(accent600()).toBe("var(--ds-color-purple-600)");
+    expect(localStorage.getItem("test-accent")).toBe("purple");
+    expect(screen.getByText("Accent: Purple")).toHaveAttribute("role", "status");
 
     await user.click(screen.getByRole("button", { name: /Reset/ }));
     expect(screen.getByText("cobalt")).toBeInTheDocument();

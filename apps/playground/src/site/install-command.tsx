@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { PillTab, PillTabList } from "@agenticuix/react";
-import { CodeBlock } from "./gated-code";
+import { CodeBlock, PillTab, PillTabList } from "@agenticuix/react";
 
 /**
  * A shell command shown for each package manager, as tabs over one code block.

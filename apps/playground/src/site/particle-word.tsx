@@ -3,10 +3,11 @@ import { cx, duration } from "@agenticuix/react";
 
 /**
  * A phrase that cycles through `words`, each one arriving as a swarm of
- * particles. The old phrase bursts into dots, the dots fly on curved paths and
- * settle into the shape of the next phrase, and then the real text fades in
- * over them, so what stays on screen is crisp, selectable type. The dots take
- * the accent and the chart series colours, the same in light and dark.
+ * particles. The old phrase loosens into dots, the dots drift on curved paths
+ * and settle into the shape of the next phrase. As a dot lands it grows into a
+ * tile of the letter and takes the type's colour, so the settled swarm already
+ * looks like the phrase and the real text can fade in over it without a jump.
+ * In flight the dots take the accent and the chart series colours.
  *
  * The visible phrase is decoration (aria-hidden): put the full sentence in the
  * heading for assistive tech. Under reduced motion the phrases cross-fade with
@@ -14,16 +15,22 @@ import { cx, duration } from "@agenticuix/react";
  * hidden.
  */
 
-type Dot = { x: number; y: number; fx: number; fy: number; cx: number; cy: number; tx: number; ty: number; delay: number; colour: number; size: number };
+type Dot = { fx: number; fy: number; cx: number; cy: number; tx: number; ty: number; delay: number; colour: number; size: number; fromText: boolean };
 
 const COLOURS = ["--ds-color-accent-600", "--ds-color-accent-500", "--ds-color-chart-1", "--ds-color-chart-2", "--ds-color-chart-3", "--ds-color-chart-5", "--ds-color-chart-6"];
-const GATHER = 1300; // ms for the swarm to settle
-const STAGGER = 320; // the last dot leaves this much later than the first
+const GATHER = 1500; // ms for one dot to travel
+const STAGGER = 500; // the last dot leaves this much later than the first
 const HOLD = 2600; // ms the crisp phrase stays
-const BLEED = 48; // px of canvas around the phrase, so the burst isn't cut
-const MAX_DOTS = 2600;
+const BLEED = 48; // px of canvas around the phrase, so the swarm isn't cut
+const MAX_DOTS = 4200;
 
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const clamp = (t: number) => Math.min(1, Math.max(0, t));
+/** Slow out of the old phrase, slow into the new one: nothing starts or lands with a jolt. */
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const smooth = (a: number, b: number, x: number) => {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
 /** The points that make up `text`, drawn the way the browser lays out `el`'s text. */
 function sample(el: HTMLElement, text: string, w: number, h: number) {
@@ -52,7 +59,7 @@ function sample(el: HTMLElement, text: string, w: number, h: number) {
     if (pts.length <= MAX_DOTS) break;
     step += 1;
   }
-  return pts;
+  return { pts, step };
 }
 
 function shuffle<T>(a: T[]) {
@@ -121,7 +128,12 @@ export function ParticleWord({ words, className }: { words: string[]; className?
       const style = getComputedStyle(document.documentElement);
       const palette = COLOURS.map((name) => style.getPropertyValue(name).trim() || "currentColor");
 
-      const targets = shuffle(sample(el, words[index]!, w, h)).map(([x, y]) => [x + BLEED, y + BLEED] as const);
+      // The colour of the type itself: a dot turns into it as it lands.
+      const ink = getComputedStyle(el).color;
+      const sampled = sample(el, words[index]!, w, h);
+      // Landed, a dot is one tile of the phrase: the tiles together fill the letters.
+      const tile = sampled.step;
+      const targets = shuffle(sampled.pts).map(([x, y]) => [x + BLEED, y + BLEED] as const);
       const old = dots.current.list;
       // The phrase is centred, so a wider or narrower one moves the canvas: shift the old dots to match.
       const shift = old.length ? (W - dots.current.W) / 2 : 0;
@@ -131,15 +143,16 @@ export function ParticleWord({ words, className }: { words: string[]; className?
         const fx = from ? from.tx + shift : Math.random() * W;
         const fy = from ? from.ty : Math.random() * H;
         const a = Math.random() * Math.PI * 2;
-        const r = 30 + Math.random() * (from ? 110 : 60);
+        const r = 20 + Math.random() * (from ? 70 : 50);
         return {
-          x: fx, y: fy, fx, fy,
+          fx, fy,
           cx: (fx + tx) / 2 + Math.cos(a) * r,
           cy: (fy + ty) / 2 + Math.sin(a) * r,
           tx, ty,
           delay: Math.random() * STAGGER,
           colour: Math.random() < 0.55 ? 0 : 1 + Math.floor(Math.random() * (palette.length - 1)),
-          size: 1.3 + Math.random() * 1.1,
+          size: 1.2 + Math.random() * 1,
+          fromText: !!from,
         };
       });
       dots.current = { list: next, W };
@@ -151,28 +164,40 @@ export function ParticleWord({ words, className }: { words: string[]; className?
         ctx.clearRect(0, 0, W, H);
         let settled = true;
         for (const d of next) {
-          const raw = Math.min(1, Math.max(0, (t0 - d.delay) / GATHER));
+          const raw = clamp((t0 - d.delay) / GATHER);
           if (raw < 1) settled = false;
-          const t = easeOut(raw);
+          const t = easeInOut(raw);
           const u = 1 - t;
           // A quadratic curve from where the dot was, out past a control point, into its place.
-          d.x = u * u * d.fx + 2 * u * t * d.cx + t * t * d.tx;
-          d.y = u * u * d.fy + 2 * u * t * d.cy + t * t * d.ty;
-          ctx.globalAlpha = 0.35 + 0.65 * t;
-          ctx.fillStyle = palette[d.colour]!;
-          ctx.fillRect(d.x, d.y, d.size, d.size);
+          const x = u * u * d.fx + 2 * u * t * d.cx + t * t * d.tx;
+          const y = u * u * d.fy + 2 * u * t * d.cy + t * t * d.ty;
+          // 1 while the dot is part of a phrase (a tile in the type's colour), 0 while it flies free.
+          const landing = smooth(0.62, 1, raw);
+          const k = d.fromText ? Math.max(landing, 1 - smooth(0, 0.3, raw)) : landing;
+          const size = d.size + (tile - d.size) * k;
+          const o = (tile - size) / 2;
+          if (k < 1) {
+            ctx.globalAlpha = (d.fromText ? 1 : smooth(0, 0.25, raw)) * (1 - k);
+            ctx.fillStyle = palette[d.colour]!;
+            ctx.fillRect(x + o, y + o, size, size);
+          }
+          if (k > 0) {
+            ctx.globalAlpha = k;
+            ctx.fillStyle = ink;
+            ctx.fillRect(x + o, y + o, size, size);
+          }
         }
         ctx.globalAlpha = 1;
         if (!settled) {
           raf = requestAnimationFrame(frame);
           return;
         }
-        // Settled: the crisp phrase fades in over the dots, holds, then the next one starts.
+        // Settled: the dots now fill the letters, so the crisp phrase fades in over them unseen. It holds, then the next one starts.
         setPhase("text");
         timer = window.setTimeout(() => {
           if (cancelled) return;
           setPhase("dots");
-          timer = window.setTimeout(() => setIndex((i) => (i + 1) % words.length), duration.base * 1000);
+          timer = window.setTimeout(() => setIndex((i) => (i + 1) % words.length), duration.move * 1000);
         }, HOLD);
       };
       raf = requestAnimationFrame(frame);
@@ -186,7 +211,7 @@ export function ParticleWord({ words, className }: { words: string[]; className?
     };
   }, [index, still, words]);
 
-  const fade = "transition-opacity duration-(--ds-motion-duration-base) ease-out";
+  const fade = "transition-opacity duration-(--ds-motion-duration-move) ease-in-out";
   return (
     <span aria-hidden className={cx("relative inline-block whitespace-nowrap", className)}>
       <span ref={word} className={cx(fade, phase === "text" ? "opacity-100" : "opacity-0")}>
