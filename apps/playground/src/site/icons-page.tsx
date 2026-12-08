@@ -26,7 +26,7 @@ import {
 } from "@agenticuix/react";
 import { useGoogleAuth } from "./google-auth";
 import { iconNamed, useChromeIcons } from "./icon-catalog";
-import { FRAMEWORKS, MONO, NOTES, fileFor, snippet, type CodeInput, type Framework } from "./icon-code";
+import { FRAMEWORKS, NOTES, fileFor, snippet, type CodeInput, type Framework } from "./icon-code";
 import { CORNERS, loadSources, sourceOf, svgString, useIconData, type Corner, type IconRecord, type Variant } from "./icon-data";
 import { IconGuide, GUIDE_SECTIONS } from "./icon-guide";
 import { FREE_ICONS, TONES, newIcons, remaining, takeIcons, useIconUsage, type IconTone } from "./icon-usage";
@@ -48,6 +48,19 @@ const CAT_ICON: Record<string, string> = {
 const SIZES = [16, 20, 24, 32, 48];
 const STROKES = [1, 1.5, 2];
 type Swatch = "ink" | "accent" | "custom";
+
+/** What a download gives, in words: the file type each format saves. */
+const FORMAT_LABEL: Record<Framework, string> = {
+  SVG: "SVG file",
+  React: "React component",
+  "React Native": "React Native component",
+  Vue: "Vue component",
+  Svelte: "Svelte component",
+  Angular: "Angular component",
+  Astro: "Astro component",
+  Flutter: "Flutter widget",
+  Swift: "SVG for Swift",
+};
 
 export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -695,58 +708,46 @@ function Inspector({
             </SegmentedControl>
           </Field>
 
-          <Field label="Colour">
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="Colour">
-              {(
-                [
-                  ["ink", "Ink", "var(--ds-color-text-primary)"],
-                  ["accent", "Cobalt", "var(--ds-color-accent-600)"],
-                ] as const
-              ).map(([id, label, css]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={swatch === id}
-                  aria-label={label}
-                  title={label}
-                  onClick={() => onSwatch(id)}
-                  className={cx(
-                    "size-7 cursor-pointer rounded-full ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
-                    swatch === id ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
-                    focusRingNative,
-                  )}
-                  style={{ background: css }}
-                />
-              ))}
-              <label
-                title="Custom colour"
-                className={cx(
-                  "relative size-7 cursor-pointer overflow-hidden rounded-full ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out focus-within:ring-2 focus-within:ring-focus motion-reduce:transition-none",
-                  swatch === "custom" ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
-                )}
-                style={{ background: swatch === "custom" ? custom : "conic-gradient(from 90deg, #e5484d, #f5a524, #30a46c, #2f6fed, #8e4ec6, #e5484d)" }}
-              >
-                <input
-                  type="color"
-                  aria-label="Custom colour"
-                  value={custom}
-                  onChange={(e) => onCustom(e.target.value)}
-                  onClick={() => onSwatch("custom")}
-                  className="absolute inset-0 cursor-pointer opacity-0"
-                />
+          <Field label="Colour" value={swatch === "ink" ? "Ink" : swatch === "accent" ? "Cobalt" : undefined}>
+            <div className="flex flex-wrap items-center gap-3 px-0.5 py-0.5">
+              <span className="flex items-center gap-2" role="radiogroup" aria-label="Preset colours">
+                {(
+                  [
+                    ["ink", "Ink", "var(--ds-color-text-primary)"],
+                    ["accent", "Cobalt", "var(--ds-color-accent-600)"],
+                  ] as const
+                ).map(([id, label, css]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={swatch === id}
+                    aria-label={label}
+                    title={label}
+                    onClick={() => onSwatch(id)}
+                    className={cx(
+                      "size-7 cursor-pointer rounded-full ring-offset-2 ring-offset-surface transition-[box-shadow] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+                      swatch === id ? "ring-2 ring-accent-600" : "ring-1 ring-line hover:ring-line-field",
+                      focusRingNative,
+                    )}
+                    style={{ background: css }}
+                  />
+                ))}
+              </span>
+              {/* Jitu: the custom colour uses the browser's standard picker, not a design-system control. */}
+              <label className="flex cursor-pointer items-center gap-2 text-caption text-fg-secondary">
+                <input type="color" value={custom} onChange={(e) => onCustom(e.target.value)} className="h-8 w-12 cursor-pointer" />
+                <span className={cx(swatch === "custom" ? "font-mono text-fg" : "")}>{swatch === "custom" ? custom.toUpperCase() : "Custom"}</span>
               </label>
             </div>
           </Field>
 
-          <Field label="Format" value={fw}>
-            <SegmentedControl aria-label="Format" selectedKeys={[fw]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onFw(v as Framework); }} fill>
+          <Field label="Download as" value={FORMAT_LABEL[fw]}>
+            {/* Full names in an even grid of three, so every format reads at a glance and nothing spills out. */}
+            <SegmentedControl aria-label="Download as" selectedKeys={[fw]} onSelectionChange={(k) => { const v = [...k][0]; if (v) onFw(v as Framework); }} className="grid w-full grid-cols-3">
               {FRAMEWORKS.map((f) => (
-                <SegmentedControlItem key={f} id={f} className="min-w-0 justify-start gap-1.5 px-2 text-caption-strong">
-                  <span aria-hidden className="flex h-5 min-w-6 shrink-0 items-center justify-center rounded-[6px] bg-muted px-1 font-mono text-micro-emphasis text-fg-secondary">
-                    {MONO[f]}
-                  </span>
-                  <span className="truncate">{f === "React Native" ? "Native" : f}</span>
+                <SegmentedControlItem key={f} id={f} className="min-w-0 px-1 text-caption-strong">
+                  <span className="truncate" title={f}>{f}</span>
                 </SegmentedControlItem>
               ))}
             </SegmentedControl>
@@ -769,12 +770,12 @@ function Inspector({
             </Field>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <Button leadingIcon={CopyIcon} onPress={onCopy} className="gap-1.5">
-              {fw === "SVG" ? "Copy SVG" : "Copy code"}
+          <div className="flex flex-col gap-2">
+            <Button variant="primary" leadingIcon={DownloadIcon} onPress={onDownload} className="w-full gap-1.5" aria-label={many && picked.length > 1 ? `Download ${picked.length} ${fw} files as a ZIP` : `Download ${name} as ${fw}`}>
+              {many && picked.length > 1 ? `Download ${picked.length} icons (ZIP)` : `Download ${FORMAT_LABEL[fw]}`}
             </Button>
-            <Button variant="secondary" leadingIcon={DownloadIcon} onPress={onDownload} className="gap-1.5" aria-label={many && picked.length > 1 ? `Download ${picked.length} ${fw} files as a ZIP` : `Download ${name} as ${fw}`}>
-              {many && picked.length > 1 ? "Download ZIP" : "Download"}
+            <Button variant="secondary" leadingIcon={CopyIcon} onPress={onCopy} className="w-full gap-1.5">
+              {fw === "SVG" ? "Copy SVG" : `Copy ${fw} code`}
             </Button>
           </div>
           {allowance}

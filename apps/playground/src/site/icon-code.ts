@@ -7,7 +7,6 @@ import { svgString, type Corner, type Variant } from "./icon-data";
 
 export const FRAMEWORKS = ["SVG", "React", "React Native", "Vue", "Svelte", "Angular", "Astro", "Flutter", "Swift"] as const;
 export type Framework = (typeof FRAMEWORKS)[number];
-export const MONO: Record<Framework, string> = { SVG: "</>", React: "Re", "React Native": "RN", Vue: "Vu", Svelte: "Sv", Angular: "Ng", Astro: "As", Flutter: "Fl", Swift: "Sw" };
 export const NOTES: Partial<Record<Framework, string>> = {
   "React Native": "Needs the react-native-svg package.",
   Flutter: "Needs the flutter_svg package.",

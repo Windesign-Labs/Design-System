@@ -14,6 +14,15 @@ like the rest of the system, in light and dark.
 - Wrap the app once in `<ThemeProvider defaultTheme="light">`. It applies the
   theme and accent and remembers them.
 
+- Many options in a narrow panel (formats, frameworks, sizes): show each
+  option's full name, never a code or abbreviation ("React Native", not "RN"),
+  in an even grid of 2 to 4 columns that wraps (a `SegmentedControl` with
+  `className="grid grid-cols-3"`). Nothing may spill out or truncate.
+- A download or export flow is one choice and one clear primary button that
+  names what you get ("Download React component"). The copy action is secondary.
+- A free colour choice uses the browser's standard `<input type="color">`,
+  not a design-system styled picker. Preset swatches may sit beside it.
+
 ## 2. Colours only from the semantic utilities
 
 - Surfaces: `bg-canvas` (the page), `bg-surface` (cards, panels),
