@@ -7,7 +7,9 @@ import type { AgentModel, MascotScene } from "./mascot-scene";
  * The five agents of the hero, standing in a row where the headline card
  * melts into the page. They are real 3D models (Three.js, loaded on its own
  * so it never holds up the page): they enter one after another, turn towards
- * the pointer and bounce on hover. Hovering or focusing one names it.
+ * the pointer and bounce on hover. While the hero is on screen they are alive:
+ * they float, blink, lift their glasses and smile wider, each on its own
+ * clock. Hovering or focusing one names it.
  * Still pictures show until the scene is ready, and stay if there is no WebGL.
  * With reduced motion the scene draws once and does not move.
  */
@@ -54,6 +56,8 @@ export function AgentMascots({ className }: { className?: string }) {
     const onLeave = () => made?.pointer(null);
     // Follow the pointer only while the hero is on screen.
     const io = new IntersectionObserver(([entry]) => {
+      // On screen the agents are awake: they float, blink and fidget. Off screen the scene rests.
+      made?.setAwake(!!entry?.isIntersecting);
       if (entry?.isIntersecting) window.addEventListener("pointermove", onMove, { passive: true });
       else {
         window.removeEventListener("pointermove", onMove);

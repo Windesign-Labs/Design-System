@@ -7,7 +7,6 @@ import {
   Card,
   CardPanel,
   Chip,
-  CopyButton,
   LinkButton,
   Marquee,
   SegmentedControl,
@@ -204,10 +203,30 @@ function ComponentWall() {
   );
 }
 
-const INSTALL = "npx agenticuix@latest init";
-
 /** The kinds of product the hero names, one after another. */
 const HERO_FOR = ["financial products", "AI products", "SaaS products", "health products", "admin dashboards"];
+
+/** Under the agents: everything the system is built on and works with, passing by in one quiet row. */
+function WorksWith() {
+  const items = STACK.flatMap((group) => group.items.map((item) => ({ ...item, tone: group.tone })));
+  return (
+    <div className="flex w-full max-w-5xl flex-col items-center gap-3 pt-6">
+      <p className="text-caption text-fg-tertiary">Works with the stack you already have</p>
+      <Marquee speed={2.4} gap={8} className="w-full">
+        <ul aria-label="Supported technologies" className="flex items-center gap-8">
+          {items.map(({ label, icon: Icon, tone }) => (
+            <li key={label} className="flex shrink-0 items-center gap-2 text-body-md text-fg-secondary">
+              <span aria-hidden className={cx("flex size-7 items-center justify-center rounded-control-sm", tone)}>
+                <Icon className="size-4" />
+              </span>
+              <span className="whitespace-nowrap">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </Marquee>
+    </div>
+  );
+}
 
 function Hero() {
   return (
@@ -226,7 +245,7 @@ function Hero() {
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
-          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-44 text-center sm:px-10 sm:pt-14 sm:pb-64">
+          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-36 text-center sm:px-10 sm:pt-14 sm:pb-52">
             <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
               <span className="sr-only">Your agentic design system for {HERO_FOR.join(", ")}</span>
               <span aria-hidden>
@@ -248,17 +267,13 @@ function Hero() {
                 Browse components
               </Button>
             </div>
-            <div className="flex max-w-full items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-4 pe-1.5">
-              <TerminalIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
-              <code className="truncate font-code text-body-sm text-fg">{INSTALL}</code>
-              <CopyButton value={INSTALL} iconOnly label="Copy the command" size="sm" variant="tertiary" />
-            </div>
           </CardPanel>
         </Card>
           <div className="absolute inset-x-0 bottom-4 flex justify-center px-2 sm:px-8">
             <AgentMascots className="max-w-3xl" />
           </div>
         </div>
+        <WorksWith />
       </Page>
     </section>
   );

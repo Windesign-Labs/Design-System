@@ -1,0 +1,18 @@
+/*
+ * The website's headings use Inter Display: the optical size of Inter drawn
+ * for large type (tighter, finer). This is a website choice for now, not a
+ * design-system one, so it lives here and not in the tokens.
+ *
+ * The font file carries an optical-size axis ("opsz", 14 to 32). Everything
+ * keeps the text cut (optical sizing off, so nothing shifts by size), and the
+ * headings ask for the display end of the axis.
+ */
+html {
+  font-optical-sizing: none;
+}
+
+h1,
+h2,
+[class*="text-display-"] {
+  font-variation-settings: "opsz" 32;
+}

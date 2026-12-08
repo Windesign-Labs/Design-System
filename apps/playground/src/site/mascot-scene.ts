@@ -33,10 +33,14 @@ import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferG
  * into a single mesh with its colours baked into the vertices, so the whole
  * scene is ten draw calls and one small shader.
  *
- * The scene rests by default (principle M2): it draws only while something is
- * still moving (the entrance, a hover bounce, or the turn towards the
- * pointer), then stops until the next change. With `still`, it draws one
- * frame and never animates (reduced motion).
+ * The agents are alive while the hero is on screen (`setAwake`): they float a
+ * little, blink, lift their glasses, change their smile and their props
+ * twinkle, each on its own clock. The face parts stay in the one merged mesh:
+ * every vertex carries the part it belongs to and that part's pivot, and the
+ * vertex shader moves the part. Off screen the scene rests (principle M2): it
+ * draws only while something is still moving (the entrance, a hover bounce,
+ * the turn towards the pointer), then stops. With `still`, it draws one frame
+ * and never animates (reduced motion).
  *
  * The colours here are the artwork's own, like a logo's: they are the same in
  * light and dark and don't come from the UI tokens.
@@ -47,14 +51,58 @@ const WHITE = 0xfafaff;
 
 /* ── Material: soft clay, colours from the vertices ──────────────────────── */
 
+/** The parts of a face that move on their own. 0 is the body: it never does. */
+const PART = { body: 0, eye: 1, glasses: 2, mouth: 3, spark: 4, dashes: 5, wobble: 6 } as const;
+
 const clayVertex = /* glsl */ `
   attribute vec3 tint;
+  attribute float part;
+  attribute vec3 pivot;
+  uniform float uBlink;
+  uniform float uGlasses;
+  uniform float uMouth;
+  uniform float uPulse;
+  uniform float uSpin;
+  uniform float uWobble;
   varying vec3 vColor;
   varying vec3 vNormal;
+  vec2 turn(vec2 v, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+  }
   void main() {
+    vec3 p = position;
+    vec3 n = normal;
+    if (part > 0.5) {
+      vec3 d = p - pivot;
+      if (part < 1.5) {
+        // An eye closes onto its own middle.
+        d.y *= 1.0 - 0.86 * uBlink;
+      } else if (part < 2.5) {
+        // Glasses ride up the face and settle back.
+        d.y += uGlasses;
+      } else if (part < 3.5) {
+        // The smile widens and deepens.
+        d.x *= 1.0 + 0.22 * uMouth;
+        d.y *= 1.0 + 0.75 * uMouth;
+      } else if (part < 4.5) {
+        // A spark turns and swells.
+        d.xy = turn(d.xy, uSpin) * (1.0 + 0.3 * uPulse);
+        n.xy = turn(n.xy, uSpin);
+      } else if (part < 5.5) {
+        // Dashes shoot out from where they start.
+        d *= 1.0 + 0.45 * uPulse;
+      } else {
+        // A prop rocks around its base.
+        d.xy = turn(d.xy, uWobble);
+        n.xy = turn(n.xy, uWobble);
+      }
+      p = pivot + d;
+    }
     vColor = tint;
-    vNormal = normalize(normalMatrix * normal);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vNormal = normalize(normalMatrix * n);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }
 `;
 
@@ -94,8 +142,27 @@ const shadowFragment = /* glsl */ `
 
 type Paint = number | { top: number; bottom: number; from: number; to: number };
 
-/** Bakes a flat colour, or a top-to-bottom gradient, into the geometry. */
-function paint(geometry: BufferGeometry, how: Paint) {
+type Mark = { part: number; pivot?: [number, number, number] };
+
+/** Says which moving part a geometry belongs to, and the point that part moves around (its own middle by default). */
+function tag(g: BufferGeometry, mark: Mark = { part: PART.body }) {
+  const count = g.getAttribute("position").count;
+  let pivot = mark.pivot;
+  if (!pivot) {
+    g.computeBoundingBox();
+    const c = g.boundingBox!.getCenter(new Vector3());
+    pivot = [c.x, c.y, c.z];
+  }
+  const parts = new Float32Array(count).fill(mark.part);
+  const pivots = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) pivots.set(pivot, i * 3);
+  g.setAttribute("part", new BufferAttribute(parts, 1));
+  g.setAttribute("pivot", new BufferAttribute(pivots, 3));
+  return g;
+}
+
+/** Bakes a flat colour, or a top-to-bottom gradient, into the geometry, and tags its moving part. */
+function paint(geometry: BufferGeometry, how: Paint, mark?: Mark) {
   const g = geometry.index ? geometry.toNonIndexed() : geometry;
   g.deleteAttribute("uv");
   const pos = g.getAttribute("position");
@@ -115,7 +182,7 @@ function paint(geometry: BufferGeometry, how: Paint) {
     colors[i * 3 + 2] = c.b;
   }
   g.setAttribute("tint", new BufferAttribute(colors, 3));
-  return g;
+  return tag(g, mark);
 }
 
 /** A smooth ball, reshaped by moving each point of the unit sphere. */
@@ -183,7 +250,12 @@ function builder() {
   const bodies: Mesh[] = [];
   const ray = new Raycaster();
   const front = new Vector3(0, 0, 1);
+  let mark: Mark | undefined;
   return {
+    /** The parts added from here on belong to this moving part (until the next call; none = the body). */
+    as(part: number = PART.body, pivot?: [number, number, number]) {
+      mark = part === PART.body ? undefined : { part, pivot };
+    },
     body(g: BufferGeometry, how: Paint) {
       const mesh = new Mesh(g);
       mesh.material = new ShaderMaterial({ side: DoubleSide });
@@ -191,7 +263,7 @@ function builder() {
       parts.push(paint(g, how));
     },
     add(g: BufferGeometry, how: Paint) {
-      parts.push(paint(g, how));
+      parts.push(paint(g, how, mark));
     },
     /** A part that is already painted. */
     raw(g: BufferGeometry) {
@@ -205,7 +277,7 @@ function builder() {
       const q = new Quaternion().slerpQuaternions(new Quaternion(), new Quaternion().setFromUnitVectors(front, n.normalize()), follow);
       g.applyQuaternion(q);
       g.translate(x, y, z + lift);
-      parts.push(paint(g, how));
+      parts.push(paint(g, how, mark));
     },
     build() {
       const merged = mergeGeometries(parts, false)!;
@@ -217,6 +289,7 @@ function builder() {
 }
 
 const sunglasses = (b: ReturnType<typeof builder>, y: number, w = 0.135, gap = 0.155) => {
+  b.as(PART.glasses);
   for (const side of [-1, 1]) {
     b.stick(lens(w, 0.09), INK, side * gap, y, 0.02, 0.5);
     // The glint: two thin slanted bars.
@@ -224,14 +297,24 @@ const sunglasses = (b: ReturnType<typeof builder>, y: number, w = 0.135, gap = 0
     b.stick(place(new CapsuleGeometry(0.008, 0.05, 2, 6), 0, 0, 0.022, 0, 0, -0.6), 0x8a8a98, side * gap + 0.065, y - 0.02, 0.03, 0.5);
   }
   b.stick(place(new CapsuleGeometry(0.014, gap * 1.2, 2, 6), 0, 0, 0, 0, 0, Math.PI / 2), INK, 0, y + 0.03, 0.022, 0.2);
+  b.as();
+};
+
+/** A smile: it widens now and then. */
+const smile = (b: ReturnType<typeof builder>, radius: number, x: number, y: number) => {
+  b.as(PART.mouth);
+  b.stick(arc(radius, 0.014, true), INK, x, y);
+  b.as();
 };
 
 const dashes = (b: ReturnType<typeof builder>, x: number, y: number, color: number) => {
+  b.as(PART.dashes, [x, y, 0.05]);
   [-0.5, 0, 0.5].forEach((turn, i) => {
     const r = 0.12;
     const a = Math.PI / 2 - 0.5 - turn * 0.9;
     b.add(place(new CapsuleGeometry(0.013, i === 1 ? 0.06 : 0.04, 2, 6), x + Math.cos(a) * r, y + Math.sin(a) * r, 0.05, 0, 0, a - Math.PI / 2), color);
   });
+  b.as();
 };
 
 /* ── The five agents ─────────────────────────────────────────────────────── */
@@ -246,8 +329,9 @@ function manager() {
   puff(-0.02, -0.13, 0.26);
   puff(0.15, 0.13, 0.24);
   sunglasses(b, 0.07);
-  b.stick(arc(0.065, 0.014, true), INK, 0, -0.14);
-  // The crown: this one runs the team.
+  smile(b, 0.065, 0, -0.14);
+  // The crown: this one runs the team. It rocks on its base.
+  b.as(PART.wobble, [0.19, 0.38, 0.02]);
   b.add(
     place(
       flatShape(
@@ -271,6 +355,7 @@ function manager() {
     ),
     0xffd43b,
   );
+  b.as();
   return b.build();
 }
 
@@ -291,8 +376,10 @@ function motion() {
     ),
     { top: 0xe2f96c, bottom: 0x5fdc48, from: -0.45, to: 0.45 },
   );
+  b.as(PART.eye);
   for (const side of [-1, 1]) b.stick(arc(0.055, 0.015, false), INK, side * 0.115 + 0.04, 0.0);
-  b.stick(arc(0.05, 0.014, true), INK, 0.04, -0.13);
+  b.as();
+  smile(b, 0.05, 0.04, -0.13);
   // The play button: this one makes things move.
   b.stick(place(new SphereGeometry(0.115, 20, 14), 0, 0, 0, 0, 0, 0, 1, 1, 0.4), INK, -0.2, 0.2, 0.03, 0.9);
   b.stick(
@@ -313,6 +400,7 @@ function motion() {
   );
   // An orbit around it, and a spark.
   b.add(place(new TorusGeometry(0.56, 0.016, 8, 64), 0, -0.1, 0, 1.25, 0.25, 0), 0xb9f39a);
+  b.as(PART.spark, [0.36, 0.4, 0.05]);
   b.add(
     place(
       flatShape(
@@ -335,6 +423,7 @@ function motion() {
     ),
     0xffd43b,
   );
+  b.as();
   return b.build();
 }
 
@@ -345,7 +434,7 @@ function reviewer() {
     { top: 0xcfaaf7, bottom: 0x856cf0, from: -0.32, to: 0.42 },
   );
   sunglasses(b, 0.07);
-  b.stick(arc(0.06, 0.014, true), INK, 0.01, -0.13);
+  smile(b, 0.06, 0.01, -0.13);
   // Headphones: this one listens to how it reads.
   b.add(place(new TorusGeometry(0.455, 0.024, 8, 40, Math.PI), 0, 0.03, 0), 0xb89af5);
   for (const side of [-1, 1]) {
@@ -368,13 +457,18 @@ function checker() {
   // The magnifier over one eye: this one inspects everything.
   const mx = -0.1;
   const my = 0.02;
+  b.as(PART.glasses);
   b.stick(new TorusGeometry(0.135, 0.03, 10, 32), INK, mx, my, 0.05, 0.4);
   b.stick(new CircleGeometry(0.125, 28), 0xdcebff, mx, my, 0.04, 0.4);
+  b.stick(place(new CapsuleGeometry(0.028, 0.12, 3, 8), -0.135, -0.135, 0, 0, 0, -Math.PI / 4), INK, mx - 0.03, my - 0.03, 0.06, 0.4);
+  // The eye behind the glass and its glint blink as one, around the eye's middle.
+  b.as(PART.eye, [mx + 0.02, my, 0.3]);
   b.stick(place(new SphereGeometry(0.045, 14, 10), 0, 0, 0, 0, 0, 0, 0.8, 1.15, 0.4), INK, mx + 0.02, my, 0.05, 0.4);
   b.stick(new SphereGeometry(0.013, 8, 6), WHITE, mx + 0.03, my + 0.024, 0.07, 0.4);
-  b.stick(place(new CapsuleGeometry(0.028, 0.12, 3, 8), -0.135, -0.135, 0, 0, 0, -Math.PI / 4), INK, mx - 0.03, my - 0.03, 0.06, 0.4);
+  b.as(PART.eye);
   b.stick(arc(0.05, 0.015, false), INK, 0.2, 0.03);
-  b.stick(arc(0.05, 0.014, true), INK, 0.08, -0.15);
+  b.as();
+  smile(b, 0.05, 0.08, -0.15);
   dashes(b, 0.22, 0.3, 0x7fb0ff);
   return b.build();
 }
@@ -391,12 +485,16 @@ function designer() {
   );
   // Glasses with happy eyes behind them.
   for (const side of [-1, 1]) {
+    b.as(PART.glasses);
     b.stick(new TorusGeometry(0.12, 0.026, 10, 28), INK, side * 0.15 - 0.03, 0.07, 0.03, 0.3);
     b.stick(new CircleGeometry(0.108, 24), 0xffd9b8, side * 0.15 - 0.03, 0.07, 0.014, 0.3);
+    b.as(PART.eye);
     b.stick(arc(0.05, 0.014, false), INK, side * 0.15 - 0.03, 0.065, 0.022, 0.3);
   }
+  b.as(PART.glasses);
   b.stick(place(new CapsuleGeometry(0.014, 0.04, 2, 6), 0, 0, 0, 0, 0, Math.PI / 2), INK, -0.03, 0.09, 0.03, 0.2);
-  b.stick(arc(0.06, 0.014, true), INK, -0.03, -0.16);
+  b.as();
+  smile(b, 0.06, -0.03, -0.16);
   // The pencil: this one draws the screens.
   const pencil = [
     paint(new CylinderGeometry(0.042, 0.042, 0.3, 14), WHITE),
@@ -407,7 +505,8 @@ function designer() {
   const whole = mergeGeometries(pencil, false)!;
   pencil.forEach((p) => p.dispose());
   place(whole, 0.33, -0.14, 0.27, 0.15, 0, -0.42);
-  b.raw(whole);
+  // The pencil rocks around its tip, as if sketching.
+  b.raw(tag(whole, { part: PART.wobble, pivot: [0.25, -0.33, 0.27] }));
   dashes(b, 0.26, 0.37, 0xf5a25d);
   return b.build();
 }
@@ -417,8 +516,62 @@ export type AgentModel = keyof typeof MAKERS;
 
 /* ── The scene ───────────────────────────────────────────────────────────── */
 
+/** One small act an agent does on its own, now and then. */
+type Gesture = {
+  /** Which uniform it drives. */
+  kind: "blink" | "glasses" | "mouth" | "prop";
+  /** Seconds it takes. */
+  length: number;
+  /** Seconds between two of them: a random wait between these. */
+  every: [number, number];
+  /** When the next one starts, in scene seconds. */
+  at: number;
+};
+
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+const ramp = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** What each agent does. Those in sunglasses have no eyes to blink: they lift the glasses more often instead. */
+const GESTURES: Record<AgentModel, Omit<Gesture, "at">[]> = {
+  manager: [
+    { kind: "glasses", length: 1.3, every: [4, 7] },
+    { kind: "mouth", length: 1.5, every: [5, 9] },
+    { kind: "prop", length: 1.1, every: [4, 8] },
+  ],
+  motion: [
+    { kind: "blink", length: 0.24, every: [2.2, 4.6] },
+    { kind: "mouth", length: 1.5, every: [5, 9] },
+    { kind: "prop", length: 1.2, every: [2.5, 5] },
+  ],
+  reviewer: [
+    { kind: "glasses", length: 1.3, every: [4.5, 8] },
+    { kind: "mouth", length: 1.5, every: [4, 8] },
+    { kind: "prop", length: 0.9, every: [3, 6] },
+  ],
+  checker: [
+    { kind: "blink", length: 0.24, every: [2.4, 5] },
+    { kind: "glasses", length: 1.3, every: [6, 10] },
+    { kind: "mouth", length: 1.5, every: [5, 9] },
+    { kind: "prop", length: 0.9, every: [3, 6] },
+  ],
+  designer: [
+    { kind: "blink", length: 0.24, every: [2, 4.4] },
+    { kind: "glasses", length: 1.3, every: [5, 9] },
+    { kind: "mouth", length: 1.5, every: [5, 9] },
+    { kind: "prop", length: 1.1, every: [3, 6] },
+  ],
+};
+
 type Puppet = {
   mesh: Mesh;
+  /** This agent's own copy of the clay material: its face moves on its own clock. */
+  clay: ShaderMaterial;
+  gestures: Gesture[];
+  /** Where it is in its slow float. */
+  phase: number;
   shadow: Mesh;
   shadowMat: ShaderMaterial;
   enter: number;
@@ -439,6 +592,8 @@ export type MascotScene = {
   /** Pointer position in viewport pixels, or null when it leaves. */
   pointer(x: number | null, y?: number): void;
   bounce(index: number): void;
+  /** On screen or not: awake, the agents float, blink and fidget; asleep, the scene rests. */
+  setAwake(on: boolean): void;
   setShadow(dark: boolean): void;
   dispose(): void;
 };
@@ -453,10 +608,16 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
   const scene = new Scene();
   const camera = new PerspectiveCamera(10, 1, 10, 20000);
 
-  const clay = new ShaderMaterial({ vertexShader: clayVertex, fragmentShader: clayFragment });
   const shadowGeometry = new PlaneGeometry(1, 1);
   const puppets: Puppet[] = models.map((model, i) => {
+    const clay = new ShaderMaterial({
+      uniforms: { uBlink: { value: 0 }, uGlasses: { value: 0 }, uMouth: { value: 0 }, uPulse: { value: 0 }, uSpin: { value: 0 }, uWobble: { value: 0 } },
+      vertexShader: clayVertex,
+      fragmentShader: clayFragment,
+    });
     const mesh = new Mesh(MAKERS[model](), clay);
+    // The first of each starts a little after the entrance, never all at once.
+    const gestures = GESTURES[model].map((g) => ({ ...g, at: 1.2 + rand(0, g.every[1]) }));
     const shadowMat = new ShaderMaterial({
       uniforms: { uOpacity: { value: 0.2 }, uColor: { value: [0.11, 0.13, 0.24] } },
       vertexShader: shadowVertex,
@@ -467,7 +628,7 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
     });
     const shadow = new Mesh(shadowGeometry, shadowMat);
     scene.add(shadow, mesh);
-    return { mesh, shadow, shadowMat, enter: still ? 1 : 0, delay: i * 0.09, rotX: 0, rotY: 0, bounceY: 0, bounceV: 0 };
+    return { mesh, clay, gestures, phase: i * 1.3, shadow, shadowMat, enter: still ? 1 : 0, delay: i * 0.09, rotX: 0, rotY: 0, bounceY: 0, bounceV: 0 };
   });
 
   let width = 1;
@@ -478,6 +639,8 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
   let last = 0;
   let started = 0;
   let shadowBase = 0.2;
+  /** On screen: the agents float and make their small gestures. */
+  let awake = false;
 
   const layout = () => {
     const rect = canvas.getBoundingClientRect();
@@ -533,11 +696,39 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
       p.bounceY += p.bounceV * dt;
       if (Math.abs(p.bounceY) > 0.0005 || Math.abs(p.bounceV) > 0.005) moving = true;
 
+      // Alive: a slow float, and each gesture on its own clock (blink, glasses, smile, prop).
+      let float = 0;
+      const u = p.clay.uniforms;
+      if (awake && !still && t >= 1) {
+        moving = true;
+        float = Math.sin(elapsed * 1.5 + p.phase) * 0.014;
+        for (const g of p.gestures) {
+          const x = (elapsed - g.at) / g.length;
+          if (x >= 1) g.at = elapsed + rand(g.every[0], g.every[1]);
+          const on = x > 0 && x < 1;
+          // Up and back down, eased at both ends; a held one rests at the top for a moment.
+          const tap = on ? Math.sin(Math.PI * x) : 0;
+          const hold = on ? ramp(0, 0.28, x) * (1 - ramp(0.68, 1, x)) : 0;
+          if (g.kind === "blink") u.uBlink!.value = tap;
+          else if (g.kind === "glasses") u.uGlasses!.value = hold * 0.05;
+          else if (g.kind === "mouth") u.uMouth!.value = hold;
+          else {
+            u.uPulse!.value = tap;
+            // A quarter turn: the four-point spark ends up looking as it began.
+            u.uSpin!.value = on ? ramp(0, 1, x) * (Math.PI / 2) : 0;
+            u.uWobble!.value = on ? Math.sin(Math.PI * 4 * x) * 0.16 * tap : 0;
+          }
+        }
+      } else if (!awake) {
+        // Asleep, every part goes back to rest so the still frame is the plain face.
+        for (const key of ["uBlink", "uGlasses", "uMouth", "uPulse", "uSpin", "uWobble"] as const) u[key]!.value = 0;
+      }
+
       const lift = p.bounceY;
       const squash = 1 - lift * 0.3;
       p.mesh.rotation.set(p.rotX, p.rotY, 0);
       p.mesh.scale.set((size * grow) / Math.sqrt(squash), size * grow * squash, size * grow);
-      p.mesh.position.y = -height / 2 + size * 0.56 - (1 - t) * size * 0.25 + Math.max(0, lift) * size * 0.35;
+      p.mesh.position.y = -height / 2 + size * (0.56 + float) - (1 - t) * size * 0.25 + Math.max(0, lift) * size * 0.35;
       const sh = Math.max(0.35, 1 - Math.max(0, lift) * 1.2) * Math.min(1, t * 1.4);
       p.shadow.scale.set(size * 0.8 * sh, size * 0.15 * sh, 1);
       p.shadowMat.uniforms.uOpacity!.value = shadowBase * sh;
@@ -562,6 +753,10 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
       target = x === null ? null : { x, y: y ?? 0 };
       kick();
     },
+    setAwake(on) {
+      awake = on;
+      kick();
+    },
     bounce(index) {
       const p = puppets[index];
       if (!p || p.enter < 1 || still) return;
@@ -580,9 +775,9 @@ export function createMascotScene(canvas: HTMLCanvasElement, models: AgentModel[
       observer.disconnect();
       puppets.forEach((p) => {
         p.mesh.geometry.dispose();
+        p.clay.dispose();
         p.shadowMat.dispose();
       });
-      clay.dispose();
       shadowGeometry.dispose();
       renderer.dispose();
     },

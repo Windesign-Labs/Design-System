@@ -1,6 +1,9 @@
-import "@fontsource-variable/inter";
+// Inter with its optical-size axis: the same family as everywhere else, plus the display cut that the
+// site's headings use (see site/display-font.css).
+import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
+import "./site/display-font.css";
 import { StrictMode } from "react";
 import { ThemeProvider } from "@agenticuix/react";
 import { createRoot } from "react-dom/client";
@@ -18,8 +21,8 @@ try {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/* One theme choice for the whole site, light until someone picks dark; index.html applies it before first paint. */}
-    <ThemeProvider defaultTheme="light">
+    {/* The site follows the system's light or dark; a choice lasts for the visit (index.html clears it for a new session and applies the theme before first paint). */}
+    <ThemeProvider defaultTheme="system">
       <GoogleAuthProvider>
         <App />
       </GoogleAuthProvider>
