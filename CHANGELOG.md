@@ -4,6 +4,14 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.1 (2026-12-09)
+
+- One command for a new user: `npx agenticuix@latest init` in an empty folder
+  makes a new app first (React 19, TypeScript, Vite, Tailwind CSS 4, with
+  `@agenticuix/react` and the theme wired up), then asks the setup questions.
+  In a Vite app without Tailwind it adds Tailwind CSS 4 for you. Only the CLI
+  changed; the other packages stay at 0.3.0.
+
 ## 0.3.0 (2026-12-09)
 
 ### First-install setup questions
