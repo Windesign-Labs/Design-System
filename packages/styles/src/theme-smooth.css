@@ -384,3 +384,26 @@
     --ds-size-control-md: 2.75rem;
   }
 }
+
+/* Accordion rows answer hover with a soft wash of the text colour, a little
+   wider than the text so it never touches the edge. Mixed from the text
+   colour, it darkens a light panel and lightens a dark one. */
+.bui-accordion-trigger::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline: -12px;
+  z-index: -1;
+  border-radius: var(--radius-control-sm);
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+.bui-accordion-trigger[data-hovered]:not([data-disabled])::before {
+  background-color: color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-accordion-trigger::before {
+    transition: none;
+  }
+}

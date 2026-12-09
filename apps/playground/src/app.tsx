@@ -8,6 +8,7 @@ import { AiPage } from "./site/ai-page";
 import { BlogIndex, BlogPostPage } from "./site/blog-page";
 import { DocsPage } from "./site/docs";
 import { PricingPage } from "./site/pricing";
+import { HelpPage } from "./site/help-page";
 import { HomePage } from "./site/landing";
 import { FeaturedScreen } from "./site/dashboard-showcase";
 import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pages";
@@ -88,6 +89,7 @@ export function App() {
   else if (route.kind === "ai") page = <AiPage />;
   else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;
   else if (route.kind === "pricing") page = <PricingPage />;
+  else if (route.kind === "help") page = <HelpPage />;
   else if (route.kind === "blog") page = <BlogIndex />;
   else if (route.kind === "post") page = <BlogPostPage key={route.post.slug} post={route.post} />;
   else if (route.kind === "icons")
@@ -131,9 +133,13 @@ export function App() {
         </div>
       ) : route.kind === "icons" ? (
         // The icon library is an app: its columns fill the window under the header and scroll on their own.
-        <main id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col">
-          {page}
-        </main>
+        // The footer sits below it, one scroll down, like on every other page.
+        <>
+          <main id="main" tabIndex={-1} className="flex min-h-0 flex-1 flex-col">
+            {page}
+          </main>
+          <SiteFooter compact />
+        </>
       ) : (
         <>
           <main id="main" tabIndex={-1} className="flex-1">

@@ -115,7 +115,7 @@ export function AgentMascots({ className }: { className?: string }) {
                 onPress={() => scene.current?.bounce(i)}
                 className={cx(
                   // A soft wash of the text colour sits behind the hovered agent, eased, in both themes.
-                  "flex-1 cursor-default rounded-surface outline-none transition-[background-color] duration-(--ds-motion-duration-base) ease-out data-[hovered]:bg-fg/6 motion-reduce:transition-none",
+                  "flex-1 cursor-default rounded-surface outline-none transition-[background-color] duration-(--ds-motion-duration-base) ease-out data-[hovered]:bg-fg/4 motion-reduce:transition-none",
                   focusRing,
                 )}
               />

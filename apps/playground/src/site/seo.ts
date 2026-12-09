@@ -3,6 +3,7 @@ import { CATALOG, GROUPS } from "../showcase/catalog";
 import { BLOG_POSTS } from "./blog-content";
 import type { BlogPost } from "./blog-content";
 import { DOC_PAGES } from "./docs-content";
+import { HELP_ITEMS, SALES_EMAIL, SUPPORT_EMAIL } from "./help-content";
 import { REPO_URL, SITE_NAME, SITE_TAGLINE, VERSION } from "./meta";
 import { groupSlug, parseRoute } from "./routes";
 import type { Route } from "./routes";
@@ -14,7 +15,7 @@ import type { Route } from "./routes";
  */
 
 /** The site's real address. Canonical links, the sitemap and share images all use it. */
-export const SITE_URL = "https://agenticuid.dev";
+export const SITE_URL = "https://agenticds.dev";
 
 export const DEFAULT_DESCRIPTION =
   "Accessible React components, charts, templates and icons on one set of design tokens, with a team of AI agents that builds with them and checks every screen. Light and dark, Tailwind CSS v4, MCP for Claude Code and Cursor.";
@@ -56,6 +57,15 @@ const article = (post: BlogPost) => ({
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png` } },
 });
 
+/** Plain text for structured data: markdown links and code marks dropped. */
+const plain = (md: string) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/`/g, "");
+
+const faqPage = (items: { question: string; answer: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: plain(item.answer) } })),
+});
+
 /** The entries every page carries: the site, the organisation and the product. */
 export const SITE_JSON_LD: Record<string, unknown>[] = [
   {
@@ -71,7 +81,12 @@ export const SITE_JSON_LD: Record<string, unknown>[] = [
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/apple-touch-icon.png`,
+    email: SUPPORT_EMAIL,
     sameAs: [REPO_URL],
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, url: `${SITE_URL}/help`, availableLanguage: ["English", "Hindi"] },
+      { "@type": "ContactPoint", contactType: "sales", email: SALES_EMAIL, url: `${SITE_URL}/help`, availableLanguage: ["English", "Hindi"] },
+    ],
   },
   {
     "@context": "https://schema.org",
@@ -150,6 +165,13 @@ export function pageMeta(route: Route): PageMeta {
         title: titled("Pricing"),
         description: clip(`${SITE_NAME} is free to start. Pro adds premium components, templates and the agent design team. Compare the plans.`),
       };
+    case "help":
+      return {
+        path: "/help",
+        title: titled("Help: design questions and contact"),
+        description: clip(`Answers on colour, dark mode, the framed card, corner radius, motion, accessibility and building with AI agents in ${SITE_NAME}, plus the email addresses for support and demos.`),
+        jsonLd: [faqPage(HELP_ITEMS), breadcrumbs([{ name: "Help", path: "/help" }])],
+      };
     case "icons":
       return route.view === "guide"
         ? {
@@ -184,9 +206,18 @@ export function indexablePaths(): string[] {
     "/blog",
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
     "/pricing",
+    "/help",
     "/icons",
     "/icons/guidelines",
   ];
+}
+
+/** The date a page last really changed, for the sitemap: blog posts know theirs. */
+export function lastModified(path: string): string | undefined {
+  const route = parseRoute(path);
+  if (route.kind === "post") return route.post.updated ?? route.post.published;
+  if (route.kind === "blog") return BLOG_POSTS.map((p) => p.updated ?? p.published).sort().at(-1);
+  return undefined;
 }
 
 export const metaForPath = (path: string) => pageMeta(parseRoute(path));
@@ -218,6 +249,8 @@ export function useHeadTags(route: Route) {
     setMeta('meta[property="og:url"]', metaTag("property", "og:url"), "content", url);
     setMeta('meta[property="og:title"]', metaTag("property", "og:title"), "content", meta.title);
     setMeta('meta[property="og:description"]', metaTag("property", "og:description"), "content", meta.description);
+    setMeta('meta[name="twitter:title"]', metaTag("name", "twitter:title"), "content", meta.title);
+    setMeta('meta[name="twitter:description"]', metaTag("name", "twitter:description"), "content", meta.description);
     setMeta('meta[name="robots"]', metaTag("name", "robots"), "content", meta.noindex ? "noindex" : "index, follow");
   }, [meta.title, meta.description, meta.path, meta.noindex, route.kind]);
 }
