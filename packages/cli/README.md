@@ -24,7 +24,7 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 | Command | What it does |
 | --- | --- |
 | `init` | In a folder with no `package.json` (empty, or with only notes, images or other files, which it keeps), first makes a new app (React 19, TypeScript, Vite, Tailwind CSS 4); in a Vite app without Tailwind, adds Tailwind CSS 4. Then installs `@agenticuix/styles`, adds its theme to your main CSS file, asks the setup questions (below), and saves where components go in `windesign.json`. `add` runs it for you the first time. |
-| `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticds.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the `ThemeProvider defaultAccent` line for the brand colour. |
+| `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticds.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the brand colour and theme on `<ThemeProvider>`. AI agents pass the answers as flags (below). |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
 | `login <key>` | Activates Agentic DS Pro on this computer with the licence key from your purchase email (one developer, up to 3 computers). In CI, set `AGENTICUIX_LICENSE_KEY` instead. |
@@ -47,15 +47,31 @@ licence keeps the code you installed after the year; only new downloads stop.
 
 ## First install: the setup questions
 
-Every `init` asks six setup questions before anything is built, numbered, and
-each one can be answered now or "later": corner radius (sharp, squircle or soft
+Every `init` asks six setup questions before anything is built, and each one
+can be answered now or "later": corner radius (sharp, squircle or soft
 squircle, see https://agenticds.dev/setup), brand colour or a brand book,
 logo, fonts, light and dark, and whether to connect the MCP server or set up
-the agent locally (local works on its own). `init` also writes the same numbered steps
-into `AGENTS.md` (and `CLAUDE.md`, if you have one), so an AI agent that
-installs the system asks them in chat. With `--yes`, or without a terminal
-(an agent running the CLI), the defaults are saved with `"setupDone": false`
-and every question listed in `project.later`, for the next builder to ask.
+the agent locally (local works on its own). In a terminal they are option lists
+(arrow keys and Enter).
+
+When an AI agent runs `init` (no terminal), the output ends with the six
+questions and their options, and tells the agent to ask them right away in its
+own multiple-choice tool (Claude Code: `AskUserQuestion`; Codex:
+`request_user_input`; Cursor: `AskQuestion`), or as a numbered list in chat if
+it has none. The agent then saves and applies every answer with one command:
+
+```bash
+npx agenticuix@latest setup --radius=smaller --brand=#2745F5 --logo=later --fonts=inter --themes=both --agent=local
+```
+
+`--radius` is `smaller`, `standard`, `sharp` or `later`; `--brand` a hex, or a
+brand book path or link; `--themes` `both`, `light`, `dark` or `later`;
+`--agent` `local`, `mcp` or `later`. Flags left out keep their saved answer.
+`setup` puts the corner attributes on `<html>` in `index.html`, and the brand
+colour (and `theme`, for light or dark only) on `<ThemeProvider>` in
+`src/main.tsx`. `init` also writes the same steps into `AGENTS.md` (and
+`CLAUDE.md`, if you have one); where `AGENTS.md` is read-only, as in the Codex
+sandbox, they go to `.windesign/agents-block.md`.
 
 ## The design-team rules (Pro)
 

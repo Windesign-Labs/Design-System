@@ -20,6 +20,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
+import { emitKeypressEvents } from "node:readline";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
@@ -53,7 +54,7 @@ const option = (name) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("-") ? argv[i + 1] : undefined;
 };
-const valued = new Set(["--cwd", "--path", "--pages", "--out", "--themes", "--widths"]);
+const valued = new Set(["--cwd", "--path", "--pages", "--out", "--themes", "--widths", "--radius", "--brand", "--logo", "--fonts", "--agent"]);
 const positional = argv.filter((a, i) => !a.startsWith("-") && !valued.has(argv[i - 1]));
 const [command, ...names] = positional;
 const yes = flags.has("--yes") || flags.has("-y");
@@ -348,12 +349,54 @@ async function ask(question, fallback = "") {
   return answer || fallback;
 }
 
+const visible = (text) => text.replace(/\x1b\[[0-9;]*m/g, "").length;
+
+/** A choice list: arrow keys (or j/k, or a number) to move, Enter to pick. Falls back to typing a number. */
 async function choose(question, options, fallback) {
   if (!interactive) return fallback;
   log(question);
-  options.forEach(([value, label], i) => log(`  ${cyan(String(i + 1))}. ${label}${value === fallback ? dim("  (default)") : ""}`));
-  const answer = await ask(dim("Pick a number"), String(options.findIndex(([v]) => v === fallback) + 1));
-  return options[Number(answer) - 1]?.[0] ?? fallback;
+  const start = Math.max(0, options.findIndex(([v]) => v === fallback));
+  if (typeof process.stdin.setRawMode !== "function") {
+    options.forEach(([value, label], i) => log(`  ${cyan(String(i + 1))}. ${label}${value === fallback ? dim("  (default)") : ""}`));
+    const answer = await ask(dim("Pick a number"), String(start + 1));
+    return options[Number(answer) - 1]?.[0] ?? fallback;
+  }
+  const out = process.stdout;
+  let i = start;
+  let rows = 0;
+  const draw = () => {
+    if (rows) out.write(`\x1b[${rows}A`);
+    const width = out.columns || 80;
+    const lines = options.map(([, label], k) => (k === i ? `  ${cyan("›")} ${bold(label)}` : `    ${dim(label)}`));
+    lines.push(dim("    ↑/↓ to move, Enter to pick"));
+    out.write(lines.map((line) => `\x1b[2K${line}\n`).join(""));
+    rows = lines.reduce((n, line) => n + Math.max(1, Math.ceil(visible(line) / width)), 0);
+  };
+  return new Promise((done) => {
+    emitKeypressEvents(process.stdin);
+    process.stdin.setRawMode(true);
+    process.stdin.resume();
+    const finish = (value) => {
+      process.stdin.off("keypress", onKey);
+      process.stdin.setRawMode(false);
+      process.stdin.pause();
+      done(value);
+    };
+    const onKey = (str, key = {}) => {
+      if (key.ctrl && key.name === "c") {
+        process.stdin.setRawMode(false);
+        process.exit(130);
+      }
+      if (key.name === "up" || key.name === "k") i = (i - 1 + options.length) % options.length;
+      else if (key.name === "down" || key.name === "j" || key.name === "tab") i = (i + 1) % options.length;
+      else if (/^[1-9]$/.test(str ?? "") && Number(str) <= options.length) i = Number(str) - 1;
+      else if (key.name === "return" || key.name === "enter") return finish(options[i][0]);
+      else return;
+      draw();
+    };
+    process.stdin.on("keypress", onKey);
+    draw();
+  });
 }
 
 /* ── Config ─────────────────────────────────────────────────────────────── */
@@ -494,23 +537,120 @@ async function setupQuestions(prev = {}, first = 1) {
 /** Defaults for a run with no terminal (an AI agent, CI, --yes): nothing is decided yet. */
 const SETUP_DEFAULTS = { setupDone: false, radius: "smaller", brandAssets: { has: false }, themes: ["light", "dark"], agent: "local", later: SETUP_STEPS.map(([id]) => id) };
 
-/** Prints the setup questions for whoever runs the CLI without a terminal, usually an AI agent. */
+/**
+ * The setup questions as an AI agent asks them: a short header, the question,
+ * and the choices to show in its multiple-choice tool, each with the value
+ * for `npx agenticuix setup --<flag>=<value>`. A value in <angle brackets> is
+ * typed by the person (the tool's "Other" field).
+ */
+const AGENT_QUESTIONS = [
+  { flag: "radius", header: "Corners", question: `Which corner style do you want? See the examples: ${SETUP_URL}`, options: [
+    ["smaller", "Soft squircle (recommended): button 14px, card 24px"],
+    ["standard", "Squircle: rounder, button 17px, card 36px"],
+    ["sharp", "Sharp: near-square, button 4px, card 8px"],
+    ["later", "Later"],
+  ] },
+  { flag: "brand", header: "Brand colour", question: "What's your brand colour? Type a hex such as #2745F5, or the path or link to your brand book.", options: [
+    ["<hex, or brand book path or link>", "Type it in"],
+    ["later", "Later (keeps Cobalt #2745F5)"],
+  ] },
+  { flag: "logo", header: "Logo", question: "Where is your logo? The path to an SVG file.", options: [
+    ["<path to the SVG>", "Type the path"],
+    ["later", "Later"],
+  ] },
+  { flag: "fonts", header: "Fonts", question: "Which font should the app use?", options: [
+    ["inter", "Keep Inter"],
+    ["<font name>", "My brand font (type its name)"],
+    ["later", "Later"],
+  ] },
+  { flag: "themes", header: "Light and dark", question: "Light and dark?", options: [
+    ["both", "Light and dark, with a switch (recommended)"],
+    ["light", "Light only"],
+    ["dark", "Dark only"],
+    ["later", "Later"],
+  ] },
+  { flag: "agent", header: "AI agent", question: "How should your AI agent use Agentic DS?", options: [
+    ["local", "Locally: rules in AGENTS.md, nothing to connect (recommended)"],
+    ["mcp", "Connect the Agentic DS MCP server too"],
+    ["later", "Later"],
+  ] },
+];
+const SETUP_FLAGS = AGENT_QUESTIONS.map((q) => q.flag);
+const SAVE_COMMAND = `npx agenticuix@latest setup ${SETUP_FLAGS.map((f) => `--${f}=<answer>`).join(" ")}`;
+
+/** Tells the AI agent running the CLI (no terminal) to ask the setup questions now, in its own choice UI. */
 function setupForAgent() {
-  log(`\n${yellow("!")} ${bold("Setup questions not answered yet.")} Defaults saved in ${CONFIG} with ${bold('"setupDone": false')}.`);
-  log(`  ${bold("AI agent:")} before building anything, ask the person these in chat, one message, numbered.`);
-  log(`  Every question can be answered now or "later"; a later one keeps the default and stays in ${bold("project.later")}.`);
-  SETUP_STEPS.forEach(([, q], i) => log(`    ${cyan(`${i + 1}.`)} ${q}`));
-  log(`  Then save the answers in ${CONFIG} under "project" (set "setupDone": true) and apply them: see the "First install" steps in ${bold("AGENTS.md")}, or ask them to run ${cyan("npx agenticuix setup")}.\n`);
+  log(`\n${yellow("!")} ${bold("Setup isn't done yet.")} Defaults are saved in ${CONFIG} with ${bold('"setupDone": false')}.`);
+  log(`\n${bold("AI agent: do this now, before you summarise this output or build anything.")}`);
+  log(`Ask the person these ${AGENT_QUESTIONS.length} questions with your multiple-choice question tool, so they can pick an option:`);
+  log(`Claude Code: AskUserQuestion (up to 4 questions per call). Codex: request_user_input. Cursor: AskQuestion.`);
+  log(`If you have no such tool, ask them in chat as one numbered list with these options, and wait for the answers.`);
+  log(`Every question can be answered "Later".\n`);
+  AGENT_QUESTIONS.forEach(({ flag, header, question, options }, i) => {
+    log(`  ${cyan(`${i + 1}.`)} ${bold(header)}: ${question}`);
+    options.forEach(([value, label]) => log(`       - ${label}  ${dim(`→ --${flag}=${value}`)}`));
+  });
+  log(`\nThen save and apply all the answers with one command (use "later" for anything put off):`);
+  log(`  ${cyan(SAVE_COMMAND)}`);
+  log(`If they pick the MCP server, also connect it: ${dim(MCP_HINT[0].replace(/\s+/g, " "))}, or ${dim(MCP_HINT[1].replace(/\s+/g, " "))}.\n`);
+}
+
+const RADIUS_ALIASES = { smaller: "smaller", soft: "smaller", "soft-squircle": "smaller", standard: "standard", squircle: "standard", sharp: "sharp" };
+const THEME_ALIASES = { both: ["light", "dark"], "light,dark": ["light", "dark"], "dark,light": ["light", "dark"], light: ["light"], dark: ["dark"] };
+
+/** Setup answers from flags (`setup --radius=sharp --brand=#2745F5 ...`), for AI agents. Flags left out keep their saved answer. */
+function answersFromFlags(prev = {}) {
+  const later = new Set(prev.setupDone ? (prev.later ?? []) : SETUP_FLAGS);
+  const brand = { ...(prev.brandAssets ?? {}) };
+  const out = { ...SETUP_DEFAULTS, ...prev, setupDone: true };
+  const put = (id, value, apply) => {
+    if (value === undefined) return;
+    if (isLater(value)) return later.add(id);
+    later.delete(id);
+    apply(String(value).trim());
+  };
+  put("radius", option("radius"), (v) => {
+    const radius = RADIUS_ALIASES[v.toLowerCase()];
+    if (!radius) fail(`--radius must be smaller, standard, sharp or later (got "${v}").`);
+    out.radius = radius;
+  });
+  if (later.has("radius")) out.radius = "smaller";
+  put("brand", option("brand"), (v) => {
+    later.delete("brand-book");
+    if (HEX.test(v)) {
+      brand.accent = v;
+      delete brand.brandBook;
+      const ratio = whiteContrast(v);
+      if (ratio < 4.5) log(`${yellow("!")} White text on ${v} is ${ratio.toFixed(1)}:1 (needs 4.5:1). The button will use a darker step of it; check it with the person.`);
+    } else {
+      brand.brandBook = v;
+      later.add("brand-book");
+      log(dim("  Saved the brand book. Read it for the colour, logo and fonts, confirm them with the person, then run setup again with --brand=#hex."));
+    }
+  });
+  put("logo", option("logo"), (v) => (brand.logo = v));
+  put("fonts", option("fonts"), (v) => (brand.fonts = v));
+  put("themes", option("themes"), (v) => {
+    const themes = THEME_ALIASES[v.toLowerCase().replace(/\s+/g, "")];
+    if (!themes) fail(`--themes must be both, light, dark or later (got "${v}").`);
+    out.themes = themes;
+  });
+  if (later.has("themes")) out.themes = ["light", "dark"];
+  put("agent", option("agent"), (v) => {
+    if (!["local", "mcp"].includes(v.toLowerCase())) fail(`--agent must be local, mcp or later (got "${v}").`);
+    out.agent = v.toLowerCase();
+  });
+  if (later.has("agent")) out.agent = "local";
+  if (out.agent === "mcp") MCP_HINT.forEach((line) => log(dim(`  ${line}`)));
+  brand.has = Boolean(brand.accent || brand.brandBook || brand.logo || (brand.fonts && !/^inter$/i.test(brand.fonts)));
+  return { ...out, brandAssets: brand, later: [...later] };
 }
 
 /** Free setup: asks (or reuses) the setup answers and merges them into the project answers. */
 async function setup(existing = {}, { force = false } = {}) {
   const prev = existing.project ?? {};
   if (prev.setupDone && !force) return prev;
-  if (!interactive) {
-    setupForAgent();
-    return { ...SETUP_DEFAULTS, ...prev };
-  }
+  if (!interactive) return { ...SETUP_DEFAULTS, ...prev };
   log(`\n${bold("Set up your design system")} ${dim(`(saved in ${CONFIG}; answer "later" to any of them; run \`setup\` to change them)`)}\n`);
   return { ...prev, ...(await setupQuestions(prev)) };
 }
@@ -523,7 +663,6 @@ async function intake(existing = {}) {
   if (!interactive) {
     log(`${yellow("!")} Project questions not answered yet (no terminal, or --yes). Defaults saved with ${bold('"confirmed": false')}.`);
     log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx agenticuix intake")}.`);
-    if (!prev.setupDone) setupForAgent();
     return {
       ...SETUP_DEFAULTS,
       confirmed: false,
@@ -585,9 +724,12 @@ const SETUP_BLOCK = `### First install: ask the setup questions
 
 When Agentic DS is first installed in this project, and whenever
 \`windesign.json\` has no \`"project"\` answers or \`"setupDone": false\`, stop and
-ask the person these questions in chat before building anything. Ask them in
-one message, numbered. Every question can be answered now or later: "I'll give
-it later" is a fine answer.
+ask the person these questions before building anything. Don't wait to be
+told. Ask them with your multiple-choice question tool, so the person picks an
+option (Claude Code: \`AskUserQuestion\`, up to 4 questions per call; Codex:
+\`request_user_input\`; Cursor: \`AskQuestion\`). With no such tool, ask in chat
+as one numbered list with the options. Every question can be answered now or
+later: "Later" is always one of the options.
 
 1. **Corner radius.** "Which corners do you want? See the examples here:
    ${SETUP_URL}". Three options:
@@ -610,7 +752,11 @@ it later" is a fine answer.
 
 Then:
 
-7. **Save** the answers in \`windesign.json\` under \`"project"\`: \`radius\`
+7. **Save** the answers with one command, which also applies the corners:
+   \`npx agenticuix@latest setup --radius=smaller|standard|sharp|later
+   --brand=#hex|<brand book path or link>|later --logo=<svg path>|later
+   --fonts=inter|<font name>|later --themes=both|light|dark|later
+   --agent=local|mcp|later\`. Or write them in \`windesign.json\` under \`"project"\`: \`radius\`
    (\`"smaller"\`, \`"standard"\` or \`"sharp"\`), \`brandAssets\` (\`accent\`,
    \`brandBook\`, \`logo\`, \`fonts\`), \`themes\`, \`agent\` (\`"local"\` or
    \`"mcp"\`), \`"setupDone": true\`, and in
@@ -732,8 +878,21 @@ function applySetup(project) {
     log(`${cyan("›")} Corners: put ${bold(attrs)} on <html> (in app/layout.tsx for Next.js).`);
   }
   const accent = project.brandAssets?.accent;
-  if (accent) log(`${cyan("›")} Brand colour: ${bold(`<ThemeProvider defaultAccent="${accent}">`)}, the same colour in light and dark.`);
-  if (project.later?.length) log(`${cyan("›")} Still to answer: ${project.later.join(", ")}. Run ${cyan("npx agenticuix setup")} any time.`);
+  const only = project.themes?.length === 1 ? project.themes[0] : undefined;
+  const main = ["src/main.tsx", "src/main.jsx", "src/index.tsx", "src/index.jsx"].find((f) => existsSync(join(cwd, f)) && /<ThemeProvider\b/.test(readFileSync(join(cwd, f), "utf8")));
+  if (main) {
+    const file = join(cwd, main);
+    const text = readFileSync(file, "utf8");
+    const props = `${accent ? ` defaultAccent="${accent}"` : ""}${only ? ` theme="${only}"` : ""}`;
+    const next = text.replace(/<ThemeProvider\b([^>]*)>/, (_, rest) => `<ThemeProvider${rest.replace(/\s+(defaultAccent|theme)="[^"]*"/g, "")}${props}>`);
+    if (next !== text && !dryRun) writeFileSync(file, next);
+    if (accent) log(`${green("✓")} Brand colour: ${accent} as defaultAccent on <ThemeProvider> in ${main}, the same in light and dark`);
+    if (only) log(`${green("✓")} Theme: ${only} only (theme="${only}" on <ThemeProvider> in ${main})`);
+  } else {
+    if (accent) log(`${cyan("›")} Brand colour: ${bold(`<ThemeProvider defaultAccent="${accent}">`)}, the same colour in light and dark.`);
+    if (only) log(`${cyan("›")} Theme: ${bold(`<ThemeProvider theme="${only}">`)} for ${only} only.`);
+  }
+  if (project.setupDone && project.later?.length) log(`${cyan("›")} Still to answer: ${project.later.join(", ")}. Run ${cyan("npx agenticuix setup")} any time.`);
 }
 
 /* ── New app and Tailwind ───────────────────────────────────────────────── */
@@ -916,7 +1075,9 @@ async function init({ quiet = false } = {}) {
   await installRules();
   applySetup(projectAnswers);
   log(`${green("✓")} Components will go in ${bold(path)} ${dim(`(saved in ${CONFIG})`)}`);
-  if (!quiet) log(`\nNext: ${cyan("npx agenticuix@latest add button")}\n`);
+  // Last, so an AI agent reading the output sees it: ask the setup questions now.
+  if (!projectAnswers.setupDone) setupForAgent();
+  else if (!quiet) log(`\nNext: ${cyan("npx agenticuix@latest add button")}\n`);
   return config;
 }
 
@@ -1042,13 +1203,16 @@ else if (command === "intake") {
   await installRules();
   applySetup(answers);
   log(`${green("✓")} Saved the answers in ${CONFIG}`);
+  if (!answers.setupDone) setupForAgent();
 } else if (command === "setup") {
   project();
   const existing = loadConfig() ?? {};
-  const answers = await setup(existing, { force: true });
+  const fromFlags = SETUP_FLAGS.some((f) => option(f) !== undefined);
+  const answers = fromFlags ? answersFromFlags(existing.project) : await setup(existing, { force: true });
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
   applySetup(answers);
   if (answers.setupDone) log(`${green("✓")} Saved the setup answers in ${CONFIG}`);
+  else setupForAgent();
 } else if (command === "check") {
   const lic = needLicence("The visual check is");
   const { data } = await server("/v1/license/status", {
