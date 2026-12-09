@@ -215,13 +215,13 @@ const TEXT_ENTRIES: CatalogEntry[] = [
     imports: ["CurvedText"],
     aliases: ["Circular text", "Spinning text", "Text along path"],
     preview: () => (
-      <CurvedText text="AgenticUI · Design System · Since 2026 · " size="sm">
+      <CurvedText text="Agentic DS · Design System · Since 2026 · " size="sm">
         <SparklesIcon aria-hidden className="size-6 text-accent-600" />
       </CurvedText>
     ),
     demo: () => (
       <div className="flex items-center gap-10">
-        <CurvedText text="AgenticUI · Design System · Since 2026 · " size="md">
+        <CurvedText text="Agentic DS · Design System · Since 2026 · " size="md">
           <SparklesIcon aria-hidden className="size-8 text-accent-600" />
         </CurvedText>
         <CurvedText text="Scroll to explore · Scroll to explore · " size="lg" spin={false}>
@@ -610,7 +610,7 @@ function NavbarDemo() {
       {(ref) => (
         <>
           <ScrollNavbar scrollRef={ref}>
-            <span className="px-2 text-body-md-strong text-fg">AgenticUI</span>
+            <span className="px-2 text-body-md-strong text-fg">Agentic DS</span>
             <span className="ms-auto flex gap-1">
               {NAV_LINKS.map((l) => (
                 <a key={l} href="/section/pro" className="rounded-full px-3 py-1 text-body-sm text-fg-secondary hover:text-fg">
@@ -741,7 +741,7 @@ const NAV_ENTRIES: CatalogEntry[] = [
     aliases: ["Floating navbar", "Resizable navbar", "Hide on scroll"],
     preview: () => (
       <div className="flex w-80 items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 shadow-overlay">
-        <span className="text-body-sm-strong text-fg">AgenticUI</span>
+        <span className="text-body-sm-strong text-fg">Agentic DS</span>
         <span className="ms-auto text-caption text-fg-secondary">Product · Docs</span>
         <Button size="xs">Sign up</Button>
       </div>
@@ -931,7 +931,7 @@ const INPUT_ENTRIES: CatalogEntry[] = [
     ),
     demo: () => (
       <Terminal
-        title="zsh — agenticui"
+        title="zsh — agentic-ds"
         loop
         lines={[
           { kind: "command", text: "npm install" },

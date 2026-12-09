@@ -25,7 +25,7 @@ COPY tools/pro/overlay.mjs tools/pro/
 RUN npm ci --no-audit --no-fund
 
 COPY . .
-# The Smart UI Pro source must be in the build context at ./pro: build from a
+# The Agentic DS Pro source must be in the build context at ./pro: build from a
 # checkout with the submodule (git clone --recurse-submodules), or use the
 # Coolify setup in the private repo (smart-ui-pro/deploy/), which clones this
 # repository and adds Pro. The build fails without it.

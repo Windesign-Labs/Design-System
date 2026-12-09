@@ -26,17 +26,17 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 | `init` | Installs `@agenticuix/styles`, adds its theme to your main CSS file, and saves where components go in `windesign.json`. `add` runs it for you the first time. |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
-| `login <key>` | Activates Smart UI Pro on this computer with the licence key from your purchase email (one developer, up to 3 computers). In CI, set `AGENTICUIX_LICENSE_KEY` instead. |
+| `login <key>` | Activates Agentic DS Pro on this computer with the licence key from your purchase email (one developer, up to 3 computers). In CI, set `AGENTICUIX_LICENSE_KEY` instead. |
 | `logout` | Frees this computer's Pro seat. |
 | `whoami` | Shows the licence on this computer and whether it is still valid. |
 | `intake` (Pro) | Asks the project questions every build starts with: branding assets, customizations, corner radius, themes, density, deploy URL. A licensed `init` asks them too. Answers are saved in `windesign.json` under `project`. |
 | `check <url>` (Pro) | The visual check after every deploy: opens each page in light and dark, at 1440 and 390 wide, and fails on sideways scroll, clipped text, text touching edges, invisible, loud or instant hovers, non-concentric corners, round or doubled seams between joined cards, unbalanced card rows, bright fills in dark, empty pickers and console errors. Needs Playwright. |
 
-## Smart UI Pro
+## Agentic DS Pro
 
 Free components (`list` shows them without a badge) work with no account. Entries
 marked **PRO** (the AI kit, blocks, advanced charts, templates and effects), the
-design-team rules, `intake` and `check` need a Smart UI Pro licence: see the
+design-team rules, `intake` and `check` need a Agentic DS Pro licence: see the
 pricing page on the site. After `login`, `add` fetches Pro source from the
 licence server, which checks the key with Dodo Payments on every download.
 Pro files are never part of this npm package.

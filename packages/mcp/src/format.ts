@@ -23,7 +23,7 @@ export function componentLine(c: Component, i?: number): string {
 
 /** Everything about one component: what it is, its props, an example, how to add it. */
 export function componentDetails(c: Component): string {
-    const out = [`# ${c.title} (${c.name})`, `Group: ${c.group}${c.pro ? " · Smart UI Pro" : ""}`, "", c.summary];
+    const out = [`# ${c.title} (${c.name})`, `Group: ${c.group}${c.pro ? " · Agentic DS Pro" : ""}`, "", c.summary];
     if (c.aliases.length) out.push(`Also called: ${c.aliases.join(", ")}`);
 
     out.push("", "## Import", `import { ${c.exports.join(", ")} } from "@agenticuix/react";`);
@@ -52,9 +52,9 @@ export function componentDetails(c: Component): string {
     if (c.pro) {
         out.push(
             "",
-            "## Add it to a project (Smart UI Pro)",
+            "## Add it to a project (Agentic DS Pro)",
             `npx agenticuix@latest add ${c.name}`,
-            `This is a Pro component: it needs a Smart UI Pro licence on this computer (npx agenticuix@latest login <key>, or activate_license). Plans: ${PRICING}`,
+            `This is a Pro component: it needs a Agentic DS Pro licence on this computer (npx agenticuix@latest login <key>, or activate_license). Plans: ${PRICING}`,
             "",
             `Docs: ${DOCS}/#/components/${c.name}`,
         );

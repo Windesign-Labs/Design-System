@@ -1,8 +1,8 @@
 # convert-api
 
-The backend for the "Screenshot to Smart UI" demo (`#/convert` on the docs site).
+The backend for the "Screenshot to Agentic DS" demo (`#/convert` on the docs site).
 A visitor uploads a dashboard screenshot; this service asks a free vision model
-to read it into a small JSON layout; the site draws that layout with Smart UI
+to read it into a small JSON layout; the site draws that layout with Agentic DS
 components (`apps/playground/src/convert/layout-view.tsx`). The AI only reads.
 It never writes code or markup, and every answer is cleaned by
 `normalizeLayout` into one of nine known block types before anyone sees it.

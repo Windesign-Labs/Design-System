@@ -427,7 +427,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Icons",
     group: "Foundations",
-    summary: "AgenticUI Icons, line style, in three sizes, with the rules for naming and hiding them.",
+    summary: "Agentic DS Icons, line style, in three sizes, with the rules for naming and hiding them.",
     imports: [],
     preview: () => <IconsPreview />,
     demo: () => <IconsFoundation />,

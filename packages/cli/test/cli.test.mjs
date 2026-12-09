@@ -32,7 +32,7 @@ before(async () => {
     const json = JSON.parse(body || "{}");
     const good = json.license_key === GOOD_KEY;
     res.writeHead(good ? (req.url === "/licenses/activate" ? 201 : 200) : req.url === "/licenses/validate" ? 200 : 404, { "content-type": "application/json" });
-    if (req.url === "/licenses/activate") res.end(JSON.stringify(good ? { id: "lki_test", name: json.name, product: { name: "Smart UI Pro Lifetime" } } : {}));
+    if (req.url === "/licenses/activate") res.end(JSON.stringify(good ? { id: "lki_test", name: json.name, product: { name: "Agentic DS Pro Lifetime" } } : {}));
     else if (req.url === "/licenses/validate") res.end(JSON.stringify({ valid: good }));
     else res.end("{}");
   });
@@ -92,9 +92,9 @@ test("init adds the theme to the CSS file and saves the config", () => {
     const config = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
     assert.equal(config.path, "src/components/windesign");
     assert.equal(config.css, "src/index.css");
-    // Without a licence there are no intake questions: they are part of Smart UI Pro.
+    // Without a licence there are no intake questions: they are part of Agentic DS Pro.
     assert.equal(config.project, undefined);
-    assert.match(r.stdout, /come with Smart UI Pro/);
+    assert.match(r.stdout, /come with Agentic DS Pro/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -153,7 +153,7 @@ test("a Pro entry without a licence says how to get one", () => {
   try {
     const r = run(dir, "add", "sankey-chart", "--yes");
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /Smart UI Pro/);
+    assert.match(r.stderr, /Agentic DS Pro/);
     assert.match(r.stderr, /login <licence-key>/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -170,7 +170,7 @@ test("login, Pro add, rules and logout with a licence", async () => {
 
     r = await runPro(dir, configDir, "login", GOOD_KEY);
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /Smart UI Pro is active/);
+    assert.match(r.stdout, /Agentic DS Pro is active/);
     assert.equal(JSON.parse(readFileSync(join(configDir, "license.json"), "utf8")).instanceId, "lki_test");
 
     r = await runPro(dir, configDir, "whoami");
@@ -213,7 +213,7 @@ test("check is Pro, and without a URL explains what it needs", async () => {
   try {
     let r = run(dir, "check");
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /Smart UI Pro/);
+    assert.match(r.stderr, /Agentic DS Pro/);
     await runPro(dir, configDir, "login", GOOD_KEY);
     r = await runPro(dir, configDir, "check");
     assert.equal(r.status, 1);

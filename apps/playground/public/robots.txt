@@ -1,6 +1,6 @@
-# AgenticUI welcomes search engines and AI assistants. Every page, the docs,
+# Agentic DS welcomes search engines and AI assistants. Every page, the docs,
 # the blog and the component pages may be crawled, cited and used to answer
-# questions about AgenticUI.
+# questions about Agentic DS.
 User-agent: *
 Allow: /
 Disallow: /account

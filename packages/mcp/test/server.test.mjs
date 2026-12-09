@@ -28,7 +28,7 @@ before(async () => {
     for await (const c of req) body += c;
     const good = JSON.parse(body || "{}").license_key === GOOD_KEY;
     res.writeHead(good ? (req.url === "/licenses/activate" ? 201 : 200) : req.url === "/licenses/validate" ? 200 : 404, { "content-type": "application/json" });
-    res.end(JSON.stringify(req.url === "/licenses/validate" ? { valid: good } : good ? { id: "lki_mcp", product: { name: "Smart UI Pro Lifetime" } } : {}));
+    res.end(JSON.stringify(req.url === "/licenses/validate" ? { valid: good } : good ? { id: "lki_mcp", product: { name: "Agentic DS Pro Lifetime" } } : {}));
   });
   licenseServer = createLicenseServer({
     dodoBaseUrl: await listen(dodo),
@@ -82,9 +82,9 @@ test("get_component returns props, an example and how to add it, by any name", a
   assert.match(text, /## Example[\s\S]*<AnimatedNumber/);
   assert.match(text, /npx agenticuix@latest add animated-number/);
   // Animated Number is Pro: the answer says so and how to unlock it.
-  assert.match(text, /Smart UI Pro/);
+  assert.match(text, /Agentic DS Pro/);
   const free = (await call("get_component", { name: "context-menu" })).text;
-  assert.doesNotMatch(free, /Smart UI Pro/);
+  assert.doesNotMatch(free, /Agentic DS Pro/);
   assert.match(free, /copies \d+ file/);
 });
 
@@ -124,18 +124,18 @@ test("resources and the prompt are there", async () => {
   assert.match(rules.contents[0].text, /# Writing UI with Windesign/);
 
   const prompt = await client.getPrompt({ name: "build_with_windesign", arguments: { task: "a login form" } });
-  assert.match(prompt.messages[0].content.text, /^Build this with the Windesign design system: a login form/);
+  assert.match(prompt.messages[0].content.text, /^Build this with the Agentic DS design system: a login form/);
 });
 
-test("the agentic setup needs Smart UI Pro, and works once a licence is active", async () => {
+test("the agentic setup needs Agentic DS Pro, and works once a licence is active", async () => {
   for (const tool of ["start_project", "get_motion_rules", "get_review_checklist", "get_design_principles"]) {
     const locked = await call(tool);
     assert.equal(locked.isError, true, tool);
-    assert.match(locked.text, /Smart UI Pro/, tool);
+    assert.match(locked.text, /Agentic DS Pro/, tool);
   }
-  assert.match((await call("license_status")).text, /No Smart UI Pro licence/);
+  assert.match((await call("license_status")).text, /No Agentic DS Pro licence/);
   assert.equal((await call("activate_license", { key: "SMARTUI-WRONG-0000" })).isError, true);
-  assert.match((await call("activate_license", { key: GOOD_KEY })).text, /Smart UI Pro is active/);
+  assert.match((await call("activate_license", { key: GOOD_KEY })).text, /Agentic DS Pro is active/);
   assert.match((await call("license_status")).text, /active/);
 
   const start = (await call("start_project")).text;

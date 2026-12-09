@@ -23,7 +23,7 @@ const groups = [...new Set(data.components.map((c) => c.group))].sort();
 
 // 1. The server. `instructions` is shown to the model when it connects: how the tools fit together.
 const server = new McpServer(
-    { name: "windesign", title: "Windesign design system", version: pkg.version },
+    { name: "windesign", title: "Agentic DS", version: pkg.version },
     {
         instructions:
             `Windesign is a React design system (@agenticuix/react ${data.version}, ${data.components.length} components). ` +
@@ -34,14 +34,14 @@ const server = new McpServer(
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
             "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
             "After every deploy, run get_review_checklist's check (npx agenticuix check <url>) and fix every failure. " +
-            "Components marked PRO, and the agentic setup (start_project, the motion, principles and review rules, check), are Smart UI Pro: " +
+            "Components marked PRO, and the agentic setup (start_project, the motion, principles and review rules, check), are Agentic DS Pro: " +
             `if a tool says it needs Pro, ask the person for their licence key and call activate_license, or point them to ${PRICING_URL}.`,
     },
 );
 
 const text = (value: string) => ({ content: [{ type: "text" as const, text: value }] });
 const needsPro = (message = NEEDS_PRO) => ({ isError: true, content: [{ type: "text" as const, text: message }] });
-/** Team rule files joined, or the Smart UI Pro message. */
+/** Team rule files joined, or the Agentic DS Pro message. */
 async function rulesText(build: (rules: string[]) => string, ...names: Parameters<typeof loadTeamRules>[0]) {
     const { text: rules, error } = await loadTeamRules(names);
     return rules ? text(build(rules)) : needsPro(error);
@@ -230,16 +230,16 @@ server.registerTool(
     async () => rulesText(([qa, component]) => `${qa}\n\n${component}`, "visual-qa", "new-component"),
 );
 
-// Smart UI Pro: the licence is shared with the CLI (npx agenticuix login).
+// Agentic DS Pro: the licence is shared with the CLI (npx agenticuix login).
 
 server.registerTool(
     "activate_license",
     {
-        title: "Activate Smart UI Pro",
+        title: "Activate Agentic DS Pro",
         description:
-            "Activates a Smart UI Pro licence key on this computer (the key from the purchase email; one developer, up to 3 computers). " +
+            "Activates a Agentic DS Pro licence key on this computer (the key from the purchase email; one developer, up to 3 computers). " +
             "Unlocks the PRO components for npx agenticuix add and the agentic setup tools. Only call it with a key the person gave you.",
-        inputSchema: { key: z.string().min(6).describe("The Smart UI Pro licence key") },
+        inputSchema: { key: z.string().min(6).describe("The Agentic DS Pro licence key") },
         annotations: { readOnlyHint: false, openWorldHint: true },
     },
     async ({ key }) => {
@@ -251,14 +251,14 @@ server.registerTool(
 server.registerTool(
     "license_status",
     {
-        title: "Smart UI Pro licence status",
-        description: "Whether this computer has a Smart UI Pro licence, and whether it is still valid.",
+        title: "Agentic DS Pro licence status",
+        description: "Whether this computer has a Agentic DS Pro licence, and whether it is still valid.",
         annotations: { readOnlyHint: true, openWorldHint: true },
     },
     async () => {
         const s = await status();
-        if (!s.licensed) return text(`No Smart UI Pro licence on this computer. Free components work without one. Pro: ${PRICING_URL}`);
-        return text(s.valid ? `Smart UI Pro is active${s.product ? ` (${s.product})` : ""}.` : `The saved licence isn't valid any more (refunded, disabled, expired, or logged out). ${PRICING_URL}`);
+        if (!s.licensed) return text(`No Agentic DS Pro licence on this computer. Free components work without one. Pro: ${PRICING_URL}`);
+        return text(s.valid ? `Agentic DS Pro is active${s.product ? ` (${s.product})` : ""}.` : `The saved licence isn't valid any more (refunded, disabled, expired, or logged out). ${PRICING_URL}`);
     },
 );
 
@@ -266,7 +266,7 @@ server.registerTool(
     "deactivate_license",
     {
         title: "Release this computer's Pro seat",
-        description: "Logs this computer out of Smart UI Pro, so the seat can be used on another computer.",
+        description: "Logs this computer out of Agentic DS Pro, so the seat can be used on another computer.",
         annotations: { readOnlyHint: false, openWorldHint: true },
     },
     async () => text(await deactivate()),
@@ -304,7 +304,7 @@ server.registerPrompt(
                 content: {
                     type: "text" as const,
                     text:
-                        `Build this with the Windesign design system: ${task}\n\n` +
+                        `Build this with the Agentic DS design system: ${task}\n\n` +
                         "First call start_project and ask the person its intake questions; wait for the answers. Then read the rules below, use search_components and get_component to pick existing components " +
                         "(don't rebuild controls), get_tokens for classes, and get_setup if the project isn't set up yet.\n\n" +
                         rules,

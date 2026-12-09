@@ -49,7 +49,7 @@ function LiveSample() {
           Live sample app
         </h2>
         <p className="text-body-md text-pretty text-fg-secondary">
-          Mica, an AI assistant workspace made only from AgenticUI components. Click through it here, or open it full screen. The name and the data are made up.
+          Mica, an AI assistant workspace made only from Agentic DS components. Click through it here, or open it full screen. The name and the data are made up.
         </p>
       </div>
       <FeaturedScreen slug="assistant" />

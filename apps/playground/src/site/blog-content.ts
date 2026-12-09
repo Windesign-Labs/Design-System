@@ -46,7 +46,7 @@ MCP is an open protocol that lets an AI tool call outside tools. A design system
 ${SITE_NAME} ships one. In Claude Code, one command connects it:
 
 \`\`\`bash
-claude mcp add agenticui -- npx -y @agenticuix/mcp
+claude mcp add agentic-ds -- npx -y @agenticuix/mcp
 \`\`\`
 
 It runs on your computer through npx, so there is nothing to host. Once it is connected, the agent can call tools such as these:

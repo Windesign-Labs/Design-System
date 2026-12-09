@@ -155,7 +155,7 @@ export function pageMeta(route: Route): PageMeta {
         ? {
             path: route.slug ? `/icons/guidelines/${route.slug}` : "/icons/guidelines",
             title: titled("Icon design guidelines"),
-            description: "How the AgenticUI icons are drawn: the grid, keylines, stroke, corners and optical size, with examples.",
+            description: "How the Agentic DS icons are drawn: the grid, keylines, stroke, corners and optical size, with examples.",
           }
         : {
             path: route.slug ? `/icons/${route.slug}` : "/icons",
@@ -165,7 +165,7 @@ export function pageMeta(route: Route): PageMeta {
     case "account":
       return { path: "/account", title: titled("My account"), description: DEFAULT_DESCRIPTION, noindex: true };
     case "convert":
-      return { path: "/convert", title: titled("Screenshot to AgenticUI"), description: "Turn a screenshot of a screen into a demo built with AgenticUI components.", noindex: true };
+      return { path: "/convert", title: titled("Screenshot to Agentic DS"), description: "Turn a screenshot of a screen into a demo built with Agentic DS components.", noindex: true };
     default:
       return { path: route.path, title: titled("Page not found"), description: DEFAULT_DESCRIPTION, noindex: true };
   }

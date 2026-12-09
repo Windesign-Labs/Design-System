@@ -1,5 +1,5 @@
 import pkg from "../../../../packages/react/package.json";
-// Written by tools/pro/overlay.mjs: which source files are AgenticUI Pro.
+// Written by tools/pro/overlay.mjs: which source files are Agentic DS Pro.
 import proFiles from "../../../../packages/react/src/pro-files.json";
 import type { CatalogEntry } from "../showcase/catalog";
 
@@ -7,7 +7,7 @@ import type { CatalogEntry } from "../showcase/catalog";
  * The product's name, in one place: change it here and the header, footer,
  * titles and docs follow.
  */
-export const SITE_NAME = "AgenticUI";
+export const SITE_NAME = "Agentic DS";
 export const SITE_TAGLINE = "Your agentic design system";
 
 /** The public repository the site is built from. */

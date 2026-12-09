@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Puts the Smart UI Pro source into packages/react, or a stub when it isn't here.
+// Puts the Agentic DS Pro source into packages/react, or a stub when it isn't here.
 //
 // Pro source lives in the private repository Windesign-Labs/smart-ui-pro, checked
 // out at ./pro (a git submodule) or wherever WINDESIGN_PRO_DIR points. Its layout
@@ -56,7 +56,7 @@ function removeCopies() {
 }
 
 function writeStub() {
-  writeFileSync(join(srcRoot, "pro.ts"), "// Smart UI Pro isn't checked out here (see tools/pro/overlay.mjs).\nexport {};\n");
+  writeFileSync(join(srcRoot, "pro.ts"), "// Agentic DS Pro isn't checked out here (see tools/pro/overlay.mjs).\nexport {};\n");
   writeFileSync(manifestFile, `${JSON.stringify({ pro: false, src: [], rules: [] }, null, 2)}\n`);
   writeIgnore([]);
 }
@@ -115,5 +115,5 @@ mkdirSync(rulesRoot, { recursive: true });
 for (const f of proRules) cpSync(join(proDir, "rules", f), join(rulesRoot, f));
 writeFileSync(manifestFile, `${JSON.stringify({ pro: true, src: proSrc, rules: proRules }, null, 2)}\n`);
 writeIgnore(proSrc.filter((f) => f !== "pro.ts"));
-writeFileSync(join(rulesRoot, ".gitignore"), "# Written by tools/pro/overlay.mjs: the design-team rules are Smart UI Pro.\n*\n");
+writeFileSync(join(rulesRoot, ".gitignore"), "# Written by tools/pro/overlay.mjs: the design-team rules are Agentic DS Pro.\n*\n");
 console.log(`smart-ui-pro: ${proSrc.length} source file(s) and ${proRules.length} rule(s) copied in.`);

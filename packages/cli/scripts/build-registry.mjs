@@ -35,13 +35,13 @@ const kebab = (s) =>
 
 /* ── 1. Which file defines each export of the package ───────────────────── */
 
-// all.ts is the free index plus Smart UI Pro (pro.ts, from the private repo via
+// all.ts is the free index plus Agentic DS Pro (pro.ts, from the private repo via
 // tools/pro/overlay.mjs). Without the Pro checkout pro.ts is a stub and the Pro
 // entries can't be built, which is fine for a free build but not for a release.
 const proManifest = join(srcRoot, "pro-files.json");
 const hasPro = existsSync(proManifest) && JSON.parse(readFileSync(proManifest, "utf8")).pro === true;
 if (!hasPro && process.argv.includes("--require-pro")) {
-  console.error("agenticuix registry: Smart UI Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
+  console.error("agenticuix registry: Agentic DS Pro isn't checked out (run `git submodule update --init pro && npm run pro:sync`). A release needs it to list the Pro entries.");
   process.exit(1);
 }
 const program = ts.createProgram([join(srcRoot, "all.ts")], {
@@ -176,7 +176,7 @@ for (const [name, file] of [...exportFile].sort(([a], [b]) => a.localeCompare(b)
 
 /* ── 5. Free and Pro ────────────────────────────────────────────────────── */
 
-// tools/pro/tier.json says which entries are Smart UI Pro. Pro source never goes
+// tools/pro/tier.json says which entries are Agentic DS Pro. Pro source never goes
 // into the npm package: the free registry lists Pro entries by name and summary
 // only, and their files go to registry-pro/, which the licence server serves to
 // a licensed CLI or MCP (apps/license-server).

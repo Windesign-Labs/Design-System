@@ -97,7 +97,7 @@ function LiveFrame({ d }: { d: Screen }) {
   const [startTheme] = useState(resolvedTheme);
 
   useEffect(() => {
-    frame.current?.contentWindow?.postMessage({ type: "agenticui:theme", theme: resolvedTheme }, window.location.origin);
+    frame.current?.contentWindow?.postMessage({ type: "agenticds:theme", theme: resolvedTheme }, window.location.origin);
   }, [resolvedTheme, loaded]);
 
   return (
@@ -190,7 +190,7 @@ function Slide({ d, index }: { d: Screen; index: number }) {
                 <img
                   key={theme}
                   src={`/showcase/${d.slug}-${theme}.webp`}
-                  alt={theme === resolvedTheme && !live ? `${d.name}, ${d.kind.toLowerCase()} dashboard built with AgenticUI (sample data)` : ""}
+                  alt={theme === resolvedTheme && !live ? `${d.name}, ${d.kind.toLowerCase()} dashboard built with Agentic DS (sample data)` : ""}
                   aria-hidden={theme !== resolvedTheme || live}
                   width={2160}
                   height={1350}
@@ -227,7 +227,7 @@ export function DashboardShowcase() {
   return (
     <div className="flex flex-col gap-4" style={SLIDE_W}>
       <Carousel
-        aria-label="Screens built with AgenticUI"
+        aria-label="Screens built with Agentic DS"
         align="center"
         gap={64}
         trackClassName="px-[calc((100%-var(--slide-w))/2)] py-1"

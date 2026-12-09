@@ -3,7 +3,7 @@ import { homedir, hostname } from "node:os";
 import { dirname, join } from "node:path";
 
 /*
- * Smart UI Pro, for the MCP server. The licence is the same file the CLI keeps
+ * Agentic DS Pro, for the MCP server. The licence is the same file the CLI keeps
  * (`npx agenticuix login`), so activating in either place unlocks both. The
  * agentic setup (design-team rules, intake, motion, principles, review
  * checklist) comes from the licence server, which checks the key with Dodo
@@ -40,7 +40,7 @@ async function call(path: string, init: RequestInit = {}): Promise<{ status: num
         const res = await fetch(`${SERVER}${path}`, init);
         return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
     } catch {
-        return { status: 0, data: { error: `Couldn't reach the Smart UI licence server (${SERVER}).` } };
+        return { status: 0, data: { error: `Couldn't reach the Agentic DS licence server (${SERVER}).` } };
     }
 }
 
@@ -57,7 +57,7 @@ export async function activate(key: string): Promise<{ ok: boolean; message: str
         { mode: 0o600 },
     );
     rulesCache = undefined;
-    return { ok: true, message: `Smart UI Pro is active on this computer${data.product ? ` (${String(data.product)})` : ""}. Pro components install with npx agenticuix@latest add <name>.` };
+    return { ok: true, message: `Agentic DS Pro is active on this computer${data.product ? ` (${String(data.product)})` : ""}. Pro components install with npx agenticuix@latest add <name>.` };
 }
 
 export async function status(): Promise<{ licensed: boolean; valid: boolean; product?: string | null }> {
@@ -77,8 +77,8 @@ export async function deactivate(): Promise<string> {
 }
 
 export const NEEDS_PRO =
-    "This is part of Smart UI Pro (the agentic setup: design-team rules, intake, motion and principles, review checklist and visual check). " +
-    `Ask the person for their Smart UI Pro licence key and call activate_license with it, or point them to ${PRICING_URL}. ` +
+    "This is part of Agentic DS Pro (the agentic setup: design-team rules, intake, motion and principles, review checklist and visual check). " +
+    `Ask the person for their Agentic DS Pro licence key and call activate_license with it, or point them to ${PRICING_URL}. ` +
     "Free components still work: search_components, get_component and get_rules.";
 
 let rulesCache: Record<string, string> | undefined;

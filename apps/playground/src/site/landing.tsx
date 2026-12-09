@@ -739,7 +739,7 @@ const WAYS: { title: string; icon: IconComponent; text: string; body: ReactNode;
     title: "Hand it to your AI",
     icon: BotIcon,
     text: "The MCP server gives Claude Code, Cursor and VS Code the real components and rules.",
-    body: <CodeBlock code="claude mcp add agenticui -- npx -y @agenticuix/mcp" language="bash" />,
+    body: <CodeBlock code="claude mcp add agentic-ds -- npx -y @agenticuix/mcp" language="bash" />,
     link: { label: "Set up your AI tool", href: "/ai" },
   },
 ];
@@ -777,7 +777,7 @@ function WaysIn() {
 
 /* ── 10. The free tier ───────────────────────────────────────────────────── */
 
-const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every AgenticUI icon, the CLI and the MCP server", "MIT licence, commercial use"];
+const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every Agentic DS icon, the CLI and the MCP server", "MIT licence, commercial use"];
 
 function FreeTier() {
   return (

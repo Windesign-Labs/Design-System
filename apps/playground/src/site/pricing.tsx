@@ -19,7 +19,7 @@ import { navigate } from "./navigate";
  */
 
 export const PRO_GROUPS = tier.proGroups as Group[];
-/** AgenticUI Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
+/** Agentic DS Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
 export const isProEntry = (entry: { slug: string; group: Group }) => PRO_GROUPS.includes(entry.group) && !tier.free.includes(entry.slug);
 const countPro = (group: Group) => CATALOG.filter((entry) => entry.group === group && isProEntry(entry)).length;
 export const FREE_COUNT = CATALOG.filter((entry) => !isProEntry(entry) && entry.group !== "Foundations").length;
@@ -63,7 +63,7 @@ export const PLANS: Plan[] = [
       `${FREE_COUNT} base components`,
       "Smooth design theme, light and dark",
       "Design tokens and both corner options",
-      "Every AgenticUI icon, in every style",
+      "Every Agentic DS icon, in every style",
       "CLI and basic MCP server",
       "MIT licence, commercial use",
     ],
@@ -216,7 +216,7 @@ export function PlanGrid() {
 const COMPARE: { feature: string; values: [string | boolean, string | boolean, string | boolean, string | boolean] }[] = [
   { feature: "Base components", values: [true, true, true, true] },
   { feature: "Smooth design theme and tokens", values: [true, true, true, true] },
-  { feature: "Every AgenticUI icon, all styles", values: [true, true, true, true] },
+  { feature: "Every Agentic DS icon, all styles", values: [true, true, true, true] },
   { feature: "CLI and basic MCP server", values: [true, true, true, true] },
   { feature: "Chat Starter and the first charts", values: [true, true, true, true] },
   { feature: "Agent kit and blocks", values: [false, true, true, true] },

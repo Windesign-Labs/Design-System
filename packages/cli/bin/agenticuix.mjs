@@ -4,10 +4,10 @@
 //   npx agenticuix@latest init
 //   npx agenticuix@latest add context-menu dynamic-island
 //   npx agenticuix@latest list [search]
-//   npx agenticuix@latest check <url>            (Smart UI Pro)
-//   npx agenticuix@latest login <licence-key>     (Smart UI Pro)
+//   npx agenticuix@latest check <url>            (Agentic DS Pro)
+//   npx agenticuix@latest login <licence-key>     (Agentic DS Pro)
 //
-// Free components are copied from the registry inside this package. Smart UI
+// Free components are copied from the registry inside this package. Agentic DS
 // Pro components, the design-team rules, intake and check need a licence: Pro
 // source comes from the licence server, which checks the key with Dodo
 // Payments on every download (apps/license-server).
@@ -72,11 +72,11 @@ ${bold("Usage")}
   npx agenticuix@latest init                 Set up styles and choose where components go
   npx agenticuix@latest add <name...>        Copy components (and what they need) into your project
   npx agenticuix@latest list [search]        Show what you can add
-  npx agenticuix@latest login <key>          Activate Smart UI Pro on this computer
+  npx agenticuix@latest login <key>          Activate Agentic DS Pro on this computer
   npx agenticuix@latest logout               Release this computer's Pro seat
   npx agenticuix@latest whoami               Show the licence on this computer
 
-${bold("Smart UI Pro")} ${dim(`(${PRICING_URL})`)}
+${bold("Agentic DS Pro")} ${dim(`(${PRICING_URL})`)}
   npx agenticuix@latest add <pro-name...>    Pro components, blocks, charts and templates
   npx agenticuix@latest intake               Answer (or re-answer) the project questions
   npx agenticuix@latest check <url>          Check a deployed site: overflow, hover, balance, themes
@@ -139,7 +139,7 @@ function suggest(name) {
     .map((x) => x.i.name);
 }
 
-/* ── Licence (Smart UI Pro) ─────────────────────────────────────────────── */
+/* ── Licence (Agentic DS Pro) ─────────────────────────────────────────────── */
 
 const configHome = process.env.XDG_CONFIG_HOME ?? (process.platform === "win32" ? process.env.APPDATA : undefined) ?? join(homedir(), ".config");
 const LICENSE_FILE = join(process.env.AGENTICUIX_CONFIG_DIR ?? join(configHome, "agenticuix"), "license.json");
@@ -159,7 +159,7 @@ async function server(path, init = {}) {
   try {
     res = await fetch(`${LICENSE_SERVER}${path}`, init);
   } catch {
-    fail(`Couldn't reach the Smart UI licence server (${LICENSE_SERVER}). Check your connection and try again.`);
+    fail(`Couldn't reach the Agentic DS licence server (${LICENSE_SERVER}). Check your connection and try again.`);
   }
   const data = await res.json().catch(() => ({}));
   return { status: res.status, data };
@@ -168,7 +168,7 @@ async function server(path, init = {}) {
 function needLicence(what) {
   const lic = licence();
   if (lic) return lic;
-  fail(`${what} is part of ${bold("Smart UI Pro")}.\n  Get a licence: ${PRICING_URL}\n  Then: ${cyan("npx agenticuix@latest login <licence-key>")}`);
+  fail(`${what} is part of ${bold("Agentic DS Pro")}.\n  Get a licence: ${PRICING_URL}\n  Then: ${cyan("npx agenticuix@latest login <licence-key>")}`);
 }
 
 /** A Pro bundle (an entry, an export, or the rules) from the licence server. */
@@ -195,7 +195,7 @@ async function login() {
     mkdirSync(dirname(LICENSE_FILE), { recursive: true });
     writeFileSync(LICENSE_FILE, `${JSON.stringify({ key, instanceId: data.instanceId, product: data.product, activatedAt: new Date().toISOString() }, null, 2)}\n`, { mode: 0o600 });
   }
-  log(`${green("✓")} Smart UI Pro is active on this computer${data.product ? ` (${data.product})` : ""}.`);
+  log(`${green("✓")} Agentic DS Pro is active on this computer${data.product ? ` (${data.product})` : ""}.`);
   log(`  Add any Pro component: ${cyan("npx agenticuix@latest add sankey-chart")}`);
   log(dim(`  Saved in ${LICENSE_FILE}. Run \`agenticuix logout\` to free this computer's seat.`));
 }
@@ -221,7 +221,7 @@ async function logout() {
 async function whoami() {
   const lic = licence();
   if (!lic) {
-    log(`No Smart UI Pro licence on this computer. Free components work without one.\n  Pro: ${PRICING_URL}`);
+    log(`No Agentic DS Pro licence on this computer. Free components work without one.\n  Pro: ${PRICING_URL}`);
     return;
   }
   const { data } = await server("/v1/license/status", {
@@ -229,7 +229,7 @@ async function whoami() {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ key: lic.key, ...(lic.instanceId ? { instanceId: lic.instanceId } : {}) }),
   });
-  log(`${bold("Smart UI Pro")} ${mask(lic.key)}${lic.product ? ` · ${lic.product}` : ""}`);
+  log(`${bold("Agentic DS Pro")} ${mask(lic.key)}${lic.product ? ` · ${lic.product}` : ""}`);
   log(`  ${data.valid ? green("valid") : red("not valid (refunded, disabled, expired, or logged out)")}`);
   log(dim(`  From ${lic.source}`));
   if (!data.valid) process.exitCode = 1;
@@ -443,9 +443,9 @@ async function revampQuestions(prev) {
 const AGENTS_START = "<!-- windesign-rules:start -->";
 const AGENTS_END = "<!-- windesign-rules:end -->";
 const AGENTS_BLOCK = `${AGENTS_START}
-## Windesign design system
+## Agentic DS design system
 
-This project uses the Windesign design system. Before building any UI, follow
+This project uses the Agentic DS design system. Before building any UI, follow
 the design-team rules in \`.windesign/rules/\` (start with README.md):
 
 1. **Ask first.** If \`windesign.json\` has no \`"project"\` answers, or
@@ -464,11 +464,11 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
 6. Work through the roles and gates in \`.windesign/rules/team.md\`.
 ${AGENTS_END}`;
 
-/** Puts the design-team rules (Smart UI Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
+/** Puts the design-team rules (Agentic DS Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
 async function installRules() {
   const lic = licence();
   if (!lic) {
-    log(dim(`  The design-team rules, intake and visual check for AI agents come with Smart UI Pro: ${PRICING_URL}`));
+    log(dim(`  The design-team rules, intake and visual check for AI agents come with Agentic DS Pro: ${PRICING_URL}`));
     return;
   }
   const { contents } = await proBundle("rules", "", lic);
@@ -527,7 +527,7 @@ async function init({ quiet = false } = {}) {
     log(`${yellow("!")} Couldn't find your main CSS file. Add these lines to it, after @import "tailwindcss":\n\n  ${lines.join("\n  ")}\n`);
   }
 
-  // The intake questions are part of the agentic setup (Smart UI Pro).
+  // The intake questions are part of the agentic setup (Agentic DS Pro).
   const projectAnswers = licence() ? await intake(existing ?? {}) : existing?.project;
   const config = { ...existing, path, ...(css ? { css } : {}), ...(projectAnswers ? { project: projectAnswers } : {}) };
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
@@ -637,7 +637,7 @@ function list() {
   }
   const total = registry.items.length + (registry.pro?.items.length ?? 0);
   log(`\n${matches.length} of ${total}. Add one with ${cyan("npx agenticuix@latest add <name>")}`);
-  if (matches.some((i) => i.pro)) log(dim(`PRO entries need a Smart UI Pro licence: ${PRICING_URL}`));
+  if (matches.some((i) => i.pro)) log(dim(`PRO entries need a Agentic DS Pro licence: ${PRICING_URL}`));
   log("");
 }
 
@@ -667,7 +667,7 @@ else if (command === "intake") {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ key: lic.key, ...(lic.instanceId ? { instanceId: lic.instanceId } : {}) }),
   });
-  if (!data.valid) fail(`This Smart UI Pro licence isn't valid any more. See ${PRICING_URL}`);
+  if (!data.valid) fail(`This Agentic DS Pro licence isn't valid any more. See ${PRICING_URL}`);
   const { check } = await import("./check.mjs");
   const url = names[0] ?? loadConfig()?.project?.deployUrl;
   if (!url) fail(`Give the deployed URL: ${cyan("npx agenticuix check https://your-site.example")}`);

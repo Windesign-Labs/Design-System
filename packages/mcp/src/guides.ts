@@ -8,7 +8,7 @@ export function loadRules(): string {
 
 export type TeamRule = "README" | "team" | "intake" | "motion" | "visual-qa" | "new-component" | "principles";
 
-/** The design-team rule files (Smart UI Pro), from the licence server. */
+/** The design-team rule files (Agentic DS Pro), from the licence server. */
 export async function loadTeamRules(names: TeamRule[]): Promise<{ text?: string[]; error?: string }> {
   const { rules, error } = await teamRules();
   if (!rules) return { error };

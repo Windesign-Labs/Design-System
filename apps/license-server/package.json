@@ -2,7 +2,7 @@
   "name": "@agenticuix/license-server",
   "private": true,
   "type": "module",
-  "description": "Checks Smart UI Pro licence keys with Dodo Payments and serves Pro source to the CLI and MCP.",
+  "description": "Checks Agentic DS Pro licence keys with Dodo Payments and serves Pro source to the CLI and MCP.",
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs"

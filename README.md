@@ -1,4 +1,4 @@
-# Windesign Design System
+# Agentic DS
 
 A token-driven React design system in harbour blue: cool blue-grey neutrals, a
 clear harbour-blue accent, Inter for display and interface type, and soft

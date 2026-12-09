@@ -1,4 +1,4 @@
-// convert-api: turns a dashboard screenshot into a Smart UI layout.
+// convert-api: turns a dashboard screenshot into a Agentic DS layout.
 //
 // POST /api/convert  { image: "data:image/png;base64,…" }
 //   → 200 { layout, provider, ms }  |  4xx/5xx { error }
@@ -102,7 +102,7 @@ const PROVIDERS = [
         headers: {
           "content-type": "application/json",
           authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
-          "x-title": "Smart UI screenshot demo",
+          "x-title": "Agentic DS screenshot demo",
         },
         body: JSON.stringify(chatBody(env.OPENROUTER_MODEL || "openrouter/free", dataUrl)),
       });

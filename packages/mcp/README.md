@@ -51,7 +51,7 @@ and a theme switch, using Windesign."*
 | `get_rules` | The rules for writing UI with the system |
 | `get_setup` | Setup steps for Vite or Next.js, with the package or the CLI |
 
-**Smart UI Pro.** Components marked PRO install with a licence, and the agentic
+**Agentic DS Pro.** Components marked PRO install with a licence, and the agentic
 setup is Pro: `start_project` (intake and the design team), `get_motion_rules`,
 `get_design_principles` and `get_review_checklist` come from the licence server
 once a licence is active. The licence is shared with the CLI
@@ -59,7 +59,7 @@ once a licence is active. The licence is shared with the CLI
 
 | Tool | What it does |
 | --- | --- |
-| `activate_license` | Activates a Smart UI Pro key on this computer |
+| `activate_license` | Activates a Agentic DS Pro key on this computer |
 | `license_status` | Whether this computer has a valid licence |
 | `deactivate_license` | Frees this computer's seat |
 

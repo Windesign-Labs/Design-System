@@ -171,5 +171,5 @@ console.log(`@agenticuix/mcp: ${components.length} components (${withProps} with
 
 /* ── The design-team rules ─────────────────────────────────────────────── */
 
-// They are part of Smart UI Pro (the agentic setup), so they aren't shipped in
+// They are part of Agentic DS Pro (the agentic setup), so they aren't shipped in
 // this package: the server fetches them from the licence server (src/licence.ts).

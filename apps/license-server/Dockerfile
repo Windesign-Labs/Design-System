@@ -1,4 +1,4 @@
-# The Smart UI licence server (apps/license-server) with the Pro registry baked in.
+# The Agentic DS licence server (apps/license-server) with the Pro registry baked in.
 # Build from the repository root, so the registry build can read the source:
 #
 #   docker build -f apps/license-server/Dockerfile -t smart-ui-license .
@@ -22,7 +22,7 @@ COPY apps/playground/package.json apps/playground/
 COPY apps/license-server/package.json apps/license-server/
 RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY . .
-# The Smart UI Pro source must be in the build context at ./pro: build from a
+# The Agentic DS Pro source must be in the build context at ./pro: build from a
 # checkout with the submodule (git clone --recurse-submodules), or use the
 # Coolify setup in the private repo (smart-ui-pro/deploy/), which clones this
 # repository and adds Pro. The build fails without it.

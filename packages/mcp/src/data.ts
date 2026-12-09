@@ -31,7 +31,7 @@ export interface Component {
     api: ApiEntry[];
     /** A working example: the docs demo's source. */
     example?: string;
-    /** Smart UI Pro: its source comes from the licence server, not this package. */
+    /** Agentic DS Pro: its source comes from the licence server, not this package. */
     pro?: boolean;
 }
 

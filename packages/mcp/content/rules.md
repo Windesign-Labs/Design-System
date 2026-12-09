@@ -1,6 +1,6 @@
 # Writing UI with Windesign
 
-Rules for code that uses the Windesign design system (`@agenticuix/react`
+Rules for code that uses the Agentic DS design system (`@agenticuix/react`
 and `@agenticuix/styles`). Follow them so what you build looks and behaves
 like the rest of the system, in light and dark.
 

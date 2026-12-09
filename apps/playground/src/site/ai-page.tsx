@@ -8,7 +8,7 @@ import { REPO_URL, SITE_NAME } from "./meta";
 import { Page, PageHeader, SectionHeading } from "./pages";
 
 /**
- * #/ai: how to use AgenticUI from an AI coding tool. The MCP server
+ * #/ai: how to use Agentic DS from an AI coding tool. The MCP server
  * (@agenticuix/mcp) tells the tool which components exist, their props and
  * examples, the allowed classes and the rules; the CLI copies components in.
  */
@@ -20,7 +20,7 @@ const CLIENTS = [
     note: "Run once in your project's terminal:",
     file: undefined,
     language: "bash",
-    code: "claude mcp add agenticui -- npx -y @agenticuix/mcp",
+    code: "claude mcp add agentic-ds -- npx -y @agenticuix/mcp",
   },
   {
     id: "cursor",
@@ -30,7 +30,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "agenticui": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agentic-ds": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -42,7 +42,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "servers": {
-    "agenticui": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agentic-ds": { "type": "stdio", "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -54,7 +54,7 @@ const CLIENTS = [
     language: "json",
     code: `{
   "mcpServers": {
-    "agenticui": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
+    "agentic-ds": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] }
   }
 }`,
   },
@@ -81,13 +81,16 @@ function ClientSetup() {
   const current = CLIENTS.find((c) => c.id === client)!;
   return (
     <div className="flex flex-col gap-3">
-      <PillTabList aria-label="AI tool">
-        {CLIENTS.map((c) => (
-          <PillTab key={c.id} isSelected={client === c.id} onSelect={() => setClient(c.id)}>
-            {c.label}
-          </PillTab>
-        ))}
-      </PillTabList>
+      {/* Five tools don't fit a phone: the strip scrolls sideways instead of widening the page. */}
+      <div className="-mx-1 max-w-[calc(100%+8px)] overflow-x-auto px-1 py-1">
+        <PillTabList aria-label="AI tool">
+          {CLIENTS.map((c) => (
+            <PillTab key={c.id} isSelected={client === c.id} onSelect={() => setClient(c.id)}>
+              {c.label}
+            </PillTab>
+          ))}
+        </PillTabList>
+      </div>
       {/* Keyed, so switching tools cross-fades the note and the code instead of swapping in place. */}
       <div key={client} className="flex animate-reveal flex-col gap-3">
         <p className="text-body-md text-fg-secondary">{current.note}</p>

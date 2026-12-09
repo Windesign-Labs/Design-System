@@ -1,6 +1,6 @@
-// Smart UI licence server.
+// Agentic DS licence server.
 //
-// Checks a Smart UI Pro licence key with Dodo Payments and, for a valid key,
+// Checks a Agentic DS Pro licence key with Dodo Payments and, for a valid key,
 // serves the Pro source the CLI and the MCP server install. Pro files never go
 // to npm: packages/cli/scripts/build-registry.mjs writes them to registry-pro/,
 // and this server is the only way to them.
@@ -184,7 +184,7 @@ export function createLicenseServer({
       const key = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
       const instanceHeader = req.headers["x-license-instance"];
       const instanceId = instanceHeader ? String(instanceHeader) : undefined;
-      if (!KEY.test(key)) return send(res, 401, { error: "Smart UI Pro needs a licence. Run `npx agenticuix login <key>`." });
+      if (!KEY.test(key)) return send(res, 401, { error: "Agentic DS Pro needs a licence. Run `npx agenticuix login <key>`." });
       if (instanceId && !INSTANCE.test(instanceId)) return send(res, 400, { error: "Bad instance id." });
       if (limited(req)) return send(res, 429, { error: "Too many requests. Try again in a minute." });
       const body = proFile(kind, name);
@@ -217,5 +217,5 @@ export function createLicenseServer({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 8787);
-  createLicenseServer().listen(port, () => console.log(`Smart UI licence server on :${port}`));
+  createLicenseServer().listen(port, () => console.log(`Agentic DS licence server on :${port}`));
 }

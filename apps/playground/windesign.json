@@ -1,6 +1,6 @@
 {
   "project": {
-    "name": "Smart UI marketing website (home page)",
+    "name": "Agentic DS marketing website (home page)",
     "mode": "revamp",
     "revamp": {
       "stack": "React 19, Tailwind CSS 4, Vite (already on the system stack)",
@@ -13,7 +13,7 @@
       "layoutPattern": "Component wall on the flat canvas, headline in one central framed card that fades into the canvas at the bottom, five 3D agents standing where it ends (names on hover). Dashboards carousel runs the full width of the screen. No sticky top bar added.",
       "contrast": "Canvas, grey card shell, white panel; accent only on the primary button, the key word and a few marks"
     },
-    "brandAssets": { "has": true, "note": "Own Smart UI logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork." },
+    "brandAssets": { "has": true, "note": "Own Agentic DS logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork." },
     "customizations": ["Accent used a little more boldly on the marketing page (Jitu: poppier colours), same accent step in light and dark"],
     "radius": "standard",
     "themes": ["light", "dark"],

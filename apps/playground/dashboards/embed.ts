@@ -24,7 +24,7 @@ export function useEmbedTheme(set: (theme: Mode) => void) {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== location.origin) return;
       const data = event.data as { type?: string; theme?: string } | null;
-      if (data?.type === "agenticui:theme" && (data.theme === "light" || data.theme === "dark")) set(data.theme);
+      if (data?.type === "agenticds:theme" && (data.theme === "light" || data.theme === "dark")) set(data.theme);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
