@@ -4,6 +4,15 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.2 (2026-12-10)
+
+- `init` in a folder with no `package.json` now makes the new app even when the
+  folder already holds other files (notes, a brand book, images, `.git`, as in
+  a Codex or Cursor project folder). Those files are kept, and an existing
+  `.gitignore` is extended. It stops only if `index.html`, `vite.config.*`,
+  `tsconfig.json` or `src` already exist, since the new app would overwrite them.
+  Only the CLI changed.
+
 ## agenticuix 0.3.1 (2026-12-09)
 
 - One command for a new user: `npx agenticuix@latest init` in an empty folder

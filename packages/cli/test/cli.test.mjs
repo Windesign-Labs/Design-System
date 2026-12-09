@@ -108,7 +108,7 @@ test("init adds the theme to the CSS file and saves the config", () => {
   }
 });
 
-test("init in an empty folder makes a new app first, and refuses a folder that isn't empty", () => {
+test("init with no package.json makes a new app, keeps other files, and refuses to overwrite app files", () => {
   const dir = mkdtempSync(join(tmpdir(), "windesign-empty-"));
   try {
     const r = run(dir, "init", "--yes", "--dry-run");
@@ -116,9 +116,14 @@ test("init in an empty folder makes a new app first, and refuses a folder that i
     assert.match(r.stdout, /No app here yet, so making one/);
     assert.match(r.stdout, /npm install -D vite@\^7/);
     writeFileSync(join(dir, "notes.txt"), "x");
+    mkdirSync(join(dir, "brand"));
+    const kept = run(dir, "init", "--yes", "--dry-run");
+    assert.equal(kept.status, 0, kept.stderr);
+    assert.match(kept.stdout, /No app here yet, so making one/);
+    writeFileSync(join(dir, "index.html"), "<p>old site</p>");
     const busy = run(dir, "init", "--yes");
     assert.equal(busy.status, 1);
-    assert.match(busy.stderr, /isn't empty/);
+    assert.match(busy.stderr, /already has index\.html/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

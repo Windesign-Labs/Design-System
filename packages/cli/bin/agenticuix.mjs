@@ -721,10 +721,11 @@ function applySetup(project) {
 
 /* ── New app and Tailwind ───────────────────────────────────────────────── */
 
-// A folder with nothing but dotfiles and notes counts as empty: init makes a
-// new app there, so one command is enough for a new user (or an AI agent).
-const EMPTY_OK = /^(\..*|readme(\.md)?|agents\.md|claude\.md|license(\.md)?|windesign\.json)$/i;
-const isEmptyFolder = () => !existsSync(cwd) || readdirSync(cwd).every((f) => EMPTY_OK.test(f));
+// No package.json: init makes a new app here, so one command is enough for a
+// new user (or an AI agent). Other files in the folder (notes, a brand book,
+// images, .git, AGENTS.md) are kept. Only files the new app would replace stop it.
+const APP_FILES = ["index.html", "vite.config.ts", "vite.config.js", "tsconfig.json", "src"];
+const appConflicts = () => (existsSync(cwd) ? APP_FILES.filter((f) => existsSync(join(cwd, f))) : []);
 
 const write = (file, text) => {
   if (dryRun) return;
@@ -817,7 +818,11 @@ export default function App() {
 }
 `);
   write("src/vite-env.d.ts", `/// <reference types="vite/client" />\n`);
-  write(".gitignore", "node_modules\ndist\n");
+  if (existsSync(join(cwd, ".gitignore"))) {
+    const ignore = readFileSync(join(cwd, ".gitignore"), "utf8");
+    const add = ["node_modules", "dist"].filter((l) => !ignore.split(/\r?\n/).includes(l));
+    if (add.length && !dryRun) writeFileSync(join(cwd, ".gitignore"), `${ignore.replace(/\n?$/, "\n")}${add.join("\n")}\n`);
+  } else write(".gitignore", "node_modules\ndist\n");
   install(["react@^19", "react-dom@^19", `@agenticuix/react@^${registry.styles.version}`, `${registry.styles.name}@^${registry.styles.version}`]);
   installDev(["vite@^7", "@vitejs/plugin-react@^5", "typescript@^5.9", "@types/react@^19", "@types/react-dom@^19", "tailwindcss@^4", "@tailwindcss/vite@^4"]);
   log(`${green("✓")} New app ready. Run it with ${cyan("npm run dev")}.`);
@@ -848,7 +853,8 @@ function addTailwindToVite(css) {
 
 async function init({ quiet = false } = {}) {
   if (!existsSync(join(cwd, "package.json"))) {
-    if (!isEmptyFolder()) fail(`No package.json in ${cwd}, and the folder isn't empty. Run this inside your app's folder, or in an empty folder to make a new app (or pass --cwd).`);
+    const clash = appConflicts();
+    if (clash.length) fail(`No package.json in ${cwd}, but it already has ${clash.join(", ")}, so a new app would overwrite them. Run this inside your app's folder, or in a new folder (or pass --cwd).`);
     if (interactive && !(await confirm(`No app in this folder. Make a new one (React 19, TypeScript, Vite, Tailwind CSS 4)?`, true))) fail("Nothing changed. Run this inside your app's folder.");
     scaffoldApp();
   }
