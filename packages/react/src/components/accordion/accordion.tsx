@@ -57,8 +57,8 @@ export function Disclosure({ title, children, level = 3, className, ...props }: 
         <Button
           slot="trigger"
           className={cx(
-            "flex w-full cursor-pointer items-baseline gap-3 rounded-xs py-4 text-start text-body-md-strong text-fg",
-            "decoration-line-control underline-offset-4 data-[hovered]:underline",
+            // The hover is a soft wash behind the row (bui-accordion-trigger in theme-smooth.css), eased in.
+            "bui-accordion-trigger relative isolate flex w-full cursor-pointer items-baseline gap-3 rounded-xs py-4 text-start text-body-md-strong text-fg",
             focusRing,
             "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled",
           )}

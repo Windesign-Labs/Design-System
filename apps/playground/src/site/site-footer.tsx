@@ -2,6 +2,7 @@ import { ArrowUpIcon } from "@agenticuix/react";
 import { Button, CopyButton, Link, cx, focusRingNative } from "@agenticuix/react";
 import { GitHubButton } from "./github-button";
 import { AgenticLogo } from "./logo";
+import { HELP_CONTACTS } from "./help-content";
 import { REPO_URL, SITE_NAME, VERSION } from "./meta";
 
 const INSTALL = "npx agenticuix@latest init";
@@ -47,6 +48,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Company",
     links: [
       { label: "Pricing", href: "/pricing" },
+      { label: "Help and contact", href: "/help" },
       { label: "Blog", href: "/blog" },
       { label: "Licence", href: "/docs/license" },
       { label: "FAQ", href: "/docs/faq" },
@@ -71,6 +73,22 @@ function FooterAnchor({ link }: { link: FooterLink }) {
   );
 }
 
+/** The two addresses we answer, on every page: email only, no form. */
+function ContactLine() {
+  return (
+    <ul aria-label="Contact" className="flex flex-wrap gap-x-5 gap-y-2">
+      {HELP_CONTACTS.map((contact) => (
+        <li key={contact.id} title={contact.email} className="flex min-w-0 items-baseline gap-1.5 text-body-sm text-fg-tertiary">
+          <span>{contact.title}</span>
+          <Link href={`mailto:${contact.email}`} variant="quiet" className="truncate text-body-sm">
+            {contact.email}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * The site footer. On the home page it's a full index of the site; beside the
  * docs sidebar, which already lists everything, it's one line.
@@ -85,15 +103,20 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
   if (compact)
     return (
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          {credit}
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {RESOURCES.slice(0, 4).map((link) => (
-              <li key={link.label}>
-                <FooterAnchor link={link} />
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 sm:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {credit}
+            <nav aria-label="Footer">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {[...RESOURCES.slice(0, 4), { label: "Help", href: "/help" }].map((link) => (
+                  <li key={link.label}>
+                    <FooterAnchor link={link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <ContactLine />
         </div>
       </footer>
     );
@@ -110,7 +133,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
           {/* The one line most people need, ready to copy. */}
           <div className="flex w-full max-w-sm items-center gap-2 rounded-control-md border border-line bg-surface py-1.5 ps-3 pe-1.5">
             <code className="min-w-0 flex-1 truncate font-code text-body-sm text-fg">{INSTALL}</code>
-            <CopyButton value={INSTALL} iconOnly label="Copy the install command" size="sm" variant="tertiary" />
+            <CopyButton value={INSTALL} iconOnly label="Copy the install command" size="sm" variant="ghost" />
           </div>
           <GitHubButton />
         </div>
@@ -131,9 +154,12 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-body-sm text-fg-secondary">
-            © {new Date().getFullYear()} {SITE_NAME} · v{VERSION}
-          </p>
+          <div className="flex flex-col gap-2">
+            <p className="text-body-sm text-fg-secondary">
+              © {new Date().getFullYear()} {SITE_NAME} · v{VERSION}
+            </p>
+            <ContactLine />
+          </div>
           <Button
             variant="tertiary"
             size="sm"

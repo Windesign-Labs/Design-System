@@ -19,6 +19,7 @@ import type { BlogPost } from "./blog-content";
  *   /docs/<slug>          one documentation page (/docs is the introduction)
  *   /blog                 the blog (/blog/<slug> for one post)
  *   /pricing              the plans
+ *   /help                 design questions and how to contact us
  *   /icons                the icon library (/icons/<category>, /icons/animated)
  *   /icons/guidelines     how the icons are drawn (/icons/guidelines/<section>)
  *   /account              my account
@@ -37,6 +38,7 @@ export type Route =
   | { kind: "blog" }
   | { kind: "post"; post: BlogPost }
   | { kind: "pricing" }
+  | { kind: "help" }
   | { kind: "icons"; view: "library" | "guide"; slug: string }
   | { kind: "account" }
   | { kind: "convert" }
@@ -75,6 +77,7 @@ export function parseRoute(pathname: string): Route {
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
   if (path === "/pricing") return { kind: "pricing" };
+  if (path === "/help") return { kind: "help" };
   if (path === "/convert") return { kind: "convert" };
   const icons = /^\/icons(?:\/(guidelines)(?:\/([a-z0-9-]+))?|\/([a-z0-9-]+))?$/.exec(path);
   if (icons) return icons[1] ? { kind: "icons", view: "guide", slug: icons[2] ?? "" } : { kind: "icons", view: "library", slug: icons[3] ?? "" };

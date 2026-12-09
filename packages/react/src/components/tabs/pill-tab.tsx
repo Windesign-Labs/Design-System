@@ -119,7 +119,8 @@ export function PillTabList({ children, className, ref, ...props }: PillTabListP
     <div
       ref={setRefs}
       role="group"
-      className={cx("relative inline-flex items-center gap-1", className)}
+      // Wraps onto a second row when the tabs are wider than the space (the thumb follows offsetTop).
+      className={cx("relative inline-flex max-w-full flex-wrap items-center gap-1", className)}
       {...props}
     >
       {thumb && (
