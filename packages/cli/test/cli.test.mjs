@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { execFile, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -125,6 +125,23 @@ test("init with no package.json makes a new app, keeps other files, and refuses 
     assert.equal(busy.status, 1);
     assert.match(busy.stderr, /already has index\.html/);
   } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("init keeps going when AGENTS.md is read-only, and saves the block beside it", { skip: process.getuid?.() === 0 && "root can write read-only files" }, () => {
+  const dir = project();
+  try {
+    writeFileSync(join(dir, "AGENTS.md"), "# Notes\n");
+    chmodSync(join(dir, "AGENTS.md"), 0o444);
+    const r = run(dir, "init", "--yes");
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /AGENTS\.md is read-only here/);
+    assert.match(readFileSync(join(dir, ".windesign/agents-block.md"), "utf8"), /First install/);
+    assert.equal(readFileSync(join(dir, "AGENTS.md"), "utf8"), "# Notes\n");
+    assert.ok(existsSync(join(dir, "windesign.json")));
+  } finally {
+    chmodSync(join(dir, "AGENTS.md"), 0o644);
     rmSync(dir, { recursive: true, force: true });
   }
 });

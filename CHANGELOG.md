@@ -4,6 +4,12 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.3 (2026-12-10)
+
+- `init` no longer stops when `AGENTS.md` (or `CLAUDE.md`) is read-only, as in
+  the Codex sandbox. It finishes the setup, saves the AI-agent steps in
+  `.windesign/agents-block.md` and says how to add them. Only the CLI changed.
+
 ## agenticuix 0.3.2 (2026-12-10)
 
 - `init` in a folder with no `package.json` now makes the new app even when the
