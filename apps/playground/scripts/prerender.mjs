@@ -38,6 +38,9 @@ function page(path) {
   html = setTag(html, /<meta property="og:url"[^>]*\/>/, `<meta property="og:url" content="${url}" />`);
   html = setTag(html, /<meta property="og:title"[^>]*\/>/, `<meta property="og:title" content="${esc(meta.title)}" />`);
   html = setTag(html, /<meta property="og:description"[^>]*\/>/, `<meta property="og:description" content="${esc(meta.description)}" />`);
+  html = setTag(html, /<meta name="twitter:title"[^>]*\/>/, `<meta name="twitter:title" content="${esc(meta.title)}" />`);
+  html = setTag(html, /<meta name="twitter:description"[^>]*\/>/, `<meta name="twitter:description" content="${esc(meta.description)}" />`);
+  if (meta.noindex) html = setTag(html, /<meta name="robots"[^>]*\/>/, `<meta name="robots" content="noindex" />`);
   if (path.startsWith("/blog/")) html = setTag(html, /<meta property="og:type"[^>]*\/>/, `<meta property="og:type" content="article" />`);
   const ld = [...seo.SITE_JSON_LD, ...(meta.jsonLd ?? [])];
   html = html.replace("</head>", `    <script type="application/ld+json">${json(ld)}</script>\n  </head>`);
@@ -55,7 +58,7 @@ for (const path of paths) {
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${seo.SITE_URL}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${paths.map((p) => `  <url><loc>${seo.SITE_URL}${p}</loc><lastmod>${seo.lastModified(p) ?? today}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 writeFileSync(join(dist, "sitemap.xml"), sitemap);

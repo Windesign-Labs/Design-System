@@ -1,6 +1,7 @@
 import { CATALOG, GROUPS } from "../showcase/catalog";
 import { BLOG_POSTS, formatDate } from "../site/blog-content";
 import { DOC_PAGES } from "../site/docs-content";
+import { HELP_CONTACTS, HELP_ITEMS, HELP_TOPICS } from "../site/help-content";
 import { SITE_NAME, SITE_TAGLINE } from "../site/meta";
 import { groupSlug, parseRoute } from "../site/routes";
 import { DEFAULT_DESCRIPTION, SITE_URL } from "../site/seo";
@@ -97,6 +98,15 @@ const NAV_LINKS = [
   ["/blog", "Blog"],
 ] as const;
 
+/** The footer every page carries, in the plain copy too: help and contact on every page. */
+const footer = `<footer><nav aria-label="Footer"><ul>${([
+  ["/help", "Help"],
+  ["/docs/faq", "FAQ"],
+  ["/docs/license", "Licence"],
+  ["/docs/changelog", "Changelog"],
+  ["/pricing", "Pricing"],
+] as const).map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("")}</ul></nav><p>${HELP_CONTACTS.map((c) => `${esc(c.title)}: <a href="mailto:${c.email}">${c.email}</a>`).join(" · ")}</p><p>© ${new Date().getFullYear()} ${esc(SITE_NAME)}</p></footer>`;
+
 const nav = `<nav aria-label="Site"><ul>${NAV_LINKS.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("")}</ul></nav>`;
 
 const list = (items: { href: string; label: string; text?: string }[]) =>
@@ -155,6 +165,11 @@ export function staticBody(path: string) {
     case "pricing":
       main = `<h1>Pricing</h1><p>Free to start. Pro is paid once.</p><p><a href="/docs/license">Licence</a> · <a href="/docs/faq">FAQ</a></p>`;
       break;
+    case "help":
+      main = `<h1>Help and contact</h1><p>Answers to the design questions people ask most, and an email address when you'd rather ask a person.</p>
+<h2>Write to us</h2>${list(HELP_CONTACTS.map((c) => ({ href: `mailto:${c.email}`, label: `${c.title}: ${c.email}`, text: c.text })))}
+${HELP_TOPICS.map((t) => `<h2>${esc(t.title)}</h2>${t.items.map((i) => `<h3>${esc(i.question)}</h3>${markdownToHtml(i.answer)}`).join("")}`).join("\n")}`;
+      break;
     case "icons":
       main =
         route.view === "guide"
@@ -164,7 +179,7 @@ export function staticBody(path: string) {
     default:
       main = "";
   }
-  return `<div class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-5 py-10 text-body-md text-fg-secondary">${nav}<main>${main}</main></div>`;
+  return `<div class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-5 py-10 text-body-md text-fg-secondary">${nav}<main>${main}</main>${footer}</div>`;
 }
 
 /** llms.txt: a short map of the site for AI tools (llmstxt.org). */
@@ -195,6 +210,7 @@ ${GROUPS.map((g) => line(`/section/${groupSlug(g.name)}`, g.name, g.blurb ?? `${
 - [Every component](${SITE_URL}/components)
 - [Icon library](${SITE_URL}/icons): 1,374 React icons
 - [Pricing](${SITE_URL}/pricing)
+- [Help and contact](${SITE_URL}/help): design questions answered; support ${HELP_CONTACTS[0]!.email}, demos and sales ${HELP_CONTACTS[1]!.email}
 `;
 }
 
@@ -202,6 +218,7 @@ ${GROUPS.map((g) => line(`/section/${groupSlug(g.name)}`, g.name, g.blurb ?? `${
 export function llmsFull() {
   const docs = DOC_PAGES.map((p) => `# ${p.title}\n\nSource: ${SITE_URL}${p.slug === "introduction" ? "/docs" : `/docs/${p.slug}`}\n\n${p.lead}\n\n${p.body.trim()}`);
   const posts = BLOG_POSTS.map((p) => `# ${p.title}\n\nSource: ${SITE_URL}/blog/${p.slug}\nPublished: ${p.published}\n\n${p.body.trim()}`);
+  const help = `# Help: design questions\n\nSource: ${SITE_URL}/help\n\n${HELP_ITEMS.map((i) => `## ${i.question}\n\n${i.answer}`).join("\n\n")}\n\n## Contact\n\n${HELP_CONTACTS.map((c) => `- ${c.title}: ${c.email}`).join("\n")}`;
   const components = `# Components\n\n${CATALOG.map((e) => `- ${e.name} (${e.group}): ${e.summary} ${SITE_URL}/components/${e.slug}`).join("\n")}`;
-  return [`# ${SITE_NAME}\n\n> ${DEFAULT_DESCRIPTION}`, ...docs, ...posts, components].join("\n\n---\n\n") + "\n";
+  return [`# ${SITE_NAME}\n\n> ${DEFAULT_DESCRIPTION}`, ...docs, help, ...posts, components].join("\n\n---\n\n") + "\n";
 }

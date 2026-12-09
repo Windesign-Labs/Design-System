@@ -40,4 +40,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://agenticuid.dev/sitemap.xml
+Sitemap: https://agenticds.dev/sitemap.xml
