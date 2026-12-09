@@ -544,32 +544,32 @@ const SETUP_DEFAULTS = { setupDone: false, radius: "smaller", brandAssets: { has
  * typed by the person (the tool's "Other" field).
  */
 const AGENT_QUESTIONS = [
-  { flag: "radius", header: "Corners", question: `Which corner style do you want? See the examples: ${SETUP_URL}`, options: [
+  { flag: "radius", header: "Corners", question: `Which corner style do you want? See the examples: ${SETUP_URL}`, about: `Soft squircle is gently rounded and calm, good for busy tools. Squircle is rounder and friendlier. Sharp is near-square and crisp. All three side by side, in light and dark: ${SETUP_URL}`, options: [
     ["smaller", "Soft squircle (recommended): button 14px, card 24px"],
     ["standard", "Squircle: rounder, button 17px, card 36px"],
     ["sharp", "Sharp: near-square, button 4px, card 8px"],
     ["later", "Later"],
   ] },
-  { flag: "brand", header: "Brand colour", question: "What's your brand colour? Type a hex such as #2745F5, or the path or link to your brand book.", options: [
+  { flag: "brand", header: "Brand colour", question: "What's your brand colour? Type a hex such as #2745F5, or the path or link to your brand book.", about: "It's the colour of buttons, links and highlights, and it stays the same in light and dark. With a brand book, the colour, logo and fonts are read from it and confirmed with you.", options: [
     ["<hex, or brand book path or link>", "Type it in"],
     ["later", "Later (keeps Cobalt #2745F5)"],
   ] },
-  { flag: "logo", header: "Logo", question: "Where is your logo? The path to an SVG file.", options: [
+  { flag: "logo", header: "Logo", question: "Where is your logo? The path to an SVG file.", about: "It goes in the header and the app icon.", options: [
     ["<path to the SVG>", "Type the path"],
     ["later", "Later"],
   ] },
-  { flag: "fonts", header: "Fonts", question: "Which font should the app use?", options: [
+  { flag: "fonts", header: "Fonts", question: "Which font should the app use?", about: "Inter is clean and very easy to read. Your own font makes the app feel like your brand.", options: [
     ["inter", "Keep Inter"],
     ["<font name>", "My brand font (type its name)"],
     ["later", "Later"],
   ] },
-  { flag: "themes", header: "Light and dark", question: "Light and dark?", options: [
+  { flag: "themes", header: "Light and dark", question: "Should the app have light and dark themes?", about: "With both, people get a switch to pick the one they like.", options: [
     ["both", "Light and dark, with a switch (recommended)"],
     ["light", "Light only"],
     ["dark", "Dark only"],
     ["later", "Later"],
   ] },
-  { flag: "agent", header: "AI agent", question: "How should your AI agent use Agentic DS?", options: [
+  { flag: "agent", header: "AI agent", question: "How should your AI agent use Agentic DS?", about: "Local works fully on its own. The MCP server also lets the agent look up components, props and tokens live.", options: [
     ["local", "Locally: rules in AGENTS.md, nothing to connect (recommended)"],
     ["mcp", "Connect the Agentic DS MCP server too"],
     ["later", "Later"],
@@ -578,19 +578,27 @@ const AGENT_QUESTIONS = [
 const SETUP_FLAGS = AGENT_QUESTIONS.map((q) => q.flag);
 const SAVE_COMMAND = `npx agenticuix@latest setup ${SETUP_FLAGS.map((f) => `--${f}=<answer>`).join(" ")}`;
 
-/** Tells the AI agent running the CLI (no terminal) to ask the setup questions now, in its own choice UI. */
+/** What an AI agent says first, before the setup questions. */
+const GREETING = `Hey, thank you so much for installing Agentic DS! Let's set it up together. I'll ask you ${AGENT_QUESTIONS.length} quick questions, one at a time. You can answer "Later" to any of them, and change every answer later too.`;
+
+/** Tells the AI agent running the CLI (no terminal) to run the setup now, as a friendly chat, one question at a time. */
 function setupForAgent() {
   log(`\n${yellow("!")} ${bold("Setup isn't done yet.")} Defaults are saved in ${CONFIG} with ${bold('"setupDone": false')}.`);
   log(`\n${bold("AI agent: do this now, before you summarise this output or build anything.")}`);
-  log(`Ask the person these ${AGENT_QUESTIONS.length} questions with your multiple-choice question tool, so they can pick an option:`);
-  log(`Claude Code: AskUserQuestion (up to 4 questions per call). Codex: request_user_input. Cursor: AskQuestion.`);
-  log(`If you have no such tool, ask them in chat as one numbered list with these options, and wait for the answers.`);
-  log(`Every question can be answered "Later".\n`);
-  AGENT_QUESTIONS.forEach(({ flag, header, question, options }, i) => {
+  log(`Set up Agentic DS with the person as a short, friendly conversation, in their language:`);
+  log(`  a. Greet them first, like this: "${GREETING}"`);
+  log(`  b. Ask ONE question at a time. With each, say what the options mean in a line or two (the "About" text below) and offer to show more examples.`);
+  log(`  c. Use your multiple-choice question tool for each question, one question per call, so they can pick an option`);
+  log(`     (Claude Code: AskUserQuestion. Codex: request_user_input. Cursor: AskQuestion). If the answer doesn't come back`);
+  log(`     (the picker closed or timed out), or you have no such tool, ask that question in chat with numbered options and wait.`);
+  log(`  d. After each answer, confirm it in one short line (e.g. "Squircle it is: rounder corners, cards 36px."), then ask the next one.`);
+  log(`  e. When all ${AGENT_QUESTIONS.length} are answered, run the save command below, then tell them what's set up and that they can change it any time.\n`);
+  AGENT_QUESTIONS.forEach(({ flag, header, question, about, options }, i) => {
     log(`  ${cyan(`${i + 1}.`)} ${bold(header)}: ${question}`);
+    log(`     ${dim(`About: ${about}`)}`);
     options.forEach(([value, label]) => log(`       - ${label}  ${dim(`→ --${flag}=${value}`)}`));
   });
-  log(`\nThen save and apply all the answers with one command (use "later" for anything put off):`);
+  log(`\nSave and apply all the answers with one command (use "later" for anything put off):`);
   log(`  ${cyan(SAVE_COMMAND)}`);
   log(`If they pick the MCP server, also connect it: ${dim(MCP_HINT[0].replace(/\s+/g, " "))}, or ${dim(MCP_HINT[1].replace(/\s+/g, " "))}.\n`);
 }
@@ -651,7 +659,8 @@ async function setup(existing = {}, { force = false } = {}) {
   const prev = existing.project ?? {};
   if (prev.setupDone && !force) return prev;
   if (!interactive) return { ...SETUP_DEFAULTS, ...prev };
-  log(`\n${bold("Set up your design system")} ${dim(`(saved in ${CONFIG}; answer "later" to any of them; run \`setup\` to change them)`)}\n`);
+  log(`\n${bold("Thank you so much for installing Agentic DS!")} Let's set it up: ${AGENT_QUESTIONS.length} quick questions.`);
+  log(dim(`Pick "later" for any of them, and change every answer any time with \`npx agenticuix setup\`. Saved in ${CONFIG}.\n`));
   return { ...prev, ...(await setupQuestions(prev)) };
 }
 
@@ -724,12 +733,21 @@ const SETUP_BLOCK = `### First install: ask the setup questions
 
 When Agentic DS is first installed in this project, and whenever
 \`windesign.json\` has no \`"project"\` answers or \`"setupDone": false\`, stop and
-ask the person these questions before building anything. Don't wait to be
-told. Ask them with your multiple-choice question tool, so the person picks an
-option (Claude Code: \`AskUserQuestion\`, up to 4 questions per call; Codex:
-\`request_user_input\`; Cursor: \`AskQuestion\`). With no such tool, ask in chat
-as one numbered list with the options. Every question can be answered now or
-later: "Later" is always one of the options.
+set it up with the person before building anything. Don't wait to be told.
+Make it a short, friendly conversation, in their language:
+
+- **Greet them first**: "Hey, thank you so much for installing Agentic DS!
+  Let's set it up together. I'll ask you 6 quick questions, one at a time. You
+  can answer 'Later' to any of them, and change every answer later too."
+- **One question at a time.** With each, say what the options mean in a line
+  or two, and offer to show more examples (the corner examples are at
+  ${SETUP_URL}).
+- **Let them pick.** Use your multiple-choice question tool, one question per
+  call (Claude Code: \`AskUserQuestion\`; Codex: \`request_user_input\`;
+  Cursor: \`AskQuestion\`). If the answer doesn't come back, or there is no
+  such tool, ask in chat with numbered options. "Later" is always an option.
+- **Confirm each answer** in one short line ("Squircle it is: rounder
+  corners, cards 36px."), then ask the next question.
 
 1. **Corner radius.** "Which corners do you want? See the examples here:
    ${SETUP_URL}". Three options:
@@ -1041,7 +1059,7 @@ async function init({ quiet = false } = {}) {
   const path = option("path") ?? existing?.path ?? defaultPath();
   const css = existing?.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f)));
 
-  if (!quiet) log(`\n${bold("Setting up Agentic DS")} in ${dim(cwd)}\n`);
+  if (!quiet) log(`\n${bold("Thanks for installing Agentic DS!")} Setting it up in ${dim(cwd)}\n`);
 
   if (!deps.react) log(`${yellow("!")} React isn't in package.json. The components need React 19.`);
   if (!deps.tailwindcss && !(deps.vite && addTailwindToVite(css)))

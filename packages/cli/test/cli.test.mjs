@@ -101,6 +101,8 @@ test("init adds the theme to the CSS file and saves the config", () => {
     // Last in the output, so an AI agent asks the questions in its own choice UI.
     assert.match(r.stdout, /AI agent: do this now[\s\S]*AskUserQuestion[\s\S]*request_user_input[\s\S]*Soft squircle \(recommended\)[\s\S]*npx agenticuix@latest setup --radius=<answer>/);
     assert.doesNotMatch(r.stdout, /Next: /);
+    assert.match(r.stdout, /Greet them first, like this: "Hey, thank you so much for installing Agentic DS!/);
+    assert.match(r.stdout, /Ask ONE question at a time/);
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.match(agents, /First install: ask the setup questions/);
     assert.match(agents, /AskUserQuestion/);
