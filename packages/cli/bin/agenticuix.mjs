@@ -61,7 +61,7 @@ const overwrite = flags.has("--overwrite") || flags.has("-o");
 const dryRun = flags.has("--dry-run");
 const cwd = resolve(option("cwd") ?? process.cwd());
 
-const SITE = "https://agenticuid.dev";
+const SITE = "https://agenticds.dev";
 const PRICING_URL = `${SITE}/pricing`;
 /** The page that shows the three corner options side by side, for the setup questions. */
 const SETUP_URL = `${SITE}/setup`;

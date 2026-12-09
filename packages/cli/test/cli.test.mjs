@@ -102,7 +102,7 @@ test("init adds the theme to the CSS file and saves the config", () => {
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.match(agents, /First install: ask the setup questions/);
     assert.match(agents, /I'll give\nit later/);
-    assert.match(agents, /agenticuid\.dev\/setup/);
+    assert.match(agents, /agenticds\.dev\/setup/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

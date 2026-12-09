@@ -107,7 +107,7 @@ like the rest of the system, in light and dark.
 
 - On first install, call `get_setup_questions` and ask the person its
   numbered setup questions: corner radius (sharp, squircle or soft squircle,
-  with the examples at https://agenticuid.dev/setup), brand colour or brand
+  with the examples at https://agenticds.dev/setup), brand colour or brand
   book, logo, fonts, light and dark, and whether to connect the MCP server or set up the agent locally. Each can be answered now or later.
 - Before building, call `start_project` and ask the person the rest of its
   intake questions: revamp or new, customizations, density, deploy target.

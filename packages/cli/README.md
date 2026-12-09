@@ -24,7 +24,7 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 | Command | What it does |
 | --- | --- |
 | `init` | Installs `@agenticuix/styles`, adds its theme to your main CSS file, asks the setup questions (below), and saves where components go in `windesign.json`. `add` runs it for you the first time. |
-| `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticuid.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the `ThemeProvider defaultAccent` line for the brand colour. |
+| `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticds.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the `ThemeProvider defaultAccent` line for the brand colour. |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
 | `login <key>` | Activates Agentic DS Pro on this computer with the licence key from your purchase email (one developer, up to 3 computers). In CI, set `AGENTICUIX_LICENSE_KEY` instead. |
@@ -49,7 +49,7 @@ licence keeps the code you installed after the year; only new downloads stop.
 
 Every `init` asks six setup questions before anything is built, numbered, and
 each one can be answered now or "later": corner radius (sharp, squircle or soft
-squircle, see https://agenticuid.dev/setup), brand colour or a brand book,
+squircle, see https://agenticds.dev/setup), brand colour or a brand book,
 logo, fonts, light and dark, and whether to connect the MCP server or set up
 the agent locally (local works on its own). `init` also writes the same numbered steps
 into `AGENTS.md` (and `CLAUDE.md`, if you have one), so an AI agent that

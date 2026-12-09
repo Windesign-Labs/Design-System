@@ -114,7 +114,7 @@ test("get_setup_questions asks corners, brand colour and the rest, each now or l
   assert.match(q, /Soft squircle/);
   assert.match(q, /brand book/);
   assert.match(q, /later/);
-  assert.match(q, /agenticuid\.dev\/setup/);
+  assert.match(q, /agenticds\.dev\/setup/);
   assert.match(q, /data-radius=\\?"sharp\\?"/);
   assert.match((await call("get_setup", { framework: "vite" })).text, /First install: ask the setup questions/);
 });

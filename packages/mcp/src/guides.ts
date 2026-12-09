@@ -16,7 +16,7 @@ export async function loadTeamRules(names: TeamRule[]): Promise<{ text?: string[
 }
 
 /** The page that shows the three corner options side by side, in light and dark. */
-export const SETUP_URL = "https://agenticuid.dev/setup";
+export const SETUP_URL = "https://agenticds.dev/setup";
 
 /**
  * The first-install setup questions (free): asked once when the system is
