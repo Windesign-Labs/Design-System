@@ -157,8 +157,9 @@
 
 /* Radius option A, "standard": the rounder corners (squircle ≈ 0.42 × height,
    round fallback ≈ 0.25 × height). Opt in with data-radius="standard" next to
-   data-shape="cawar". The intake (rules/intake.md) asks which one to use;
-   option B, smaller corners, is the default above. */
+   data-shape="cawar". The first-install setup (rules/intake.md) asks which
+   of the three to use (sharp, standard squircle, smaller squircle); smaller
+   corners are the default above. */
 [data-shape="cawar"][data-radius="standard"],
 [data-radius="standard"] [data-shape="cawar"] {
   --ds-radius-hairline: 4px;
@@ -215,6 +216,76 @@
 @media (max-width: 639px) {
   [data-shape="cawar"][data-radius="standard"] .bui-card-framed,
   [data-radius="standard"] [data-shape="cawar"] .bui-card-framed { --frame-radius: 14px; --frame-radius-sq: 30px; }
+}
+
+/* Radius option "sharp": near-square corners for a crisp, technical look.
+   Plain round corners (no squircle), 2–8px: controls 4px, cards 8px,
+   dialogs 8px. Opt in with data-radius="sharp" next to data-shape="cawar".
+   The first-install setup (rules/intake.md, "Setup") offers it beside the
+   two squircle options. Circles and thin bars stay fully round. */
+[data-shape="cawar"][data-radius="sharp"],
+[data-radius="sharp"] [data-shape="cawar"] {
+  --ds-radius-hairline: 2px;
+  --ds-radius-chip: 3px;
+  --ds-radius-control-xs: 3px;
+  --ds-radius-control-sm: 4px;
+  --ds-radius-control-md: 4px;
+  --ds-radius-item: 3px;
+  --ds-radius-tile: 4px;
+  --ds-radius-overlay: 6px;
+  --ds-radius-surface: 8px;
+  --ds-radius-panel: 8px;
+  --ds-radius-dialog: 8px;
+  --ds-radius-scale-xs: 2px;
+  --ds-radius-scale-sm: 3px;
+  --ds-radius-scale-md: 4px;
+  --ds-radius-scale-lg: 4px;
+  --ds-radius-scale-2lg: 5px;
+  --ds-radius-scale-xl: 6px;
+  --ds-radius-scale-2xl: 6px;
+  --ds-radius-scale-3xl: 8px;
+  --shape-icon: 12%;
+  & .bui-card-framed { --frame-radius: 8px; --frame-radius-sq: 8px; }
+  & .bui-switch-track { border-radius: 3px; }
+  & .bui-switch-track .bui-switch-knob { border-radius: 2px; }
+  & .bui-fab, & .bui-back-to-top { border-radius: 6px; }
+}
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"][data-radius="sharp"],
+  [data-radius="sharp"] [data-shape="cawar"] {
+    --ds-radius-hairline: 2px;
+    --ds-radius-chip: 3px;
+    --ds-radius-control-xs: 3px;
+    --ds-radius-control-sm: 4px;
+    --ds-radius-control-md: 4px;
+    --ds-radius-item: 3px;
+    --ds-radius-tile: 4px;
+    --ds-radius-overlay: 6px;
+    --ds-radius-surface: 8px;
+    --ds-radius-panel: 8px;
+    --ds-radius-dialog: 8px;
+    --ds-radius-scale-xs: 2px;
+    --ds-radius-scale-sm: 3px;
+    --ds-radius-scale-md: 4px;
+    --ds-radius-scale-lg: 4px;
+    --ds-radius-scale-2lg: 5px;
+    --ds-radius-scale-xl: 6px;
+    --ds-radius-scale-2xl: 6px;
+    --ds-radius-scale-3xl: 8px;
+    --shape-icon: 12%;
+    & .bui-switch-track { border-radius: 3px; corner-shape: round; }
+    & .bui-switch-track .bui-switch-knob { border-radius: 2px; corner-shape: round; }
+    & .bui-fab, & .bui-back-to-top { border-radius: 6px; corner-shape: round; }
+    & :is(.bui-badge-group, .bui-badge-group-badge, .bui-featured-icon-light, .bui-featured-ring) { corner-shape: round; }
+  }
+  [data-shape="cawar"][data-radius="sharp"] :where(*),
+  [data-shape="cawar"][data-radius="sharp"] :where(*)::before,
+  [data-shape="cawar"][data-radius="sharp"] :where(*)::after,
+  [data-radius="sharp"] [data-shape="cawar"] :where(*),
+  [data-radius="sharp"] [data-shape="cawar"] :where(*)::before,
+  [data-radius="sharp"] [data-shape="cawar"] :where(*)::after {
+    corner-shape: round;
+  }
 }
 
 /* Floating buttons follow the height rule too, never a full circle: the

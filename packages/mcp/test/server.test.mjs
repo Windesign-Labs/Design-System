@@ -58,7 +58,7 @@ test("the server introduces itself and tells the model how to use it", () => {
 
 test("it offers the tools; only the licence ones change anything", async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["activate_license", "deactivate_license", "get_component", "get_design_principles", "get_motion_rules", "get_review_checklist", "get_rules", "get_setup", "get_tokens", "license_status", "list_components", "search_components", "start_project"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["activate_license", "deactivate_license", "get_component", "get_design_principles", "get_motion_rules", "get_review_checklist", "get_rules", "get_setup", "get_setup_questions", "get_tokens", "license_status", "list_components", "search_components", "start_project"]);
   for (const t of tools) assert.equal(t.annotations?.readOnlyHint, !["activate_license", "deactivate_license"].includes(t.name), t.name);
 });
 
@@ -105,6 +105,18 @@ test("get_tokens returns the semantic utilities, filtered by kind", async () => 
   assert.match(colors, /fg-secondary/);
   assert.doesNotMatch(colors, /rounded-\*/);
   assert.match((await call("get_tokens", { kind: "radius" })).text, /control-md/);
+});
+
+test("get_setup_questions asks corners, brand colour and the rest, each now or later", async () => {
+  const q = (await call("get_setup_questions")).text;
+  assert.match(q, /Corner radius/);
+  assert.match(q, /Sharp/);
+  assert.match(q, /Soft squircle/);
+  assert.match(q, /brand book/);
+  assert.match(q, /later/);
+  assert.match(q, /agenticds\.dev\/setup/);
+  assert.match(q, /data-radius=\\?"sharp\\?"/);
+  assert.match((await call("get_setup", { framework: "vite" })).text, /First install: ask the setup questions/);
 });
 
 test("get_rules and get_setup return the guides", async () => {

@@ -172,6 +172,13 @@ export function pageMeta(route: Route): PageMeta {
         title: titled("Pricing"),
         description: clip(`${SITE_NAME} is free to start. Pro adds premium components, templates and the agent design team. Compare the plans.`),
       };
+    case "setup":
+      return {
+        path: "/setup",
+        title: titled("Set up: corners, brand colour and the first-install questions"),
+        description: clip(`The six questions ${SITE_NAME} asks on first install: corner radius (sharp, squircle or soft squircle, shown side by side), brand colour or brand book, logo, fonts, light and dark, MCP or local agent. Each can be answered later.`),
+        jsonLd: [breadcrumbs([{ name: "Docs", path: "/docs" }, { name: "Setup", path: "/setup" }])],
+      };
     case "help":
       return {
         path: "/help",

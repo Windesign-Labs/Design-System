@@ -49,7 +49,8 @@ and a theme switch, using Windesign."*
 | `list_components` | Every component, or one group (Forms, Overlays, Charts…) |
 | `get_tokens` | The allowed utility classes: colours, text styles, radius, shadows… |
 | `get_rules` | The rules for writing UI with the system |
-| `get_setup` | Setup steps for Vite or Next.js, with the package or the CLI |
+| `get_setup_questions` | The first-install setup questions to ask the person before building: corner radius (sharp, squircle or soft squircle, with examples), brand colour or brand book, logo, fonts, light and dark, and whether to connect the MCP server or set up the agent locally. Each can be answered now or later. |
+| `get_setup` | Setup steps for Vite or Next.js, with the package or the CLI (starts with the setup questions) |
 
 **Agentic DS Pro.** Components marked PRO install with a licence, and the agentic
 setup is Pro: `start_project` (intake and the design team), `get_motion_rules`,

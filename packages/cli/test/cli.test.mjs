@@ -92,9 +92,17 @@ test("init adds the theme to the CSS file and saves the config", () => {
     const config = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
     assert.equal(config.path, "src/components/windesign");
     assert.equal(config.css, "src/index.css");
-    // Without a licence there are no intake questions: they are part of Agentic DS Pro.
-    assert.equal(config.project, undefined);
+    // Without a licence there is no full intake (Agentic DS Pro), but the setup
+    // questions are saved unanswered for the next builder to ask.
+    assert.equal(config.project.setupDone, false);
+    assert.equal(config.project.radius, "smaller");
+    assert.deepEqual(config.project.later, ["radius", "brand", "logo", "fonts", "themes", "agent"]);
     assert.match(r.stdout, /come with Agentic DS Pro/);
+    assert.match(r.stdout, /Corner radius: sharp, squircle or soft squircle/);
+    const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
+    assert.match(agents, /First install: ask the setup questions/);
+    assert.match(agents, /I'll give\nit later/);
+    assert.match(agents, /agenticds\.dev\/setup/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -184,6 +192,7 @@ test("login, Pro add, rules and logout with a licence", async () => {
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.equal(agents.split("windesign-rules:start").length, 2, "block written once");
     assert.match(agents, /intake questions/);
+    assert.match(agents, /First install: ask the setup questions/);
     assert.match(readFileSync(join(dir, "CLAUDE.md"), "utf8"), /^# My app\n\n<!-- windesign-rules:start -->/);
     // Licensed, --yes saves the intake defaults unconfirmed for the next builder to ask.
     assert.equal(JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")).project.confirmed, false);

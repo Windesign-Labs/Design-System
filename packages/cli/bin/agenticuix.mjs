@@ -61,15 +61,18 @@ const overwrite = flags.has("--overwrite") || flags.has("-o");
 const dryRun = flags.has("--dry-run");
 const cwd = resolve(option("cwd") ?? process.cwd());
 
-const SITE = "https://design-system.189.72.183.155.sslip.io";
-const PRICING_URL = `${SITE}/#/pricing`;
+const SITE = "https://agenticds.dev";
+const PRICING_URL = `${SITE}/pricing`;
+/** The page that shows the three corner options side by side, for the setup questions. */
+const SETUP_URL = `${SITE}/setup`;
 const LICENSE_SERVER = (process.env.AGENTICUIX_LICENSE_SERVER ?? "https://license.design-system.189.72.183.155.sslip.io").replace(/\/$/, "");
 
 const HELP = `
 ${bold("agenticuix")} ${dim(`v${own.version}`)}  Add Windesign components to your project as source.
 
 ${bold("Usage")}
-  npx agenticuix@latest init                 Set up styles and choose where components go
+  npx agenticuix@latest init                 Set up styles, ask the setup questions, choose where components go
+  npx agenticuix@latest setup                Answer (or re-answer) the setup questions: corners, brand colour, logo, fonts, themes
   npx agenticuix@latest add <name...>        Copy components (and what they need) into your project
   npx agenticuix@latest list [search]        Show what you can add
   npx agenticuix@latest login <key>          Activate Agentic DS Pro on this computer
@@ -364,55 +367,181 @@ function loadConfig() {
 
 /* ── intake ─────────────────────────────────────────────────────────────── */
 
-// The questions every build starts with (rules/intake.md). Answers live in
-// windesign.json under "project", so they are asked once per project.
+// First-install setup (free, rules/intake.md "Setup"): asked once when the
+// system is installed, before anything is built. Every question can be
+// answered now or "later": a later answer keeps the default and is listed in
+// windesign.json under project.later, so the next builder (person or AI agent)
+// asks it again. Answers live in windesign.json under "project".
 const RADIUS = [
-  ["smaller", "B. Smaller corners: squircle ≈ 0.34 × height (button 14px, card 24px, dialog 30px). Best for dense tools."],
-  ["standard", "A. Standard: squircle ≈ 0.42 × height (button 17px, card 36px, dialog 44px). Softer, rounder."],
+  ["smaller", "Soft squircle (Cawar, smaller corners): button 14px, card 24px, dialog 30px. Calm, best for dense tools. Recommended."],
+  ["standard", "Squircle (Cawar standard): button 17px, card 36px, dialog 44px. Rounder and softer, for friendly or marketing pages."],
+  ["sharp", "Sharp: near-square plain corners, button 4px, card 8px, dialog 8px. Crisp and technical."],
+  ["later", "I'll decide later (uses soft squircle for now)"],
+];
+const RADIUS_LABEL = { smaller: "Soft squircle", standard: "Squircle", sharp: "Sharp" };
+
+/** The setup questions, numbered for the person. One entry per question. */
+const SETUP_STEPS = [
+  ["radius", `Corner radius: sharp, squircle or soft squircle. See the examples: ${SETUP_URL}`],
+  ["brand", "Brand colour: a hex such as #2745F5, or share your brand book (PDF, link or images) to read it from"],
+  ["logo", "Logo: an SVG file, plus a square icon if you have one"],
+  ["fonts", "Fonts: your brand font, or keep Inter"],
+  ["themes", "Light and dark: both with a switch, light only, or dark only"],
+  ["agent", "Your AI agent: connect the Agentic DS MCP server, or set it up locally with the rule files only"],
 ];
 
+/** How to connect the MCP server, printed when the person picks it. */
+const MCP_HINT = [
+  "Claude Code:  claude mcp add agentic-ds -- npx -y @agenticuix/mcp",
+  "Codex:        codex mcp add agentic-ds -- npx -y @agenticuix/mcp",
+  'Cursor (.cursor/mcp.json), VS Code, Windsurf, Claude Desktop: an MCP server with command "npx" and args ["-y", "@agenticuix/mcp"]',
+  `More: ${SITE}/docs/mcp`,
+];
+
+const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+const isLater = (v) => /^(later|l|skip|-)$/i.test(String(v).trim());
+
+/** Contrast of white text on a hex colour (WCAG), to warn before it becomes the primary button. */
+function whiteContrast(hex) {
+  const h = hex.length === 4 ? hex.slice(1).split("").map((c) => c + c).join("") : hex.slice(1);
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+}
+
+/** Asks the setup questions; `prev` is the saved project answers. */
+async function setupQuestions(prev = {}, first = 1) {
+  const later = new Set();
+  const n = (i) => cyan(`${first + i}.`);
+  const brand = { ...(prev.brandAssets ?? {}) };
+
+  log(dim(`   See all three corner options side by side, in light and dark: ${SETUP_URL}`));
+  let radius = await choose(`${n(0)} Which corner radius do you want?`, RADIUS, prev.radius ?? "smaller");
+  if (radius === "later") {
+    later.add("radius");
+    radius = "smaller";
+  }
+
+  const colour = await ask(
+    `${n(1)} Your brand colour? Type a hex (e.g. #2745F5), a path or link to your brand book, or "later":`,
+    brand.accent ?? brand.brandBook ?? "later",
+  );
+  if (isLater(colour)) later.add("brand");
+  else if (HEX.test(colour.trim())) {
+    brand.accent = colour.trim();
+    const ratio = whiteContrast(brand.accent);
+    if (ratio < 4.5) log(`   ${yellow("!")} White text on ${brand.accent} is ${ratio.toFixed(1)}:1 (needs 4.5:1). The button will use a darker step of it; check it with the person.`);
+  } else {
+    brand.brandBook = colour.trim();
+    later.add("brand-book");
+    log(dim("   Saved. Whoever builds next reads the brand book for the colour, logo and fonts, and confirms them with you."));
+  }
+
+  const logo = await ask(`${n(2)} Logo file path (SVG preferred), or "later":`, brand.logo ?? "later");
+  if (isLater(logo)) later.add("logo");
+  else brand.logo = logo;
+
+  const fonts = await ask(`${n(3)} Brand font? Name it, "inter" to keep Inter, or "later":`, brand.fonts ?? "later");
+  if (isLater(fonts)) later.add("fonts");
+  else brand.fonts = fonts;
+
+  const themes = await choose(
+    `${n(4)} Light and dark?`,
+    [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"], ["later", "I'll decide later (both for now)"]],
+    (prev.themes ?? ["light", "dark"]).join(","),
+  );
+  if (themes === "later") later.add("themes");
+
+  let agent = await choose(
+    `${n(5)} How should your AI agent use Agentic DS?`,
+    [
+      ["local", "Locally: the steps and rules in AGENTS.md (and .windesign/rules with Pro). Works on its own, nothing to connect."],
+      ["mcp", "Connect the MCP server too: the agent can search components, props and tokens live."],
+      ["later", "I'll decide later (local for now)"],
+    ],
+    prev.agent ?? "local",
+  );
+  if (agent === "later") {
+    later.add("agent");
+    agent = "local";
+  }
+  if (agent === "mcp") MCP_HINT.forEach((line) => log(dim(`   ${line}`)));
+
+  brand.has = Boolean(brand.accent || brand.brandBook || brand.logo || (brand.fonts && !/^inter$/i.test(brand.fonts)));
+  return {
+    setupDone: true,
+    radius,
+    brandAssets: brand,
+    themes: themes === "later" ? ["light", "dark"] : themes.split(","),
+    agent,
+    later: [...later],
+  };
+}
+
+/** Defaults for a run with no terminal (an AI agent, CI, --yes): nothing is decided yet. */
+const SETUP_DEFAULTS = { setupDone: false, radius: "smaller", brandAssets: { has: false }, themes: ["light", "dark"], agent: "local", later: SETUP_STEPS.map(([id]) => id) };
+
+/** Prints the setup questions for whoever runs the CLI without a terminal, usually an AI agent. */
+function setupForAgent() {
+  log(`\n${yellow("!")} ${bold("Setup questions not answered yet.")} Defaults saved in ${CONFIG} with ${bold('"setupDone": false')}.`);
+  log(`  ${bold("AI agent:")} before building anything, ask the person these in chat, one message, numbered.`);
+  log(`  Every question can be answered now or "later"; a later one keeps the default and stays in ${bold("project.later")}.`);
+  SETUP_STEPS.forEach(([, q], i) => log(`    ${cyan(`${i + 1}.`)} ${q}`));
+  log(`  Then save the answers in ${CONFIG} under "project" (set "setupDone": true) and apply them: see the "First install" steps in ${bold("AGENTS.md")}, or ask them to run ${cyan("npx agenticuix setup")}.\n`);
+}
+
+/** Free setup: asks (or reuses) the setup answers and merges them into the project answers. */
+async function setup(existing = {}, { force = false } = {}) {
+  const prev = existing.project ?? {};
+  if (prev.setupDone && !force) return prev;
+  if (!interactive) {
+    setupForAgent();
+    return { ...SETUP_DEFAULTS, ...prev };
+  }
+  log(`\n${bold("Set up your design system")} ${dim(`(saved in ${CONFIG}; answer "later" to any of them; run \`setup\` to change them)`)}\n`);
+  return { ...prev, ...(await setupQuestions(prev)) };
+}
+
+// The full intake (Agentic DS Pro, rules/intake.md): revamp or new, the setup
+// questions above, then customizations, density and deploy target.
 async function intake(existing = {}) {
   const prev = existing.project ?? {};
   if (prev.confirmed && command !== "intake") return prev;
   if (!interactive) {
     log(`${yellow("!")} Project questions not answered yet (no terminal, or --yes). Defaults saved with ${bold('"confirmed": false')}.`);
     log(`  Whoever builds next, person or AI agent, must ask them first: see ${bold(".windesign/rules/intake.md")}, or run ${cyan("npx agenticuix intake")}.`);
+    if (!prev.setupDone) setupForAgent();
     return {
+      ...SETUP_DEFAULTS,
       confirmed: false,
       mode: undefined,
-      brandAssets: { has: false },
       customizations: [],
-      radius: "smaller",
-      themes: ["light", "dark"],
       density: "dense",
       ...prev,
     };
   }
-  log(`\n${bold("A few questions before anything is built")} ${dim("(saved in windesign.json; run `intake` to change them)")}\n`);
+  log(`\n${bold("A few questions before anything is built")} ${dim(`(saved in ${CONFIG}; answer "later" where you like; run \`intake\` to change them)`)}\n`);
   const mode = await choose(`${cyan("1.")} Do you want to revamp an existing product, or create a new one for now?`, [["revamp", "Revamp an existing product"], ["new", "Create a new one"]], prev.mode ?? "revamp");
   let revamp;
   if (mode === "revamp") revamp = await revampQuestions(prev.revamp ?? {});
-  const has = await confirm(`${cyan("2.")} Do you have your own branding assets (logo, brand colour, fonts)?`, prev.brandAssets?.has ?? false);
-  const brandAssets = { has };
-  if (has) {
-    brandAssets.logo = await ask("   Logo file path (SVG preferred):", prev.brandAssets?.logo ?? "");
-    brandAssets.accent = await ask("   Main brand colour (hex):", prev.brandAssets?.accent ?? "");
-    brandAssets.fonts = await ask("   Fonts, if any:", prev.brandAssets?.fonts ?? "");
-  }
-  const custom = await ask(`${cyan("3.")} Any customizations? Components or looks to change, comma-separated (enter for none):`, (prev.customizations ?? []).join(", "));
-  log(dim("   See both radius options side by side on the components page before choosing: " + own.homepage));
-  const radius = await choose(`${cyan("4.")} Which corner radius?`, RADIUS, prev.radius ?? "smaller");
-  const themes = await choose(`${cyan("5.")} Light and dark?`, [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"]], (prev.themes ?? ["light", "dark"]).join(","));
-  const density = await choose(`${cyan("6.")} What kind of product is it?`, [["dense", "A dense work tool (tables, dashboards)"], ["comfortable", "A lighter consumer or marketing page"]], prev.density ?? "dense");
-  const deployUrl = await ask(`${cyan("7.")} Where will it be deployed? URL, for the check after each deploy (enter to skip):`, prev.deployUrl ?? "");
+  const setupAnswers = prev.setupDone && command !== "intake" ? prev : await setupQuestions(prev, 2);
+  const custom = await ask(`${cyan("8.")} Any customizations? Components or looks to change, comma-separated (enter for none):`, (prev.customizations ?? []).join(", "));
+  const density = await choose(`${cyan("9.")} What kind of product is it?`, [["dense", "A dense work tool (tables, dashboards)"], ["comfortable", "A lighter consumer or marketing page"]], prev.density ?? "dense");
+  const deployUrl = await ask(`${cyan("10.")} Where will it be deployed? URL, for the check after each deploy (enter to skip):`, prev.deployUrl ?? "");
   return {
+    ...prev,
     confirmed: true,
     mode,
     ...(revamp ? { revamp } : {}),
-    brandAssets,
+    setupDone: true,
+    radius: setupAnswers.radius,
+    brandAssets: setupAnswers.brandAssets,
+    themes: setupAnswers.themes,
+    agent: setupAnswers.agent ?? "local",
+    later: setupAnswers.later ?? [],
     customizations: custom ? custom.split(",").map((c) => c.trim()).filter(Boolean) : [],
-    radius,
-    themes: themes.split(","),
     density,
     ...(deployUrl ? { deployUrl } : {}),
   };
@@ -440,21 +569,76 @@ async function revampQuestions(prev) {
   };
 }
 
+/** The first-install steps every agent follows (free and Pro). */
+const SETUP_BLOCK = `### First install: ask the setup questions
+
+When Agentic DS is first installed in this project, and whenever
+\`windesign.json\` has no \`"project"\` answers or \`"setupDone": false\`, stop and
+ask the person these questions in chat before building anything. Ask them in
+one message, numbered. Every question can be answered now or later: "I'll give
+it later" is a fine answer.
+
+1. **Corner radius.** "Which corners do you want? See the examples here:
+   ${SETUP_URL}". Three options:
+   - **Soft squircle** (recommended for dense tools): button 14px, card 24px.
+   - **Squircle**: rounder, button 17px, card 36px.
+   - **Sharp**: near-square, button 4px, card 8px.
+2. **Brand colour.** "What's your brand colour? Or share your brand book
+   (PDF, link or images) if you have one." From a brand book, read the main
+   colour, logo and fonts and confirm them with the person before saving.
+3. **Logo.** An SVG, plus a square icon if there is one.
+4. **Fonts.** The brand font, or keep Inter.
+5. **Light and dark.** Both with a switch (default), light only, or dark only.
+6. **Your AI agent.** "Do you want to connect the Agentic DS MCP server, or
+   set up the agent locally?" Local (the default) uses these steps and the
+   rule files only and works fully on its own. MCP adds live search of
+   components, props and tokens: \`claude mcp add agentic-ds -- npx -y
+   @agenticuix/mcp\` in Claude Code, \`codex mcp add agentic-ds -- npx -y
+   @agenticuix/mcp\` in Codex, or an MCP server with command \`npx\` and args
+   \`["-y", "@agenticuix/mcp"]\` in Cursor, VS Code or Windsurf.
+
+Then:
+
+7. **Save** the answers in \`windesign.json\` under \`"project"\`: \`radius\`
+   (\`"smaller"\`, \`"standard"\` or \`"sharp"\`), \`brandAssets\` (\`accent\`,
+   \`brandBook\`, \`logo\`, \`fonts\`), \`themes\`, \`agent\` (\`"local"\` or
+   \`"mcp"\`), \`"setupDone": true\`, and in
+   \`later\` the ids of anything put off (\`radius\`, \`brand\`, \`logo\`,
+   \`fonts\`, \`themes\`, \`agent\`; \`brand-book\` while a shared brand book is still
+   to be read).
+8. **Apply** them as tokens, never as one-off styles: on \`<html>\` put
+   \`data-shape="cawar"\`, plus \`data-radius="standard"\` or
+   \`data-radius="sharp"\` for those options; pass the brand colour as
+   \`<ThemeProvider defaultAccent="#hex">\` (the same colour in light and dark;
+   white text on it needs 4.5:1, otherwise tell the person); use the font
+   through the font tokens.
+9. **Put-off answers** keep the defaults (soft squircle, Cobalt \`#2745F5\`,
+   Inter, both themes, local agent setup). Don't ask again on every message: remind the person
+   once, when the first screen is ready to review, of what is still in
+   \`later\`.`;
+
 const AGENTS_START = "<!-- windesign-rules:start -->";
 const AGENTS_END = "<!-- windesign-rules:end -->";
-const AGENTS_BLOCK = `${AGENTS_START}
+const agentsBlock = (pro) => `${AGENTS_START}
 ## Agentic DS design system
 
-This project uses the Agentic DS design system. Before building any UI, follow
-the design-team rules in \`.windesign/rules/\` (start with README.md):
+This project uses the Agentic DS design system. These steps are for any AI
+coding agent (Claude Code, Codex, Cursor, Copilot, Windsurf…): they all read
+this file.
 
-1. **Ask first.** If \`windesign.json\` has no \`"project"\` answers, or
-   \`"confirmed": false\`, ask the person the intake questions
-   (\`.windesign/rules/intake.md\`), starting with "Do you want to revamp an
-   existing product, or create a new one for now?", then branding assets,
-   customizations, corner radius (show both options), light and dark, density. Save
-   the answers there.
-2. **Reuse** components from Windesign; never hand-build a look-alike.
+${SETUP_BLOCK}
+${pro ? `
+### Every build
+
+Before building any UI, follow the design-team rules in \`.windesign/rules/\`
+(start with README.md):
+
+1. **Ask first.** If \`windesign.json\` has \`"confirmed": false\`, ask the rest
+   of the intake questions (\`.windesign/rules/intake.md\`), starting with "Do
+   you want to revamp an existing product, or create a new one for now?",
+   then customizations, density and deploy target. The setup questions above
+   are part of it: skip the ones already answered. Save the answers there.
+2. **Reuse** components from Agentic DS; never hand-build a look-alike.
 3. **Design principles** in \`.windesign/rules/principles.md\`: neutral
    surfaces stepped by tone, one accent in few places, bright chart colours,
    soft status chips, no sticky top bar unless a reference has one.
@@ -462,12 +646,32 @@ the design-team rules in \`.windesign/rules/\` (start with README.md):
 5. **After every deploy** run \`npx agenticuix check <url>\` and fix every
    failure (\`.windesign/rules/visual-qa.md\`).
 6. Work through the roles and gates in \`.windesign/rules/team.md\`.
-${AGENTS_END}`;
+` : `
+Reuse components from Agentic DS; never hand-build a look-alike. The
+design-team rules, full intake and visual check come with Agentic DS Pro:
+${PRICING_URL}
+`}${AGENTS_END}`;
+
+/** Writes the Agentic DS block into AGENTS.md (and CLAUDE.md, if there is one). */
+function writeAgentsBlock(pro) {
+  const block = agentsBlock(pro);
+  for (const file of ["AGENTS.md", "CLAUDE.md"]) {
+    const path = join(cwd, file);
+    if (file === "CLAUDE.md" && !existsSync(path)) continue;
+    const text = existsSync(path) ? readFileSync(path, "utf8") : "";
+    const next = text.includes(AGENTS_START)
+      ? text.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), () => block)
+      : `${text}${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}${block}\n`;
+    if (!dryRun && next !== text) writeFileSync(path, next);
+  }
+}
 
 /** Puts the design-team rules (Agentic DS Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
 async function installRules() {
   const lic = licence();
   if (!lic) {
+    writeAgentsBlock(false);
+    log(`${green("✓")} Setup steps for AI agents in ${bold("AGENTS.md")}`);
     log(dim(`  The design-team rules, intake and visual check for AI agents come with Agentic DS Pro: ${PRICING_URL}`));
     return;
   }
@@ -476,21 +680,32 @@ async function installRules() {
     mkdirSync(join(cwd, ".windesign/rules"), { recursive: true });
     for (const [file, text] of Object.entries(contents)) writeFileSync(join(cwd, ".windesign/rules", file.replace(/[^\w.-]/g, "")), text);
   }
-  for (const file of ["AGENTS.md", "CLAUDE.md"]) {
-    const path = join(cwd, file);
-    if (file === "CLAUDE.md" && !existsSync(path)) continue;
-    const text = existsSync(path) ? readFileSync(path, "utf8") : "";
-    const next = text.includes(AGENTS_START)
-      ? text.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), AGENTS_BLOCK)
-      : `${text}${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}${AGENTS_BLOCK}\n`;
-    if (!dryRun && next !== text) writeFileSync(path, next);
-  }
+  writeAgentsBlock(true);
   log(`${green("✓")} Design-team rules in ${bold(".windesign/rules")}, linked from AGENTS.md`);
 }
 
-function radiusHint(project) {
-  if (project.radius === "standard")
-    log(`${cyan("›")} Standard corners: put ${bold('data-radius="standard"')} next to ${bold('data-shape="cawar"')} on <html>.`);
+/** The <html> attributes for a corner option. */
+const shapeAttrs = (radius) => `data-shape="cawar"${radius === "standard" || radius === "sharp" ? ` data-radius="${radius}"` : ""}`;
+
+/** Applies the setup answers as tokens where the CLI can, and says what's left. */
+function applySetup(project) {
+  if (!project) return;
+  const attrs = shapeAttrs(project.radius);
+  const html = join(cwd, "index.html");
+  if (existsSync(html)) {
+    const text = readFileSync(html, "utf8");
+    const next = text.replace(/<html\b([^>]*)>/i, (_, rest) => {
+      const kept = rest.replace(/\s+data-(shape|radius)="[^"]*"/g, "");
+      return `<html${kept} ${attrs}>`;
+    });
+    if (next !== text && !dryRun) writeFileSync(html, next);
+    log(`${green("✓")} Corners: ${RADIUS_LABEL[project.radius] ?? "Soft squircle"} (${attrs} on <html> in index.html)`);
+  } else {
+    log(`${cyan("›")} Corners: put ${bold(attrs)} on <html> (in app/layout.tsx for Next.js).`);
+  }
+  const accent = project.brandAssets?.accent;
+  if (accent) log(`${cyan("›")} Brand colour: ${bold(`<ThemeProvider defaultAccent="${accent}">`)}, the same colour in light and dark.`);
+  if (project.later?.length) log(`${cyan("›")} Still to answer: ${project.later.join(", ")}. Run ${cyan("npx agenticuix setup")} any time.`);
 }
 
 /* ── init ───────────────────────────────────────────────────────────────── */
@@ -527,12 +742,14 @@ async function init({ quiet = false } = {}) {
     log(`${yellow("!")} Couldn't find your main CSS file. Add these lines to it, after @import "tailwindcss":\n\n  ${lines.join("\n  ")}\n`);
   }
 
-  // The intake questions are part of the agentic setup (Agentic DS Pro).
-  const projectAnswers = licence() ? await intake(existing ?? {}) : existing?.project;
-  const config = { ...existing, path, ...(css ? { css } : {}), ...(projectAnswers ? { project: projectAnswers } : {}) };
+  // The setup questions (corners, brand colour, logo, fonts, themes) are asked
+  // on every first install; the full intake is part of the agentic setup
+  // (Agentic DS Pro).
+  const projectAnswers = licence() ? await intake(existing ?? {}) : await setup(existing ?? {});
+  const config = { ...existing, path, ...(css ? { css } : {}), project: projectAnswers };
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
   await installRules();
-  if (projectAnswers) radiusHint(projectAnswers);
+  applySetup(projectAnswers);
   log(`${green("✓")} Components will go in ${bold(path)} ${dim(`(saved in ${CONFIG})`)}`);
   if (!quiet) log(`\nNext: ${cyan("npx agenticuix@latest add button")}\n`);
   return config;
@@ -658,8 +875,15 @@ else if (command === "intake") {
   const answers = await intake(existing);
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
   await installRules();
-  radiusHint(answers);
+  applySetup(answers);
   log(`${green("✓")} Saved the answers in ${CONFIG}`);
+} else if (command === "setup") {
+  project();
+  const existing = loadConfig() ?? {};
+  const answers = await setup(existing, { force: true });
+  if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
+  applySetup(answers);
+  if (answers.setupDone) log(`${green("✓")} Saved the setup answers in ${CONFIG}`);
 } else if (command === "check") {
   const lic = needLicence("The visual check is");
   const { data } = await server("/v1/license/status", {
