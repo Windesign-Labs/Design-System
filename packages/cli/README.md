@@ -23,7 +23,7 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 
 | Command | What it does |
 | --- | --- |
-| `init` | Installs `@agenticuix/styles`, adds its theme to your main CSS file, asks the setup questions (below), and saves where components go in `windesign.json`. `add` runs it for you the first time. |
+| `init` | In an empty folder, first makes a new app (React 19, TypeScript, Vite, Tailwind CSS 4); in a Vite app without Tailwind, adds Tailwind CSS 4. Then installs `@agenticuix/styles`, adds its theme to your main CSS file, asks the setup questions (below), and saves where components go in `windesign.json`. `add` runs it for you the first time. |
 | `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticds.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the `ThemeProvider defaultAccent` line for the brand colour. |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |

@@ -108,6 +108,22 @@ test("init adds the theme to the CSS file and saves the config", () => {
   }
 });
 
+test("init in an empty folder makes a new app first, and refuses a folder that isn't empty", () => {
+  const dir = mkdtempSync(join(tmpdir(), "windesign-empty-"));
+  try {
+    const r = run(dir, "init", "--yes", "--dry-run");
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /No app here yet, so making one/);
+    assert.match(r.stdout, /npm install -D vite@\^7/);
+    writeFileSync(join(dir, "notes.txt"), "x");
+    const busy = run(dir, "init", "--yes");
+    assert.equal(busy.status, 1);
+    assert.match(busy.stderr, /isn't empty/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("add copies a component with the files it imports, and keeps changed files", () => {
   const dir = project();
   try {

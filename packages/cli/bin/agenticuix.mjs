@@ -17,7 +17,7 @@
 // imports work, and any npm packages it uses are installed. Styling still
 // comes from @agenticuix/styles, which `init` sets up.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -294,6 +294,17 @@ function packageManager() {
   return "npm";
 }
 
+/** Installs dev dependencies with the project's package manager. */
+function installDev(packages) {
+  if (!packages.length) return;
+  const pm = packageManager();
+  const args = pm === "npm" ? ["install", "-D", ...packages] : ["add", "-D", ...packages];
+  log(`${cyan("›")} ${pm} ${args.join(" ")}`);
+  if (dryRun) return;
+  const result = spawnSync(pm, args, { cwd, stdio: "inherit", shell: process.platform === "win32" });
+  if (result.status !== 0) fail(`${pm} couldn't install ${packages.join(", ")}. Install them yourself, then run the command again.`);
+}
+
 function install(packages) {
   if (!packages.length) return;
   const pm = packageManager();
@@ -348,7 +359,7 @@ async function choose(question, options, fallback) {
 /* ── Config ─────────────────────────────────────────────────────────────── */
 
 const CONFIG = "windesign.json";
-const DEFAULT_PATH = existsSync(join(cwd, "src")) ? "src/components/windesign" : "components/windesign";
+const defaultPath = () => (existsSync(join(cwd, "src")) ? "src/components/windesign" : "components/windesign");
 const CSS_CANDIDATES = [
   "src/index.css",
   "src/styles.css",
@@ -708,19 +719,150 @@ function applySetup(project) {
   if (project.later?.length) log(`${cyan("›")} Still to answer: ${project.later.join(", ")}. Run ${cyan("npx agenticuix setup")} any time.`);
 }
 
+/* ── New app and Tailwind ───────────────────────────────────────────────── */
+
+// A folder with nothing but dotfiles and notes counts as empty: init makes a
+// new app there, so one command is enough for a new user (or an AI agent).
+const EMPTY_OK = /^(\..*|readme(\.md)?|agents\.md|claude\.md|license(\.md)?|windesign\.json)$/i;
+const isEmptyFolder = () => !existsSync(cwd) || readdirSync(cwd).every((f) => EMPTY_OK.test(f));
+
+const write = (file, text) => {
+  if (dryRun) return;
+  mkdirSync(dirname(join(cwd, file)), { recursive: true });
+  writeFileSync(join(cwd, file), text);
+};
+
+/** Writes a new Vite + React 19 + TypeScript + Tailwind CSS 4 app and installs it. */
+function scaffoldApp() {
+  const name = (cwd.split(/[\\/]/).pop() || "my-app").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "my-app";
+  log(`${cyan("›")} No app here yet, so making one: React 19, TypeScript, Vite and Tailwind CSS 4.`);
+  write("package.json", `${JSON.stringify({
+    name,
+    private: true,
+    version: "0.0.0",
+    type: "module",
+    scripts: { dev: "vite", build: "tsc -b && vite build", preview: "vite preview" },
+  }, null, 2)}\n`);
+  write("index.html", `<!doctype html>
+<html lang="en" data-shape="cawar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${name}</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+`);
+  write("vite.config.ts", `import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+`);
+  write("tsconfig.json", `${JSON.stringify({
+    compilerOptions: {
+      target: "ES2023",
+      lib: ["ES2023", "DOM", "DOM.Iterable"],
+      module: "ESNext",
+      moduleResolution: "bundler",
+      jsx: "react-jsx",
+      strict: true,
+      skipLibCheck: true,
+      noEmit: true,
+      isolatedModules: true,
+      allowImportingTsExtensions: true,
+    },
+    include: ["src", "vite.config.ts"],
+  }, null, 2)}\n`);
+  write("src/index.css", `@import "tailwindcss";
+@import "@agenticuix/styles/fonts.css";
+@import "@agenticuix/styles/tailwind.css";
+
+/* Let Tailwind see the classes the components use. */
+@source "../node_modules/@agenticuix/react/dist";
+`);
+  write("src/main.tsx", `import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { ThemeProvider } from "@agenticuix/react";
+import App from "./App";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </StrictMode>,
+);
+`);
+  write("src/App.tsx", `import { Button, Card, CardHeader, CardPanel } from "@agenticuix/react";
+
+export default function App() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
+      <Card variant="framed" className="w-full max-w-md">
+        <CardHeader title="Agentic DS is set up" description="Ask your AI agent to build your first screen." />
+        <CardPanel className="flex justify-end gap-2 p-5">
+          <Button variant="secondary">Read the docs</Button>
+          <Button>Start building</Button>
+        </CardPanel>
+      </Card>
+    </main>
+  );
+}
+`);
+  write("src/vite-env.d.ts", `/// <reference types="vite/client" />\n`);
+  write(".gitignore", "node_modules\ndist\n");
+  install(["react@^19", "react-dom@^19", `@agenticuix/react@^${registry.styles.version}`, `${registry.styles.name}@^${registry.styles.version}`]);
+  installDev(["vite@^7", "@vitejs/plugin-react@^5", "typescript@^5.9", "@types/react@^19", "@types/react-dom@^19", "tailwindcss@^4", "@tailwindcss/vite@^4"]);
+  log(`${green("✓")} New app ready. Run it with ${cyan("npm run dev")}.`);
+}
+
+/** In a Vite app without Tailwind, adds Tailwind CSS 4 (the plugin and the CSS import). */
+function addTailwindToVite(css) {
+  const config = ["vite.config.ts", "vite.config.mts", "vite.config.js", "vite.config.mjs"].find((f) => existsSync(join(cwd, f)));
+  if (!config) return false;
+  installDev(["tailwindcss@^4", "@tailwindcss/vite@^4"]);
+  const file = join(cwd, config);
+  let text = readFileSync(file, "utf8");
+  if (!text.includes("@tailwindcss/vite")) {
+    text = `import tailwindcss from "@tailwindcss/vite";\n${text}`;
+    text = /plugins:\s*\[/.test(text) ? text.replace(/plugins:\s*\[/, "plugins: [tailwindcss(), ") : text;
+    if (!dryRun) writeFileSync(file, text);
+  }
+  if (css) {
+    const cssFile = join(cwd, css);
+    const cssText = readFileSync(cssFile, "utf8");
+    if (!/@import\s+["']tailwindcss["']/.test(cssText) && !dryRun) writeFileSync(cssFile, `@import "tailwindcss";\n${cssText}`);
+  }
+  log(`${green("✓")} Added Tailwind CSS 4 (${config}${css ? ` and ${css}` : ""})`);
+  return true;
+}
+
 /* ── init ───────────────────────────────────────────────────────────────── */
 
 async function init({ quiet = false } = {}) {
-  const pkg = project();
+  if (!existsSync(join(cwd, "package.json"))) {
+    if (!isEmptyFolder()) fail(`No package.json in ${cwd}, and the folder isn't empty. Run this inside your app's folder, or in an empty folder to make a new app (or pass --cwd).`);
+    if (interactive && !(await confirm(`No app in this folder. Make a new one (React 19, TypeScript, Vite, Tailwind CSS 4)?`, true))) fail("Nothing changed. Run this inside your app's folder.");
+    scaffoldApp();
+  }
+  // A dry run writes nothing, so a new app has no package.json to read yet.
+  const pkg = dryRun && !existsSync(join(cwd, "package.json")) ? { dependencies: { react: "^19", tailwindcss: "^4", vite: "^7" } } : project();
   const deps = installed(pkg);
   const existing = loadConfig();
-  const path = option("path") ?? existing?.path ?? DEFAULT_PATH;
+  const path = option("path") ?? existing?.path ?? defaultPath();
   const css = existing?.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f)));
 
-  if (!quiet) log(`\n${bold("Setting up Windesign")} in ${dim(cwd)}\n`);
+  if (!quiet) log(`\n${bold("Setting up Agentic DS")} in ${dim(cwd)}\n`);
 
   if (!deps.react) log(`${yellow("!")} React isn't in package.json. The components need React 19.`);
-  if (!deps.tailwindcss)
+  if (!deps.tailwindcss && !(deps.vite && addTailwindToVite(css)))
     log(`${yellow("!")} Tailwind CSS isn't installed. The components are styled with Tailwind v4: https://tailwindcss.com/docs/installation`);
 
   if (!deps["@agenticuix/styles"]) install([`${registry.styles.name}@^${registry.styles.version}`]);
