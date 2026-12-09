@@ -666,6 +666,7 @@ ${PRICING_URL}
 /** Writes the Agentic DS block into AGENTS.md (and CLAUDE.md, if there is one). */
 function writeAgentsBlock(pro) {
   const block = agentsBlock(pro);
+  const blocked = [];
   for (const file of ["AGENTS.md", "CLAUDE.md"]) {
     const path = join(cwd, file);
     if (file === "CLAUDE.md" && !existsSync(path)) continue;
@@ -673,16 +674,32 @@ function writeAgentsBlock(pro) {
     const next = text.includes(AGENTS_START)
       ? text.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), () => block)
       : `${text}${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}${block}\n`;
-    if (!dryRun && next !== text) writeFileSync(path, next);
+    if (dryRun || next === text) continue;
+    try {
+      writeFileSync(path, next);
+    } catch (err) {
+      if (!["EACCES", "EPERM", "EROFS"].includes(err.code)) throw err;
+      blocked.push(file);
+    }
   }
+  if (!blocked.length) return true;
+  // Some sandboxes (Codex, for one) keep AGENTS.md read-only. Don't stop the
+  // setup over it: save the block beside the rules and say how to add it.
+  const spare = ".windesign/agents-block.md";
+  try {
+    mkdirSync(join(cwd, ".windesign"), { recursive: true });
+    writeFileSync(join(cwd, spare), `${block}\n`);
+  } catch {}
+  log(`${yellow("!")} ${blocked.join(" and ")} ${blocked.length > 1 ? "are" : "is"} read-only here, so the Agentic DS steps for AI agents weren't added.`);
+  log(dim(`  They're saved in ${spare}. Paste that into ${blocked[0]}, or run npx agenticuix init again where it can be written (in Codex, with full access).`));
+  return false;
 }
 
 /** Puts the design-team rules (Agentic DS Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
 async function installRules() {
   const lic = licence();
   if (!lic) {
-    writeAgentsBlock(false);
-    log(`${green("✓")} Setup steps for AI agents in ${bold("AGENTS.md")}`);
+    if (writeAgentsBlock(false)) log(`${green("✓")} Setup steps for AI agents in ${bold("AGENTS.md")}`);
     log(dim(`  The design-team rules, intake and visual check for AI agents come with Agentic DS Pro: ${PRICING_URL}`));
     return;
   }
@@ -691,8 +708,8 @@ async function installRules() {
     mkdirSync(join(cwd, ".windesign/rules"), { recursive: true });
     for (const [file, text] of Object.entries(contents)) writeFileSync(join(cwd, ".windesign/rules", file.replace(/[^\w.-]/g, "")), text);
   }
-  writeAgentsBlock(true);
-  log(`${green("✓")} Design-team rules in ${bold(".windesign/rules")}, linked from AGENTS.md`);
+  const linked = writeAgentsBlock(true);
+  log(`${green("✓")} Design-team rules in ${bold(".windesign/rules")}${linked ? ", linked from AGENTS.md" : ""}`);
 }
 
 /** The <html> attributes for a corner option. */
