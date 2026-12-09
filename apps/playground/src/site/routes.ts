@@ -11,7 +11,8 @@ import type { BlogPost } from "./blog-content";
 
 /**
  * Path routes (real URLs, so every page can be found, shared and indexed):
- *   /                     home
+ *   /                     the coming-soon page (one screen, no site chrome)
+ *   /home                 the full home page
  *   /components           contents of every component group
  *   /section/<group>      one group (foundations, blocks, charts, templates, …)
  *   /components/<slug>    one entry
@@ -29,6 +30,7 @@ import type { BlogPost } from "./blog-content";
  * path on load and whenever the hash changes.
  */
 export type Route =
+  | { kind: "soon" }
   | { kind: "home" }
   | { kind: "index" }
   | { kind: "section"; group: Group }
@@ -73,7 +75,8 @@ export const entriesIn = (group: Group) => CATALOG.filter((e) => e.group === gro
 
 export function parseRoute(pathname: string): Route {
   const path = pathname.replace(/\/index\.html$/, "/").replace(/(.)\/+$/, "$1") || "/";
-  if (path === "/") return { kind: "home" };
+  if (path === "/") return { kind: "soon" };
+  if (path === "/home") return { kind: "home" };
   if (path === "/components") return { kind: "index" };
   if (path === "/ai") return { kind: "ai" };
   if (path === "/pricing") return { kind: "pricing" };

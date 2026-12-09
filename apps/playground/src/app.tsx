@@ -10,6 +10,7 @@ import { DocsPage } from "./site/docs";
 import { PricingPage } from "./site/pricing";
 import { HelpPage } from "./site/help-page";
 import { HomePage } from "./site/landing";
+import { ComingSoonPage } from "./site/coming-soon";
 import { FeaturedScreen } from "./site/dashboard-showcase";
 import { ContentsPage, DetailPage, MissingPage, sectionCrumbs } from "./site/pages";
 import { COMPONENT_GROUPS, isDocsRoute, navigate, useRoute } from "./site/routes";
@@ -61,6 +62,9 @@ function LiveSample() {
 export function App() {
   const route = useRoute();
   useHeadTags(route);
+
+  // The coming-soon page is the whole screen: no header, no footer.
+  if (route.kind === "soon") return <ComingSoonPage />;
 
   let page;
   if (route.kind === "home") page = <HomePage />;

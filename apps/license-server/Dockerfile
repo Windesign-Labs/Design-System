@@ -31,7 +31,9 @@ RUN node tools/pro/overlay.mjs --require && node packages/cli/scripts/build-regi
 # ── Serve ────────────────────────────────────────────────────────────────────
 FROM node:22-slim
 WORKDIR /srv
-ENV NODE_ENV=production PORT=8787 PRO_REGISTRY_DIR=/srv/registry-pro
+ENV NODE_ENV=production PORT=8787 PRO_REGISTRY_DIR=/srv/registry-pro DATA_DIR=/srv/data
+# The register-your-interest count is kept here: give /srv/data a persistent volume in Coolify.
+RUN mkdir -p /srv/data && chown node:node /srv/data
 COPY apps/license-server/server.mjs ./server.mjs
 COPY --from=build /app/packages/cli/registry-pro ./registry-pro
 USER node

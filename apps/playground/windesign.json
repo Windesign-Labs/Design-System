@@ -5,7 +5,12 @@
     "revamp": {
       "stack": "React 19, Tailwind CSS 4, Vite (already on the system stack)",
       "order": "Home page first: hero, dashboards showcase, supported technologies",
-      "mustNotChange": ["Routes and hash URLs", "Sign-in gate on code", "Pricing and plan copy", "Header and footer"],
+      "mustNotChange": [
+        "Routes and hash URLs",
+        "Sign-in gate on code",
+        "Pricing and plan copy",
+        "Header and footer"
+      ],
       "beforeAfter": "Screenshots of the live home page before the change, light and dark, 1440 and 390"
     },
     "reference": {
@@ -13,10 +18,18 @@
       "layoutPattern": "Component wall on the flat canvas, headline in one central framed card that fades into the canvas at the bottom, five 3D agents standing where it ends (names on hover). Dashboards carousel runs the full width of the screen. No sticky top bar added.",
       "contrast": "Canvas, grey card shell, white panel; accent only on the primary button, the key word and a few marks"
     },
-    "brandAssets": { "has": true, "note": "Own Agentic DS logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork." },
-    "customizations": ["Accent used a little more boldly on the marketing page (Jitu: poppier colours), same accent step in light and dark"],
+    "brandAssets": {
+      "has": true,
+      "note": "Own Agentic DS logo and Smart Icons. Five agent mascots modelled in 3D in code (Three.js) after Jitu's artwork."
+    },
+    "customizations": [
+      "Accent used a little more boldly on the marketing page (Jitu: poppier colours), same accent step in light and dark"
+    ],
     "radius": "standard",
-    "themes": ["light", "dark"],
+    "themes": [
+      "light",
+      "dark"
+    ],
     "density": "marketing page, airy",
     "deployUrl": "https://design-system.189.72.183.155.sslip.io (Coolify from main, after Jitu's OK)",
     "answeredBy": {
@@ -25,5 +38,21 @@
       "themes, density, deployUrl": "project instructions"
     }
   },
-  "check": { "ignore": [] }
+  "check": {
+    "ignore": []
+  },
+  "comingSoon": {
+    "name": "Coming-soon page at / (the full home page moved to /home)",
+    "mode": "new page in the existing site",
+    "reference": "Jitu's brief: single viewport, no scroll, agentic_DS logo, a little information, one Register your interest button, floating components in the background",
+    "explorations": "A Orbit, B Agent at work, C Wordmark shown as images; C built (recommended, Jitu said go ahead)",
+    "cta": "Counts presses on the licence server (POST /v1/interest), no email and no personal data (Jitu)",
+    "radius": "standard",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "density": "marketing page, one screen",
+    "deployUrl": "https://agenticds.dev (Coolify from main, after Jitu's OK)"
+  }
 }

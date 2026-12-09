@@ -33,7 +33,7 @@ const centreOf = (el: Element): Origin => {
 /* -------------------------------------------------------------------------- */
 
 /** One button that flips between light and dark. The site doesn't follow the OS. */
-function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const dark = theme === "dark";
   return (
@@ -108,7 +108,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <a href="/" aria-label={`${SITE_NAME} home`} className={cx("relative flex items-center gap-2.5 rounded-control-sm pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-3.5 pointer-coarse:before:content-[''] transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
+      <a href="/home" aria-label={`${SITE_NAME} home`} className={cx("relative flex items-center gap-2.5 rounded-control-sm pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-3.5 pointer-coarse:before:content-[''] transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-70 motion-reduce:transition-none", focusRingNative)}>
         <AgenticLogo className="h-4.5" />
       </a>
       {showVersion && <Badge aria-label={`Version ${VERSION}`}>v{VERSION}</Badge>}

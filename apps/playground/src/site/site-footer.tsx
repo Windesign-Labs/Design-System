@@ -126,7 +126,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 lg:grid-cols-12">
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
           {/* The wordmark, set large: the link between "agentic" and "ui" keeps changing colour. */}
-          <a href="/" aria-label={`${SITE_NAME} home`} className={cx("rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-80 motion-reduce:transition-none", focusRingNative)}>
+          <a href="/home" aria-label={`${SITE_NAME} home`} className={cx("rounded-control-sm transition-opacity duration-(--ds-motion-duration-base) ease-out hover:opacity-80 motion-reduce:transition-none", focusRingNative)}>
             <AgenticLogo className="h-10 sm:h-12" />
           </a>
           <p className="max-w-xs text-body-md text-fg-secondary">Your agentic design system, and the agents that check it.</p>

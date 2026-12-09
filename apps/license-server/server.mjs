@@ -13,6 +13,8 @@
 //   POST /v1/license/deactivate  { key, instanceId }    → { ok }
 //   POST /v1/license/status      { key, instanceId? }   → { valid }
 //   GET  /v1/pro/index.json                             → Pro entry names (public)
+//   POST /v1/interest            { repeat? }            → { count, presses }
+//   GET  /v1/interest                                   → { count, presses }
 //   GET  /v1/pro/items/<name>.json     ┐
 //   GET  /v1/pro/exports/<Name>.json   ├ Authorization: Bearer <key>
 //   GET  /v1/pro/rules.json            ┘ X-License-Instance: <instanceId> (optional in CI)
@@ -23,8 +25,10 @@
 //                     https://live.dodopayments.com
 //   PRO_REGISTRY_DIR  where registry-pro/ is (default ../../packages/cli/registry-pro)
 //   VALIDATE_TTL_MS   how long a good answer from Dodo is reused (default 10 minutes)
+//   DATA_DIR          where interest.json is kept (default ./data). Mount a
+//                     persistent volume here, or the count starts again on redeploy.
 import { createServer } from "node:http";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,7 +41,35 @@ export function createLicenseServer({
   rateLimit = { perMinute: 60 },
   log = (event) => console.log(JSON.stringify({ at: new Date().toISOString(), ...event })),
   fetchImpl = fetch,
+  dataDir = resolve(here, process.env.DATA_DIR ?? "data"),
 } = {}) {
+  /* ── Register your interest ────────────────────────────────────────────── */
+
+  // The coming-soon page's one button. No email, no personal data: only how
+  // many browsers pressed it (count) and how many presses in all (presses).
+  const interestFile = join(dataDir, "interest.json");
+  const interest = { count: 0, presses: 0, updatedAt: null };
+  try {
+    Object.assign(interest, JSON.parse(readFileSync(interestFile, "utf8")));
+  } catch {
+    // No file yet: start from zero.
+  }
+  let saveTimer = null;
+  function saveInterest() {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      try {
+        mkdirSync(dataDir, { recursive: true });
+        writeFileSync(`${interestFile}.tmp`, JSON.stringify(interest));
+        renameSync(`${interestFile}.tmp`, interestFile);
+      } catch (error) {
+        log({ event: "interest-save-failed", message: String(error?.message ?? error) });
+      }
+    }, 250);
+    saveTimer.unref?.();
+  }
+
   /* ── Dodo ──────────────────────────────────────────────────────────────── */
 
   async function dodo(path, body) {
@@ -133,6 +165,19 @@ export function createLicenseServer({
       return index ? send(res, 200, index, { "cache-control": "public, max-age=300" }) : send(res, 503, { error: "Pro registry missing" });
     }
 
+    if (path === "/v1/interest" && (req.method === "GET" || req.method === "POST")) {
+      if (req.method === "POST") {
+        if (limited(req)) return send(res, 429, { error: "Too many requests. Try again in a minute." }, corsHeaders());
+        const body = await readBody(req);
+        interest.presses += 1;
+        if (body.repeat !== true) interest.count += 1;
+        interest.updatedAt = new Date().toISOString();
+        saveInterest();
+        log({ event: "interest", count: interest.count, presses: interest.presses });
+      }
+      return send(res, 200, { count: interest.count, presses: interest.presses }, corsHeaders());
+    }
+
     if (req.method === "POST" && path.startsWith("/v1/license/")) {
       if (limited(req)) return send(res, 429, { error: "Too many requests. Try again in a minute." }, corsHeaders());
       const body = await readBody(req);
@@ -203,7 +248,7 @@ export function createLicenseServer({
   // The site's account page may check a key from the browser.
   const corsHeaders = () => ({
     "access-control-allow-origin": "*",
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
   });
 

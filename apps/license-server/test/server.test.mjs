@@ -1,7 +1,7 @@
 // The licence server against a stand-in for Dodo's licence endpoints.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -14,6 +14,7 @@ let fakeDodo;
 let server;
 let base;
 let registryDir;
+let dataDir;
 
 const listen = (srv) => new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(`http://127.0.0.1:${srv.address().port}`)));
 
@@ -45,7 +46,8 @@ before(async () => {
   writeFileSync(join(registryDir, "items/sankey-chart.json"), JSON.stringify({ name: "sankey-chart", contents: { "a.tsx": "x" } }));
   writeFileSync(join(registryDir, "rules.json"), JSON.stringify({ contents: { "README.md": "# rules" } }));
 
-  server = createLicenseServer({ dodoBaseUrl, registryDir, log: () => {} });
+  dataDir = mkdtempSync(join(tmpdir(), "licence-data-"));
+  server = createLicenseServer({ dodoBaseUrl, registryDir, dataDir, log: () => {} });
   base = await listen(server);
 });
 
@@ -53,6 +55,7 @@ after(() => {
   server.close();
   fakeDodo.close();
   rmSync(registryDir, { recursive: true, force: true });
+  rmSync(dataDir, { recursive: true, force: true });
 });
 
 const post = (path, body) => fetch(base + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -111,4 +114,23 @@ test("deactivate frees the computer and forgets the cached answer", async () => 
   const res = await post("/v1/license/deactivate", { key: GOOD, instanceId: "lki_123" });
   assert.equal(res.status, 200);
   assert.deepEqual(calls.at(-1).json, { license_key: GOOD, license_key_instance_id: "lki_123" });
+});
+
+test("register your interest counts browsers and presses, and keeps them", async () => {
+  assert.deepEqual(await (await get("/v1/interest")).json(), { count: 0, presses: 0 });
+  let res = await post("/v1/interest", {});
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  assert.deepEqual(await res.json(), { count: 1, presses: 1 });
+  res = await post("/v1/interest", { repeat: true });
+  assert.deepEqual(await res.json(), { count: 1, presses: 2 });
+  await new Promise((ok) => setTimeout(ok, 400));
+  const saved = JSON.parse(readFileSync(join(dataDir, "interest.json"), "utf8"));
+  assert.equal(saved.count, 1);
+  assert.equal(saved.presses, 2);
+  // A restart picks the count up from the file.
+  const again = createLicenseServer({ registryDir, dataDir, log: () => {} });
+  const url = await listen(again);
+  assert.deepEqual(await (await fetch(url + "/v1/interest")).json(), { count: 1, presses: 2 });
+  again.close();
 });

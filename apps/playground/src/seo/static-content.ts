@@ -4,6 +4,7 @@ import { DOC_PAGES } from "../site/docs-content";
 import { HELP_CONTACTS, HELP_ITEMS, HELP_TOPICS } from "../site/help-content";
 import { SITE_NAME, SITE_TAGLINE } from "../site/meta";
 import { groupSlug, parseRoute } from "../site/routes";
+import { SOON_HEADLINE, SOON_LEAD } from "../site/soon-content";
 import { DEFAULT_DESCRIPTION, SITE_URL } from "../site/seo";
 
 /**
@@ -88,7 +89,7 @@ export function markdownToHtml(markdown: string) {
 }
 
 const NAV_LINKS = [
-  ["/", SITE_NAME],
+  ["/home", SITE_NAME],
   ["/docs", "Docs"],
   ["/components", "Components"],
   ["/section/templates", "Templates"],
@@ -117,6 +118,11 @@ export function staticBody(path: string) {
   const route = parseRoute(path);
   let main = "";
   switch (route.kind) {
+    case "soon":
+      main = `<h1>${esc(SOON_HEADLINE)}</h1>
+<p>${esc(SOON_LEAD)}</p>
+<p>Coming soon. <a href="/home">See what is already here</a>.</p>`;
+      break;
     case "home":
       main = `<h1>${esc(`${SITE_TAGLINE} for financial products, AI products, SaaS products, health products and admin dashboards`)}</h1>
 <p>${esc(`${CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.`)}</p>
