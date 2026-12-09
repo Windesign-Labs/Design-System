@@ -255,6 +255,12 @@
   }
 }
 
+/* A list cut at the bottom ("View all" below): the last rows fade out, but
+   never below 20% so a row that takes focus stays readable. Alpha mask only. */
+@utility scroll-fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), rgb(0 0 0 / 0.2));
+}
+
 @utility scroll-fade-x {
   mask-image: linear-gradient(to right, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
 }
