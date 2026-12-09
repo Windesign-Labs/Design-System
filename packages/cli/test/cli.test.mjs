@@ -98,10 +98,13 @@ test("init adds the theme to the CSS file and saves the config", () => {
     assert.equal(config.project.radius, "smaller");
     assert.deepEqual(config.project.later, ["radius", "brand", "logo", "fonts", "themes", "agent"]);
     assert.match(r.stdout, /come with Agentic DS Pro/);
-    assert.match(r.stdout, /Corner radius: sharp, squircle or soft squircle/);
+    // Last in the output, so an AI agent asks the questions in its own choice UI.
+    assert.match(r.stdout, /AI agent: do this now[\s\S]*AskUserQuestion[\s\S]*request_user_input[\s\S]*Soft squircle \(recommended\)[\s\S]*npx agenticuix@latest setup --radius=<answer>/);
+    assert.doesNotMatch(r.stdout, /Next: /);
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.match(agents, /First install: ask the setup questions/);
-    assert.match(agents, /I'll give\nit later/);
+    assert.match(agents, /AskUserQuestion/);
+    assert.match(agents, /npx agenticuix@latest setup --radius=smaller\|standard\|sharp\|later/);
     assert.match(agents, /agenticds\.dev\/setup/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -142,6 +145,36 @@ test("init keeps going when AGENTS.md is read-only, and saves the block beside i
     assert.ok(existsSync(join(dir, "windesign.json")));
   } finally {
     chmodSync(join(dir, "AGENTS.md"), 0o644);
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("setup with flags saves the answers and applies them, as an AI agent runs it", () => {
+  const dir = project();
+  try {
+    writeFileSync(join(dir, "index.html"), '<!doctype html>\n<html lang="en" data-shape="cawar">\n<body></body></html>\n');
+    writeFileSync(join(dir, "src/main.tsx"), "root.render(\n  <ThemeProvider>\n    <App />\n  </ThemeProvider>,\n);\n");
+    run(dir, "init", "--yes");
+    const r = run(dir, "setup", "--radius=sharp", "--brand=#0F766E", "--logo=later", "--fonts=inter", "--themes=dark", "--agent=local");
+    assert.equal(r.status, 0, r.stderr);
+    const { project: p } = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8"));
+    assert.equal(p.setupDone, true);
+    assert.equal(p.radius, "sharp");
+    assert.equal(p.brandAssets.accent, "#0F766E");
+    assert.deepEqual(p.themes, ["dark"]);
+    assert.deepEqual(p.later, ["logo"]);
+    assert.match(readFileSync(join(dir, "index.html"), "utf8"), /<html lang="en" data-shape="cawar" data-radius="sharp">/);
+    assert.match(readFileSync(join(dir, "src/main.tsx"), "utf8"), /<ThemeProvider defaultAccent="#0F766E" theme="dark">/);
+    // Changing one answer keeps the rest.
+    assert.equal(run(dir, "setup", "--themes=both").status, 0);
+    const again = JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")).project;
+    assert.equal(again.radius, "sharp");
+    assert.deepEqual(again.themes, ["light", "dark"]);
+    assert.match(readFileSync(join(dir, "src/main.tsx"), "utf8"), /<ThemeProvider defaultAccent="#0F766E">/);
+    const bad = run(dir, "setup", "--radius=round");
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /--radius must be/);
+  } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });

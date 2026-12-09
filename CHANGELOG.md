@@ -4,6 +4,19 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.4 (2026-12-10)
+
+- AI agents now ask the setup questions as pick-an-option questions. When an
+  agent runs `init`, the output ends with the six questions and their options
+  and tells it to ask them right away in its multiple-choice tool (Claude Code
+  `AskUserQuestion`, Codex `request_user_input`, Cursor `AskQuestion`), or as a
+  numbered list in chat. The same steps are in `AGENTS.md`.
+- `setup` takes the answers as flags, so the agent saves and applies them with
+  one command: `--radius`, `--brand`, `--logo`, `--fonts`, `--themes`, `--agent`.
+- `setup` now applies the brand colour and a light-only or dark-only choice on
+  `<ThemeProvider>` in `src/main.tsx`, not only the corners.
+- In a terminal, the choices are arrow-key lists.
+
 ## agenticuix 0.3.3 (2026-12-10)
 
 - `init` no longer stops when `AGENTS.md` (or `CLAUDE.md`) is read-only, as in
