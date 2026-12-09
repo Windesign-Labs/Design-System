@@ -105,8 +105,11 @@ like the rest of the system, in light and dark.
 
 ## 8. Ask first, check after
 
-- Before building, call `start_project` and ask the person its intake
-  questions: branding assets, customizations, corner radius (show both
-  options), themes, density.
+- On first install, call `get_setup_questions` and ask the person its
+  numbered setup questions: corner radius (sharp, squircle or soft squircle,
+  with the examples at https://agenticuid.dev/setup), brand colour or brand
+  book, logo, fonts, light and dark, and whether to connect the MCP server or set up the agent locally. Each can be answered now or later.
+- Before building, call `start_project` and ask the person the rest of its
+  intake questions: revamp or new, customizations, density, deploy target.
 - After every deploy, run `npx agenticuix check <url>` and fix every failure
   (`get_review_checklist`).

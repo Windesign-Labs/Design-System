@@ -23,13 +23,14 @@ https://galactic-deepskyblue-toad-85.hostingersite.com. Each page shows its
 
 | Command | What it does |
 | --- | --- |
-| `init` | Installs `@agenticuix/styles`, adds its theme to your main CSS file, and saves where components go in `windesign.json`. `add` runs it for you the first time. |
+| `init` | Installs `@agenticuix/styles`, adds its theme to your main CSS file, asks the setup questions (below), and saves where components go in `windesign.json`. `add` runs it for you the first time. |
+| `setup` | Asks (or re-asks) the setup questions: corner radius (sharp, squircle or soft squircle; examples at https://agenticuid.dev/setup), brand colour or brand book, logo, fonts, light and dark, and MCP or local agent setup. Any of them can be answered "later". Saves them in `windesign.json` under `project` and applies them: the corner attributes on `<html>` in `index.html`, and the `ThemeProvider defaultAccent` line for the brand colour. |
 | `add <name...>` | Copies components, and the files they use, into your project. It installs or upgrades the npm packages they need, then prints the import lines. |
 | `list [search]` | Shows every component you can add, by group. |
 | `login <key>` | Activates Agentic DS Pro on this computer with the licence key from your purchase email (one developer, up to 3 computers). In CI, set `AGENTICUIX_LICENSE_KEY` instead. |
 | `logout` | Frees this computer's Pro seat. |
 | `whoami` | Shows the licence on this computer and whether it is still valid. |
-| `intake` (Pro) | Asks the project questions every build starts with: branding assets, customizations, corner radius, themes, density, deploy URL. A licensed `init` asks them too. Answers are saved in `windesign.json` under `project`. |
+| `intake` (Pro) | Asks the project questions every build starts with: revamp or new, the setup questions, customizations, density, deploy URL. A licensed `init` asks them too. Answers are saved in `windesign.json` under `project`. |
 | `check <url>` (Pro) | The visual check after every deploy: opens each page in light and dark, at 1440 and 390 wide, and fails on sideways scroll, clipped text, text touching edges, invisible, loud or instant hovers, non-concentric corners, round or doubled seams between joined cards, unbalanced card rows, bright fills in dark, empty pickers and console errors. Needs Playwright. |
 
 ## Agentic DS Pro
@@ -43,6 +44,18 @@ Pro files are never part of this npm package.
 
 To update a component you added, run `add <name> --overwrite`. A one-year
 licence keeps the code you installed after the year; only new downloads stop.
+
+## First install: the setup questions
+
+Every `init` asks six setup questions before anything is built, numbered, and
+each one can be answered now or "later": corner radius (sharp, squircle or soft
+squircle, see https://agenticuid.dev/setup), brand colour or a brand book,
+logo, fonts, light and dark, and whether to connect the MCP server or set up
+the agent locally (local works on its own). `init` also writes the same numbered steps
+into `AGENTS.md` (and `CLAUDE.md`, if you have one), so an AI agent that
+installs the system asks them in chat. With `--yes`, or without a terminal
+(an agent running the CLI), the defaults are saved with `"setupDone": false`
+and every question listed in `project.later`, for the next builder to ask.
 
 ## The design-team rules (Pro)
 

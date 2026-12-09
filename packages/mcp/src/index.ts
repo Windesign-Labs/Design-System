@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { loadData } from "./data.js";
 import { DOCS, componentDetails, componentLine, tokenList } from "./format.js";
-import { loadRules, loadTeamRules, setupGuide } from "./guides.js";
+import { SETUP_URL, loadRules, loadTeamRules, setupGuide, setupQuestions } from "./guides.js";
 import { NEEDS_PRO, PRICING_URL, activate, deactivate, status } from "./licence.js";
 import { findComponent, search, suggest } from "./search.js";
 
@@ -27,9 +27,12 @@ const server = new McpServer(
     {
         instructions:
             `Windesign is a React design system (@agenticuix/react ${data.version}, ${data.components.length} components). ` +
-            "Before building anything, call start_project and ask the person its intake questions, starting with whether they want to revamp an existing product or create a new one, then branding assets, " +
-            "customizations, corner radius with examples of both options, themes, density; don't build until they answer, " +
-            "and save the answers in windesign.json. Then work through the team roles it describes. " +
+            "When the system is first installed in a project (windesign.json has no project answers, or \"setupDone\": false), " +
+            "call get_setup_questions and ask the person its numbered setup questions before building anything: corner radius " +
+            `(sharp, squircle or soft squircle, with the examples at ${SETUP_URL}), brand colour or their brand book, logo, fonts, light and dark, and MCP or local agent setup. ` +
+            "Every question can be answered now or later; save the answers in windesign.json and apply them as tokens. " +
+            "With Agentic DS Pro, then call start_project and ask the rest of its intake questions (revamp or new, customizations, density, deploy); " +
+            "don't build until they answer. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
             "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
@@ -162,6 +165,19 @@ server.registerTool(
 );
 
 server.registerTool(
+    "get_setup_questions",
+    {
+        title: "Get the first-install setup questions",
+        description:
+            "Call this when Agentic DS is first installed in a project, before building anything: the numbered setup " +
+            "questions to ask the person (corner radius with examples of sharp, squircle and soft squircle; brand colour " +
+            "or brand book; logo; fonts; light and dark; MCP or local agent setup), each answerable now or later, and how to save and apply the answers.",
+        annotations: readOnly,
+    },
+    async () => text(setupQuestions()),
+);
+
+server.registerTool(
     "start_project",
     {
         title: "Start a project: intake and team",
@@ -178,7 +194,7 @@ server.registerTool(
                 [
                     "# Start here",
                     "1. Read windesign.json in the project. If it has `project` answers with `\"confirmed\": true`, use them and skip to step 3.",
-                    "2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the rest, showing examples for every visual choice (corner radius above all), and wait. Save the answers in windesign.json under `project` (or have them run `npx agenticuix intake`).",
+                    `2. Otherwise ask the person the intake questions below, always starting with: \"Do you want to revamp an existing product, or create a new one for now?\" For a revamp, read package.json and ask the revamp questions first. Then the setup questions (corner radius with the examples at ${SETUP_URL}, brand colour or brand book, logo, fonts, light and dark, MCP or local agent; skip any already in windesign.json with \"setupDone\": true), then the rest, and wait. Every answer can be given now or later. Save the answers in windesign.json under \`project\` (or have them run \`npx agenticuix intake\`).`,
                     "3. Work through the roles and gates in the team section, in order.",
                     "",
                     intake,

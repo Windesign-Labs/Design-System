@@ -215,22 +215,26 @@ There is one theme, the **Smooth design theme**. You don't pick a theme; you pic
 
 ## Corner radius
 
-Every corner is a smooth squircle, and the radius follows the height of the element, so a short control never becomes a pill. There are two sizes.
+There are three corner options, and the first install asks which one you want. See them side by side, in light and dark, on the [setup page](/setup). In the two squircle options the radius follows the height of the element, so a short control never becomes a pill.
 
 | Option | Rule | 40px button or field | Card | Dialog |
 |---|---|---|---|---|
-| A. Standard | about 0.42 of the height | 17px | 36px | 44px |
-| B. Smaller (default) | about 0.34 of the height | 14px | 24px | 30px |
+| Soft squircle (default) | squircle, about 0.34 of the height | 14px | 24px | 30px |
+| Squircle | squircle, about 0.42 of the height | 17px | 36px | 44px |
+| Sharp | plain corners, near-square | 4px | 8px | 8px |
 
 \`\`\`html
-<!-- B, smaller corners -->
+<!-- Soft squircle -->
 <html data-shape="cawar">
 
-<!-- A, standard corners -->
+<!-- Squircle -->
 <html data-shape="cawar" data-radius="standard">
+
+<!-- Sharp -->
+<html data-shape="cawar" data-radius="sharp">
 \`\`\`
 
-Smaller corners suit dense screens such as tables, finance and HR tools. Standard corners suit softer, marketing-style pages. The design manager shows both before anyone builds.
+Soft squircle suits dense screens such as tables, finance and HR tools. Squircle suits softer, marketing-style pages. Sharp suits crisp, technical products. \`npx agenticuix setup\` asks and sets it for you.
 
 ## Light and dark
 
@@ -282,12 +286,27 @@ The MCP server tells an AI coding tool which components exist, their props and e
 claude mcp add agentic-ds -- npx -y @agenticuix/mcp
 \`\`\`
 
-For Cursor, VS Code, Claude Desktop and Windsurf, see [Use with AI](/ai). It runs on your computer through npx: nothing to host and no account.
+In Codex:
+
+\`\`\`bash
+codex mcp add agentic-ds -- npx -y @agenticuix/mcp
+\`\`\`
+
+In Cursor, add it to \`.cursor/mcp.json\` (VS Code, Claude Desktop and Windsurf take the same command and args):
+
+\`\`\`json
+{ "mcpServers": { "agentic-ds": { "command": "npx", "args": ["-y", "@agenticuix/mcp"] } } }
+\`\`\`
+
+More on each tool in [Use with AI](/ai). It runs on your computer through npx: nothing to host and no account.
+
+The MCP server is optional. \`npx agenticuix init\` writes the setup steps into \`AGENTS.md\`, which Claude Code, Codex, Cursor, Copilot and Windsurf all read, so the agent asks the [setup questions](/setup) on first install with or without it.
 
 ## Tools
 
 | Tool | What it returns |
 |---|---|
+| \`get_setup_questions\` | The six first-install questions: corners (with examples), brand colour or brand book, logo, fonts, light and dark, MCP or local. Each can be answered later. |
 | \`start_project\` | The intake questions to ask before building anything. Agents call this first. |
 | \`search_components\` | Components by what they do: "rolling number", "date range", "file upload". |
 | \`get_component\` | One component's import, props with types, a working example and how to add it. |

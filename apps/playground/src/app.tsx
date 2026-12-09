@@ -9,6 +9,7 @@ import { BlogIndex, BlogPostPage } from "./site/blog-page";
 import { DocsPage } from "./site/docs";
 import { PricingPage } from "./site/pricing";
 import { HelpPage } from "./site/help-page";
+import { SetupPage } from "./site/setup-page";
 import { HomePage } from "./site/landing";
 import { ComingSoonPage } from "./site/coming-soon";
 import { FeaturedScreen } from "./site/dashboard-showcase";
@@ -94,6 +95,7 @@ export function App() {
   else if (route.kind === "docs") page = <DocsPage key={route.page.slug} page={route.page} />;
   else if (route.kind === "pricing") page = <PricingPage />;
   else if (route.kind === "help") page = <HelpPage />;
+  else if (route.kind === "setup") page = <SetupPage />;
   else if (route.kind === "blog") page = <BlogIndex />;
   else if (route.kind === "post") page = <BlogPostPage key={route.post.slug} post={route.post} />;
   else if (route.kind === "icons")

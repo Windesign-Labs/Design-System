@@ -171,6 +171,12 @@ export function staticBody(path: string) {
     case "pricing":
       main = `<h1>Pricing</h1><p>Free to start. Pro is paid once.</p><p><a href="/docs/license">Licence</a> · <a href="/docs/faq">FAQ</a></p>`;
       break;
+    case "setup":
+      main = `<h1>Set up your design system</h1><p>When you install ${esc(SITE_NAME)}, your AI agent (or npx agenticuix setup) asks six questions before it builds anything. Any of them can be answered later.</p>
+<h2>1. Corner radius</h2><ul><li>Soft squircle (recommended): button 14px, card 24px. <code>data-shape="cawar"</code></li><li>Squircle: button 17px, card 36px. <code>data-shape="cawar" data-radius="standard"</code></li><li>Sharp: button 4px, card 8px. <code>data-shape="cawar" data-radius="sharp"</code></li></ul>
+<h2>2. Brand colour</h2><p>A hex colour, or your brand book. It becomes the accent, the same in light and dark.</p>
+<h2>3. Logo</h2><h2>4. Fonts</h2><h2>5. Light and dark</h2><h2>6. Your AI agent: connect the MCP server, or set it up locally</h2>`;
+      break;
     case "help":
       main = `<h1>Help and contact</h1><p>Answers to the design questions people ask most, and an email address when you'd rather ask a person.</p>
 <h2>Write to us</h2>${list(HELP_CONTACTS.map((c) => ({ href: `mailto:${c.email}`, label: `${c.title}: ${c.email}`, text: c.text })))}

@@ -91,8 +91,12 @@ consumes them.
     `tools/pro/README.md`; served by the MCP's `start_project`,
     `get_motion_rules` and `get_review_checklist`, and copied into projects by
     `npx agenticuix init`) apply to every build:
-    - **Ask first** (`intake.md`): branding assets, customizations, corner
-      radius (show both options), themes, density. No building until answered.
+    - **Ask first** (`intake.md`): on first install the setup questions
+      (corner radius with examples of sharp, squircle and soft squircle at
+      `/setup`; brand colour or brand book; logo; fonts; light and dark;
+      MCP or local agent setup),
+      each answerable now or later, then revamp or new, customizations,
+      density and deploy target. No building until answered.
     - **Roles and gates** (`team.md`): manager, product designer, motion
       designer, content and accessibility reviewer, QA checker, in order.
     - **Motion** (`motion.md`): durations and easings only from the motion
