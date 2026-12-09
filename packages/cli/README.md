@@ -55,7 +55,8 @@ the agent locally (local works on its own). In a terminal they are option lists
 (arrow keys and Enter).
 
 When an AI agent runs `init` (no terminal), the output ends with the six
-questions and their options, and tells the agent to ask them right away in its
+questions, what their options mean, and how to ask them: greet the person,
+then one question at a time, confirming each answer, in the agent's
 own multiple-choice tool (Claude Code: `AskUserQuestion`; Codex:
 `request_user_input`; Cursor: `AskQuestion`), or as a numbered list in chat if
 it has none. The agent then saves and applies every answer with one command:

@@ -4,6 +4,15 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.5 (2026-12-10)
+
+- Setup feels like a welcome now. An AI agent that runs `init` greets the
+  person first ("Hey, thank you so much for installing Agentic DS!"), then asks
+  the six questions one at a time, says what the options mean with each (with
+  the corner examples link), and confirms every answer before the next one.
+  If a picker answer never comes back, it asks that question again in chat.
+  The same steps are in `AGENTS.md`. The terminal setup opens with a thank-you.
+
 ## agenticuix 0.3.4 (2026-12-10)
 
 - AI agents now ask the setup questions as pick-an-option questions. When an
