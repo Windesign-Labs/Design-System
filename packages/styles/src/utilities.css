@@ -1,6 +1,8 @@
 /* Tailwind v4 utilities shared by several components. Import via tailwind.css. */
 
-/* Press feedback: colors change quickly, the scale eases back slowly.
+/* Press feedback: one press for every pressable (motion.press.* tokens).
+   Colours change quickly; the scale sinks over press-in and eases back over
+   press-out, both on the motion.press.easing ease-out curve.
    Driven by React Aria's data attributes so touch and keyboard presses match;
    native buttons (IconButton, ButtonGroup items, CloseButton) use :active. */
 /* Press for small icon buttons inside fields and chips (clear, step, reveal,
@@ -25,16 +27,16 @@
   transition:
     background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    transform var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+    scale var(--ds-motion-duration-press-out) var(--ds-motion-press-easing);
 
   &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
-    transform: scale(0.84);
+    scale: var(--ds-motion-press-scale-icon);
     transition-duration: var(--ds-motion-duration-base), var(--ds-motion-duration-base), var(--ds-motion-duration-press-in);
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    transform: none;
+    scale: none;
   }
 }
 
@@ -44,7 +46,9 @@
     border-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     box-shadow var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
     color var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
-    scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+    filter var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    opacity var(--ds-motion-duration-base) var(--ds-motion-easing-standard),
+    scale var(--ds-motion-duration-press-out) var(--ds-motion-press-easing);
 
   /* The individual scale property, so a press composes with any translate or
      transform the component already has. --bui-press-scale lets a small
@@ -52,6 +56,8 @@
   &:is([data-pressed], :active:not(button:disabled, [aria-disabled="true"], [data-rac])):not([data-disabled]) {
     scale: var(--bui-press-scale, var(--ds-motion-press-scale));
     transition-duration:
+      var(--ds-motion-duration-base),
+      var(--ds-motion-duration-base),
       var(--ds-motion-duration-base),
       var(--ds-motion-duration-base),
       var(--ds-motion-duration-base),
@@ -69,9 +75,16 @@
   }
 }
 
-/* A deeper press for small square targets, where 2% doesn't read. */
+/* One press, sized to the target. Every press sinks about 1-2px a side, so the
+   scale follows the target's size: press-small for small square targets
+   (icon buttons), press-wide for full-width rows (accordion headings, list
+   rows, cards). Timing and easing never change: press-in / press-out on
+   motion.press.easing. */
 @utility press-small {
-  --bui-press-scale: 0.9;
+  --bui-press-scale: var(--ds-motion-press-scale-small);
+}
+@utility press-wide {
+  --bui-press-scale: var(--ds-motion-press-scale-wide);
 }
 
 /* transition-colors also eases scale, so the global press below eases back

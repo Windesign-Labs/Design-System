@@ -88,7 +88,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       aria-keyshortcuts="Meta+K Control+K"
       className={cx(
         // Looks and behaves like our SearchField: field edge, darker on hover, eased.
-        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:px-3 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field transition-[box-shadow,color,background-color] duration-(--ds-motion-duration-base) ease-in-out hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
+        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:px-3 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field press-motion hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
         focusRingNative,
       )}
     >

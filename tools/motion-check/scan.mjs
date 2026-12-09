@@ -18,6 +18,8 @@ const HARD = [
   { rule: "inline bezier", re: /cubic-bezier\(|ease:\s*\[\s*\d/, use: "easing.* from motion/tokens (JS) or an ease-* utility (CSS)" },
   { rule: "transition-all", re: /\btransition-all\b/, use: "a property list: transition-colors, transition-[transform,opacity]…" },
   { rule: "inline ms transition", re: /transition:\s*["'`][^"'`]*\d+m?s/, use: "a duration token" },
+  // One press everywhere (motion.press.*): no hand-picked press depths.
+  { rule: "hand-rolled press", re: /(pressed\]|active):scale-(?!\(--ds-motion-press)|isPressed[^\n]*["'`][^"'`]*\bscale-\d|\[--(ds-motion|bui)-press-scale:/, use: "press-motion (+ press-small / press-wide), press-icon, or scale-(--ds-motion-press-scale[-small|-icon|-wide])" },
 ];
 
 /** A file that moves things (transform, size, grid rows) must honour reduced motion somewhere. */

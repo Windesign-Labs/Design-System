@@ -248,7 +248,9 @@ export function Carousel({
                 onClick={() => scrollToIndex(index)}
                 className={cx(
                   "group/rule relative flex h-3 cursor-pointer items-center rounded-control-xs before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[''] pointer-coarse:before:-inset-y-4",
-                  "transition-[width] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+                  // The width eases over moderate; the press is the shared one (motion.press.*).
+                  "[transition:width_var(--ds-motion-duration-moderate)_var(--ds-motion-easing-out),scale_var(--ds-motion-duration-press-out)_var(--ds-motion-press-easing)] motion-reduce:transition-none",
+                  "active:[transition-duration:var(--ds-motion-duration-moderate),var(--ds-motion-duration-press-in)]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   index === active ? "w-8" : "w-4",
                 )}

@@ -58,26 +58,44 @@ export function Disclosure({ title, children, level = 3, className, ...props }: 
           slot="trigger"
           className={cx(
             // The hover is a soft wash behind the row (bui-accordion-trigger in theme-smooth.css), eased in.
-            "bui-accordion-trigger relative isolate flex w-full cursor-pointer items-baseline gap-3 rounded-xs py-4 text-start text-body-md-strong text-fg",
+            // The press is the shared one (motion.press.*): press-wide sinks a full-width row
+            // the same 1-2px a side as a Button, on the same ease-out curve.
+            "bui-accordion-trigger press-motion press-wide relative isolate flex w-full cursor-pointer items-baseline gap-3 rounded-xs py-4 text-start text-body-md-strong text-fg",
             focusRing,
             "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled",
           )}
         >
           {numbered && index !== null && <span className="font-mono text-caption tabular-nums text-fg-secondary">{String(index + 1).padStart(2, "0")}</span>}
           <span className="flex-1">{title}</span>
-          {/* A plus that turns into a minus. */}
-          <span aria-hidden className="relative size-3.5 shrink-0 self-center text-fg-secondary">
-            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
-            <span className="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-(--ds-motion-duration-moderate) group-data-[expanded]:scale-y-0 rtl:translate-x-1/2" />
+          {/* A plus that turns into a minus: the whole mark makes a half turn while its
+              upright bar swings down onto the cross bar, so the two meet as one line.
+              Same duration and curve as the panel, so the icon and the content move as
+              one gesture; closing plays it back. */}
+          <span
+            aria-hidden
+            className="relative size-3.5 shrink-0 self-center text-fg-secondary transition-[rotate,color] duration-(--ds-motion-duration-move) ease-glide group-data-[expanded]:rotate-180 group-data-[expanded]:text-fg motion-reduce:transition-none"
+          >
+            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 rounded-full bg-current" />
+            <span className="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-current transition-[rotate] duration-(--ds-motion-duration-move) ease-glide group-data-[expanded]:rotate-90 motion-reduce:transition-none rtl:translate-x-1/2" />
           </span>
         </Button>
       </Heading>
+      {/* The panel eases its height open and shut over move with glide (motion
+          pattern 6), and the text fades and settles in with it (M5). */}
       <DisclosurePanel
         className={cx(
-          "h-(--disclosure-panel-height) overflow-clip transition-[height] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
+          "h-(--disclosure-panel-height) overflow-clip transition-[height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
         )}
       >
-        <div className={cx("pb-5 text-body-md text-pretty text-fg-secondary", numbered && "ps-8")}>{children}</div>
+        <div
+          className={cx(
+            "pb-5 text-body-md text-pretty text-fg-secondary",
+            "-translate-y-1 opacity-0 transition-[opacity,translate] duration-(--ds-motion-duration-move) ease-glide group-data-[expanded]:translate-y-0 group-data-[expanded]:opacity-100 motion-reduce:transition-none",
+            numbered && "ps-8",
+          )}
+        >
+          {children}
+        </div>
       </DisclosurePanel>
     </AriaDisclosure>
   );

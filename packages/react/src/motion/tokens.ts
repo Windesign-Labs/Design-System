@@ -52,3 +52,26 @@ export const effectDuration = {
   ambient: 12,
   marquee: 40,
 } as const;
+
+/**
+ * The one press (motion.press.* in @agenticuix/tokens), for `motion` driven
+ * pressables (`whileTap`). Every press sinks about 1-2px a side: pick the
+ * scale by target size, never a new number. Same timing and curve everywhere.
+ * `tokens.test.ts` checks these too.
+ */
+export const press = {
+  /** Buttons and controls 80-200px wide */
+  scale: 0.98,
+  /** Small square targets: icon buttons, avatars, swatches (32-40px) */
+  scaleSmall: 0.9,
+  /** Tiny targets inside fields and chips, checkboxes, stars (16-24px) */
+  scaleIcon: 0.84,
+  /** Full-width rows: accordion headings, list rows, cards */
+  scaleWide: 0.995,
+  /** Sinking in while held, seconds */
+  in: 0.22,
+  /** Easing back out on release, seconds */
+  out: 0.42,
+  /** motion.press.easing: an ease-out curve, quick to respond and soft to settle */
+  easing: easing.enter,
+} as const;

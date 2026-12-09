@@ -85,7 +85,10 @@ export function Rating({
               aria-label={`${score} ${score === 1 ? "star" : "stars"}${labels?.[score - 1] ? `, ${labels[score - 1]}` : ""}`}
               onHoverStart={() => setHovered(score)}
               className={cx(
-                "group cursor-pointer rounded-xs p-0.5 transition-transform duration-(--ds-motion-duration-fast) data-[pressed]:scale-90",
+                "group cursor-pointer rounded-xs p-0.5",
+                // The shared press (motion.press.*), sized for a tiny target.
+                "[transition:scale_var(--ds-motion-duration-press-out)_var(--ds-motion-press-easing)] motion-reduce:transition-none",
+                "data-[pressed]:scale-(--ds-motion-press-scale-icon) data-[pressed]:[transition-duration:var(--ds-motion-duration-press-in)]",
                 focusRing,
                 "data-[disabled]:cursor-not-allowed",
               )}

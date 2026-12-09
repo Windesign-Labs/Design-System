@@ -133,7 +133,8 @@ const monthNavButton = cx(
   "relative -my-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--shape-icon,25%)] text-fg-secondary",
   // Touch screens: the tile keeps its size and an unseen 44px area around it takes the tap.
   "pointer-coarse:before:absolute pointer-coarse:before:-inset-1.5 pointer-coarse:before:content-['']",
-  "transition-[background-color,color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5 hover:text-fg active:bg-fg/8",
+  // The wash eases; the press is the shared one (motion.press.*, small target).
+  "press-motion press-small hover:bg-fg/5 hover:text-fg active:bg-fg/8",
   focusRing,
 );
 
@@ -177,7 +178,7 @@ export function MonthPanel({
         {!hideHeader && (
           <div className="flex items-center justify-between">
             {showPrev ? (
-              <AriaButton slot="previous" className={cx(monthNavButton, "transition-[background-color,color,opacity]", arrowHidden)}>
+              <AriaButton slot="previous" className={cx(monthNavButton, arrowHidden)}>
                 <ChevronLeft16 />
               </AriaButton>
             ) : (
@@ -192,7 +193,7 @@ export function MonthPanel({
                 className={cx(
                   "relative -my-1 inline-flex cursor-pointer items-center gap-1 rounded-control-sm py-1 ps-2 pe-1.5 text-body-md-strong text-fg",
                   "pointer-coarse:before:absolute pointer-coarse:before:-inset-y-2 pointer-coarse:before:inset-x-0 pointer-coarse:before:content-['']",
-                  "transition-[background-color] duration-(--ds-motion-duration-moderate) ease-out hover:bg-fg/5",
+                  "press-motion hover:bg-fg/5",
                   pickingYear && "bg-fg/5",
                   focusRingNative,
                 )}
@@ -205,7 +206,7 @@ export function MonthPanel({
               </button>
             </span>
             {showNext ? (
-              <AriaButton slot="next" className={cx(monthNavButton, "transition-[background-color,color,opacity]", arrowHidden)}>
+              <AriaButton slot="next" className={cx(monthNavButton, arrowHidden)}>
                 <ChevronRight16 />
               </AriaButton>
             ) : (

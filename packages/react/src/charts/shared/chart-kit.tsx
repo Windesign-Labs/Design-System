@@ -132,7 +132,8 @@ export function SeriesLegend({ items, state, className, label = "Series" }: { it
           onBlur={() => state.setHovered(null)}
           className={cx(
             "h-7 gap-1.5 px-2 text-body-sm-strong text-fg-tertiary line-through",
-            "transition-[background-color,color,opacity] duration-(--ds-motion-duration-base) ease-out motion-reduce:transition-none",
+            // Colours and opacity ease; the press is the shared one (motion.press.*).
+            "press-motion",
             "data-[selected]:bg-transparent data-[selected]:text-fg-secondary data-[selected]:no-underline data-[selected]:ring-0",
           )}
         >
