@@ -151,7 +151,7 @@ test("the agentic setup needs Agentic DS Pro, and works once a licence is active
   assert.match((await call("license_status")).text, /active/);
 
   const start = (await call("start_project")).text;
-  assert.match(start, /branding assets/i);
+  assert.match(start, /brand colour or brand book/i);
   assert.match(start, /corner radius/i);
   assert.match(start, /Design manager/);
   assert.match((await call("get_motion_rules")).text, /duration-\(--ds-motion-duration-move\)/);
