@@ -4,15 +4,24 @@
      component that styles its own press (press-motion, a sliding group that
      turns it off) wins. Field triggers, tabs, radios and other choice
      controls keep still: they select, they don't fire. */
+  /* The same timing and curve as press-motion, so a button without its own
+     transition still sinks and eases back instead of snapping. A component
+     that sets its own transition replaces this. */
+  :where(button, [role="button"]) {
+    transition: scale var(--ds-motion-duration-press-out) var(--ds-motion-press-easing);
+  }
+
   :where(button, [role="button"]):where([data-pressed], :active:not([data-rac])):where(
       :not(:disabled, [data-disabled], [aria-disabled="true"], [aria-haspopup="listbox"], [role="radio"], [role="tab"], [role="switch"], [role="checkbox"], [role="option"], [role="menuitem"], [data-no-press])
     ) {
-    scale: var(--bui-press-scale, 0.97);
+    scale: var(--bui-press-scale, var(--ds-motion-press-scale));
+    transition-duration: var(--ds-motion-duration-press-in);
   }
 
   @media (prefers-reduced-motion: reduce) {
     :where(button, [role="button"]) {
       scale: none;
+      transition: none;
     }
   }
 

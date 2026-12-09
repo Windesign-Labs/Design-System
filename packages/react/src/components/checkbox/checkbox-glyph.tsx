@@ -71,12 +71,13 @@ export function CheckboxGlyph({
       data-marked={isMarked || undefined}
       className={cx(
         "bui-control-mark relative flex shrink-0 items-center justify-center overflow-hidden rounded-control-xs border bg-surface",
-        "transition-[border-color,scale] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
+        // Border eases over base; the press is the shared one (motion.press.*), sized for a tiny box.
+        "[transition:border-color_var(--ds-motion-duration-base)_var(--ds-motion-easing-standard),scale_var(--ds-motion-duration-press-out)_var(--ds-motion-press-easing)] motion-reduce:transition-none",
         s.box,
         isMarked
           ? hover ? "border-accent-700" : "border-accent-600"
           : hover ? "border-line-control-hover" : "border-line-control",
-        isPressed && !isDisabled && "scale-90",
+        isPressed && !isDisabled && "scale-(--ds-motion-press-scale-icon) [transition-duration:var(--ds-motion-duration-base),var(--ds-motion-duration-press-in)]",
         isDisabled && "opacity-50",
         isDisabled && !isMarked && "bg-muted",
         isFocusVisible && "outline-2 outline-focus outline-offset-2",

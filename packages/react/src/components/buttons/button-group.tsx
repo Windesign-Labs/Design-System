@@ -59,6 +59,9 @@ const styles = sortCx({
     "inline-flex items-center justify-center gap-1 whitespace-nowrap",
     "bg-surface text-fg font-sans select-none cursor-pointer",
     "transition-[background-color,color] duration-(--ds-motion-duration-base) ease-out",
+    // Joined items keep still (motion pattern 12): a press answers with the face only,
+    // since a shrinking item would open gaps at the hairlines.
+    "scale-none",
     "focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
     // Hover: a faint wash of the text colour, lighter than any selected face.
     "hover:not-aria-pressed:bg-[color-mix(in_oklch,var(--ds-color-text-primary)_4%,var(--ds-color-bg-surface))]",

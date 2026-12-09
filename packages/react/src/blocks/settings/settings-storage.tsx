@@ -248,7 +248,7 @@ function RowMoreMenu({ name }: { name: string }) {
           className={cx(
             "relative inline-flex size-8 shrink-0 items-center justify-center rounded-2lg",
             "border border-line bg-surface text-icon shadow-raised",
-            "transition-[background-color,border-color,box-shadow,color] duration-(--ds-motion-duration-base) ease-out",
+            "press-motion press-small",
             "hover:border-line-hover hover:bg-surface-hover",
             isOpen && "border-line-pressed bg-surface-pressed",
           )}

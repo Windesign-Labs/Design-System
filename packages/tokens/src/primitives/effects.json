@@ -184,9 +184,21 @@
     }
   },
   "scale": {
+    "84": {
+      "$type": "number",
+      "$value": "0.84"
+    },
+    "90": {
+      "$type": "number",
+      "$value": "0.9"
+    },
     "98": {
       "$type": "number",
       "$value": "0.98"
+    },
+    "995": {
+      "$type": "number",
+      "$value": "0.995"
     }
   },
   "backdrop": {

@@ -32,8 +32,10 @@ const OVERLAP: Record<Size, string> = {
    with a soft lift), dips on press, and names the person in a tooltip. */
 const PRESSABLE = cx(
   "relative cursor-pointer rounded-full outline-none",
-  "transition-[translate,scale] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
-  "data-[hovered]:z-10 data-[hovered]:-translate-y-0.5 data-[focus-visible]:z-10 data-[pressed]:scale-95",
+  // The lift eases over moderate; the dip is the shared press (motion.press.*, small target).
+  "[transition:translate_var(--ds-motion-duration-moderate)_var(--ds-motion-easing-out),scale_var(--ds-motion-duration-press-out)_var(--ds-motion-press-easing)] motion-reduce:transition-none",
+  "data-[pressed]:[transition-duration:var(--ds-motion-duration-moderate),var(--ds-motion-duration-press-in)]",
+  "data-[hovered]:z-10 data-[hovered]:-translate-y-0.5 data-[focus-visible]:z-10 data-[pressed]:scale-(--ds-motion-press-scale-small)",
   "*:transition-shadow *:duration-(--ds-motion-duration-moderate) data-[hovered]:*:shadow-raised",
   focusRing,
 );

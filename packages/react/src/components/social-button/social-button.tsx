@@ -87,8 +87,8 @@ const styles = sortCx({
   base: [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap overflow-hidden",
     "font-sans select-none cursor-pointer",
-    "button-press-motion",
-    "transition-[background-color,border-color,color,filter] duration-(--ds-motion-duration-base) ease-out",
+    // The shared press (motion.press.*); it also eases the colours and the brightness shift.
+    "press-motion",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
   ].join(" "),

@@ -278,10 +278,10 @@
 /* A Select trigger answers the press on its chevron only: the arrow shrinks
    a little and springs back on release. The field itself keeps its size. */
 :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"] > svg:last-child {
-  transition: rotate var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), scale var(--ds-motion-duration-press-out) var(--ds-motion-easing-standard);
+  transition: rotate var(--ds-motion-duration-moderate) var(--ds-motion-easing-out), scale var(--ds-motion-duration-press-out) var(--ds-motion-press-easing);
 }
 :is([class*="ring-inset"][class*="rounded-control"])[aria-haspopup="listbox"][data-pressed] > svg:last-child {
-  scale: 0.8;
+  scale: var(--ds-motion-press-scale-icon);
   transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -322,9 +322,13 @@
    on hover the edge stays put and the face fills one step, like the
    secondary Button. Inking the edge to full text colour read as too loud. */
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white) {
-  transition-property: background-color, border-color, color;
-  transition-duration: var(--ds-motion-duration-moderate);
-  transition-timing-function: var(--ds-motion-easing-out);
+  /* The face eases over moderate; the press is the shared one (motion.press.*). */
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-out);
+  transition-timing-function: var(--ds-motion-easing-out), var(--ds-motion-easing-out), var(--ds-motion-easing-out), var(--ds-motion-press-easing);
+}
+:is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):is([data-pressed], :active):not(:disabled, [data-disabled]) {
+  transition-duration: var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-moderate), var(--ds-motion-duration-press-in);
 }
 
 :is(.bui-icon-button.bui-button-secondary, .bui-picker-trigger, .bui-social-white):hover:not(:disabled, [data-disabled]) {

@@ -522,11 +522,13 @@
       },
       "press-in": {
         "$type": "duration",
-        "$value": "{duration.220}"
+        "$value": "{duration.220}",
+        "$description": "Every pressable sinking in while held"
       },
       "press-out": {
         "$type": "duration",
-        "$value": "{duration.420}"
+        "$value": "{duration.420}",
+        "$description": "Every pressable easing back out on release"
       },
       "shimmer": {
         "$type": "duration",
@@ -642,7 +644,28 @@
     "press": {
       "scale": {
         "$type": "number",
-        "$value": "{scale.98}"
+        "$value": "{scale.98}",
+        "$description": "The one press depth: buttons and other controls 80-200px wide sink about 1-2px a side"
+      },
+      "scale-small": {
+        "$type": "number",
+        "$value": "{scale.90}",
+        "$description": "The same 1-2px press on small square targets (icon buttons, 32-40px)"
+      },
+      "scale-icon": {
+        "$type": "number",
+        "$value": "{scale.84}",
+        "$description": "The same 1-2px press on tiny icon targets inside fields and chips (20-24px)"
+      },
+      "scale-wide": {
+        "$type": "number",
+        "$value": "{scale.995}",
+        "$description": "The same 1-2px press on full-width rows (accordion headings, list rows, cards)"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.emphasized}",
+        "$description": "Every press sinks and returns on this ease-out curve: quick to respond, soft to settle, no snap"
       }
     }
   },
