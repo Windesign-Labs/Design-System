@@ -1,4 +1,4 @@
-# Smart UI Pro
+# Agentic DS Pro
 
 How the paid tier works, end to end.
 

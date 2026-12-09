@@ -104,7 +104,7 @@ function SearchButton({ onPress }: { onPress: () => void }) {
 /*                                   Header                                   */
 /* -------------------------------------------------------------------------- */
 
-/** The logo: the AgenticUI wordmark and the library version. */
+/** The logo: the Agentic DS wordmark and the library version. */
 export function Wordmark({ showVersion = true }: { showVersion?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">

@@ -171,7 +171,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
         saveBlob(new Blob([text], { type: file.endsWith(".svg") ? "image/svg+xml" : "text/plain" }), file);
         toast.success(`Saved ${file}`);
       } else {
-        const file = `agenticui-icons-${files.length}.zip`;
+        const file = `agentic-ds-icons-${files.length}.zip`;
         saveBlob(zip(files.map(([n, text]) => ({ name: n, text }))), file);
         toast.success(`Saved ${file}`);
       }
@@ -283,7 +283,7 @@ export function IconsPage({ view, slug }: { view: "library" | "guide"; slug: str
               <BrandMark />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-body-md-strong text-fg">AgenticUI Icons</span>
+              <span className="truncate text-body-md-strong text-fg">Agentic DS Icons</span>
               <span className="truncate text-caption text-fg-tertiary tabular-nums">
                 {total ? `${total.toLocaleString("en")} icons, ${(total * 16).toLocaleString("en")} variants` : "Loading…"}
               </span>

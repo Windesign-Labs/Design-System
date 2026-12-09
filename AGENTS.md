@@ -86,7 +86,7 @@ consumes them.
       folders not listed in `base-components.json`. See every finding with
       `node tools/reuse-check/scan.mjs`. Legacy blocks have a baseline that
       may only go down. A reviewed exception carries `// reuse-ok: <reason>`.
-11. **Work as the design team.** The rules in `packages/react/rules/` (Smart UI
+11. **Work as the design team.** The rules in `packages/react/rules/` (Agentic DS
     Pro: copied in from the private `pro` repo by `npm install`, see
     `tools/pro/README.md`; served by the MCP's `start_project`,
     `get_motion_rules` and `get_review_checklist`, and copied into projects by

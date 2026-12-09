@@ -30,7 +30,7 @@ dist-review/
 # Pro source for the licence server, never published (packages/cli/scripts/build-registry.mjs).
 packages/cli/registry-pro/
 
-# Smart UI Pro, copied in from the private repo (./pro) by tools/pro/overlay.mjs.
+# Agentic DS Pro, copied in from the private repo (./pro) by tools/pro/overlay.mjs.
 # The overlay also writes packages/react/src/.gitignore listing each copy.
 packages/react/src/pro.ts
 packages/react/src/pro-files.json

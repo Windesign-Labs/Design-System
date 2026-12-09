@@ -383,7 +383,7 @@ import { Button } from "@agenticuix/react";
 export function IconsFoundation() {
   return (
     <div className="flex w-full max-w-4xl flex-col gap-8">
-      <Section title="Set" blurb="Icons come from AgenticUI Icons, our own set: 24px grid, 1.5 stroke, squircle corners on closed shapes. Each is imported on its own from @agenticuix/react, so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
+      <Section title="Set" blurb="Icons come from Agentic DS Icons, our own set: 24px grid, 1.5 stroke, squircle corners on closed shapes. Each is imported on its own from @agenticuix/react, so only what's used ships. They inherit the text colour; use the icon colour tokens for quieter ones.">
         <Grid minItemWidth={112} gap={2}>
           {ICONS.map(([name, Icon]) => (
             <div key={name} className="flex flex-col items-center gap-2 rounded-surface border border-line bg-surface px-2 py-4">

@@ -3,7 +3,7 @@
  * reads the catalog) so any component can navigate without importing it.
  */
 
-export const NAVIGATE = "agenticui:navigate";
+export const NAVIGATE = "agenticds:navigate";
 
 /** Moves an old hash link (#/pricing) to its path (/pricing), keeping the history clean. */
 export function moveHashToPath() {

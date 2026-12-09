@@ -1,6 +1,6 @@
 # @agenticuix/react
 
-Accessible React components for the Windesign design system: form controls,
+Accessible React components for the Agentic DS design system: form controls,
 overlays, navigation, data display, charts, blocks, full-screen templates and
 animated effects. Behaviour comes from [React Aria](https://react-spectrum.adobe.com/react-aria/),
 so keyboard and screen reader support are built in. Styling comes only from the

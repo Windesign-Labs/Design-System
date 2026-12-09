@@ -23,7 +23,7 @@ import type { BlogPost } from "./blog-content";
  *   /icons                the icon library (/icons/<category>, /icons/animated)
  *   /icons/guidelines     how the icons are drawn (/icons/guidelines/<section>)
  *   /account              my account
- *   /convert              screenshot to AgenticUI demo
+ *   /convert              screenshot to Agentic DS demo
  *
  * Old links from the hash days (/#/pricing) still work: they are moved to the
  * path on load and whenever the hash changes.

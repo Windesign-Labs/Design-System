@@ -12,7 +12,7 @@ const REGISTRY = join(ROOT, "tools/reuse-check/base-components.json");
 
 type Finding = { file: string; at: string; rule: string; use: string };
 const registry: Record<string, { components: string[]; summary: string; pro?: boolean }> = JSON.parse(readFileSync(REGISTRY, "utf8"));
-// Smart UI Pro folders are only here when the private source is checked out (tools/pro/overlay.mjs).
+// Agentic DS Pro folders are only here when the private source is checked out (tools/pro/overlay.mjs).
 const PRO_MANIFEST = join(ROOT, "packages/react/src/pro-files.json");
 const HAS_PRO = existsSync(PRO_MANIFEST) && JSON.parse(readFileSync(PRO_MANIFEST, "utf8")).pro === true;
 const compositeDirs = new Set((COMPOSITE as string[]).filter((c) => c.startsWith("components/")).map((c) => c.slice("components/".length)));

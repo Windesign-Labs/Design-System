@@ -122,7 +122,7 @@ export function staticBody(path: string) {
 <p>${esc(`${CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.`)}</p>
 <p>${esc(DEFAULT_DESCRIPTION)}</p>
 <h2>Explore</h2>${list([
-        { href: "/docs/installation", label: "Install AgenticUI", text: "add the packages, the styles and the theme" },
+        { href: "/docs/installation", label: "Install Agentic DS", text: "add the packages, the styles and the theme" },
         { href: "/components", label: "Browse components", text: "every component, live" },
         { href: "/ai", label: "Use with AI", text: "the MCP server for Claude Code, Cursor and VS Code" },
         { href: "/icons", label: "Icon library", text: "1,374 React icons" },
@@ -160,7 +160,7 @@ export function staticBody(path: string) {
 <h2>More from the blog</h2>${list(BLOG_POSTS.filter((p) => p.slug !== route.post.slug).map((p) => ({ href: `/blog/${p.slug}`, label: p.title })))}`;
       break;
     case "ai":
-      main = `<h1>Use ${SITE_NAME} with AI</h1><p>${esc(`Connect the ${SITE_NAME} MCP server to Claude Code, Cursor, VS Code, Claude Desktop or Windsurf, so your agent builds with the real components and tokens.`)}</p><pre><code>claude mcp add agenticui -- npx -y @agenticuix/mcp</code></pre><p><a href="/docs/mcp">MCP server docs</a></p>`;
+      main = `<h1>Use ${SITE_NAME} with AI</h1><p>${esc(`Connect the ${SITE_NAME} MCP server to Claude Code, Cursor, VS Code, Claude Desktop or Windsurf, so your agent builds with the real components and tokens.`)}</p><pre><code>claude mcp add agentic-ds -- npx -y @agenticuix/mcp</code></pre><p><a href="/docs/mcp">MCP server docs</a></p>`;
       break;
     case "pricing":
       main = `<h1>Pricing</h1><p>Free to start. Pro is paid once.</p><p><a href="/docs/license">Licence</a> · <a href="/docs/faq">FAQ</a></p>`;
@@ -189,7 +189,7 @@ export function llmsIndex() {
 
 > ${DEFAULT_DESCRIPTION}
 
-${SITE_NAME} is a React 19 design system on Tailwind CSS v4 and React Aria. It ships as npm packages (@agenticuix/react, @agenticuix/styles, @agenticuix/tokens), a CLI that copies component source into a project (npx agenticuix@latest add <name>), and an MCP server that lets AI coding tools look up components, props, tokens and rules (claude mcp add agenticui -- npx -y @agenticuix/mcp).
+${SITE_NAME} is a React 19 design system on Tailwind CSS v4 and React Aria. It ships as npm packages (@agenticuix/react, @agenticuix/styles, @agenticuix/tokens), a CLI that copies component source into a project (npx agenticuix@latest add <name>), and an MCP server that lets AI coding tools look up components, props, tokens and rules (claude mcp add agentic-ds -- npx -y @agenticuix/mcp).
 
 ## Docs
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Which catalogue entries are Smart UI Pro. Every entry in a proGroup is Pro unless it is listed in free; every other entry is free. Read by the CLI registry build, the licence server, the MCP data build and the site. See tools/pro/README.md.",
+  "$comment": "Which catalogue entries are Agentic DS Pro. Every entry in a proGroup is Pro unless it is listed in free; every other entry is free. Read by the CLI registry build, the licence server, the MCP data build and the site. See tools/pro/README.md.",
   "proGroups": ["Agent UI", "Blocks", "Charts", "Templates", "Pro"],
   "free": [
     "agent-thinking",

@@ -2,7 +2,7 @@
   "name": "@agenticuix/convert-api",
   "private": true,
   "version": "0.0.1",
-  "description": "Screenshot to Smart UI: reads a dashboard screenshot into a layout with free vision models.",
+  "description": "Screenshot to Agentic DS: reads a dashboard screenshot into a layout with free vision models.",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

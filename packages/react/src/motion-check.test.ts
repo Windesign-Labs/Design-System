@@ -23,7 +23,7 @@ describe("motion rule", () => {
 
   it("the legacy baseline only goes down", () => {
     const now = new Set(soft.map((f) => f.file));
-    // Smart UI Pro files are only here when the private source is checked out.
+    // Agentic DS Pro files are only here when the private source is checked out.
     const stale = Object.keys(baseline).filter((f) => !now.has(f) && existsSync(join(__dirname, f)));
     expect(stale, `Fixed, so remove from the baseline: node tools/motion-check/scan.mjs --baseline\n${stale.join("\n")}`).toEqual([]);
   });
