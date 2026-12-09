@@ -4,7 +4,27 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
-## Unreleased
+## 0.3.0 (2026-12-09)
+
+### First-install setup questions
+
+- Every install asks six numbered setup questions before anything is built,
+  each answerable now or "later": corner radius (soft squircle, squircle or
+  sharp, shown side by side at https://agenticds.dev/setup), brand colour or a
+  brand book, logo, fonts, light and dark, and whether to connect the MCP
+  server or set up the agent locally. `npx agenticuix init` asks them and
+  writes the same steps into `AGENTS.md`, which Claude Code, Codex, Cursor,
+  Copilot and Windsurf read; `npx agenticuix setup` asks them again. The MCP
+  server serves them through `get_setup_questions`.
+- New corner option: `data-radius="sharp"` next to `data-shape="cawar"`.
+
+### Agentic DS
+
+- The system is now called Agentic DS, with the agentic_DS logo; the site is
+  https://agenticds.dev.
+- One press everywhere: shared press tokens, a smooth accordion press and a
+  plus-to-minus turn.
+
 
 ### New names, and Pro moves to a private repo
 
