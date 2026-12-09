@@ -586,7 +586,7 @@ export function MissingPage({ path }: { path: string }) {
         title="Page not found"
         description={`There's no page at ${path}. It may have moved; search the docs or start from the home page.`}
         actions={
-          <Button variant="secondary" leadingIcon={ArrowLeftIcon} onPress={go("/")}>
+          <Button variant="secondary" leadingIcon={ArrowLeftIcon} onPress={go("/home")}>
             Back to the home page
           </Button>
         }

@@ -20,6 +20,11 @@ export const SITE_URL = "https://agenticds.dev";
 export const DEFAULT_DESCRIPTION =
   "Accessible React components, charts, templates and icons on one set of design tokens, with a team of AI agents that builds with them and checks every screen. Light and dark, Tailwind CSS v4, MCP for Claude Code and Cursor.";
 
+/** The coming-soon page at the home route. */
+export const SOON_TITLE = "The design system your AI agents build with, coming soon";
+export const SOON_DESCRIPTION =
+  "agentic_DS is coming soon: React components, design tokens, charts and icons, with a team of AI agents that design, build and check every screen. Register your interest.";
+
 export interface PageMeta {
   path: string;
   title: string;
@@ -103,8 +108,10 @@ export const SITE_JSON_LD: Record<string, unknown>[] = [
 
 export function pageMeta(route: Route): PageMeta {
   switch (route.kind) {
+    case "soon":
+      return { path: "/", title: `${SITE_NAME} · ${SOON_TITLE}`, description: SOON_DESCRIPTION };
     case "home":
-      return { path: "/", title: `${SITE_NAME} · ${SITE_TAGLINE}`, description: DEFAULT_DESCRIPTION };
+      return { path: "/home", title: `${SITE_NAME} · ${SITE_TAGLINE}`, description: DEFAULT_DESCRIPTION };
     case "index":
       return {
         path: "/components",
@@ -197,6 +204,7 @@ export function pageMeta(route: Route): PageMeta {
 export function indexablePaths(): string[] {
   return [
     "/",
+    "/home",
     "/components",
     ...GROUPS.map((g) => `/section/${groupSlug(g.name)}`),
     ...CATALOG.map((e) => `/components/${e.slug}`),
