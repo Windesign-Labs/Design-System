@@ -3,7 +3,7 @@ import { Pressable } from "react-aria-components";
 import type { Selection, SortDescriptor } from "react-aria-components";
 import {
   CopyIcon, EditIcon, MailIcon, MoreVerticalIcon, SearchIcon, TrashIcon,
-  Avatar, Button, Card, CardPanel, Chip, Dialog, EmptyState, IconButton, Input, Menu, MenuItem, MenuTrigger, Modal, Pagination, SearchField, Select, SelectItem, StatusDot,
+  Avatar, Button, Card, CardPanel, Chip, Dialog, EmptyState, IconButton, Input, Menu, MenuItem, MenuTrigger, Modal, Pagination, SearchField, Select, SelectItem, SmoothHeight, StatusDot,
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSelectionCell, TableSelectionColumn, cx, toast,
 } from "@agenticuix/react";
 import type { ChipColor, StatusDotColor } from "@agenticuix/react";
@@ -130,7 +130,8 @@ export function Customers({ region, onRegion }: { region: string; onRegion: (reg
           <SearchField aria-label="Search customers" placeholder="Search" size="sm" className="sm:w-44" value={query} onChange={(v) => { setQuery(v); setPage(1); }} />
         </div>
       </div>
-      <CardPanel className="flex flex-col">
+      <CardPanel>
+        <SmoothHeight innerClassName="flex flex-col">
         <div className={cx("min-h-96", swapClass(leaving))}>
           {shown.rows.length === 0 ? (
             <div className="flex min-h-96 items-center justify-center">
@@ -215,6 +216,7 @@ export function Customers({ region, onRegion }: { region: string; onRegion: (reg
           <span className={cx("text-body-sm tabular-nums text-fg-secondary", swapClass(leaving))}>{shown.total ? `${(shown.at - 1) * SIZE + 1} to ${Math.min(shown.at * SIZE, shown.total)} of ${num(shown.total)}` : "No results"}</span>
           <Pagination aria-label="Pages of customers" className="w-full lg:w-auto lg:gap-4" page={at} totalPages={pages} onChange={setPage} />
         </div>
+        </SmoothHeight>
       </CardPanel>
       <EditCustomer customer={editing ? rows.find((r) => r.id === editing) ?? null : null} onClose={() => setEditing(null)} onSave={patch} />
     </Card>

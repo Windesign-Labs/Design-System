@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   BoxIcon, CalendarIcon, ChatIcon, CloudIcon, CodeIcon, DatabaseIcon, FlagIcon, KeyIcon, MailIcon, PenToolIcon, PencilRulerIcon, SearchIcon, ShieldLockIcon, VideoIcon,
-  Button, Card, CardPanel, Chip, Dialog, Drawer, EmptyState, SearchField, Switch, Tab, TabList, Tabs, cx,
+  Button, Card, CardPanel, Chip, Dialog, Drawer, EmptyState, SearchField, SmoothHeight, Switch, Tab, TabList, Tabs, cx,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { Row, sample } from "./kit";
@@ -54,6 +54,7 @@ export function Integrations() {
           <SearchField aria-label="Search integrations" placeholder="Search integrations" value={query} onChange={setQuery} className="min-w-0 flex-1 sm:w-60" />
         </div>
       </div>
+      <SmoothHeight>
       {shown.length === 0 ? (
         <Card variant="framed"><CardPanel className="py-12"><EmptyState icon={SearchIcon} title="No integration matches" description="Try another word or look in a different kind." headingLevel={2} actions={<Button variant="secondary" size="sm" onPress={() => { setQuery(""); setKind("all"); }}>Show all integrations</Button>} /></CardPanel></Card>
       ) : (
@@ -85,6 +86,7 @@ export function Integrations() {
           })}
         </ul>
       )}
+      </SmoothHeight>
       <Drawer placement="end" size="sm" isOpen={!!app} onOpenChange={(o) => !o && setOpen(null)}>
         {app && (
           <Dialog

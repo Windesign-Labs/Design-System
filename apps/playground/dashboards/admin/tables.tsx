@@ -3,7 +3,7 @@ import { Pressable } from "react-aria-components";
 import type { Selection, SortDescriptor } from "react-aria-components";
 import {
   DownloadIcon, EditIcon, MoreHorizontalIcon, ReceiptIcon, SearchIcon, TrashIcon,
-  Avatar, AvatarGroup, Button, Card, CardPanel, Chip, EmptyState, IconButton, Menu, MenuItem, MenuTrigger, Pagination, SearchField, Select, SelectItem, StatusDot,
+  Avatar, AvatarGroup, Button, Card, CardPanel, Chip, EmptyState, IconButton, Menu, MenuItem, MenuTrigger, Pagination, SearchField, Select, SelectItem, SmoothHeight, StatusDot,
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSelectionCell, TableSelectionColumn, cx, toast,
 } from "@agenticuix/react";
 import type { ChipColor } from "@agenticuix/react";
@@ -85,7 +85,8 @@ function Orders() {
           <Button variant="secondary" size="sm" leadingIcon={DownloadIcon} onPress={() => toast.info("Export is not part of this demo")}>Export</Button>
         </div>
       </div>
-      <CardPanel className="flex flex-col">
+      <CardPanel>
+        <SmoothHeight innerClassName="flex flex-col">
         <div className={cx("min-h-96", swapClass(leaving))}>
           {shown.rows.length === 0 ? (
             <div className="flex min-h-96 items-center justify-center">
@@ -158,6 +159,7 @@ function Orders() {
           <span className={cx("text-body-sm tabular-nums text-fg-secondary", swapClass(leaving))}>{shown.total ? `${from} to ${Math.min(shown.at * SIZE, shown.total)} of ${shown.total}` : "No results"}</span>
           <Pagination aria-label="Pages of orders" className="w-full lg:w-auto lg:gap-4" page={Math.min(page, pages)} totalPages={pages} onChange={setPage} />
         </div>
+        </SmoothHeight>
       </CardPanel>
     </Card>
   );

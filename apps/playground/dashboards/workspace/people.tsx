@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   CheckCircleIcon, MailIcon, ShieldCheckIcon, TicketIcon, TrashIcon, UserPlusIcon, UsersIcon,
-  Avatar, Button, Chip, Dialog, IconButton, Modal, Select, SelectItem, Tab, TabList, Tabs, Textarea,
+  Avatar, Button, Chip, Dialog, IconButton, Modal, Select, SelectItem, SmoothHeight, Tab, TabList, Tabs, Textarea,
 } from "@agenticuix/react";
 import type { ChipColor } from "@agenticuix/react";
 import { KpiRow, PageActions, mix, sample } from "./kit";
@@ -109,7 +109,10 @@ export function People() {
             {TABS.map((t) => <Tab key={t.id} id={t.id} count={count(t.id)}>{t.label}</Tab>)}
           </TabList>
         </Tabs>
-        <Listing key={tab} title={TABS.find((t) => t.id === tab)!.label} label={`${TABS.find((t) => t.id === tab)!.label} of the workspace`} noun={["person", "people"]} rows={rows} columns={columns} filters={FILTERS} search={(p) => `${p.name} ${p.email}`} />
+        {/* Each tab is its own list; the box around it eases from one list's height to the next. */}
+        <SmoothHeight>
+          <Listing key={tab} title={TABS.find((t) => t.id === tab)!.label} label={`${TABS.find((t) => t.id === tab)!.label} of the workspace`} noun={["person", "people"]} rows={rows} columns={columns} filters={FILTERS} search={(p) => `${p.name} ${p.email}`} />
+        </SmoothHeight>
       </div>
       <Modal size="md" isOpen={inviting} onOpenChange={setInviting}>
         <InviteForm onClose={() => setInviting(false)} onInvite={(emails, role) => {

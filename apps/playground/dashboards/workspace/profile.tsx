@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   EditIcon, ShareIcon,
-  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, Textarea, cx, quietAxis, useMarkFocus,
+  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, SmoothHeight, Textarea, cx, quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 import { USER } from "./data";
 import { Pager } from "./health";
@@ -29,9 +29,11 @@ function Contributions() {
       <Head title={`Contributions, last ${span} weeks`} action={<Seg label="Contributions, time span" value={span} onChange={setSpan} items={SPANS} />}>
         <Figure value={sum} change={{ "12": 6.4, "26": 11.2, "52": 18.7 }[span]} />
       </Head>
-      <CardPanel className="flex flex-col gap-5 p-4">
+      <CardPanel>
+        <SmoothHeight innerClassName="flex flex-col gap-5 p-4">
         <Facts items={[{ label: "Projects", value: "12" }, { label: "Tickets closed", value: num(318 * SCALE) }, { label: "Reviews", value: num(146 * SCALE) }, { label: "Current streak", value: `${streak} days` }]} />
         <Heat values={values} series={4} label={`${num(sum)} contributions in the last ${span} weeks.`} describe={(i) => `${day(i)}: ${values[i] ? `${num(values[i]!)} contributions` : "nothing"}`} summary={`About ${num(Math.round(sum / Number(span)))} a week. Hover a day to see it.`} />
+        </SmoothHeight>
       </CardPanel>
     </Card>
   );

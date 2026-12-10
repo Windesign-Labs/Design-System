@@ -430,7 +430,7 @@ export function CalendarDemo() {
           {/* The grid hands the pressed day on, so its list can open in a drawer or a panel. */}
           <MonthCalendar variant="grid" showAgenda={false} defaultDate="2026-10-14" onSelectDate={setDay} />
           <p aria-live="polite" className="text-body-sm text-fg-secondary">
-            Pressed day: {new Date(`${day}T00:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}. Open its events in a Drawer from <code className="font-mono text-caption">onSelectDate</code>.
+            Pressed day: {new Date(`${day}T00:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}. Open its events in a Drawer from <code className="font-code text-caption">onSelectDate</code>.
           </p>
         </>
       )}

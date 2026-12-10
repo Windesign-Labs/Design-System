@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { SortDescriptor } from "react-aria-components";
-import { SearchIcon, Button, Card, CardPanel, EmptyState, Pagination, SearchField, Select, SelectItem, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
+import { SearchIcon, Button, Card, CardPanel, EmptyState, Pagination, SearchField, Select, SelectItem, SmoothHeight, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
 import { num, swapClass, useSwap } from "./parts";
 
 /* One table card for every list in the workspace: filters, search, sorting, paging, and rows that can change. */
@@ -94,7 +94,9 @@ export function Listing<T extends { id: string }>({
           {tools}
         </div>
       </div>
-      <CardPanel className="flex flex-col">
+      <CardPanel>
+        {/* Rows come and go with a filter, a search or a page: the panel eases to its new height. */}
+        <SmoothHeight innerClassName="flex flex-col">
         <div className={swapClass(leaving)}>
           {shown.rows.length === 0 ? (
             <div className="flex min-h-72 items-center justify-center px-4 py-8">
@@ -127,6 +129,7 @@ export function Listing<T extends { id: string }>({
             <Pagination aria-label={`Pages of ${noun[1]}`} className="w-full lg:w-auto lg:gap-4" page={at} totalPages={pages} onChange={setPage} />
           </div>
         ) : null}
+        </SmoothHeight>
       </CardPanel>
     </Card>
   );

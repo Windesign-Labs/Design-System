@@ -34,6 +34,12 @@ consumes them.
    surfaces, text and soft tints change with the theme.
    Charts take series colours from `seriesColor(n)` / `SERIES_SWATCH` (the
    `color.chart.*` tokens) in `@agenticuix/react`, and build cards on `ChartCard`.
+   **Pop colours are for decoration.** Six bright hues (`color.pop.*`):
+   `bg-pop-{pink,orange,yellow,lime,cyan,violet}` with `text-on-pop-*` ink,
+   and `bg-pop-*-soft` with `text-pop-*-text`. Use them on icon tiles, picture
+   art, heat grids and playful marks. Never for status, never as chart series,
+   never on a card shell or another big area. The hue is the same in light
+   and dark. Don't edit `color.chart.*` to make a chart brighter.
 3. **No arbitrary design values.** No `p-[13px]`, `rounded-[7px]`,
    `shadow-[...]`, `text-[15px]`. Use the spacing scale (`p-2`, `gap-1.5`),
    radius roles (`rounded-control-md`), elevation (`shadow-raised`,
@@ -58,6 +64,9 @@ consumes them.
    `npm test -w @agenticuix/tokens`.
 8. **Register new text, radius, shadow or size names in
    `packages/react/src/utils/cx.ts`** so tailwind-merge doesn't drop them.
+   A name that isn't registered can be dropped by order alone: the side width
+   `border-s-emphasis` is lost when it comes before `border-current`. Write
+   the width after the colour, and look at the result.
 9. **The theme restyles through tokens first.** There is one theme, the Smooth
    design theme. When a part needs to change shape, which tokens can't do, give
    the part a `bui-*` class and put the rule in
@@ -108,7 +117,10 @@ consumes them.
       (Frame panels already do), a block that comes and goes in `Expand`,
       rows that join or leave use `rowPresence`, and a component keeps one
       height across its states. Check every changed demo with
-      `node tools/height-check/check.mjs <slug>`: zero flags.
+      `node tools/height-check/check.mjs <slug>`: zero flags. A dashboard
+      template is checked with `node tools/height-check/dashboards.mjs`: a
+      list eases when a filter, a search or a page changes its rows, a card
+      head eases when its action wraps, and tab pages ease between lengths.
     - **Chart hover: one mark at a time** (`motion.md` 18, principle K13):
       only the bar, slice or point under the pointer is lit, the rest fade,
       and the tooltip shows that mark alone. Marks report enter, only the
@@ -142,3 +154,32 @@ consumes them.
       transition matches what changed (cross-fade, grow from trigger, slide).
     - **Check:** blur and grayscale the screenshot; the important thing must
       still stand out.
+13. **Calendars come from `Schedule` and `MonthCalendar`.** Never build a
+    time grid or a month by hand.
+    - **A day or a week is `Schedule`.** Events are neutral cards:
+      `appearance="card"` with `density="comfortable"`, a surface card on a
+      sunken grid, so the card is the lighter layer in both themes. The kind
+      of event is a small dot in the corner: no coloured fill and no stripe
+      down the side. The tinted blocks are the compact default, for small
+      previews.
+    - **A team's day** has one column per person or room: pass `resources`.
+      The week and the month show one person's own events.
+    - **Held time** (lunch, travel, focus) is an event with `blocked`:
+      hatched, neutral and not a button.
+    - **The open event** is outlined with `selectedId`. The now line runs
+      behind the cards; `showNowLabel` puts the time in the hour column.
+    - **An empty slot opens a menu, not a form.** `slotMenu` returns a `Menu`
+      ("Add an event", "Block time"); the slot is held as a dashed block while
+      it is open. Keep the same two actions as page buttons, because slots are
+      not keyboard targets.
+    - **A month is `MonthCalendar variant="grid"`:** every day ruled off,
+      events as neutral rows with a dot and a time. With `showAgenda={false}`,
+      open the pressed day from `onSelectDate` in a `Drawer` at the end, with
+      its events in detail. A press on the selected day is reported again.
+    - **Each line is drawn once.** In any ruled grid a cell draws its top and
+      start edge only; two neighbours never both draw the edge they share
+      (`npx agenticuix check` fails it as `joined-seam`).
+    - **A narrow row keeps its title.** The time wraps under it and is
+      clipped; a title never shrinks to one letter.
+    - **Labels over a chart or a grid are `pointer-events-none`,** or they
+      swallow the hover under them.
