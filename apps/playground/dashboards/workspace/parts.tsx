@@ -25,6 +25,18 @@ export function useSwap<T>(value: T) {
   }, [value, leaving]);
   return [shown, leaving] as const;
 }
+/** True while the window matches a media query. */
+export function useWide(query: string) {
+  const [wide, setWide] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [query]);
+  return wide;
+}
+
 export const swapClass = (leaving: boolean) => cx(FADE, leaving ? "opacity-0 blur-enter" : "opacity-100 blur-none");
 
 const params = new URLSearchParams(location.search);
@@ -43,14 +55,15 @@ export const shortMoney = (n: number) => new Intl.NumberFormat("en-US", USD_SHOR
 export const num = (n: number) => new Intl.NumberFormat("en-US", numFormat(n)).format(n);
 
 /** A change against the last period: green up, red down, grey when flat, always with a word for screen readers. */
-export function Change({ value, className }: { value: number; className?: string }) {
+export function Change({ value, invert = false, className }: { value: number; invert?: boolean; className?: string }) {
   const flat = Math.abs(value) < 0.005;
+  const good = invert ? value < 0 : value > 0;
   const Icon = flat ? MinusIcon : value > 0 ? ArrowUpIcon : ArrowDownIcon;
   return (
     <span
       className={cx(
         "inline-flex shrink-0 items-center gap-0.5 text-caption font-semibold tabular-nums",
-        flat ? "text-fg-tertiary" : value > 0 ? "text-status-success-text" : "text-status-danger-text",
+        flat ? "text-fg-tertiary" : good ? "text-status-success-text" : "text-status-danger-text",
         className,
       )}
     >

@@ -17,60 +17,69 @@ export type Mode = "home" | "chat" | "team";
 export const MODES: Mode[] = ["home", "chat", "team"];
 export const isMode = (v: string | null): v is Mode => MODES.includes(v as Mode);
 
-type View = { label: string; icon: IconComponent; mode: Mode; note: string };
-/** Every place the side menu can lead. Only Home is built; the rest say so. */
+export type View = { label: string; icon: IconComponent; mode: Mode; folder?: string };
+/** Every place the side menu can lead. */
 export const VIEWS = {
-  home: { label: "Home", icon: HomeSmileIcon, mode: "home", note: "" },
-  projects: { label: "Project board", icon: KanbanIcon, mode: "home", note: "Cards by stage, with owners and due dates." },
-  marketing: { label: "Marketing", icon: MegaphoneIcon, mode: "home", note: "Campaigns, reach and spend." },
-  calendar: { label: "Calendar", icon: CalendarIcon, mode: "home", note: "The team's week, with events and time off." },
-  finance: { label: "Finance", icon: BankIcon, mode: "home", note: "Balances, invoices and payouts." },
-  reports: { label: "Reports", icon: ActivityIcon, mode: "home", note: "Saved reports and the numbers behind them." },
-  profile: { label: "Profile", icon: UserCircleIcon, mode: "home", note: "Your details and how others see you." },
-  "new-agent": { label: "New agent", icon: PlusIcon, mode: "chat", note: "Start an agent with a task and the tools it may use." },
-  automations: { label: "Automations", icon: BotIcon, mode: "chat", note: "Tasks that run on a schedule or when something changes." },
-  customize: { label: "Customize", icon: SlidersIcon, mode: "chat", note: "Tone, memory and the tools an agent may use." },
-  "chat-copy": { label: "Landing page copy", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Launch week folder." },
-  "chat-hero": { label: "Hero image ideas", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Launch week folder." },
-  "chat-pricing": { label: "Pricing table", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Launch week folder." },
-  "chat-venue": { label: "Venues by the lake", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Team offsite folder." },
-  "chat-agenda": { label: "Two-day agenda", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Team offsite folder." },
-  "chat-roles": { label: "Roles for next quarter", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Hiring plan folder." },
-  "chat-interview": { label: "Interview questions", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Hiring plan folder." },
-  "chat-floor": { label: "Floor plan options", icon: ChatBubbleIcon, mode: "chat", note: "A chat from the Office move folder." },
-  billing: { label: "Billing", icon: InvoiceIcon, mode: "team", note: "The plan, seats and past invoices." },
-  people: { label: "People", icon: UsersIcon, mode: "team", note: "Members, roles and invitations." },
-  company: { label: "Company", icon: BuildingIcon, mode: "team", note: "Name, address and tax details." },
-  integrations: { label: "Integrations", icon: PlugIcon, mode: "team", note: "The tools this workspace is connected to." },
-  notifications: { label: "Notifications", icon: BellIcon, mode: "team", note: "What reaches you, and where." },
-  account: { label: "Account", icon: ShieldCheckIcon, mode: "team", note: "Sign-in, sessions and security." },
-  support: { label: "Support", icon: HeadphonesIcon, mode: "home", note: "Guides, and a way to reach the team." },
-  settings: { label: "Settings", icon: SettingsIcon, mode: "home", note: "Language, theme and shortcuts." },
+  home: { label: "Home", icon: HomeSmileIcon, mode: "home" },
+  projects: { label: "Project board", icon: KanbanIcon, mode: "home" },
+  marketing: { label: "Marketing", icon: MegaphoneIcon, mode: "home" },
+  calendar: { label: "Calendar", icon: CalendarIcon, mode: "home" },
+  finance: { label: "Finance", icon: BankIcon, mode: "home" },
+  health: { label: "Health report", icon: ActivityIcon, mode: "home" },
+  profile: { label: "Profile", icon: UserCircleIcon, mode: "home" },
+  "new-agent": { label: "New agent", icon: PlusIcon, mode: "chat" },
+  automations: { label: "Automations", icon: BotIcon, mode: "chat" },
+  customize: { label: "Customize", icon: SlidersIcon, mode: "chat" },
+  "chat-copy": { label: "Landing page copy", icon: ChatBubbleIcon, mode: "chat", folder: "Launch week" },
+  "chat-hero": { label: "Hero image ideas", icon: ChatBubbleIcon, mode: "chat", folder: "Launch week" },
+  "chat-pricing": { label: "Pricing table", icon: ChatBubbleIcon, mode: "chat", folder: "Launch week" },
+  "chat-venues": { label: "Venues by the lake", icon: ChatBubbleIcon, mode: "chat", folder: "Team offsite" },
+  "chat-hotels": { label: "Hotels for two nights", icon: ChatBubbleIcon, mode: "chat", folder: "Team offsite" },
+  "chat-films": { label: "Films for the last evening", icon: ChatBubbleIcon, mode: "chat", folder: "Team offsite" },
+  "chat-saturday": { label: "A Saturday without crowds", icon: ChatBubbleIcon, mode: "chat", folder: "Team offsite" },
+  "chat-table": { label: "Table for eight tomorrow", icon: ChatBubbleIcon, mode: "chat", folder: "Team dinner" },
+  "chat-sunday": { label: "Open on a Sunday", icon: ChatBubbleIcon, mode: "chat", folder: "Team dinner" },
+  "chat-friday": { label: "A day of food on Friday", icon: ChatBubbleIcon, mode: "chat", folder: "Team dinner" },
+  "chat-compare": { label: "Dinner for the launch", icon: ChatBubbleIcon, mode: "chat", folder: "Team dinner" },
+  "chat-single": { label: "Lunch with the board", icon: ChatBubbleIcon, mode: "chat", folder: "Team dinner" },
+  "chat-offices": { label: "Offices near the station", icon: ChatBubbleIcon, mode: "chat", folder: "Office move" },
+  "chat-gyms": { label: "Gyms with day passes", icon: ChatBubbleIcon, mode: "chat", folder: "Office move" },
+  billing: { label: "Billing", icon: InvoiceIcon, mode: "team" },
+  people: { label: "People", icon: UsersIcon, mode: "team" },
+  company: { label: "Company", icon: BuildingIcon, mode: "team" },
+  integrations: { label: "Integrations", icon: PlugIcon, mode: "team" },
+  notifications: { label: "Notifications", icon: BellIcon, mode: "team" },
+  account: { label: "Account", icon: ShieldCheckIcon, mode: "team" },
+  support: { label: "Support", icon: HeadphonesIcon, mode: "team" },
 } satisfies Record<string, View>;
 export type ViewId = keyof typeof VIEWS;
 export const isView = (v: string | null): v is ViewId => v !== null && v in VIEWS;
 export const viewOf = (id: ViewId): View => VIEWS[id];
+/** A chat fills the screen and scrolls inside itself; every other page scrolls as a whole. */
+export const isChat = (id: ViewId) => id === "new-agent" || id.startsWith("chat-");
 
 const leaf = (id: ViewId, extra: { badge?: string; plain?: boolean } = {}) => ({ id, label: VIEWS[id].label, href: `?view=${id}`, icon: extra.plain ? undefined : VIEWS[id].icon, badge: extra.badge });
+const chat = (id: ViewId, badge: string) => leaf(id, { plain: true, badge });
 
 export const NAV: Record<Mode, SideNavSection[]> = {
-  home: [{ items: [leaf("home", { badge: "152" }), leaf("projects"), leaf("marketing"), leaf("calendar"), leaf("finance"), leaf("reports"), leaf("profile")] }],
+  home: [{ items: [leaf("home", { badge: "152" }), leaf("projects"), leaf("marketing"), leaf("calendar"), leaf("finance"), leaf("health"), leaf("profile")] }],
   chat: [
     { items: [leaf("new-agent"), leaf("automations"), leaf("customize")] },
     {
       title: "Recents",
       items: [
-        { id: "g:launch", label: "Launch week", icon: FolderIcon, items: [leaf("chat-copy", { plain: true, badge: "34m" }), leaf("chat-hero", { plain: true, badge: "now" }), leaf("chat-pricing", { plain: true, badge: "now" })] },
-        { id: "g:offsite", label: "Team offsite", icon: FolderIcon, items: [leaf("chat-venue", { plain: true }), leaf("chat-agenda", { plain: true })] },
-        { id: "g:hiring", label: "Hiring plan", icon: FolderIcon, items: [leaf("chat-roles", { plain: true }), leaf("chat-interview", { plain: true })] },
-        { id: "g:move", label: "Office move", icon: FolderIcon, items: [leaf("chat-floor", { plain: true })] },
+        { id: "g:launch", label: "Launch week", icon: FolderIcon, items: [chat("chat-copy", "34m"), chat("chat-hero", "now"), chat("chat-pricing", "now")] },
+        { id: "g:offsite", label: "Team offsite", icon: FolderIcon, items: [chat("chat-venues", "now"), chat("chat-hotels", "1h"), chat("chat-films", "2h"), chat("chat-saturday", "3h")] },
+        { id: "g:dinner", label: "Team dinner", icon: FolderIcon, items: [chat("chat-table", "5m"), chat("chat-sunday", "1d"), chat("chat-friday", "2d"), chat("chat-compare", "1d"), chat("chat-single", "2d")] },
+        { id: "g:move", label: "Office move", icon: FolderIcon, items: [chat("chat-offices", "1d"), chat("chat-gyms", "2d")] },
       ],
     },
   ],
   team: [{ items: [leaf("billing"), leaf("people"), leaf("company"), leaf("integrations"), leaf("notifications"), leaf("account")] }],
 };
-export const FOOT: SideNavSection[] = [{ items: [leaf("support"), leaf("settings")] }];
-export const SEARCHABLE: ViewId[] = ["home", "projects", "marketing", "calendar", "finance", "reports", "profile", "automations", "customize", "billing", "people", "company", "integrations", "notifications", "account", "support", "settings"];
+/** Under every list: Support, and Settings, which opens the team's settings. */
+export const FOOT: SideNavSection[] = [{ items: [leaf("support"), { id: "settings", label: "Settings", href: "?view=billing", icon: SettingsIcon }] }];
+export const SEARCHABLE: ViewId[] = (Object.keys(VIEWS) as ViewId[]).filter((id) => id !== "new-agent");
 
 /** A steady scramble of a row number, so the sample rows do not fall into a visible pattern. */
 const mix = (i: number, salt: number) => {
