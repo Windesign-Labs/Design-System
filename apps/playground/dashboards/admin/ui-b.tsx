@@ -7,7 +7,7 @@ import {
 } from "@agenticuix/react";
 import type { DrawerPlacement } from "@agenticuix/react";
 import { Pressable } from "react-aria-components";
-import { Columns, Group, Sample, swapClass, useSwap } from "./parts";
+import { Columns, Group, HOVER, Sample, swapClass, useSwap } from "./parts";
 import { Logo } from "./shell";
 
 const pause = (ms: number) => new Promise((done) => window.setTimeout(done, ms));
@@ -321,7 +321,6 @@ export function TabsPage() {
                 <Tab id="details">Details</Tab>
                 <Tab id="items" count={3}>Items</Tab>
                 <Tab id="history">History</Tab>
-                <Tab id="locked" isDisabled>Refunds</Tab>
               </TabList>
               <TabPanel id="details" className="animate-reveal pt-4 text-body-sm text-pretty text-fg-secondary outline-none">Order 4821 was placed on 10 December and paid by card.</TabPanel>
               <TabPanel id="items" className="animate-reveal pt-4 text-body-sm text-pretty text-fg-secondary outline-none">Linen throw, desk lamp and a canvas tote.</TabPanel>
@@ -466,7 +465,7 @@ export function TooltipsPage() {
             <Sample label="A preview while the pointer rests">
               <p className="text-body-md text-fg-secondary">
                 Packed by{" "}
-                <HoverCard trigger={<a href="?page=account" className={cx("rounded-xs text-fg underline decoration-accent-600 underline-offset-4", focusRingNative)}>Aarav Mehta</a>}>
+                <HoverCard trigger={<a href="?page=account" className={cx("rounded-xs text-fg underline decoration-accent-600 underline-offset-4 hover:text-fg-accent", HOVER, focusRingNative)}>Aarav Mehta</a>}>
                   <div className="flex w-60 items-center gap-3">
                     <Avatar size="md" initials="AM" alt="" />
                     <div className="flex min-w-0 flex-col">
@@ -515,7 +514,7 @@ export function TypographyPage() {
               <Text size="sm" tone="danger">Payment failed</Text>
             </div>
             <Text size="sm" mono>FG-1040 · 4821 · 10 Dec 2026</Text>
-            <Text size="sm">Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search, or run <Code>fennel export --month dec</Code> from a terminal.</Text>
+            <Text size="sm">Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search, or run <Code className="whitespace-nowrap">fennel export --month dec</Code> from a terminal.</Text>
           </div>
         </Group>
         <Group title="Quotes and labels" description="A pull quote with its source, and the small marks that sit beside text.">
