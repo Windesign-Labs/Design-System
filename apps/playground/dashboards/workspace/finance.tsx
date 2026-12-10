@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import {
   BankIcon, CoinsIcon, PlusIcon, TrendDownIcon, TrendUpIcon, WalletIcon,
@@ -52,11 +52,25 @@ function CashFlow() {
       bottom: top + sum * k,
     };
   }, [at]);
-  const dim = (name: string) => (hover === null || hover === name ? 0.34 : 0.1);
+  // The pointer's place inside the chart, so the tooltip can follow it and stay inside the panel.
+  const box = useRef<HTMLDivElement>(null);
+  const [tip, setTip] = useState({ x: 0, y: 0, flip: false, drop: false });
+  const move = (e: { clientX: number; clientY: number }) => {
+    const r = box.current?.getBoundingClientRect();
+    if (r) setTip({ x: e.clientX - r.left, y: e.clientY - r.top, flip: e.clientX - r.left > r.width / 2, drop: e.clientY - r.top < r.height / 3 });
+  };
+  const nodes = [...flow.left, ...flow.right];
+  const held = nodes.find((n) => n.name === hover);
+  // Kept while the tooltip fades out, so its text doesn't blank first.
+  const lastHeld = useRef(held);
+  if (held) lastHeld.current = held;
+  const told = held ?? lastHeld.current;
+  const span = SPANS[at]!.label;
+  const dim = (name: string) => (hover === null ? 0.34 : hover === name ? 0.58 : 0.12);
+  const BAND = "transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none";
   const label = (n: { name: string; value: number; y0: number; y1: number; series: number }, side: "start" | "end") => (
     <span
       key={n.name}
-      onMouseEnter={() => setHover(n.name)}
       className={cx("absolute flex -translate-y-1/2 items-baseline gap-1.5 rounded-control-xs px-1.5 py-px whitespace-nowrap", side === "start" ? "start-3" : "end-3", HOVER, hover === n.name && "bg-surface shadow-hairline")}
       style={{ top: `${((n.y0 + n.y1) / 2 / H) * 100}%` }}
     >
@@ -70,17 +84,29 @@ function CashFlow() {
         <Figure value={flow.sum} options={{ style: "currency", currency: "USD", notation: flow.sum >= 1e6 ? "compact" : "standard", maximumFractionDigits: flow.sum >= 1e6 ? 1 : 0 }} change={[6.2, 4.4, 11.8][at]} />
       </Head>
       <CardPanel className="flex flex-1 flex-col p-4">
-        <div className={cx("relative min-h-64 flex-1", swapClass(leaving))} role="img" aria-label={`Income of ${money(flow.sum)}: ${flow.left.map((n) => `${n.name} ${money(n.value)}`).join(", ")}. It went to ${flow.right.map((n) => `${n.name} ${money(n.value)}`).join(", ")}.`} onMouseLeave={() => setHover(null)}>
+        <div ref={box} className={cx("relative min-h-64 flex-1", swapClass(leaving))} role="img" aria-label={`Income of ${money(flow.sum)}: ${flow.left.map((n) => `${n.name} ${money(n.value)}`).join(", ")}. It went to ${flow.right.map((n) => `${n.name} ${money(n.value)}`).join(", ")}.`} onMouseMove={move} onMouseLeave={() => setHover(null)}>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
-            {flow.left.map((n) => <path key={n.name} d={ribbon(NODE, n.y0, n.y1, W / 2 - NODE / 2, n.c0, n.c1)} fill={seriesColor(n.series)} opacity={dim(n.name)} className="transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none" onMouseEnter={() => setHover(n.name)} />)}
-            {flow.right.map((n) => <path key={n.name} d={ribbon(W / 2 + NODE / 2, n.c0, n.c1, W - NODE, n.y0, n.y1)} fill={seriesColor(n.series)} opacity={dim(n.name)} className="transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none" onMouseEnter={() => setHover(n.name)} />)}
-            {flow.left.map((n) => <rect key={n.name} x={0} y={n.y0} width={NODE} height={n.y1 - n.y0} rx={3} fill={seriesColor(n.series)} />)}
-            {flow.right.map((n) => <rect key={n.name} x={W - NODE} y={n.y0} width={NODE} height={n.y1 - n.y0} rx={3} fill={seriesColor(n.series)} />)}
-            <rect x={W / 2 - NODE / 2} y={flow.top} width={NODE} height={flow.bottom - flow.top} rx={3} fill="var(--ds-color-text-secondary)" />
+            {flow.left.map((n) => <path key={n.name} d={ribbon(NODE, n.y0, n.y1, W / 2 - NODE / 2, n.c0, n.c1)} fill={seriesColor(n.series)} opacity={dim(n.name)} className={BAND} onMouseEnter={() => setHover(n.name)} />)}
+            {flow.right.map((n) => <path key={n.name} d={ribbon(W / 2 + NODE / 2, n.c0, n.c1, W - NODE, n.y0, n.y1)} fill={seriesColor(n.series)} opacity={dim(n.name)} className={BAND} onMouseEnter={() => setHover(n.name)} />)}
+            {flow.left.map((n) => <rect key={n.name} x={0} y={n.y0} width={NODE} height={n.y1 - n.y0} rx={3} fill={seriesColor(n.series)} opacity={hover === null || hover === n.name ? 1 : 0.4} className={BAND} onMouseEnter={() => setHover(n.name)} />)}
+            {flow.right.map((n) => <rect key={n.name} x={W - NODE} y={n.y0} width={NODE} height={n.y1 - n.y0} rx={3} fill={seriesColor(n.series)} opacity={hover === null || hover === n.name ? 1 : 0.4} className={BAND} onMouseEnter={() => setHover(n.name)} />)}
+            <rect x={W / 2 - NODE / 2} y={flow.top} width={NODE} height={flow.bottom - flow.top} rx={3} fill="var(--ds-color-text-secondary)" onMouseEnter={() => setHover(null)} />
           </svg>
-          <div aria-hidden className="absolute inset-0">
+          {/* The names sit over the bands but let the pointer through, so the band under a name still answers. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
             {flow.left.map((n) => label(n, "start"))}
             {flow.right.map((n) => label(n, "end"))}
+          </div>
+          <div aria-hidden className={cx("pointer-events-none absolute start-0 top-0 z-10 transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none", held ? "opacity-100" : "opacity-0")} style={{ transform: `translate(${tip.x}px, ${tip.y}px)` }}>
+            <div className={cx("absolute w-max", tip.flip ? "end-3" : "start-3", tip.drop ? "top-3" : "bottom-3")}>
+              <ChartTooltip
+                active={Boolean(held)}
+                label={held?.name}
+                formatLabel={(name) => <span className="flex items-baseline justify-between gap-4"><span>{name}</span><span className="text-caption text-fg-tertiary tabular-nums">{told ? `${Math.round((told.value / flow.sum) * 100)}% of income` : ""}</span></span>}
+                payload={held ? [{ name: span, value: held.value, color: seriesColor(held.series), dataKey: held.name }] : []}
+                formatValue={(v) => money(v)}
+              />
+            </div>
           </div>
         </div>
       </CardPanel>
