@@ -1,4 +1,5 @@
 import { ArrowLeftIcon, Button, Card, CardPanel, DescriptionItem, DescriptionList, SegmentedControl, SegmentedControlItem, cx } from "@agenticuix/react";
+import { useEffect, useRef } from "react";
 import { frameOf, pageOf } from "./data";
 import type { Frame, PageId } from "./data";
 import { Group, Lead, MOVE, useGo } from "./parts";
@@ -44,10 +45,24 @@ function Facts({ frame }: { frame: Frame }) {
 
 function Switcher({ current }: { current: PageId }) {
   const go = useGo();
+  const box = useRef<HTMLDivElement>(null);
+  // On a narrow screen the row scrolls, so bring the chosen layout into view.
+  useEffect(() => {
+    const row = box.current;
+    const chosen = row?.querySelector<HTMLElement>("[aria-checked='true']");
+    if (!row || !chosen) return;
+    const a = row.getBoundingClientRect();
+    const b = chosen.getBoundingClientRect();
+    if (b.left >= a.left && b.right <= a.right) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: row.scrollLeft + (b.left - a.left) - (a.width - b.width) / 2, behavior: still ? "auto" : "smooth" });
+  }, [current]);
   return (
-    <SegmentedControl aria-label="Layout" selectedKeys={[current]} onSelectionChange={(k) => { const next = [...k][0]; if (next && next !== current) go(next as PageId); }}>
-      {LAYOUTS.map((id) => <SegmentedControlItem key={id} id={id}>{pageOf(id).title}</SegmentedControlItem>)}
-    </SegmentedControl>
+    <div ref={box} className="max-w-full overflow-x-auto pb-1">
+      <SegmentedControl aria-label="Layout" selectedKeys={[current]} onSelectionChange={(k) => { const next = [...k][0]; if (next && next !== current) go(next as PageId); }}>
+        {LAYOUTS.map((id) => <SegmentedControlItem key={id} id={id}>{pageOf(id).title}</SegmentedControlItem>)}
+      </SegmentedControl>
+    </div>
   );
 }
 
@@ -56,7 +71,7 @@ export function LayoutPage({ page, target }: ScreenProps) {
   const current = LAYOUTS.includes(target) ? target : page;
   return (
     <div className="flex flex-col gap-4">
-      <div className="max-w-full overflow-x-auto pb-1"><Switcher current={current} /></div>
+      <Switcher current={current} />
       <Lead>{NOTES[page]}</Lead>
       <Group title="What this layout keeps">
         <div className="flex flex-wrap items-center gap-6 p-4">

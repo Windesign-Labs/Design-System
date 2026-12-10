@@ -68,6 +68,20 @@ export const isPage = (value: string | null): value is PageId => !!value && valu
 export const pageOf = (id: PageId): Page => PAGES[id];
 export const frameOf = (id: PageId): Frame => pageOf(id).frame ?? FULL;
 
+/** The first page of each section, so a level of the trail leads somewhere. */
+export const SECTION_HOME: Record<string, PageId> = {
+  "Layouts": "layout-container",
+  "Account settings": "account",
+  "Authentication": "auth-login",
+  "Misc": "error",
+  "Components": "cards",
+  "User interface": "ui-accordion",
+  "Extended UI": "ext-scroll",
+  "Forms and tables": "tables",
+  "Form elements": "forms-inputs",
+  "Form layouts": "form-vertical",
+};
+
 const leaf = (id: PageId, label = pageOf(id).title) => ({ id, label, href: `?page=${id}` });
 const UI_PAGES = (Object.keys(PAGES) as PageId[]).filter((id) => id.startsWith("ui-"));
 
@@ -93,7 +107,7 @@ export const NAV: SideNavSection[] = [
     title: "Components",
     items: [
       { ...leaf("cards"), icon: CardsIcon },
-      { id: "g:ui", label: "User interface", icon: BoxIcon, badge: String(UI_PAGES.length), items: UI_PAGES.map((id) => leaf(id)) },
+      { id: "g:ui", label: "User interface", icon: BoxIcon, badge: String(UI_PAGES.length), items: UI_PAGES.map((id) => leaf(id, id === "ui-pagination" ? "Pagination" : id === "ui-tooltips" ? "Tooltips" : undefined)) },
       { id: "g:ext", label: "Extended UI", icon: CopyIcon, items: [leaf("ext-scroll"), leaf("ext-divider")] },
       { ...leaf("icons"), icon: GridIcon },
     ],

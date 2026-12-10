@@ -128,7 +128,7 @@ export function IconsPage() {
       description="A part of the full set of 1,374. Press an icon to copy its name."
       action={
         <>
-          <SearchField aria-label="Search icons" placeholder="Search icons" size="sm" className="w-full sm:w-52" value={query} onChange={setQuery} />
+          <SearchField aria-label="Search icons" placeholder="Search icons" size="sm" className="w-52 max-w-full" value={query} onChange={setQuery} />
           <SegmentedControl aria-label="Icon style" selectedKeys={[String(style)]} onSelectionChange={(k) => { const v = [...k][0]; if (v !== undefined) setStyle(Number(v)); }}>
             {STYLES.map((s, i) => <SegmentedControlItem key={s} id={String(i)}>{s}</SegmentedControlItem>)}
           </SegmentedControl>

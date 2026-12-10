@@ -83,7 +83,7 @@ function KpiPair({ items }: { items: Kpi[] }) {
                 <span className="block truncate text-title-lg-strong tabular-nums text-fg" title={text}>
                   <AnimatedNumber value={k.value} format={k.money ? moneyFormat(k.value) : k.value >= 1_000_000 ? { notation: "compact", maximumFractionDigits: 1 } : {}} />
                 </span>
-                <Delta value={k.delta} tail="this month" />
+                <Delta value={k.delta} tail="on Nov" />
               </div>
             </CardPanel>
           );

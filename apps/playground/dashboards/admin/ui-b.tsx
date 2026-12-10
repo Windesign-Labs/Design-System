@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import {
   BarChartIcon, BellIcon, BoxIcon, CreditCardIcon, DownloadIcon, FileTextIcon, FilterIcon, HomeIcon, InfoCircleIcon, SearchIcon, SettingsIcon, TruckIcon, UsersIcon,
-  Avatar, Blockquote, Breadcrumb, BreadcrumbItem, Button, Chip, Code, Dialog, Drawer, Heading, HoverCard, IconButton, Input, Kbd, Link, Meter, NavigationMenu, NavigationMenuItem,
+  Avatar, Blockquote, Breadcrumb, BreadcrumbItem, Button, Chip, Code, Dialog, Drawer, Heading, HoverCard, IconButton, Input, Kbd, Link, Menu, MenuIcon, MenuItem, MenuSection, MenuSeparator, MenuTrigger, Meter, NavigationMenu, NavigationMenuItem,
   NavigationMenuLink, NavigationMenuPanelLink, Pagination, PaginationDots, PillTab, PillTabList, Popover, PopoverTrigger, ProgressBar, ProgressCircle, Prose, SegmentedControl,
   SegmentedControlItem, Select, SelectItem, Spinner, Stepper, Switch, Tab, TabList, TabPanel, Tabs, Text, Tooltip, TooltipTrigger, cx, focusRingNative, toast,
 } from "@agenticuix/react";
 import type { DrawerPlacement } from "@agenticuix/react";
+import { Pressable } from "react-aria-components";
 import { Columns, Group, Sample, swapClass, useSwap } from "./parts";
 import { Logo } from "./shell";
 
@@ -17,24 +18,48 @@ export function NavbarPage() {
   const [tab, setTab] = useState("orders");
   return (
     <div className="flex flex-col gap-4">
-      <Group title="Site navigation" description="Plain links, and entries that open a panel of links. The panel grows from its entry, and moving along the bar slides it.">
-        <div className="flex min-h-72 flex-wrap items-start justify-between gap-4 p-4">
+      <Group title="Site navigation" description="Plain links, and entries that open a panel of links. The panel grows from its entry, and moving along the bar slides it. On a phone the links fold into one menu.">
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4">
           <Logo />
-          <NavigationMenu aria-label="Site">
-            <NavigationMenuLink href="?page=ui-navbar" isCurrent>Overview</NavigationMenuLink>
-            <NavigationMenuItem label="Product" footer={<Link href="?page=cards" variant="standalone">See everything it does</Link>}>
-              <NavigationMenuPanelLink href="?page=tables" icon={BoxIcon} title="Orders" description="Pack, ship and track." />
-              <NavigationMenuPanelLink href="?page=dashboard" icon={BarChartIcon} title="Reports" description="Sales by day, week and month." />
-              <NavigationMenuPanelLink href="?page=account" icon={UsersIcon} title="Customers" description="Who buys, and how often." />
-              <NavigationMenuPanelLink href="?page=ui-progress" icon={TruckIcon} title="Deliveries" description="Routes and drop-offs." />
-            </NavigationMenuItem>
-            <NavigationMenuItem label="Help" columns={1}>
-              <NavigationMenuPanelLink href="?page=ui-accordion" title="Questions" description="Short answers to common ones." />
-              <NavigationMenuPanelLink href="?page=form-vertical" title="Contact" description="Write to the team." />
-            </NavigationMenuItem>
-            <NavigationMenuLink href="?page=ui-footer">Pricing</NavigationMenuLink>
-          </NavigationMenu>
-          <Button variant="primary" size="sm" onPress={() => toast.info("Sign-up is on the Authentication pages")}>Start free</Button>
+          <div className="hidden md:block">
+            <NavigationMenu aria-label="Site">
+              <NavigationMenuLink href="?page=ui-navbar" isCurrent>Overview</NavigationMenuLink>
+              <NavigationMenuItem label="Product" footer={<Link href="?page=cards" variant="standalone">See everything it does</Link>}>
+                <NavigationMenuPanelLink href="?page=tables" icon={BoxIcon} title="Orders" description="Pack, ship and track." />
+                <NavigationMenuPanelLink href="?page=dashboard" icon={BarChartIcon} title="Reports" description="Sales by day, week and month." />
+                <NavigationMenuPanelLink href="?page=account" icon={UsersIcon} title="Customers" description="Who buys, and how often." />
+                <NavigationMenuPanelLink href="?page=ui-progress" icon={TruckIcon} title="Deliveries" description="Routes and drop-offs." />
+              </NavigationMenuItem>
+              <NavigationMenuItem label="Help" columns={1}>
+                <NavigationMenuPanelLink href="?page=ui-accordion" title="Questions" description="Short answers to common ones." />
+                <NavigationMenuPanelLink href="?page=form-vertical" title="Contact" description="Write to the team." />
+              </NavigationMenuItem>
+              <NavigationMenuLink href="?page=ui-footer">Pricing</NavigationMenuLink>
+            </NavigationMenu>
+          </div>
+          <span className="flex items-center gap-2">
+            <Button variant="primary" size="sm" onPress={() => toast.info("Sign-up is on the Authentication pages")}>Start free</Button>
+            <span className="md:hidden">
+              <MenuTrigger>
+                <Pressable><IconButton variant="secondary" size="sm" icon={MenuIcon} aria-label="Open the site menu" /></Pressable>
+                <Menu placement="bottom end">
+                  <MenuItem href="?page=ui-navbar">Overview</MenuItem>
+                  <MenuSection title="Product">
+                    <MenuItem href="?page=tables" icon={BoxIcon}>Orders</MenuItem>
+                    <MenuItem href="?page=dashboard" icon={BarChartIcon}>Reports</MenuItem>
+                    <MenuItem href="?page=account" icon={UsersIcon}>Customers</MenuItem>
+                    <MenuItem href="?page=ui-progress" icon={TruckIcon}>Deliveries</MenuItem>
+                  </MenuSection>
+                  <MenuSection title="Help">
+                    <MenuItem href="?page=ui-accordion">Questions</MenuItem>
+                    <MenuItem href="?page=form-vertical">Contact</MenuItem>
+                  </MenuSection>
+                  <MenuSeparator />
+                  <MenuItem href="?page=ui-footer">Pricing</MenuItem>
+                </Menu>
+              </MenuTrigger>
+            </span>
+          </span>
         </div>
       </Group>
       <Columns>
@@ -229,9 +254,9 @@ export function ProgressPage() {
           </div>
         </Group>
       </Columns>
-      <Group title="Steps" description="Where someone is in a sequence. A finished step can be pressed to go back.">
+      <Group title="Steps" description="Where someone is in a sequence. The line draws forward as each step is finished.">
         <div className="flex flex-col gap-5 p-4">
-          <div className="overflow-x-auto pb-1"><Stepper aria-label="Checkout" steps={CHECKOUT} currentStep={step} onStepChange={setStep} /></div>
+          <div className="overflow-x-auto pb-1"><Stepper aria-label="Checkout" steps={CHECKOUT} currentStep={step} /></div>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" isDisabled={step === "cart"} onPress={() => setStep(CHECKOUT[Math.max(0, CHECKOUT.findIndex((s) => s.id === step) - 1)]!.id)}>Back</Button>
             <Button variant="primary" size="sm" isDisabled={step === "review"} onPress={() => setStep(CHECKOUT[Math.min(CHECKOUT.length - 1, CHECKOUT.findIndex((s) => s.id === step) + 1)]!.id)}>Continue</Button>
@@ -304,17 +329,17 @@ export function TabsPage() {
             </Tabs>
           </div>
         </Group>
-        <Group title="Tabs down the side" description="For settings, where the list of sections is long.">
+        <Group title="With icons and counts" description="An icon names the view; a count says how much is in it.">
           <div className="p-4">
-            <Tabs orientation="vertical" defaultSelectedKey="profile" className="flex gap-6">
-              <TabList aria-label="Settings">
-                <Tab id="profile">Profile</Tab>
-                <Tab id="billing">Billing</Tab>
-                <Tab id="team">Team</Tab>
+            <Tabs defaultSelectedKey="orders">
+              <TabList aria-label="Shop">
+                <Tab id="orders" icon={BoxIcon} count={128}>Orders</Tab>
+                <Tab id="people" icon={UsersIcon} count={312}>Customers</Tab>
+                <Tab id="reports" icon={BarChartIcon}>Reports</Tab>
               </TabList>
-              <TabPanel id="profile" className="min-w-0 flex-1 animate-reveal text-body-sm text-pretty text-fg-secondary outline-none">Your name, photo and contact details.</TabPanel>
-              <TabPanel id="billing" className="min-w-0 flex-1 animate-reveal text-body-sm text-pretty text-fg-secondary outline-none">The card on file and past invoices.</TabPanel>
-              <TabPanel id="team" className="min-w-0 flex-1 animate-reveal text-body-sm text-pretty text-fg-secondary outline-none">Who can sign in, and what each person can do.</TabPanel>
+              <TabPanel id="orders" className="animate-reveal pt-4 text-body-sm text-pretty text-fg-secondary outline-none">128 orders are waiting to be packed.</TabPanel>
+              <TabPanel id="people" className="animate-reveal pt-4 text-body-sm text-pretty text-fg-secondary outline-none">312 new customers this week.</TabPanel>
+              <TabPanel id="reports" className="animate-reveal pt-4 text-body-sm text-pretty text-fg-secondary outline-none">The November report is ready to open.</TabPanel>
             </Tabs>
           </div>
         </Group>

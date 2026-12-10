@@ -4,7 +4,7 @@ import {
   Avatar, Breadcrumb, BreadcrumbItem, Button, ChevronDownIcon, CommandGroup, CommandItem, CommandPalette, IconButton, Kbd, Link, Menu, MenuItem, MenuSection,
   MenuSeparator, MenuTrigger, Popover, PopoverTrigger, SideNavigation, StatusDot, cx, toast, useTheme,
 } from "@agenticuix/react";
-import { APP, NAV, ORDER, USER, pageOf } from "./data";
+import { APP, NAV, ORDER, SECTION_HOME, USER, pageOf } from "./data";
 import type { PageId } from "./data";
 import { HOVER, Tile } from "./parts";
 import { BoxIcon, MailIcon, PackageCheckIcon, UserPlusIcon } from "@agenticuix/react";
@@ -154,17 +154,31 @@ export function TopBar({ go, onMenu, onShowNav, onSearch, withLogo }: { go: (pag
   );
 }
 
+/** The trail back up. On a phone a long one folds its middle levels into a menu. */
+function Trail({ page, fold, className }: { page: PageId; fold?: boolean; className?: string }) {
+  const { title, trail } = pageOf(page);
+  return (
+    <Breadcrumb aria-label="You are here" maxItems={fold && trail.length > 1 ? 2 : undefined} className={className}>
+      <BreadcrumbItem href="?page=dashboard">Dashboard</BreadcrumbItem>
+      {trail.map((t) => {
+        const home = SECTION_HOME[t];
+        return <BreadcrumbItem key={t} href={home && home !== page ? `?page=${home}` : undefined}>{t}</BreadcrumbItem>;
+      })}
+      <BreadcrumbItem current>{title}</BreadcrumbItem>
+    </Breadcrumb>
+  );
+}
+
 /** Where the page sits: the trail back up, then its name. */
 export function PageHeading({ page }: { page: PageId }) {
   const { title, trail } = pageOf(page);
   return (
     <div className="flex min-w-0 flex-col gap-2">
       {trail.length > 0 && (
-        <Breadcrumb aria-label="You are here">
-          <BreadcrumbItem href="?page=dashboard">Dashboard</BreadcrumbItem>
-          {trail.map((t) => <BreadcrumbItem key={t}>{t}</BreadcrumbItem>)}
-          <BreadcrumbItem current>{title}</BreadcrumbItem>
-        </Breadcrumb>
+        <>
+          <Trail page={page} className="hidden sm:flex" />
+          <Trail page={page} fold className="sm:hidden" />
+        </>
       )}
       <h1 className="truncate text-title-lg-strong tracking-tight text-fg" title={title}>{title}</h1>
     </div>

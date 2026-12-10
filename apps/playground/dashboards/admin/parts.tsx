@@ -95,7 +95,7 @@ export function Group({
             {title && <Heading className="truncate text-body-md-strong text-fg" title={typeof title === "string" ? title : undefined}>{title}</Heading>}
             {description && <p className="text-body-sm text-pretty text-fg-secondary">{description}</p>}
           </div>
-          {action && <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>}
+          {action && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{action}</div>}
         </div>
       )}
       <CardPanel className={panelClassName}>{children}</CardPanel>

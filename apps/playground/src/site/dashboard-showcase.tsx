@@ -24,6 +24,7 @@ type Screen = { slug: string; name: string; kind: string; tags: string[]; templa
 
 const SCREENS: Screen[] = [
   { slug: "assistant", name: "Mica", kind: "AI assistant workspace", tags: ["Chat", "Search palette", "Settings"] },
+  { slug: "admin", name: "Fennel", kind: "Admin template, 42 pages", tags: ["Dashboard", "Forms and tables", "Components"] },
   { slug: "wallet", name: "Orbit", kind: "Crypto wallet", tags: ["Area chart", "Coin tiles", "Dialogs"] },
   { slug: "analytics-home", name: "Lumen", kind: "Product analytics home", tags: ["Charts", "World map", "Side navigation"] },
   { slug: "finance", name: "Sprout", kind: "Personal finance", tags: ["Stacked bars", "Goals", "KPI tiles"] },

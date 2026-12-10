@@ -122,8 +122,8 @@ export function BadgesPage() {
           <div className="flex flex-col divide-y divide-line">
             <Sample label="On their own"><Badge>4</Badge><Badge color="primary">12</Badge><Badge>99+</Badge></Sample>
             <Sample label="Beside a label">
-              <Button variant="secondary">Inbox <Badge color="primary">4</Badge></Button>
-              <Button variant="tertiary">Returns <Badge>12</Badge></Button>
+              <Button variant="secondary"><span className="flex items-center gap-2">Inbox <Badge color="primary">4</Badge></span></Button>
+              <Button variant="tertiary"><span className="flex items-center gap-2">Returns <Badge>12</Badge></span></Button>
               <span className="relative flex">
                 <IconButton variant="secondary" icon={BellIcon} aria-label="Notifications, 2 new" />
                 <StatusDot color="red" aria-hidden className="pointer-events-none absolute end-1.5 top-1.5" />
@@ -140,8 +140,8 @@ export function BadgesPage() {
               <span className="flex items-center gap-2 text-body-sm text-fg"><StatusDot color="green" pulse aria-hidden />Live</span>
             </Sample>
             <Sample label="Announcements">
-              <BadgeGroup badge="New" href="?page=tables">Orders can now be exported</BadgeGroup>
-              <BadgeGroup badge="Fixed" color="success" align="trailing" href="?page=ui-alerts">Payout delays are resolved</BadgeGroup>
+              <BadgeGroup badge="New" href="?page=tables" className={HOVER}>Orders can now be exported</BadgeGroup>
+              <BadgeGroup badge="Fixed" color="success" align="trailing" href="?page=ui-alerts" className={HOVER}>Payout delays are resolved</BadgeGroup>
             </Sample>
           </div>
         </Group>
@@ -160,12 +160,11 @@ export function ButtonsPage() {
     <div className="flex flex-col gap-4">
       <Group title="Kinds" description="One primary action per view. The rest step down in weight.">
         <div className="flex flex-col divide-y divide-line">
-          <Sample label="Six kinds">
+          <Sample label="Five kinds">
             <Button variant="primary">Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="tertiary">Tertiary</Button>
             <Button variant="ghost">Ghost</Button>
-            <Button variant="ink">Ink</Button>
             <Button variant="danger">Danger</Button>
           </Sample>
           <Sample label="Disabled">
