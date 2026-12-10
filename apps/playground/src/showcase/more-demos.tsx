@@ -258,8 +258,8 @@ function ProseDemo() {
       </p>
       <h2>Why one typeface</h2>
       <p>
-        Inter sets both headings and interface, so the page reads as one voice; JetBrains Mono marks figures, code and labels such as{" "}
-        <code>Fig. 03.2</code>. Read more in the <a href="/components/typography">typography foundation</a>.
+        Inter sets headings, interface and labels such as Fig. 03.2, so the page reads as one voice; JetBrains Mono is kept for code, like{" "}
+        <code>npm i</code>. Read more in the <a href="/components/typography">typography foundation</a>.
       </p>
       <ul>
         <li>One accent, used for emphasis and selection only.</li>
@@ -802,7 +802,7 @@ export const MORE_ENTRIES: CatalogEntry[] = [
     imports: ["Tour"],
     preview: () => (
       <div className="flex w-64 flex-col overflow-hidden rounded-overlay border glass-panel p-3 shadow-overlay">
-        <span className="font-mono text-caption tracking-wide text-accent-600 uppercase">Step 01 / 03</span>
+        <span className="text-eyebrow uppercase text-accent-600">Step 01 / 03</span>
         <span className="mt-1 text-body-md-strong text-fg">Find anything</span>
         <span className="text-body-sm text-fg-secondary">Search boards, cards and people from here.</span>
         <span className="mt-3 flex justify-end gap-1.5 border-t border-line pt-2.5">

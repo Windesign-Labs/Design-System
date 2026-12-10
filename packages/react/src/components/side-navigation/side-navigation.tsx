@@ -166,7 +166,7 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
         return (
           <div key={section.title ?? i} className="flex flex-col gap-1">
             {section.title && (
-              <h2 id={headingId} className="px-2.5 font-mono text-eyebrow uppercase text-fg-secondary">
+              <h2 id={headingId} className="px-2.5 text-eyebrow uppercase text-fg-tertiary">
                 {section.title}
               </h2>
             )}

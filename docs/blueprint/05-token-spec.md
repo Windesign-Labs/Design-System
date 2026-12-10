@@ -112,7 +112,7 @@ Contrast values are **[Measured]** for the starting palette above using WCAG 2.x
 
 ## 5.4 Typography
 
-Fonts: `font.family.sans` = Inter (or your brand UI face) with a system fallback stack; `font.family.mono` = JetBrains Mono or similar. Enable `font-variant-numeric: tabular-nums` in tables and metrics.
+Fonts: `font.family.sans` = Inter (or your brand UI face) with a system fallback stack; `font.family.mono` = the label face (eyebrows, counts, badges), Inter since Dec 2026; `font.family.code` = JetBrains Mono, for code only. Enable `font-variant-numeric: tabular-nums` in tables and metrics.
 
 The base below is **14px**, which suits dense product UI. If your product is reading-heavy, shift the body styles up one step (16px).
 

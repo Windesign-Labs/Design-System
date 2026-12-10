@@ -311,13 +311,13 @@ function ImageDemo() {
       <Image src={PICTURE} alt="A red sun over two hills" ratio={16 / 10} caption="A landscape in warm light: sun, hills and sky." figureLabel="Fig. 1" />
       <Image src="/does-not-exist.jpg" alt="Harbour at dawn" ratio={16 / 10} caption="A failed load keeps its frame and shows the alt text." figureLabel="Fig. 2" />
       <div className="flex flex-col gap-3 sm:col-span-2">
-        <span className="font-mono text-caption tracking-wide text-fg-secondary uppercase">Landscape</span>
+        <span className="text-eyebrow uppercase text-fg-secondary">Landscape</span>
         <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-4">
           {(["landscape", "photo", "wide", "cinema"] as const).map((ratio) => (
             <Image key={ratio} src={PICTURE} alt="" ratio={ratio} caption={`${ratio} · ${RATIO_LABEL[ratio]}`} />
           ))}
         </div>
-        <span className="mt-2 font-mono text-caption tracking-wide text-fg-secondary uppercase">Square and portrait</span>
+        <span className="mt-2 text-eyebrow uppercase text-fg-secondary">Square and portrait</span>
         <div className="grid grid-cols-3 items-end gap-3 sm:grid-cols-5">
           {(["square", "social", "portrait", "poster", "story"] as const).map((ratio) => (
             <Image key={ratio} src={PICTURE} alt="" ratio={ratio} caption={`${ratio} · ${RATIO_LABEL[ratio]}`} />
@@ -412,7 +412,7 @@ function ResizableDemo({ compact = false }: { compact?: boolean }) {
         ) : (
           <ResizablePanels orientation="vertical" className="h-full">
             <ResizablePanel label="Source" defaultSize={65} minSize={25}>
-              <pre className="p-4 font-mono text-caption text-fg">{`--ds-radius-control-md: 10px;\n--ds-radius-surface: 16px;\n--ds-color-accent-600: cobalt;`}</pre>
+              <pre className="p-4 font-code text-caption text-fg">{`--ds-radius-control-md: 10px;\n--ds-radius-surface: 16px;\n--ds-color-accent-600: cobalt;`}</pre>
             </ResizablePanel>
             <ResizablePanel label="Console" minSize={20}>
               <p className="p-4 font-mono text-caption text-fg-secondary">✓ 598 token tests passed</p>

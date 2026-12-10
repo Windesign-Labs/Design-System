@@ -68,13 +68,13 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   size?: TextSize;
   tone?: TextTone;
   strong?: boolean;
-  /** Set in JetBrains Mono, for figures and identifiers. */
+  /** Set in the label face (Inter, tabular figures), for figures and identifiers. Code uses `Code`. */
   mono?: boolean;
   as?: "p" | "span" | "div" | "small" | "strong" | "em" | "label";
 }
 
 export function Text({ size = "md", tone = "default", strong = false, mono = false, as: Tag = "p", className, ...props }: TextProps) {
-  return <Tag {...props} className={cx(TEXT_SIZE[size][strong ? 1 : 0], TONE[tone], mono && "font-mono", Tag === "p" && "text-pretty", className)} />;
+  return <Tag {...props} className={cx(TEXT_SIZE[size][strong ? 1 : 0], TONE[tone], mono && "font-mono tabular-nums", Tag === "p" && "text-pretty", className)} />;
 }
 
 export function Code({ className, ...props }: HTMLAttributes<HTMLElement>) {

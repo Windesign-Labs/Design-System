@@ -146,12 +146,13 @@
       },
       "mono": {
         "$type": "fontFamily",
-        "$value": "{font.family.jetbrains-mono}"
+        "$value": "{font.family.inter}",
+        "$description": "Labels: eyebrows, kickers, counts, figures and badges (font-mono). Set in Inter since Dec 2026 (Jitu): no monospace face outside code. Code, commands and terminal output use code."
       },
       "code": {
         "$type": "fontFamily",
         "$value": "{font.family.jetbrains-mono}",
-        "$description": "Code samples. Separate from mono so a brand can restyle mono labels and keep code monospaced."
+        "$description": "Code only: code samples, inline code, commands and terminal output (font-code). The one place a monospace face is used."
       },
       "display": {
         "$type": "fontFamily",
@@ -317,12 +318,12 @@
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": "{font.weight.regular}"
+        "$value": "{font.weight.semibold}"
       },
       "tracking": {
         "$type": "dimension",
         "$value": "{font.tracking.eyebrow}",
-        "$description": "The running head above a group: set in the mono face, in capitals. One role instead of copied caption + tracking classes."
+        "$description": "The running head above a group (section label): Inter semibold, in capitals, slightly tracked. One role instead of copied caption + tracking classes."
       }
     },
     "headline-emphasis": {

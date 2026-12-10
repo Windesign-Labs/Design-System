@@ -388,7 +388,7 @@ export const sectionCrumbs = (group: Group): Crumb[] => {
 function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="font-mono text-caption tracking-wide text-fg-secondary uppercase">Details</p>
+      <p className="text-eyebrow uppercase text-fg-tertiary">Details</p>
       <dl className="flex flex-col gap-3 text-body-sm">
         <div className="flex flex-col gap-0.5">
           <dt className="text-fg-secondary">Category</dt>

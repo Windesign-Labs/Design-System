@@ -4,7 +4,7 @@
  *
  *   @import "@agenticuix/styles/fonts.css";
  *
- * Inter for display and interface, JetBrains Mono for code.
+ * Inter for display, interface and labels; JetBrains Mono for code only.
  */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";

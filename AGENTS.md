@@ -126,6 +126,10 @@ consumes them.
       base colour); only neutral surfaces, text greys and borders change, and
       in dark each higher layer is lighter. We take a reference's
       contrast and layering, never its colours.
+    - **Type (T1b):** Inter everywhere, labels included. A section label is
+      `text-eyebrow uppercase` (Inter semibold, 12px, tracked); `font-mono`
+      is the label face and maps to Inter. A monospace face (`font-code`,
+      JetBrains Mono) is only for code, commands and terminal output.
     - **Motion:** only what changed moves; a screen at rest is still; the
       transition matches what changed (cross-fade, grow from trigger, slide).
     - **Check:** blur and grayscale the screenshot; the important thing must

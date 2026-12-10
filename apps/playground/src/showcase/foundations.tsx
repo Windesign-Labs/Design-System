@@ -115,7 +115,7 @@ function Swatch({ token, version }: { token: ColorToken; version: number }) {
         style={{ background: `var(${token.variable})` }}
       />
       <span className="flex min-w-0 flex-col">
-        <code className="truncate font-mono text-body-sm-strong text-fg">{token.name}</code>
+        <code className="truncate font-code text-body-sm-strong text-fg">{token.name}</code>
         <span className="truncate font-mono text-caption text-fg-secondary">{shortValue(value) || token.variable}</span>
       </span>
     </li>
@@ -129,9 +129,9 @@ export function ColorFoundation() {
   return (
     <div className="flex w-full flex-col gap-10 text-start">
       <p className="max-w-prose text-body-md text-fg-secondary">
-        Components use semantic names, never raw colours: <code className="font-mono text-fg">bg-surface</code>,{" "}
-        <code className="font-mono text-fg">text-fg-secondary</code>, <code className="font-mono text-fg">border-line</code>. Each name maps to a{" "}
-        <code className="font-mono text-fg">--ds-*</code> variable that the light and dark themes remap, so switch the theme above and every value below
+        Components use semantic names, never raw colours: <code className="font-code text-fg">bg-surface</code>,{" "}
+        <code className="font-code text-fg">text-fg-secondary</code>, <code className="font-code text-fg">border-line</code>. Each name maps to a{" "}
+        <code className="font-code text-fg">--ds-*</code> variable that the light and dark themes remap, so switch the theme above and every value below
         changes with it.
       </p>
 
@@ -267,7 +267,7 @@ function TypeRow({ name, version }: { name: string; version: number }) {
   return (
     <li className="grid items-baseline gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr]">
       <div className="flex flex-col">
-        <code className="font-mono text-body-sm-strong text-fg">text-{name}</code>
+        <code className="font-code text-body-sm-strong text-fg">text-{name}</code>
         <span className="font-mono text-caption text-fg-secondary tabular-nums">
           {toPx(values.size)} / {toPx(values.lineHeight)} · {values.weight}
         </span>
@@ -290,9 +290,9 @@ export function TypographyFoundation() {
   return (
     <div className="flex w-full flex-col gap-10 text-start">
       <p className="max-w-prose text-body-md text-fg-secondary">
-        Text is set with named styles that bundle size, line height, weight and tracking: <code className="font-mono text-fg">text-body-md</code>, not{" "}
-        <code className="font-mono text-fg">text-sm font-medium</code>. Each style reads its values from{" "}
-        <code className="font-mono text-fg">--ds-text-*</code> tokens.
+        Text is set with named styles that bundle size, line height, weight and tracking: <code className="font-code text-fg">text-body-md</code>, not{" "}
+        <code className="font-code text-fg">text-sm font-medium</code>. Each style reads its values from{" "}
+        <code className="font-code text-fg">--ds-text-*</code> tokens.
       </p>
 
       <section aria-labelledby="type-families" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -301,11 +301,11 @@ export function TypographyFoundation() {
         </h2>
         {[
           { label: "Sans", utility: "font-sans", variable: "--ds-font-family-sans", sample: "Aa Bb Cc 0123" },
-          { label: "Mono", utility: "font-mono", variable: "--ds-font-family-mono", sample: "{ x: 0x1F }" },
+          { label: "Code", utility: "font-code", variable: "--ds-font-family-code", sample: "{ x: 0x1F }" },
         ].map((family) => (
           <div key={family.label} className="flex flex-col gap-3 rounded-2xl bg-sunken p-5">
             <span className="text-body-sm-strong text-fg-secondary">
-              {family.label} · <code className="font-mono">{family.utility}</code>
+              {family.label} · <code className="font-code">{family.utility}</code>
             </span>
             <span className="text-display-sm text-fg" style={{ fontFamily: `var(${family.variable})` }}>
               {family.sample}

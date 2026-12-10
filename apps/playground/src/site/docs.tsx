@@ -275,7 +275,7 @@ export function OnThisPage({ source }: { source: string }) {
   if (headings.length < 3) return null;
   return (
     <aside aria-label="On this page" className="sticky top-24 hidden w-52 shrink-0 self-start xl:block">
-      <p className="mb-3 font-mono text-caption tracking-wide text-fg-secondary uppercase">On this page</p>
+      <p className="mb-3 text-eyebrow uppercase text-fg-tertiary">On this page</p>
       <ul className="flex flex-col gap-2 border-s border-line">
         {headings.map((heading) => (
           <li key={heading.text}>

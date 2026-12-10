@@ -52,7 +52,7 @@ function Tile({ children, title, text }: { children: ReactNode; title: string; t
 
 const Row = ({ children, cols = "sm:grid-cols-3" }: { children: ReactNode; cols?: string }) => <div className={cx("grid grid-cols-2 gap-3", cols)}>{children}</div>;
 const P = ({ children }: { children: ReactNode }) => <p className="max-w-prose text-body-sm text-pretty text-fg-secondary [&_b]:text-fg">{children}</p>;
-const K = ({ children }: { children: ReactNode }) => <code className="rounded-[5px] bg-muted px-1 font-mono text-caption text-fg">{children}</code>;
+const K = ({ children }: { children: ReactNode }) => <code className="rounded-[5px] bg-muted px-1 font-code text-caption text-fg">{children}</code>;
 
 function List({ items, ok = true }: { items: ReactNode[]; ok?: boolean }) {
   const Mark = ok ? iconNamed("stroke", "check") : iconNamed("stroke", "close");
