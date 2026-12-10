@@ -216,10 +216,14 @@ export function MonthCalendar({ events = DEMO_EVENTS, defaultDate, onSelectDate,
                       </span>
                       {grid
                         ? dayEvents.slice(0, shown).map((e) => (
-                            <span key={e.id} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-1.5 py-0.5 text-caption-strong text-fg shadow-raised max-sm:hidden">
-                              <span aria-hidden className={cx("size-1.5 shrink-0 rounded-full", DOT[e.category ?? "work"])} />
-                              <span className="min-w-0 flex-1 truncate">{e.title}</span>
-                              {e.time && <span className="shrink-0 text-caption text-fg-tertiary tabular-nums max-lg:hidden">{e.time}</span>}
+                            // One line tall and clipped: in a narrow day the time wraps under the title and is cut off,
+                            // so the title keeps the row instead of shrinking to a letter.
+                            <span key={e.id} title={e.time ? `${e.title}, ${e.time}` : e.title} className="box-content flex h-4 shrink-0 flex-wrap content-start items-center gap-x-1.5 overflow-hidden rounded-md border border-line bg-surface px-1.5 py-0.5 text-caption-strong text-fg shadow-raised max-sm:hidden">
+                              <span className="flex h-4 min-w-16 flex-1 items-center gap-1.5">
+                                <span aria-hidden className={cx("size-1.5 shrink-0 rounded-full", DOT[e.category ?? "work"])} />
+                                <span className="min-w-0 flex-1 truncate">{e.title}</span>
+                              </span>
+                              {e.time && <span className="flex h-4 shrink-0 items-center text-caption text-fg-tertiary tabular-nums">{e.time}</span>}
                             </span>
                           ))
                         : dayEvents.slice(0, shown).map((e) => (
