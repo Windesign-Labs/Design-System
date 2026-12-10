@@ -4,6 +4,57 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## 0.3.7 (2026-12-10)
+
+All five packages are on one version again. The CLI registry and the MCP data
+carry the new component source.
+
+### Calendars
+
+- `Schedule` can draw events as neutral cards: `appearance="card"` puts a
+  surface card on a sunken grid, with a small dot for the kind of event in
+  place of a coloured fill. The tinted blocks stay the default.
+- `Schedule` outlines the open event with `selectedId`, and an empty slot can
+  open a menu with `slotMenu` (the slot is held as a dashed block while the
+  menu is open). New type: `ScheduleSlot`.
+- `MonthCalendar` has a ruled look, `variant="grid"`: every day is ruled off
+  and events are rows with a dot and a time. `showAgenda={false}` hides the
+  list under the month, and a press on the selected day is reported again
+  through `onSelectDate`, so a page can open that day in a drawer.
+
+### Height never jumps
+
+- New `SmoothHeight` and `useSmoothHeight`: a box eases to the height of its
+  content, so a filter, a search or a page change no longer steps the card.
+- New `rowPresence()`: rows that join or leave a list grow and shrink.
+- `Expand` keeps its last children while it closes. `TreeView` rows animate
+  height only, so a removed row does not jump at the end.
+
+### Charts
+
+- Hover lights one mark at a time: only the bar, slice or point under the
+  pointer is lit and the rest fade, with no blink in the gaps between marks
+  (`useMarkFocus`, and `useSeriesState` for whole lines and areas).
+  `ChartTooltip` takes `focusKey` to show the hovered mark alone. The fade is
+  200ms.
+
+### Controls and type
+
+- One height scale for every base control (40, 36, 24): `SegmentedControl`
+  gains a `size` prop (md 40, sm 36), and `ToggleButtonGroup`, the
+  `DatePicker` trigger, `PillTab` and a one-row `Textarea` now sit on it.
+  `Pagination` arrows and page cells share one 40px height.
+- Labels are Inter everywhere. `font-mono` now maps to Inter and `font-code`
+  (JetBrains Mono) is the only monospace face, for code. `text-eyebrow` is
+  semibold.
+
+### Tokens
+
+- Pop colours for decoration: pink, orange, yellow, lime, cyan and violet,
+  each with a fill, its ink, a soft tint and its text (`bg-pop-*`,
+  `text-on-pop-*`, `bg-pop-*-soft`, `text-pop-*-text`). The fill is the same in
+  light and dark. No existing token changed.
+
 ## agenticuix 0.3.6 (2026-12-10)
 
 - The setup questions are now a clear numbered list, the same in the terminal

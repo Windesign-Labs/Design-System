@@ -61,7 +61,7 @@ async function runPro(cwd, configDir, ...args) {
 /** A project that already has every package, so `add` never calls a package manager. */
 function project() {
   const dir = mkdtempSync(join(tmpdir(), "windesign-cli-"));
-  const deps = { react: "^19.2.0", "react-dom": "^19.2.0", tailwindcss: "^4.1.0", "@agenticuix/styles": "^0.1.0" };
+  const deps = { react: "^19.2.0", "react-dom": "^19.2.0", tailwindcss: "^4.1.0", "@agenticuix/styles": "^0.3.0" };
   writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "app", dependencies: deps }));
   mkdirSync(join(dir, "src"));
   writeFileSync(join(dir, "src/index.css"), '@import "tailwindcss";\n');

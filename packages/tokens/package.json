@@ -1,6 +1,6 @@
 {
   "name": "@agenticuix/tokens",
-  "version": "0.3.0",
+  "version": "0.3.7",
   "description": "Design tokens (DTCG JSON) built to CSS custom properties and flat JSON.",
   "keywords": [
     "design-tokens",
