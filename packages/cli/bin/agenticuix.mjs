@@ -17,6 +17,7 @@
 // imports work, and any npm packages it uses are installed. Styling still
 // comes from @agenticuix/styles, which `init` sets up.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
@@ -76,6 +77,8 @@ ${bold("Usage")}
   npx agenticuix@latest setup                Answer (or re-answer) the setup questions: corners, brand colour, logo, fonts, themes
   npx agenticuix@latest add <name...>        Copy components (and what they need) into your project
   npx agenticuix@latest list [search]        Show what you can add
+  npx agenticuix@latest rules                Print every rule an AI agent must follow (read before any UI work)
+  npx agenticuix@latest lint [dir...]        Reuse gate: fail on hand-made controls, raw colours and screens without Agentic DS components
   npx agenticuix@latest login <key>          Activate Agentic DS Pro on this computer
   npx agenticuix@latest logout               Release this computer's Pro seat
   npx agenticuix@latest whoami               Show the licence on this computer
@@ -792,6 +795,70 @@ Then:
    once, when the first screen is ready to review, of what is still in
    \`later\`.`;
 
+/**
+ * The build rules every agent follows on every UI task, free or Pro. They sit
+ * inline in AGENTS.md, CLAUDE.md and .cursor/rules, not behind a pointer to
+ * another file, because an agent that skips the rules folder (Codex did) still
+ * reads these. Principles U1 to U8 in rules/principles.md are the long form.
+ */
+const BUILD_BLOCK = `### Every UI task: build with Agentic DS components (strict)
+
+This applies to every screen, redesign, screenshot conversion and fix, in any
+agent. A screen made of raw HTML and Tailwind is a failed task even when it
+looks right. If you notice you skipped a step, say so plainly and redo it.
+
+0. **Read the rules first.** At the start of every session, run
+   \`npx agenticuix@latest rules\` and read the whole output. \`npx agenticuix
+   lint\` fails until you have.
+
+1. **Find.** The full catalogue is in \`.windesign/components.md\` (names,
+   what each does, the add command and the import line). Also
+   \`npx agenticuix@latest list <word>\`, or the MCP's \`search_components\`.
+2. **Map before you code.** For a screenshot or reference, write a component
+   map first: each region (side bar, account menu, header, metric cards,
+   filters, board columns, settings panel, fields) and the component that
+   builds it. Prefer whole blocks over assembling parts: \`sidebar\`
+   (DashboardSidebar, with its account menu), \`stat-cards\`,
+   \`KanbanBoard\`, \`settings-modal\`, \`data-table\`. Show the map in
+   your plan.
+3. **Add, never rebuild.** \`npx agenticuix@latest add <names…> --yes\`,
+   then import from the paths it prints. Never write a raw \`<button>\`,
+   \`<input>\`, \`<select>\`, \`<textarea>\` or \`<dialog>\`, a
+   hand-written \`role="menu"\`, \`"tab"\` or \`"option"\`, or a local
+   \`…Button\`, \`…Menu\`, \`…Card\` look-alike. If a component almost
+   fits, use its props and variants; if none fits, say so and ask.
+4. **Style through tokens.** Semantic utilities only (\`bg-canvas\`,
+   \`bg-surface\`, \`bg-muted\`, \`text-fg\`, \`text-fg-secondary\`,
+   \`border-line\`, \`accent-600\`): no hex, no Tailwind palette classes
+   (\`bg-zinc-900\`), no \`dark:\`, no \`p-[13px]\`-style values. Cards and
+   columns are \`<Card variant="framed">\` with \`<CardPanel>\` inside.
+5. **UX rules** (principles U2 to U8):
+   - **Selected mark at the end.** In menus, pickers and lists the icon and
+     label start at the same place on every row; the tick goes at the end of
+     the row, never in front of the icon.
+   - **Menus open down, or beside.** Below the trigger, start-aligned. A
+     trigger at the bottom of a side bar opens beside it
+     (\`placement="end bottom"\`). Never force \`top\`; never cover the nav
+     it came from. One job per menu: an account menu holds profile, settings
+     and sign out, not a theme picker and a workspace list.
+   - **Every surface shows in both themes.** A column, stage or panel must
+     differ from what it sits on. \`bg-sunken\` on \`bg-canvas\` is the same
+     colour in light: use the framed shell and panel order. Look at light and
+     dark separately.
+   - **Hover takes the control's shape.** Rounded control, rounded hover;
+     round avatar or icon button, round hover. Never a square fill.
+   - **One field, one edge.** A visible label and one \`Input\`; never an
+     input inside another bordered box.
+   - **Keep the reference's density.** Same information, order and number of
+     controls. Don't add labels, captions, helper rows, extra sections or a
+     card around each control. Section headers stay small headings with a
+     chevron, not full-width bordered buttons. Compare yours with the
+     reference side by side: if yours has more boxes or more lines per
+     control, it fails.
+6. **Gate.** \`npx agenticuix@latest lint\` must print 0 issues before you
+   show anything. Fix findings by rebuilding with components, never by
+   hiding them.`;
+
 const AGENTS_START = "<!-- windesign-rules:start -->";
 const AGENTS_END = "<!-- windesign-rules:end -->";
 const agentsBlock = (pro) => `${AGENTS_START}
@@ -802,28 +869,39 @@ coding agent (Claude Code, Codex, Cursor, Copilot, Windsurf…): they all read
 this file.
 
 ${SETUP_BLOCK}
+
+${BUILD_BLOCK}
 ${pro ? `
 ### Every build
 
-Before building any UI, follow the design-team rules in \`.windesign/rules/\`
-(start with README.md):
+Before building any UI, follow the design-team rules in \`.windesign/rules/\`:
+
+0. **Read the rules.** Run \`npx agenticuix@latest rules\` and read the whole
+   output at the start of every session. \`npx agenticuix lint\` fails until
+   you have.
 
 1. **Ask first.** If \`windesign.json\` has \`"confirmed": false\`, ask the rest
    of the intake questions (\`.windesign/rules/intake.md\`), starting with "Do
    you want to revamp an existing product, or create a new one for now?",
    then customizations, density and deploy target. The setup questions above
    are part of it: skip the ones already answered. Save the answers there.
-2. **Reuse** components from Agentic DS; never hand-build a look-alike.
+2. **Reuse**: the strict build steps above, \`npx agenticuix lint\` at 0.
 3. **Design principles** in \`.windesign/rules/principles.md\`: neutral
    surfaces stepped by tone, one accent in few places, bright chart colours,
    soft status chips, no sticky top bar unless a reference has one.
 4. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
 5. **After every deploy** run \`npx agenticuix check <url>\` and fix every
-   failure (\`.windesign/rules/visual-qa.md\`).
-6. Work through the roles and gates in \`.windesign/rules/team.md\`.
+   failure (\`.windesign/rules/visual-qa.md\`). It opens every menu and
+   hovers every control, so the UX rules above are checked too.
+6. **Work as the design team** (\`.windesign/rules/team.md\`). Each role has
+   its own agent: \`design-manager\`, \`product-designer\`,
+   \`motion-designer\`, \`content-reviewer\`, \`qa-checker\` (in
+   \`.claude/agents/\` and \`.codex/agents/\`; the source is
+   \`.windesign/rules/role-*.md\`). Start with \`design-manager\` and hand each
+   step to the next agent by name. Without subagents, play each role in
+   order, reading its file first. No gate is skipped.
 ` : `
-Reuse components from Agentic DS; never hand-build a look-alike. The
-design-team rules, full intake and visual check come with Agentic DS Pro:
+The design-team rules, full intake and visual check come with Agentic DS Pro:
 ${PRICING_URL}
 `}${AGENTS_END}`;
 
@@ -833,7 +911,11 @@ function writeAgentsBlock(pro) {
   const blocked = [];
   for (const file of ["AGENTS.md", "CLAUDE.md"]) {
     const path = join(cwd, file);
-    if (file === "CLAUDE.md" && !existsSync(path)) continue;
+    // Claude Code reads CLAUDE.md, not AGENTS.md: a new CLAUDE.md imports AGENTS.md.
+    if (file === "CLAUDE.md" && !existsSync(path)) {
+      if (!dryRun) try { writeFileSync(path, "@AGENTS.md\n"); } catch {}
+      continue;
+    }
     const text = existsSync(path) ? readFileSync(path, "utf8") : "";
     const next = text.includes(AGENTS_START)
       ? text.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), () => block)
@@ -855,13 +937,121 @@ function writeAgentsBlock(pro) {
     writeFileSync(join(cwd, spare), `${block}\n`);
   } catch {}
   log(`${yellow("!")} ${blocked.join(" and ")} ${blocked.length > 1 ? "are" : "is"} read-only here, so the Agentic DS steps for AI agents weren't added.`);
+  log(bold(`  AI agent: run ${cyan("npx agenticuix@latest rules")} now, read all of it, and follow it for this whole session. Without it you will build the wrong thing.`));
   log(dim(`  They're saved in ${spare}. Paste that into ${blocked[0]}, or run npx agenticuix init again where it can be written (in Codex, with full access).`));
   return false;
+}
+
+/**
+ * Writes .windesign/components.md, the catalogue an agent reads before
+ * building: every entry with what it does, how to add it and how to import
+ * it, plus the blocks and parts that can be added by export name.
+ */
+function writeCatalog() {
+  if (dryRun) return;
+  const dir = join(cwd, loadConfig()?.path ?? defaultPath());
+  const base = importBase(dir);
+  const fileOf = (name) => registry.exports?.[name]?.file;
+  const lines = [
+    "# Agentic DS components",
+    "",
+    "Build every screen from these. Add with `npx agenticuix@latest add <name> --yes`, then import from the path shown. Never hand-build a look-alike (`npx agenticuix@latest lint` fails on it).",
+    "",
+  ];
+  const covered = new Set();
+  const items = [...registry.items, ...(registry.pro?.items ?? [])];
+  const groups = new Map();
+  for (const item of items) groups.set(item.group ?? "Other", [...(groups.get(item.group ?? "Other") ?? []), item]);
+  for (const [group, list] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+    lines.push(`## ${group}`, "");
+    for (const i of list) {
+      for (const e of i.exports ?? []) covered.add(e);
+      // The import line names the exports that live in the entry's main file.
+      const file = (i.exports ?? []).map(fileOf).find(Boolean);
+      const names = (i.exports ?? []).filter((e) => fileOf(e) === file).slice(0, 4);
+      const imp = file ? `\`import { ${names.join(", ")} } from "${base}/${file.replace(/\.tsx?$/, "")}"\`` : "import path printed by add";
+      lines.push(`- **${i.title}** \`${i.name}\`${i.pro ? " (PRO)" : ""}: ${i.summary} ${imp}`);
+    }
+    lines.push("");
+  }
+  const parts = Object.entries(registry.exports ?? {}).filter(([name, e]) => !covered.has(name) && !/(?:Icon|Props|Context|Value|Options|Type)$/.test(name) && /^[A-Z]/.test(name) && /^(blocks|components)\//.test(e.file ?? ""));
+  if (parts.length) {
+    lines.push("## Blocks and parts (add by export name)", "");
+    for (const [name, e] of parts) lines.push(`- \`${name}\`: \`npx agenticuix@latest add ${name}\`, \`import { ${name} } from "${base}/${e.file.replace(/\.tsx?$/, "")}"\``);
+    lines.push("");
+  }
+  mkdirSync(join(cwd, ".windesign"), { recursive: true });
+  writeFileSync(join(cwd, ".windesign/components.md"), `${lines.join("\n")}\n`);
+  // Cursor reads .cursor/rules, not AGENTS.md, in some setups: give it the same build rules, always applied.
+  try {
+    mkdirSync(join(cwd, ".cursor/rules"), { recursive: true });
+    writeFileSync(join(cwd, ".cursor/rules/agentic-ds.mdc"), `---\ndescription: Agentic DS build rules. Always apply when writing or editing UI code.\nalwaysApply: true\n---\n\n${BUILD_BLOCK}\n`);
+  } catch {}
+}
+
+/** The rule files in .windesign/rules, in reading order. */
+const RULE_ORDER = ["README.md", "team.md", "principles.md", "visual-qa.md", "motion.md", "new-component.md", "intake.md"];
+function ruleFiles() {
+  const dir = join(cwd, ".windesign/rules");
+  if (!existsSync(dir)) return [];
+  const all = readdirSync(dir).filter((f) => f.endsWith(".md"));
+  const rank = (f) => (RULE_ORDER.includes(f) ? RULE_ORDER.indexOf(f) : f.startsWith("role-") ? 50 : 40);
+  return all.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)).map((f) => ({ file: f, text: readFileSync(join(dir, f), "utf8") }));
+}
+/** A fingerprint of the rules an agent must read: the build rules plus every rule file. */
+const rulesHash = () => createHash("sha256").update(BUILD_BLOCK).update(ruleFiles().map((r) => r.file + r.text).join("\n")).digest("hex").slice(0, 16);
+
+/** Splits a role file's "---" front matter (name, description) from its body. */
+function parseRole(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) return null;
+  const meta = Object.fromEntries(m[1].split("\n").map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((x) => [x[1], x[2].trim()]));
+  return meta.name && meta.description ? { ...meta, body: m[2].trim() } : null;
+}
+
+/**
+ * Installs each design-team role (rules/role-*.md) as a subagent: Claude Code
+ * reads .claude/agents/<name>.md, Codex reads .codex/agents/<name>.toml. The
+ * design manager hands each step to them by name.
+ */
+function installRoleAgents() {
+  const roles = ruleFiles().filter((r) => r.file.startsWith("role-")).map((r) => parseRole(r.text)).filter(Boolean);
+  if (!roles.length || dryRun) return 0;
+  const toml = (v) => `"""\n${v.replace(/\\/g, "\\\\").replace(/"""/g, '\\"\\"\\"')}\n"""`;
+  for (const role of roles) {
+    try {
+      mkdirSync(join(cwd, ".claude/agents"), { recursive: true });
+      writeFileSync(join(cwd, ".claude/agents", `${role.name}.md`), `---\nname: ${role.name}\ndescription: ${role.description}\n---\n\n${role.body}\n`);
+    } catch {}
+    try {
+      mkdirSync(join(cwd, ".codex/agents"), { recursive: true });
+      writeFileSync(join(cwd, ".codex/agents", `${role.name}.toml`), `name = ${JSON.stringify(role.name)}\ndescription = ${JSON.stringify(role.description)}\ndeveloper_instructions = ${toml(role.body)}\n`);
+    } catch {}
+  }
+  return roles.length;
+}
+
+/** agenticuix rules: prints every rule an agent must follow and records that they were read. */
+function printRules() {
+  const files = ruleFiles();
+  log(`# Agentic DS rules: read all of this before any UI work\n`);
+  log(BUILD_BLOCK);
+  if (files.length) for (const { file, text } of files) log(`\n\n<!-- .windesign/rules/${file} -->\n\n${text.trim()}`);
+  else log(`\n\nThe design-team rules (roles, intake, principles, visual check) come with Agentic DS Pro: ${PRICING_URL}`);
+  log(`\n\n# End of the rules. Follow them for this whole session. Run \`npx agenticuix@latest lint\` before showing any screen.`);
+  const config = loadConfig();
+  if (config && !dryRun) {
+    try {
+      writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...config, rulesRead: { at: new Date().toISOString(), hash: rulesHash() } }, null, 2)}\n`);
+    } catch {}
+  }
 }
 
 /** Puts the design-team rules (Agentic DS Pro) in .windesign/rules and points AGENTS.md (and CLAUDE.md, if there is one) at them. */
 async function installRules() {
   const lic = licence();
+  writeCatalog();
+  if (!dryRun) log(`${green("✓")} Component catalogue for AI agents in ${bold(".windesign/components.md")}, build rules in ${bold(".cursor/rules/agentic-ds.mdc")}`);
   if (!lic) {
     if (writeAgentsBlock(false)) log(`${green("✓")} Setup steps for AI agents in ${bold("AGENTS.md")}`);
     log(dim(`  The design-team rules, intake and visual check for AI agents come with Agentic DS Pro: ${PRICING_URL}`));
@@ -874,6 +1064,8 @@ async function installRules() {
   }
   const linked = writeAgentsBlock(true);
   log(`${green("✓")} Design-team rules in ${bold(".windesign/rules")}${linked ? ", linked from AGENTS.md" : ""}`);
+  const roles = installRoleAgents();
+  if (roles) log(`${green("✓")} ${roles} design-team agents (manager, designer, motion, content, QA) in ${bold(".claude/agents")} and ${bold(".codex/agents")}`);
 }
 
 /** The <html> attributes for a corner option. */
@@ -1096,6 +1288,7 @@ async function init({ quiet = false } = {}) {
   // Last, so an AI agent reading the output sees it: ask the setup questions now.
   if (!projectAnswers.setupDone) setupForAgent();
   else if (!quiet) log(`\nNext: ${cyan("npx agenticuix@latest add button")}\n`);
+  log(bold(`AI agent: before any UI work, run ${cyan("npx agenticuix@latest rules")} and read all of it.`));
   return config;
 }
 
@@ -1179,7 +1372,9 @@ async function add() {
     }
     for (const [file, exported] of byFile) log(`  import { ${exported.join(", ")} } from "${base}/${file.replace(/\.tsx?$/, "")}";`);
   }
-  log(`\nThey're your files now: change them as you like. Docs: ${own.homepage}\n`);
+  log(`\nThey're your files now: change them as you like. Docs: ${own.homepage}`);
+  // Agents read command output even when they skip files: repeat the rules that matter most.
+  log(dim(`\nAI agents: build only from these components (no raw <button>/<input>, no hex or palette classes). Tick at the end of a row, menus open down or beside, every surface visible in both themes, round hovers, one edge per field, keep the reference's density. Read all rules: npx agenticuix@latest rules. Before showing work: npx agenticuix@latest lint.\n`));
 }
 
 /* ── list ───────────────────────────────────────────────────────────────── */
@@ -1231,6 +1426,22 @@ else if (command === "intake") {
   applySetup(answers);
   if (answers.setupDone) log(`${green("✓")} Saved the setup answers in ${CONFIG}`);
   else setupForAgent();
+} else if (command === "rules") {
+  printRules();
+} else if (command === "lint" || command === "reuse") {
+  // Free: the reuse gate every builder runs before showing work.
+  const { runLint } = await import("./lint.mjs");
+  const roots = names.length ? names : ["src", "app", "pages", "components"].filter((d) => existsSync(join(cwd, d)));
+  const cfg = loadConfig();
+  const code = runLint({
+    cwd,
+    rules: cfg ? { expected: rulesHash(), read: cfg.rulesRead?.hash } : undefined,
+    roots: roots.length ? roots : ["."],
+    componentsDir: (option("path") ?? loadConfig()?.path ?? defaultPath()).replace(/^\.\//, "").replace(/\/$/, ""),
+    log,
+    paint: { bold, dim, green, yellow, red, cyan },
+  });
+  process.exit(code);
 } else if (command === "check") {
   const lic = needLicence("The visual check is");
   const { data } = await server("/v1/license/status", {

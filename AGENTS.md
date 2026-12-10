@@ -124,3 +124,21 @@ consumes them.
       transition matches what changed (cross-fade, grow from trigger, slide).
     - **Check:** blur and grayscale the screenshot; the important thing must
       still stand out.
+13. **UX rules (principles U1 to U8).** Components ship the right behaviour,
+    and agents keep it:
+    - **Selected mark at the end.** Menus, pickers and lists keep icon and
+      label at the same start on every row; the tick sits at the end of the
+      row (`Menu`, `Select`, `ComboBox` do this).
+    - **Menus open down, or beside.** `Menu` opens `bottom start` by default;
+      a trigger at the bottom of a side bar uses `placement="end bottom"`.
+      Never force `top`.
+    - **Every surface shows in both themes.** In light `bg-sunken` and
+      `bg-canvas` are the same colour (`paper.50`), so a sunken box on the
+      canvas vanishes. Columns and stages are framed shells
+      (`bui-card-framed`) with panels inside (`bui-card-panel`).
+    - **Hover takes the control's shape**, **one field has one edge**, and a
+      redesign **keeps the reference's density**.
+    - In apps, `npx agenticuix lint` is the reuse gate (free) and
+      `npx agenticuix check <url>` opens every menu and hovers every control
+      to check these (`menu-upward`, `tick-first`, `faint-surface`,
+      `nested-field`, `hover-square`).
