@@ -1,9 +1,9 @@
 import { createContext, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AnimatedNumber, Card, CardPanel, CardTitle, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, seriesColor, toast } from "@agenticuix/react";
+import { AnimatedNumber, Card, CardPanel, CardTitle, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, toast } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
-import { Change, HOVER, Tile, numFormat, swapClass, useSwap } from "./parts";
+import { Change, HOVER, Tile, numFormat, swapClass, useSwap, seriesColor } from "./parts";
 
 /* Parts the pages share: the header's action slot, KPI rows, figures, rings and heat grids. */
 

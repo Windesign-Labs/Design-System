@@ -462,6 +462,141 @@
         }
       }
     },
+    "pop": {
+      "$description": "Bright colours for decoration: icon tiles, category blocks, pictures and highlights. Always pair a solid with its on-solid ink and a soft with its text. They are not for data series (use color.chart) and not for status.",
+      "pink": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.pink.400}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.pink.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.pink.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.pink.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      },
+      "orange": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.orange.400}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.orange.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.orange.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      },
+      "yellow": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.yellow.300}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.yellow.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.yellow.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.yellow.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      },
+      "lime": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.lime.400}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.lime.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.lime.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.lime.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      },
+      "cyan": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.cyan.400}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.cyan.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.cyan.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.cyan.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      },
+      "violet": {
+        "solid": {
+          "$type": "color",
+          "$value": "{color.violet.400}",
+          "$description": "Bright fill. The same value in light and dark."
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.violet.950}",
+          "$description": "Text and icons on the bright fill. Passes 4.5:1."
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.violet.100}",
+          "$description": "Soft tint of the same hue."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.violet.700}",
+          "$description": "Text and icons on the soft tint or on a surface. Passes 4.5:1."
+        }
+      }
+    },
     "overlay": {
       "scrim": {
         "$type": "color",

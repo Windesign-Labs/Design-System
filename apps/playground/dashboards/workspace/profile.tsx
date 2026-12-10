@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   EditIcon, ShareIcon,
-  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, Textarea, cx, quietAxis, seriesColor,
+  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, Textarea, cx, quietAxis,
 } from "@agenticuix/react";
 import { USER } from "./data";
 import { Pager } from "./health";
 import { Facts, Figure, Heat, Legend, Seg, mix, sample } from "./kit";
-import { ACTIVE_DOT, BAR_CURSOR, CURSOR, DRAW, GRID, Head, SCALE, TICK, num, swapClass, useSwap } from "./parts";
+import { ACTIVE_DOT, BAR_CURSOR, CURSOR, DRAW, GRID, Head, SCALE, TICK, num, swapClass, useSwap, seriesColor } from "./parts";
 import { Picture } from "./chat-widgets";
 
 /* Profile: one member's page, with what they did and what their agents did for them. */
@@ -31,7 +31,7 @@ function Contributions() {
       </Head>
       <CardPanel className="flex flex-col gap-5 p-4">
         <Facts items={[{ label: "Projects", value: "12" }, { label: "Tickets closed", value: num(318 * SCALE) }, { label: "Reviews", value: num(146 * SCALE) }, { label: "Current streak", value: `${streak} days` }]} />
-        <Heat values={values} series={3} label={`${num(sum)} contributions in the last ${span} weeks.`} describe={(i) => `${day(i)}: ${values[i] ? `${num(values[i]!)} contributions` : "nothing"}`} summary={`About ${num(Math.round(sum / Number(span)))} a week. Hover a day to see it.`} />
+        <Heat values={values} series={4} label={`${num(sum)} contributions in the last ${span} weeks.`} describe={(i) => `${day(i)}: ${values[i] ? `${num(values[i]!)} contributions` : "nothing"}`} summary={`About ${num(Math.round(sum / Number(span)))} a week. Hover a day to see it.`} />
       </CardPanel>
     </Card>
   );

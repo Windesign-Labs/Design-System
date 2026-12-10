@@ -2,10 +2,10 @@ import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   CalendarCheckIcon, ClockIcon, CoinsIcon, ForkKnifeIcon, GlobeIcon, MapPinIcon, NavigationIcon, PhoneIcon, QuoteOpenIcon, ShareIcon, StarSolidIcon, TicketIcon, WalkIcon,
-  Badge, Button, Card, CardPanel, Chip, IconButton, RatingValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tag, TagGroup, cx, promptArt, toast,
+  Badge, Button, Card, CardPanel, Chip, IconButton, RatingValue, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tag, TagGroup, cx, toast,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
-import { HOVER, swapClass, useSwap } from "./parts";
+import { HOVER, popArt, swapClass, useSwap } from "./parts";
 
 /* What an answer in a chat can carry besides words: a map with places, a comparison, one place in full. */
 
@@ -38,7 +38,7 @@ const act = (id: ActionId, name: string) => toast.success(ACTIONS[id].done(name)
 
 /** A picture standing in for a photo: one colour per name, so each place keeps its own. */
 export function Picture({ name, className }: { name: string; className?: string }) {
-  return <span aria-hidden className={cx("block shrink-0 rounded-item", className)} style={{ background: promptArt(name) }} />;
+  return <span aria-hidden className={cx("block shrink-0 rounded-item", className)} style={{ background: popArt(name) }} />;
 }
 
 /* -------------------------------------------------------------------- map */

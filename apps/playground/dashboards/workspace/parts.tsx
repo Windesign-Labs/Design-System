@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowDownIcon, ArrowUpIcon, CardTitle, MinusIcon, cx, duration, seriesColor } from "@agenticuix/react";
+import { ArrowDownIcon, ArrowUpIcon, CardTitle, MinusIcon, cx, duration, seriesColor as systemSeries } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 
 /** Colour and wash ease in and out; nothing snaps. */
@@ -74,14 +74,45 @@ export function Change({ value, invert = false, className }: { value: number; in
   );
 }
 
-/** An icon on a soft tile of one series colour: the same hue in light and dark. */
-export function Tile({ icon: Icon, series, size = "md" }: { icon: IconComponent; series: number; size?: "sm" | "md" }) {
+/* Cedar's colours. Data marks take the system's nine series colours, in Cedar's
+   own order so the bright ones lead: violet, orange, sky, pink, amber, green.
+   Everything that is decoration (icon tiles, pictures, the cover) takes the pop
+   colours, each bright fill with its own ink. */
+const ORDER = [3, 2, 4, 5, 7, 6, 1, 8, 9];
+export const seriesColor = (n: number) => systemSeries(ORDER[(((n - 1) % 9) + 9) % 9]!);
+
+export type Pop = "pink" | "orange" | "yellow" | "lime" | "cyan" | "violet";
+export const POPS: Pop[] = ["pink", "orange", "yellow", "lime", "cyan", "violet"];
+/** The bright fill with its ink, and the soft tint with its text. */
+export const POP: Record<Pop, { solid: string; soft: string }> = {
+  pink: { solid: "bg-pop-pink text-on-pop-pink", soft: "bg-pop-pink-soft text-pop-pink-text" },
+  orange: { solid: "bg-pop-orange text-on-pop-orange", soft: "bg-pop-orange-soft text-pop-orange-text" },
+  yellow: { solid: "bg-pop-yellow text-on-pop-yellow", soft: "bg-pop-yellow-soft text-pop-yellow-text" },
+  lime: { solid: "bg-pop-lime text-on-pop-lime", soft: "bg-pop-lime-soft text-pop-lime-text" },
+  cyan: { solid: "bg-pop-cyan text-on-pop-cyan", soft: "bg-pop-cyan-soft text-pop-cyan-text" },
+  violet: { solid: "bg-pop-violet text-on-pop-violet", soft: "bg-pop-violet-soft text-pop-violet-text" },
+};
+/** The pop colour nearest each of Cedar's series, so a tile sits with the chart it stands for. */
+const SERIES_POP: Pop[] = ["violet", "orange", "cyan", "pink", "yellow", "lime", "cyan", "pink", "orange"];
+export const popOf = (series: number) => SERIES_POP[(((series - 1) % 9) + 9) % 9]!;
+
+const hash = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0; return h; };
+/** A stand-in picture: two pop colours and a light patch, always the same for one name. */
+export function popArt(name: string) {
+  let h = hash(name);
+  const next = () => { h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return h / 4294967296; };
+  const a = Math.floor(next() * POPS.length), b = (a + 1 + Math.floor(next() * (POPS.length - 1))) % POPS.length;
+  const fill = (i: number) => `var(--ds-color-pop-${POPS[i]}-solid)`;
+  return [
+    `radial-gradient(circle at ${Math.round(next() * 100)}% ${Math.round(next() * 60)}%, color-mix(in srgb, ${fill(a)} 45%, var(--ds-color-white)) 0%, transparent 55%)`,
+    `linear-gradient(${Math.round(next() * 360)}deg, ${fill(a)}, ${fill(b)})`,
+  ].join(", ");
+}
+
+/** An icon on a bright pop tile: the same fill in light and dark. `soft` is the quiet form, for something switched off. */
+export function Tile({ icon: Icon, series, pop = popOf(series ?? 1), soft, size = "md" }: { icon: IconComponent; series?: number; pop?: Pop; soft?: boolean; size?: "sm" | "md" }) {
   return (
-    <span
-      aria-hidden
-      className={cx("grid shrink-0 place-items-center", size === "sm" ? "size-8 rounded-control-xs" : "size-10 rounded-control-sm")}
-      style={{ background: `color-mix(in oklch, ${seriesColor(series)} 16%, transparent)`, color: seriesColor(series) }}
-    >
+    <span aria-hidden className={cx("grid shrink-0 place-items-center", size === "sm" ? "size-8 rounded-control-xs" : "size-10 rounded-control-sm", soft ? POP[pop].soft : POP[pop].solid, HOVER)}>
       <Icon className={size === "sm" ? "size-4" : "size-5"} />
     </span>
   );

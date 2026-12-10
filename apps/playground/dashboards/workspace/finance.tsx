@@ -2,13 +2,13 @@ import { useMemo, useRef, useState } from "react";
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import {
   BankIcon, CoinsIcon, PlusIcon, TrendDownIcon, TrendUpIcon, WalletIcon,
-  Button, Card, CardPanel, ChartTooltip, Chip, Dialog, Input, Modal, NumberField, Select, SelectItem, cx, quietAxis, seriesColor,
+  Button, Card, CardPanel, ChartTooltip, Chip, Dialog, Input, Modal, NumberField, Select, SelectItem, cx, quietAxis,
 } from "@agenticuix/react";
 import type { ChipColor } from "@agenticuix/react";
 import { Figure, Heat, KpiRow, Legend, PageActions, Rings, mix, sample, useSpan } from "./kit";
 import { CELL, Listing, TwoLine } from "./listing";
 import type { ListColumn, ListFilter } from "./listing";
-import { CURSOR, GRID, HOVER, Head, SCALE, TICK, money, shortMoney, swapClass } from "./parts";
+import { CURSOR, GRID, HOVER, Head, SCALE, TICK, money, shortMoney, swapClass, seriesColor } from "./parts";
 
 /* Finance: what the team holds, what came in and went out, and where it went. */
 
@@ -204,7 +204,7 @@ function Daily() {
         <Figure value={sum} options={{ style: "currency", currency: "USD", notation: sum >= 1e6 ? "compact" : "standard", maximumFractionDigits: sum >= 1e6 ? 1 : 0 }} change={-3.4} invert />
       </Head>
       <CardPanel className="flex flex-1 flex-col justify-center p-4">
-        <Heat values={DAILY} series={3} label={`Spending by day for 26 weeks, ${money(sum)} in all. The most was ${money(DAILY[peak]! * SCALE)} on ${day(peak)}.`} describe={(i) => `${day(i)}: ${DAILY[i] ? money(DAILY[i]! * SCALE) : "nothing spent"}`} summary={`About ${money(Math.round(sum / DAYS))} a day. Hover a day to see it.`} />
+        <Heat values={DAILY} series={2} label={`Spending by day for 26 weeks, ${money(sum)} in all. The most was ${money(DAILY[peak]! * SCALE)} on ${day(peak)}.`} describe={(i) => `${day(i)}: ${DAILY[i] ? money(DAILY[i]! * SCALE) : "nothing spent"}`} summary={`About ${money(Math.round(sum / DAYS))} a day. Hover a day to see it.`} />
       </CardPanel>
     </Card>
   );

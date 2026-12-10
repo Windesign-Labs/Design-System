@@ -63,7 +63,7 @@ export function Automations() {
         {jobs.length === 0 && <p className="py-10 text-center text-body-sm text-fg-secondary">No automations yet. Create one to hand a repeating job to the agent.</p>}
         {jobs.map((j) => (
           <div key={j.id} className="flex animate-reveal flex-wrap items-center gap-x-4 gap-y-3 border-line py-4 not-first:border-t">
-            <Tile icon={ICONS[j.trigger] ?? BoltIcon} series={j.on ? 4 : 5} />
+            <Tile icon={ICONS[j.trigger] ?? BoltIcon} series={4} soft={!j.on} />
             <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <h3 className="truncate text-body-md-strong text-fg">{j.name}</h3>

@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   ArrowLeftIcon, ArrowRightIcon, BagIcon, ChatBubbleIcon, PackageIcon, UserPlusIcon, UsersIcon,
-  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, quietAxis, seriesColor,
+  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, quietAxis,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { ACTIVITY, EARNED, GROUPS, HIRES, LABELS, RANGES, REVENUE, SPAN, total } from "./data";
 import type { Range } from "./data";
-import { ACTIVE_DOT, BAR_CURSOR, CURSOR, Change, DRAW, GRID, Head, HOVER, PERIODS, SCALE, TICK, Tile, money, moneyFormat, num, numFormat, shortMoney, swapClass, useSwap } from "./parts";
+import { ACTIVE_DOT, BAR_CURSOR, CURSOR, Change, DRAW, GRID, Head, HOVER, PERIODS, SCALE, TICK, Tile, money, moneyFormat, num, numFormat, shortMoney, swapClass, useSwap, seriesColor } from "./parts";
 import type { Period } from "./parts";
 
 const BIG = "block min-w-0 truncate text-display-sm tabular-nums text-fg";
@@ -157,7 +157,7 @@ const FACTS = [
   { label: "Longest task", value: "11h 20m" },
   { label: "Top streak", value: "48 days" },
 ];
-const HEAT = seriesColor(3);
+const HEAT = seriesColor(4);
 const SHADE = [0, 28, 52, 76, 100].map((pct) => (pct === 0 ? "var(--ds-color-chart-track)" : `color-mix(in oklch, ${HEAT} ${pct}%, var(--ds-color-chart-track))`));
 const dayFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short" });
