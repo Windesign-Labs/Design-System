@@ -466,7 +466,7 @@
     "components": [
       "Schedule"
     ],
-    "summary": "Schedule: a week or a day as a time grid, with events placed by their start and end (side by side when they overlap) and a terracotta line at the current time."
+    "summary": "Schedule: a week or a day as a time grid, with events placed by their start and end (side by side when they overlap) and a line at the current time. A day can be split into one column per resource (a person, a room), blocks can be comfortable (note, time range, place, people), and held time is drawn hatched. appearance=\"card\" draws events as neutral cards with the tone as a dot, selectedId outlines one, and slotMenu opens a Menu on a pressed empty slot."
   },
   "scroll-area": {
     "components": [
