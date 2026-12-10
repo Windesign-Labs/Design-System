@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FileTrigger } from "react-aria-components";
 import {
   AtIcon, BellIcon, CalendarCheckIcon, CameraIcon, FeatherIcon, GitBranchIcon, KanbanIcon, LinkIcon, MegaphoneIcon, MessageIcon, PlayCircleIcon, TrashIcon, UserIcon,
-  Alert, AlertDialog, Avatar, Button, Card, CardPanel, Checkbox, Form, IconButton, Input, PhoneField, Select, SelectItem, Switch, Tab, TabList, TabPanel, Table, TableBody,
+  Alert, AlertDialog, Avatar, Button, Card, CardPanel, Checkbox, Form, IconButton, Input, PhoneField, Select, SelectItem, SmoothHeight, Switch, Tab, TabList, TabPanel, Table, TableBody,
   TableCell, TableHead, TableHeader, TableRow, Tabs, cx, toast,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
@@ -274,6 +274,8 @@ export function AccountPage({ page, target }: ScreenProps) {
       <TabList aria-label="Account settings">
         {TABS.map((t) => <Tab key={t.id} id={t.id} icon={t.icon}>{t.label}</Tab>)}
       </TabList>
+      {/* Each tab's page is a different length: the box under the tabs eases between them. */}
+      <SmoothHeight>
       {TABS.map((t) => (
         <TabPanel key={t.id} id={t.id} shouldForceMount={t.id === page} className={cx("flex flex-col gap-4 outline-none", t.id === page ? swapClass(inFamily && target !== page) : "hidden")}>
           {t.id === page && (
@@ -285,6 +287,7 @@ export function AccountPage({ page, target }: ScreenProps) {
           )}
         </TabPanel>
       ))}
+      </SmoothHeight>
     </Tabs>
   );
 }

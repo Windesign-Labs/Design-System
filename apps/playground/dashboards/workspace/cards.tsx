@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   ArrowLeftIcon, ArrowRightIcon, BagIcon, ChatBubbleIcon, PackageIcon, UserPlusIcon, UsersIcon,
-  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, quietAxis, useMarkFocus,
+  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, SmoothHeight, cx, quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { ACTIVITY, EARNED, GROUPS, HIRES, LABELS, RANGES, REVENUE, SPAN, total } from "./data";
@@ -193,7 +193,9 @@ export function Contributions() {
           </div>
         ))}
       </dl>
-      <CardPanel className="flex flex-1 flex-col gap-3 p-4">
+      <CardPanel className="flex flex-1 flex-col">
+        {/* A longer range is a taller grid: the panel eases to it. */}
+        <SmoothHeight className="flex flex-1 flex-col" innerClassName="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="flex min-w-0 flex-col">
             <h3 className="text-body-sm-strong text-fg">Activity</h3>
@@ -231,6 +233,7 @@ export function Contributions() {
           {SHADE.map((c) => <span key={c} className="size-3 rounded-xs" style={{ background: c }} />)}
           More
         </div>
+        </SmoothHeight>
       </CardPanel>
     </Card>
   );

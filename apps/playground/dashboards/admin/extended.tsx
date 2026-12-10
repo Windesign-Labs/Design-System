@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { PlusIcon, StarIcon, Button, Chip, Divider, EmptyState, ScrollArea, SearchField, SearchIcon, SegmentedControl, SegmentedControlItem, cx, toast } from "@agenticuix/react";
+import { PlusIcon, StarIcon, Button, Chip, Divider, EmptyState, ScrollArea, SearchField, SearchIcon, SegmentedControl, SegmentedControlItem, SmoothHeight, cx, toast } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { ICONS } from "./icon-set";
 import { Columns, Group, HOVER, swapClass, useSwap } from "./parts";
@@ -136,6 +136,7 @@ export function IconsPage() {
       }
       footer={<span className={cx("text-caption tabular-nums text-fg-secondary", swapClass(leaving))}>{shown.found.length} of {ICONS.length} shown, in {STYLES[shown.style]!.toLowerCase()} style</span>}
     >
+      <SmoothHeight>
       <div className={cx("min-h-80 p-3", swapClass(leaving))}>
         {shown.found.length === 0 ? (
           <div className="flex min-h-72 items-center justify-center">
@@ -160,6 +161,7 @@ export function IconsPage() {
           </ul>
         )}
       </div>
+      </SmoothHeight>
     </Group>
   );
 }

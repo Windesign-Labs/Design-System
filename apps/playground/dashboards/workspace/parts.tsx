@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowDownIcon, ArrowUpIcon, CardTitle, MinusIcon, cx, duration, seriesColor as systemSeries } from "@agenticuix/react";
+import { ArrowDownIcon, ArrowUpIcon, CardTitle, MinusIcon, SmoothHeight, cx, duration, seriesColor as systemSeries } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 
 /** Colour and wash ease in and out; nothing snaps. */
@@ -121,13 +121,14 @@ export function Tile({ icon: Icon, series, pop = popOf(series ?? 1), soft, size 
 /** The title row of a framed card: what it is on the left, its controls on the right. */
 export function Head({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-3 pt-2.5 pb-3">
+    // A longer figure can push the action onto a second line: the head eases to that height, and the card with it.
+    <SmoothHeight innerClassName="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-3 pt-2.5 pb-3">
       <div className="flex max-w-full min-w-0 flex-auto flex-col gap-0.5">
         <CardTitle level={2} className="min-w-0 truncate text-body-sm text-fg-secondary">{title}</CardTitle>
         {children}
       </div>
       {action && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{action}</div>}
-    </div>
+    </SmoothHeight>
   );
 }
 

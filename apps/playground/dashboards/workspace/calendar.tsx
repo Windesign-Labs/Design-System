@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CalendarDate, parseDate, startOfWeek } from "@internationalized/date";
 import {
   BanIcon, CalendarIcon, ClockIcon, MapPinIcon, PlusIcon,
-  Avatar, Button, Card, CardPanel, Chip, DatePickerField, DescriptionItem, DescriptionList, Dialog, Drawer, EmptyState, Input, Menu, MenuItem, Modal, MonthCalendar, Schedule, Select, SelectItem, toast,
+  Avatar, Button, Card, CardPanel, Chip, DatePickerField, DescriptionItem, DescriptionList, Dialog, Drawer, EmptyState, Input, Menu, MenuItem, Modal, MonthCalendar, Schedule, Select, SelectItem, SmoothHeight, toast,
 } from "@agenticuix/react";
 import type { CalendarEvent, ChipColor, EventCategory, ScheduleEvent, ScheduleResource, ScheduleTone } from "@agenticuix/react";
 import { PageActions, Seg } from "./kit";
@@ -226,6 +226,8 @@ export function CalendarPage() {
           <span className="text-title-sm-strong tabular-nums text-fg">{count} {count === 1 ? "event" : "events"}</span>
         </Head>
         <CardPanel className="overflow-hidden p-0">
+          {/* The month is shorter than the time grid: the panel eases between them. */}
+          <SmoothHeight>
           {view === "month" ? (
             <MonthCalendar
               key={kind}
@@ -268,6 +270,7 @@ export function CalendarPage() {
               }}
             />
           )}
+          </SmoothHeight>
         </CardPanel>
       </Card>
       <Drawer placement="end" size="sm" isOpen={!!picked} onOpenChange={(o) => !o && setOpen(null)}>

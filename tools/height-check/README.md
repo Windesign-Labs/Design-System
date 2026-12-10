@@ -15,6 +15,12 @@ port 5400). They need Playwright with Chromium.
   frames, so a CARD flag right after a press can be a state that is never on
   screen: confirm it here before you chase it.
 
+- `node tools/height-check/dashboards.mjs [name…]` does the same for the
+  dashboard templates (Cedar and Fennel): on each page it presses the radios
+  and tabs, fills and clears each search box and changes each select, and flags
+  a framed card or the page stepping 3px or more in one frame. Set `BASE` to
+  the `dashboards/` folder of a running build.
+
 Fixes, in order of preference: put the card in `SmoothHeight` (Frame panels
 already ease), open and shut a block with `Expand`, grow and shrink rows with
 `rowPresence`, and keep one height across a component's states.
