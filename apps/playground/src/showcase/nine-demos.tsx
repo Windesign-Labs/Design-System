@@ -313,6 +313,8 @@ function ScheduleDemo({ compact = false }: { compact?: boolean }) {
         events={look === "team" ? team : week}
         defaultView={look === "team" ? "day" : "week"}
         showViewSwitch={look !== "team"}
+        // Five days, so each card has room for its note, time and place.
+        workWeek={look === "cards"}
         resources={look === "team" ? TEAM : undefined}
         appearance={card ? "card" : "tinted"}
         density={card ? "comfortable" : "compact"}
