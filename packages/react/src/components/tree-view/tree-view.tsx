@@ -313,9 +313,11 @@ function AnimatedTreeRow({ state, order = 0, children }: { state: TreeState; ord
       data-tree-view-exiting={!isPresent || undefined}
       aria-hidden={!isPresent || undefined}
       inert={!isPresent}
-      initial={reduceMotion ? false : { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -4, filter: "blur(4px)" }}
-      animate={{ height: "auto", paddingTop: 1, paddingBottom: 1, opacity: 1, y: 0, filter: "blur(0px)" }}
-      exit={{ height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
+      // Only the height moves; the 1px gap between rows sits inside, so a row
+      // that leaves shrinks all the way to nothing before it goes (no last jump).
+      initial={reduceMotion ? false : { height: 0, opacity: 0, y: -4, filter: "blur(4px)" }}
+      animate={{ height: "auto", opacity: 1, y: 0, filter: "blur(0px)" }}
+      exit={{ height: 0, opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "blur(0px)" : "blur(4px)" }}
       // Height opens at once so the rows below glide; each row then fades in
       // a beat after the one above it. Leaving, they go together.
       transition={(() => {
@@ -324,9 +326,11 @@ function AnimatedTreeRow({ state, order = 0, children }: { state: TreeState; ord
         return { ...base, opacity: late, y: late, filter: late };
       })()}
     >
-      <TreeStateContext.Provider value={isPresent ? state : lastPresentState}>
-        {children}
-      </TreeStateContext.Provider>
+      <div className="py-px">
+        <TreeStateContext.Provider value={isPresent ? state : lastPresentState}>
+          {children}
+        </TreeStateContext.Provider>
+      </div>
     </motion.div>
   );
 }

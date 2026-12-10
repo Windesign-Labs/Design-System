@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChatIcon, ListCheckIcon, NoteIcon } from "@agenticuix/react";
 import {
-  AttachmentTray, Composer, LiveAnswer, ModelSelect, ReplyActions, ReplyFeedback, ReplyText, SegmentedControl, SegmentedControlItem, VersionSwitcher,
+  AttachmentTray, Composer, LiveAnswer, ModelSelect, ReplyActions, ReplyFeedback, ReplyText, SegmentedControl, SegmentedControlItem, SmoothHeight, VersionSwitcher,
   type LiveTurn, type ModelOption, type ReplySource, type TrayFile,
 } from "@agenticuix/react";
 import { Stage, useReplayClock } from "./agent-demos";
@@ -61,26 +61,96 @@ const MODES = [
   { id: "plan", label: "Plan", icon: ListCheckIcon, description: "Writes a plan for you to approve" },
 ];
 
+/** A made-up hero shot for the upload demo, drawn in the theme's own colours. */
+function drawSampleShot(from: Element): Promise<File | null> {
+  const css = getComputedStyle(from);
+  const c = (name: string) => css.getPropertyValue(`--ds-color-${name}`).trim();
+  const canvas = document.createElement("canvas");
+  canvas.width = 400;
+  canvas.height = 400;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return Promise.resolve(null);
+  const block = (fill: string, x: number, y: number, w: number, h: number, r: number) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  };
+  const sky = ctx.createLinearGradient(0, 0, 400, 400);
+  sky.addColorStop(0, c("accent-600"));
+  sky.addColorStop(1, c("tag-purple-fg"));
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 400, 400);
+  // A page floating on it: a bar, a headline, two lines of copy and a button.
+  block(c("bg-surface"), 64, 84, 272, 232, 28);
+  block(c("bg-muted"), 88, 108, 224, 18, 9);
+  block(c("text-primary"), 88, 150, 184, 26, 8);
+  block(c("text-secondary"), 88, 194, 216, 12, 6);
+  block(c("text-secondary"), 88, 216, 152, 12, 6);
+  block(c("accent-600"), 88, 252, 112, 40, 14);
+  return new Promise((resolve) =>
+    canvas.toBlob((blob) => resolve(blob ? new File([blob], "hero-shot.png", { type: "image/png" }) : null), "image/png"),
+  );
+}
+
+/** A pretend upload: about two and a half seconds, in uneven steps like a real transfer. */
+function fakeUpload(_file: File, report: (fraction: number) => void, signal: AbortSignal) {
+  const steps = [0.08, 0.17, 0.24, 0.38, 0.45, 0.57, 0.66, 0.78, 0.86, 0.93, 1];
+  return new Promise<void>((resolve, reject) => {
+    let i = 0;
+    const timer = window.setInterval(() => {
+      report(steps[i]!);
+      i += 1;
+      if (i === steps.length) {
+        window.clearInterval(timer);
+        resolve();
+      }
+    }, 240);
+    signal.addEventListener("abort", () => {
+      window.clearInterval(timer);
+      reject(signal.reason);
+    });
+  });
+}
+
 export function ComposerDemo() {
   const [working, setWorking] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
+  const [shot, setShot] = useState<File | null>(null);
+  const [run, setRun] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // The demo opens with a picture already uploading; Replay uploads it again.
+  useEffect(() => {
+    let live = true;
+    if (box.current) void drawSampleShot(box.current).then((file) => live && setShot(file));
+    return () => {
+      live = false;
+    };
+  }, []);
   return (
-    <Stage onReplay={() => { setSent(null); setWorking(false); }} minHeight={380}>
-      <div className="flex w-full max-w-xl flex-col gap-3">
+    <Stage onReplay={() => { setSent(null); setWorking(false); setRun((n) => n + 1); }} minHeight={380}>
+      <div ref={box} className="flex w-full max-w-xl flex-col gap-3">
         {sent && <p key={sent} className="animate-reveal self-end rounded-panel bg-accent-600/10 px-3.5 py-2 text-body-sm text-fg">{sent}</p>}
         <Composer
+          key={`${run}-${shot ? "shot" : "none"}`}
           placeholder="Ask, edit or plan…"
           modes={MODES}
           targets={[{ id: "page", label: "Pricing page" }, { id: "hero", label: "Hero frame" }, { id: "sel", label: "Selection (3 layers)" }]}
           frames={[{ id: "f1", label: "Hero" }, { id: "f2", label: "Plans table" }, { id: "f3", label: "FAQ" }]}
+          defaultFiles={shot ? [shot] : undefined}
+          onUpload={fakeUpload}
           onVoiceChange={() => {}}
           isWorking={working}
           onStop={() => setWorking(false)}
           onSubmit={(m) => {
             const target = m.target === "hero" ? "Hero frame" : m.target === "sel" ? "the selection" : "Pricing page";
-            setSent(`${m.text || "(no text)"} · ${m.mode} · on ${target}${(m.frames ?? []).length ? ` · ${(m.frames ?? []).length} frame${(m.frames ?? []).length > 1 ? "s" : ""}` : ""}`);
+            const extras = [
+              (m.frames ?? []).length ? `${(m.frames ?? []).length} frame${(m.frames ?? []).length > 1 ? "s" : ""}` : "",
+              m.files.length ? `${m.files.length} file${m.files.length > 1 ? "s" : ""}` : "",
+            ].filter(Boolean);
+            setSent(`${m.text || "(no text)"} · ${m.mode} · on ${target}${extras.map((x) => ` · ${x}`).join("")}`);
             setWorking(true);
             window.clearTimeout(timer.current);
             timer.current = window.setTimeout(() => setWorking(false), 2600);
@@ -227,7 +297,8 @@ export function AttachmentTrayDemo() {
           <SegmentedControlItem id="composer">Composer</SegmentedControlItem>
           <SegmentedControlItem id="budget">Context budget</SegmentedControlItem>
         </SegmentedControl>
-        <div className={variant === "composer" ? "" : "rounded-panel border border-line bg-surface p-4 shadow-raised"}>
+        {/* One box for every variant, so switching eases to the new height. */}
+        <SmoothHeight className={`rounded-panel border ${variant === "composer" ? "border-transparent" : "border-line bg-surface shadow-raised"}`} innerClassName={variant === "composer" ? "" : "p-4"}>
           <AttachmentTray
             key={variant}
             variant={variant}
@@ -237,7 +308,7 @@ export function AttachmentTrayDemo() {
             onRemove={(id) => { setRemoved((r) => [...r, id]); setAdded((a) => a.filter((f) => f.id !== id)); }}
             onAdd={(list) => setAdded((a) => [...a, ...list.map((f, i) => ({ id: `${f.name}-${Date.now()}-${i}`, name: f.name, size: f.size, found: "Ready", tokens: Math.round(f.size / 40) }))])}
           />
-        </div>
+        </SmoothHeight>
       </div>
     </Stage>
   );

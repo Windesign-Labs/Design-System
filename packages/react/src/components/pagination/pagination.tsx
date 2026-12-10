@@ -12,10 +12,12 @@ import { cx } from "../../utils/cx";
 
 /**
  * Pagination, set like folios:
- *   - Previous / Next are the secondary small `Button` with arrow icons.
- *   - Page numbers are mono figures in 32×32 cells (rounded-control-sm). The
- *     current page is a bordered tile, like the chosen Segmented Control
- *     option; the others are quiet and take the sunken fill on hover.
+ *   - Previous / Next are the secondary medium `Button` with arrow icons.
+ *   - Page numbers sit in 40×40 cells (rounded-control-md), the same height
+ *     and corners as the arrows, so the current page's tile and the arrow
+ *     buttons read as one row of equal controls. The current page is a
+ *     bordered tile with the arrows' face (surface, field edge, raised); the
+ *     others are quiet and take the hover fill.
  *   - The arrows sit next to the numbers, as one centred group.
  *   - Overflow collapses to leading/trailing dots around a sibling window.
  *
@@ -117,7 +119,7 @@ export function Pagination({
     >
       <Button
         variant="secondary"
-        size="sm"
+        size="md"
         className="shrink-0"
         iconOnly={isCompact}
         leadingIcon={ArrowLeftIcon}
@@ -162,7 +164,7 @@ export function Pagination({
 
       <Button
         variant="secondary"
-        size="sm"
+        size="md"
         className="shrink-0"
         iconOnly={isCompact}
         leadingIcon={isCompact ? ArrowRightIcon : undefined}

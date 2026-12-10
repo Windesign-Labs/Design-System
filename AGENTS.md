@@ -103,6 +103,12 @@ consumes them.
       tokens, reduced motion on anything that moves. `npm test`
       (`packages/react/src/motion-check.test.ts`) fails on raw values; see
       every finding with `node tools/motion-check/scan.mjs`.
+    - **Height never jumps** (`motion.md` 24): anything that changes height
+      while the person watches eases there. Cards go in `SmoothHeight`
+      (Frame panels already do), a block that comes and goes in `Expand`,
+      rows that join or leave use `rowPresence`, and a component keeps one
+      height across its states. Check every changed demo with
+      `node tools/height-check/check.mjs <slug>`: zero flags.
     - **Check after every deploy** (`visual-qa.md`):
       `npx agenticuix check <url>`, zero failures.
     - **New components** meet `new-component.md` before they are used.

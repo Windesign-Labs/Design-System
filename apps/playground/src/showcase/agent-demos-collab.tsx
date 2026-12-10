@@ -150,7 +150,7 @@ export function BannerDemo() {
           <SegmentedControlItem id="green">Done</SegmentedControlItem>
           <SegmentedControlItem id="warning">Alert</SegmentedControlItem>
         </SegmentedControl>
-        <Banner key={tone} tone={tone} eyebrow={c.eyebrow} title={c.title} action={{ label: c.action }} link={{ label: "Learn more", href: "/components/banner" }}>{c.text}</Banner>
+        <Banner tone={tone} eyebrow={c.eyebrow} title={c.title} action={{ label: c.action }} link={{ label: "Learn more", href: "/components/banner" }}>{c.text}</Banner>
       </div>
     </Stage>
   );
