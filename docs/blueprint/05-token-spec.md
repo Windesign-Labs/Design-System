@@ -108,6 +108,7 @@ Contrast values are **[Measured]** for the starting palette above using WCAG 2.x
 | `color.status.*.border` | 200 step | 800 step |
 | `color.status.*.icon` | 600 step | 400 step |
 | `color.tag.{blue,green,purple,…}.bg/fg` | Hue-named **categorical** colors for tags and labels, which carry no meaning | |
+| `color.pop.{pink,orange,yellow,lime,cyan,violet}.solid/on-solid/soft/text` | Bright **decoration** colors (icon tiles, category blocks, pictures), not for data series or status. Solid is the 400 step (yellow 300) with the 950 step as its ink; soft is the 100 step with the 700 step as text | Same solid and ink; soft is the 500 step at 22% alpha with the 300 step as text |
 
 ## 5.4 Typography
 

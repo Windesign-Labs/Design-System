@@ -4,8 +4,8 @@ import {
   Avatar, Button, CommandGroup, CommandItem, CommandPalette, IconButton, Kbd, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SegmentedControl, SegmentedControlItem,
   SideNavigation, TicketIcon, cx, toast, useTheme,
 } from "@agenticuix/react";
-import { APP, FOOT, NAV, SEARCHABLE, TEAM, USER, viewOf } from "./data";
-import type { Mode, ViewId } from "./data";
+import { APP, FOOT, NAV, SEARCHABLE, TEAM, USER, VIEWS, viewOf } from "./data";
+import type { Mode, View, ViewId } from "./data";
 import { HOVER, swapClass, useSwap } from "./parts";
 
 const MODE_ICON = { home: HomeSmileIcon, chat: ChatBubbleIcon, team: BuildingIcon } as const;
@@ -71,7 +71,7 @@ export function Sidebar({
   const navigate = (id: string, event: { preventDefault: () => void }) => {
     if (id.startsWith("g:")) return;
     event.preventDefault();
-    go(id as ViewId);
+    go(id === "settings" ? "billing" : (id as ViewId));
   };
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -98,7 +98,7 @@ export function Sidebar({
         </div>
       </div>
       <div className="shrink-0 px-3 pb-2">
-        <SideNavigation aria-label="Help and settings" sections={FOOT} currentId={view} onNavigate={navigate} />
+        <SideNavigation aria-label="Help and settings" sections={FOOT} currentId={view === "support" ? "support" : viewOf(view).mode === "team" ? "settings" : undefined} onNavigate={navigate} />
       </div>
       <div className="shrink-0 border-t border-line p-3">
         <MenuTrigger>
@@ -115,7 +115,7 @@ export function Sidebar({
           <Menu
             placement="top start"
             onAction={(key) => {
-              if (key === "settings") go("settings");
+              if (key === "settings") go("billing");
               else if (key === "invite") go("people");
               else toast.info("Signing out is not part of this demo");
             }}
@@ -146,7 +146,7 @@ export function SearchPalette({ isOpen, onOpenChange, go, onTicket }: { isOpen: 
         <CommandItem id="ticket" icon={TicketIcon} className={HOVER}>Create a ticket</CommandItem>
       </CommandGroup>
       <CommandGroup title="Go to">
-        {SEARCHABLE.map((id) => <CommandItem key={id} id={id} icon={viewOf(id).icon} className={HOVER} description={viewOf(id).mode === "home" ? undefined : viewOf(id).mode === "chat" ? "Chat" : "Team"}>{viewOf(id).label}</CommandItem>)}
+        {SEARCHABLE.map((id) => <CommandItem key={id} id={id} icon={viewOf(id).icon} className={HOVER} description={(VIEWS[id] as View).folder ?? (viewOf(id).mode === "home" ? undefined : viewOf(id).mode === "chat" ? "Chat" : "Team settings")}>{viewOf(id).label}</CommandItem>)}
       </CommandGroup>
     </CommandPalette>
   );

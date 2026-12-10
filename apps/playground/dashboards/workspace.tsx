@@ -1,24 +1,42 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
 import "../src/styles.css";
 import {
   BellIcon, CalendarCheckIcon, FilterLinesIcon, MenuIcon, PackageCheckIcon, PlusIcon, ReceiptIcon, SidebarLeftOpenIcon, UserPlusIcon,
-  Badge, Breadcrumb, BreadcrumbItem, Button, Card, CardPanel, Dialog, Drawer, EmptyState, IconButton, Input, Link, Modal, Popover, PopoverTrigger, SegmentedControl,
+  Badge, Breadcrumb, BreadcrumbItem, Button, Dialog, Drawer, IconButton, Input, Link, Modal, Popover, PopoverTrigger, SegmentedControl,
   SegmentedControlItem, Select, SelectItem, Skeleton, SkeletonGroup, StatusDot, Textarea, ThemeProvider, Toaster, cx, toast,
 } from "@agenticuix/react";
 import { EmbedTheme } from "./embed";
+import { Board } from "./workspace/board";
+import { CalendarPage } from "./workspace/calendar";
 import { Contributions, Earned, Hires, Kpis, Revenue } from "./workspace/cards";
+import { Account } from "./workspace/account";
+import { Automations } from "./workspace/automations";
+import { Billing } from "./workspace/billing";
+import { Chat } from "./workspace/chat";
+import { Company } from "./workspace/company";
+import { Customize } from "./workspace/customize";
+import { Finance } from "./workspace/finance";
+import { Health } from "./workspace/health";
+import { Integrations } from "./workspace/integrations";
+import { Notifications as NotificationSettings } from "./workspace/notifications";
+import { People } from "./workspace/people";
+import { Profile } from "./workspace/profile";
+import { Support } from "./workspace/support";
 import { Customers } from "./workspace/customers";
-import { APP, GROUPS, HIRES, REGIONS, TEAM, USER, isMode, isView, viewOf } from "./workspace/data";
+import { APP, GROUPS, HIRES, REGIONS, TEAM, USER, isChat, isMode, isView, viewOf } from "./workspace/data";
 import type { Mode, ViewId } from "./workspace/data";
-import { MOVE, PERIODS, SCALE, Tile, swapClass, useSwap } from "./workspace/parts";
+import { ActionSlot, PageActions } from "./workspace/kit";
+import { Marketing } from "./workspace/marketing";
+import { MOVE, PERIODS, SCALE, Tile, swapClass, useSwap, useWide } from "./workspace/parts";
 import type { Period } from "./workspace/parts";
 import { SearchPalette, Sidebar, ThemeButton } from "./workspace/sidebar";
 
 /**
  * Cedar: a made-up team workspace, built only from system components.
- * Home is the one built screen; the side menu's other places say so.
+ * Every place in the side menu is a built page: seven under Home, the agent's chats, and the team's settings.
  * ?view=, ?mode= and ?theme= open it in a given state, so each can be checked.
  */
 document.documentElement.dataset.shape = "cawar";
@@ -26,31 +44,18 @@ document.documentElement.dataset.shape = "cawar";
 const params = new URLSearchParams(location.search);
 const readView = (value: string | null): ViewId => (isView(value) ? value : "home");
 
-function useWide(query: string) {
-  const [wide, setWide] = useState(() => matchMedia(query).matches);
-  useEffect(() => {
-    const m = matchMedia(query);
-    const on = () => setWide(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, [query]);
-  return wide;
-}
-
 /** Wait two frames, so the element is on screen and no longer inert, then focus it. */
 const focusSoon = (selector: string) => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(selector)?.focus()));
 
-/** The first paint: the shape of the page that is coming, before its content. */
+/** The first paint: the shape of a page that is coming, before its content. */
 function Boot() {
   return (
     <SkeletonGroup label="Loading" className="flex flex-col gap-4">
+      <Skeleton className="h-36 rounded-surface" />
       <div className="grid gap-4 xl:grid-cols-2">
         <Skeleton className="h-80 rounded-surface" />
         <Skeleton className="h-80 rounded-surface" />
-        <Skeleton className="h-80 rounded-surface" />
-        <Skeleton className="h-80 rounded-surface" />
       </div>
-      <Skeleton className="h-36 rounded-surface" />
       <Skeleton className="h-96 rounded-surface" />
     </SkeletonGroup>
   );
@@ -169,38 +174,31 @@ function TicketForm({ onClose, onCreate }: { onClose: () => void; onCreate: (sub
 
 /* ------------------------------------------------------------------ pages */
 
-function Home({ filters, set, tickets }: { filters: Filters; set: (patch: Partial<Filters>) => void; tickets: number }) {
+function Home({ onTicket, tickets }: { onTicket: () => void; tickets: number }) {
+  const [filters, setFilters] = useState<Filters>(DEFAULTS);
+  const set = useCallback((patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch })), []);
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid gap-4 xl:grid-cols-2">
-        <Hires group={filters.group} onGroup={(group) => set({ group })} />
-        <Earned period={filters.earned} onPeriod={(earned) => set({ earned })} />
-        <Revenue period={filters.revenue} onPeriod={(revenue) => set({ revenue })} />
-        <Contributions />
+    <>
+      <PageActions>
+        <FilterMenu filters={filters} set={set} />
+        <Button variant="primary" leadingIcon={PlusIcon} onPress={onTicket}>Create ticket</Button>
+      </PageActions>
+      <div className="flex flex-col gap-4">
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Hires group={filters.group} onGroup={(group) => set({ group })} />
+          <Earned period={filters.earned} onPeriod={(earned) => set({ earned })} />
+          <Revenue period={filters.revenue} onPeriod={(revenue) => set({ revenue })} />
+          <Contributions />
+        </div>
+        <Kpis tickets={tickets} />
+        <Customers region={filters.region} onRegion={(region) => set({ region })} />
       </div>
-      <Kpis tickets={tickets} />
-      <Customers region={filters.region} onRegion={(region) => set({ region })} />
-    </div>
+    </>
   );
 }
 
-/** A place the side menu names but this demo does not build. */
-function Elsewhere({ view, go }: { view: ViewId; go: (view: ViewId) => void }) {
-  const v = viewOf(view);
-  return (
-    <Card variant="framed" className="flex-1">
-      <CardPanel className="flex flex-1 items-center justify-center px-4 py-16">
-        <EmptyState
-          icon={v.icon}
-          headingLevel={2}
-          title={`${v.label} is not part of this demo`}
-          description={`${v.note} Home is the screen that is built.`}
-          actions={<Button variant="primary" onPress={() => go("home")}>Back to Home</Button>}
-        />
-      </CardPanel>
-    </Card>
-  );
-}
+/** Every place but Home and the chats, by its id. */
+const PAGES: Partial<Record<ViewId, ComponentType>> = { projects: Board, marketing: Marketing, calendar: CalendarPage, finance: Finance, health: Health, profile: Profile, automations: Automations, customize: Customize, billing: Billing, people: People, company: Company, integrations: Integrations, notifications: NotificationSettings, account: Account, support: Support };
 
 function App() {
   const [view, setView] = useState<ViewId>(() => readView(params.get("view")));
@@ -211,11 +209,10 @@ function App() {
   const [booting, setBooting] = useState(true);
   const [ticket, setTicket] = useState(params.has("ticket"));
   const [tickets, setTickets] = useState(96 * SCALE);
-  const [filters, setFilters] = useState<Filters>(DEFAULTS);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   const wide = useWide("(min-width: 1024px)");
   const [shown, leaving] = useSwap(view);
   const scroller = useRef<HTMLDivElement>(null);
-  const set = useCallback((patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch })), []);
 
   useEffect(() => {
     const t = window.setTimeout(() => setBooting(false), 700);
@@ -225,8 +222,8 @@ function App() {
   const go = useCallback((next: ViewId) => {
     setView(next);
     setDrawer(false);
-    // Bring the menu to the face that lists this place; Support and Settings sit under all three.
-    if (next !== "support" && next !== "settings") setMode(viewOf(next).mode);
+    // Bring the menu to the face that lists this place.
+    setMode(viewOf(next).mode);
     const url = new URL(location.href);
     if (next === "home") url.searchParams.delete("view");
     else url.searchParams.set("view", next);
@@ -241,7 +238,11 @@ function App() {
 
   // Back and forward walk the places that were opened.
   useEffect(() => {
-    const onPop = () => setView(readView(new URLSearchParams(location.search).get("view")));
+    const onPop = () => {
+      const next = readView(new URLSearchParams(location.search).get("view"));
+      setView(next);
+      setMode(viewOf(next).mode);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -266,7 +267,30 @@ function App() {
   }, [shown]);
 
   const sidebar = (onCollapse?: () => void) => <Sidebar mode={mode} onMode={setMode} view={view} go={go} onSearch={() => { setDrawer(false); setSearch(true); }} onCollapse={onCollapse} />;
-  const title = shown === "home" ? `Welcome, ${USER.first}` : viewOf(shown).label;
+  const here = viewOf(shown);
+  const chat = isChat(shown);
+  const title = shown === "home" ? `Welcome, ${USER.first}` : here.label;
+  const Page = PAGES[shown];
+  const menuButtons = (
+    <>
+      <span className="flex lg:hidden"><IconButton variant="secondary" size="sm" icon={MenuIcon} aria-label="Open menu" onClick={() => setDrawer(true)} /></span>
+      {!nav && <span data-show-nav className="hidden lg:flex"><IconButton variant="secondary" size="sm" icon={SidebarLeftOpenIcon} aria-label="Show menu" tooltip="Show menu" onClick={() => { setNav(true); focusSoon("[data-hide-nav] button"); }} /></span>}
+    </>
+  );
+  const trail = (
+    <Breadcrumb aria-label="You are here" maxItems={chat ? 2 : undefined}>
+      <BreadcrumbItem href="?view=company">{TEAM.name}</BreadcrumbItem>
+      {here.mode === "chat" ? <BreadcrumbItem href="?view=new-agent">{here.folder ?? "Chat"}</BreadcrumbItem> : here.mode === "team" ? <BreadcrumbItem href="?view=billing">Settings</BreadcrumbItem> : <BreadcrumbItem href="?view=profile">{USER.first}</BreadcrumbItem>}
+      <BreadcrumbItem current icon={here.icon}>{here.label}</BreadcrumbItem>
+    </Breadcrumb>
+  );
+  const actions = (
+    <div className={cx("flex flex-wrap items-center gap-2", swapClass(leaving))}>
+      <ThemeButton />
+      {!chat && <Notifications />}
+      <div ref={setSlot} className="contents" />
+    </div>
+  );
 
   return (
     <>
@@ -275,39 +299,44 @@ function App() {
         <aside aria-label="Menu" inert={!nav} className={cx("hidden shrink-0 overflow-hidden border-line bg-surface transition-[width,opacity] lg:block", MOVE, nav ? "w-64 border-e opacity-100" : "w-0 opacity-0")}>
           <div className="h-full w-64">{wide && sidebar(() => { setNav(false); focusSoon("[data-show-nav] button"); })}</div>
         </aside>
-        <div ref={scroller} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-          <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-384 min-w-0 flex-1 flex-col gap-5 px-4 py-5 sm:px-6">
-            <header className="flex flex-col gap-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="flex lg:hidden"><IconButton variant="secondary" size="sm" icon={MenuIcon} aria-label="Open menu" onClick={() => setDrawer(true)} /></span>
-                {!nav && <span data-show-nav className="hidden lg:flex"><IconButton variant="secondary" size="sm" icon={SidebarLeftOpenIcon} aria-label="Show menu" tooltip="Show menu" onClick={() => { setNav(true); focusSoon("[data-hide-nav] button"); }} /></span>}
-                <Breadcrumb aria-label="You are here">
-                  <BreadcrumbItem href="?view=company">{TEAM.name}</BreadcrumbItem>
-                  <BreadcrumbItem href="?view=profile">{USER.first}</BreadcrumbItem>
-                  <BreadcrumbItem current icon={viewOf(shown).icon}>{viewOf(shown).label}</BreadcrumbItem>
-                </Breadcrumb>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-                <h1 className={cx("min-w-0 truncate text-title-lg-strong tracking-tight text-fg", swapClass(leaving))} title={title}>{title}</h1>
-                <div className="flex flex-wrap items-center gap-2">
-                  <ThemeButton />
-                  <Notifications />
-                  {shown === "home" && <FilterMenu filters={filters} set={set} />}
-                  <Button variant="primary" leadingIcon={PlusIcon} onPress={() => setTicket(true)}>Create ticket</Button>
-                </div>
-              </div>
-            </header>
-            <div className={cx("flex flex-1 flex-col", swapClass(leaving))}>
-              {booting ? <Boot /> : (
-                <div key={shown} className="flex flex-1 animate-reveal flex-col">
-                  {shown === "home" ? <Home filters={filters} set={set} tickets={tickets} /> : <Elsewhere view={shown} go={go} />}
-                </div>
+        <div ref={scroller} className={cx("flex min-w-0 flex-1 flex-col", chat ? "overflow-hidden" : "overflow-y-auto")}>
+          <ActionSlot value={slot}>
+            <main id="main" tabIndex={-1} className={cx("mx-auto flex w-full min-w-0 flex-1 flex-col px-4 sm:px-6", chat ? "min-h-0 gap-3 py-3" : "max-w-384 gap-5 py-5")}>
+              {chat ? (
+                <header className="flex items-center justify-between gap-x-4">
+                  <div className="flex min-w-0 flex-1 items-center gap-2">
+                    {menuButtons}
+                    <span className="hidden min-w-0 sm:flex">{trail}</span>
+                    <h1 className="min-w-0 truncate text-body-md-strong text-fg sm:sr-only" title={title}>{title}</h1>
+                  </div>
+                  <div className="shrink-0">{actions}</div>
+                </header>
+              ) : (
+                <header className="flex flex-col gap-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {menuButtons}
+                    {trail}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                    <h1 className={cx("min-w-0 truncate text-title-lg-strong tracking-tight text-fg", swapClass(leaving))} title={title}>{title}</h1>
+                    {actions}
+                  </div>
+                </header>
               )}
-            </div>
-            <footer className="mt-auto border-t border-line pt-4 text-caption text-pretty text-fg-tertiary">
-              Sample data for a design demo. The team, the people and every number are made up.
-            </footer>
-          </main>
+              <div className={cx("flex min-h-0 flex-1 flex-col", swapClass(leaving))}>
+                {booting ? <Boot /> : (
+                  <div key={shown} className="flex min-h-0 flex-1 animate-reveal flex-col">
+                    {shown === "home" ? <Home onTicket={() => setTicket(true)} tickets={tickets} /> : isChat(shown) ? <Chat view={shown} go={go} /> : Page ? <Page /> : null}
+                  </div>
+                )}
+              </div>
+              {!chat && (
+                <footer className="mt-auto border-t border-line pt-4 text-caption text-pretty text-fg-tertiary">
+                  Sample data for a design demo. The team, the people, the places and every number are made up.
+                </footer>
+              )}
+            </main>
+          </ActionSlot>
         </div>
       </div>
       <Drawer placement="start" size="sm" isOpen={drawer && !wide} onOpenChange={setDrawer}>

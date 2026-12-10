@@ -272,6 +272,32 @@
   --color-tag-yellow: var(--ds-color-tag-yellow-bg);
   --color-tag-yellow-fg: var(--ds-color-tag-yellow-fg);
 
+  /* Pop (bright decoration, by hue): bg-pop-pink + text-on-pop-pink, or bg-pop-pink-soft + text-pop-pink-text */
+  --color-pop-pink: var(--ds-color-pop-pink-solid);
+  --color-on-pop-pink: var(--ds-color-pop-pink-on-solid);
+  --color-pop-pink-soft: var(--ds-color-pop-pink-soft);
+  --color-pop-pink-text: var(--ds-color-pop-pink-text);
+  --color-pop-orange: var(--ds-color-pop-orange-solid);
+  --color-on-pop-orange: var(--ds-color-pop-orange-on-solid);
+  --color-pop-orange-soft: var(--ds-color-pop-orange-soft);
+  --color-pop-orange-text: var(--ds-color-pop-orange-text);
+  --color-pop-yellow: var(--ds-color-pop-yellow-solid);
+  --color-on-pop-yellow: var(--ds-color-pop-yellow-on-solid);
+  --color-pop-yellow-soft: var(--ds-color-pop-yellow-soft);
+  --color-pop-yellow-text: var(--ds-color-pop-yellow-text);
+  --color-pop-lime: var(--ds-color-pop-lime-solid);
+  --color-on-pop-lime: var(--ds-color-pop-lime-on-solid);
+  --color-pop-lime-soft: var(--ds-color-pop-lime-soft);
+  --color-pop-lime-text: var(--ds-color-pop-lime-text);
+  --color-pop-cyan: var(--ds-color-pop-cyan-solid);
+  --color-on-pop-cyan: var(--ds-color-pop-cyan-on-solid);
+  --color-pop-cyan-soft: var(--ds-color-pop-cyan-soft);
+  --color-pop-cyan-text: var(--ds-color-pop-cyan-text);
+  --color-pop-violet: var(--ds-color-pop-violet-solid);
+  --color-on-pop-violet: var(--ds-color-pop-violet-on-solid);
+  --color-pop-violet-soft: var(--ds-color-pop-violet-soft);
+  --color-pop-violet-text: var(--ds-color-pop-violet-text);
+
   /* Accent ramp: interactive emphasis (checked controls, slider fill, selection) */
   --color-accent-50: var(--ds-color-accent-50);
   --color-accent-100: var(--ds-color-accent-100);

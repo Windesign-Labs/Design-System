@@ -33,6 +33,7 @@ const GROUPS: { title: string; blurb: string; test: (name: string) => boolean }[
   { title: "Borders and focus", blurb: "Use with border-* and outline-*.", test: (n) => /^(line|separator|focus)/.test(n) },
   { title: "Status", blurb: "Success, danger and info: tinted backgrounds, foregrounds, solids and text.", test: (n) => n.startsWith("status-") },
   { title: "Tags", blurb: "Category pills: each pairs a background with its foreground.", test: (n) => n.startsWith("tag-") },
+  { title: "Pop", blurb: "Bright colours for decoration: icon tiles, category blocks, pictures and highlights. One row per hue: the bright fill, its ink, the soft tint and its text. The fill is the same in light and dark. Not for data series or status.", test: (n) => /^(on-)?pop-/.test(n) },
   { title: "Accent", blurb: "The one ramp exposed directly, for interactive emphasis. Follows the theme.", test: (n) => n.startsWith("accent-") },
   { title: "Charts", blurb: "Categorical series 1–9, one row each: the colour, its active step (hover, and fills under a white label) and its text step. Then track, cursor and neutral.", test: (n) => n.startsWith("chart-") },
 ];
@@ -44,10 +45,14 @@ const GROUPS: { title: string; blurb: string; test: (name: string) => boolean }[
  */
 const STATUS_ORDER = ["success", "warning", "danger", "info"];
 const STATUS_PART = ["", "-fg", "-solid", "-text"];
+const POP_ORDER = ["pink", "orange", "yellow", "lime", "cyan", "violet"];
 const familyRows = (title: string, tokens: ColorToken[]): { columns: string; tokens: (ColorToken | null)[] } | null => {
   const find = (name: string) => tokens.find((t) => t.name === name) ?? null;
   if (title === "Status") {
     return { columns: "sm:grid-cols-2 lg:grid-cols-4", tokens: STATUS_ORDER.flatMap((s) => STATUS_PART.map((part) => find(`status-${s}${part}`))) };
+  }
+  if (title === "Pop") {
+    return { columns: "sm:grid-cols-2 lg:grid-cols-4", tokens: POP_ORDER.flatMap((h) => [find(`pop-${h}`), find(`on-pop-${h}`), find(`pop-${h}-soft`), find(`pop-${h}-text`)]) };
   }
   if (title === "Charts") {
     const series = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => [find(`chart-${n}`), find(`chart-${n}-active`), find(`chart-${n}-text`)]);
