@@ -108,6 +108,50 @@ test("init adds the theme to the CSS file and saves the config", () => {
     assert.match(agents, /AskUserQuestion/);
     assert.match(agents, /npx agenticuix@latest setup --radius=smaller\|standard\|sharp\|later/);
     assert.match(agents, /agenticds\.dev\/setup/);
+    // The build rules sit inline, for agents that never open the rules folder.
+    assert.match(agents, /Every UI task: build with Agentic DS components \(strict\)/);
+    assert.match(agents, /Selected mark at the end[\s\S]*Menus open down, or beside[\s\S]*npx agenticuix@latest lint/);
+    assert.equal(readFileSync(join(dir, "CLAUDE.md"), "utf8"), "@AGENTS.md\n");
+    assert.match(readFileSync(join(dir, ".cursor/rules/agentic-ds.mdc"), "utf8"), /alwaysApply: true[\s\S]*Map before you code/);
+    const catalogue = readFileSync(join(dir, ".windesign/components.md"), "utf8");
+    assert.match(catalogue, /\*\*Menu\*\* `menu`: .* `import \{ Menu, MenuItem, MenuSection, MenuSeparator \} from "\.\/src\/components\/windesign\/components\/menu\/menu"`/);
+    assert.match(catalogue, /`KanbanBoard`: `npx agenticuix@latest add KanbanBoard`/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("lint fails on hand-made controls and screens without components, and passes clean code", () => {
+  const dir = project();
+  try {
+    writeFileSync(join(dir, "windesign.json"), JSON.stringify({ path: "src/components/windesign" }));
+    mkdirSync(join(dir, "src/components/windesign/components/button"), { recursive: true });
+    // The system's own folder is skipped: its raw <button> is the component.
+    writeFileSync(join(dir, "src/components/windesign/components/button/button.tsx"), "export const Button = () => <button />;\n");
+    const nest = (inner) => `${"<div>".repeat(12)}${inner}${"</div>".repeat(12)}`;
+    writeFileSync(
+      join(dir, "src/Bad.tsx"),
+      `export function ProfileButton() {\n  return <button className="bg-zinc-800 p-[13px] dark:bg-white">Me</button>;\n}\nexport default () => ${nest('<div role="menu"><input /></div>')};\nconst m = <Menu placement="top start" />;\n`,
+    );
+    let r = run(dir, "lint");
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /rules-not-read/);
+    r = run(dir, "rules");
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /Every UI task: build with Agentic DS components \(strict\)/);
+    assert.match(JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")).rulesRead.hash, /^[0-9a-f]{16}$/);
+    r = run(dir, "lint");
+    assert.doesNotMatch(r.stdout, /rules-not-read/);
+    for (const rule of ["no-ds-import", "raw-button", "raw-input", "aria-widget", "look-alike", "palette-colour", "dark-variant", "arbitrary-value", "menu-upward"]) assert.match(r.stdout, new RegExp(rule));
+    assert.doesNotMatch(r.stdout, /windesign\/components\/button/);
+    rmSync(join(dir, "src/Bad.tsx"));
+    writeFileSync(
+      join(dir, "src/Good.tsx"),
+      `import { Button } from "./components/windesign/components/button/button";\nexport default () => ${nest('<Button className="bg-surface text-fg">Save</Button>')};\n`,
+    );
+    r = run(dir, "lint");
+    assert.equal(r.status, 0, r.stdout);
+    assert.match(r.stdout, /1 of 1 screen file\(s\) import Agentic DS components/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -267,6 +311,14 @@ test("login, Pro add, rules and logout with a licence", async () => {
     assert.match(agents, /intake questions/);
     assert.match(agents, /First install: ask the setup questions/);
     assert.match(readFileSync(join(dir, "CLAUDE.md"), "utf8"), /^# My app\n\n<!-- windesign-rules:start -->/);
+    // Each design-team role is a subagent for Claude Code and Codex.
+    for (const name of ["design-manager", "product-designer", "motion-designer", "content-reviewer", "qa-checker"]) {
+      assert.match(readFileSync(join(dir, ".claude/agents", `${name}.md`), "utf8"), new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`));
+      assert.match(readFileSync(join(dir, ".codex/agents", `${name}.toml`), "utf8"), new RegExp(`^name = "${name}"\\ndescription = ".+"\\ndeveloper_instructions = """\\n`));
+    }
+    assert.match(agents, /Start with `design-manager`/);
+    r = await runPro(dir, configDir, "rules");
+    assert.match(r.stdout, /\.windesign\/rules\/team\.md[\s\S]*U2\. Selected mark at the end[\s\S]*role-qa-checker\.md/);
     // Licensed, --yes saves the intake defaults unconfirmed for the next builder to ask.
     assert.equal(JSON.parse(readFileSync(join(dir, "windesign.json"), "utf8")).project.confirmed, false);
 
