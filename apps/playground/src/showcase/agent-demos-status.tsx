@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ActivityPill, AgentHierarchy, AgentSwimlanes, Button, ContextMeter, ParallelAgents, RunInbox, SegmentedControl, SegmentedControlItem, SpanWaterfall, SpendMeter,
+  ActivityPill, AgentHierarchy, AgentSwimlanes, Button, ContextMeter, ParallelAgents, RunInbox, SegmentedControl, SegmentedControlItem, SmoothHeight, SpanWaterfall, SpendMeter,
   StepLoader, StepTimeline, ThinkingIndicator, JobToast, Toaster, createToastQueue, WebSearch, ThinkingSteps, ThoughtLog,
   type AgentNode, type JobState, type ResearchStep, type ThinkingStep, type ContextMeterPart, type CrewAgent, type CrewHandoff, type InboxRun, type Lane, type LoaderMarkVariant, type Span, type ThinkingVariant, type TimelineStep,
 } from "@agenticuix/react";
@@ -277,7 +277,10 @@ export function ParallelAgentsDemo() {
           <SegmentedControlItem id="lanes">Swimlanes</SegmentedControlItem>
           <SegmentedControlItem id="crew">Crew</SegmentedControlItem>
         </SegmentedControl>
-        {variant === "lanes" ? <AgentSwimlanes lanes={LANES} className="w-full" /> : <ParallelAgents agents={agents} handoffs={handoffs} variant={variant} className="w-full" />}
+        {/* One box for every view, so switching eases to the new height. */}
+        <SmoothHeight className="w-full">
+          {variant === "lanes" ? <AgentSwimlanes lanes={LANES} className="w-full" /> : <ParallelAgents agents={agents} handoffs={handoffs} variant={variant} className="w-full" />}
+        </SmoothHeight>
       </div>
     </Stage>
   );
@@ -372,10 +375,10 @@ export function WebSearchDemo() {
   const { steps, status, cite } = searchAt(t);
   return (
     <Stage onReplay={replay} minHeight={520} className="items-start">
-      <div className="flex w-full max-w-xl flex-col gap-4">
+      <SmoothHeight className="w-full max-w-xl" innerClassName="flex flex-col gap-4">
         <WebSearch key={t < 150 ? "a" : "b"} steps={steps} status={status} />
         {cite > 0 && <p className="animate-reveal text-body-md text-fg">{ANSWER.slice(0, cite + 1).join(" ")}</p>}
-      </div>
+      </SmoothHeight>
     </Stage>
   );
 }

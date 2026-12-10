@@ -40,7 +40,7 @@ function inline(text: string): ReactNode[] {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((piece, i) => {
     if (piece.startsWith("`") && piece.endsWith("`") && piece.length > 2)
       return (
-        <code key={i} className="rounded-md bg-muted px-1 py-0.5 font-mono text-body-sm text-fg">
+        <code key={i} className="rounded-md bg-muted px-1 py-0.5 font-code text-body-sm text-fg">
           {piece.slice(1, -1)}
         </code>
       );
@@ -109,7 +109,7 @@ function CodeFence({ block, onOpen }: { block: ChatCodeBlock; onOpen?: (block: C
           <CopyButton text={block.code} label="Copy code" />
         </span>
       </figcaption>
-      <pre className="overflow-x-auto p-3 font-mono text-body-sm text-fg">
+      <pre className="overflow-x-auto p-3 font-code text-body-sm text-fg">
         <code>{block.code}</code>
       </pre>
     </figure>

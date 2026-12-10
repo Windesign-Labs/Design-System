@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   ActivityIcon, AlertTriangleIcon, ChevronLeftIcon, ChevronRightIcon, DropletIcon, EyeIcon, PlusIcon,
-  Avatar, Button, Card, CardPanel, ChartTooltip, Chip, DatePickerField, Dialog, IconButton, Meter, Modal, NumberField, Select, SelectItem, StatusDot, cx, quietAxis,
+  Avatar, Button, Card, CardPanel, ChartTooltip, Chip, DatePickerField, Dialog, IconButton, Meter, Modal, NumberField, Select, SelectItem, StatusDot, cx, quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 import type { ChipColor, IconComponent, StatusDotColor } from "@agenticuix/react";
 import { parseDate } from "@internationalized/date";
@@ -11,7 +11,7 @@ import { USER } from "./data";
 import { Facts, Figure, Legend, PageActions, Rings, mix, sample } from "./kit";
 import { CELL, Listing, TwoLine } from "./listing";
 import type { ListColumn, ListFilter } from "./listing";
-import { BAR_CURSOR, DRAW, GRID, Head, TICK, Tile, num, swapClass, useSwap, seriesColor } from "./parts";
+import { DRAW, GRID, Head, TICK, Tile, num, swapClass, useSwap, seriesColor } from "./parts";
 
 /* Health report: a made-up yearly check for one member. Nothing here is medical advice. */
 
@@ -38,6 +38,8 @@ const weekLabel = (back: number) => {
 };
 
 function Steps() {
+  // One bar at a time: the bar under the pointer stays lit, the rest fade back, and the tooltip shows that bar alone (motion.md 18).
+  const focus = useMarkFocus(["steps"]);
   const [back, setBack] = useState(0);
   const [shown, leaving] = useSwap(back);
   const data = useMemo(() => week(shown), [shown]);
@@ -50,15 +52,15 @@ function Steps() {
         <Figure value={mean} note="a day on average" />
       </Head>
       <CardPanel className="flex flex-1 flex-col gap-3 p-4">
-        <div className={cx("min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Steps for the week of ${weekLabel(shown)}: ${walked.map((d) => `${d.label} ${num(d.steps)}`).join(", ")}. The goal is ${num(GOAL)} a day.`}>
+        <div className={cx("bui-chart-card min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Steps for the week of ${weekLabel(shown)}: ${walked.map((d) => `${d.label} ${num(d.steps)}`).join(", ")}. The goal is ${num(GOAL)} a day.`}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="30%">
+            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="30%" onMouseMove={focus.track} onMouseLeave={focus.leave}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...quietAxis} tick={TICK} />
               <YAxis {...quietAxis} width={44} tick={TICK} tickFormatter={(v: number) => (v >= 1000 ? `${v / 1000}k` : String(v))} domain={[0, 14000]} />
-              <Tooltip content={<ChartTooltip formatValue={(v) => num(v)} />} cursor={BAR_CURSOR} />
+              <Tooltip content={<ChartTooltip formatValue={(v) => num(v)} />} cursor={false} />
               <ReferenceLine y={GOAL} stroke="var(--ds-color-text-tertiary)" strokeDasharray="4 4" />
-              <Bar dataKey="steps" name="Steps" fill={seriesColor(1)} radius={6} animationDuration={DRAW} />
+              <Bar dataKey="steps" name="Steps" fill={seriesColor(1)} radius={6} animationDuration={DRAW} onMouseEnter={focus.enter("steps")} shape={focus.shape("steps")} />
             </BarChart>
           </ResponsiveContainer>
         </div>

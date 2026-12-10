@@ -103,6 +103,20 @@ consumes them.
       tokens, reduced motion on anything that moves. `npm test`
       (`packages/react/src/motion-check.test.ts`) fails on raw values; see
       every finding with `node tools/motion-check/scan.mjs`.
+    - **Height never jumps** (`motion.md` 24): anything that changes height
+      while the person watches eases there. Cards go in `SmoothHeight`
+      (Frame panels already do), a block that comes and goes in `Expand`,
+      rows that join or leave use `rowPresence`, and a component keeps one
+      height across its states. Check every changed demo with
+      `node tools/height-check/check.mjs <slug>`: zero flags.
+    - **Chart hover: one mark at a time** (`motion.md` 18, principle K13):
+      only the bar, slice or point under the pointer is lit, the rest fade,
+      and the tooltip shows that mark alone. Marks report enter, only the
+      chart reports leave, so gaps never make the chart blink. Use
+      `useMarkFocus` / `useSeriesState` from `charts/shared/chart-kit`;
+      never recharts' `activeBar` or hover state in `<Cell>` props. Check
+      every changed chart with `node tools/hover-check/check.mjs <slug>`:
+      zero flags.
     - **Check after every deploy** (`visual-qa.md`):
       `npx agenticuix check <url>`, zero failures.
     - **New components** meet `new-component.md` before they are used.
@@ -120,6 +134,10 @@ consumes them.
       base colour); only neutral surfaces, text greys and borders change, and
       in dark each higher layer is lighter. We take a reference's
       contrast and layering, never its colours.
+    - **Type (T1b):** Inter everywhere, labels included. A section label is
+      `text-eyebrow uppercase` (Inter semibold, 12px, tracked); `font-mono`
+      is the label face and maps to Inter. A monospace face (`font-code`,
+      JetBrains Mono) is only for code, commands and terminal output.
     - **Motion:** only what changed moves; a screen at rest is still; the
       transition matches what changed (cross-fade, grow from trigger, slide).
     - **Check:** blur and grayscale the screenshot; the important thing must

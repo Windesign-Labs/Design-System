@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   ArrowLeftIcon, ArrowRightIcon, BagIcon, ChatBubbleIcon, PackageIcon, UserPlusIcon, UsersIcon,
-  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, quietAxis,
+  AnimatedNumber, Avatar, Button, Card, CardPanel, ChartTooltip, Chip, EmptyState, SegmentedControl, SegmentedControlItem, Select, SelectItem, cx, quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { ACTIVITY, EARNED, GROUPS, HIRES, LABELS, RANGES, REVENUE, SPAN, total } from "./data";
 import type { Range } from "./data";
-import { ACTIVE_DOT, BAR_CURSOR, CURSOR, Change, DRAW, GRID, Head, HOVER, PERIODS, SCALE, TICK, Tile, money, moneyFormat, num, numFormat, shortMoney, swapClass, useSwap, seriesColor } from "./parts";
+import { ACTIVE_DOT, CURSOR, Change, DRAW, GRID, Head, HOVER, PERIODS, SCALE, TICK, Tile, money, moneyFormat, num, numFormat, shortMoney, swapClass, useSwap, seriesColor } from "./parts";
 import type { Period } from "./parts";
 
 const BIG = "block min-w-0 truncate text-display-sm tabular-nums text-fg";
@@ -82,6 +82,8 @@ export function Hires({ group, onGroup }: { group: string; onGroup: (group: stri
 const TRACK = { fill: "var(--ds-color-chart-track)", radius: 6 };
 
 export function Earned({ period, onPeriod }: { period: Period; onPeriod: (p: Period) => void }) {
+  // One bar at a time: the bar under the pointer stays lit, the rest fade back, and the tooltip shows that bar alone (motion.md 18).
+  const focus = useMarkFocus(["v"]);
   const [shown, leaving] = useSwap(period);
   const set = EARNED[shown];
   const data = useMemo(() => set.points.map((v, i) => ({ label: LABELS[shown][i]!, v })), [set, shown]);
@@ -95,13 +97,13 @@ export function Earned({ period, onPeriod }: { period: Period; onPeriod: (p: Per
         </span>
       </Head>
       <CardPanel className="flex flex-1 flex-col">
-        <div className={cx("min-h-56 flex-1 px-1 pt-3 pb-1", swapClass(leaving))} role="img" aria-label={`Earned ${SPAN[shown]}: ${money(sum)} in all, ${set.change}% up on the period before.`}>
+        <div className={cx("bui-chart-card min-h-56 flex-1 px-1 pt-3 pb-1", swapClass(leaving))} role="img" aria-label={`Earned ${SPAN[shown]}: ${money(sum)} in all, ${set.change}% up on the period before.`}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap="28%">
+            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap="28%" onMouseMove={focus.track} onMouseLeave={focus.leave}>
               <XAxis dataKey="label" {...quietAxis} tick={TICK} minTickGap={4} />
               <YAxis {...quietAxis} width={52} tick={TICK} tickFormatter={shortMoney} />
-              <Tooltip content={<ChartTooltip formatValue={(v) => money(v)} />} cursor={BAR_CURSOR} />
-              <Bar dataKey="v" name="Earned" fill={seriesColor(4)} radius={6} background={TRACK} animationDuration={DRAW} />
+              <Tooltip content={<ChartTooltip formatValue={(v) => money(v)} />} cursor={false} />
+              <Bar dataKey="v" name="Earned" fill={seriesColor(4)} radius={6} background={TRACK} animationDuration={DRAW} onMouseEnter={focus.enter("v")} shape={focus.shape("v")} />
             </BarChart>
           </ResponsiveContainer>
         </div>

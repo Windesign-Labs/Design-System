@@ -100,7 +100,7 @@ function SplitFlapDemo() {
   }, []);
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="font-mono text-caption tracking-wide text-fg-secondary uppercase">Departures · Gate 12</span>
+      <span className="text-eyebrow uppercase text-fg-secondary">Departures · Gate 12</span>
       <SplitFlap text={SPLIT_WORDS[i]!} length={7} />
     </div>
   );

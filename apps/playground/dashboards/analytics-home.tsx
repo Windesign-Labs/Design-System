@@ -11,7 +11,7 @@ import {
   TrendUpIcon, ThumbDownIcon, ThumbUpIcon,
   Avatar, Badge, Button, Card, CardHeader, CardPanel, ChartTooltip, Chip, EmptyState, IconButton, SearchField, SegmentedControl,
   SegmentedControlItem, Select, SelectItem, SideNavigation, Skeleton, Switch, ThemeProvider, Tooltip as DsTooltip, TooltipTrigger, WorldMap,
-  quietAxis,
+  quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 
 /* Cawar, option A (standard corners), chosen for this page. */
@@ -84,6 +84,8 @@ const METRICS: Metric[] = ([
 ] as Metric[]).map((m) => ({ ...m, value: m.value * SCALE, series: m.series.map((v) => v * SCALE), prev: m.prev.map((v) => v * SCALE) }));
 const DAYS = ["30 Nov", "1 Dec", "2 Dec", "3 Dec", "4 Dec", "5 Dec", "6 Dec"];
 
+const MINUTE_RADIUS: [number, number, number, number] = [2, 2, 0, 0];
+const MINUTE_TRACK = { fill: "var(--ds-color-bg-sunken)", radius: 2 };
 const PER_MINUTE = Array.from({ length: 30 }, (_, i) => ({ m: `${30 - i} min ago`, v: [0, 1, 0, 0, 2, 1, 0, 0, 1, 3, 1, 0, 0, 0, 1, 2, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 1, 2][i]! * SCALE }));
 const LIVE_CITIES = [
   { name: LONG ? "Thiruvananthapuram, Kerala, India" : "Pune", users: 2 * SCALE },
@@ -271,6 +273,8 @@ function Overview() {
 }
 
 function Realtime() {
+  // One bar at a time: the minute under the pointer stays lit and the rest fade back (see useMarkFocus).
+  const focus = useMarkFocus(["v"]);
   const booting = useContext(Loading);
   const total = LIVE_CITIES.reduce((s, r) => s + r.users, 0);
   const max = Math.max(...LIVE_CITIES.map((r) => r.users));
@@ -297,13 +301,13 @@ function Realtime() {
         </div>
         <div className="px-4 pt-3">
           <span className="text-caption text-fg-tertiary">Active users per minute</span>
-          <div className="h-16">
+          <div className="bui-chart-card h-16">
             {booting ? <Skeleton className="mt-1.5 h-14 w-full rounded-item" /> : (
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={PER_MINUTE} margin={{ top: 6, right: 0, bottom: 0, left: 0 }} barCategoryGap={2}>
+                <BarChart data={PER_MINUTE} margin={{ top: 6, right: 0, bottom: 0, left: 0 }} barCategoryGap={2} onMouseMove={focus.track} onMouseLeave={focus.leave}>
                   <YAxis hide domain={[0, 3 * SCALE]} />
-                  <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--ds-color-bg-sunken)" }} />
-                  <Bar dataKey="v" name="Active users" fill={C.accent} radius={[2, 2, 0, 0]} minPointSize={2} background={{ fill: "var(--ds-color-bg-sunken)", radius: 2 }} />
+                  <Tooltip content={<ChartTooltip />} cursor={false} />
+                  <Bar dataKey="v" name="Active users" fill={C.accent} radius={MINUTE_RADIUS} minPointSize={2} background={MINUTE_TRACK} onMouseEnter={focus.enter("v")} shape={focus.shape("v")} />
                   <XAxis dataKey="m" hide />
                 </BarChart>
               </ResponsiveContainer>

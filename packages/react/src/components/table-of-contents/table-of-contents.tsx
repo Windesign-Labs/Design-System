@@ -96,7 +96,7 @@ export function TableOfContents({ items: given, containerRef, selector = "h2[id]
 
   return (
     <nav aria-label={title} className={cx("flex flex-col gap-3", className)}>
-      <p className="font-mono text-eyebrow uppercase text-fg-secondary">{title}</p>
+      <p className="text-eyebrow uppercase text-fg-tertiary">{title}</p>
       {/* Two markers ride the rail: the accent one slides to the current section,
           a quieter one follows the pointer and fades in and out. */}
       <ol ref={list} onPointerLeave={() => setHovered(null)} className="relative flex flex-col border-s border-line">

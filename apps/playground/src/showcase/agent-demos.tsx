@@ -8,6 +8,7 @@ import {
   CommandMenu,
   FileExplorer,
   RunDrawer,
+  SmoothHeight,
   ToolRail,
   ZoomBar,
   type FileNode,
@@ -86,7 +87,8 @@ export function ToolRailDemo() {
     <Stage onReplay={() => { last.current = -1; replay(); }}>
       <div className="flex items-center gap-6">
         <ToolRail value={tool} onChange={setTool} />
-        <p className="w-40 text-body-sm text-fg-secondary">
+        {/* Room for three lines, so a longer tool name never shifts the line up. */}
+        <p className="min-h-[3lh] w-40 text-body-sm text-fg-secondary">
           Picked: <span className="text-body-sm-strong text-fg">{tool}</span>. Focus the rail and press V, P, S or C.
         </p>
       </div>
@@ -158,7 +160,8 @@ export function RunDrawerDemo() {
   return (
     <Stage onReplay={() => { setStoppedAt(null); replay(); }} className="items-end pb-0 sm:pb-0" minHeight={460}>
       <div className="flex w-full max-w-3xl flex-col">
-        <div className="-mb-px flex flex-wrap items-center justify-center gap-2 rounded-t-panel border border-line bg-surface px-4 py-8">
+        {/* The running step shows its name, which can wrap the row: its height eases. */}
+        <SmoothHeight className="-mb-px rounded-t-panel border border-line bg-surface" innerClassName="flex flex-wrap items-center justify-center gap-2 px-4 py-8">
           {RUN_PLAN.map((s, i) => {
             const st = steps.find((x) => x.id === s.id);
             const Icon = s.icon!;
@@ -172,7 +175,7 @@ export function RunDrawerDemo() {
               </span>
             );
           })}
-        </div>
+        </SmoothHeight>
         <RunDrawer
           attached
           title="Test run #2088"

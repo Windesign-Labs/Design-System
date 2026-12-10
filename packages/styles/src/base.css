@@ -90,15 +90,22 @@
   }
 }
 
-/* Charts: every highlight eases, quickly and with no delay. Hovering a series,
-   slice, bar or node fades the rest; recharts and hand-drawn SVG both set
-   opacity, fill or stroke on hover, and this makes each of those a 250ms ease
-   in-out instead of a jump. Elements that `motion` animates carry an inline opacity
-   and keep their own transition, so they are left out. */
+/* Charts: every highlight eases, quickly and with no delay. Hovering lights
+   one mark and fades the rest (useMarkFocus); recharts and hand-drawn SVG both
+   set opacity, fill or stroke on hover, and this makes each of those a 200ms
+   ease-out instead of a jump: it answers the pointer at once and keeps up with
+   a sweep. Elements that `motion` animates carry an inline opacity and keep
+   their own transition, so they are left out. */
 .bui-chart-card :is(path, rect, circle, ellipse, line, polyline, polygon, text, g):not([style*="opacity"]) {
   transition-property: opacity, fill-opacity, stroke-opacity, fill, stroke, stroke-width;
-  transition-duration: var(--ds-motion-duration-slow);
-  transition-timing-function: var(--ds-motion-easing-standard);
+  transition-duration: var(--ds-motion-duration-moderate);
+  transition-timing-function: var(--ds-motion-easing-enter);
+}
+
+/* A mark recharts has just drawn takes its starting opacity without easing
+   (useMarkFocus in chart-kit.tsx removes the flag once it is styled). */
+.bui-chart-card [data-mark-new] {
+  transition: none !important;
 }
 
 /* The hover band behind a bar group fades in; it never pops. */
@@ -119,7 +126,7 @@
   transition:
     opacity var(--ds-motion-duration-moderate) var(--ds-motion-easing-standard),
     visibility var(--ds-motion-duration-moderate) linear,
-    transform var(--ds-motion-duration-move) var(--ds-motion-easing-out) !important;
+    transform var(--ds-motion-duration-moderate) var(--ds-motion-easing-enter) !important;
 }
 .bui-chart-card .recharts-tooltip-wrapper[style*="visibility: hidden"] {
   opacity: 0;
@@ -135,12 +142,6 @@
   .bui-chart-card .recharts-tooltip-wrapper {
     transition: none !important;
   }
-}
-
-/* Bar charts: the bars under the pointer stay full and the rest fade back,
-   eased on the quick hover timing by the rule above. */
-.bui-chart-card .recharts-surface:has(.recharts-active-bar) .recharts-inactive-bar {
-  opacity: 0.4;
 }
 
 /* The same spotlight for points, radial bars, radar shapes and row lists:

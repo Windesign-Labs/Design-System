@@ -383,7 +383,7 @@ const PHYSICS_ENTRIES: CatalogEntry[] = [
         <div className="flex flex-col gap-0.5 p-4">
           <span className="text-body-md-strong text-fg">Ada Morgan</span>
           <span className="text-body-sm text-fg-secondary">Design lead · Speaker</span>
-          <span className="mt-3 font-mono text-caption tracking-wide text-fg-secondary uppercase">Agentic DS Conf 2026</span>
+          <span className="mt-3 text-eyebrow uppercase text-fg-secondary">Agentic DS Conf 2026</span>
         </div>
       </Lanyard>
     ),

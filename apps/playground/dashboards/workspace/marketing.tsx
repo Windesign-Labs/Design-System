@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
-import { Area, AreaChart, Bar, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Sector, Tooltip, XAxis, YAxis } from "recharts";
+import type { PieSectorShapeProps } from "recharts";
 import {
   CoinsIcon, CursorClickIcon, EyeIcon, PlusIcon, TrashIcon, UserPlusIcon,
-  Button, Card, CardPanel, ChartTooltip, Chip, Dialog, IconButton, Input, Meter, Modal, Select, SelectItem, StatusDot, Tab, TabList, TabPanel, Tabs, cx, quietAxis, toast,
+  Button, Card, CardPanel, ChartTooltip, Chip, Dialog, IconButton, Input, Meter, Modal, Select, SelectItem, StatusDot, Tab, TabList, TabPanel, Tabs, cx, quietAxis, toast, useMarkFocus,
 } from "@agenticuix/react";
 import type { ChipColor, StatusDotColor } from "@agenticuix/react";
 import { Figure, KpiRow, Legend, PageActions, mix, useSpan, vary } from "./kit";
 import { CELL, Listing, TwoLine } from "./listing";
 import type { ListColumn, ListFilter } from "./listing";
-import { ACTIVE_DOT, BAR_CURSOR, CURSOR, DRAW, GRID, Head, SCALE, TICK, money, num, shortMoney, swapClass, seriesColor } from "./parts";
+import { ACTIVE_DOT, CURSOR, DRAW, GRID, Head, SCALE, TICK, money, num, shortMoney, swapClass, seriesColor } from "./parts";
 
 /* Marketing: what was spent, what it reached, and the campaigns behind it. */
 
@@ -66,9 +67,14 @@ const CHANNEL_SPEND = [
   { name: "Affiliates", value: 3840, series: 2 },
 ];
 
+const SPEND_CELLS = CHANNEL_SPEND.map((c) => <Cell key={c.name} fill={seriesColor(c.series)} />);
+const drawSlice = (p: PieSectorShapeProps) => <Sector {...p} />;
+
 function SpendByChannel() {
   const { at, leaving, select } = useSpan("Spend by channel, time span", SPANS);
-  const [hover, setHover] = useState<number | null>(null);
+  // The slice under the pointer stays lit and the rest fade back; the gaps never reset it (see useMarkFocus).
+  const slices = useMarkFocus();
+  const hover = slices.focus?.index ?? null;
   const data = useMemo(() => CHANNEL_SPEND.map((c, i) => ({ ...c, value: Math.round(c.value * [1, 2.9, 11.4][at]! * (0.9 + ((mix(i, at + 3) % 100) / 100) * 0.2)) * SCALE })), [at]);
   const sum = data.reduce((n, d) => n + d.value, 0);
   const focus = data[hover ?? 0]!;
@@ -78,11 +84,11 @@ function SpendByChannel() {
         <Figure value={sum} options={{ style: "currency", currency: "USD", notation: sum >= 1e6 ? "compact" : "standard", maximumFractionDigits: sum >= 1e6 ? 1 : 0 }} change={[8.4, 6.2, 12.9][at]} />
       </Head>
       <CardPanel className="flex flex-1 flex-col gap-3 p-4">
-        <div className={cx("relative mx-auto aspect-2/1 w-full max-w-80", swapClass(leaving))} role="img" aria-label={data.map((d) => `${d.name} ${Math.round((d.value / sum) * 100)}%`).join(", ")} onMouseLeave={() => setHover(null)}>
+        <div className={cx("bui-chart-card relative mx-auto aspect-2/1 w-full max-w-80", swapClass(leaving))} role="img" aria-label={data.map((d) => `${d.name} ${Math.round((d.value / sum) * 100)}%`).join(", ")} onMouseLeave={slices.leave}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart accessibilityLayer={false} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-              <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="100%" startAngle={180} endAngle={0} innerRadius="130%" outerRadius="196%" paddingAngle={3} cornerRadius={8} stroke="none" animationDuration={DRAW} onMouseEnter={(_, i) => setHover(i)}>
-                {data.map((d, i) => <Cell key={d.name} fill={seriesColor(d.series)} opacity={hover === null || hover === i ? 1 : 0.35} className="transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none" />)}
+              <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="100%" startAngle={180} endAngle={0} innerRadius="130%" outerRadius="196%" paddingAngle={3} cornerRadius={8} stroke="none" animationDuration={DRAW} onMouseEnter={slices.enter(null)} shape={slices.shape(null, { draw: drawSlice })}>
+                {SPEND_CELLS}
               </Pie>
             </PieChart>
           </ResponsiveContainer>
@@ -134,6 +140,8 @@ const SPEND = [14200, 15100, 16400, 15800, 17300, 18900, 18100, 19600, 20400, 19
 const RETURN = [2.9, 3.0, 3.2, 3.1, 3.3, 3.4, 3.4, 3.6, 3.7, 3.6, 3.9, 4.1];
 
 function SpendAndReturn() {
+  // The month under the pointer stays lit and the rest fade back; the tooltip keeps spend and return together (motion.md 18).
+  const focus = useMarkFocus();
   const { at, leaving, select } = useSpan("Ad spend, which year", YEARS);
   const data = useMemo(() => vary(SPEND, at * 7, 0.3).map((v, i) => ({ label: MONTHS[i]!, spend: v * SCALE, back: Number((RETURN[i]! - at * 0.4).toFixed(1)) })), [at]);
   const sum = data.reduce((n, d) => n + d.spend, 0);
@@ -144,15 +152,15 @@ function SpendAndReturn() {
         <Figure value={sum} options={{ style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }} change={at ? 4.8 : 9.4} />
       </Head>
       <CardPanel className="flex flex-1 flex-col gap-3 p-4">
-        <div className={cx("min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Ad spend by month, ${money(sum)} in all, with the return on each dollar rising from ${data[0]!.back}x to ${data[11]!.back}x.`}>
+        <div className={cx("bui-chart-card min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Ad spend by month, ${money(sum)} in all, with the return on each dollar rising from ${data[0]!.back}x to ${data[11]!.back}x.`}>
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="28%">
+            <ComposedChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="28%" onMouseMove={focus.track} onMouseLeave={focus.leave}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...quietAxis} tick={TICK} minTickGap={4} />
               <YAxis yAxisId="spend" {...quietAxis} width={52} tick={TICK} tickFormatter={shortMoney} />
               <YAxis yAxisId="back" orientation="right" {...quietAxis} width={40} tick={TICK} domain={[0, 6]} tickFormatter={(v: number) => `${v}x`} />
-              <Tooltip content={<ChartTooltip formatValue={(v) => (v < 10 ? `${v}x` : money(v))} />} cursor={BAR_CURSOR} />
-              <Bar yAxisId="spend" dataKey="spend" name="Ad spend" fill={seriesColor(4)} radius={6} animationDuration={DRAW} />
+              <Tooltip content={<ChartTooltip formatValue={(v) => (v < 10 ? `${v}x` : money(v))} />} cursor={false} />
+              <Bar yAxisId="spend" dataKey="spend" name="Ad spend" fill={seriesColor(4)} radius={6} animationDuration={DRAW} onMouseEnter={focus.enter(null)} shape={focus.shape(null)} />
               <Line yAxisId="back" dataKey="back" name="Return" type="monotone" stroke={seriesColor(2)} strokeWidth={2} dot={false} activeDot={ACTIVE_DOT} animationDuration={DRAW} />
             </ComposedChart>
           </ResponsiveContainer>

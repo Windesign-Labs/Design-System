@@ -1,12 +1,13 @@
 "use client";
 // Adapted from BoardUI (MIT) — components/application/dashboard/orders-chart-card.tsx. See THIRD_PARTY_NOTICES.md.
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { Chip } from "../../components/badges/chip";
 import { useCountUp } from "../../hooks/use-count-up";
 import { cx } from "../../utils/cx";
+import { useMarkFocus, useSettledKey } from "../shared/chart-kit";
 
 /**
  * Orders Chart Card: a year of monthly orders as bars, this year beside last
@@ -81,7 +82,10 @@ export function OrdersChartCard({
   title?: string;
   className?: string;
 } = {}) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  // The month under the pointer stays lit, both its bars, and the rest fade
+  // back; it never resets in the gaps between months.
+  const focus = useMarkFocus();
+  const activeIndex = focus.focus?.index ?? null;
 
   const totalCurrent = data.reduce((sum, point) => sum + point.current, 0);
   const totalPrevious = data.reduce((sum, point) => sum + point.previous, 0);
@@ -94,6 +98,7 @@ export function OrdersChartCard({
   const monthIndex = point ? MONTHS.indexOf(point.label) : -1;
   const label = point ? (monthIndex >= 0 ? MONTHS_FULL[monthIndex] : point.label) : title;
   const display = useCountUp(headlineValue);
+  const headlineKey = useSettledKey(activeIndex ?? "total");
 
   const yMax = Math.max(...data.map((d) => Math.max(d.current, d.previous)));
 
@@ -109,7 +114,7 @@ export function OrdersChartCard({
       aria-label={title}
       aria-describedby={summaryId}
       className={cx(
-        "flex h-86 min-w-0 flex-1 flex-col gap-6 rounded-2xl bg-sunken px-4 pt-4 pb-3",
+        "bui-chart-card flex h-86 min-w-0 flex-1 flex-col gap-6 rounded-2xl bg-sunken px-4 pt-4 pb-3",
         className,
       )}
     >
@@ -122,7 +127,7 @@ export function OrdersChartCard({
           <p className="w-full text-body-md-strong text-fg-secondary">{label}</p>
           <div className="flex w-full items-center gap-2">
             <p
-              key={activeIndex ?? "total"}
+              key={headlineKey}
               className="animate-number-fade text-title-lg-strong whitespace-nowrap text-fg tabular-nums"
             >
               {display.toLocaleString("en-US")}
@@ -155,11 +160,8 @@ export function OrdersChartCard({
             margin={{ top: 4, right: 6, bottom: 0, left: 0 }}
             barCategoryGap="28%"
             barGap={3}
-            onMouseMove={(state) => {
-              const index = Number(state?.activeTooltipIndex);
-              if (state?.isTooltipActive && Number.isFinite(index)) setActiveIndex(index);
-            }}
-            onMouseLeave={() => setActiveIndex(null)}
+            onMouseMove={focus.track}
+            onMouseLeave={focus.leave}
           >
             <YAxis
               width={40}
@@ -178,23 +180,18 @@ export function OrdersChartCard({
               interval="preserveStartEnd"
               tick={{ fontSize: 13, fill: "var(--ds-color-text-tertiary)" }}
             />
-            <Tooltip content={() => null} cursor={{ fill: "var(--ds-color-chart-track)", opacity: 0.5 }} />
-            <Bar
-              activeBar
-              dataKey="previous"
-              fill="var(--ds-color-chart-neutral)"
-              radius={[4, 4, 0, 0]}
-              isAnimationActive
-              animationDuration={450}
-            />
-            <Bar
-              activeBar
-              dataKey="current"
-              fill="var(--ds-color-chart-1-active)"
-              radius={[4, 4, 0, 0]}
-              isAnimationActive
-              animationDuration={450}
-            />
+            <Tooltip content={() => null} cursor={false} />
+            {(["previous", "current"] as const).map((key) => (
+              <Bar
+                key={key}
+                dataKey={key}
+                fill={key === "previous" ? "var(--ds-color-chart-neutral)" : "var(--ds-color-chart-1-active)"}
+                radius={[4, 4, 0, 0]}
+                isAnimationActive
+                animationDuration={450}
+                shape={focus.shape(null)}
+              />
+            ))}
           </BarChart>
         </ResponsiveContainer>
       </div>
