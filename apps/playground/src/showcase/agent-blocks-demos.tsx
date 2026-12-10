@@ -10,6 +10,8 @@ import {
   ComposerPanel,
   MonthCalendar,
   Questionnaire,
+  SegmentedControl,
+  SegmentedControlItem,
   TaskList,
   WebSearch,
   attachmentKind,
@@ -412,7 +414,29 @@ export const AgentCreatorPreview = () => (
 
 // ─── Calendar ──────────────────────────────────────────────────────────────
 
-export const CalendarDemo = () => <MonthCalendar defaultDate="2026-10-14" className="max-w-3xl" />;
+export function CalendarDemo() {
+  const [variant, setVariant] = useState<"pills" | "grid">("pills");
+  const [day, setDay] = useState("2026-10-14");
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-3">
+      <SegmentedControl aria-label="Calendar look" size="sm" className="self-start" selectedKeys={[variant]} onSelectionChange={(keys) => { const next = [...keys][0]; if (next) setVariant(next as "pills" | "grid"); }}>
+        <SegmentedControlItem id="pills">Pills and agenda</SegmentedControlItem>
+        <SegmentedControlItem id="grid">Ruled grid</SegmentedControlItem>
+      </SegmentedControl>
+      {variant === "pills" ? (
+        <MonthCalendar defaultDate="2026-10-14" />
+      ) : (
+        <>
+          {/* The grid hands the pressed day on, so its list can open in a drawer or a panel. */}
+          <MonthCalendar variant="grid" showAgenda={false} defaultDate="2026-10-14" onSelectDate={setDay} />
+          <p aria-live="polite" className="text-body-sm text-fg-secondary">
+            Pressed day: {new Date(`${day}T00:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}. Open its events in a Drawer from <code className="font-mono text-caption">onSelectDate</code>.
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
 
 export const CalendarPreview = () => (
   <Fit width={720}>

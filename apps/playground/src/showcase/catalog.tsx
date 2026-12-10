@@ -1267,7 +1267,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     isNew: true,
     name: "Calendar",
     group: "Blocks",
-    summary: "Full month view with event pills and the selected day's agenda.",
+    summary: "Full month view with event pills and the selected day's agenda, or a ruled grid with neutral event rows that hands the pressed day on.",
     imports: ["MonthCalendar"],
     preview: () => <CalendarPreview />,
     demo: () => <CalendarDemo />,

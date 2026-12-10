@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { BookOpenIcon, CodeIcon, DashboardIcon, EditIcon, PaletteIcon, PlusIcon, SettingsIcon, UsersIcon } from "@agenticuix/react";
+import { BanIcon, BookOpenIcon, CodeIcon, DashboardIcon, EditIcon, PaletteIcon, PlusIcon, SettingsIcon, UsersIcon } from "@agenticuix/react";
 import {
   Avatar,
   BackToTop,
@@ -13,7 +13,11 @@ import {
   DonutChartCard,
   FloatingActionButton,
   MentionsInput,
+  Menu,
+  MenuItem,
   Schedule,
+  SegmentedControl,
+  SegmentedControlItem,
   SideNavigation,
   Stack,
   Stopwatch,
@@ -23,7 +27,7 @@ import {
   TreeSelect,
   toast,
 } from "@agenticuix/react";
-import type { MentionOption, ScheduleEvent, SideNavSection, TreeNode } from "@agenticuix/react";
+import type { MentionOption, ScheduleEvent, ScheduleResource, SideNavSection, TreeNode } from "@agenticuix/react";
 import type { CatalogEntry } from "./catalog";
 
 // ─── Data ──────────────────────────────────────────────────────────────────
@@ -252,18 +256,85 @@ function BottomSheetDemo() {
   );
 }
 
+const TEAM: ScheduleResource[] = [
+  { id: "ada", name: "Ada Park", note: "Design", icon: <Avatar size="sm" initials="AP" alt="Ada Park" aria-hidden /> },
+  { id: "noor", name: "Noor Haddad", note: "Engineering", icon: <Avatar size="sm" initials="NH" alt="Noor Haddad" aria-hidden /> },
+  { id: "kai", name: "Kai Moreno", note: "Research", icon: <Avatar size="sm" initials="KM" alt="Kai Moreno" aria-hidden /> },
+];
+
+/** Today for a team of three: a column each, with notes, places, people and held time. */
+function teamEvents(): ScheduleEvent[] {
+  const day = new Date();
+  day.setHours(0, 0, 0, 0);
+  const at = (h: number, m = 0) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+  return [
+    { id: "t1", title: "Design review", note: "Pricing page", start: at(9), end: at(10, 30), location: "Room 2", tone: "purple", resource: "ada", people: ["Noor Haddad", "Kai Moreno"] },
+    { id: "t2", title: "Lunch", start: at(12), end: at(13), resource: "ada", blocked: true },
+    { id: "t3", title: "Icon set", note: "Twelve left", start: at(13, 30), end: at(15), tone: "blue", resource: "ada" },
+    { id: "t4", title: "Standup", start: at(9, 30), end: at(9, 45), tone: "cyan", resource: "noor" },
+    { id: "t5", title: "Release", note: "Version 4.2", start: at(10, 30), end: at(12), tone: "rose", resource: "noor", location: "Video call" },
+    { id: "t6", title: "Focus time", start: at(13), end: at(15), resource: "noor", blocked: true },
+    { id: "t7", title: "Interviews", note: "Five customers", start: at(9), end: at(11, 30), tone: "lime", resource: "kai", location: "Studio", people: ["Ada Park"] },
+    { id: "t8", title: "Findings", note: "Write-up", start: at(13), end: at(14), tone: "orange", resource: "kai" },
+  ];
+}
+
+type ScheduleLook = "tinted" | "cards" | "team";
+
 function ScheduleDemo({ compact = false }: { compact?: boolean }) {
-  const events = useMemo(weekEvents, []);
+  const week = useMemo(weekEvents, []);
+  const team = useMemo(teamEvents, []);
+  const [look, setLook] = useState<ScheduleLook>("tinted");
+  const [selected, setSelected] = useState<string>();
+  const time = (d: Date) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (compact) {
+    return (
+      <Schedule
+        events={week}
+        defaultView="day"
+        startHour={9}
+        endHour={13}
+        onEventPress={(e) => toast.show(e.title)}
+        onSlotPress={(start) => toast.show(`New event at ${time(start)}`)}
+        className="w-full max-w-72"
+      />
+    );
+  }
+  const card = look !== "tinted";
   return (
-    <Schedule
-      events={events}
-      defaultView={compact ? "day" : "week"}
-      startHour={compact ? 9 : 8}
-      endHour={compact ? 13 : 19}
-      onEventPress={(e) => toast.show(e.title)}
-      onSlotPress={(start) => toast.show(`New event at ${start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`)}
-      className={compact ? "w-full max-w-72" : "w-full"}
-    />
+    <div className="flex w-full flex-col gap-3">
+      <SegmentedControl aria-label="Schedule look" size="sm" className="self-start" selectedKeys={[look]} onSelectionChange={(keys) => { const next = [...keys][0]; if (next) setLook(next as ScheduleLook); }}>
+        <SegmentedControlItem id="tinted">Tinted week</SegmentedControlItem>
+        <SegmentedControlItem id="cards">Card week</SegmentedControlItem>
+        <SegmentedControlItem id="team">Team day</SegmentedControlItem>
+      </SegmentedControl>
+      <Schedule
+        key={look}
+        events={look === "team" ? team : week}
+        defaultView={look === "team" ? "day" : "week"}
+        showViewSwitch={look !== "team"}
+        resources={look === "team" ? TEAM : undefined}
+        appearance={card ? "card" : "tinted"}
+        density={card ? "comfortable" : "compact"}
+        hourHeight={card ? 72 : undefined}
+        showNowLabel={card}
+        selectedId={card ? selected : undefined}
+        onEventPress={(e) => { setSelected(e.id); toast.show(e.title); }}
+        // Tinted: a slot press reports its time. Cards: the slot is held and a menu opens beside it.
+        onSlotPress={card ? undefined : (start) => toast.show(`New event at ${time(start)}`)}
+        slotMenu={
+          card
+            ? (slot) => (
+                <Menu aria-label="Add to this time" onAction={(id) => toast.show(`${id === "block" ? "Time blocked" : "New event"} at ${time(slot.start)}`)}>
+                  <MenuItem id="event" icon={PlusIcon}>Add an event</MenuItem>
+                  <MenuItem id="block" icon={BanIcon}>Block time</MenuItem>
+                </Menu>
+              )
+            : undefined
+        }
+        className="w-full"
+      />
+    </div>
   );
 }
 
@@ -387,7 +458,7 @@ export const NINE_ENTRIES: CatalogEntry[] = [
     isNew: true,
     name: "Week Schedule",
     group: "Dates",
-    summary: "A week or day as a time grid, with overlapping events side by side and the time now.",
+    summary: "A week or day as a time grid, with overlapping events side by side and the time now. Tinted blocks or neutral cards, a column per person for a team's day, held time, and a menu on an empty slot.",
     imports: ["Schedule"],
     preview: () => <ScheduleDemo compact />,
     demo: () => <ScheduleDemo />,
