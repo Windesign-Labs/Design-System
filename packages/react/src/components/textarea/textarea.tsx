@@ -84,8 +84,9 @@ const textareaStyles = sortCx({
   // Matches Input's insets, so a stacked input and textarea share one edge:
   // 8px shell + 4px on the control = 12px to the text (10px at `small`).
   fieldSize: {
-    medium: "p-2",
-    md: "p-2",
+    // Never shorter than an Input of the same size, even at one row.
+    medium: "min-h-control-md p-2",
+    md: "min-h-control-md p-2",
     small: "px-1.5 py-2",
     sm: "px-1.5 py-2",
   },
