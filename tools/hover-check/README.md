@@ -10,6 +10,10 @@ Playwright with Chromium.
   frame, and reads the opacity of every mark, the tooltip and the hover band
   on each frame. No slugs: every chart in the showcase. It exits with 1 when
   anything is flagged.
+- A page path checks charts outside the showcase (dashboards, templates):
+  `node tools/hover-check/check.mjs /dashboards/admin.html@0` sweeps the
+  page's first `.bui-chart-card`, `@1` the second, and so on. Give a chart's
+  plot wrapper that class so it gets the eased fades from base.css.
   - **BLINK**: most of the dimmed marks light up together and dim again while
     the pointer is still inside the plot. A mark's own mouse-leave fired in a
     gap between bars.

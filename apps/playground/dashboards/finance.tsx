@@ -199,8 +199,11 @@ const ListSkeleton = ({ rows }: { rows: number }) => (
 /* --------------------------------------------------------------- balance */
 
 /* The bars never change props, so recharts keeps their nodes and the dimming can ease.
-   The wrapper sets one custom property for the chosen day; every other bar falls back to the dimmed value. */
-const BAR_CELLS = WEEK.map((w) => ({ day: w.day, style: { fillOpacity: `var(--day-${w.day}, 0.5)` } as CSSProperties }));
+   The wrapper sets one custom property for the lit day (the one under the pointer, else the chosen one);
+   every other bar falls back to the dimmed value. Hover is a mouse-enter: it lights the day under the
+   pointer, follows it through the gaps, and the chosen day comes back on leave (motion.md 18). */
+const BAR_CELLS = WEEK.map((w) => ({ day: w.day, style: { fillOpacity: `var(--day-${w.day}, 0.3)` } as CSSProperties }));
+const LIT = "duration-(--ds-motion-duration-moderate) ease-enter motion-reduce:transition-none";
 const BAR_BOTTOM: [number, number, number, number] = [2, 2, 8, 8];
 const BAR_TOP: [number, number, number, number] = [8, 8, 2, 2];
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 4 };
@@ -211,19 +214,19 @@ const axisMoney = (n: number) => compact(n);
 const tipMoney = (n: number) => money(n);
 
 /* Memoised: choosing a day must not re-render the bars, or recharts swaps their nodes and the dimming snaps. */
-const WeekBars = memo(function WeekBars({ onPick }: { onPick: (day: string) => void }) {
+const WeekBars = memo(function WeekBars({ onPick, onHover }: { onPick: (day: string) => void; onHover: (day: string | null) => void }) {
   return (
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart accessibilityLayer={false} data={WEEK} margin={CHART_MARGIN} barCategoryGap="26%">
+                    <BarChart accessibilityLayer={false} data={WEEK} margin={CHART_MARGIN} barCategoryGap="26%" onMouseMove={(st) => { const l = st?.activeLabel; if (l !== undefined && l !== null) onHover(String(l)); }} onMouseLeave={() => onHover(null)}>
                       <CartesianGrid vertical={false} stroke={C.grid} strokeDasharray="3 4" />
                       <XAxis dataKey="day" {...quietAxis} tick={TICK} />
                       <YAxis {...quietAxis} width={48} tick={TICK} tickFormatter={axisMoney} />
                       <Tooltip content={<ChartTooltip formatValue={tipMoney} />} cursor={false} />
                       <Bar animationDuration={DRAW} dataKey="expenses" name="Spent" stackId="a" fill={C.expenses} radius={BAR_BOTTOM} className="cursor-pointer" onClick={(e) => { const dd = (e as unknown as { day?: string }).day; if (dd) onPick(dd); }}>
-                        {BAR_CELLS.map((c) => <Cell key={c.day} style={c.style} className={`transition-[fill-opacity] ${MOVE}`} />)}
+                        {BAR_CELLS.map((c) => <Cell key={c.day} style={c.style} className={`transition-[fill-opacity] ${LIT}`} />)}
                       </Bar>
                       <Bar animationDuration={DRAW} dataKey="savings" name="Saved" stackId="a" fill={C.savings} radius={BAR_TOP} className="cursor-pointer" onClick={(e) => { const dd = (e as unknown as { day?: string }).day; if (dd) onPick(dd); }}>
-                        {BAR_CELLS.map((c) => <Cell key={c.day} style={c.style} className={`transition-[fill-opacity] ${MOVE}`} />)}
+                        {BAR_CELLS.map((c) => <Cell key={c.day} style={c.style} className={`transition-[fill-opacity] ${LIT}`} />)}
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -234,6 +237,7 @@ function Balance() {
   const booting = useContext(Loading);
   const [kind, setKind] = useState("bars");
   const [day, setDay] = useState("Wed");
+  const [hoverDay, setHoverDay] = useState<string | null>(null);
   const d = WEEK.find((x) => x.day === day)!;
   const layer = (on: boolean) => `absolute inset-x-1 top-2 bottom-1 ${FADE} ${on ? "opacity-100 blur-none" : "pointer-events-none opacity-0 blur-xs"}`;
   return (
@@ -263,11 +267,11 @@ function Balance() {
               {DAYS.map((x) => <SelectItem key={x} id={x}>{x}</SelectItem>)}
             </Select>
           </div>
-          <div className="relative h-64 shrink-0" style={{ [`--day-${day}`]: 1 } as CSSProperties}>
+          <div className="relative h-64 shrink-0" style={{ [`--day-${hoverDay ?? day}`]: 1 } as CSSProperties}>
             {booting ? <Skeleton className="absolute inset-x-4 top-3 bottom-2 h-auto w-auto rounded-item" /> : (
               <div className="absolute inset-0 animate-reveal">
-                <div className={layer(kind === "bars")} inert={kind !== "bars"} role="img" aria-label={`Bar chart of spending and savings for each day this week. ${day}: income ${money(d.income)}, spent ${money(d.expenses)}, saved ${money(d.savings)}.`}>
-                  <WeekBars onPick={setDay} />
+                <div className={`bui-chart-card ${layer(kind === "bars")}`} inert={kind !== "bars"} role="img" aria-label={`Bar chart of spending and savings for each day this week. ${day}: income ${money(d.income)}, spent ${money(d.expenses)}, saved ${money(d.savings)}.`}>
+                  <WeekBars onPick={setDay} onHover={setHoverDay} />
                 </div>
                 <div className={layer(kind === "line")} inert={kind !== "line"} role="img" aria-label="Line chart of income, spending and savings for each day this week.">
                   <ResponsiveContainer width="100%" height="100%">

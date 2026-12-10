@@ -35,8 +35,8 @@ function chartSlugs() {
 // Runs in the page: effective opacity of every mark in the first chart card's
 // plot, keyed by where the mark sits (charts often re-create their nodes on
 // hover, so a node is not a stable identity; its place is).
-const SAMPLE = () => {
-  const card = document.querySelector("main .bui-chart-card") || document.querySelector(".bui-chart-card");
+const SAMPLE = (index = null) => {
+  const card = index === null ? document.querySelector("main .bui-chart-card") || document.querySelector(".bui-chart-card") : document.querySelectorAll(".bui-chart-card")[index];
   if (!card) return null;
   const plot = card.children[1] || card;
   const pr = plot.getBoundingClientRect();
@@ -86,7 +86,7 @@ const SAMPLE = () => {
 
 const frame = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
 
-async function sweep(page, plot, yFrac) {
+async function sweep(page, plot, yFrac, index) {
   const y = plot.y + plot.h * yFrac;
   const xs = [];
   for (let x = plot.x + 4; x <= plot.x + plot.w - 4; x += STEP) xs.push(x);
@@ -94,7 +94,7 @@ async function sweep(page, plot, yFrac) {
   for (const x of xs) {
     await page.mouse.move(x, y);
     await frame(page);
-    samples.push(await page.evaluate(SAMPLE));
+    samples.push(await page.evaluate(SAMPLE, index));
   }
   return samples;
 }
@@ -157,20 +157,29 @@ const WORKERS = Math.max(1, Number(process.env.WORKERS || 3));
 const browser = await chromium.launch();
 const results = new Map();
 
+// A slug is a chart's showcase page; a path such as "/dashboards/admin.html@2"
+// is any page, sweeping its third `.bui-chart-card` (dashboards, templates).
+function target(slug) {
+  if (!slug.startsWith("/")) return { url: `${BASE}/components/${slug}`, index: null };
+  const [path, at] = slug.split("@");
+  return { url: `${BASE}${path}`, index: at === undefined ? 0 : Number(at) };
+}
+
 async function check(page, slug) {
   const lines = [];
+  const { url, index } = target(slug);
   try {
-    await page.goto(`${BASE}/components/${slug}`, { waitUntil: "networkidle" });
-    await page.evaluate(() => { document.querySelector("main .bui-chart-card, .bui-chart-card")?.scrollIntoView({ block: "center" }); });
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.evaluate((i) => { (i === null ? document.querySelector("main .bui-chart-card, .bui-chart-card") : document.querySelectorAll(".bui-chart-card")[i])?.scrollIntoView({ block: "center" }); }, index);
     await page.waitForTimeout(2200);
-    const first = await page.evaluate(SAMPLE);
+    const first = await page.evaluate(SAMPLE, index);
     if (!first) return { bad: false, lines: [`## ${slug}`, "  no chart card"] };
     const total = { blink: 0, snap: 0, tooltip: 0, cursor: 0, headChanges: 0, examples: [] };
     for (const yf of [0.45, 0.8]) {
       await page.mouse.move(0, 0);
       await page.waitForTimeout(400);
-      const plot = (await page.evaluate(SAMPLE)).plot;
-      const r = analyse(await sweep(page, plot, yf));
+      const plot = (await page.evaluate(SAMPLE, index)).plot;
+      const r = analyse(await sweep(page, plot, yf, index));
       for (const k of ["blink", "snap", "tooltip", "cursor", "headChanges"]) total[k] += r[k];
       total.examples.push(...r.examples.map((e) => `y${yf}: ${e}`));
     }

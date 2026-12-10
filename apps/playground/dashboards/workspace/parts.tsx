@@ -143,4 +143,3 @@ export const TICK = { fill: "var(--ds-color-text-tertiary)", fontSize: 12 };
 export const GRID = { vertical: false, stroke: "var(--ds-color-border-default)", strokeDasharray: "3 4" } as const;
 export const ACTIVE_DOT = { r: 4, strokeWidth: 2, stroke: "var(--ds-color-bg-surface)" };
 export const CURSOR = { stroke: "var(--ds-color-border-control)", strokeDasharray: "3 3" };
-export const BAR_CURSOR = { fill: "color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent)" };

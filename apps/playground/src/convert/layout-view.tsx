@@ -1,5 +1,6 @@
-import { useId } from "react";
-import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useId, useMemo } from "react";
+import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart, ResponsiveContainer, Sector, Tooltip, XAxis, YAxis } from "recharts";
+import type { PieSectorShapeProps } from "recharts";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -18,6 +19,7 @@ import {
   cx,
   quietAxis,
   seriesColor,
+  useMarkFocus,
 } from "@agenticuix/react";
 import type { Block, Layout, Metric, Series } from "../../../convert-api/layout-schema.mjs";
 
@@ -242,17 +244,22 @@ function Legend({ series }: { series: Series[] }) {
   );
 }
 
+const BAR_RADIUS: [number, number, number, number] = [6, 6, 0, 0];
+const drawSlice = (p: PieSectorShapeProps) => <Sector {...p} />;
+
 function BarsChart({ labels, values }: { labels: string[]; values: number[] }) {
-  const data = labels.map((label, i) => ({ label, value: values[i] ?? 0 }));
+  const data = useMemo(() => labels.map((label, i) => ({ label, value: values[i] ?? 0 })), [labels, values]);
+  // One bar at a time: the bar under the pointer stays lit and the rest fade back (motion.md 18).
+  const focus = useMarkFocus(["value"]);
   return (
-    <div className="h-56 px-2 pt-4 pb-2">
+    <div className="bui-chart-card h-56 px-2 pt-4 pb-2">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 6, right: 12, bottom: 0, left: 0 }}>
+        <BarChart data={data} margin={{ top: 6, right: 12, bottom: 0, left: 0 }} onMouseMove={focus.track} onMouseLeave={focus.leave}>
           <CartesianGrid vertical={false} stroke={chartColors.grid} strokeDasharray="3 4" />
           <XAxis dataKey="label" {...quietAxis} tickMargin={10} interval="preserveStartEnd" />
           <YAxis {...quietAxis} width={40} tickCount={4} />
-          <Tooltip cursor={{ fill: chartColors.grid }} content={(props) => <ChartTooltip {...props} />} />
-          <Bar dataKey="value" name="Value" fill={seriesColor(4)} radius={[6, 6, 0, 0]} animationDuration={600} />
+          <Tooltip cursor={false} content={(props) => <ChartTooltip {...props} />} />
+          <Bar dataKey="value" name="Value" fill={seriesColor(4)} radius={BAR_RADIUS} animationDuration={600} onMouseEnter={focus.enter("value")} shape={focus.shape("value")} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -261,15 +268,16 @@ function BarsChart({ labels, values }: { labels: string[]; values: number[] }) {
 
 function Donut({ slices }: { slices: { label: string; value: number }[] }) {
   const total = slices.reduce((sum, s) => sum + s.value, 0);
+  // The slice under the pointer stays lit and the rest fade back; the gaps never reset it (see useMarkFocus).
+  const focus = useMarkFocus();
+  const cells = useMemo(() => slices.map((_, i) => <Cell key={i} fill={seriesColor(i + 4)} />), [slices]);
   return (
     <div className="flex flex-col items-center gap-3 p-4 sm:flex-row">
-      <div className="size-36 shrink-0">
+      <div className="bui-chart-card size-36 shrink-0" onMouseLeave={focus.leave}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={slices} dataKey="value" nameKey="label" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke="none" animationDuration={600}>
-              {slices.map((_, i) => (
-                <Cell key={i} fill={seriesColor(i + 4)} />
-              ))}
+            <Pie data={slices} dataKey="value" nameKey="label" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke="none" animationDuration={600} onMouseEnter={focus.enter(null)} shape={focus.shape(null, { draw: drawSlice })}>
+              {cells}
             </Pie>
             <Tooltip content={(props) => <ChartTooltip {...props} />} />
           </PieChart>

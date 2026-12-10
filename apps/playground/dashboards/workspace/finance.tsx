@@ -169,7 +169,7 @@ function Portfolio() {
         <Figure value={worth} options={{ style: "currency", currency: "USD", notation: worth >= 1e6 ? "compact" : "standard", maximumFractionDigits: worth >= 1e6 ? 1 : 0 }} change={7.9} />
       </Head>
       <CardPanel className="flex flex-1 flex-col gap-3 p-4">
-        <div className="min-h-56 flex-1" role="img" aria-label={`Eight holdings by yearly return and risk. ${HOLDINGS.map((h) => `${h.name}: ${h.back}% return, ${h.risk}% risk`).join(". ")}.`}>
+        <div className="bui-chart-card min-h-56 flex-1" role="img" aria-label={`Eight holdings by yearly return and risk. ${HOLDINGS.map((h) => `${h.name}: ${h.back}% return, ${h.risk}% risk`).join(". ")}.`}>
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart accessibilityLayer={false} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
               <CartesianGrid {...GRID} />

@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Pressable } from "react-aria-components";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Sector, Tooltip, XAxis, YAxis } from "recharts";
+import type { PieSectorShapeProps } from "recharts";
 import {
   BankIcon, BasketballIcon, CloudIcon, CoffeeIcon, CreditCardIcon, TShirtIcon, MoreVerticalIcon, RefreshIcon, SmartphoneIcon, SofaIcon, TrophyIcon, WalletIcon,
   AnimatedNumber, Button, Card, CardPanel, CardTitle, ChartTooltip, Chip, IconButton, Menu, MenuItem, MenuTrigger, ProgressBar, ProgressCircle, Select, SelectItem,
-  Tab, TabList, Tabs, cx, quietAxis, seriesColor, toast,
+  Tab, TabList, Tabs, cx, quietAxis, seriesColor, toast, useMarkFocus,
 } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { USER } from "./data";
@@ -18,7 +19,7 @@ const TICK = { fill: "var(--ds-color-text-tertiary)", fontSize: 12 };
 const GRID = { vertical: false, stroke: "var(--ds-color-border-default)", strokeDasharray: "3 4" } as const;
 const ACTIVE_DOT = { r: 4, strokeWidth: 2, stroke: "var(--ds-color-bg-surface)" };
 const CURSOR = { stroke: "var(--ds-color-border-control)", strokeDasharray: "3 3" };
-const BAR_CURSOR = { fill: "color-mix(in oklch, var(--ds-color-text-primary) 5%, transparent)" };
+const BAR_RADIUS: [number, number, number, number] = [4, 4, 0, 0];
 
 const H2 = ({ children, className }: { children: React.ReactNode; className?: string }) => <CardTitle level={2} className={cx("min-w-0 truncate", className)}>{children}</CardTitle>;
 const Head = ({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) => (
@@ -102,6 +103,7 @@ const YEARS: Record<string, number[]> = {
   "2024": [24, 27, 26, 30, 33, 31, 35, 38, 37, 41, 43, 42],
 };
 const yearTotal = (y: string) => YEARS[y]!.reduce((n, v) => n + v, 0) * 1000 * SCALE;
+const REVENUE_KEYS = ["now", "before"];
 
 function Revenue() {
   const [year, setYear] = useState("2026");
@@ -111,6 +113,8 @@ function Revenue() {
   const total = yearTotal(shown);
   const last = yearTotal(before);
   const growth = ((total - last) / last) * 100;
+  // One bar at a time: the bar under the pointer stays lit, the rest fade back, and the tooltip shows that bar alone.
+  const focus = useMarkFocus(REVENUE_KEYS);
   return (
     <Card variant="framed" className="h-full">
       <Head
@@ -130,18 +134,18 @@ function Revenue() {
             <li className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-xs" style={{ background: seriesColor(2) }} />{before}</li>
           </ul>
           <div
-            className={cx("min-h-64 flex-1 px-1 pt-2 pb-1", swapClass(leaving))}
+            className={cx("bui-chart-card min-h-64 flex-1 px-1 pt-2 pb-1", swapClass(leaving))}
             role="img"
             aria-label={`Revenue by month. ${shown}: ${shortMoney(total)} in all. ${before}: ${shortMoney(last)}. Growth of ${growth.toFixed(1)}%.`}
           >
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={2} barCategoryGap="24%">
+              <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={2} barCategoryGap="24%" onMouseMove={focus.track} onMouseLeave={focus.leave}>
                 <CartesianGrid {...GRID} />
                 <XAxis dataKey="m" {...quietAxis} tick={TICK} minTickGap={4} />
                 <YAxis {...quietAxis} width={52} tick={TICK} tickFormatter={shortMoney} />
-                <Tooltip content={<ChartTooltip formatValue={(v) => money(v)} />} cursor={BAR_CURSOR} />
-                <Bar dataKey="now" name={shown} fill={seriesColor(1)} radius={[4, 4, 0, 0]} animationDuration={DRAW} />
-                <Bar dataKey="before" name={before} fill={seriesColor(2)} radius={[4, 4, 0, 0]} animationDuration={DRAW} />
+                <Tooltip content={<ChartTooltip formatValue={(v) => money(v)} focusKey={focus.focus?.key} />} cursor={false} />
+                <Bar dataKey="now" name={shown} fill={seriesColor(1)} radius={BAR_RADIUS} animationDuration={DRAW} onMouseEnter={focus.enter("now")} shape={focus.shape("now")} />
+                <Bar dataKey="before" name={before} fill={seriesColor(2)} radius={BAR_RADIUS} animationDuration={DRAW} onMouseEnter={focus.enter("before")} shape={focus.shape("before")} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -205,9 +209,14 @@ const CATEGORIES = [
 ];
 const ORDERS = CATEGORIES.reduce((n, c) => n + c.orders, 0);
 
+const ORDER_CELLS = CATEGORIES.map((c) => <Cell key={c.id} fill={seriesColor(c.series)} />);
+const drawSlice = (p: PieSectorShapeProps) => <Sector {...p} />;
+
 function Orders() {
-  const [hover, setHover] = useState<string | null>(null);
-  const active = CATEGORIES.find((c) => c.id === hover);
+  // The slice under the pointer stays lit and the rest fade back; the list rows light the same slice (see useMarkFocus).
+  const focus = useMarkFocus();
+  const active = focus.focus ? CATEGORIES[focus.focus.index] : undefined;
+  const hover = active?.id ?? null;
   const centre = active ? `${Math.round((active.orders / ORDERS) * 100)}%` : num(ORDERS);
   const fit = centre.length > 6 ? "text-title-sm-strong" : "text-title-lg-strong";
   return (
@@ -216,14 +225,12 @@ function Orders() {
         <H2>Order statistics</H2>
         <p className="truncate text-body-sm text-fg-secondary">{num(ORDERS)} orders this month</p>
       </Head>
-      <CardPanel className="flex flex-1 flex-col" onPointerLeave={() => setHover(null)}>
-        <div className="relative mx-auto my-4 size-40" role="img" aria-label={`Orders by category: ${CATEGORIES.map((c) => `${c.name} ${num(c.orders)}`).join(", ")}.`}>
+      <CardPanel className="flex flex-1 flex-col" onPointerLeave={focus.leave}>
+        <div className="bui-chart-card relative mx-auto my-4 size-40" role="img" aria-label={`Orders by category: ${CATEGORIES.map((c) => `${c.name} ${num(c.orders)}`).join(", ")}.`}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart accessibilityLayer={false} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-              <Pie data={CATEGORIES} dataKey="orders" nameKey="name" innerRadius="68%" outerRadius="100%" paddingAngle={3} cornerRadius={5} stroke="none" startAngle={90} endAngle={-270} animationDuration={DRAW} rootTabIndex={-1} onMouseEnter={(_, i) => setHover(CATEGORIES[i]!.id)}>
-                {CATEGORIES.map((c) => (
-                  <Cell key={c.id} fill={seriesColor(c.series)} className="transition-opacity duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none" opacity={hover && hover !== c.id ? 0.3 : 1} />
-                ))}
+              <Pie data={CATEGORIES} dataKey="orders" nameKey="name" innerRadius="68%" outerRadius="100%" paddingAngle={3} cornerRadius={5} stroke="none" startAngle={90} endAngle={-270} animationDuration={DRAW} rootTabIndex={-1} onMouseEnter={focus.enter(null)} shape={focus.shape(null, { draw: drawSlice })}>
+                {ORDER_CELLS}
               </Pie>
             </PieChart>
           </ResponsiveContainer>
@@ -233,10 +240,10 @@ function Orders() {
           </span>
         </div>
         <ul className="flex flex-col border-t border-line p-1">
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.map((c, i) => (
             <li
               key={c.id}
-              onPointerEnter={() => setHover(c.id)}
+              onPointerEnter={() => focus.setFocus({ key: null, index: i })}
               className={cx("flex items-center gap-3 rounded-item px-3 py-2", HOVER, hover === c.id && "bg-fg/5")}
             >
               <Tile icon={c.icon} series={c.series} size="sm" />

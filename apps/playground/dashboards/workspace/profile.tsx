@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   EditIcon, ShareIcon,
-  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, Textarea, cx, quietAxis,
+  Avatar, Badge, Button, Card, CardPanel, ChartTooltip, Dialog, Input, Modal, Textarea, cx, quietAxis, useMarkFocus,
 } from "@agenticuix/react";
 import { USER } from "./data";
 import { Pager } from "./health";
 import { Facts, Figure, Heat, Legend, Seg, mix, sample } from "./kit";
-import { ACTIVE_DOT, BAR_CURSOR, CURSOR, DRAW, GRID, Head, SCALE, TICK, num, swapClass, useSwap, seriesColor } from "./parts";
+import { ACTIVE_DOT, CURSOR, DRAW, GRID, Head, SCALE, TICK, num, swapClass, useSwap, seriesColor } from "./parts";
 import { Picture } from "./chat-widgets";
 
 /* Profile: one member's page, with what they did and what their agents did for them. */
@@ -41,6 +41,8 @@ const AGENTS = ["Writer", "Researcher", "Reviewer", "Planner", "Coder"];
 const MONTHS = ["September", "October", "November", "December"];
 
 function AgentRuns() {
+  // One bar at a time: the bar under the pointer stays lit, the rest fade back, and the tooltip shows that bar alone (motion.md 18).
+  const focus = useMarkFocus(["runs"]);
   const [at, setAt] = useState(3);
   const [shown, leaving] = useSwap(at);
   const data = useMemo(() => AGENTS.map((label, i) => ({ label, runs: (18 + (mix(i, 111 + shown) % 96)) * SCALE })), [shown]);
@@ -52,14 +54,14 @@ function AgentRuns() {
         <Figure value={sum} note={`most by the ${top.label}`} />
       </Head>
       <CardPanel className="flex flex-1 flex-col p-4">
-        <div className={cx("min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Agent runs in ${MONTHS[shown]}: ${data.map((d) => `${d.label} ${num(d.runs)}`).join(", ")}.`}>
+        <div className={cx("bui-chart-card min-h-56 flex-1", swapClass(leaving))} role="img" aria-label={`Agent runs in ${MONTHS[shown]}: ${data.map((d) => `${d.label} ${num(d.runs)}`).join(", ")}.`}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="32%">
+            <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap="32%" onMouseMove={focus.track} onMouseLeave={focus.leave}>
               <CartesianGrid {...GRID} />
               <XAxis dataKey="label" {...quietAxis} tick={TICK} interval={0} />
               <YAxis {...quietAxis} width={40} tick={TICK} tickFormatter={(v: number) => new Intl.NumberFormat("en-US", { notation: "compact" }).format(v)} />
-              <Tooltip content={<ChartTooltip formatValue={(v) => num(v)} />} cursor={BAR_CURSOR} />
-              <Bar dataKey="runs" name="Runs" fill={seriesColor(4)} radius={6} animationDuration={DRAW} />
+              <Tooltip content={<ChartTooltip formatValue={(v) => num(v)} />} cursor={false} />
+              <Bar dataKey="runs" name="Runs" fill={seriesColor(4)} radius={6} animationDuration={DRAW} onMouseEnter={focus.enter("runs")} shape={focus.shape("runs")} />
             </BarChart>
           </ResponsiveContainer>
         </div>
