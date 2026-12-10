@@ -98,15 +98,21 @@ test("init adds the theme to the CSS file and saves the config", () => {
     assert.equal(config.project.radius, "smaller");
     assert.deepEqual(config.project.later, ["radius", "brand", "logo", "fonts", "themes", "agent"]);
     assert.match(r.stdout, /come with Agentic DS Pro/);
-    // Last in the output, so an AI agent asks the questions in its own choice UI.
-    assert.match(r.stdout, /AI agent: do this now[\s\S]*AskUserQuestion[\s\S]*request_user_input[\s\S]*Soft squircle \(recommended\)[\s\S]*npx agenticuix@latest setup --radius=<answer>/);
+    // Last in the output, so an AI agent runs the setup chat: a greeting, then
+    // each question written out with numbered options, and what each number saves.
+    assert.match(r.stdout, /AI agent: do this now[\s\S]*--- Greeting ---\nHey, thank you so much for installing Agentic DS![\s\S]*\*\*Question 1 of 6: Corners\*\*\n[^\n]*\n\n1\. Soft squircle \(recommended\)[^\n]*\n2\. Squircle[^\n]*\n3\. Sharp[^\n]*\n4\. Later[^\n]*\n\nReply with a number\./);
+    assert.match(r.stdout, /never say "choose above"/);
+    assert.match(r.stdout, /If the reply matches no option, send the same question again\. Never guess\./);
+    assert.match(r.stdout, /Question 1, Corners:\n  1 → --radius=smaller\n  2 → --radius=standard\n  3 → --radius=sharp\n  4 → --radius=later/);
+    assert.match(r.stdout, /A hex code typed instead of a number → --brand=<what they typed>/);
+    assert.match(r.stdout, /npx agenticuix@latest setup --radius=<value> --brand=<value> --logo=<value> --fonts=<value> --themes=<value> --agent=<value>/);
     assert.doesNotMatch(r.stdout, /Next: /);
-    assert.match(r.stdout, /Greet them first, like this: "Hey, thank you so much for installing Agentic DS!/);
-    assert.match(r.stdout, /Ask ONE question at a time/);
     const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
     assert.match(agents, /First install: ask the setup questions/);
-    assert.match(agents, /AskUserQuestion/);
-    assert.match(agents, /npx agenticuix@latest setup --radius=smaller\|standard\|sharp\|later/);
+    assert.match(agents, /\*\*Question 1 of 6: Corners\*\*\n\n> Which corner style/);
+    assert.match(agents, /> 1\. Soft squircle \(recommended\)/);
+    assert.match(agents, /Saves: `1 → --radius=smaller`/);
+    assert.match(agents, /never say "choose above"/);
     assert.match(agents, /agenticds\.dev\/setup/);
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -351,7 +351,7 @@ async function ask(question, fallback = "") {
 
 const visible = (text) => text.replace(/\x1b\[[0-9;]*m/g, "").length;
 
-/** A choice list: arrow keys (or j/k, or a number) to move, Enter to pick. Falls back to typing a number. */
+/** A numbered choice list: type a number to pick it, or move with the arrow keys (or j/k) and press Enter. Falls back to typing a number. */
 async function choose(question, options, fallback) {
   if (!interactive) return fallback;
   log(question);
@@ -367,8 +367,8 @@ async function choose(question, options, fallback) {
   const draw = () => {
     if (rows) out.write(`\x1b[${rows}A`);
     const width = out.columns || 80;
-    const lines = options.map(([, label], k) => (k === i ? `  ${cyan("›")} ${bold(label)}` : `    ${dim(label)}`));
-    lines.push(dim("    ↑/↓ to move, Enter to pick"));
+    const lines = options.map(([, label], k) => (k === i ? `  ${cyan("›")} ${cyan(`${k + 1}.`)} ${bold(label)}` : `    ${dim(`${k + 1}. ${label}`)}`));
+    lines.push(dim("    Type a number, or use ↑/↓ and Enter"));
     out.write(lines.map((line) => `\x1b[2K${line}\n`).join(""));
     rows = lines.reduce((n, line) => n + Math.max(1, Math.ceil(visible(line) / width)), 0);
   };
@@ -389,8 +389,11 @@ async function choose(question, options, fallback) {
       }
       if (key.name === "up" || key.name === "k") i = (i - 1 + options.length) % options.length;
       else if (key.name === "down" || key.name === "j" || key.name === "tab") i = (i + 1) % options.length;
-      else if (/^[1-9]$/.test(str ?? "") && Number(str) <= options.length) i = Number(str) - 1;
-      else if (key.name === "return" || key.name === "enter") return finish(options[i][0]);
+      else if (/^[1-9]$/.test(str ?? "") && Number(str) <= options.length) {
+        i = Number(str) - 1;
+        draw();
+        return finish(options[i][0]);
+      } else if (key.name === "return" || key.name === "enter") return finish(options[i][0]);
       else return;
       draw();
     };
@@ -426,23 +429,84 @@ function loadConfig() {
 // answered now or "later": a later answer keeps the default and is listed in
 // windesign.json under project.later, so the next builder (person or AI agent)
 // asks it again. Answers live in windesign.json under "project".
-const RADIUS = [
-  ["smaller", "Soft squircle (Cawar, smaller corners): button 14px, card 24px, dialog 30px. Calm, best for dense tools. Recommended."],
-  ["standard", "Squircle (Cawar standard): button 17px, card 36px, dialog 44px. Rounder and softer, for friendly or marketing pages."],
-  ["sharp", "Sharp: near-square plain corners, button 4px, card 8px, dialog 8px. Crisp and technical."],
-  ["later", "I'll decide later (uses soft squircle for now)"],
+/**
+ * The setup questions: one list for the terminal and for AI agents. Each
+ * option either saves `value` (as in `setup --<id>=<value>`), or first asks
+ * for a detail (`ask`, e.g. the hex code) and saves what the person types.
+ * `typed` names what the person may type instead of a number.
+ */
+const SETUP_QUESTIONS = [
+  {
+    id: "radius",
+    title: "Corners",
+    question: `Which corner style do you want? See all three side by side, in light and dark: ${SETUP_URL}`,
+    options: [
+      { value: "smaller", label: "Soft squircle (recommended): gently rounded and calm. Button 14px, card 24px." },
+      { value: "standard", label: "Squircle: rounder and friendlier. Button 17px, card 36px." },
+      { value: "sharp", label: "Sharp: near-square and crisp. Button 4px, card 8px." },
+      { value: "later", label: "Later (soft squircle for now)" },
+    ],
+  },
+  {
+    id: "brand",
+    title: "Brand colour",
+    question: "Which brand colour should the app use? It's the colour of buttons, links and highlights, the same in light and dark.",
+    options: [
+      { value: "#2745F5", label: "Keep the default, Cobalt #2745F5" },
+      { ask: "Type your hex code, like #0F766E.", placeholder: "<their hex code>", hex: true, label: "I'll type my hex code" },
+      { ask: "Share your brand book: a file path or a link.", placeholder: "<brand book path or link>", label: "I'll share my brand book (a PDF, link or images)" },
+      { value: "later", label: "Later (Cobalt for now)" },
+    ],
+    typed: "a hex code",
+    reply: "Reply with a number, or type your hex code.",
+  },
+  {
+    id: "logo",
+    title: "Logo",
+    question: "Do you have a logo? It goes in the header and the app icon.",
+    options: [
+      { ask: "Paste the path to your logo file (SVG works best).", placeholder: "<path to the logo>", label: "Yes, I'll share the file path (SVG works best)" },
+      { value: "later", label: "Later" },
+    ],
+    typed: "a file path",
+    reply: "Reply with a number, or paste the path.",
+  },
+  {
+    id: "fonts",
+    title: "Font",
+    question: "Which font should the app use?",
+    options: [
+      { value: "inter", label: "Inter (recommended): clean and very easy to read" },
+      { ask: "What's your brand font called?", placeholder: "<font name>", label: "My brand font (I'll tell you its name)" },
+      { value: "later", label: "Later (Inter for now)" },
+    ],
+    typed: "a font name",
+    reply: "Reply with a number, or type your font's name.",
+  },
+  {
+    id: "themes",
+    title: "Light and dark",
+    question: "Should the app have light and dark themes?",
+    options: [
+      { value: "both", label: "Both, with a switch (recommended)" },
+      { value: "light", label: "Light only" },
+      { value: "dark", label: "Dark only" },
+      { value: "later", label: "Later (both for now)" },
+    ],
+  },
+  {
+    id: "agent",
+    title: "Your AI agent",
+    question: "How should your AI agent use Agentic DS?",
+    options: [
+      { value: "local", label: "Locally (recommended): the rules in AGENTS.md, works on its own, nothing to connect" },
+      { value: "mcp", label: "Also connect the Agentic DS MCP server: the agent looks up components, props and tokens live" },
+      { value: "later", label: "Later (local for now)" },
+    ],
+  },
 ];
+const SETUP_IDS = SETUP_QUESTIONS.map((q) => q.id);
 const RADIUS_LABEL = { smaller: "Soft squircle", standard: "Squircle", sharp: "Sharp" };
-
-/** The setup questions, numbered for the person. One entry per question. */
-const SETUP_STEPS = [
-  ["radius", `Corner radius: sharp, squircle or soft squircle. See the examples: ${SETUP_URL}`],
-  ["brand", "Brand colour: a hex such as #2745F5, or share your brand book (PDF, link or images) to read it from"],
-  ["logo", "Logo: an SVG file, plus a square icon if you have one"],
-  ["fonts", "Fonts: your brand font, or keep Inter"],
-  ["themes", "Light and dark: both with a switch, light only, or dark only"],
-  ["agent", "Your AI agent: connect the Agentic DS MCP server, or set it up locally with the rule files only"],
-];
 
 /** How to connect the MCP server, printed when the person picks it. */
 const MCP_HINT = [
@@ -465,140 +529,79 @@ function whiteContrast(hex) {
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
 }
 
-/** Asks the setup questions; `prev` is the saved project answers. */
+/** A saved setup answer, as its `setup` flag value, if it was answered and not put off. */
+function savedAnswer(id, prev = {}) {
+  if (!prev.setupDone || (prev.later ?? []).includes(id)) return undefined;
+  const b = prev.brandAssets ?? {};
+  if (id === "radius") return prev.radius;
+  if (id === "brand") return b.accent ?? b.brandBook;
+  if (id === "logo") return b.logo;
+  if (id === "fonts") return b.fonts;
+  if (id === "themes") return prev.themes?.length === 1 ? prev.themes[0] : "both";
+  if (id === "agent") return prev.agent;
+  return undefined;
+}
+
+/** Asks the setup questions in a terminal, as numbered choices; `prev` is the saved project answers. */
 async function setupQuestions(prev = {}, first = 1) {
-  const later = new Set();
-  const n = (i) => cyan(`${first + i}.`);
-  const brand = { ...(prev.brandAssets ?? {}) };
-
-  log(dim(`   See all three corner options side by side, in light and dark: ${SETUP_URL}`));
-  let radius = await choose(`${n(0)} Which corner radius do you want?`, RADIUS, prev.radius ?? "smaller");
-  if (radius === "later") {
-    later.add("radius");
-    radius = "smaller";
+  const values = {};
+  for (const [i, q] of SETUP_QUESTIONS.entries()) {
+    const saved = savedAnswer(q.id, prev);
+    const same = (v) => v !== undefined && saved !== undefined && String(v).toLowerCase() === String(saved).toLowerCase();
+    const options = q.options.map((o, k) => [o.ask ? `ask:${k}` : o.value, o.label]);
+    if (saved !== undefined && !options.some(([v]) => same(v))) options.unshift([saved, `Keep ${saved}`]);
+    const picked = await choose(`${cyan(`${first + i}.`)} ${bold(q.title)}: ${q.question}`, options, options.find(([v]) => same(v))?.[0] ?? options[0][0]);
+    if (!String(picked).startsWith("ask:")) {
+      values[q.id] = picked;
+      continue;
+    }
+    const o = q.options[Number(String(picked).slice(4))];
+    let answer = await ask(`   ${o.ask} ${dim('(or "later")')}`);
+    while (o.hex && answer && !isLater(answer) && !HEX.test(answer)) answer = await ask(`   ${yellow("!")} That isn't a hex code. ${o.ask}`);
+    values[q.id] = answer || "later";
   }
-
-  const colour = await ask(
-    `${n(1)} Your brand colour? Type a hex (e.g. #2745F5), a path or link to your brand book, or "later":`,
-    brand.accent ?? brand.brandBook ?? "later",
-  );
-  if (isLater(colour)) later.add("brand");
-  else if (HEX.test(colour.trim())) {
-    brand.accent = colour.trim();
-    const ratio = whiteContrast(brand.accent);
-    if (ratio < 4.5) log(`   ${yellow("!")} White text on ${brand.accent} is ${ratio.toFixed(1)}:1 (needs 4.5:1). The button will use a darker step of it; check it with the person.`);
-  } else {
-    brand.brandBook = colour.trim();
-    later.add("brand-book");
-    log(dim("   Saved. Whoever builds next reads the brand book for the colour, logo and fonts, and confirms them with you."));
-  }
-
-  const logo = await ask(`${n(2)} Logo file path (SVG preferred), or "later":`, brand.logo ?? "later");
-  if (isLater(logo)) later.add("logo");
-  else brand.logo = logo;
-
-  const fonts = await ask(`${n(3)} Brand font? Name it, "inter" to keep Inter, or "later":`, brand.fonts ?? "later");
-  if (isLater(fonts)) later.add("fonts");
-  else brand.fonts = fonts;
-
-  const themes = await choose(
-    `${n(4)} Light and dark?`,
-    [["light,dark", "Light and dark, with a switch"], ["light", "Light only"], ["dark", "Dark only"], ["later", "I'll decide later (both for now)"]],
-    (prev.themes ?? ["light", "dark"]).join(","),
-  );
-  if (themes === "later") later.add("themes");
-
-  let agent = await choose(
-    `${n(5)} How should your AI agent use Agentic DS?`,
-    [
-      ["local", "Locally: the steps and rules in AGENTS.md (and .windesign/rules with Pro). Works on its own, nothing to connect."],
-      ["mcp", "Connect the MCP server too: the agent can search components, props and tokens live."],
-      ["later", "I'll decide later (local for now)"],
-    ],
-    prev.agent ?? "local",
-  );
-  if (agent === "later") {
-    later.add("agent");
-    agent = "local";
-  }
-  if (agent === "mcp") MCP_HINT.forEach((line) => log(dim(`   ${line}`)));
-
-  brand.has = Boolean(brand.accent || brand.brandBook || brand.logo || (brand.fonts && !/^inter$/i.test(brand.fonts)));
-  return {
-    setupDone: true,
-    radius,
-    brandAssets: brand,
-    themes: themes === "later" ? ["light", "dark"] : themes.split(","),
-    agent,
-    later: [...later],
-  };
+  return applyAnswers(prev, values);
 }
 
 /** Defaults for a run with no terminal (an AI agent, CI, --yes): nothing is decided yet. */
-const SETUP_DEFAULTS = { setupDone: false, radius: "smaller", brandAssets: { has: false }, themes: ["light", "dark"], agent: "local", later: SETUP_STEPS.map(([id]) => id) };
-
-/**
- * The setup questions as an AI agent asks them: a short header, the question,
- * and the choices to show in its multiple-choice tool, each with the value
- * for `npx agenticuix setup --<flag>=<value>`. A value in <angle brackets> is
- * typed by the person (the tool's "Other" field).
- */
-const AGENT_QUESTIONS = [
-  { flag: "radius", header: "Corners", question: `Which corner style do you want? See the examples: ${SETUP_URL}`, about: `Soft squircle is gently rounded and calm, good for busy tools. Squircle is rounder and friendlier. Sharp is near-square and crisp. All three side by side, in light and dark: ${SETUP_URL}`, options: [
-    ["smaller", "Soft squircle (recommended): button 14px, card 24px"],
-    ["standard", "Squircle: rounder, button 17px, card 36px"],
-    ["sharp", "Sharp: near-square, button 4px, card 8px"],
-    ["later", "Later"],
-  ] },
-  { flag: "brand", header: "Brand colour", question: "What's your brand colour? Type a hex such as #2745F5, or the path or link to your brand book.", about: "It's the colour of buttons, links and highlights, and it stays the same in light and dark. With a brand book, the colour, logo and fonts are read from it and confirmed with you.", options: [
-    ["<hex, or brand book path or link>", "Type it in"],
-    ["later", "Later (keeps Cobalt #2745F5)"],
-  ] },
-  { flag: "logo", header: "Logo", question: "Where is your logo? The path to an SVG file.", about: "It goes in the header and the app icon.", options: [
-    ["<path to the SVG>", "Type the path"],
-    ["later", "Later"],
-  ] },
-  { flag: "fonts", header: "Fonts", question: "Which font should the app use?", about: "Inter is clean and very easy to read. Your own font makes the app feel like your brand.", options: [
-    ["inter", "Keep Inter"],
-    ["<font name>", "My brand font (type its name)"],
-    ["later", "Later"],
-  ] },
-  { flag: "themes", header: "Light and dark", question: "Should the app have light and dark themes?", about: "With both, people get a switch to pick the one they like.", options: [
-    ["both", "Light and dark, with a switch (recommended)"],
-    ["light", "Light only"],
-    ["dark", "Dark only"],
-    ["later", "Later"],
-  ] },
-  { flag: "agent", header: "AI agent", question: "How should your AI agent use Agentic DS?", about: "Local works fully on its own. The MCP server also lets the agent look up components, props and tokens live.", options: [
-    ["local", "Locally: rules in AGENTS.md, nothing to connect (recommended)"],
-    ["mcp", "Connect the Agentic DS MCP server too"],
-    ["later", "Later"],
-  ] },
-];
-const SETUP_FLAGS = AGENT_QUESTIONS.map((q) => q.flag);
-const SAVE_COMMAND = `npx agenticuix@latest setup ${SETUP_FLAGS.map((f) => `--${f}=<answer>`).join(" ")}`;
+const SETUP_DEFAULTS = { setupDone: false, radius: "smaller", brandAssets: { has: false }, themes: ["light", "dark"], agent: "local", later: SETUP_IDS };
 
 /** What an AI agent says first, before the setup questions. */
-const GREETING = `Hey, thank you so much for installing Agentic DS! Let's set it up together. I'll ask you ${AGENT_QUESTIONS.length} quick questions, one at a time. You can answer "Later" to any of them, and change every answer later too.`;
+const GREETING = `Hey, thank you so much for installing Agentic DS! Let's set it up together: ${SETUP_QUESTIONS.length} quick questions, one at a time. Just reply with the number of the option you want. You can pick Later for any of them, and change every answer later too.`;
 
-/** Tells the AI agent running the CLI (no terminal) to run the setup now, as a friendly chat, one question at a time. */
+/** A setup question as the message an AI agent sends: the question, the numbered options, and what to reply. */
+const questionBody = (q) => [q.question, "", ...q.options.map((o, k) => `${k + 1}. ${o.label}`), "", q.reply ?? "Reply with a number."];
+const questionTitle = (q, i) => `**Question ${i + 1} of ${SETUP_QUESTIONS.length}: ${q.title}**`;
+/** What each option number saves, as `setup` flags. */
+const optionFlags = (q) => [
+  ...q.options.map((o, k) => `${k + 1} → ${o.ask ? `ask "${o.ask}", then --${q.id}=${o.placeholder}` : `--${q.id}=${o.value}`}`),
+  ...(q.typed ? [`${q.typed[0].toUpperCase()}${q.typed.slice(1)} typed instead of a number → --${q.id}=<what they typed>`] : []),
+];
+const SAVE_COMMAND = `npx agenticuix@latest setup ${SETUP_IDS.map((id) => `--${id}=<value>`).join(" ")}`;
+
+/** Tells the AI agent running the CLI (no terminal) to run the setup now: a short chat, one numbered question per message. */
 function setupForAgent() {
   log(`\n${yellow("!")} ${bold("Setup isn't done yet.")} Defaults are saved in ${CONFIG} with ${bold('"setupDone": false')}.`);
   log(`\n${bold("AI agent: do this now, before you summarise this output or build anything.")}`);
-  log(`Set up Agentic DS with the person as a short, friendly conversation, in their language:`);
-  log(`  a. Greet them first, like this: "${GREETING}"`);
-  log(`  b. Ask ONE question at a time. With each, say what the options mean in a line or two (the "About" text below) and offer to show more examples.`);
-  log(`  c. Use your multiple-choice question tool for each question, one question per call, so they can pick an option`);
-  log(`     (Claude Code: AskUserQuestion. Codex: request_user_input. Cursor: AskQuestion). If the answer doesn't come back`);
-  log(`     (the picker closed or timed out), or you have no such tool, ask that question in chat with numbered options and wait.`);
-  log(`  d. After each answer, confirm it in one short line (e.g. "Squircle it is: rounder corners, cards 36px."), then ask the next one.`);
-  log(`  e. When all ${AGENT_QUESTIONS.length} are answered, run the save command below, then tell them what's set up and that they can change it any time.\n`);
-  AGENT_QUESTIONS.forEach(({ flag, header, question, about, options }, i) => {
-    log(`  ${cyan(`${i + 1}.`)} ${bold(header)}: ${question}`);
-    log(`     ${dim(`About: ${about}`)}`);
-    options.forEach(([value, label]) => log(`       - ${label}  ${dim(`→ --${flag}=${value}`)}`));
+  log(`Run the setup as a short chat with the person, one question per message:`);
+  log(`  1. Send the greeting below, then Question 1.`);
+  log(`  2. Send each question exactly as written below: the title, the question, the numbered options and the last line.`);
+  log(`     Keep the numbers and the order. If the person writes in another language, translate the words, not the numbers.`);
+  log(`  3. Write the options in your message. Don't use a picker or question tool, and never say "choose above":`);
+  log(`     in some apps (Codex, for one) the picker disappears. In Claude Code, AskUserQuestion with the same options is fine.`);
+  log(`  4. Wait for the reply. A number picks exactly that option (see "What each number saves"). If the option needs a detail`);
+  log(`     (a hex code, a path, a font name), ask for it in one short line. A value typed instead of a number is the answer.`);
+  log(`     If the reply matches no option, send the same question again. Never guess.`);
+  log(`  5. Confirm each answer in one short line (e.g. "Done: Squircle, rounder corners."), then send the next question.`);
+  log(`  6. After Question ${SETUP_QUESTIONS.length}, run the save command, then tell them what's set up and that \`npx agenticuix setup\` changes it any time.`);
+  log(`\n${dim("--- Greeting ---")}\n${GREETING}`);
+  SETUP_QUESTIONS.forEach((q, i) => log(`\n${dim(`--- Question ${i + 1}: send as one message ---`)}\n${questionTitle(q, i)}\n${questionBody(q).join("\n")}`));
+  log(`\n${dim("--- What each number saves ---")}`);
+  SETUP_QUESTIONS.forEach((q, i) => {
+    log(`Question ${i + 1}, ${q.title}:`);
+    optionFlags(q).forEach((line) => log(`  ${line}`));
   });
-  log(`\nSave and apply all the answers with one command (use "later" for anything put off):`);
+  log(`\nSave and apply all the answers with one command:`);
   log(`  ${cyan(SAVE_COMMAND)}`);
   log(`If they pick the MCP server, also connect it: ${dim(MCP_HINT[0].replace(/\s+/g, " "))}, or ${dim(MCP_HINT[1].replace(/\s+/g, " "))}.\n`);
 }
@@ -606,9 +609,13 @@ function setupForAgent() {
 const RADIUS_ALIASES = { smaller: "smaller", soft: "smaller", "soft-squircle": "smaller", standard: "standard", squircle: "standard", sharp: "sharp" };
 const THEME_ALIASES = { both: ["light", "dark"], "light,dark": ["light", "dark"], "dark,light": ["light", "dark"], light: ["light"], dark: ["dark"] };
 
-/** Setup answers from flags (`setup --radius=sharp --brand=#2745F5 ...`), for AI agents. Flags left out keep their saved answer. */
-function answersFromFlags(prev = {}) {
-  const later = new Set(prev.setupDone ? (prev.later ?? []) : SETUP_FLAGS);
+/**
+ * Turns setup answers (the `setup --<id>=<value>` values: "later", a choice,
+ * or a typed hex, path or font) into the project answers. An answer left
+ * undefined keeps its saved value.
+ */
+function applyAnswers(prev = {}, values = {}) {
+  const later = new Set(prev.setupDone ? (prev.later ?? []) : SETUP_IDS);
   const brand = { ...(prev.brandAssets ?? {}) };
   const out = { ...SETUP_DEFAULTS, ...prev, setupDone: true };
   const put = (id, value, apply) => {
@@ -617,13 +624,13 @@ function answersFromFlags(prev = {}) {
     later.delete(id);
     apply(String(value).trim());
   };
-  put("radius", option("radius"), (v) => {
+  put("radius", values.radius, (v) => {
     const radius = RADIUS_ALIASES[v.toLowerCase()];
     if (!radius) fail(`--radius must be smaller, standard, sharp or later (got "${v}").`);
     out.radius = radius;
   });
   if (later.has("radius")) out.radius = "smaller";
-  put("brand", option("brand"), (v) => {
+  put("brand", values.brand, (v) => {
     later.delete("brand-book");
     if (HEX.test(v)) {
       brand.accent = v;
@@ -636,15 +643,15 @@ function answersFromFlags(prev = {}) {
       log(dim("  Saved the brand book. Read it for the colour, logo and fonts, confirm them with the person, then run setup again with --brand=#hex."));
     }
   });
-  put("logo", option("logo"), (v) => (brand.logo = v));
-  put("fonts", option("fonts"), (v) => (brand.fonts = v));
-  put("themes", option("themes"), (v) => {
+  put("logo", values.logo, (v) => (brand.logo = v));
+  put("fonts", values.fonts, (v) => (brand.fonts = v));
+  put("themes", values.themes, (v) => {
     const themes = THEME_ALIASES[v.toLowerCase().replace(/\s+/g, "")];
     if (!themes) fail(`--themes must be both, light, dark or later (got "${v}").`);
     out.themes = themes;
   });
   if (later.has("themes")) out.themes = ["light", "dark"];
-  put("agent", option("agent"), (v) => {
+  put("agent", values.agent, (v) => {
     if (!["local", "mcp"].includes(v.toLowerCase())) fail(`--agent must be local, mcp or later (got "${v}").`);
     out.agent = v.toLowerCase();
   });
@@ -654,13 +661,16 @@ function answersFromFlags(prev = {}) {
   return { ...out, brandAssets: brand, later: [...later] };
 }
 
+/** Setup answers from flags (`setup --radius=sharp --brand=#2745F5 ...`), for AI agents. Flags left out keep their saved answer. */
+const answersFromFlags = (prev = {}) => applyAnswers(prev, Object.fromEntries(SETUP_IDS.map((id) => [id, option(id)])));
+
 /** Free setup: asks (or reuses) the setup answers and merges them into the project answers. */
 async function setup(existing = {}, { force = false } = {}) {
   const prev = existing.project ?? {};
   if (prev.setupDone && !force) return prev;
   if (!interactive) return { ...SETUP_DEFAULTS, ...prev };
-  log(`\n${bold("Thank you so much for installing Agentic DS!")} Let's set it up: ${AGENT_QUESTIONS.length} quick questions.`);
-  log(dim(`Pick "later" for any of them, and change every answer any time with \`npx agenticuix setup\`. Saved in ${CONFIG}.\n`));
+  log(`\n${bold("Thank you so much for installing Agentic DS!")} Let's set it up: ${SETUP_QUESTIONS.length} quick questions.`);
+  log(dim(`Type a number to pick. Pick Later for any of them, and change every answer any time with \`npx agenticuix setup\`. Saved in ${CONFIG}.\n`));
   return { ...prev, ...(await setupQuestions(prev)) };
 }
 
@@ -734,63 +744,49 @@ const SETUP_BLOCK = `### First install: ask the setup questions
 When Agentic DS is first installed in this project, and whenever
 \`windesign.json\` has no \`"project"\` answers or \`"setupDone": false\`, stop and
 set it up with the person before building anything. Don't wait to be told.
-Make it a short, friendly conversation, in their language:
 
-- **Greet them first**: "Hey, thank you so much for installing Agentic DS!
-  Let's set it up together. I'll ask you 6 quick questions, one at a time. You
-  can answer 'Later' to any of them, and change every answer later too."
-- **One question at a time.** With each, say what the options mean in a line
-  or two, and offer to show more examples (the corner examples are at
-  ${SETUP_URL}).
-- **Let them pick.** Use your multiple-choice question tool, one question per
-  call (Claude Code: \`AskUserQuestion\`; Codex: \`request_user_input\`;
-  Cursor: \`AskQuestion\`). If the answer doesn't come back, or there is no
-  such tool, ask in chat with numbered options. "Later" is always an option.
-- **Confirm each answer** in one short line ("Squircle it is: rounder
-  corners, cards 36px."), then ask the next question.
+- **Greet them first**: "${GREETING}"
+- **One question per message, exactly as written below**: the title, the
+  question, the numbered options and the last line. Write the options in your
+  message, not in a picker or question tool (in some apps, like Codex, the
+  picker disappears), and never say "choose above". In Claude Code,
+  \`AskUserQuestion\` with the same options in the same order is fine. Keep the
+  numbers and the order; translate the words if they write in another language.
+- **A number picks exactly that option** (see "Saves" under each question). If
+  the option needs a detail (a hex code, a path, a font name), ask for it in one
+  short line. A value typed instead of a number is the answer. If the reply
+  matches no option, send the same question again. Never guess.
+- **Confirm each answer** in one short line, then send the next question.
 
-1. **Corner radius.** "Which corners do you want? See the examples here:
-   ${SETUP_URL}". Three options:
-   - **Soft squircle** (recommended for dense tools): button 14px, card 24px.
-   - **Squircle**: rounder, button 17px, card 36px.
-   - **Sharp**: near-square, button 4px, card 8px.
-2. **Brand colour.** "What's your brand colour? Or share your brand book
-   (PDF, link or images) if you have one." From a brand book, read the main
-   colour, logo and fonts and confirm them with the person before saving.
-3. **Logo.** An SVG, plus a square icon if there is one.
-4. **Fonts.** The brand font, or keep Inter.
-5. **Light and dark.** Both with a switch (default), light only, or dark only.
-6. **Your AI agent.** "Do you want to connect the Agentic DS MCP server, or
-   set up the agent locally?" Local (the default) uses these steps and the
-   rule files only and works fully on its own. MCP adds live search of
-   components, props and tokens: \`claude mcp add agentic-ds -- npx -y
-   @agenticuix/mcp\` in Claude Code, \`codex mcp add agentic-ds -- npx -y
-   @agenticuix/mcp\` in Codex, or an MCP server with command \`npx\` and args
-   \`["-y", "@agenticuix/mcp"]\` in Cursor, VS Code or Windsurf.
+${SETUP_QUESTIONS.map((q, i) => `${questionTitle(q, i)}
+
+${questionBody(q).map((line) => (line ? `> ${line}` : ">")).join("\n")}
+
+Saves: ${optionFlags(q).map((line) => `\`${line}\``).join("; ")}.`).join("\n\n")}
 
 Then:
 
-7. **Save** the answers with one command, which also applies the corners:
-   \`npx agenticuix@latest setup --radius=smaller|standard|sharp|later
-   --brand=#hex|<brand book path or link>|later --logo=<svg path>|later
-   --fonts=inter|<font name>|later --themes=both|light|dark|later
-   --agent=local|mcp|later\`. Or write them in \`windesign.json\` under \`"project"\`: \`radius\`
-   (\`"smaller"\`, \`"standard"\` or \`"sharp"\`), \`brandAssets\` (\`accent\`,
-   \`brandBook\`, \`logo\`, \`fonts\`), \`themes\`, \`agent\` (\`"local"\` or
-   \`"mcp"\`), \`"setupDone": true\`, and in
-   \`later\` the ids of anything put off (\`radius\`, \`brand\`, \`logo\`,
-   \`fonts\`, \`themes\`, \`agent\`; \`brand-book\` while a shared brand book is still
-   to be read).
-8. **Apply** them as tokens, never as one-off styles: on \`<html>\` put
-   \`data-shape="cawar"\`, plus \`data-radius="standard"\` or
-   \`data-radius="sharp"\` for those options; pass the brand colour as
-   \`<ThemeProvider defaultAccent="#hex">\` (the same colour in light and dark;
-   white text on it needs 4.5:1, otherwise tell the person); use the font
-   through the font tokens.
-9. **Put-off answers** keep the defaults (soft squircle, Cobalt \`#2745F5\`,
-   Inter, both themes, local agent setup). Don't ask again on every message: remind the person
-   once, when the first screen is ready to review, of what is still in
-   \`later\`.`;
+- **Save** all the answers with one command, which also applies them:
+  \`${SAVE_COMMAND}\` (\`later\` for anything put off). It writes them to
+  \`windesign.json\` under \`"project"\`: \`radius\`, \`brandAssets\` (\`accent\`,
+  \`brandBook\`, \`logo\`, \`fonts\`), \`themes\`, \`agent\`, \`"setupDone": true\`,
+  and in \`later\` the ids of anything put off (\`brand-book\` while a shared brand
+  book is still to be read). From a brand book, read the main colour, logo and
+  fonts, confirm them with the person, then run it again with \`--brand=#hex\`.
+- **Apply** them as tokens, never as one-off styles: on \`<html>\` put
+  \`data-shape="cawar"\`, plus \`data-radius="standard"\` or
+  \`data-radius="sharp"\` for those options; pass the brand colour as
+  \`<ThemeProvider defaultAccent="#hex">\` (the same colour in light and dark;
+  white text on it needs 4.5:1, otherwise tell the person); use the font
+  through the font tokens. \`setup\` does the corners and the ThemeProvider for you.
+- **MCP**: if they pick it, connect it too: \`claude mcp add agentic-ds -- npx -y
+  @agenticuix/mcp\` in Claude Code, \`codex mcp add agentic-ds -- npx -y
+  @agenticuix/mcp\` in Codex, or an MCP server with command \`npx\` and args
+  \`["-y", "@agenticuix/mcp"]\` in Cursor, VS Code or Windsurf.
+- **Put-off answers** keep the defaults (soft squircle, Cobalt \`#2745F5\`,
+  Inter, both themes, local agent setup). Don't ask again on every message: remind the person
+  once, when the first screen is ready to review, of what is still in
+  \`later\`.`;
 
 const AGENTS_START = "<!-- windesign-rules:start -->";
 const AGENTS_END = "<!-- windesign-rules:end -->";
@@ -1225,7 +1221,7 @@ else if (command === "intake") {
 } else if (command === "setup") {
   project();
   const existing = loadConfig() ?? {};
-  const fromFlags = SETUP_FLAGS.some((f) => option(f) !== undefined);
+  const fromFlags = SETUP_IDS.some((id) => option(id) !== undefined);
   const answers = fromFlags ? answersFromFlags(existing.project) : await setup(existing, { force: true });
   if (!dryRun) writeFileSync(join(cwd, CONFIG), `${JSON.stringify({ ...existing, project: answers }, null, 2)}\n`);
   applySetup(answers);

@@ -51,15 +51,15 @@ Every `init` asks six setup questions before anything is built, and each one
 can be answered now or "later": corner radius (sharp, squircle or soft
 squircle, see https://agenticds.dev/setup), brand colour or a brand book,
 logo, fonts, light and dark, and whether to connect the MCP server or set up
-the agent locally (local works on its own). In a terminal they are option lists
-(arrow keys and Enter).
+the agent locally (local works on its own). Every question is a numbered list
+of options.
 
-When an AI agent runs `init` (no terminal), the output ends with the six
-questions, what their options mean, and how to ask them: greet the person,
-then one question at a time, confirming each answer, in the agent's
-own multiple-choice tool (Claude Code: `AskUserQuestion`; Codex:
-`request_user_input`; Cursor: `AskQuestion`), or as a numbered list in chat if
-it has none. The agent then saves and applies every answer with one command:
+When an AI agent runs `init` (no terminal), the output ends with a greeting
+and the six questions written out, each with numbered options, plus what each
+number saves. The agent sends them one per message, exactly as written, and a
+reply of a number picks exactly that option (an unclear reply gets the same
+question again). In a terminal, type a number to pick (or use the arrow keys
+and Enter). The agent then saves and applies every answer with one command:
 
 ```bash
 npx agenticuix@latest setup --radius=smaller --brand=#2745F5 --logo=later --fonts=inter --themes=both --agent=local
