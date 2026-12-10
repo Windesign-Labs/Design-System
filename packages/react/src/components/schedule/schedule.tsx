@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { getLocalTimeZone, fromDate, startOfWeek, toCalendarDate, today } from "@internationalized/date";
 import type { CalendarDate } from "@internationalized/date";
-import { useLocale } from "react-aria-components";
+import { Button as AriaButton, MenuTrigger, useLocale } from "react-aria-components";
 import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
 import { ChevronRightIcon } from "../../icons/generated/chevron-right";
 import { ClockIcon } from "../../icons/generated/clock";
@@ -29,6 +29,11 @@ import { cx } from "../../utils/cx";
  * `density="comfortable"` with a taller `hourHeight` gives each block room
  * for its note, time range, place and people. An event with `blocked` is
  * time that is held (lunch, travel): hatched, neutral, and not a button.
+ *
+ * `appearance="card"` draws each event as a neutral card on a sunken grid,
+ * with its colour as a small dot, and `selectedId` outlines the open one.
+ * With `slotMenu`, pressing an empty slot holds it as a dashed block and
+ * opens that Menu beside it ("Add an event", "Block time").
  */
 
 export type ScheduleTone = "blue" | "cyan" | "lime" | "orange" | "purple" | "rose" | "yellow";
@@ -69,6 +74,24 @@ const TONE: Record<ScheduleTone, string> = {
   yellow: "bg-tag-yellow text-tag-yellow-fg",
 };
 
+/** The same tones as a dot, for the card appearance. */
+const TONE_DOT: Record<ScheduleTone, string> = {
+  blue: "text-tag-blue-fg",
+  cyan: "text-tag-cyan-fg",
+  lime: "text-tag-lime-fg",
+  orange: "text-tag-orange-fg",
+  purple: "text-tag-purple-fg",
+  rose: "text-tag-rose-fg",
+  yellow: "text-tag-yellow-fg",
+};
+
+/** An empty slot that was pressed: an hour from `start`, in `resource`'s column when the day is split. */
+export interface ScheduleSlot {
+  start: Date;
+  end: Date;
+  resource?: string;
+}
+
 const HOUR = 48; // px per hour row, unless `hourHeight` says otherwise
 const HATCH = "repeating-linear-gradient(135deg, transparent 0 7px, var(--ds-color-border-default) 7px 8px)";
 const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -97,6 +120,15 @@ export interface ScheduleProps {
   hourHeight?: number;
   /** "comfortable" gives each block room for its note, time range, place and people. Default "compact". */
   density?: "compact" | "comfortable";
+  /** "card" draws events as neutral cards on a sunken grid, with the tone as a dot. Default "tinted". */
+  appearance?: "tinted" | "card";
+  /** The event to outline as selected, e.g. the one whose details are open. */
+  selectedId?: string;
+  /**
+   * A Menu for an empty slot. Pressing a slot then holds it as a dashed block and opens this
+   * menu beside it, instead of calling `onSlotPress`.
+   */
+  slotMenu?: (slot: ScheduleSlot) => ReactNode;
   /** The time the grid treats as now, for a fixed demo or a test. Default the real time, refreshed each minute. */
   now?: Date;
   /** Shows the current time as a small label where the line meets the hour column. */
@@ -171,6 +203,9 @@ export function Schedule({
   resources,
   hourHeight = HOUR,
   density = "compact",
+  appearance = "tinted",
+  selectedId,
+  slotMenu,
   now: fixedNow,
   showNowLabel = false,
   gridClassName,
@@ -183,6 +218,7 @@ export function Schedule({
   className,
 }: ScheduleProps) {
   const [drag, setDrag] = useState<{ id: string; dMin: number; dDay: number } | null>(null);
+  const [slot, setSlot] = useState<ScheduleSlot | null>(null);
   const moved = useRef(false);
   const { locale } = useLocale();
   const tz = getLocalTimeZone();
@@ -227,6 +263,9 @@ export function Schedule({
     ? resources!.map((resource) => ({ key: resource.id, day: anchor, resource }))
     : days.map((day) => ({ key: day.toString(), day }));
   const roomy = density === "comfortable";
+  const card = appearance === "card";
+  // On a card the lines under the title step back; on a tint they keep the tone's own colour.
+  const sub = card ? "text-fg-secondary" : undefined;
   const nowOffset = minutesOf(now) - startHour * 60;
   const nowShown = nowOffset >= 0 && nowOffset <= span && columns.some((c) => c.day.compare(todayDate) === 0);
 
@@ -237,12 +276,19 @@ export function Schedule({
   const step = (direction: 1 | -1) => setAnchor(anchor.add(view === "week" ? { weeks: direction } : { days: direction }));
 
   const onColumnClick = (event: MouseEvent<HTMLDivElement>, day: CalendarDate, resource?: string) => {
-    if (!onSlotPress || event.target !== event.currentTarget) return;
+    if ((!onSlotPress && !slotMenu) || event.target !== event.currentTarget) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const minutes = Math.floor(((event.clientY - rect.top) / rect.height) * span / 30) * 30 + startHour * 60;
     const start = day.toDate(tz);
     start.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
-    onSlotPress(start, resource);
+    if (slotMenu) {
+      // Hold an hour, or what is left of the day.
+      const last = day.toDate(tz);
+      last.setHours(endHour, 0, 0, 0);
+      setSlot({ start, end: new Date(Math.min(start.getTime() + 3_600_000, last.getTime())), resource });
+      return;
+    }
+    onSlotPress?.(start, resource);
   };
 
   const shifted = (e: { start: Date; end: Date }, dMin: number, dDay: number) => {
@@ -333,7 +379,7 @@ export function Schedule({
           </div>
 
           {/* Time grid */}
-          <div className="grid" style={{ gridTemplateColumns: `3.5rem repeat(${columns.length}, minmax(0, 1fr))` }}>
+          <div className={cx("grid", card && "bg-sunken")} style={{ gridTemplateColumns: `3.5rem repeat(${columns.length}, minmax(0, 1fr))` }}>
             <div aria-hidden className="relative">
               {hours.map((h) => (
                 <span key={h} className="block pe-2 text-end font-mono text-caption text-fg-tertiary" style={{ height: hourHeight }}>
@@ -359,7 +405,7 @@ export function Schedule({
                   role="group"
                   aria-label={resource ? `${resource.name}, ${longFmt.format(day.toDate(tz))}` : longFmt.format(day.toDate(tz))}
                   onClick={(event) => onColumnClick(event, day, resource?.id)}
-                  className={cx("relative border-s border-line", onSlotPress && "cursor-copy")}
+                  className={cx("relative border-s border-line", (onSlotPress || slotMenu) && "cursor-copy")}
                   style={{ height: hourHeight * hours.length, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${hourHeight - 1}px, var(--ds-color-border-default) ${hourHeight - 1}px ${hourHeight}px)` }}
                 >
                   {layout(dayEvents).map(({ event, column, columns }) => {
@@ -408,33 +454,42 @@ export function Schedule({
                         onClick={() => { if (!moved.current) onEventPress?.(events.find((x) => x.id === event.id)!); moved.current = false; }}
                         onPointerDown={(e) => startDrag(events.find((x) => x.id === event.id)!, e)}
                         onKeyDown={(e) => keyMove(events.find((x) => x.id === event.id)!, e)}
+                        aria-current={selectedId === event.id ? "true" : undefined}
                         className={cx(
-                          "absolute flex cursor-pointer overflow-hidden border-s-emphasis border-current text-start transition-[filter,box-shadow] hover:brightness-95",
+                          "absolute flex cursor-pointer overflow-hidden text-start",
+                          card
+                            ? cx(
+                                // Above the now line, which runs behind the cards and shows in the gaps.
+                                "z-1 border bg-surface text-fg shadow-raised transition-[background-color,border-color,box-shadow] duration-(--ds-motion-duration-base) ease-in-out hover:bg-surface-hover motion-reduce:transition-none",
+                                selectedId === event.id ? "border-accent-600" : "border-line",
+                              )
+                            : cx("border-s-emphasis border-current transition-[filter,box-shadow] hover:brightness-95", TONE[event.tone ?? "blue"]),
                           // The edge in the block's own colour. Named after border-current, or the merge drops it.
-                          roomy ? "rounded-md border-s-emphasis px-2" : "rounded-xs px-1.5",
+                          roomy ? cx("rounded-md px-2", !card && "border-s-emphasis") : "rounded-xs px-1.5",
                           // A short event (under 45 minutes) has room for one line: title, then time.
                           oneLine ? "items-center gap-1 py-0" : roomy ? "flex-col gap-0.5 py-1.5" : "flex-col py-1",
                           onEventMove && "touch-none",
                           drag?.id === event.id && "z-10 cursor-grabbing shadow-overlay",
-                          TONE[event.tone ?? "blue"],
                           focusRingNative,
                         )}
                         // Never thinner than 24px, so a 15-minute event can still be read and hit.
                         style={{ ...place, minHeight: 24 }}
                       >
-                        <span className={cx("min-w-0 truncate", roomy ? "text-body-sm-strong" : "text-caption-strong")}>{event.title}</span>
+                        <span className={cx("min-w-0 truncate", roomy ? "text-body-sm-strong" : "text-caption-strong", card && !oneLine && "pe-3")}>{event.title}</span>
+                        {/* The card keeps its colour as a dot in the corner. */}
+                        {card && <span aria-hidden className={cx("size-1.5 shrink-0 rounded-full bg-current", oneLine ? "order-last ms-auto" : "absolute end-2 top-2", TONE_DOT[event.tone ?? "blue"])} />}
                         {roomy ? (
                           <>
-                            {oneLine && <span className="shrink-0 truncate text-caption max-sm:hidden">{clock(event.start)}</span>}
-                            {showNote && <span className="truncate text-caption">{event.note}</span>}
+                            {oneLine && <span className={cx("shrink-0 truncate text-caption max-sm:hidden", sub)}>{clock(event.start)}</span>}
+                            {showNote && <span className={cx("truncate text-caption", sub)}>{event.note}</span>}
                             {showRange && (
-                              <span className="flex min-w-0 items-center gap-1 text-caption">
+                              <span className={cx("flex min-w-0 items-center gap-1 text-caption", sub)}>
                                 <ClockIcon aria-hidden className="size-3 shrink-0" />
                                 <span className="truncate tabular-nums">{clock(event.start)} to {clock(event.end)}</span>
                               </span>
                             )}
                             {showPlace && (
-                              <span className="flex min-w-0 items-center gap-1 text-caption">
+                              <span className={cx("flex min-w-0 items-center gap-1 text-caption", sub)}>
                                 <MapPinIcon aria-hidden className="size-3 shrink-0" />
                                 <span className="truncate">{event.location}</span>
                               </span>
@@ -448,7 +503,7 @@ export function Schedule({
                           </>
                         ) : (
                           // Under 30 minutes there is room for the title only; the time is in the tooltip.
-                          bottom - top >= 30 && <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
+                          bottom - top >= 30 && <span className={cx("truncate text-caption", sub, bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
                         )}
                       </button>
                     );
@@ -475,8 +530,26 @@ export function Schedule({
                       </div>
                     );
                   })}
+                  {slot && slot.resource === resource?.id && slot.start.getTime() >= start && slot.start.getTime() < start + 86400000 && (
+                    <MenuTrigger isOpen onOpenChange={(open) => { if (!open) setSlot(null); }}>
+                      {/* reuse-ok: the held slot must be a React Aria button, so the Menu can anchor to it and hand focus back. */}
+                      <AriaButton
+                        aria-label={`New at ${timeFmt.format(slot.start)}`}
+                        className={cx("absolute inset-x-0.5 z-[6] flex animate-reveal cursor-pointer items-start overflow-hidden border border-dashed border-accent-600 bg-accent-600/8 p-1 outline-none", roomy ? "rounded-md" : "rounded-xs")}
+                        style={{
+                          top: `${((minutesOf(slot.start) - startHour * 60) / span) * 100}%`,
+                          height: `calc(${((slot.end.getTime() - slot.start.getTime()) / 60_000 / span) * 100}% - 2px)`,
+                        }}
+                      >
+                        <span className="truncate rounded-xs bg-accent-600 px-1 font-mono text-caption-strong text-on-action tabular-nums">
+                          {clock(slot.start)} to {clock(slot.end)}
+                        </span>
+                      </AriaButton>
+                      {slotMenu?.(slot)}
+                    </MenuTrigger>
+                  )}
                   {isToday && nowShown && (
-                    <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 h-px bg-accent-600" style={{ top: `${(nowOffset / span) * 100}%` }}>
+                    <span aria-hidden className={cx("pointer-events-none absolute inset-x-0 h-px bg-accent-600", !card && "z-10")} style={{ top: `${(nowOffset / span) * 100}%` }}>
                       {/* One dot where the line starts: on the day, or on the first column of a split day. */}
                       {(!resource || index === 0) && <span className="absolute -start-1 -top-1 size-2 rounded-full bg-accent-600" />}
                     </span>

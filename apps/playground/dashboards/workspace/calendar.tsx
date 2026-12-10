@@ -1,17 +1,19 @@
 import { useMemo, useState } from "react";
 import { CalendarDate, parseDate, startOfWeek } from "@internationalized/date";
 import {
-  BanIcon, PlusIcon,
-  Avatar, Button, Card, CardPanel, Chip, DatePickerField, DescriptionItem, DescriptionList, Dialog, Drawer, Input, Modal, MonthCalendar, Schedule, Select, SelectItem, toast,
+  BanIcon, CalendarIcon, ClockIcon, MapPinIcon, PlusIcon,
+  Avatar, Button, Card, CardPanel, Chip, DatePickerField, DescriptionItem, DescriptionList, Dialog, Drawer, EmptyState, Input, Menu, MenuItem, Modal, MonthCalendar, Schedule, Select, SelectItem, toast,
 } from "@agenticuix/react";
 import type { CalendarEvent, ChipColor, EventCategory, ScheduleEvent, ScheduleResource, ScheduleTone } from "@agenticuix/react";
 import { PageActions, Seg } from "./kit";
 import { Head } from "./parts";
 
 /* The calendar, three ways: the team's day with a column for each person, your
-   week as a time grid, and your month. Events are blocks with their time, place
-   and people; held time is hatched. Press a block for its details, an empty slot
-   to add something there, or drag a block to move it. */
+   week as a time grid, and your month as a ruled grid. Events are neutral cards
+   with their kind as a dot, their time, place and people; held time is hatched.
+   Press a card for its details, an empty slot for a small menu (add an event or
+   block the time), a day of the month for that day's list, or drag a card to
+   move it. */
 
 const NOW = new Date(2026, 11, 10, 10, 20);
 const TODAY = "2026-12-10";
@@ -177,6 +179,8 @@ export function CalendarPage() {
   const [kind, setKind] = useState<"all" | EventCategory>("all");
   const [open, setOpen] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
+  // The day of the month whose list is open, as an ISO date.
+  const [day, setDay] = useState<string | null>(null);
 
   // The day shows everyone; the week and the month are your own.
   const mine = useMemo(() => items.filter((e) => e.who === ME), [items]);
@@ -191,6 +195,12 @@ export function CalendarPage() {
     return shown.filter((e) => !e.blocked && (view === "month" || (view === "day" ? e.day === date.getDate() : inWeek(e.day)))).length;
   }, [shown, view, date]);
   const picked = items.find((e) => e.id === open);
+  const dayDate = day ? new Date(`${day}T00:00:00`) : null;
+  const inSample = !!dayDate && dayDate.getFullYear() === 2026 && dayDate.getMonth() === 11;
+  const dayItems = useMemo(
+    () => (dayDate && inSample ? shown.filter((e) => e.day === dayDate.getDate()).sort((a, b) => a.from.localeCompare(b.from)) : []),
+    [shown, day], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const start = (block: boolean, at?: { date: string; time: string; who?: string }) =>
     setDraft({ date: at?.date ?? iso(date.getMonth() === 11 && date.getFullYear() === 2026 ? date.getDate() : 10), time: at?.time ?? "10:00", who: at?.who ?? ME, block });
 
@@ -217,7 +227,15 @@ export function CalendarPage() {
         </Head>
         <CardPanel className="overflow-hidden p-0">
           {view === "month" ? (
-            <MonthCalendar key={kind} events={month} defaultDate={TODAY} onSelectDate={(d) => setDate(new Date(`${d}T00:00:00`))} className="rounded-none border-0 bg-transparent" />
+            <MonthCalendar
+              key={kind}
+              variant="grid"
+              showAgenda={false}
+              events={month}
+              defaultDate={TODAY}
+              onSelectDate={(d) => { setDate(new Date(`${d}T00:00:00`)); setDay(d); }}
+              className="rounded-none border-0 bg-transparent"
+            />
           ) : (
             <Schedule
               aria-label={TITLES[view]}
@@ -231,10 +249,17 @@ export function CalendarPage() {
               now={NOW}
               showNowLabel
               density="comfortable"
+              appearance="card"
+              selectedId={open ?? undefined}
               hourHeight={view === "day" ? 96 : 80}
               resources={RESOURCES}
               onEventPress={(e) => setOpen(e.id)}
-              onSlotPress={(at, who) => start(false, { date: iso(at.getDate()), time: hhmm(at), who })}
+              slotMenu={(slot) => (
+                <Menu aria-label="Add to this time" onAction={(id) => start(id === "block", { date: iso(slot.start.getDate()), time: hhmm(slot.start), who: slot.resource })}>
+                  <MenuItem id="event" icon={PlusIcon}>Add an event</MenuItem>
+                  <MenuItem id="block" icon={BanIcon}>Block time</MenuItem>
+                </Menu>
+              )}
               onEventMove={(e, to) => {
                 if (to.getMonth() !== 11 || to.getFullYear() !== 2026) return;
                 const length = e.end.getTime() - e.start.getTime();
@@ -284,6 +309,59 @@ export function CalendarPage() {
                 ) : "No one else"}
               </DescriptionItem>
             </DescriptionList>
+          </Dialog>
+        )}
+      </Drawer>
+      <Drawer placement="end" size="sm" isOpen={!!day} onOpenChange={(o) => !o && setDay(null)}>
+        {dayDate && (
+          <Dialog
+            title={dayDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+            description={dayItems.length ? `${dayItems.length} on your calendar${kind === "all" ? "" : `, ${kindOf(kind).label.toLowerCase()} only`}` : undefined}
+            footer={({ close }) => (
+              <>
+                <Button variant="secondary" onPress={() => { setView("day"); close(); }}>See the day</Button>
+                <Button variant="primary" leadingIcon={PlusIcon} isDisabled={!inSample} onPress={() => { close(); start(false, { date: day!, time: "10:00" }); }}>Add event</Button>
+              </>
+            )}
+          >
+            {dayItems.length === 0 ? (
+              <EmptyState size="sm" icon={CalendarIcon} title="Nothing planned" description={inSample ? "This day is free. Add an event or block some time." : "The sample covers December 2026."} />
+            ) : (
+              <ul className="flex flex-col gap-3">
+                {dayItems.map((e) => (
+                  <li key={e.id} className="flex flex-col gap-2 rounded-lg border border-line p-3">
+                    <div className="flex items-start gap-2">
+                      <span className="min-w-0 flex-1 text-body-md-strong break-words text-fg">{e.title}</span>
+                      <Chip variant="compact" color={e.blocked ? "gray" : kindOf(e.kind).chip}>{e.blocked ? "Blocked" : kindOf(e.kind).label}</Chip>
+                    </div>
+                    {e.note && <p className="text-body-sm text-fg-secondary">{e.note}</p>}
+                    <p className="flex items-center gap-2 text-body-sm text-fg-secondary">
+                      <ClockIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                      <span className="tabular-nums">{clock(e.from)} to {clock(e.to)}</span>
+                    </p>
+                    {e.place && (
+                      <p className="flex min-w-0 items-center gap-2 text-body-sm text-fg-secondary">
+                        <MapPinIcon aria-hidden className="size-4 shrink-0 text-icon-secondary" />
+                        <span className="truncate" title={e.place}>{e.place}</span>
+                      </p>
+                    )}
+                    <div className="flex items-center gap-2">
+                      {e.with?.length ? (
+                        <>
+                          <span aria-hidden className="flex shrink-0 items-center *:not-first:-ms-1">
+                            {e.with.slice(0, 4).map((id) => <Avatar key={id} size="xs" initials={initials(nameOf(id))} alt={nameOf(id)} />)}
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-body-sm text-fg-secondary" title={e.with.map(nameOf).join(", ")}>With {e.with.map(nameOf).join(", ")}</span>
+                        </>
+                      ) : (
+                        <span className="min-w-0 flex-1 text-body-sm text-fg-secondary">{e.blocked ? "Held time" : "Just you"}</span>
+                      )}
+                      {!e.blocked && <Button size="xs" variant="secondary" aria-label={`Details: ${e.title}`} onPress={() => { setDay(null); setOpen(e.id); }}>Details</Button>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Dialog>
         )}
       </Drawer>
