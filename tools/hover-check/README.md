@@ -20,6 +20,8 @@ Playwright with Chromium.
   - **CURSOR**: the hover band behind a group fades out and in again.
   - "header changed Nx" is information, not a fault: how often the headline
     followed the pointer.
+- Run it on an idle machine: under load the frames spread out, and SNAP
+  only counts samples under 60ms apart, so a busy run checks less.
 - Env: `BASE` (default `http://127.0.0.1:5400`), `STEP` (px per frame),
   `WORKERS` (pages in parallel, default 3), `DEBUG` (print examples for every
   chart), `PROGRESS` (count charts on stderr).

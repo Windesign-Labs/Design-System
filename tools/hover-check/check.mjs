@@ -80,6 +80,7 @@ const SAMPLE = () => {
     cur: cur ? Number(getComputedStyle(cur).opacity) : null,
     head: head ? head.textContent : null,
     plot: { x: pr.x, y: pr.y, w: pr.width, h: pr.height },
+    t: performance.now(),
   };
 };
 
@@ -104,8 +105,11 @@ function analyse(samples) {
   // BLINK: most of the dimmed marks rise together, then fall again, inside the plot.
   // SNAP: a mark's opacity jumps by half or more between two samples and is
   // already settled at the next one: it changed in a frame instead of easing.
+  // Only samples under 60ms apart count; on a busy machine frames spread out
+  // and a 200ms ease can finish between two of them.
   const keysOf = (o) => Object.keys(o);
   for (let t = 1; t < n - 2; t++) {
+    if (samples[t].t - samples[t - 1].t > 60) continue;
     const a = samples[t - 1].ops, b = samples[t].ops, c = samples[t + 1].ops;
     for (const k of keysOf(b)) {
       if (!(k in a) || !(k in c)) continue;
