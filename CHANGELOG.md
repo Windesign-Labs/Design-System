@@ -4,6 +4,19 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## agenticuix 0.3.6 (2026-12-10)
+
+- The setup questions are now a clear numbered list, the same in the terminal
+  and in AI agents. The agent sends each question exactly as written, with
+  numbered options (1, 2, 3, 4) in its message, and a reply of a number maps to
+  exactly one answer; an unclear reply gets the same question again. The output
+  lists what each number saves. No more pickers that disappear in Codex, and no
+  "choose above".
+- The brand colour, logo and font questions are numbered choices too (keep
+  Cobalt, type a hex, share a brand book, later), with a follow-up for the
+  detail. In the terminal, typing a number picks the option at once, and a
+  re-run offers to keep each saved answer.
+
 ## agenticuix 0.3.5 (2026-12-10)
 
 - Setup feels like a welcome now. An AI agent that runs `init` greets the
