@@ -183,5 +183,36 @@ describe("Schedule", () => {
     await user.click(screen.getByRole("button", { name: "Next week" }));
     expect(screen.queryByRole("group", { name: /4 November|November 4/ })).not.toBeInTheDocument();
   });
+
+  it("splits a day by resource, keeps blocked time out of the buttons, and labels now", async () => {
+    const user = userEvent.setup();
+    const onSlotPress = vi.fn();
+    const at = (h: number, m = 0) => new Date(2026, 10, 4, h, m);
+    render(
+      <Schedule
+        view="day"
+        now={at(10, 40)}
+        showNowLabel
+        density="comfortable"
+        hourHeight={96}
+        onSlotPress={onSlotPress}
+        resources={[{ id: "ada", name: "Ada Lovelace" }, { id: "alan", name: "Alan Turing" }]}
+        events={[
+          { id: "a", title: "Design review", start: at(10), end: at(12), resource: "ada", people: ["Grace Hopper"], note: "Launch" },
+          { id: "b", title: "Lunch", start: at(12), end: at(13), resource: "alan", blocked: true },
+        ]}
+      />,
+    );
+    const ada = screen.getByRole("group", { name: /^Ada Lovelace, / });
+    const alan = screen.getByRole("group", { name: /^Alan Turing, / });
+    expect(within(ada).getByRole("button")).toHaveAccessibleName(/^Design review, 10:00.*to 12:00.*, with Grace Hopper$/);
+    expect(within(ada).getByText("Launch")).toBeInTheDocument();
+    expect(within(alan).queryByRole("button")).not.toBeInTheDocument();
+    expect(within(alan).getByRole("note")).toHaveAccessibleName(/^Blocked: Lunch, /);
+    expect(screen.getByText("10:40")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Wednesday/ })).toBeInTheDocument();
+    await user.click(alan);
+    expect(onSlotPress.mock.calls[0]![1]).toBe("alan");
+  });
 });
 

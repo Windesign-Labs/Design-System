@@ -6,6 +6,9 @@ import type { CalendarDate } from "@internationalized/date";
 import { useLocale } from "react-aria-components";
 import { ChevronLeftIcon } from "../../icons/generated/chevron-left";
 import { ChevronRightIcon } from "../../icons/generated/chevron-right";
+import { ClockIcon } from "../../icons/generated/clock";
+import { MapPinIcon } from "../../icons/generated/map-pin";
+import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
 import { ToggleButton, ToggleButtonGroup } from "../toggle-button/toggle-button";
 import { focusRingNative } from "../../recipes/focus-ring";
@@ -20,6 +23,12 @@ import { cx } from "../../utils/cx";
  * "Design review, 10:00 to 11:00, Room 2". Clicking an empty slot calls
  * `onSlotPress` with that time; offer a separate "New event" button too,
  * since slots aren't keyboard targets.
+ *
+ * For a team's day, pass `resources` (people, rooms): the day view then has
+ * one column each, and every event sits in the column of its `resource`.
+ * `density="comfortable"` with a taller `hourHeight` gives each block room
+ * for its note, time range, place and people. An event with `blocked` is
+ * time that is held (lunch, travel): hatched, neutral, and not a button.
  */
 
 export type ScheduleTone = "blue" | "cyan" | "lime" | "orange" | "purple" | "rose" | "yellow";
@@ -31,6 +40,23 @@ export interface ScheduleEvent {
   end: Date;
   location?: string;
   tone?: ScheduleTone;
+  /** A second line under the title, e.g. the project or the service. */
+  note?: string;
+  /** Who is in it, by name. Read out with the event; drawn as initials when the block has room. */
+  people?: string[];
+  /** The resource (a person, a room) it belongs to, when the day is split by `resources`. */
+  resource?: string;
+  /** Held time that can't be booked, e.g. lunch: drawn hatched and neutral, and not pressable. */
+  blocked?: boolean;
+}
+
+export interface ScheduleResource {
+  id: string;
+  name: string;
+  /** Shown before the name, e.g. an Avatar. */
+  icon?: ReactNode;
+  /** A short line under the name, e.g. a role. */
+  note?: string;
 }
 
 const TONE: Record<ScheduleTone, string> = {
@@ -43,7 +69,9 @@ const TONE: Record<ScheduleTone, string> = {
   yellow: "bg-tag-yellow text-tag-yellow-fg",
 };
 
-const HOUR = 48; // px per hour row
+const HOUR = 48; // px per hour row, unless `hourHeight` says otherwise
+const HATCH = "repeating-linear-gradient(135deg, transparent 0 7px, var(--ds-color-border-default) 7px 8px)";
+const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
 export interface ScheduleProps {
   events: ScheduleEvent[];
@@ -61,7 +89,20 @@ export interface ScheduleProps {
   startHour?: number;
   endHour?: number;
   onEventPress?: (event: ScheduleEvent) => void;
-  onSlotPress?: (start: Date) => void;
+  /** Called with the time of an empty slot, and the resource of its column when the day is split. */
+  onSlotPress?: (start: Date, resource?: string) => void;
+  /** Splits the day view into one column per resource (a person, a room). The week view is unchanged. */
+  resources?: ScheduleResource[];
+  /** Height of one hour row in px. Default 48. */
+  hourHeight?: number;
+  /** "comfortable" gives each block room for its note, time range, place and people. Default "compact". */
+  density?: "compact" | "comfortable";
+  /** The time the grid treats as now, for a fixed demo or a test. Default the real time, refreshed each minute. */
+  now?: Date;
+  /** Shows the current time as a small label where the line meets the hour column. */
+  showNowLabel?: boolean;
+  /** Classes for the scrolling grid, e.g. a taller max height. */
+  gridClassName?: string;
   /** Show Monday to Friday only in the week view. */
   workWeek?: boolean;
   /**
@@ -127,6 +168,12 @@ export function Schedule({
   endHour = 19,
   onEventPress,
   onSlotPress,
+  resources,
+  hourHeight = HOUR,
+  density = "compact",
+  now: fixedNow,
+  showNowLabel = false,
+  gridClassName,
   workWeek = false,
   onEventMove,
   suggestions = [],
@@ -141,13 +188,14 @@ export function Schedule({
   const tz = getLocalTimeZone();
   const [uncontrolledView, setUncontrolledView] = useState(defaultView);
   const view = controlledView ?? uncontrolledView;
-  const [uncontrolledAnchor, setUncontrolledAnchor] = useState<CalendarDate>(() => (defaultDate ? toCalendarDate(fromDate(defaultDate, tz)) : today(tz)));
+  const [uncontrolledAnchor, setUncontrolledAnchor] = useState<CalendarDate>(() => (defaultDate ? toCalendarDate(fromDate(defaultDate, tz)) : fixedNow ? toCalendarDate(fromDate(fixedNow, tz)) : today(tz)));
   const anchor = date ? toCalendarDate(fromDate(date, tz)) : uncontrolledAnchor;
   const setAnchor = (next: CalendarDate) => {
     setUncontrolledAnchor(next);
     onDateChange?.(next.toDate(tz));
   };
-  const [now, setNow] = useState(() => new Date());
+  const [liveNow, setNow] = useState(() => new Date());
+  const now = fixedNow ?? liveNow;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
@@ -168,7 +216,19 @@ export function Schedule({
   const timeFmt = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
   const hourFmt = new Intl.DateTimeFormat(locale, { hour: "numeric" });
   const titleFmt = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
-  const todayDate = today(tz);
+  const todayDate = fixedNow ? toCalendarDate(fromDate(fixedNow, tz)) : today(tz);
+  const fullFmt = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" });
+  // "10:40", without the day period, so it fits the hour column.
+  const clock = (d: Date) => timeFmt.formatToParts(d).filter((p) => p.type !== "dayPeriod").map((p) => p.value).join("").trim();
+
+  // A day split by resource has one column each; otherwise one column per day.
+  const split = view === "day" && !!resources?.length;
+  const columns: { key: string; day: CalendarDate; resource?: ScheduleResource }[] = split
+    ? resources!.map((resource) => ({ key: resource.id, day: anchor, resource }))
+    : days.map((day) => ({ key: day.toString(), day }));
+  const roomy = density === "comfortable";
+  const nowOffset = minutesOf(now) - startHour * 60;
+  const nowShown = nowOffset >= 0 && nowOffset <= span && columns.some((c) => c.day.compare(todayDate) === 0);
 
   const setView = (next: "week" | "day") => {
     setUncontrolledView(next);
@@ -176,13 +236,13 @@ export function Schedule({
   };
   const step = (direction: 1 | -1) => setAnchor(anchor.add(view === "week" ? { weeks: direction } : { days: direction }));
 
-  const onColumnClick = (event: MouseEvent<HTMLDivElement>, day: CalendarDate) => {
+  const onColumnClick = (event: MouseEvent<HTMLDivElement>, day: CalendarDate, resource?: string) => {
     if (!onSlotPress || event.target !== event.currentTarget) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const minutes = Math.floor(((event.clientY - rect.top) / rect.height) * span / 30) * 30 + startHour * 60;
     const start = day.toDate(tz);
     start.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
-    onSlotPress(start);
+    onSlotPress(start, resource);
   };
 
   const shifted = (e: { start: Date; end: Date }, dMin: number, dDay: number) => {
@@ -226,7 +286,7 @@ export function Schedule({
   return (
     <section aria-label={ariaLabel} className={cx("flex flex-col overflow-hidden rounded-surface border border-line bg-surface", className)}>
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-        <h2 className="me-auto text-title-sm-strong text-fg">{titleFmt.format(days[0]!.toDate(tz))}</h2>
+        <h2 className="me-auto text-title-sm-strong text-fg">{split ? fullFmt.format(anchor.toDate(tz)) : titleFmt.format(days[0]!.toDate(tz))}</h2>
         <Button size="sm" variant="secondary" onPress={() => setAnchor(todayDate)}>
           Today
         </Button>
@@ -245,15 +305,26 @@ export function Schedule({
         {headerActions}
       </header>
 
-      <div className="scrollbar-thin max-h-120 overflow-auto">
-        <div className={cx(view === "week" && (workWeek ? "min-w-2xl" : "min-w-3xl"))}>
+      <div className={cx("scrollbar-thin max-h-120 overflow-auto", gridClassName)}>
+        <div className={cx(view === "week" && (workWeek ? "min-w-2xl" : "min-w-3xl"))} style={split ? { minWidth: `${3.5 + columns.length * 9}rem` } : undefined}>
           {/* Day headings */}
-          <div className="sticky top-0 z-20 grid border-b border-line bg-surface" style={{ gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0, 1fr))` }}>
+          <div className="sticky top-0 z-20 grid border-b border-line bg-surface" style={{ gridTemplateColumns: `3.5rem repeat(${columns.length}, minmax(0, 1fr))` }}>
             <span />
-            {days.map((day) => {
+            {columns.map(({ key, day, resource }) => {
               const isToday = day.compare(todayDate) === 0;
+              if (resource) {
+                return (
+                  <span key={key} className="flex min-w-0 items-center gap-2 border-s border-line px-3 py-2">
+                    {resource.icon}
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-body-sm-strong text-fg" title={resource.name}>{resource.name}</span>
+                      {resource.note && <span className="truncate text-caption text-fg-tertiary" title={resource.note}>{resource.note}</span>}
+                    </span>
+                  </span>
+                );
+              }
               return (
-                <span key={day.toString()} className="flex items-baseline justify-center gap-1.5 border-s border-line py-2 text-body-sm text-fg-secondary">
+                <span key={key} className="flex items-baseline justify-center gap-1.5 border-s border-line py-2 text-body-sm text-fg-secondary">
                   {dayFmt.format(day.toDate(tz))}
                   <span className={cx("flex size-6 items-center justify-center rounded-full text-body-sm-strong tabular-nums", isToday ? "bg-accent-600 text-on-action" : "text-fg")}>{day.day}</span>
                 </span>
@@ -262,36 +333,71 @@ export function Schedule({
           </div>
 
           {/* Time grid */}
-          <div className="grid" style={{ gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0, 1fr))` }}>
+          <div className="grid" style={{ gridTemplateColumns: `3.5rem repeat(${columns.length}, minmax(0, 1fr))` }}>
             <div aria-hidden className="relative">
               {hours.map((h) => (
-                <span key={h} className="block pe-2 text-end font-mono text-caption text-fg-tertiary" style={{ height: HOUR }}>
+                <span key={h} className="block pe-2 text-end font-mono text-caption text-fg-tertiary" style={{ height: hourHeight }}>
                   <span className="relative -top-2">{h === startHour ? "" : hourFmt.format(new Date(2000, 0, 1, h))}</span>
                 </span>
               ))}
+              {showNowLabel && nowShown && (
+                <span className="absolute end-0 z-10 -translate-y-1/2 rounded-xs bg-accent-600 px-1 font-mono text-caption-strong text-on-action tabular-nums" style={{ top: `${(nowOffset / span) * 100}%` }}>
+                  {clock(now)}
+                </span>
+              )}
             </div>
-            {days.map((day) => {
+            {columns.map(({ key, day, resource }, index) => {
               const start = day.toDate(tz).getTime();
               // While dragging, the event is drawn where it would land.
               const placedEvents = events.map((e) => (drag?.id === e.id ? { ...e, ...shifted(e, drag.dMin, drag.dDay) } : e));
-              const dayEvents = placedEvents.filter((e) => e.start.getTime() < start + 86400000 && e.end.getTime() > start);
+              const dayEvents = placedEvents.filter((e) => e.start.getTime() < start + 86400000 && e.end.getTime() > start && (!resource || e.resource === resource.id));
               const daySuggestions = suggestions.filter((g) => g.start.getTime() < start + 86400000 && g.end.getTime() > start);
               const isToday = day.compare(todayDate) === 0;
-              const nowOffset = minutesOf(now) - startHour * 60;
               return (
                 <div
-                  key={day.toString()}
+                  key={key}
                   role="group"
-                  aria-label={longFmt.format(day.toDate(tz))}
-                  onClick={(event) => onColumnClick(event, day)}
+                  aria-label={resource ? `${resource.name}, ${longFmt.format(day.toDate(tz))}` : longFmt.format(day.toDate(tz))}
+                  onClick={(event) => onColumnClick(event, day, resource?.id)}
                   className={cx("relative border-s border-line", onSlotPress && "cursor-copy")}
-                  style={{ height: HOUR * hours.length, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${HOUR - 1}px, var(--ds-color-border-default) ${HOUR - 1}px ${HOUR}px)` }}
+                  style={{ height: hourHeight * hours.length, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${hourHeight - 1}px, var(--ds-color-border-default) ${hourHeight - 1}px ${hourHeight}px)` }}
                 >
                   {layout(dayEvents).map(({ event, column, columns }) => {
                     const top = Math.max(0, minutesOf(event.start) - startHour * 60);
                     const bottom = Math.min(span, minutesOf(event.end) - startHour * 60);
                     if (bottom <= 0 || top >= span) return null;
-                    const label = `${event.title}, ${timeFmt.format(event.start)} to ${timeFmt.format(event.end)}${event.location ? `, ${event.location}` : ""}`;
+                    const label = `${event.title}, ${timeFmt.format(event.start)} to ${timeFmt.format(event.end)}${event.location ? `, ${event.location}` : ""}${event.people?.length ? `, with ${event.people.join(", ")}` : ""}`;
+                    const place = {
+                      top: `${(top / span) * 100}%`,
+                      height: `calc(${((bottom - top) / span) * 100}% - 2px)`,
+                      insetInlineStart: `calc(${(column / columns) * 100}% + 2px)`,
+                      width: `calc(${100 / columns}% - 4px)`,
+                    };
+                    // How tall the block is, and so which lines it has room for.
+                    const tall = ((bottom - top) / 60) * hourHeight;
+                    if (event.blocked) {
+                      return (
+                        <div
+                          key={event.id}
+                          role="note"
+                          aria-label={`Blocked: ${label}`}
+                          title={label}
+                          className={cx("absolute flex flex-col overflow-hidden border border-line bg-sunken text-fg-secondary", roomy ? "rounded-md px-2 py-1.5" : "rounded-xs px-1.5 py-1")}
+                          style={{ ...place, backgroundImage: HATCH }}
+                        >
+                          <span className={cx("min-w-0 truncate", roomy ? "text-body-sm-strong" : "text-caption-strong")}>{event.title}</span>
+                          {tall >= 40 && <span className="truncate text-caption">{clock(event.start)} to {clock(event.end)}</span>}
+                        </div>
+                      );
+                    }
+                    // Comfortable blocks add lines while there is room: time range, note, place, people.
+                    let room = tall - 34;
+                    const fits = (height: number, has: boolean) => { if (!has || room < height) return false; room -= height; return true; };
+                    const oneLine = roomy ? tall < 44 : bottom - top < 45;
+                    const showRange = roomy && !oneLine && fits(18, true);
+                    const showNote = roomy && !oneLine && fits(18, !!event.note);
+                    const showPlace = roomy && !oneLine && fits(18, !!event.location);
+                    const showPeople = roomy && !oneLine && fits(28, !!event.people?.length);
                     return (
                       <button
                         key={event.id}
@@ -303,26 +409,47 @@ export function Schedule({
                         onPointerDown={(e) => startDrag(events.find((x) => x.id === event.id)!, e)}
                         onKeyDown={(e) => keyMove(events.find((x) => x.id === event.id)!, e)}
                         className={cx(
-                          "absolute flex cursor-pointer overflow-hidden rounded-xs border-s-emphasis border-current px-1.5 text-start transition-[filter,box-shadow] hover:brightness-95",
+                          "absolute flex cursor-pointer overflow-hidden border-s-emphasis border-current text-start transition-[filter,box-shadow] hover:brightness-95",
+                          // The edge in the block's own colour. Named after border-current, or the merge drops it.
+                          roomy ? "rounded-md border-s-emphasis px-2" : "rounded-xs px-1.5",
                           // A short event (under 45 minutes) has room for one line: title, then time.
-                          bottom - top < 45 ? "items-center gap-1 py-0" : "flex-col py-1",
+                          oneLine ? "items-center gap-1 py-0" : roomy ? "flex-col gap-0.5 py-1.5" : "flex-col py-1",
                           onEventMove && "touch-none",
                           drag?.id === event.id && "z-10 cursor-grabbing shadow-overlay",
                           TONE[event.tone ?? "blue"],
                           focusRingNative,
                         )}
-                        style={{
-                          top: `${(top / span) * 100}%`,
-                          height: `calc(${((bottom - top) / span) * 100}% - 2px)`,
-                          // Never thinner than 20px, so a 15-minute event can still be read and hit.
-                          minHeight: 24,
-                          insetInlineStart: `calc(${(column / columns) * 100}% + 2px)`,
-                          width: `calc(${100 / columns}% - 4px)`,
-                        }}
+                        // Never thinner than 24px, so a 15-minute event can still be read and hit.
+                        style={{ ...place, minHeight: 24 }}
                       >
-                        <span className="min-w-0 truncate text-caption-strong">{event.title}</span>
-                        {/* Under 30 minutes there is room for the title only; the time is in the tooltip. */}
-                        {bottom - top >= 30 && <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>}
+                        <span className={cx("min-w-0 truncate", roomy ? "text-body-sm-strong" : "text-caption-strong")}>{event.title}</span>
+                        {roomy ? (
+                          <>
+                            {oneLine && <span className="shrink-0 truncate text-caption max-sm:hidden">{clock(event.start)}</span>}
+                            {showNote && <span className="truncate text-caption">{event.note}</span>}
+                            {showRange && (
+                              <span className="flex min-w-0 items-center gap-1 text-caption">
+                                <ClockIcon aria-hidden className="size-3 shrink-0" />
+                                <span className="truncate tabular-nums">{clock(event.start)} to {clock(event.end)}</span>
+                              </span>
+                            )}
+                            {showPlace && (
+                              <span className="flex min-w-0 items-center gap-1 text-caption">
+                                <MapPinIcon aria-hidden className="size-3 shrink-0" />
+                                <span className="truncate">{event.location}</span>
+                              </span>
+                            )}
+                            {showPeople && (
+                              <span aria-hidden className="mt-auto flex items-center pt-1 *:not-first:-ms-1">
+                                {event.people!.slice(0, 3).map((name) => <Avatar key={name} size="xs" initials={initialsOf(name)} alt={name} />)}
+                                {event.people!.length > 3 && <span className="ps-1.5 text-caption-strong tabular-nums">+{event.people!.length - 3}</span>}
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          // Under 30 minutes there is room for the title only; the time is in the tooltip.
+                          bottom - top >= 30 && <span className={cx("truncate text-caption", bottom - top < 45 && "shrink-0 max-sm:hidden")}>{timeFmt.format(event.start)}</span>
+                        )}
                       </button>
                     );
                   })}
@@ -348,9 +475,10 @@ export function Schedule({
                       </div>
                     );
                   })}
-                  {isToday && nowOffset >= 0 && nowOffset <= span && (
+                  {isToday && nowShown && (
                     <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 h-px bg-accent-600" style={{ top: `${(nowOffset / span) * 100}%` }}>
-                      <span className="absolute -start-1 -top-1 size-2 rounded-full bg-accent-600" />
+                      {/* One dot where the line starts: on the day, or on the first column of a split day. */}
+                      {(!resource || index === 0) && <span className="absolute -start-1 -top-1 size-2 rounded-full bg-accent-600" />}
                     </span>
                   )}
                 </div>
