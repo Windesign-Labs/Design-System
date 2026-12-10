@@ -23,11 +23,23 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 const SegmentedVariantContext = createContext<SegmentedControlVariant>("solid");
 const SegmentedFillContext = createContext(false);
 
+export type SegmentedControlSize = "md" | "sm";
+const SegmentedSizeContext = createContext<SegmentedControlSize>("md");
+
+/* The whole control sits on the control scale (md 40, sm 36), like a Button
+   or a field beside it. A solid track adds a 1px border and 4px padding, so
+   its segments take the inset height (30 / 26); plain segments take the full
+   height, with or without an icon. */
+const ITEM_HEIGHT: Record<SegmentedControlVariant, Record<SegmentedControlSize, string>> = {
+  solid: { md: "h-7.5", sm: "h-6.5" },
+  plain: { md: "h-control-md", sm: "h-control-sm" },
+};
+
 /**
  * Single-select segmented control, set like a printed index: an outlined
  * paper track, and a block of ink that slides under the chosen segment.
  *   track    surface fill, 1px line border, p 2, rounded-control-md
- *   segment  px 10, py 4, rounded-control-sm
+ *   segment  px 12, height 30 (md) or 26 (sm), so the control is 40 or 36
  *     selected    canvas-coloured text on the ink (the body-text pairing,
  *                 reversed), text-body-md-strong
  *     unselected  fg-secondary, darkening to fg on hover
@@ -54,12 +66,14 @@ export interface SegmentedControlProps
    * (Never force equal columns with a grid: a long label overflows.)
    */
   fill?: boolean;
+  /** Overall height: md 40 (default) or sm 36, matching Button and the fields. */
+  size?: SegmentedControlSize;
   ref?: Ref<HTMLDivElement>;
 }
 
 type Thumb = { left: number; top: number; width: number; height: number };
 
-export function SegmentedControl({ className, children, variant = "solid", fill = false, ref, ...props }: SegmentedControlProps) {
+export function SegmentedControl({ className, children, variant = "solid", fill = false, size = "md", ref, ...props }: SegmentedControlProps) {
   const direction = useDirection();
   const innerRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<Thumb | null>(null);
@@ -124,7 +138,9 @@ export function SegmentedControl({ className, children, variant = "solid", fill 
         />
       )}
       <SegmentedVariantContext.Provider value={variant}>
-        <SegmentedFillContext.Provider value={fill}>{children}</SegmentedFillContext.Provider>
+        <SegmentedFillContext.Provider value={fill}>
+          <SegmentedSizeContext.Provider value={size}>{children}</SegmentedSizeContext.Provider>
+        </SegmentedFillContext.Provider>
       </SegmentedVariantContext.Provider>
     </AriaToggleButtonGroup>
   );
@@ -149,6 +165,7 @@ export function SegmentedControlItem({
 }: SegmentedControlItemProps) {
   const variant = useContext(SegmentedVariantContext);
   const fill = useContext(SegmentedFillContext);
+  const size = useContext(SegmentedSizeContext);
   const iconOnly = Icon && children == null;
   const item = (
     <AriaToggleButton
@@ -157,8 +174,9 @@ export function SegmentedControlItem({
       {...props}
       className={(state) =>
         cx(
-          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item py-1.5 text-center whitespace-nowrap pointer-coarse:min-h-11 pointer-coarse:min-w-11",
-          iconOnly ? "px-2.5" : "px-3",
+          "bui-segmented-item relative z-10 inline-flex cursor-pointer items-center justify-center rounded-item text-center whitespace-nowrap pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+          ITEM_HEIGHT[variant][size],
+          iconOnly ? (size === "sm" ? "px-2" : "px-2.5") : size === "sm" ? "px-2.5" : "px-3",
           fill && "min-w-fit flex-auto",
           "transition-colors duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",

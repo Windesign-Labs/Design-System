@@ -168,7 +168,7 @@ export function PillTab({
       data-pill-variant={variant}
       onClick={onSelect}
       className={cx(
-        "group relative z-10 flex shrink-0 cursor-pointer items-center gap-1 px-2 py-1.25 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center",
+        "group relative z-10 flex h-control-sm shrink-0 cursor-pointer items-center gap-1 px-2.5 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center",
         styles.radius[variant],
         "transition-colors duration-(--ds-motion-duration-base) ease-out",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",

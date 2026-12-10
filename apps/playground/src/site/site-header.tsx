@@ -87,8 +87,9 @@ function SearchButton({ onPress }: { onPress: () => void }) {
       aria-label="Search docs"
       aria-keyshortcuts="Meta+K Control+K"
       className={cx(
-        // Looks and behaves like our SearchField: field edge, darker on hover, eased.
-        "flex h-8 items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:px-3 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field press-motion hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
+        // Looks and behaves like our SearchField (field edge, darker on hover, eased), at the
+        // same 36px as every other control in the header.
+        "flex h-control-sm items-center gap-2 rounded-control-md bg-surface ps-2.5 pe-1.5 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:px-3 text-body-sm text-fg-secondary shadow-raised ring ring-inset ring-line-field press-motion hover:text-fg hover:ring-line-field-hover motion-reduce:transition-none xl:w-64",
         focusRingNative,
       )}
     >
@@ -202,13 +203,13 @@ export function SiteHeader({ route }: { route: Route }) {
                 className={cx(
                   // One weight for every state, so nothing shifts when the
                   // section changes; the sliding tile marks the current one.
-                  "relative rounded-control-sm px-3 py-1.5 text-body-md-strong whitespace-nowrap transition-[background-color,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
+                  "relative flex h-control-sm items-center rounded-control-sm px-3 text-body-md-strong whitespace-nowrap transition-[background-color,color] duration-(--ds-motion-duration-base) ease-in-out motion-reduce:transition-none",
                   item.pink
                     ? cx("flex items-center gap-1.5 text-tag-rose-fg", !current && "hover:bg-tag-rose")
                     : current
                       ? "text-fg"
                       : "text-fg-secondary hover:bg-[color-mix(in_oklch,currentColor_6%,transparent)] hover:text-fg",
-                  item.wide && "hidden xl:block",
+                  item.wide && "hidden xl:flex",
                   focusRingNative,
                 )}
               >

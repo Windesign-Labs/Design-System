@@ -27,9 +27,13 @@ export interface ToggleButtonProps extends Omit<AriaToggleButtonProps, "children
   className?: string;
 }
 
-const SIZE: Record<ToggleButtonSize, { box: string; icon: string; square: string }> = {
-  md: { box: "h-control-md gap-1.5 px-2.5 text-body-md-strong", icon: "size-icon-md", square: "w-control-md px-0" },
-  sm: { box: "h-control-sm gap-1 px-2 text-body-md-strong", icon: "size-icon-sm", square: "w-control-sm px-0" },
+/* Heights stay on the control scale: a lone toggle is the control height
+   (md 40, sm 36). Inside a group the track adds a 1px border and 4px padding,
+   so the buttons take the inset height (md 30, sm 26) and the whole group is
+   40 or 36, the same as a Button, a field or a SegmentedControl beside it. */
+const SIZE: Record<ToggleButtonSize, { box: string; icon: string; h: string; square: string; hIn: string; squareIn: string }> = {
+  md: { box: "gap-1.5 px-2.5 text-body-md-strong", icon: "size-icon-md", h: "h-control-md", square: "w-control-md px-0", hIn: "h-7.5", squareIn: "w-7.5 px-0" },
+  sm: { box: "gap-1 px-2 text-body-md-strong", icon: "size-icon-sm", h: "h-control-sm", square: "w-control-sm px-0", hIn: "h-6.5", squareIn: "w-6.5 px-0" },
 };
 
 /** Inside a group: `slide` when one shared tile marks the choice, `fill` when each button marks itself. */
@@ -61,7 +65,8 @@ export function ToggleButton({ icon: Icon, children, size = "md", className, ...
                 ),
           "data-[disabled]:cursor-not-allowed data-[disabled]:text-fg-disabled data-[disabled]:data-[selected]:bg-surface-disabled data-[disabled]:data-[selected]:shadow-none",
           s.box,
-          iconOnly && s.square,
+          group ? s.hIn : s.h,
+          iconOnly && (group ? s.squareIn : s.square),
           focusRing,
           className,
         ),
