@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Chip } from "../../components/badges/chip";
 import { SegmentedControl, SegmentedControlItem } from "../../components/segmented-control/segmented-control";
 import { cx } from "../../utils/cx";
+import { useSettledKey } from "./chart-kit";
 
 /**
  * Shared pieces for the chart cards: the card shell, legend, tooltip, palette
@@ -163,9 +164,13 @@ export function ChartLegend({ items, className }: { items: LegendItem[]; classNa
 export interface ChartCardProps {
   /** Label over the headline; swaps to the hovered point's label in most cards. */
   title: ReactNode;
-  /** Headline figure. Re-keyed on change so it fades in. */
+  /** Headline figure. Fades in when it changes after a pause. */
   value?: ReactNode;
-  /** Changes when the headline does, to replay the fade. */
+  /**
+   * Changes when the headline does, to replay the fade. While the pointer
+   * sweeps across marks the figure updates in place instead, so it never
+   * flickers (see `useSettledKey`).
+   */
   valueKey?: string | number;
   delta?: { label: string; color: "lime" | "rose" | "neutral" };
   /** Line under the headline, e.g. "vs last month". */
@@ -205,6 +210,7 @@ export function ChartCard({
 }: ChartCardProps) {
   const titleId = useId();
   const summaryId = useId();
+  const headlineKey = useSettledKey(valueKey);
   return (
     <div
       role="figure"
@@ -219,7 +225,7 @@ export function ChartCard({
           </p>
           {value !== undefined && (
             <div className="flex flex-wrap items-center gap-2">
-              <p key={valueKey} className="animate-number-fade text-title-lg-strong whitespace-nowrap text-fg tabular-nums">
+              <p key={headlineKey} className="animate-number-fade text-title-lg-strong whitespace-nowrap text-fg tabular-nums">
                 {value}
               </p>
               {delta && (
@@ -258,6 +264,11 @@ export interface ChartTooltipProps {
   label?: unknown;
   formatValue?: (value: number) => string;
   formatLabel?: (label: string | number) => ReactNode;
+  /**
+   * The series of the mark under the pointer (`useMarkFocus().focus?.key`):
+   * the tooltip then shows that mark alone, not every series at the point.
+   */
+  focusKey?: string | null;
 }
 
 /**
@@ -270,11 +281,15 @@ export function ChartTooltip({
   label,
   formatValue = format.number,
   formatLabel,
+  focusKey,
 }: ChartTooltipProps) {
   // The last point is kept, so when the pointer leaves the card fades out with
   // its content (see .recharts-tooltip-wrapper in base.css) and never vanishes.
   const last = useRef<Pick<ChartTooltipProps, "payload" | "label"> | null>(null);
-  if (active && payload?.length) last.current = { payload, label };
+  if (active && payload?.length) {
+    const focused = focusKey == null ? [] : payload.filter((entry) => String(entry.dataKey ?? entry.name) === focusKey);
+    last.current = { payload: focused.length ? focused : payload, label };
+  }
   if (!last.current?.payload?.length) return null;
   ({ payload, label } = last.current);
   if (!payload) return null;

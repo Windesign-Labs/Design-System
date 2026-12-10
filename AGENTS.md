@@ -109,6 +109,14 @@ consumes them.
       rows that join or leave use `rowPresence`, and a component keeps one
       height across its states. Check every changed demo with
       `node tools/height-check/check.mjs <slug>`: zero flags.
+    - **Chart hover: one mark at a time** (`motion.md` 18, principle K13):
+      only the bar, slice or point under the pointer is lit, the rest fade,
+      and the tooltip shows that mark alone. Marks report enter, only the
+      chart reports leave, so gaps never make the chart blink. Use
+      `useMarkFocus` / `useSeriesState` from `charts/shared/chart-kit`;
+      never recharts' `activeBar` or hover state in `<Cell>` props. Check
+      every changed chart with `node tools/hover-check/check.mjs <slug>`:
+      zero flags.
     - **Check after every deploy** (`visual-qa.md`):
       `npx agenticuix check <url>`, zero failures.
     - **New components** meet `new-component.md` before they are used.

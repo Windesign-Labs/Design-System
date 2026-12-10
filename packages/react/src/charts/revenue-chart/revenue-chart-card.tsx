@@ -7,6 +7,7 @@ import { Area, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis }
 import { Chip } from "../../components/badges/chip";
 import { useCountUp } from "../../hooks/use-count-up";
 import { cx } from "../../utils/cx";
+import { useSettledKey } from "../shared/chart-kit";
 
 /**
  * Revenue Chart Card: a year of monthly revenue drawn against the year before.
@@ -110,6 +111,7 @@ export function RevenueChartCard({
   const monthIndex = point ? MONTHS.indexOf(point.label) : -1;
   const label = point ? (monthIndex >= 0 ? MONTHS_FULL[monthIndex] : point.label) : title;
   const display = useCountUp(Math.round(headlineValue));
+  const headlineKey = useSettledKey(activeIndex ?? "total");
 
   const yMax = Math.max(...data.map((d) => Math.max(d.current, d.previous)));
 
@@ -125,7 +127,7 @@ export function RevenueChartCard({
       aria-label={title}
       aria-describedby={summaryId}
       className={cx(
-        "flex h-86 min-w-0 flex-1 flex-col gap-6 rounded-2xl bg-sunken px-4 pt-4 pb-3",
+        "bui-chart-card flex h-86 min-w-0 flex-1 flex-col gap-6 rounded-2xl bg-sunken px-4 pt-4 pb-3",
         className,
       )}
     >
@@ -138,7 +140,7 @@ export function RevenueChartCard({
           <p className="w-full text-body-md-strong text-fg-secondary">{label}</p>
           <div className="flex w-full items-center gap-2">
             <p
-              key={activeIndex ?? "total"}
+              key={headlineKey}
               className="animate-number-fade text-title-lg-strong whitespace-nowrap text-fg tabular-nums"
             >
               ${formatMoney(display)}

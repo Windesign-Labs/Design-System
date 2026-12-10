@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { ChartCard, ChartToggle, ChartTooltip, SERIES_SWATCH, format, seriesActiveColor, seriesColor } from "../shared/chart-card";
+import { useMemo, useState } from "react";
+import { Cell, Pie, PieChart, ResponsiveContainer, Sector, Tooltip } from "recharts";
+import type { PieSectorShapeProps } from "recharts";
+import { ChartCard, ChartToggle, ChartTooltip, SERIES_SWATCH, format, seriesColor } from "../shared/chart-card";
+import { useMarkFocus } from "../shared/chart-kit";
 
 /**
  * Donut Chart: shares of a whole (traffic by source, spend by category).
@@ -41,7 +43,12 @@ export interface DonutChartCardProps {
 
 export function DonutChartCard({ data = DONUT_DATA, title = "Sessions by source", formatValue = format.number, totalLabel = "total", className }: DonutChartCardProps) {
   const [view, setView] = useState<"donut" | "pie">("donut");
-  const [active, setActive] = useState<number | null>(null);
+  // One slice at a time: the slice under the pointer stays lit, the rest fade
+  // back, and the gaps between slices never reset it (see useMarkFocus).
+  const focus = useMarkFocus();
+  const active = focus.focus?.index ?? null;
+  // Memoised so the Pie keeps its props on hover and recharts keeps its slices.
+  const cells = useMemo(() => data.map((d, i) => <Cell key={d.label} fill={seriesColor(i + 1)} />), [data]);
   const total = data.reduce((sum, d) => sum + d.value, 0);
   const share = (v: number) => format.percent(v / Math.max(1, total));
   const largest = data.reduce((a, b) => (b.value > a.value ? b : a), data[0] ?? { label: "", value: 0 });
@@ -57,10 +64,10 @@ export function DonutChartCard({ data = DONUT_DATA, title = "Sessions by source"
       plotClassName="h-60"
       className={className}
     >
-      <div className="relative size-full">
+      <div className="relative size-full" onMouseLeave={focus.leave}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Tooltip content={(props) => <ChartTooltip {...props} formatValue={formatValue} />} />
+            <Tooltip active={active !== null || undefined} content={(props) => <ChartTooltip {...props} formatValue={formatValue} />} />
             <Pie
               data={data}
               dataKey="value"
@@ -74,12 +81,10 @@ export function DonutChartCard({ data = DONUT_DATA, title = "Sessions by source"
               stroke="var(--ds-color-bg-surface)"
               strokeWidth={2}
               animationDuration={700}
-              onMouseEnter={(_, index) => setActive(index)}
-              onMouseLeave={() => setActive(null)}
+              onMouseEnter={focus.enter(null)}
+              shape={focus.shape(null, { draw: (p: PieSectorShapeProps) => <Sector {...p} /> })}
             >
-              {data.map((d, i) => (
-                <Cell key={d.label} fill={active === i ? seriesActiveColor(i + 1) : seriesColor(i + 1)} opacity={active === null || active === i ? 1 : 0.55} />
-              ))}
+              {cells}
             </Pie>
           </PieChart>
         </ResponsiveContainer>
