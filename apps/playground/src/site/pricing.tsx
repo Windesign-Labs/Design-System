@@ -1,13 +1,13 @@
 import { ArrowRightIcon, CheckIcon, InfinityIcon, LeafIcon, MinusIcon, RocketIcon, UsersIcon } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
-import tier from "../../../../tools/pro/tier.json";
 import { CATALOG } from "../showcase/catalog";
 import type { Group } from "../showcase/catalog";
 import { FAQ_ITEMS } from "./docs-content";
 import { Markdown } from "./docs";
 import { Page, PageHeader, SectionHeading } from "./pages";
 import { navigate } from "./navigate";
+import { PRO_GROUPS, isProEntry } from "./tier";
 
 /**
  * Plans: a free tier that is useful by itself, then one-time Pro plans. No
@@ -18,9 +18,7 @@ import { navigate } from "./navigate";
  * from the purchase email unlocks Pro in the CLI and the MCP server.
  */
 
-export const PRO_GROUPS = tier.proGroups as Group[];
-/** Agentic DS Pro, by catalogue entry: its group is Pro and it isn't one of the free exceptions. */
-export const isProEntry = (entry: { slug: string; group: Group }) => PRO_GROUPS.includes(entry.group) && !tier.free.includes(entry.slug);
+export { PRO_GROUPS, isProEntry };
 const countPro = (group: Group) => CATALOG.filter((entry) => entry.group === group && isProEntry(entry)).length;
 export const FREE_COUNT = CATALOG.filter((entry) => !isProEntry(entry) && entry.group !== "Foundations").length;
 export const PRO_COUNT = CATALOG.filter(isProEntry).length;
@@ -83,7 +81,7 @@ export const PLANS: Plan[] = [
       `${countPro("Agent UI") + countPro("Blocks")} agent kit pieces and blocks`,
       `${countPro("Charts")} more charts`,
       `${countPro("Templates")} full-screen templates`,
-      `${countPro("Pro")} Pro components and effects`,
+      `${countPro("Effects")} more effects and animated components`,
       "Agentic setup: design-team rules, intake, visual check",
       "Animated icons",
       "1 year of updates",

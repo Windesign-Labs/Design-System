@@ -45,7 +45,7 @@ interface Round {
 }
 
 // Basic to advanced: base components first, then the bigger pieces, foundations last.
-const ORDER: Group[] = ["Actions", "Forms", "Selection", "Navigation", "Feedback", "Overlays", "Data display", "Layout", "Dates", "Pro", "Agent UI", "Blocks", "Charts", "Templates", "Foundations"];
+const ORDER: Group[] = ["Actions", "Forms", "Selection", "Navigation", "Feedback", "Overlays", "Data display", "Layout", "Dates", "Effects", "Agent UI", "Blocks", "Charts", "Templates", "Foundations"];
 const ENTRIES: CatalogEntry[] = ORDER.flatMap((g) => CATALOG.filter((e) => e.group === g));
 const BY_SLUG = new Map(ENTRIES.map((e) => [e.slug, e]));
 const BLURB = new Map(GROUPS.map((g) => [g.name, g.blurb]));

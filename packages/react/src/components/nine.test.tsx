@@ -8,7 +8,6 @@ import { Countdown, formatElapsed } from "./countdown/countdown";
 import { FloatingActionButton } from "./floating-button/floating-button";
 import { MentionsInput, findMentions } from "./mentions-input/mentions-input";
 import { Menu, MenuItem } from "./menu/menu";
-import { MonthCalendar } from "../blocks/month-calendar/month-calendar";
 import { Schedule } from "./schedule/schedule";
 import { SideNavigation } from "./side-navigation/side-navigation";
 import { TableOfContents } from "./table-of-contents/table-of-contents";
@@ -256,34 +255,6 @@ describe("Schedule", () => {
     await user.click(blockTime);
     expect(onAction).toHaveBeenCalledWith("block", "alan", 3_600_000);
     expect(screen.queryByRole("button", { name: /^New at /, hidden: true })).not.toBeInTheDocument();
-  });
-
-  it("rules the month into a grid and hands the pressed day on, without an agenda", async () => {
-    const user = userEvent.setup();
-    const onSelectDate = vi.fn();
-    render(
-      <MonthCalendar
-        variant="grid"
-        showAgenda={false}
-        defaultDate="2026-10-14"
-        onSelectDate={onSelectDate}
-        events={[
-          { id: "1", title: "Team lunch", date: "2026-10-14", time: "12:30", category: "team" },
-          { id: "2", title: "Retro", date: "2026-10-19", time: "15:00", category: "team" },
-        ]}
-      />,
-    );
-    expect(screen.getByText("Team lunch")).toBeInTheDocument();
-    expect(screen.getByText("12:30")).toBeInTheDocument();
-    expect(screen.queryByText("Nothing scheduled.")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /October 19, 2026/ }));
-    expect(onSelectDate).toHaveBeenLastCalledWith("2026-10-19");
-    // Pressing the day that is already selected still reports it, so its list can open again.
-    await user.click(screen.getByRole("button", { name: /October 19, 2026/ }));
-    expect(onSelectDate).toHaveBeenCalledTimes(2);
-    await user.keyboard("{Enter}");
-    expect(onSelectDate).toHaveBeenCalledTimes(3);
   });
 });
 

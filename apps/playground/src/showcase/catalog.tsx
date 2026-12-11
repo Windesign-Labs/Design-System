@@ -172,7 +172,7 @@ import {
 
 export type Group =
   | "Foundations"
-  | "Pro"
+  | "Effects"
   | "Actions"
   | "Forms"
   | "Selection"
@@ -189,7 +189,6 @@ export type Group =
 
 export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Foundations", blurb: "The tokens everything is built on, and how theming works." },
-  { name: "Pro", blurb: "Advanced, animated components designed for this system." },
   { name: "Actions", blurb: "Things people press to make something happen." },
   { name: "Forms", blurb: "Collecting text, codes and files." },
   { name: "Selection", blurb: "Choosing values, options and ranges." },
@@ -199,8 +198,9 @@ export const GROUPS: { name: Group; blurb: string }[] = [
   { name: "Data display", blurb: "Showing people, labels and records." },
   { name: "Layout", blurb: "Panels, sections and regions that hold the rest." },
   { name: "Dates", blurb: "Picking days, ranges and meeting slots." },
-  { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
   { name: "Agent UI", blurb: "Chat, status, review and sources for agent products." },
+  { name: "Effects", blurb: "Advanced, animated components designed for this system." },
+  { name: "Blocks", blurb: "Larger assemblies, ready to drop into a screen." },
   { name: "Charts", blurb: "Data cards built on the chart palette." },
   { name: "Templates", blurb: "Whole screens assembled from the blocks and charts." },
 ];
@@ -458,7 +458,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "command-palette",
     isNew: true,
     name: "Command Palette",
-    group: "Pro",
+    group: "Effects",
     summary: "Search and run any command from the keyboard, in a modal or inline.",
     imports: ["CommandPalette", "CommandMenu", "CommandGroup", "CommandItem"],
     preview: () => <CommandPalettePreview />,
@@ -468,7 +468,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "toast",
     isNew: true,
     name: "Toast",
-    group: "Pro",
+    group: "Effects",
     summary: "Queued notifications that stack, fan out on hover and swipe away.",
     imports: ["Toaster", "toast"],
     preview: () => <ToastPreview />,
@@ -478,7 +478,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "step-wizard",
     isNew: true,
     name: "Step Wizard",
-    group: "Pro",
+    group: "Effects",
     summary: "Multi-step form with a progress rail, validation and sliding steps.",
     imports: ["StepWizard", "WizardStep"],
     preview: () => <StepWizardPreview />,
@@ -488,7 +488,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "stat-card",
     isNew: true,
     name: "Stat Card",
-    group: "Pro",
+    group: "Effects",
     summary: "A KPI with a rolling number, trend chip and a sparkline you can scrub.",
     imports: ["StatCard", "AnimatedNumber", "Sparkline"],
     preview: () => <StatCardPreview />,

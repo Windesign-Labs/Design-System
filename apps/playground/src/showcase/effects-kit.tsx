@@ -9,7 +9,7 @@ import type { CatalogEntry } from "./catalog";
  * scroll box for the scroll-driven effects.
  */
 
-export const effect = (config: Omit<CatalogEntry, "group" | "isNew">): CatalogEntry => ({ ...config, group: "Pro", isNew: true });
+export const effect = (config: Omit<CatalogEntry, "group" | "isNew">): CatalogEntry => ({ ...config, group: "Effects", isNew: true });
 
 /** A picture made only from tokens (the chart palette), seeded so it's stable. */
 export function Art({ seed, className, children }: { seed: string; className?: string; children?: ReactNode }) {
