@@ -4,6 +4,38 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## 0.4.0 (2026-12-11)
+
+A new split between the free tier and Agentic DS Pro (`tools/pro/tier.json`).
+
+### Free and Pro
+
+- Every core component (Actions, Forms, Selection, Navigation, Feedback,
+  Overlays, Data display, Layout, Dates) is free.
+- About 30% of the advanced groups is free: Agent UI 10 of 55, Effects 20 of
+  65, Charts 10 of 59, Templates 3 of 11, Blocks 4 of 20.
+- Now free, in `@agenticuix/react`: `AreaChartCard`, `ColumnChartCard`,
+  `GaugeChartCard`, `RadarChartCard`, `ScatterChartCard`, the agent signals
+  (`ThinkingIndicator`, `ThinkingSteps`, `StepLoader`, `ContextMeter`,
+  `JobToast`), and `Marquee`, `ShimmerText`, `BorderBeam`, `AnimatedBeam`,
+  `AnimatedList`, `RotatingText`, `ScrambleText`, `TextGenerate`, `Magnetic`,
+  `TiltCard`, `SpotlightCard`, `ProgressiveBlur`, `ScrollProgress`,
+  `OrbitingCircles`, `HoldButton`, `ConfettiButton`, `ClickSpark`,
+  `CompareSlider` and `CurvedText`.
+- **Breaking:** now Pro, and no longer in `@agenticuix/react`: `AuthCard`,
+  `ComposerLoader`, `DataGrid`, `DataTableExample`, `MonthCalendar`,
+  `NotificationCenter`, `StatCards`, `TableCard`, and the home dashboard and
+  calendar templates. Add them with a licence:
+  `npx agenticuix@latest add data-grid`.
+- The "Pro" group of effects is now called "Effects".
+
+### Docs site
+
+- The sidebar is split into "Core components", "Advanced components" and
+  "Patterns".
+- A Pro component's page shows the licence step in place of the npm import,
+  since Pro isn't in the npm package.
+
 ## 0.3.7 (2026-12-10)
 
 All five packages are on one version again. The CLI registry and the MCP data

@@ -1,6 +1,6 @@
 {
     "name": "@agenticuix/mcp",
-    "version": "0.3.7",
+    "version": "0.4.0",
     "description": "MCP server for the Agentic DS design system: lets AI coding tools find components, read their props and examples, and follow the design rules.",
     "keywords": [
         "mcp",
