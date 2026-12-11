@@ -49,13 +49,20 @@ export type Route =
   | { kind: "missing"; path: string };
 
 export const groupSlug = (group: Group) => group.toLowerCase().replace(/\s+/g, "-");
-export const groupBySlug = (slug: string) => GROUPS.find((g) => groupSlug(g.name) === slug)?.name;
+// "pro" is the Effects group's old address.
+export const groupBySlug = (slug: string) => GROUPS.find((g) => groupSlug(g.name) === (slug === "pro" ? "effects" : slug))?.name;
 
 /** Larger pieces built from the components. */
 export const PATTERN_GROUPS: Group[] = ["Blocks", "Charts", "Templates"];
 
+/** The generic building blocks (buttons, fields, selection, navigation…). All free. */
+export const CORE_GROUPS: Group[] = ["Actions", "Forms", "Selection", "Navigation", "Feedback", "Overlays", "Data display", "Layout", "Dates"];
+
+/** Components for agent products, and the animated effects. Partly Pro (tools/pro/tier.json). */
+export const ADVANCED_GROUPS: Group[] = ["Agent UI", "Effects"];
+
 /** The component chapters: everything that isn't a foundation or a pattern. */
-export const COMPONENT_GROUPS: Group[] = GROUPS.map((g) => g.name).filter((g) => g !== "Foundations" && !PATTERN_GROUPS.includes(g));
+export const COMPONENT_GROUPS: Group[] = [...CORE_GROUPS, ...ADVANCED_GROUPS];
 
 /** The group a page belongs to, or "index" for the component contents. */
 export const routeGroup = (route: Route): Group | "index" | null =>

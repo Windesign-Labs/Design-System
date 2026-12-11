@@ -47,33 +47,3 @@ describe("PaginationDots", () => {
     expect(onPageChange).toHaveBeenCalledWith(4);
   });
 });
-
-describe("TableCard", () => {
-  it("shows the header, selects rows and sorts by a column", async () => {
-    const user = userEvent.setup();
-    const { TableCardExample } = await import("../blocks/table-card/table-card-example");
-    render(<TableCardExample />);
-    expect(screen.getByRole("heading", { name: "Team members" })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("1 selected");
-
-    const rows = () => screen.getAllByRole("row").slice(1);
-    expect(rows()[0]).toHaveTextContent("Andi Lane");
-    await user.click(screen.getByRole("columnheader", { name: /Name/ }));
-    expect(rows()[0]).toHaveTextContent("Phoenix Baker");
-
-    await user.click(screen.getAllByRole("checkbox")[0]!);
-    expect(screen.getByRole("status")).toHaveTextContent("12 selected");
-  });
-});
-
-describe("Framed cards", () => {
-  it("puts the header in the shell and the rest in the inset panel", async () => {
-    const { TableCardExample } = await import("../blocks/table-card/table-card-example");
-    const { container } = render(<TableCardExample variant="framed" />);
-    const shell = container.querySelector(".bui-card-framed")!;
-    const panel = shell.querySelector(":scope > .bui-card-panel")!;
-    expect(shell.querySelector(":scope > div h2")).toHaveTextContent("Team members");
-    expect(panel.querySelector("table")).toBeInTheDocument();
-    expect(panel.querySelector("table h2")).toBeNull();
-  });
-});

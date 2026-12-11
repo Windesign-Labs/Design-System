@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { SideNavigation, cx } from "@agenticuix/react";
 import type { SideNavItem, SideNavSection } from "@agenticuix/react";
 import type { Group } from "../showcase/catalog";
-import { COMPONENT_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
+import { ADVANCED_GROUPS, CORE_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
 import type { Route } from "./routes";
 import { DOC_GROUPS, DOC_PAGES } from "./docs-content";
 
@@ -38,9 +38,10 @@ export const DOC_SECTIONS: SideNavSection[] = [
     items: [{ id: OVERVIEW("Foundations"), label: "Overview", href: "/section/foundations" }, ...entryItems("Foundations")],
   },
   {
-    title: "Components",
-    items: [{ id: "index", label: "All components", href: "/components" }, ...COMPONENT_GROUPS.map(groupItem)],
+    title: "Core components",
+    items: [{ id: "index", label: "All components", href: "/components" }, ...CORE_GROUPS.map(groupItem)],
   },
+  { title: "Advanced components", items: ADVANCED_GROUPS.map(groupItem) },
   { title: "Patterns", items: PATTERN_GROUPS.map(groupItem) },
 ];
 

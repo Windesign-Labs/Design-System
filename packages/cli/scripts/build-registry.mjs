@@ -124,7 +124,7 @@ const literal = (node) => (node && (ts.isStringLiteral(node) || ts.isNoSubstitut
 const strings = (node) => (node && ts.isArrayLiteralExpression(node) ? node.elements.map(literal).filter(Boolean) : []);
 
 // Entries made through a helper (effect()) get their group from it, not a literal.
-const fileGroup = (file) => (file.startsWith("effects-") ? "Pro" : undefined);
+const fileGroup = (file) => (file.startsWith("effects-") ? "Effects" : undefined);
 
 const entries = [];
 for (const file of readdirSync(showcase).filter((f) => f.endsWith(".tsx"))) {
@@ -184,11 +184,11 @@ const tier = JSON.parse(readFileSync(join(repo, "tools/pro/tier.json"), "utf8"))
 const isPro = (entry) => tier.proGroups.includes(entry.group) && !tier.free.includes(entry.name);
 const freeItems = items.filter((i) => !isPro(i));
 const proItems = items.filter(isPro);
-// A Pro entry's own folders (where its exports are defined) are Pro; an export
-// is free unless it needs a Pro file.
+// A file in a folder where a Pro entry is defined is Pro unless a free entry
+// needs it. A folder can hold free and Pro entries side by side (effects/cards:
+// Tilt Card is free, Dynamic Island is Pro); each file goes its own way.
 const entryDirs = (entry) => entry.exports.map((name) => exportFile.get(name)).filter(Boolean).map((f) => dirname(f));
-const freeDirs = new Set(freeItems.flatMap(entryDirs));
-const proDirs = new Set(proItems.flatMap(entryDirs).filter((d) => !freeDirs.has(d) && d !== "."));
+const proDirs = new Set(proItems.flatMap(entryDirs).filter((d) => d !== "."));
 // A file a free entry needs is free even inside a Pro folder (Chat Starter uses
 // the composer), so a free entry always installs without a licence.
 const freeItemFiles = new Set(freeItems.flatMap((i) => i.files));

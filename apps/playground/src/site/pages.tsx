@@ -27,7 +27,8 @@ import { PreviewWindow } from "../showcase/fit-preview";
 import type { CatalogEntry, Group } from "../showcase/catalog";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { sourceUrl } from "./meta";
-import { PATTERN_GROUPS, entriesIn, groupSlug, go } from "./routes";
+import { isProEntry } from "./tier";
+import { CORE_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, go } from "./routes";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Parts                                   */
@@ -65,7 +66,7 @@ function groupTrail(group: Group): Crumb[] {
   if (group === "Foundations") return [{ label: "Foundations", href: "/section/foundations" }];
   if (PATTERN_GROUPS.includes(group)) return [{ label: "Patterns" }, { label: group, href: `/section/${groupSlug(group)}` }];
   return [
-    { label: "Components", href: "/components" },
+    { label: CORE_GROUPS.includes(group) ? "Core components" : "Advanced components", href: "/components" },
     { label: group, href: `/section/${groupSlug(group)}` },
   ];
 }
@@ -385,7 +386,7 @@ export const sectionCrumbs = (group: Group): Crumb[] => {
 /*                                   Detail                                   */
 /* -------------------------------------------------------------------------- */
 
-function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
+function Details({ entry, source, pro }: { entry: CatalogEntry; source?: string; pro: boolean }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-eyebrow uppercase text-fg-tertiary">Details</p>
@@ -411,8 +412,8 @@ function Details({ entry, source }: { entry: CatalogEntry; source?: string }) {
           </div>
         )}
         <div className="flex flex-col gap-0.5">
-          <dt className="text-fg-secondary">Package</dt>
-          <dd className="font-code text-caption text-fg">@agenticuix/react</dd>
+          <dt className="text-fg-secondary">{pro ? "Licence" : "Package"}</dt>
+          <dd className={pro ? "text-body-sm text-fg" : "font-code text-caption text-fg"}>{pro ? "Agentic DS Pro" : "@agenticuix/react"}</dd>
         </div>
         {source && (
           <div className="flex flex-col gap-0.5">
@@ -464,7 +465,9 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
   const isFoundation = entry.group === "Foundations";
   const isTemplate = entry.group === "Templates";
   const snippet = entry.imports.length ? `import { ${entry.imports.join(", ")} } from "@agenticuix/react";` : "";
-  const source = sourceUrl(entry);
+  // Pro source isn't public: no GitHub link, and it installs only through a licensed CLI.
+  const pro = isProEntry(entry);
+  const source = pro ? undefined : sourceUrl(entry);
   const siblings = entriesIn(entry.group);
   const at = siblings.indexOf(entry);
   // The next few in the same group, wrapping round, so every page points somewhere new.
@@ -527,12 +530,26 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
               </p>
               <InstallCommand label="Add with the CLI" command={(m) => cliCommand(m, `add ${entry.slug}`)} />
             </div>
-            <div className="flex flex-col gap-3">
-              <h3 className="text-body-md-strong text-fg">Or install the package</h3>
-              <p className="text-body-md text-fg-secondary">Keep the components in node_modules and update them with the package.</p>
-              <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />
-              <CodeBlock code={snippet} language="tsx" />
-            </div>
+            {pro ? (
+              <div className="flex flex-col gap-3">
+                <h3 className="text-body-md-strong text-fg">Part of Agentic DS Pro</h3>
+                <p className="text-body-md text-fg-secondary">
+                  Pro components aren't in the npm package. Activate your licence key once on this computer, then run the command above. The CLI prints the
+                  import to use.{" "}
+                  <Link href="/pricing" variant="quiet" className="text-fg">
+                    Get a licence
+                  </Link>
+                </p>
+                <InstallCommand label="Activate your licence" command={(m) => cliCommand(m, "login <licence-key>")} />
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <h3 className="text-body-md-strong text-fg">Or install the package</h3>
+                <p className="text-body-md text-fg-secondary">Keep the components in node_modules and update them with the package.</p>
+                <InstallCommand label="Install the package" command={(m) => installCommand(m, "@agenticuix/react @agenticuix/styles")} />
+                <CodeBlock code={snippet} language="tsx" />
+              </div>
+            )}
           </section>
         )}
 
@@ -570,7 +587,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
         <div className="sticky top-24 flex flex-col gap-8">
           {/* The routes live in the hash, so the contents mustn't write section ids into it. */}
           <TableOfContents containerRef={article} updateHash={false} />
-          <Details entry={entry} source={source} />
+          <Details entry={entry} source={source} pro={pro} />
         </div>
       </aside>
     </div>

@@ -68,15 +68,6 @@ export { cx } from "./utils/cx";
 
 // Blocks: BoardUI's MIT-licensed free blocks, converted by tools/boardui-port (see THIRD_PARTY_NOTICES.md).
 export * from "./blocks/agent-thinking/agent-thinking";
-export * from "./blocks/auth/auth-card";
-export * from "./blocks/auth/auth-media-carousel";
-export * from "./blocks/composer-loader/composer-loader";
-export * from "./blocks/data-grid/data-grid";
-export * from "./blocks/data-grid/data-grid-utils";
-export * from "./blocks/data-table/data-table";
-export * from "./blocks/table-card/table-card-example";
-export * from "./blocks/notification-center/notification-center";
-export * from "./blocks/notification-center/notification-center-demo";
 export * from "./blocks/settings/settings-modal";
 export * from "./blocks/settings/settings-rows";
 export * from "./blocks/settings/settings-general";
@@ -86,14 +77,12 @@ export * from "./blocks/settings/settings-tools";
 export * from "./blocks/sidebar/dashboard-sidebar";
 export * from "./blocks/sidebar/dashboard-team-menu";
 export * from "./blocks/sidebar/dashboard-user-menu";
-export * from "./blocks/stat-cards/stat-cards";
 export * from "./blocks/theme-toggle/theme-toggle";
 export { useCountUp } from "./hooks/use-count-up";
 
 // Charts: BoardUI's free revenue chart (MIT), on recharts.
 export * from "./charts/revenue-chart/revenue-chart-card";
 export * from "./charts/revenue-chart/orders-chart-card";
-export { DataGridExample } from "./blocks/data-grid/data-grid-example";
 
 // Charts: original cards designed for this system, on the shared chart shell.
 export * from "./charts/shared/chart-card";
@@ -103,7 +92,6 @@ export * from "./charts/shared/chart-kit";
 
 // Blocks: original agent and productivity blocks designed for this system.
 export * from "./blocks/composer/composer-panel";
-export * from "./blocks/month-calendar/month-calendar";
 export * from "./blocks/chat/chat-session";
 export * from "./blocks/chat/chat-message";
 export * from "./blocks/chat/chat-thread";
@@ -113,7 +101,6 @@ export * from "./blocks/image-generation/generated-image";
 
 // Templates: whole screens assembled from the blocks and charts.
 export * from "./templates/shared";
-export * from "./templates/home-dashboard";
 export * from "./templates/chat-starter";
 export * from "./templates/ai-chat";
 export * from "./templates/ai-image-generation";
@@ -150,7 +137,6 @@ export * from "./components/spinner/spinner";
 export * from "./components/featured-icon/featured-icon";
 export * from "./components/badge-group/badge-group";
 export * from "./components/pagination-dots/pagination-dots";
-export * from "./components/table-card/table-card";
 export * from "./components/skeleton/skeleton";
 export * from "./components/empty-state/empty-state";
 export * from "./components/alert/alert";
@@ -193,7 +179,6 @@ export * from "./components/floating-button/floating-button";
 export * from "./components/countdown/countdown";
 export * from "./components/bottom-sheet/bottom-sheet";
 export * from "./components/schedule/schedule";
-export * from "./templates/calendar-template";
 export * from "./components/accent-picker/accent-picker";
 
 // Effects: creative and animated components, all on tokens and reduced-motion safe.
@@ -208,3 +193,30 @@ export * from "./effects/backgrounds/liquid-background";
 export * from "./effects/backgrounds/meteors";
 export * from "./effects/backgrounds/retro-grid";
 export * from "./effects/backgrounds/shooting-stars";
+
+// Free since the Pro split of December 2026 (tools/pro/tier.json).
+export * from "./components/ai-kit/signals";
+export * from "./charts/area-chart/area-chart-card";
+export * from "./charts/radar-chart/radar-chart-card";
+export * from "./charts/scatter-chart/scatter-chart-card";
+export * from "./charts/column-chart/column-chart-card";
+export * from "./charts/gauge-chart/gauge-chart-card";
+export * from "./effects/text/curved-text";
+export * from "./effects/text/rotating-text";
+export * from "./effects/text/scramble-text";
+export * from "./effects/text/shimmer-text";
+export * from "./effects/text/text-generate";
+export * from "./effects/buttons/click-spark";
+export * from "./effects/buttons/confetti-button";
+export * from "./effects/buttons/hold-button";
+export * from "./effects/buttons/magnetic";
+export * from "./effects/cards/border-beam";
+export * from "./effects/cards/spotlight-card";
+export * from "./effects/cards/tilt-card";
+export * from "./effects/media/animated-list";
+export * from "./effects/media/compare-slider";
+export * from "./effects/media/marquee";
+export * from "./effects/scroll/progressive-blur";
+export * from "./effects/scroll/scroll-progress";
+export * from "./effects/spatial/animated-beam";
+export * from "./effects/spatial/orbiting-circles";
