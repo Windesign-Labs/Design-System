@@ -1,6 +1,6 @@
 import { BookOpenIcon, MailIcon, PresentationIcon } from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
-import { Accordion, AccordionItem, Card, CardHeader, CardPanel, CopyButton, LinkButton } from "@agenticuix/react";
+import { Accordion, AccordionItem, Card, CardHeader, CardPanel, CopyButton, LinkButton, Tab, TabList, TabPanel, Tabs } from "@agenticuix/react";
 import { Markdown } from "./docs";
 import { HELP_CONTACTS, HELP_TOPICS } from "./help-content";
 import type { HelpContact } from "./help-content";
@@ -38,7 +38,7 @@ function ContactCard({ contact }: { contact: HelpContact }) {
 export function HelpPage() {
   return (
     <Page className="gap-16 py-10 sm:gap-20 sm:py-14">
-      <PageHeader crumbs={[{ label: "Help" }]} title="Help and contact" lead="Answers to the design questions people ask most, and an email address when you'd rather ask a person.">
+      <PageHeader crumbs={[{ label: "Help" }]} title="Help and contact" lead="Answers on setup, code, theming, layout, AI agents and licences, and an email address when you'd rather ask a person.">
         <div className="flex">
           <LinkButton href="/docs" variant="secondary" size="small" leadingIcon={BookOpenIcon}>
             Read the docs
@@ -56,23 +56,38 @@ export function HelpPage() {
       </section>
 
       <section aria-labelledby="questions" className="flex flex-col gap-8">
-        <SectionHeading id="questions" title="Design questions" description="Colour, shape, motion, accessibility and building with agents. For plans and licences, see Pricing." />
-        <div className="flex flex-col gap-6">
+        <SectionHeading id="questions" title="Have any questions? Get your answers here." description="Pick a topic. Every answer links to the page with the full detail." />
+        <Tabs defaultSelectedKey={HELP_TOPICS[0]!.id}>
+          {/* Eight topics are wider than a phone: the strip scrolls sideways instead of wrapping. */}
+          <div className="scrollbar-none -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <div className="w-max min-w-full">
+              <TabList aria-label="Question topics">
+                {HELP_TOPICS.map((topic) => (
+                  <Tab key={topic.id} id={topic.id} count={topic.items.length}>
+                    {topic.title}
+                  </Tab>
+                ))}
+              </TabList>
+            </div>
+          </div>
           {HELP_TOPICS.map((topic) => (
-            <Card key={topic.id} variant="framed" aria-labelledby={`topic-${topic.id}`} as="section">
-              <CardHeader title={<span id={`topic-${topic.id}`}>{topic.title}</span>} description={topic.description} />
-              <CardPanel className="px-5">
-                <Accordion className="border-t-0 [&>*:last-child]:border-b-0">
-                  {topic.items.map((item) => (
-                    <AccordionItem key={item.question} id={item.question} title={item.question}>
-                      <Markdown source={item.answer} />
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </CardPanel>
-            </Card>
+            // A new topic cross-fades in.
+            <TabPanel key={topic.id} id={topic.id} className="animate-reveal">
+              {/* The tab already names the topic, so the card holds only the questions. */}
+              <Card variant="framed">
+                <CardPanel className="px-5">
+                  <Accordion className="border-t-0 [&>*:last-child]:border-b-0">
+                    {topic.items.map((item) => (
+                      <AccordionItem key={item.question} id={item.question} title={item.question}>
+                        <Markdown source={item.answer} />
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </CardPanel>
+              </Card>
+            </TabPanel>
           ))}
-        </div>
+        </Tabs>
       </section>
     </Page>
   );

@@ -20,7 +20,7 @@ import type { BlogPost } from "./blog-content";
  *   /docs/<slug>          one documentation page (/docs is the introduction)
  *   /blog                 the blog (/blog/<slug> for one post)
  *   /pricing              the plans
- *   /help                 design questions and how to contact us
+ *   /help                 FAQs by topic and how to contact us
  *   /setup                the first-install setup questions, with the corner options side by side
  *   /icons                the icon library (/icons/<category>, /icons/animated)
  *   /icons/guidelines     how the icons are drawn (/icons/guidelines/<section>)

@@ -182,8 +182,8 @@ export function pageMeta(route: Route): PageMeta {
     case "help":
       return {
         path: "/help",
-        title: titled("Help: design questions and contact"),
-        description: clip(`Answers on colour, dark mode, the framed card, corner radius, motion, accessibility and building with AI agents in ${SITE_NAME}, plus the email addresses for support and demos.`),
+        title: titled("Help: FAQs and contact"),
+        description: clip(`80 answers on setting up ${SITE_NAME}, writing code with it, theming, layout, motion, accessibility, AI agents, icons and licences, plus the email addresses for support and demos.`),
         jsonLd: [faqPage(HELP_ITEMS), breadcrumbs([{ name: "Help", path: "/help" }])],
       };
     case "icons":
