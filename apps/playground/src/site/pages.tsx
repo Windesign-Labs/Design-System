@@ -75,7 +75,8 @@ export function PageHeader({ crumbs, title, lead, children }: { crumbs?: Crumb[]
     <header className="flex flex-col gap-4">
       {crumbs && <Crumbs items={crumbs} />}
       <h1 className="text-display-sm font-semibold tracking-tight text-balance text-fg sm:text-display-md">{title}</h1>
-      {lead && <p className="max-w-3xl text-body-lg text-pretty text-fg-secondary">{lead}</p>}
+      {/* Balanced, so the last line never holds one or two words. */}
+      {lead && <p className="max-w-3xl text-body-lg text-balance text-fg-secondary">{lead}</p>}
       {children}
     </header>
   );

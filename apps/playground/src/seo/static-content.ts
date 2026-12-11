@@ -178,7 +178,7 @@ export function staticBody(path: string) {
 <h2>3. Logo</h2><h2>4. Fonts</h2><h2>5. Light and dark</h2><h2>6. Your AI agent: connect the MCP server, or set it up locally</h2>`;
       break;
     case "help":
-      main = `<h1>Help and contact</h1><p>Answers to the design questions people ask most, and an email address when you'd rather ask a person.</p>
+      main = `<h1>Help and contact</h1><p>Answers on setup, code, theming, layout, AI agents and licences, and an email address when you'd rather ask a person.</p>
 <h2>Write to us</h2>${list(HELP_CONTACTS.map((c) => ({ href: `mailto:${c.email}`, label: `${c.title}: ${c.email}`, text: c.text })))}
 ${HELP_TOPICS.map((t) => `<h2>${esc(t.title)}</h2>${t.items.map((i) => `<h3>${esc(i.question)}</h3>${markdownToHtml(i.answer)}`).join("")}`).join("\n")}`;
       break;
@@ -222,7 +222,7 @@ ${GROUPS.map((g) => line(`/section/${groupSlug(g.name)}`, g.name, g.blurb ?? `${
 - [Every component](${SITE_URL}/components)
 - [Icon library](${SITE_URL}/icons): 1,374 React icons
 - [Pricing](${SITE_URL}/pricing)
-- [Help and contact](${SITE_URL}/help): design questions answered; support ${HELP_CONTACTS[0]!.email}, demos and sales ${HELP_CONTACTS[1]!.email}
+- [Help and contact](${SITE_URL}/help): answers on setup, code, theming, layout, AI agents, icons and licences; support ${HELP_CONTACTS[0]!.email}, demos and sales ${HELP_CONTACTS[1]!.email}
 `;
 }
 
@@ -230,7 +230,7 @@ ${GROUPS.map((g) => line(`/section/${groupSlug(g.name)}`, g.name, g.blurb ?? `${
 export function llmsFull() {
   const docs = DOC_PAGES.map((p) => `# ${p.title}\n\nSource: ${SITE_URL}${p.slug === "introduction" ? "/docs" : `/docs/${p.slug}`}\n\n${p.lead}\n\n${p.body.trim()}`);
   const posts = BLOG_POSTS.map((p) => `# ${p.title}\n\nSource: ${SITE_URL}/blog/${p.slug}\nPublished: ${p.published}\n\n${p.body.trim()}`);
-  const help = `# Help: design questions\n\nSource: ${SITE_URL}/help\n\n${HELP_ITEMS.map((i) => `## ${i.question}\n\n${i.answer}`).join("\n\n")}\n\n## Contact\n\n${HELP_CONTACTS.map((c) => `- ${c.title}: ${c.email}`).join("\n")}`;
+  const help = `# Help: questions and answers\n\nSource: ${SITE_URL}/help\n\n${HELP_ITEMS.map((i) => `## ${i.question}\n\n${i.answer}`).join("\n\n")}\n\n## Contact\n\n${HELP_CONTACTS.map((c) => `- ${c.title}: ${c.email}`).join("\n")}`;
   const components = `# Components\n\n${CATALOG.map((e) => `- ${e.name} (${e.group}): ${e.summary} ${SITE_URL}/components/${e.slug}`).join("\n")}`;
   return [`# ${SITE_NAME}\n\n> ${DEFAULT_DESCRIPTION}`, ...docs, help, ...posts, components].join("\n\n---\n\n") + "\n";
 }
