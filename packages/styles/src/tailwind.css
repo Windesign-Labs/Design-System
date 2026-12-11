@@ -375,6 +375,7 @@
   --shadow-slider-track: var(--ds-component-slider-track);
   --shadow-slider-fill: var(--ds-component-slider-fill);
   --shadow-slider-thumb: var(--ds-component-slider-thumb);
+  --shadow-slider-thumb-hover: var(--ds-component-slider-thumb-hover);
   --shadow-slider-thumb-active: var(--ds-component-slider-thumb-active);
   --shadow-slider-highlight: var(--ds-component-slider-highlight);
   --shadow-switch-on-sm: var(--ds-component-switch-on-sm);

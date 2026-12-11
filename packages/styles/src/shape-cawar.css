@@ -19,8 +19,9 @@
    Big surfaces stay calm: cards 24, dialogs 30. A nested shape uses the
    outer radius minus the gap between them.
 
-   Only true circles and thin bars (avatars, dots, radio, switch, slider,
-   progress) stay fully round. */
+   Only true circles and thin bars (avatars, dots, radio, progress) stay
+   fully round. The switch and the slider are tiles: they take the height
+   rule too (see their blocks below). */
 [data-shape="cawar"] {
   --ds-radius-hairline: 4px;
   --ds-radius-chip: 5px;
@@ -296,4 +297,22 @@
 @supports (corner-shape: squircle) {
   [data-shape="cawar"] .bui-fab { border-radius: 19px; corner-shape: squircle; }
   [data-shape="cawar"] .bui-back-to-top { border-radius: 15px; corner-shape: squircle; }
+}
+
+/* Slider: track and thumb take the height rule like the switch (0.2 × height
+   round, 0.34 × squircle; standard 0.25 / 0.42; sharp 3px). The knob follows
+   through --sl-r in theme-smooth.css. */
+[data-shape="cawar"] .bui-slider { --sl-r: calc(var(--sl-h, 1.25rem) * 0.2); }
+[data-shape="cawar"][data-radius="standard"] .bui-slider,
+[data-radius="standard"] [data-shape="cawar"] .bui-slider { --sl-r: calc(var(--sl-h, 1.25rem) * 0.25); }
+[data-shape="cawar"][data-radius="sharp"] .bui-slider,
+[data-radius="sharp"] [data-shape="cawar"] .bui-slider { --sl-r: 3px; }
+@supports (corner-shape: squircle) {
+  [data-shape="cawar"] .bui-slider { --sl-r: calc(var(--sl-h, 1.25rem) * 0.34); }
+  [data-shape="cawar"][data-radius="standard"] .bui-slider,
+  [data-radius="standard"] [data-shape="cawar"] .bui-slider { --sl-r: calc(var(--sl-h, 1.25rem) * 0.42); }
+  [data-shape="cawar"][data-radius="sharp"] .bui-slider,
+  [data-radius="sharp"] [data-shape="cawar"] .bui-slider { --sl-r: 3px; }
+  [data-shape="cawar"][data-radius="sharp"] :is(.bui-slider-track, .bui-slider-thumb, .bui-slider-knob),
+  [data-radius="sharp"] [data-shape="cawar"] :is(.bui-slider-track, .bui-slider-thumb, .bui-slider-knob) { corner-shape: round; }
 }

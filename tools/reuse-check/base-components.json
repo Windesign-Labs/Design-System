@@ -513,7 +513,7 @@
       "Slider",
       "RangeSlider"
     ],
-    "summary": "Shared single and multi-thumb slider presentation."
+    "summary": "Single value or range on a soft track with an inset knob: steps, marks, sizes sm/md/lg, vertical, custom output."
   },
   "social-button": {
     "components": [

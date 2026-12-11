@@ -2,35 +2,60 @@
 // The value model wiring was first adapted from BoardUI (MIT); see THIRD_PARTY_NOTICES.md.
 // The look and motion are our own.
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   Label as AriaLabel,
   Slider as AriaSlider,
+  SliderOutput as AriaSliderOutput,
   SliderThumb as AriaSliderThumb,
   SliderTrack as AriaSliderTrack,
 } from "react-aria-components";
-import type { SliderProps as AriaSliderProps } from "react-aria-components";
+import type { SliderProps as AriaSliderProps, SliderRenderProps } from "react-aria-components";
 import { cx } from "../../utils/cx";
 
 type SliderValue = number | number[];
+type SliderState = SliderRenderProps["state"];
+
+/** A labelled point under the track. A bare number shows its formatted value. */
+export type SliderMark = number | { value: number; label?: ReactNode };
+
+export type SliderSize = "sm" | "md" | "lg";
+
+/** Class hooks for restyling single parts (the "custom styles" recipe). */
+export type SliderClassNames = {
+  track?: string;
+  fill?: string;
+  thumb?: string;
+  knob?: string;
+  output?: string;
+  marks?: string;
+};
 
 type SliderBaseProps<T extends SliderValue> = Omit<
   AriaSliderProps<T>,
-  "children" | "className" | "orientation"
+  "children" | "className" | "style"
 > & {
-  /** Optional visible label associated with every thumb. */
+  /** Optional visible label, top left (bottom when vertical). */
   label?: ReactNode;
-  /** Show the exact value in a persistent bubble above each thumb. Default `true`. */
+  /** Show the current value, top right (top when vertical). Default `true`. */
+  showValue?: boolean;
+  /** @deprecated Use `showValue`. Kept so older code keeps working. */
   showTooltip?: boolean;
-  /** Custom visual formatter for the value bubbles. */
+  /** Format each thumb's value for the output and for bare-number marks. */
   formatValue?: (value: number, index: number) => ReactNode;
-  /**
-   * `round` (default): a paper disc ringed in the accent. `bar`: an upright
-   * rounded-rectangle handle with grip lines, the modern dragger, which
-   * firms up while held.
-   */
+  /** Replace the whole output, for example with a styled range or a badge. */
+  renderValue?: (values: number[], state: SliderState) => ReactNode;
+  /** `sm` 16px, `md` 20px (default) or `lg` 24px track. */
+  size?: SliderSize;
+  /** Draw a dot at every step inside the track (shown up to 50 steps). */
+  showSteps?: boolean;
+  /** Labelled points under the track (beside it when vertical). */
+  marks?: SliderMark[];
+  /** @deprecated The thumb is now always the inset knob. Ignored. */
   thumb?: "round" | "bar";
+  classNames?: SliderClassNames;
   className?: string;
+  style?: CSSProperties;
 };
 
 export type SliderProps = SliderBaseProps<number> & {
@@ -47,165 +72,289 @@ type SliderBaseInternalProps<T extends SliderValue> = SliderBaseProps<T> & {
   thumbLabels: string[];
 };
 
+/** Track height and thumb width per size. The thumb is as tall as the track. */
+const SIZES: Record<SliderSize, { h: string; tw: string }> = {
+  sm: { h: "1rem", tw: "1.5rem" },
+  md: { h: "1.25rem", tw: "1.75rem" },
+  lg: { h: "1.5rem", tw: "2rem" },
+};
+
+const MAX_STEP_DOTS = 50;
+
+/* Half a thumb: thumb centres travel inside the track by this much at each end. */
+const HALF = "calc(var(--sl-tw) / 2)";
+/* Where a fraction p (0–1) of the travel lands, measured from the track's start edge. */
+const at = (p: number) => `calc(${HALF} + (100% - var(--sl-tw)) * ${p})`;
+
+const MOVE = "duration-(--ds-motion-duration-moderate) ease-standard motion-reduce:transition-none";
+
 /**
- * Shared single and multi-thumb slider presentation.
+ * Shared single and multi-thumb slider.
  *
- * React Aria owns the value model, drag behavior, hidden range inputs,
- * keyboard controls, RTL handling, and collision rules. This draws a ruler:
- * a fine rule with end ticks, an accent ink stroke (swelling towards a single
- * thumb, an even band for a range), paper thumbs ringed in the accent that
- * take an ink drop on hover and fill while dragged, and the value in mono
- * numerals on a hairline leader above each thumb.
+ * React Aria owns the value model, dragging, keyboard, hidden range inputs,
+ * RTL and collisions. The look: a soft, chunky track in a muted fill, an
+ * accent fill from the start edge (or between two thumbs), and an accent
+ * thumb as tall as the track holding a white inset knob that presses in
+ * while dragged. Optional step dots sit inside the track, marks below it,
+ * and the value reads in tabular numerals opposite the label.
  */
 function SliderBase<T extends SliderValue>({
   className,
+  style,
   label,
-  showTooltip = true,
+  showValue,
+  showTooltip,
   formatValue,
+  renderValue,
+  size = "md",
+  showSteps = false,
+  marks,
+  thumb: _thumb,
+  classNames = {},
   thumbLabels,
-  thumb = "round",
+  orientation = "horizontal",
   ...props
 }: SliderBaseInternalProps<T>) {
+  const vertical = orientation === "vertical";
+  const withValue = showValue ?? showTooltip ?? true;
+  const dims = SIZES[size];
+
   return (
     <AriaSlider
       {...props}
-      orientation="horizontal"
+      orientation={orientation}
+      style={{ "--sl-h": dims.h, "--sl-tw": dims.tw, ...style } as CSSProperties}
+      data-size={size}
       className={({ isDisabled }) =>
         cx(
-          "group flex w-full min-w-0 flex-col gap-2",
+          "bui-slider group/slider min-w-0",
+          vertical
+            ? "inline-grid h-48 grid-rows-[auto_minmax(0,1fr)_auto] justify-items-center gap-y-2"
+            : "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2",
           isDisabled && "cursor-not-allowed opacity-50",
           className,
         )
       }
     >
-      {({ state }) => {
-        const isRange = state.values.length > 1;
-        const startPercent = isRange ? state.getThumbPercent(0) : 0;
-        const endPercent = state.getThumbPercent(state.values.length - 1);
+      {({ state, isDisabled }) => {
+        const count = state.values.length;
+        const isRange = count > 1;
+        const p0 = isRange ? state.getThumbPercent(0) : 0;
+        const p1 = state.getThumbPercent(count - 1);
+        const dragging = state.values.some((_, i) => state.isThumbDragging(i));
+        // Glide on keyboard steps and programmatic changes; follow the pointer exactly while dragging.
+        const glide = dragging ? "transition-none" : MOVE;
+        const inFill = (p: number) => p >= p0 - 1e-9 && p <= p1 + 1e-9;
+
+        const span = state.getThumbMaxValue(count - 1) - state.getThumbMinValue(0);
+        const min = state.getThumbMinValue(0);
+        const toPercent = (v: number) => (span > 0 ? Math.min(1, Math.max(0, (v - min) / span)) : 0);
+
+        const stepCount = span > 0 && state.step > 0 ? Math.round(span / state.step) : 0;
+        const stepDots = showSteps && stepCount > 0 && stepCount <= MAX_STEP_DOTS
+          ? Array.from({ length: stepCount + 1 }, (_, i) => i / stepCount)
+          : [];
+
+        const markItems = (marks ?? []).map((mark) => {
+          const value = typeof mark === "number" ? mark : mark.value;
+          const text = typeof mark === "number" || mark.label === undefined
+            ? formatValue?.(value, 0) ?? state.getFormattedValue(value)
+            : mark.label;
+          return { value, text, p: toPercent(value) };
+        });
+
+        const thumbText = (i: number) => formatValue?.(state.values[i]!, i) ?? state.getThumbValueLabel(i);
+
+        const output = withValue ? (
+          <AriaSliderOutput
+            className={cx(
+              "text-body-md-strong text-fg tabular-nums whitespace-nowrap",
+              vertical ? "row-start-1" : "col-start-2 justify-self-end",
+              classNames.output,
+            )}
+          >
+            {renderValue
+              ? renderValue(state.values, state)
+              : isRange
+                ? (
+                    <>
+                      {thumbText(0)}
+                      <span className="text-fg-tertiary"> – </span>
+                      {thumbText(1)}
+                    </>
+                  )
+                : thumbText(0)}
+          </AriaSliderOutput>
+        ) : null;
+
+        // Fill geometry, in the track's own box.
+        const fillStyle: CSSProperties = vertical
+          ? isRange
+            ? { bottom: at(p0), height: `calc((100% - var(--sl-tw)) * ${p1 - p0})` }
+            : { bottom: 0, height: at(p1) }
+          : isRange
+            ? { insetInlineStart: at(p0), width: `calc((100% - var(--sl-tw)) * ${p1 - p0})` }
+            : { insetInlineStart: 0, width: at(p1) };
 
         return (
           <>
             {label != null && (
-              <AriaLabel className="text-body-md-strong text-fg">
+              <AriaLabel
+                className={cx(
+                  "text-body-md-strong text-fg",
+                  vertical ? "row-start-3 text-center" : "col-start-1 min-w-0 break-words",
+                )}
+              >
                 {label}
               </AriaLabel>
             )}
+            {output}
 
-            <AriaSliderTrack
+            <div
               className={cx(
-                "relative h-8 w-full touch-none",
-                showTooltip && "mt-6",
+                "flex",
+                vertical ? "row-start-2 h-full min-h-0 flex-row gap-2" : "col-span-2 w-full flex-col gap-1.5",
               )}
             >
-              {({ isHovered }) => (
-                <>
-                  {/* The rule, with a short tick at each end like a ruler. */}
+              {/* The track: a muted bed, rounded by the height rule. */}
+              <div
+                className={cx(
+                  // Corners and the muted bed live in theme-smooth.css (.bui-slider-*).
+                  "bui-slider-track relative shrink-0 shadow-slider-track",
+                  vertical ? "h-full w-(--sl-h)" : "h-(--sl-h) w-full",
+                  "transition-[background-color] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
+                  classNames.track,
+                )}
+              >
+                {/* Clipped layer: the fill takes the track's rounded start edge. */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
                   <span
-                    aria-hidden
                     className={cx(
-                      // A 4px muted bar, so the unfilled part is easy to see.
-                      "bui-slider-rail absolute top-1/2 end-0 start-0 h-1 -translate-y-1/2 rounded-full",
-                      "transition-colors duration-(--ds-motion-duration-base) ease-standard",
-                      isHovered ? "bg-line-pressed" : "bg-strong",
+                      "bui-slider-fill absolute bg-accent-600 shadow-slider-fill",
+                      vertical ? "inset-x-0" : "inset-y-0",
+                      vertical
+                        ? "transition-[bottom,height]"
+                        : "transition-[inset-inline-start,width]",
+                      glide,
+                      classNames.fill,
                     )}
+                    style={fillStyle}
                   />
-                  {(["start-0", "end-0"] as const).map((edge) => (
-                    <span
-                      key={edge}
-                      aria-hidden
-                      className={cx("bui-slider-tick absolute top-1/2 h-2 w-px -translate-y-1/2", edge, isHovered ? "bg-line-control-hover" : "bg-line-control")}
-                    />
-                  ))}
-                  {/* The ink: one value swells from a hairline to full width
-                      under the thumb, like a nib gathering pressure; a range
-                      is an even band between its thumbs. */}
-                  <span
-                    aria-hidden
-                    className={cx(
-                      "bui-slider-fill absolute top-1/2 -translate-y-1/2 bg-accent-600",
-                      isRange ? "h-1 rounded-full" : "h-1.5 ink-swell",
-                    )}
-                    style={{
-                      insetInlineStart: `${startPercent * 100}%`,
-                      insetInlineEnd: `${(1 - endPercent) * 100}%`,
-                    }}
-                  />
+                  {stepDots.length > 0 && (
+                    <div
+                      className="absolute"
+                      style={vertical ? { insetInline: 0, insetBlock: HALF } : { insetBlock: 0, insetInline: HALF }}
+                    >
+                      {stepDots.map((p) => (
+                        <span
+                          key={p}
+                          className={cx(
+                            "bui-slider-step absolute size-0.75 rounded-full transition-[background-color] duration-(--ds-motion-duration-base) motion-reduce:transition-none",
+                            vertical ? "left-1/2 -translate-x-1/2 translate-y-1/2" : "top-1/2 -translate-y-1/2 -translate-x-1/2 rtl:translate-x-1/2",
+                            inFill(p) ? "bg-on-action/45" : "bg-fg/25",
+                          )}
+                          style={vertical ? { bottom: `${p * 100}%` } : { insetInlineStart: `${p * 100}%` }}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
 
-                  {state.values.map((value, index) => {
-                    const valueLabel =
-                      formatValue?.(value, index) ??
-                      state.getThumbValueLabel(index);
-
-                    return (
-                      <AriaSliderThumb
-                        key={index}
-                        index={index}
-                        aria-label={
-                          thumbLabels[index] ??
-                          (isRange ? `Value ${index + 1}` : "Value")
-                        }
-                        className={({ isDragging, isFocusVisible, isDisabled }) =>
-                          cx(
-                            // The pseudo-element grows the hit area to 26px without moving anything.
-                            "bui-slider-thumb top-1/2 flex items-center justify-center bg-surface outline-none before:absolute before:-inset-1 before:content-['']",
-                            thumb === "bar"
-                              ? "h-6 w-3.5 gap-0.5 rounded-control-xs shadow-raised ring ring-line-field ring-inset"
-                              : "size-4.5 rounded-full border-emphasis border-accent-600",
+                {/* The hit area React Aria measures: the thumb-centre travel. A
+                    pseudo-element stretches it back to the track's edges so
+                    the ends stay clickable. */}
+                {/* React Aria keeps its track position: relative, so the inset box wraps it. */}
+                <div
+                  className={cx("absolute", vertical ? "inset-x-0 inset-y-(--sl-half)" : "inset-y-0 inset-x-(--sl-half)")}
+                  style={{ "--sl-half": HALF } as CSSProperties}
+                >
+                <AriaSliderTrack
+                  className={cx(
+                    "size-full touch-none before:absolute before:content-['']",
+                    vertical
+                      ? "before:inset-x-0 before:-inset-y-(--sl-half)"
+                      : "before:inset-y-0 before:-inset-x-(--sl-half)",
+                    isDisabled ? "cursor-not-allowed" : "cursor-pointer",
+                  )}
+                >
+                  {state.values.map((_, index) => (
+                    <AriaSliderThumb
+                      key={index}
+                      index={index}
+                      aria-label={thumbLabels[index] ?? (isRange ? `Value ${index + 1}` : "Value")}
+                      className={({ isDragging, isFocusVisible, isDisabled: off }) =>
+                        cx(
+                          "bui-slider-thumb flex items-center justify-center bg-accent-600 outline-none",
+                          vertical ? "left-1/2 h-(--sl-tw) w-(--sl-h)" : "top-1/2 h-(--sl-h) w-(--sl-tw)",
+                          vertical ? "transition-[top,box-shadow]" : "transition-[left,box-shadow]",
+                          glide,
+                          (isDragging || isFocusVisible) && "z-10",
+                          isFocusVisible && "outline-2 outline-focus outline-offset-2",
+                          off ? "cursor-not-allowed" : "cursor-grab active:cursor-grabbing",
+                          classNames.thumb,
+                        )
+                      }
+                    >
+                      {({ isDragging, isHovered }) => (
+                        // The knob: white, 2px inside the thumb, presses in while held.
+                        <span
+                          aria-hidden
+                          className={cx(
+                            "bui-slider-knob pointer-events-none absolute inset-0.5 bg-on-action",
                             "transition-[scale,box-shadow] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
-                            isDragging && (thumb === "bar" ? "z-20 scale-y-110 ring-emphasis ring-accent-600" : "z-20 scale-110"),
-                            isFocusVisible && "outline-2 outline-focus outline-offset-2",
-                            isDisabled ? "cursor-not-allowed" : "cursor-grab active:cursor-grabbing",
-                          )
-                        }
-                      >
-                        {({ isDragging, isFocused, isHovered: isThumbHovered }) => (
-                          <>
-                            {showTooltip && (
-                              <span
-                                aria-hidden
-                                className="pointer-events-none absolute bottom-full left-1/2 mb-0.5 flex -translate-x-1/2 flex-col items-center gap-0.5"
-                              >
-                                <span
-                                  className={cx(
-                                    "font-mono tabular-nums whitespace-nowrap transition-colors duration-(--ds-motion-duration-base)",
-                                    isDragging || isFocused ? "text-caption-strong text-fg" : "text-caption text-fg-secondary",
-                                  )}
-                                >
-                                  {valueLabel}
-                                </span>
-                                <span className="bui-slider-leader h-1.5 w-px bg-line-control" />
-                              </span>
-                            )}
-                            {thumb === "bar" ? (
-                              // Two grip lines that turn accent on hover and while held.
-                              [0, 1].map((line) => (
-                                <span
-                                  key={line}
-                                  aria-hidden
-                                  className={cx(
-                                    "h-2.5 w-px rounded-full transition-colors duration-(--ds-motion-duration-base) motion-reduce:transition-none",
-                                    isDragging || isThumbHovered || isFocused ? "bg-accent-600" : "bg-line-control",
-                                  )}
-                                />
-                              ))
-                            ) : (
-                            /* The radio's ink drop: shows on hover, fills while held. */
-                            <span
-                              aria-hidden
-                              className={cx(
-                                "bui-slider-dot size-2 rounded-full bg-accent-600 transition-[scale] duration-(--ds-motion-duration-base) ease-overshoot motion-reduce:transition-none",
-                                isDragging ? "scale-150" : isThumbHovered || isFocused ? "scale-100" : "scale-0",
-                              )}
-                            />
-                            )}
-                          </>
+                            isDragging
+                              ? "scale-90 shadow-slider-thumb-active"
+                              : isHovered
+                                ? "shadow-slider-thumb-hover"
+                                : "shadow-slider-thumb",
+                            classNames.knob,
+                          )}
+                        />
+                      )}
+                    </AriaSliderThumb>
+                  ))}
+                </AriaSliderTrack>
+                </div>
+              </div>
+
+              {markItems.length > 0 && (
+                <div
+                  aria-hidden
+                  className={cx(
+                    "bui-slider-marks relative text-caption",
+                    vertical ? "h-full" : "h-4 w-full",
+                    classNames.marks,
+                  )}
+                >
+                  {vertical && (
+                    // Invisible copies give the column the width of its longest label.
+                    <div className="invisible grid">
+                      {markItems.map((m) => (
+                        <span key={m.value} className="col-start-1 row-start-1 whitespace-nowrap">{m.text}</span>
+                      ))}
+                    </div>
+                  )}
+                  <div
+                    className="absolute"
+                    style={vertical ? { insetInline: 0, insetBlock: HALF } : { insetBlock: 0, insetInline: HALF }}
+                  >
+                    {markItems.map((m) => (
+                      <span
+                        key={m.value}
+                        className={cx(
+                          "bui-slider-mark absolute whitespace-nowrap leading-4 transition-[color] duration-(--ds-motion-duration-base) ease-standard motion-reduce:transition-none",
+                          vertical ? "start-0 translate-y-1/2" : "top-0 -translate-x-1/2 rtl:translate-x-1/2",
+                          inFill(m.p) ? "text-fg" : "text-fg-tertiary",
                         )}
-                      </AriaSliderThumb>
-                    );
-                  })}
-                </>
+                        style={vertical ? { bottom: `${m.p * 100}%` } : { insetInlineStart: `${m.p * 100}%` }}
+                      >
+                        {m.text}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               )}
-            </AriaSliderTrack>
+            </div>
           </>
         );
       }}
@@ -213,12 +362,12 @@ function SliderBase<T extends SliderValue>({
   );
 }
 
-/** A single-value slider with an exact-value bubble above the thumb. */
+/** A single-value slider: label and value above a soft track with an inset knob. */
 export function Slider({ thumbLabel = "Value", ...props }: SliderProps) {
   return <SliderBase {...props} thumbLabels={[thumbLabel]} />;
 }
 
-/** A two-thumb slider for selecting a minimum and maximum value. */
+/** A two-thumb slider for choosing a minimum and a maximum. */
 export function RangeSlider({
   thumbLabels = ["Minimum", "Maximum"],
   ...props
