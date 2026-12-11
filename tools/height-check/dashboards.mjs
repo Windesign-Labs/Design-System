@@ -24,8 +24,9 @@ try {
 const base = process.env.BASE || "http://127.0.0.1:5400/dashboards/";
 const cedar = 'home,projects,marketing,calendar,finance,health,profile,new-agent,automations,customize,billing,people,company,integrations,notifications,account,support'.split(',').map((v) => ['workspace.html?view=' + v, 'cedar ' + v]);
 const fennel = 'dashboard,account,account-notifications,account-connections,cards,ui-accordion,ui-alerts,ui-collapse,ui-list-groups,ui-pagination,ui-tabs,icons,tables,forms-inputs'.split(',').map((v) => ['admin.html?page=' + v, 'fennel ' + v]);
+const juniper = 'enabled,library,credentials,consent,agreements'.split(',').map((v) => ['console.html?view=' + v, 'juniper ' + v]);
 const only = process.argv[2];
-const pages = [...cedar, ...fennel].filter(([, n]) => !only || only.split(',').some((o) => n.includes(o)));
+const pages = [...cedar, ...fennel, ...juniper].filter(([, n]) => !only || only.split(',').some((o) => n.includes(o)));
 const b = await chromium.launch();
 {
   let flagged = 0;
