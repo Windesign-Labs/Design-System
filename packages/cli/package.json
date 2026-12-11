@@ -1,6 +1,6 @@
 {
   "name": "agenticuix",
-  "version": "0.3.7",
+  "version": "0.4.0",
   "description": "Add Windesign design-system components to your project as source: npx agenticuix@latest add <component>.",
   "keywords": [
     "cli",
