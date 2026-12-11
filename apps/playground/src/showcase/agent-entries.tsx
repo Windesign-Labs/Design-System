@@ -5,6 +5,7 @@ import { EventCalendarDemo, HealthScoreDemo, MeetingCardDemo, PaceChartDemo, Per
 import { AnswerActionsDemo, AttachmentTrayDemo, ComposerDemo, FeedbackSheetDemo, LiveAnswerDemo, ModelPickerDemo, ResponseVersionsDemo } from "./agent-demos-chat";
 import { ActionCardsDemo, CitationCardDemo, DecisionPromptDemo, InlineDiffDemo, PermissionGateDemo, PlanReviewDemo, SourceStackDemo, TerminalStreamDemo } from "./agent-demos-review";
 import { BannerDemo, BriefFormDemo, CommentsDemo, ContextMenuDemo, NotificationsDemo, ProfileMenuDemo, SearchInputDemo, SegmentedDemo, SetLimitDemo, TooltipDemo } from "./agent-demos-collab";
+import { RankedListDemo } from "./agent-demos-ranked";
 import { AskPaletteDemo, FileExplorerDemo, RunDrawerDemo, ToolRailDemo, ZoomBarDemo } from "./agent-demos";
 
 /**
@@ -502,6 +503,16 @@ export const AGENT_ENTRIES: CatalogEntry[] = [
     imports: ["ThoughtLog"],
     aliases: ["Reasoning", "Thought log", "Explain steps"],
     preview: () => <ReasoningTrailDemo />,
+  },
+  {
+    slug: "ranked-list-card",
+    isNew: true,
+    name: "Ranked List Card",
+    group: "Agent UI",
+    summary: "Top links or referrers by clicks: every row is a link with a bar sized to its count, tabs per breakdown, an optional Domain / URL switch, and View all over a fade.",
+    imports: ["RankedListCard"],
+    aliases: ["Top links", "Top referrers", "Clicks leaderboard", "Bar list with tabs", "Analytics breakdown"],
+    preview: () => <RankedListDemo />,
   },
   {
     slug: "pace-chart",
