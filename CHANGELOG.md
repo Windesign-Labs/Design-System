@@ -4,6 +4,15 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## Unreleased
+
+- `SideNavigation`: items take a `tag`, a small chip shown right after the
+  label (the docs site uses it to mark Pro pages).
+- Docs site: new plans (Starter free, 1 Year of Updates $79, Lifetime Access
+  $119, Team $199, launch offer), a full plan breakdown with the agentic setup,
+  a Pro tag on Pro pages only, and Get Pro and accent colour buttons in the
+  header. Blog left the top navigation.
+
 ## 0.4.0 (2026-12-11)
 
 A new split between the free tier and Agentic DS Pro (`tools/pro/tier.json`).

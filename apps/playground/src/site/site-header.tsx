@@ -1,13 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Dialog, Modal, ModalOverlay } from "react-aria-components";
-import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "@agenticuix/react";
+import { CloseIcon, CrownIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "@agenticuix/react";
+import type { IconComponent } from "@agenticuix/react";
 import {
+  AccentPicker,
   Badge,
+  Button,
   CommandGroup,
   CommandItem,
   CommandPalette,
   IconButton,
   Kbd,
+  Popover,
+  PopoverTrigger,
   cx,
   focusRingNative,
   useTheme,
@@ -44,6 +49,35 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={(event) => setTheme(dark ? "light" : "dark", event.detail ? { x: event.clientX, y: event.clientY } : centreOf(event.currentTarget))}
       className={className}
     />
+  );
+}
+
+/** A dot in the current accent, inside a ring: the accent button's icon. */
+const AccentDot: IconComponent = ({ className, ...props }) => (
+  <svg viewBox="0 0 20 20" className={className} {...props}>
+    <circle cx="10" cy="10" r="8.25" className="fill-none stroke-line-control" strokeWidth="1.5" />
+    <circle cx="10" cy="10" r="5.5" className="fill-accent-600 transition-[fill] duration-(--ds-motion-duration-moderate)" />
+  </svg>
+);
+
+/** A circle in the accent colour. Click it to pick another accent for the whole site. */
+export function AccentButton({ className }: { className?: string }) {
+  return (
+    <PopoverTrigger>
+      <Button iconOnly variant="secondary" size="sm" leadingIcon={AccentDot} aria-label="Change accent colour" className={className} />
+      <Popover title="Accent colour" placement="bottom end" className="w-max">
+        <AccentPicker showCustom={false} />
+      </Popover>
+    </PopoverTrigger>
+  );
+}
+
+/** The header's call to action: the plans. */
+export function GetProButton({ className }: { className?: string }) {
+  return (
+    <Button variant="primary" size="sm" leadingIcon={CrownIcon} onPress={() => navigate("/pricing")} className={className}>
+      Get Pro
+    </Button>
   );
 }
 
@@ -222,11 +256,13 @@ export function SiteHeader({ route }: { route: Route }) {
 
         <div className="ms-auto flex items-center gap-2">
           <SearchButton onPress={() => setSearchOpen(true)} />
+          <AccentButton className="hidden sm:inline-flex" />
           <ThemeToggle className="hidden sm:inline-flex" />
-          <GitHubButton size="sm" className="hidden sm:inline-flex" />
+          <GitHubButton size="sm" className="hidden md:inline-flex" />
           {/* Settings on the left of the rule, your account on the right. */}
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-line sm:block" />
           <HeaderAccount />
+          <GetProButton className="hidden sm:inline-flex" />
           <IconButton icon={MenuIcon} size="small" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="lg:hidden" />
         </div>
       </div>
@@ -248,8 +284,10 @@ export function SiteHeader({ route }: { route: Route }) {
               <IconButton icon={CloseIcon} size="small" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <AccentButton />
               <ThemeToggle />
               <GitHubButton size="sm" />
+              <GetProButton className="ms-auto" />
             </div>
             <nav aria-label="Sections">
               <ul className="flex flex-col gap-0.5">

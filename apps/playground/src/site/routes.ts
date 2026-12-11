@@ -194,5 +194,4 @@ export const NAV: {
   { label: "Icons", href: "/icons", matches: (r) => r.kind === "icons", pink: true },
   { label: "Pricing", href: "/pricing", matches: (r) => r.kind === "pricing" },
   { label: "Use with AI", href: "/ai", matches: (r) => r.kind === "ai", wide: true },
-  { label: "Blog", href: "/blog", matches: (r) => r.kind === "blog" || r.kind === "post", wide: true },
 ];

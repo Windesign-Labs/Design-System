@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TableIcon, TerminalIcon, TokensIcon, WindSolidIcon } from "@agenticuix/react";
+import { ArrowRightIcon, ArrowUpRightIcon, AtomIcon, BarChartIcon, BoltIcon, BotIcon, BoxIcon, ChatCheckIcon, ChatIcon, CodeIcon, CrownIcon, CursorSparkleIcon, EyeScanIcon, LayersIcon, CodeSparkleIcon, MinusIcon, MotionIcon, PackageIcon, PlugIcon, ShapesIcon, ShieldCheckIcon, TableIcon, TerminalIcon, TokensIcon, WindSolidIcon } from "@agenticuix/react";
 import {
   AccentPicker,
   Button,
@@ -31,6 +31,7 @@ import { CodeBlock } from "./gated-code";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { SITE_NAME } from "./meta";
 import { HeroSpecimen, NewChip, Page, SectionHeading } from "./pages";
+import { ProChip } from "./pro-chip";
 import { FREE_COUNT, Faq, PlanGrid, isProEntry } from "./pricing";
 import { go } from "./routes";
 
@@ -104,11 +105,7 @@ function Tile({ slug, className, demo = false, tall = false }: { slug: string; c
           <span className="truncate" title={entry.name}>
             {entry.name}
           </span>
-          {isPro(slug) && (
-            <Chip variant="compact" color="blue">
-              Pro
-            </Chip>
-          )}
+          {isPro(slug) && <ProChip />}
         </span>
         <ArrowUpRightIcon
           aria-hidden
@@ -272,11 +269,11 @@ function Hero() {
               {CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("/docs/installation")}>
+              <Button size="md" variant="secondary" onPress={go("/docs/installation")}>
                 Start for free
               </Button>
-              <Button size="md" variant="secondary" onPress={go("/components")}>
-                Browse components
+              <Button size="md" leadingIcon={CrownIcon} trailingIcon={ArrowRightIcon} onPress={go("/pricing")}>
+                Get Pro Access
               </Button>
             </div>
             <SupportFor />
@@ -522,6 +519,65 @@ function Team() {
   );
 }
 
+/* ── Not just a design system ────────────────────────────────────────────── */
+
+const PLAIN_DS = [
+  "Components and tokens, and you wire them up yourself",
+  "Your AI tool guesses, and invents look-alike buttons",
+  "The rules live in docs, and quietly break",
+  "You check every screen by hand",
+];
+
+const AGENTIC_DS: { icon: IconComponent; text: string }[] = [
+  { icon: PlugIcon, text: "Components, tokens and rules inside your AI tool, through the MCP server" },
+  { icon: ChatIcon, text: "A design manager asks about your brand before anything is built" },
+  { icon: ShapesIcon, text: "Five agents plan, build and review with real components, gate by gate" },
+  { icon: EyeScanIcon, text: "After every deploy, the QA checker tests light, dark, desktop and phone" },
+];
+
+function NotJustDesignSystem() {
+  return (
+    <section aria-labelledby="agentic" className="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="agentic"
+          title="Not just a design system. An agentic design system."
+          description="A design system gives you components. Agentic DS also gives your AI tool a design team that uses them the right way, every time."
+        />
+      </Reveal>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Reveal>
+          <div className="flex h-full flex-col gap-5 rounded-surface border border-line bg-surface p-6">
+            <h3 className="text-eyebrow text-fg-secondary uppercase">A design system</h3>
+            <ul className="flex flex-col gap-3.5">
+              {PLAIN_DS.map((text) => (
+                <li key={text} className="flex items-start gap-3 text-body-md text-fg-secondary">
+                  <MinusIcon aria-hidden className="mt-0.5 size-4.5 shrink-0 text-icon-secondary" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal delay={80}>
+          <div className="relative isolate flex h-full flex-col gap-5 overflow-hidden rounded-surface border border-line bg-surface p-6 shadow-raised ring-2 ring-accent-600">
+            <div aria-hidden className="pointer-events-none absolute -end-16 -top-24 -z-10 size-72 bg-radial from-accent-600/15 to-transparent to-70%" />
+            <h3 className="text-eyebrow text-fg-accent uppercase">{SITE_NAME}</h3>
+            <ul className="flex flex-col gap-3.5">
+              {AGENTIC_DS.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3 text-body-md text-fg">
+                  <Icon aria-hidden className="mt-0.5 size-4.5 shrink-0 text-fg-accent" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ── 4. The agent kit ────────────────────────────────────────────────────── */
 
 const AGENT_KIT = ["composer", "task-list", "agent-progress", "questionnaire"];
@@ -703,7 +759,7 @@ function Pricing() {
         <SectionHeading
           id="pricing"
           title="Buy once. Build forever."
-          description="Free to start. Pro is paid once, never renewed."
+          description="Free to start. Pro is paid once, never renewed, and 50% off at launch."
           action={
             <LinkButton href="/pricing" variant="secondary" trailingIcon={ArrowRightIcon}>
               Compare plans
@@ -777,7 +833,7 @@ function WaysIn() {
 
 /* ── 10. The free tier ───────────────────────────────────────────────────── */
 
-const FREE_POINTS = [`${FREE_COUNT} base components`, "The theme, tokens and both corner options", "Every Agentic DS icon, the CLI and the MCP server", "MIT licence, commercial use"];
+const FREE_POINTS = [`${FREE_COUNT} free components, every core one included`, "The theme, tokens and both corner options", "Every Agentic DS icon, the CLI and the MCP server", "MIT licence, commercial use"];
 
 function FreeTier() {
   return (
@@ -857,11 +913,11 @@ function Closing() {
           </h2>
           <p className="max-w-xl text-body-lg text-pretty text-fg-secondary">Start with one component. Keep the whole team.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button size="md" trailingIcon={ArrowRightIcon} onPress={go("/docs/installation")}>
-              Start for free
+            <Button size="md" leadingIcon={CrownIcon} trailingIcon={ArrowRightIcon} onPress={go("/pricing")}>
+              Get Pro Access
             </Button>
-            <Button size="md" variant="secondary" onPress={go("/pricing")}>
-              See the plans
+            <Button size="md" variant="secondary" onPress={go("/docs/installation")}>
+              Start for free
             </Button>
           </div>
           <ul aria-label="The agent team" className="mt-4 grid w-full max-w-2xl grid-cols-5 items-end gap-2 sm:mt-8">
@@ -894,6 +950,7 @@ export function HomePage() {
       <Dashboards />
       <Page className="gap-24 pt-4 pb-20 sm:gap-32 sm:pb-24">
         <Components />
+        <NotJustDesignSystem />
         <Team />
         <Stack />
         <AgentKit />
