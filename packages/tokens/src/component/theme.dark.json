@@ -166,19 +166,28 @@
     "slider": {
       "track": {
         "$type": "shadow",
-        "$value": "inset 0 1px 1px rgb(0 0 0 / 0.06)"
+        "$value": "inset 0 1px 1px rgb(0 0 0 / 0.04)",
+        "$description": "Slider track bed"
       },
       "fill": {
         "$type": "shadow",
-        "$value": "inset 0 1px 0 rgb(255 255 255 / 0.24), 0 1px 2px color-mix(in srgb, {color.accent.600} 16%, transparent)"
+        "$value": "0 0 0 0px transparent",
+        "$description": "Slider fill: flat, no shadow"
       },
       "thumb": {
         "$type": "shadow",
-        "$value": "0 2px 4px rgb(0 0 0 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.8)"
+        "$value": "0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 2px rgb(16 24 40 / 0.5)",
+        "$description": "Slider knob at rest"
+      },
+      "thumb-hover": {
+        "$type": "shadow",
+        "$value": "0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 3px rgb(16 24 40 / 0.60)",
+        "$description": "Slider knob on hover"
       },
       "thumb-active": {
         "$type": "shadow",
-        "$value": "0 3px 8px color-mix(in srgb, {color.accent.600} 22%, transparent)"
+        "$value": "0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 1px rgb(16 24 40 / 0.42)",
+        "$description": "Slider knob pressed while dragging"
       },
       "highlight": {
         "$type": "shadow",

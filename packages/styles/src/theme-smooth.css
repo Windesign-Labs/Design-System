@@ -411,3 +411,24 @@
     transition: none;
   }
 }
+
+/* Slider: a soft, chunky track (16/20/24px by size) with an accent thumb as
+   tall as the track and a white knob 2px inside it. Corners follow the
+   height rule and never become a pill: track and thumb share --sl-r, and
+   the knob takes that radius less its 2px inset, so the corners stay
+   concentric. shape-cawar.css re-points --sl-r to the squircle scale. */
+.bui-slider {
+  --sl-r: calc(var(--sl-h, 1.25rem) * 0.3);
+  /* Same muted bed as the switch's off track, so both read as one family. */
+  --sl-bed: color-mix(in oklch, var(--ds-color-text-primary) 8%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+  --sl-bed-hover: color-mix(in oklch, var(--ds-color-text-primary) 13%, var(--ds-color-bg-strong, var(--ds-color-bg-muted)));
+}
+.bui-slider-track {
+  border-radius: var(--sl-r);
+  background-color: var(--sl-bed);
+}
+.bui-slider:not([data-disabled]) .bui-slider-track:hover {
+  background-color: var(--sl-bed-hover);
+}
+.bui-slider-thumb { border-radius: var(--sl-r); }
+.bui-slider-knob { border-radius: max(2px, calc(var(--sl-r) - 2px)); }

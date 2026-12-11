@@ -39,12 +39,10 @@ import {
   Radio,
   RadioCard,
   RadioGroup,
-  RangeSlider,
   SegmentedControl,
   SegmentedControlItem,
   Select,
   SelectItem,
-  Slider,
   SocialButton,
   StatusDot,
   Citation,
@@ -101,6 +99,7 @@ import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-d
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES, portrait } from "./display-demos";
 import { MORE_ENTRIES } from "./more-demos";
+import { SliderGallery, SliderPreview } from "./slider-demos";
 import { MORE_CHART_ENTRIES } from "./chart-entries";
 import { AGENT_ENTRIES } from "./agent-entries";
 import { NINE_ENTRIES } from "./nine-demos";
@@ -750,28 +749,10 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "slider",
     name: "Slider",
     group: "Selection",
-    summary: "Choose a value or a range by dragging.",
+    summary: "Choose a value or a range by dragging: steps, marks, sizes and vertical.",
     imports: ["Slider", "RangeSlider"],
-    preview: () => (
-      <div className="flex w-64 flex-col gap-6">
-        <Slider label="Volume" defaultValue={62} />
-        <RangeSlider label="Price" defaultValue={[20, 80]} />
-      </div>
-    ),
-    demo: () => (
-      <div className="grid w-full max-w-2xl gap-10 sm:grid-cols-2">
-        <div className="flex flex-col gap-8">
-          <span className="font-mono text-caption text-fg-secondary">thumb="round"</span>
-          <Slider label="Volume" defaultValue={62} />
-          <RangeSlider label="Price" defaultValue={[20, 80]} />
-        </div>
-        <div className="flex flex-col gap-8">
-          <span className="font-mono text-caption text-fg-secondary">thumb="bar"</span>
-          <Slider label="Volume" defaultValue={62} thumb="bar" />
-          <RangeSlider label="Price" defaultValue={[20, 80]} thumb="bar" />
-        </div>
-      </div>
-    ),
+    preview: () => <SliderPreview />,
+    demo: () => <SliderGallery />,
   },
 
   // Navigation
