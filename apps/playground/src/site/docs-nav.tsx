@@ -5,6 +5,8 @@ import type { Group } from "../showcase/catalog";
 import { ADVANCED_GROUPS, CORE_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, routeGroup } from "./routes";
 import type { Route } from "./routes";
 import { DOC_GROUPS, DOC_PAGES } from "./docs-content";
+import { ProChip } from "./pro-chip";
+import { isProEntry } from "./tier";
 
 /**
  * The docs sidebar: the whole system as one stacked tree. Each part is a
@@ -14,7 +16,8 @@ import { DOC_GROUPS, DOC_PAGES } from "./docs-content";
 
 const OVERVIEW = (group: Group) => `section:${groupSlug(group)}`;
 
-const entryItems = (group: Group): SideNavItem[] => entriesIn(group).map((entry) => ({ id: entry.slug, label: entry.name, href: `/components/${entry.slug}` }));
+const entryItems = (group: Group): SideNavItem[] =>
+  entriesIn(group).map((entry) => ({ id: entry.slug, label: entry.name, href: `/components/${entry.slug}`, tag: isProEntry(entry) ? <ProChip /> : undefined }));
 
 /** A group that opens: its overview first, then each page in it. */
 const groupItem = (group: Group): SideNavItem => ({

@@ -366,11 +366,23 @@ Parts of the library are adapted from other MIT projects. Their notices ship in 
 const faq = `
 ## Is it really free to start?
 
-Yes. The base components, the theme, every Agentic DS icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
+Yes. Every core component, a starter set of agent UI, charts, blocks, templates and effects, the theme, every Agentic DS icon, the CLI and the basic MCP server are free and MIT licensed. No account and no card.
 
 ## What does Pro add?
 
 The agent kit, blocks, the rest of the charts, templates and effects, animated icons, and the agentic setup (design-team rules, intake questions and the visual check for AI agents), plus updates for as long as your plan says.
+
+## What is the agentic setup?
+
+It turns your AI coding tool (Claude Code, Cursor, VS Code) into a small design team. A design manager asks the intake questions first: brand, corners, light and dark, revamp or new. Then a product designer, a motion designer, a content and accessibility reviewer and a QA checker build from the real components, in order, and \`npx agenticuix check\` tests the live site after every deploy. It comes with every Pro plan.
+
+## What is the difference between 1 Year of Updates and Lifetime Access?
+
+Both give you every Pro component and the agentic setup, for one developer. 1 Year of Updates gets new components and fixes for 12 months; after that, everything you installed keeps working. Lifetime Access gets every update for as long as Agentic DS exists.
+
+## Is the launch price permanent?
+
+No. The launch offer is 50% off every Pro plan for now. If you buy at the launch price, you keep everything your plan includes; the price goes up only for people who buy later.
 
 ## How do I get Pro into my project?
 

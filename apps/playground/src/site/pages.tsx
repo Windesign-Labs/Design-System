@@ -28,6 +28,7 @@ import type { CatalogEntry, Group } from "../showcase/catalog";
 import { InstallCommand, cliCommand, installCommand } from "./install-command";
 import { sourceUrl } from "./meta";
 import { isProEntry } from "./tier";
+import { ProChip } from "./pro-chip";
 import { CORE_GROUPS, PATTERN_GROUPS, entriesIn, groupSlug, go } from "./routes";
 
 /* -------------------------------------------------------------------------- */
@@ -125,9 +126,12 @@ function EntryCard({ entry, size = "small" }: { entry: CatalogEntry; size?: "sma
       </div>
       <div className="flex flex-col gap-1 border-t border-line px-4 py-3.5">
         <span className="flex items-center justify-between gap-3">
-          <a href={`/components/${entry.slug}`} className="truncate text-body-md-strong text-fg outline-none after:absolute after:inset-0">
-            {entry.name}
-          </a>
+          <span className="flex min-w-0 items-center gap-2">
+            <a href={`/components/${entry.slug}`} className="truncate text-body-md-strong text-fg outline-none after:absolute after:inset-0">
+              {entry.name}
+            </a>
+            {isProEntry(entry) && <ProChip />}
+          </span>
           <ArrowRightIcon aria-hidden className="size-4 shrink-0 text-icon-secondary opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
         </span>
         <span className="line-clamp-2 text-body-sm text-fg-secondary">{entry.summary}</span>
@@ -481,6 +485,7 @@ export function DetailPage({ entry }: { entry: CatalogEntry }) {
           title={
             <span className="flex flex-wrap items-center gap-3">
               {entry.name}
+              {pro && <ProChip variant="caption" />}
               {entry.isNew && <NewChip />}
             </span>
           }

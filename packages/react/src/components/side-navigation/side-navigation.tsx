@@ -25,6 +25,8 @@ export interface SideNavItem {
   icon?: IconComponent;
   /** A count or short label at the end of the row. */
   badge?: ReactNode;
+  /** A small chip right after the label, such as "Pro" or "New". */
+  tag?: ReactNode;
   items?: SideNavItem[];
 }
 
@@ -67,7 +69,12 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
   const body = (
     <>
       {Icon && <Icon aria-hidden className={cx("size-4 shrink-0", current ? "text-fg-accent" : "text-icon-secondary")} />}
-      <span className="min-w-0 flex-1 truncate" title={typeof item.label === "string" ? item.label : undefined}>{item.label}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">
+        <span className="min-w-0 truncate" title={typeof item.label === "string" ? item.label : undefined}>
+          {item.label}
+        </span>
+        {item.tag != null && <span className="flex shrink-0">{item.tag}</span>}
+      </span>
       {item.badge != null && <span className="shrink-0 rounded-chip bg-muted px-1.5 font-mono text-caption tabular-nums text-fg-secondary">{item.badge}</span>}
     </>
   );

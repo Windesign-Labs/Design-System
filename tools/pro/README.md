@@ -51,9 +51,9 @@ Each paid plan is a Dodo Payments product with a License Key entitlement:
 
 | Plan | Price | Licence | Test-mode product |
 | --- | --- | --- | --- |
-| Pro (1 year of updates) | $99 | expires after 1 year, 3 activations | `pdt_0NtaSNZQGRwE8AlXhnw6F` |
-| Pro Lifetime | $149 | no expiry, 3 activations | `pdt_0NtaSEPDAAD1x3z6u7Yrx` |
-| Team (5 developers) | $399 | no expiry, 15 activations | `pdt_0NtaSUPZT7eVNHzVDrm6Z` |
+| 1 Year of Updates | $79 (launch, list $159) | expires after 1 year, 3 activations | `pdt_0NtaSNZQGRwE8AlXhnw6F` |
+| Lifetime Access | $119 (launch, list $239) | no expiry, 3 activations | `pdt_0NtaSEPDAAD1x3z6u7Yrx` |
+| Team (5 developers) | $199 (launch, list $399) | no expiry, 15 activations | `pdt_0NtaSUPZT7eVNHzVDrm6Z` |
 
 The pricing page links to Dodo's hosted checkout. After payment Dodo creates a
 key and emails it. A refund disables the key (Dodo does this by itself).

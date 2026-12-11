@@ -1,4 +1,33 @@
-import { ArrowRightIcon, CheckIcon, InfinityIcon, LeafIcon, MinusIcon, RocketIcon, UsersIcon } from "@agenticuix/react";
+import type { ReactNode } from "react";
+import {
+  ArrowRightIcon,
+  BadgeCheckIcon,
+  BotIcon,
+  BoxIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChecklistIcon,
+  ContrastIcon,
+  CrownIcon,
+  DownloadIcon,
+  EyeScanIcon,
+  InfinityIcon,
+  KeyIcon,
+  LayersIcon,
+  LayoutIcon,
+  LeafIcon,
+  MinusIcon,
+  PaletteIcon,
+  PlayIcon,
+  PlugIcon,
+  RefreshIcon,
+  ShapesIcon,
+  ShoppingCartIcon,
+  SparklesIcon,
+  TerminalIcon,
+  UserIcon,
+  UsersIcon,
+} from "@agenticuix/react";
 import type { IconComponent } from "@agenticuix/react";
 import { Accordion, AccordionItem, Button, Card, CardPanel, Chip, LinkButton, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, cx, toast } from "@agenticuix/react";
 import { CATALOG } from "../showcase/catalog";
@@ -7,6 +36,7 @@ import { FAQ_ITEMS } from "./docs-content";
 import { Markdown } from "./docs";
 import { Page, PageHeader, SectionHeading } from "./pages";
 import { navigate } from "./navigate";
+import { CORE_GROUPS } from "./routes";
 import { PRO_GROUPS, isProEntry } from "./tier";
 
 /**
@@ -19,9 +49,12 @@ import { PRO_GROUPS, isProEntry } from "./tier";
  */
 
 export { PRO_GROUPS, isProEntry };
-const countPro = (group: Group) => CATALOG.filter((entry) => entry.group === group && isProEntry(entry)).length;
+const inGroup = (group: Group) => CATALOG.filter((entry) => entry.group === group);
+const countFree = (group: Group) => inGroup(group).filter((entry) => !isProEntry(entry)).length;
 export const FREE_COUNT = CATALOG.filter((entry) => !isProEntry(entry) && entry.group !== "Foundations").length;
 export const PRO_COUNT = CATALOG.filter(isProEntry).length;
+const CORE_COUNT = CORE_GROUPS.reduce((sum, group) => sum + inGroup(group).length, 0);
+const ICONS = "1,374 icons in 16 styles";
 
 /**
  * Dodo Payments checkout links. Test mode until the live products exist: set
@@ -35,81 +68,134 @@ const PRODUCTS: Record<string, string | undefined> = DODO_LIVE
   : { pro: "pdt_0NtaSNZQGRwE8AlXhnw6F", lifetime: "pdt_0NtaSEPDAAD1x3z6u7Yrx", team: "pdt_0NtaSUPZT7eVNHzVDrm6Z" };
 export const checkoutUrl = (planId: string) => (PRODUCTS[planId] ? `${CHECKOUT_BASE}/${PRODUCTS[planId]}?quantity=1` : undefined);
 
+interface Feature {
+  icon: IconComponent;
+  label: string;
+  /** Part of the agentic setup: drawn in the accent, so it stands out. */
+  agentic?: boolean;
+}
+
 interface Plan {
   id: string;
   name: string;
+  icon: IconComponent;
+  blurb: ReactNode;
   price: string;
   was?: string;
-  period: string;
-  blurb: string;
-  seats: string;
-  features: string[];
+  /** The two short lines beside the price. */
+  note: [string, string];
+  features: Feature[];
   cta: string;
   featured?: boolean;
   free?: boolean;
 }
 
+/* What every Pro plan has, after its licence and updates lines. */
+const PRO_FEATURES: Feature[] = [
+  { icon: TerminalIcon, label: "Installation via CLI" },
+  { icon: PlugIcon, label: "MCP server with the Pro tools" },
+  { icon: BotIcon, label: "Agentic setup: a design team of 5 agents", agentic: true },
+  { icon: ChecklistIcon, label: "Intake questions before every build", agentic: true },
+  { icon: EyeScanIcon, label: "Visual check after every deploy", agentic: true },
+  { icon: SparklesIcon, label: `Every Pro component (${PRO_COUNT} more)` },
+  { icon: LayoutIcon, label: "Every Pro block, chart and template" },
+  { icon: PaletteIcon, label: "Design tokens on Tailwind CSS 4" },
+  { icon: ContrastIcon, label: "Light and dark, 7 accent colours" },
+  { icon: PlayIcon, label: "Animated icons" },
+  { icon: ShapesIcon, label: ICONS },
+];
+
 export const PLANS: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: "$0",
-    period: "free forever",
-    blurb: "Everything you need to build a real product.",
-    seats: "Unlimited developers",
+    icon: LeafIcon,
+    blurb: (
+      <>
+        The core of Agentic DS, <strong className="font-semibold text-fg">free</strong>. Perfect for indie developers.
+      </>
+    ),
+    price: "Free",
+    note: ["all the basics", "no card required"],
     features: [
-      `${FREE_COUNT} base components`,
-      "Smooth design theme, light and dark",
-      "Design tokens and both corner options",
-      "Every Agentic DS icon, in every style",
-      "CLI and basic MCP server",
-      "MIT licence, commercial use",
+      { icon: BadgeCheckIcon, label: "MIT licence, any number of developers" },
+      { icon: LayersIcon, label: "Use it in unlimited projects" },
+      { icon: InfinityIcon, label: "Keep the code forever" },
+      { icon: RefreshIcon, label: "Free component updates" },
+      { icon: TerminalIcon, label: "Installation via CLI" },
+      { icon: PlugIcon, label: "MCP server for AI agents" },
+      { icon: BoxIcon, label: `All ${CORE_COUNT} core components` },
+      { icon: LayoutIcon, label: "Starter blocks, charts and templates" },
+      { icon: PaletteIcon, label: "Design tokens on Tailwind CSS 4" },
+      { icon: ContrastIcon, label: "Light and dark, 7 accent colours" },
+      { icon: ShapesIcon, label: ICONS },
     ],
-    cta: "Start for free",
+    cta: "Install now for free",
     free: true,
   },
   {
     id: "pro",
-    name: "Pro",
-    price: "$99",
-    was: "$129",
-    period: "one-time",
-    blurb: "The full library, with a year of new releases.",
-    seats: "1 developer, up to 3 computers",
+    name: "1 Year of Updates",
+    icon: CalendarIcon,
+    blurb: (
+      <>
+        Every <strong className="font-semibold text-fg">Agentic DS Pro</strong> component, block, chart and template, and the agentic setup.
+      </>
+    ),
+    price: "$79",
+    was: "$159",
+    note: ["all in Pro", "paid once"],
     features: [
-      "Everything in Starter",
-      `${countPro("Agent UI") + countPro("Blocks")} agent kit pieces and blocks`,
-      `${countPro("Charts")} more charts`,
-      `${countPro("Templates")} full-screen templates`,
-      `${countPro("Effects")} more effects and animated components`,
-      "Agentic setup: design-team rules, intake, visual check",
-      "Animated icons",
-      "1 year of updates",
+      { icon: UserIcon, label: "Single-developer licence, 3 computers" },
+      { icon: LayersIcon, label: "Use it in unlimited projects" },
+      { icon: InfinityIcon, label: "Keep the code forever" },
+      { icon: RefreshIcon, label: "Pro updates for 1 year" },
+      ...PRO_FEATURES,
     ],
-    cta: "Get Pro",
+    cta: "Buy and install now",
   },
   {
     id: "lifetime",
-    name: "Lifetime",
-    price: "$149",
-    was: "$199",
-    period: "one-time",
-    blurb: "Pro, with every future release included.",
-    seats: "1 developer, up to 3 computers",
-    features: ["Everything in Pro", "Updates forever", "New templates and animated icons as they ship"],
-    cta: "Get Lifetime",
+    name: "Lifetime Access",
+    icon: CrownIcon,
+    blurb: (
+      <>
+        Every <strong className="font-semibold text-fg">Agentic DS Pro</strong> component, block, chart and template, with updates forever.
+      </>
+    ),
+    price: "$119",
+    was: "$239",
+    note: ["all in Pro", "paid once"],
+    features: [
+      { icon: UserIcon, label: "Single-developer licence, 3 computers" },
+      { icon: LayersIcon, label: "Use it in unlimited projects" },
+      { icon: InfinityIcon, label: "Keep the code forever" },
+      { icon: RefreshIcon, label: "Pro updates forever" },
+      ...PRO_FEATURES,
+    ],
+    cta: "Buy and install now",
     featured: true,
   },
   {
     id: "team",
     name: "Team",
-    price: "$399",
-    was: "$499",
-    period: "one-time",
-    blurb: "Lifetime for the whole product team.",
-    seats: "Up to 5 developers",
-    features: ["Everything in Lifetime", "5 developer seats (15 computers)", "Use in an internal design system", "Priority support"],
-    cta: "Get Team",
+    icon: UsersIcon,
+    blurb: (
+      <>
+        Everything in Lifetime, licensed for <strong className="font-semibold text-fg">up to 5 developers</strong>.
+      </>
+    ),
+    price: "$199",
+    was: "$399",
+    note: ["all in Pro", "paid once"],
+    features: [
+      { icon: UsersIcon, label: "5-developer licence, 15 computers" },
+      { icon: LayersIcon, label: "Use it in unlimited projects" },
+      { icon: InfinityIcon, label: "Keep the code forever" },
+      { icon: RefreshIcon, label: "Pro updates forever" },
+      ...PRO_FEATURES,
+    ],
+    cta: "Buy and install now",
   },
 ];
 
@@ -124,70 +210,64 @@ const buy = (plan: Plan) => () => {
   else toast.show(`Checkout for ${plan.name} isn't connected yet. Everything in the free tier is ready to use.`);
 };
 
-/** Each plan's mark and tile colour. */
-const PLAN_LOOK: Record<string, { icon: IconComponent; tone: string }> = {
-  starter: { icon: LeafIcon, tone: "bg-tag-lime text-tag-lime-fg" },
-  pro: { icon: RocketIcon, tone: "bg-tag-blue text-tag-blue-fg" },
-  lifetime: { icon: InfinityIcon, tone: "bg-tag-purple text-tag-purple-fg" },
-  team: { icon: UsersIcon, tone: "bg-tag-orange text-tag-orange-fg" },
-};
-
-const dollars = (price: string) => Number(price.replace(/[^0-9.]/g, ""));
-
 function PlanCard({ plan }: { plan: Plan }) {
-  const look = PLAN_LOOK[plan.id] ?? PLAN_LOOK.starter!;
-  const Icon = look.icon;
-  const saving = plan.was ? dollars(plan.was) - dollars(plan.price) : 0;
+  const Icon = plan.icon;
   return (
     <Card
       variant="framed"
       as="article"
-      className={cx(
-        "relative isolate h-full overflow-hidden",
-        plan.featured && "shadow-overlay ring-2 ring-accent-600",
-      )}
+      aria-label={plan.name}
+      className={cx("relative isolate h-full overflow-hidden", plan.featured && "shadow-overlay ring-2 ring-accent-600")}
     >
       {/* The featured plan glows softly from its top corner. */}
       {plan.featured && <div aria-hidden className="pointer-events-none absolute -start-16 -top-24 -z-10 size-72 bg-radial from-accent-600/20 to-transparent to-70%" />}
-      <div className="flex flex-col gap-4 px-4 pt-4 pb-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-2.5">
-            <span aria-hidden className={cx("grid size-9 shrink-0 place-items-center rounded-control-md", look.tone)}>
-              <Icon className="size-4.5" />
-            </span>
-            <h3 className="truncate text-title-sm-strong text-fg">{plan.name}</h3>
-          </span>
-          {plan.featured ? (
-            <Chip variant="compact" color="blue">
-              Most popular
-            </Chip>
-          ) : saving > 0 ? (
-            <Chip variant="compact" color="lime">
-              Save ${saving}
-            </Chip>
-          ) : null}
+      <div className="flex flex-col gap-5 px-4 pt-4 pb-4">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <Icon aria-hidden className={cx("size-6", plan.featured ? "text-fg-accent" : "text-icon")} />
+            {plan.featured ? (
+              <Chip variant="caption" color="blue">
+                Most popular
+              </Chip>
+            ) : !plan.free ? (
+              <Chip variant="compact" color="rose">
+                Launch offer
+              </Chip>
+            ) : null}
+          </div>
+          <h3 className="text-title-md-strong text-fg">{plan.name}</h3>
+          <p className="text-body-sm text-pretty text-fg-secondary sm:min-h-15">{plan.blurb}</p>
         </div>
         <div className="flex flex-col gap-1">
-          <p className="flex flex-wrap items-baseline gap-x-2">
+          <p className="flex items-baseline gap-2.5">
             <span className="text-display-md font-semibold tracking-tight text-fg tabular-nums">{plan.price}</span>
-            {plan.was && <s className="text-body-md text-fg-tertiary tabular-nums">{plan.was}</s>}
+            {plan.was && (
+              <s className="text-title-sm-emphasis text-fg-tertiary tabular-nums">
+                <span className="sr-only">Was </span>
+                {plan.was}
+              </s>
+            )}
           </p>
-          <p className="text-body-sm text-fg-secondary">{plan.period}</p>
+          <p className="text-body-sm text-fg-secondary">
+            {plan.note[0]} · {plan.note[1]}
+          </p>
         </div>
-        <p className="min-h-10 text-body-sm text-pretty text-fg-secondary">{plan.blurb}</p>
-        <Button variant={plan.featured ? "primary" : "secondary"} onPress={buy(plan)} trailingIcon={plan.free ? undefined : ArrowRightIcon} className="w-full">
+        <Button
+          size="md"
+          variant={plan.featured ? "primary" : "secondary"}
+          onPress={buy(plan)}
+          leadingIcon={plan.free ? DownloadIcon : ShoppingCartIcon}
+          className="w-full"
+        >
           {plan.cta}
         </Button>
       </div>
-      <CardPanel className="flex flex-1 flex-col gap-3 p-4">
-        <p className="text-caption-strong text-fg-secondary">{plan.seats}</p>
-        <ul className="flex flex-col gap-2.5">
-          {plan.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5 text-body-sm text-fg">
-              <span aria-hidden className="mt-px grid size-4.5 shrink-0 place-items-center rounded-full bg-accent-600/12 text-accent-600">
-                <CheckIcon className="size-3" />
-              </span>
-              <span className="min-w-0">{feature}</span>
+      <CardPanel className="flex flex-1 flex-col p-4">
+        <ul className="flex flex-col gap-3">
+          {plan.features.map(({ icon: FeatureIcon, label, agentic }) => (
+            <li key={label} className="flex items-start gap-3 text-body-sm text-fg">
+              <FeatureIcon aria-hidden className={cx("mt-px size-4.5 shrink-0", agentic ? "text-fg-accent" : "text-icon-secondary")} />
+              <span className={cx("min-w-0 text-pretty", agentic && "font-medium")}>{label}</span>
             </li>
           ))}
         </ul>
@@ -196,71 +276,136 @@ function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
+/** The launch offer, above the plans. */
+function LaunchBanner() {
+  return (
+    <p className="flex flex-wrap items-center justify-center gap-2 text-center text-body-sm text-fg-secondary">
+      <Chip variant="compact" color="rose">
+        Launch offer
+      </Chip>
+      <span>50% off every Pro plan. Paid once: no subscription and no auto-renewal.</span>
+    </p>
+  );
+}
+
 /** The four plans side by side. Used on the home page and the pricing page. */
 export function PlanGrid() {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {PLANS.map((plan) => (
-        <li key={plan.id} className="min-w-0">
-          <PlanCard plan={plan} />
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-6">
+      <LaunchBanner />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {PLANS.map((plan) => (
+          <li key={plan.id} className="min-w-0">
+            <PlanCard plan={plan} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 /* ── Comparison ──────────────────────────────────────────────────────────── */
 
-const COMPARE: { feature: string; values: [string | boolean, string | boolean, string | boolean, string | boolean] }[] = [
-  { feature: "Base components", values: [true, true, true, true] },
-  { feature: "Smooth design theme and tokens", values: [true, true, true, true] },
-  { feature: "Every Agentic DS icon, all styles", values: [true, true, true, true] },
-  { feature: "CLI and basic MCP server", values: [true, true, true, true] },
-  { feature: "Chat Starter and the first charts", values: [true, true, true, true] },
-  { feature: "Agent kit and blocks", values: [false, true, true, true] },
-  { feature: "All charts", values: [false, true, true, true] },
-  { feature: "Templates", values: [false, true, true, true] },
-  { feature: "Effects", values: [false, true, true, true] },
-  { feature: "Design-team, intake and motion rules for agents", values: [false, true, true, true] },
-  { feature: "Visual check command", values: [false, true, true, true] },
-  { feature: "Animated icons", values: [false, true, true, true] },
-  { feature: "Updates", values: ["Free tier", "1 year", "Forever", "Forever"] },
-  { feature: "Developers", values: ["Unlimited", "1", "1", "Up to 5"] },
-  { feature: "Commercial and client work", values: [true, true, true, true] },
+type Value = string | boolean;
+type Row = { feature: string; values: [Value, Value, Value, Value] };
+const all = (value: Value): Row["values"] => [value, value, value, value];
+const pro = (value: Value): Row["values"] => [false, value, value, value];
+const split = (group: Group, label: string): Row => {
+  const total = inGroup(group).length;
+  return { feature: label, values: [`${countFree(group)} of ${total}`, `All ${total}`, `All ${total}`, `All ${total}`] };
+};
+
+/** The full breakdown: what every plan has, section by section. */
+const COMPARE: { section: string; icon: IconComponent; rows: Row[] }[] = [
+  {
+    section: "Licence and updates",
+    icon: KeyIcon,
+    rows: [
+      { feature: "Developers", values: ["Any number", "1", "1", "Up to 5"] },
+      { feature: "Computers", values: ["Any number", "3", "3", "15"] },
+      { feature: "Unlimited projects, commercial and client work", values: all(true) },
+      { feature: "Keep the code forever", values: all(true) },
+      { feature: "Updates", values: ["Free tier", "1 year", "Forever", "Forever"] },
+      { feature: "Priority support", values: [false, false, false, true] },
+    ],
+  },
+  {
+    section: "Components",
+    icon: BoxIcon,
+    rows: [
+      { feature: "Core components (buttons, inputs, file upload, toggles…)", values: all(`All ${CORE_COUNT}`) },
+      split("Agent UI", "Agent UI"),
+      split("Effects", "Effects and animated components"),
+      split("Charts", "Charts"),
+      split("Blocks", "Blocks"),
+      split("Templates", "Full-screen templates"),
+    ],
+  },
+  {
+    section: "Agentic setup",
+    icon: BotIcon,
+    rows: [
+      { feature: "MCP server for Claude Code, Cursor and VS Code", values: ["Free components", "Everything", "Everything", "Everything"] },
+      { feature: "Design team of 5 agents: manager, designer, motion, content, QA", values: pro(true) },
+      { feature: "Intake questions before every build", values: pro(true) },
+      { feature: "Motion, reuse and design-principle rules", values: pro(true) },
+      { feature: "Visual check after every deploy (npx agenticuix check)", values: pro(true) },
+      { feature: "Rules copied into your project (npx agenticuix init)", values: pro(true) },
+    ],
+  },
+  {
+    section: "Design and tools",
+    icon: PaletteIcon,
+    rows: [
+      { feature: "CLI: copy any component in as source", values: ["Free components", "Everything", "Everything", "Everything"] },
+      { feature: "Design tokens on Tailwind CSS 4", values: all(true) },
+      { feature: "Light and dark, 7 accent colours, corner options", values: all(true) },
+      { feature: ICONS, values: all(true) },
+      { feature: "Animated icons", values: pro(true) },
+    ],
+  },
 ];
 
-function Mark({ value }: { value: string | boolean }) {
-  if (value === true) return <CheckIcon aria-label="Included" className="size-4 text-accent-600" />;
+function Mark({ value }: { value: Value }) {
+  if (value === true) return <CheckIcon aria-label="Included" className="size-4 text-fg-accent" />;
   if (value === false) return <MinusIcon aria-label="Not included" className="size-4 text-fg-tertiary" />;
   return <span className="text-body-sm text-fg">{value}</span>;
 }
 
 function Compare() {
   return (
-    <Card variant="framed">
-      <CardPanel className="overflow-x-auto">
-        <Table aria-label="Compare plans" size="sm">
-          <TableHeader>
-            <TableColumn isRowHeader>Feature</TableColumn>
-            {PLANS.map((plan) => (
-              <TableColumn key={plan.id}>{plan.name}</TableColumn>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {COMPARE.map((row) => (
-              <TableRow key={row.feature}>
-                <TableCell className="whitespace-nowrap">{row.feature}</TableCell>
-                {row.values.map((value, i) => (
-                  <TableCell key={i}>
-                    <Mark value={value} />
-                  </TableCell>
+    <div className="flex flex-col gap-4">
+      {COMPARE.map(({ section, icon: Icon, rows }) => (
+        <Card key={section} variant="framed">
+          <h3 className="flex items-center gap-2 px-4 py-2.5 text-body-md-strong text-fg">
+            <Icon aria-hidden className="size-4.5 text-icon-secondary" />
+            {section}
+          </h3>
+          <CardPanel className="overflow-x-auto">
+            <Table aria-label={section} size="sm">
+              <TableHeader>
+                <TableColumn isRowHeader>Feature</TableColumn>
+                {PLANS.map((plan) => (
+                  <TableColumn key={plan.id}>{plan.name}</TableColumn>
                 ))}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardPanel>
-    </Card>
+              </TableHeader>
+              <TableBody>
+                {rows.map((row) => (
+                  <TableRow key={row.feature}>
+                    <TableCell className="min-w-64">{row.feature}</TableCell>
+                    {row.values.map((value, i) => (
+                      <TableCell key={i} className="whitespace-nowrap">
+                        <Mark value={value} />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardPanel>
+        </Card>
+      ))}
+    </div>
   );
 }
 
@@ -282,6 +427,43 @@ export function Faq({ limit }: { limit?: number }) {
   );
 }
 
+/* ── The agentic setup, explained ────────────────────────────────────────── */
+
+const AGENTIC: { icon: IconComponent; title: string; text: string }[] = [
+  { icon: ChecklistIcon, title: "It asks first", text: "Before anything is built, the design manager asks about your brand, corners, light and dark, and whether it is a revamp or a new product." },
+  { icon: BotIcon, title: "A design team builds", text: "Five agents work in order: manager, product designer, motion designer, content and accessibility reviewer, QA checker. Each one has gates to pass." },
+  { icon: BoxIcon, title: "Only real components", text: "The agents build from Agentic DS itself, never look-alikes, and follow the motion, reuse and design-principle rules." },
+  { icon: EyeScanIcon, title: "It checks every deploy", text: "npx agenticuix check opens the live site in light, dark, desktop and phone, and fails on anything that breaks the rules." },
+];
+
+function AgenticSetup() {
+  return (
+    <section aria-labelledby="agentic" className="flex flex-col gap-8">
+      <SectionHeading
+        id="agentic"
+        title="Pro includes the agentic setup"
+        description="Not just components: a design team of agents in Claude Code, Cursor or VS Code, through the MCP server and the CLI."
+        action={
+          <LinkButton href="/docs/design-team" variant="secondary" trailingIcon={ArrowRightIcon}>
+            How the team works
+          </LinkButton>
+        }
+      />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {AGENTIC.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex flex-col gap-3 rounded-surface border border-line bg-surface p-5">
+            <span aria-hidden className="flex size-9 items-center justify-center rounded-control-md bg-accent-600/12 text-fg-accent">
+              <Icon className="size-4.5" />
+            </span>
+            <h3 className="text-body-md-strong text-fg">{title}</h3>
+            <p className="text-body-sm text-pretty text-fg-secondary">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const HOW: { title: string; text: string }[] = [
   { title: "Start free", text: "Install from npm or with the CLI. No account, no card, no key." },
   { title: "Buy once", text: "Pro is a single payment. Nothing renews by itself." },
@@ -295,10 +477,26 @@ export function PricingPage() {
       <PageHeader
         crumbs={[{ label: "Pricing" }]}
         title="Buy once. Build forever."
-        lead="Free to start. Pro is paid once."
+        lead="Keep the code forever and use it in unlimited projects. Pro updates for one year or forever. No subscription, no auto-renewal."
       />
 
       <PlanGrid />
+
+      <AgenticSetup />
+
+      <section aria-labelledby="compare" className="flex flex-col gap-8">
+        <SectionHeading
+          id="compare"
+          title="Everything in each plan"
+          description={`The free tier has ${FREE_COUNT} components. Pro adds ${PRO_COUNT} more, and the agentic setup.`}
+          action={
+            <LinkButton href="/docs/license" variant="secondary" trailingIcon={ArrowRightIcon}>
+              Read the licence
+            </LinkButton>
+          }
+        />
+        <Compare />
+      </section>
 
       <section aria-labelledby="how" className="flex flex-col gap-8">
         <SectionHeading id="how" title="How it works" />
@@ -313,20 +511,6 @@ export function PricingPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section aria-labelledby="compare" className="flex flex-col gap-8">
-        <SectionHeading
-          id="compare"
-          title="Compare plans"
-          description={`The free tier has ${FREE_COUNT} components. Pro adds ${PRO_COUNT} more: blocks, charts, templates and effects.`}
-          action={
-            <LinkButton href="/docs/license" variant="secondary" trailingIcon={ArrowRightIcon}>
-              Read the licence
-            </LinkButton>
-          }
-        />
-        <Compare />
       </section>
 
       <section aria-labelledby="pricing-faq" className="flex flex-col gap-8">
