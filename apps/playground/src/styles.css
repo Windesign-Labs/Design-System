@@ -3,4 +3,8 @@
 
 /* Tailwind doesn't scan workspace packages under node_modules; point it at the component source. */
 @source "../../../packages/react/src";
+/* The Pro copies in packages/react/src are listed in its .gitignore, which
+   Tailwind honours, so their classes are only found in the Pro source itself
+   (./pro, the submodule the site build checks out). */
+@source "../../../pro/src";
 
