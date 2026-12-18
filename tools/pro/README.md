@@ -37,6 +37,10 @@ licence server refuse to build (`--require`). What reads what:
   build and the MCP data build read it.
 - Releases of `agenticuix` and `@agenticuix/mcp` need Pro checked out
   (`--require-pro`) so they can list Pro entries by name.
+- With Pro checked out, the registry build (`npm test -w agenticuix`, and
+  every CLI pack) fails if a Pro entry's own files are public source: that
+  entry would be free in practice. Move its files to the Pro repo, or list it
+  in `free`.
 
 Docker builds need Pro in the build context at `./pro`. On Coolify the site
 and the licence server are built from the private repo with its
