@@ -182,17 +182,8 @@ export * from "./components/schedule/schedule";
 export * from "./components/accent-picker/accent-picker";
 
 // Effects: creative and animated components, all on tokens and reduced-motion safe.
+// The background layers (Aurora Background, Meteors, …) are Pro: see src/pro.ts.
 export { EFFECT_PALETTE, useCalmMotion } from "./effects/shared";
-export * from "./effects/backgrounds/aurora-background";
-export * from "./effects/backgrounds/background-beams";
-export * from "./effects/backgrounds/dither-background";
-export * from "./effects/backgrounds/flickering-grid";
-export * from "./effects/backgrounds/hyperspeed";
-export * from "./effects/backgrounds/light-rays";
-export * from "./effects/backgrounds/liquid-background";
-export * from "./effects/backgrounds/meteors";
-export * from "./effects/backgrounds/retro-grid";
-export * from "./effects/backgrounds/shooting-stars";
 
 // Free since the Pro split of December 2026 (tools/pro/tier.json).
 export * from "./components/ai-kit/signals";

@@ -147,6 +147,24 @@ for (const file of readdirSync(showcase).filter((f) => f.endsWith(".tsx"))) {
         });
       }
     }
+    // Entries made by a positional helper, e.g. background("aurora-background",
+    // "Aurora Background", "summary", ["AuroraBackground"], ["Aurora"], …).
+    // Without this they had no registry item, so their tier was never applied.
+    if (ts.isCallExpression(node) && node.arguments.length >= 5) {
+      const [slugArg, nameArg, summaryArg, importsArg, aliasesArg] = node.arguments;
+      const slug = literal(slugArg);
+      const imports = strings(importsArg);
+      if (slug && literal(nameArg) && literal(summaryArg) !== undefined && ts.isArrayLiteralExpression(aliasesArg) && imports.length) {
+        entries.push({
+          name: slug,
+          title: literal(nameArg),
+          group: fileGroup(file),
+          summary: literal(summaryArg),
+          aliases: strings(aliasesArg),
+          exports: imports,
+        });
+      }
+    }
     ts.forEachChild(node, visit);
   };
   visit(source);
@@ -193,6 +211,23 @@ const proDirs = new Set(proItems.flatMap(entryDirs).filter((d) => d !== "."));
 // the composer), so a free entry always installs without a licence.
 const freeItemFiles = new Set(freeItems.flatMap((i) => i.files));
 const isProFile = (f) => proDirs.has(dirname(f)) && !freeItemFiles.has(f);
+// A Pro entry must not be free by another road. If every file that defines its
+// exports is public source (not from the private repo), anyone gets it from
+// @agenticuix/react or a free `add` without a licence: fail the build.
+if (hasPro) {
+  const proSource = new Set(JSON.parse(readFileSync(proManifest, "utf8")).src);
+  const leaks = proItems.filter((item) => {
+    const own = item.exports.map((name) => exportFile.get(name)).filter(Boolean);
+    return own.length > 0 && own.every((f) => !proSource.has(f));
+  });
+  if (leaks.length) {
+    console.error(
+      `agenticuix registry: ${leaks.length} Pro entr${leaks.length === 1 ? "y has" : "ies have"} public source, so they are free in practice: ` +
+        `${leaks.map((i) => i.name).join(", ")}. Move the files to the Pro repo (smart-ui-pro/src) or list the entry as free in tools/pro/tier.json.`,
+    );
+    process.exit(1);
+  }
+}
 const freeExports = {};
 const proExports = {};
 for (const [name, e] of Object.entries(exportsIndex)) (e.files.some(isProFile) ? proExports : freeExports)[name] = e;
