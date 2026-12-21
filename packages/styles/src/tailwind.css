@@ -336,6 +336,8 @@
   --color-plan-art-orange: var(--ds-component-plan-art-orange);
   --color-auth-card: var(--ds-component-auth-card-bg);
   --color-sidebar-avatar: var(--ds-component-sidebar-avatar-bg);
+  --color-nav-item: var(--ds-component-sidebar-nav-item);
+  --color-nav-heading: var(--ds-component-sidebar-nav-heading);
   --color-badge-neutral: var(--ds-component-badge-neutral-bg);
   --color-file-upload-icon: var(--ds-component-file-upload-icon-bg);
   --color-file-upload-icon-fg: var(--ds-component-file-upload-icon-fg);

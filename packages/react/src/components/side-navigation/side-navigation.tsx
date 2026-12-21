@@ -59,9 +59,9 @@ const ROW = cx(
 
 /* Hover fades in and out on the row itself; only the current-page tile slides. */
 const ROW_HOVER = "hover:bg-fg/5 hover:text-fg";
-/* Rows read a clear step above the section title (text-fg-tertiary): secondary
-   and tertiary text sit too close, so a title looked like one more row. */
-const ITEM_TEXT = "text-fg";
+/* Rows sit a step below primary text and a clear step above the section heading
+   (component.sidebar.nav-item / nav-heading), so a title never reads as one more row. */
+const ITEM_TEXT = "text-nav-item";
 
 function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
   const childrenId = useId();
@@ -176,7 +176,7 @@ export function SideNavigation({ "aria-label": ariaLabel, sections, currentId, o
         return (
           <div key={section.title ?? i} className="flex flex-col gap-1">
             {section.title && (
-              <h2 id={headingId} className="px-2.5 text-eyebrow uppercase text-fg-tertiary">
+              <h2 id={headingId} className="px-2.5 text-eyebrow uppercase text-nav-heading">
                 {section.title}
               </h2>
             )}
