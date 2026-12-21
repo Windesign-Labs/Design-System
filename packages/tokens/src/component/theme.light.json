@@ -205,6 +205,16 @@
         "$value": "0 0 0 1px {color.accent.500}, inset 0 1px 0 0 rgb(255 255 255 / 0.251)",
         "$description": "Selected nav item on the accent gradient"
       },
+      "nav-item": {
+        "$type": "color",
+        "$value": "{color.paper.800}",
+        "$description": "Side navigation row text: a step below primary so a long list stays calm, and a clear step above the section heading"
+      },
+      "nav-heading": {
+        "$type": "color",
+        "$value": "{color.paper.600}",
+        "$description": "Side navigation section heading: dimmer than the rows so it reads as a label, still 4.5:1 on the canvas"
+      },
       "avatar-bg": {
         "$type": "color",
         "$value": "{color.bg.muted}",
