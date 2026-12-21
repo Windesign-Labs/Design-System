@@ -59,6 +59,9 @@ const ROW = cx(
 
 /* Hover fades in and out on the row itself; only the current-page tile slides. */
 const ROW_HOVER = "hover:bg-fg/5 hover:text-fg";
+/* Rows read a clear step above the section title (text-fg-tertiary): secondary
+   and tertiary text sit too close, so a title looked like one more row. */
+const ITEM_TEXT = "text-fg";
 
 function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; depth: number; currentId?: string; onNavigate?: SideNavigationProps["onNavigate"] }) {
   const childrenId = useId();
@@ -89,7 +92,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
           aria-controls={childrenId}
           onClick={() => setOpen((o) => !o)}
           style={indent}
-          className={cx(ROW, "bui-side-nav-link cursor-pointer text-fg-secondary", ROW_HOVER, holdsCurrent && !open && "text-fg")}
+          className={cx(ROW, "bui-side-nav-link cursor-pointer", ITEM_TEXT, ROW_HOVER, holdsCurrent && !open && "text-fg")}
         >
           {body}
           <ChevronRightIcon aria-hidden className={cx("size-4 shrink-0 text-icon-tertiary transition-transform duration-(--ds-motion-duration-moderate) motion-reduce:transition-none rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")} />
@@ -111,7 +114,7 @@ function NavRow({ item, depth, currentId, onNavigate }: { item: SideNavItem; dep
         aria-current={current ? "page" : undefined}
         onClick={(event) => onNavigate?.(item.id, event)}
         style={indent}
-        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : cx("text-fg-secondary", ROW_HOVER))}
+        className={cx(ROW, "bui-side-nav-link", current ? "text-body-md-strong text-fg" : cx(ITEM_TEXT, ROW_HOVER))}
       >
         {body}
       </a>
