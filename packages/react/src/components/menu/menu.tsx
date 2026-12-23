@@ -42,7 +42,8 @@ import { cx } from "../../utils/cx";
  * ```
  *
  * Pass `selectionMode="single" | "multiple"` and `selectedKeys` for checkable
- * items; checked rows show a terracotta tick. Arrow keys move, typing jumps
+ * items; checked rows show an accent tick at the end of the row, after the
+ * label (never before the icon, which would push the label out of line). Arrow keys move, typing jumps
  * to a label, → opens a submenu and Escape closes one level at a time.
  */
 
@@ -78,7 +79,10 @@ export function Menu<T extends object>({ className, popoverClassName, placement,
   return (
     <AriaPopover
       data-ds-menu-popover=""
-      placement={placement ?? (submenu ? "end top" : undefined)}
+      // Menus open below their trigger, start-aligned (principle U3); React Aria
+      // flips one up only when the window has no room below. A menu on a
+      // trigger at the bottom of a side bar opens beside it: placement="end bottom".
+      placement={placement ?? (submenu ? "end top" : "bottom start")}
       offset={offset ?? (submenu ? SUBMENU_GAP : undefined)}
       crossOffset={submenu ? -5 : undefined}
       isNonModal={menubar ? true : undefined}
@@ -144,11 +148,6 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
     >
       {({ selectionMode, isSelected, hasSubmenu }) => (
         <>
-          {selectionMode !== "none" && (
-            <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center text-fg-accent">
-              {isSelected && <CheckIcon className="size-4" />}
-            </span>
-          )}
           {Icon && <Icon aria-hidden className={cx("mt-0.5 size-4 shrink-0", variant === "danger" ? "text-icon-danger" : "text-icon-secondary group-data-[focused]:text-fg")} />}
           <span className="flex min-w-0 flex-1 flex-col">
             <Text slot="label" className="truncate">
@@ -161,6 +160,14 @@ export function MenuItem<T extends object = object>({ children, icon: Icon, desc
             )}
           </span>
           {shortcut && <Keyboard className="ms-4 shrink-0 self-center font-mono text-eyebrow text-fg-secondary">{shortcut}</Keyboard>}
+          {/* The selected tick sits at the end of the row, so the icon and label
+              stay on the same line as every other row (principle U2). The slot
+              is kept on unselected rows, so labels never move when one is picked. */}
+          {selectionMode !== "none" && (
+            <span aria-hidden className="ms-2 flex h-5 w-4 shrink-0 items-center justify-center self-center text-fg-accent">
+              {isSelected && <CheckIcon className="size-4" />}
+            </span>
+          )}
           {hasSubmenu && <ChevronRightIcon aria-hidden className="size-4 shrink-0 self-center text-icon-secondary rtl:rotate-180" />}
         </>
       )}

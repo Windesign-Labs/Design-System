@@ -4,7 +4,10 @@
 // scroll, clipped text, text touching edges, invisible, loud or instant
 // hovers, corners that aren't concentric, round or doubled seams where two
 // cards join, unbalanced card rows, light-only
-// fills in dark, empty pickers and console errors.
+// fills in dark, empty pickers and console errors. And the UX mistakes of
+// principles U2 to U6: menus that open upward, selected ticks before the
+// label, surfaces that vanish into the canvas, fields inside fields and
+// square hover fills.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -209,6 +212,57 @@ export function domChecks() {
     }
   }
 
+  // 10. Surfaces that vanish (principle U4): a rounded box with its own fill
+  // (a board column, a stage, a panel) that is the same tone as what it sits
+  // on, with no edge and no shadow, reads as nothing. In light, bg-sunken on
+  // bg-canvas is exactly this. Use a framed shell (Card variant="framed").
+  const fillOf = (el) => {
+    const c = parseColor(getComputedStyle(el).backgroundColor);
+    return c && c.a > 0.5 ? c : null;
+  };
+  const ratioOf = (a, b) => {
+    const [x, y] = [lum(a), lum(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  for (const el of [...document.querySelectorAll("body *")].slice(0, 4000)) {
+    if (!visible(el) || el.matches("svg, svg *, img, video, canvas, input, textarea, button, a") || el.closest("[inert]")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 160 || r.height < 120 || r.width > vw * 0.9 || el.children.length < 2) continue;
+    const s = getComputedStyle(el);
+    if (parseFloat(s.borderTopLeftRadius) < 8) continue;
+    const own = fillOf(el);
+    if (!own) continue;
+    const under = el.parentElement ? bgOf(el.parentElement) : null;
+    if (!under || ratioOf(own, under) >= 1.06) continue;
+    const edge = parseColor(s.borderTopColor);
+    const edged = parseFloat(s.borderTopWidth) > 0 && edge && edge.a > 0.1 && ratioOf(edge, own) >= 1.1;
+    if (edged || (s.boxShadow && s.boxShadow !== "none")) continue;
+    out.push({ check: "faint-surface", selector: sel(el), detail: `fill is ${ratioOf(own, under).toFixed(2)}:1 against what it sits on, with no edge or shadow; it disappears (use a framed shell: Card variant="framed")` });
+  }
+
+  // 11. A field inside a field (principle U6): an input whose own box sits in
+  // a second bordered box hugging it reads as two fields stacked.
+  const drawsBox = (el) => {
+    const st = getComputedStyle(el);
+    const edge = parseColor(st.borderTopColor);
+    if (parseFloat(st.borderTopWidth) > 0 && edge && edge.a > 0.1) return true;
+    if (st.boxShadow && st.boxShadow !== "none" && /inset|0px 0px 0px [1-9]/.test(st.boxShadow)) return true;
+    const own = fillOf(el);
+    const under = el.parentElement ? bgOf(el.parentElement) : null;
+    return !!(own && under && ratioOf(own, under) > 1.03);
+  };
+  for (const input of document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]):not([type=file]), textarea')) {
+    if (!visible(input) || input.closest('[aria-hidden="true"],[inert]')) continue;
+    const ir = input.getBoundingClientRect();
+    let boxes = drawsBox(input) ? 1 : 0;
+    for (let e = input.parentElement, depth = 0; e && e !== document.body && depth < 4; e = e.parentElement, depth++) {
+      const r = e.getBoundingClientRect();
+      if (r.height > ir.height + 28 || r.width > ir.width + 64) break;
+      if (drawsBox(e)) boxes++;
+    }
+    if (boxes >= 2) out.push({ check: "nested-field", selector: sel(input), detail: "the input draws a box inside another box; one field, one edge (use Input / SearchField as they are)" });
+  }
+
   // 8. Pickers that show nothing.
   for (const el of document.querySelectorAll('[aria-haspopup="listbox"], select')) {
     // A custom picker keeps a clipped native <select> for forms and autofill inside an
@@ -257,7 +311,7 @@ async function hoverChecks(page) {
       const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden" && !el.closest("[inert]") && reachable;
       const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
       const dur = s.transitionDuration.split(",").some((d) => parseFloat(d) > 0);
-      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected],[aria-pressed="true"]') };
+      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, bg: s.backgroundColor, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected],[aria-pressed="true"]') };
     });
     if (!info.inView || info.selected) continue;
     tried++;
@@ -275,11 +329,79 @@ async function hoverChecks(page) {
     const after = await shot();
     if (!after) continue;
     const d = await page.evaluate(diffImages, [`data:image/png;base64,${before}`, `data:image/png;base64,${after}`]);
+    // A hover fill with square corners on a control (principle U5): the fill
+    // takes the control radius, or the round shape of an avatar or icon button.
+    const shape = await h.evaluate((el, before) => {
+      const st = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const m = st.backgroundColor.match(/rgba?\(([^)]+)\)/);
+      const alpha = m ? Number(m[1].split(/[ ,/]+/).filter(Boolean)[3] ?? 1) : 0;
+      const radius = Math.max(...["TopLeft", "TopRight", "BottomLeft", "BottomRight"].map((k) => parseFloat(st[`border${k}Radius`]) || 0));
+      return { square: st.backgroundColor !== before && alpha > 0.03 && radius < 2 && r.width < 480 && r.height < 120 };
+    }, info.bg).catch(() => ({ square: false }));
+    if (shape.square) out.push({ check: "hover-square", selector: info.label, detail: "the hover fill has square corners; give it the control radius (rounded-control-md) or rounded-full on a round control" });
     if (d.changed < INVISIBLE) out.push({ check: "hover-invisible", selector: info.label, detail: "hover changes almost nothing" });
     else if (d.mean > LOUD) out.push({ check: "hover-loud", selector: info.label, detail: `hover changes ${(d.mean * 100).toFixed(1)}% on average` });
     else if (!info.dur) out.push({ check: "hover-instant", selector: info.label, detail: "hover has no transition" });
   }
   await page.mouse.move(0, 0);
+  return out;
+}
+
+/**
+ * Opens each menu and picker on the page and checks how it behaves
+ * (principles U2, U3): a menu opens below its trigger when there is room, or
+ * beside a side bar, never upward over the content; a selected tick sits at
+ * the end of its row, after the icon and label.
+ */
+async function menuChecks(page) {
+  const out = [];
+  const triggers = await page.$$('button[aria-haspopup="menu"], button[aria-haspopup="true"], button[aria-haspopup="listbox"], [role="button"][aria-haspopup="menu"]');
+  let tried = 0;
+  for (const t of triggers) {
+    if (tried >= 8) break;
+    const info = await t.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
+      return { ok: r.width > 4 && r.top >= 0 && r.bottom <= innerHeight && !el.closest("[inert]") && (!top || el === top || el.contains(top)), label: `${el.tagName.toLowerCase()} "${label}"` };
+    });
+    if (!info.ok) continue;
+    tried++;
+    await t.click({ timeout: 1000 }).catch(() => {});
+    await page.waitForTimeout(400);
+    const found = await t.evaluate((trigger) => {
+      const res = [];
+      const tr = trigger.getBoundingClientRect();
+      const pop = [...document.querySelectorAll('[role="menu"], [role="listbox"]')].find((m) => {
+        const r = m.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && !trigger.contains(m);
+      });
+      if (!pop) return res;
+      const box = (pop.closest("[data-ds-menu-popover], .react-aria-Popover, [data-trigger]") ?? pop).getBoundingClientRect();
+      const roomBelow = innerHeight - tr.bottom;
+      const roomRight = innerWidth - tr.right;
+      if (box.bottom <= tr.top + 2 && (roomBelow >= box.height + 8 || (tr.left < innerWidth * 0.3 && roomRight >= box.width + 8)))
+        res.push({ check: "menu-upward", detail: `opens upward over the page although there is room ${roomBelow >= box.height + 8 ? "below" : "beside it"}; open it below (bottom start), or beside a side bar (end bottom)` });
+      // A row's marks before its label: compare a selected row with an unselected
+      // one. When the selected row has one more mark in front, the tick leads it.
+      const lead = (row) => {
+        const label = [...row.querySelectorAll("*")].find((n) => [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()));
+        if (!label) return -1;
+        const left = label.getBoundingClientRect().left;
+        return [...row.querySelectorAll("svg")].filter((g) => { const b = g.getBoundingClientRect(); return b.width > 0 && b.right <= left + 1; }).length;
+      };
+      const rows = [...pop.querySelectorAll('[role^="menuitem"], [role="option"]')];
+      const on = rows.find((r) => r.matches('[aria-checked="true"], [aria-selected="true"]'));
+      const off = on && rows.find((r) => r !== on && r.parentElement === on.parentElement && !r.matches('[aria-checked="true"], [aria-selected="true"]'));
+      if (on && off && lead(on) > lead(off) && lead(off) >= 0)
+        res.push({ check: "tick-first", detail: `the selected mark on "${(on.textContent || "").trim().slice(0, 24)}" sits before the label; put it at the end of the row so icons and labels stay in line` });
+      return res;
+    });
+    for (const f of found) out.push({ ...f, selector: info.label });
+    await page.keyboard.press("Escape").catch(() => {});
+    await page.waitForTimeout(200);
+  }
   return out;
 }
 
@@ -318,7 +440,7 @@ export async function check({ url, cwd, pages, themes, widths, out, ignore, log,
         await page.waitForTimeout(2000);
         const name = `${path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"}-${theme}-${width}`;
         await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
-        const found = [...(await page.evaluate(domChecks)), ...(width >= 600 ? await hoverChecks(page) : [])];
+        const found = [...(await page.evaluate(domChecks)), ...(width >= 600 ? await hoverChecks(page) : []), ...(await menuChecks(page))];
         for (const e of errors.slice(0, 5)) found.push({ check: "console", selector: "console", detail: e.slice(0, 200) });
         const kept = found.filter((f) => !skip(f));
         report.push({ page: path, theme, width, screenshot: `${name}.png`, findings: kept });

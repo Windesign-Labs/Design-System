@@ -35,7 +35,8 @@ const server = new McpServer(
             "don't build until they answer. Then work through the team roles it describes. " +
             "When writing UI for a project that uses it: call get_rules once, search_components to find a component " +
             "instead of building one, get_component for its props and an example, and get_tokens for the allowed classes. " +
-            "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, motion). Every transition follows get_motion_rules. " +
+            "Use get_setup if the project doesn't have Windesign yet. Before laying out a screen, read get_design_principles (layout, colour, type, UX patterns U1 to U8, motion). Every transition follows get_motion_rules. " +
+            "Building with the components is strict: write a component map first (each region of the screen and the component that builds it), never hand-build a control, and run `npx agenticuix lint` (0 issues) before showing any screen. " +
             "After every deploy, run get_review_checklist's check (npx agenticuix check <url>) and fix every failure. " +
             "Components marked PRO, and the agentic setup (start_project, the motion, principles and review rules, check), are Agentic DS Pro: " +
             `if a tool says it needs Pro, ask the person for their licence key and call activate_license, or point them to ${PRICING_URL}.`,
