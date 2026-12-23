@@ -6,6 +6,18 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- `Slider` and `RangeSlider`: two looks. The soft track stays the first
+  choice; the thin line is back for tight places. `variant="auto"` (default)
+  picks the line under 12rem wide, or 8rem tall when vertical; set
+  `variant="line"` in low rows. `thumb="bar"` works again on the line. Wide
+  first and last marks no longer poke past the track.
+- Menus open below their trigger and the selected tick sits at the end of the
+  row. `KanbanBoard` columns show on the canvas in light.
+- CLI: `rules` prints every rule, `lint` is a free reuse gate, `init` writes
+  the rules where each agent reads them, and `check` opens menus, hovers
+  controls and flags a thick slider in a tight place (`slider-tight`).
+- Rules: sliders, list titles, control heights, edges, uploads, previews and
+  checking a changed component wherever it is used.
 - `SideNavigation`: items take a `tag`, a small chip shown right after the
   label (the docs site uses it to mark Pro pages).
 - Docs site: new plans (Starter free, 1 Year of Updates $79, Lifetime Access

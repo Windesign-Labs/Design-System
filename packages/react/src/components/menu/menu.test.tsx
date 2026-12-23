@@ -67,6 +67,26 @@ describe("Menu", () => {
     expect(rulers).toHaveAttribute("aria-checked", "true");
   });
 
+  it("puts the selected tick at the end of the row, after the icon and label", () => {
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>Theme</Button>
+        <Menu selectionMode="single" defaultSelectedKeys={["dark"]}>
+          <MenuItem id="light" icon={BoldIcon}>Light</MenuItem>
+          <MenuItem id="dark" icon={ItalicIcon}>Dark</MenuItem>
+        </Menu>
+      </MenuTrigger>,
+    );
+    for (const name of ["Light", "Dark"]) {
+      const row = screen.getByRole("menuitemradio", { name });
+      // Every row starts with its icon, so labels line up whether or not they are picked.
+      expect(row.firstElementChild?.tagName.toLowerCase()).toBe("svg");
+      const slot = row.lastElementChild as HTMLElement;
+      expect(slot).toHaveAttribute("aria-hidden");
+      expect(slot.querySelector("svg") !== null).toBe(name === "Dark");
+    }
+  });
+
   it("opens a submenu with the arrow key", async () => {
     const user = userEvent.setup();
     render(

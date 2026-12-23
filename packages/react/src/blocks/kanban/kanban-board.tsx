@@ -120,8 +120,11 @@ function Column({
   });
 
   return (
-    <section aria-labelledby={headingId} className="flex w-72 shrink-0 flex-col gap-2 rounded-2xl bg-sunken p-2">
-      <header className="flex items-center justify-between px-2 pt-1">
+    // A column is a framed shell (light: muted on the canvas; dark: the bar colour)
+    // and each card is a panel inside it, so the stage reads in both themes. A
+    // bg-sunken column on bg-canvas disappears in light (principle U4).
+    <section aria-labelledby={headingId} className="bui-card-framed flex w-72 shrink-0 flex-col gap-2 border border-line bg-muted p-1">
+      <header className="flex items-center justify-between px-2.5 pt-1.5">
         <h3 id={headingId} className="text-body-md-strong text-fg">
           {column.title}
         </h3>
@@ -148,7 +151,7 @@ function Column({
             textValue={card.title}
             className={({ isFocusVisible }) =>
               cx(
-                "group relative flex cursor-pointer flex-col gap-2 rounded-xl border border-line bg-surface p-3 shadow-hairline outline-none transition-[box-shadow,opacity]",
+                "bui-card-panel group relative flex cursor-pointer flex-col gap-2 border border-line bg-surface p-3 shadow-hairline outline-none transition-[box-shadow,opacity]",
                 "data-[hovered]:shadow-raised data-[dragging]:opacity-40",
                 selectedId === card.id && "border-accent-500",
                 isFocusVisible && focusRingInset,
@@ -199,7 +202,7 @@ export interface KanbanBoardProps {
 
 export function KanbanBoard({ columns, cards, onMove, onOpen, selectedId, className }: KanbanBoardProps) {
   return (
-    <div className={cx("flex items-start gap-3 overflow-x-auto pb-2", className)}>
+    <div className={cx("flex items-stretch gap-3 overflow-x-auto pb-2", className)}>
       {columns.map((column) => (
         <Column
           key={column.id}

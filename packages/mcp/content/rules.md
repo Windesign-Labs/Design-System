@@ -6,9 +6,18 @@ like the rest of the system, in light and dark.
 
 ## 1. Use the components
 
-- Before building a control, search for it (`search_components`) and use the
-  component: Button, Select, Dialog, Menu, Tabs, DatePicker, Toast and the rest.
-  Don't rebuild one from `<div>`s and classes.
+- This is strict, not advice: a screen made of raw HTML and Tailwind is a
+  failed task even when it looks right. Before building a control, search for
+  it (`search_components`) and use the component: Button, Select, Dialog,
+  Menu, Tabs, DatePicker, Toast and the rest. Don't rebuild one from `<div>`s
+  and classes, and never write a raw `<button>`, `<input>`, `<select>`,
+  `<textarea>` or a hand-written `role="menu"`.
+- For a screenshot or reference, write a component map before any code: each
+  region (side bar, account menu, metric cards, filters, board columns,
+  settings panel, fields) and the component that builds it. Prefer whole
+  blocks: `DashboardSidebar`, `StatCards`, `KanbanBoard`, `SettingsModal`.
+- Before showing work, run `npx agenticuix@latest lint`: it must report 0
+  issues. Fix findings by rebuilding with components, never by hiding them.
 - Import everything from `@agenticuix/react`, or from the copied source if
   the project added components with `npx agenticuix@latest add <name>`.
 - Wrap the app once in `<ThemeProvider defaultTheme="light">`. It applies the
@@ -102,6 +111,40 @@ like the rest of the system, in light and dark.
   status colours identical in light and dark (only neutrals change); no sticky
   top bar unless the reference has one; only what changed moves.
 - Follow a reference's layout pattern and contrast, never its colours.
+
+## 7a. UX rules (principles U2 to U12)
+
+- **Selected mark at the end.** In menus, pickers and lists the icon and label
+  start at the same place on every row; the tick goes at the end of the row.
+- **Menus open down, or beside.** Below the trigger, start-aligned; a trigger
+  at the bottom of a side bar opens beside it (`placement="end bottom"`).
+  Never force `top`. One job per menu.
+- **Every surface shows in both themes.** A column, stage or panel differs
+  from what it sits on: `bg-sunken` on `bg-canvas` is the same colour in
+  light. Use `Card variant="framed"` with `CardPanel`.
+- **Hover takes the control's shape.** Never a square hover fill.
+- **One field, one edge.** A label and one `Input`, never an input inside a
+  second bordered box.
+- **Keep the reference's density.** Same information, order and number of
+  controls; no extra labels, captions, sections or a card around each
+  control. Section headers stay small headings with a chevron.
+- **The slider fits its space.** `Slider` and `RangeSlider` have two looks.
+  The soft, thick track is the first choice wherever there is room. In a
+  column under 12rem wide it turns into the thin line by itself (`variant`
+  stays `auto`). Set `variant="line"` in rows of 40px or less (toolbars,
+  player bars, table cells) and under charts or timelines, where a thick bar
+  reads as data. One look per group.
+- **A list's title is dimmer than its rows** (`text-nav-heading` over
+  `text-nav-item` in a side bar). When two levels look alike, dim the quieter
+  one; never turn every row pure white or black. Only the current row is
+  `text-fg`.
+- **One height scale, one line.** Controls are 40, 36 or 24px tall, selected
+  ones included. Every box has one 1px edge, never two and never a thinner one.
+- **Whole previews.** A chart or component is never cropped in its card.
+- **Uploads show the file:** the thumbnail inside its tile, the progress round
+  the edge on top, the percent over a soft gradient, both gone when done.
+- **A changed component is checked where it is used:** every screen, in light
+  and dark, not only its own page.
 
 ## 8. Ask first, check after
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Badge, RangeSlider, Slider } from "@agenticuix/react";
+import { Badge, IconButton, RangeSlider, Slider, VolumeIcon } from "@agenticuix/react";
 
 /** One labelled variant in the gallery. */
 function Variant({ name, children, className }: { name: string; children: ReactNode; className?: string }) {
@@ -114,6 +114,28 @@ export function SliderGallery() {
           classNames={{ fill: "bg-status-success-solid", thumb: "bg-status-success-solid", output: "text-status-success-text" }}
         />
       </Variant>
+      <Variant name="Line">
+        <Slider label="Volume" variant="line" defaultValue={30} />
+        <Slider label="Zoom" variant="line" thumb="bar" defaultValue={60} step={10} showSteps />
+        <RangeSlider label="Price" variant="line" defaultValue={[25, 75]} formatOptions={usd} marks={[0, 50, 100]} />
+      </Variant>
+      <Variant name="Fits its space">
+        {/* No variant set: the narrow columns turn to the line by themselves. */}
+        <div className="flex flex-col gap-6">
+          <Slider label="Wide column" defaultValue={60} />
+          <div className="grid grid-cols-3 gap-4">
+            <Slider label="Red" defaultValue={40} />
+            <Slider label="Green" defaultValue={65} />
+            <Slider label="Blue" defaultValue={80} />
+          </div>
+        </div>
+      </Variant>
+      <Variant name="In a low row">
+        <div className="flex h-10 items-center gap-2 rounded-control-md border border-line bg-surface ps-1 pe-3">
+          <IconButton aria-label="Mute" icon={VolumeIcon} variant="ghost" size="sm" />
+          <Slider aria-label="Volume" thumbLabel="Volume" variant="line" size="sm" showValue={false} defaultValue={45} className="flex-1" />
+        </div>
+      </Variant>
       <Variant name="Vertical" className="flex flex-col gap-4 sm:col-span-2">
         <div className="flex flex-wrap items-stretch gap-12">
           <Slider label="Bass" orientation="vertical" defaultValue={40} />
@@ -121,6 +143,7 @@ export function SliderGallery() {
           <Slider label="Volume" orientation="vertical" defaultValue={33} marks={VOLUME_MARKS} />
           <RangeSlider label="Band" orientation="vertical" defaultValue={[20, 70]} step={10} showSteps marks={[0, 50, 100]} />
           <Slider label="Off" orientation="vertical" defaultValue={50} isDisabled />
+          <Slider label="Line" orientation="vertical" variant="line" defaultValue={55} />
         </div>
       </Variant>
     </div>
