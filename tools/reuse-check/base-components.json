@@ -457,6 +457,12 @@
     ],
     "summary": "ProgressCircle: progress as a ring, for tight spots (a file tile, a step in a list, a card corner)."
   },
+  "qr-code": {
+    "components": [
+      "QrCode"
+    ],
+    "summary": "QrCode: a value a phone camera can read, drawn in the page and always dark on white. Offer the value as text beside it."
+  },
   "radio": {
     "components": [
       "RadioCard",

@@ -13,6 +13,12 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
   multiples, line replay and cohort retention.
 - Pro blocks: `PlanPicker`, `TeamMembers`, `ApiKeys` and `SetupChecklist`.
 - Pro screens: `SupportDesk` and `InvoiceEditor`.
+- `QrCode`, a new free component: drawn in the browser, nothing is sent out.
+- Pro account and billing blocks: `SecuritySettings`, `TwoFactorSetup`,
+  `RolesMatrix`, `BillingOverview`, `Checkout`, `CancelFlow`, `DomainSetup`,
+  `WebhookConsole`, `EnvVariables` and `UptimeStatus`.
+- `InputOtp`: the boxes share the row on a narrow card, so they no longer run
+  past its edge.
 - `tools/height-check` also checks demos that are not on the replay stage.
 
 ## 0.4.1 (2026-12-23)

@@ -165,6 +165,7 @@ export * from "./components/link/link";
 export * from "./components/avatar-group/avatar-group";
 export * from "./components/progress-circle/progress-circle";
 export * from "./components/copy-button/copy-button";
+export * from "./components/qr-code/qr-code";
 export * from "./components/code-block/code-block";
 export * from "./components/typography/typography";
 export * from "./components/layout/layout";
