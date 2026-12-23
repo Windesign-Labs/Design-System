@@ -4,6 +4,15 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## Unreleased
+
+- Pro screens: `CrmContacts`, `TeamDirectory`, `ProductCatalog`, `HelpCenter`,
+  `TradingDesk`, `RoadmapPlanner` and `ApiDocs`, on one shared shell.
+- `CandlestickChartCard`: the candles are drawn as candles again. The volume
+  bars had taken over their shape, so prices showed as plain grey bars.
+- `CodeBlock`, the code panel and code in chat messages show code in the code
+  face. The browser default had put Inter back on it.
+
 ## 0.5.0 (2026-12-23)
 
 Ten background effects move to Pro, ten new free components arrive, the
