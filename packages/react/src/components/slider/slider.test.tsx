@@ -52,6 +52,46 @@ describe("Slider", () => {
   });
 });
 
+describe("Slider looks", () => {
+  const root = () => document.querySelector(".bui-slider")!;
+  const widthOf = (width: number) => vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(width);
+  afterEach(() => vi.restoreAllMocks());
+
+  it("prefers the soft slider where it fits", () => {
+    widthOf(320);
+    render(<Slider label="Volume" defaultValue={30} />);
+    expect(root()).toHaveAttribute("data-variant", "soft");
+    expect(document.querySelector(".bui-slider-knob")).toBeInTheDocument();
+  });
+
+  it("falls back to the line in a narrow column, and still works", async () => {
+    widthOf(120);
+    render(<Slider label="Red" defaultValue={30} step={10} />);
+    expect(root()).toHaveAttribute("data-variant", "line");
+    expect(document.querySelector(".bui-slider-knob")).toBeNull();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(screen.getByRole("slider")).toHaveValue("40");
+  });
+
+  it("keeps the look that was asked for, whatever the width", () => {
+    widthOf(120);
+    const { rerender } = render(<Slider label="Volume" variant="soft" defaultValue={30} />);
+    expect(root()).toHaveAttribute("data-variant", "soft");
+    vi.restoreAllMocks();
+    widthOf(600);
+    rerender(<Slider label="Volume" variant="line" defaultValue={30} />);
+    expect(root()).toHaveAttribute("data-variant", "line");
+  });
+
+  it("measures the height when it is vertical", () => {
+    widthOf(20);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(192);
+    render(<Slider label="Bass" orientation="vertical" defaultValue={40} />);
+    expect(root()).toHaveAttribute("data-variant", "soft");
+  });
+});
+
 describe("RangeSlider", () => {
   it("has two named thumbs and shows both values", () => {
     render(<RangeSlider label="Price" defaultValue={[25, 75]} marks={[{ value: 50, label: "Mid" }]} />);

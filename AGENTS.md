@@ -183,7 +183,7 @@ consumes them.
       clipped; a title never shrinks to one letter.
     - **Labels over a chart or a grid are `pointer-events-none`,** or they
       swallow the hover under them.
-14. **UX rules (principles U1 to U8).** Components ship the right behaviour,
+14. **UX rules (principles U1 to U12).** Components ship the right behaviour,
     and agents keep it:
     - **Selected mark at the end.** Menus, pickers and lists keep icon and
       label at the same start on every row; the tick sits at the end of the
@@ -200,4 +200,31 @@ consumes them.
     - In apps, `npx agenticuix lint` is the reuse gate (free) and
       `npx agenticuix check <url>` opens every menu and hovers every control
       to check these (`menu-upward`, `tick-first`, `faint-surface`,
-      `nested-field`, `hover-square`).
+      `nested-field`, `hover-square`, `slider-tight`).
+    - **The slider fits its space (U9).** `Slider` and `RangeSlider` keep two
+      looks. Soft (the thick track with the inset knob) is the first choice
+      wherever there is room. Line (the thin rail with a ringed thumb) is for
+      tight places. `variant="auto"`, the default, turns to the line under
+      12rem wide by itself; set `variant="line"` in rows of 40px or less, in
+      table cells, and under charts or timelines. One look per group.
+    - **A list's title is dimmer than its rows (T6).** `SideNavigation` uses
+      `text-nav-heading` and `text-nav-item`; only the current row is
+      `text-fg`. When two levels look alike, dim the quieter one: never turn
+      every row pure white or black.
+    - **One height scale (S4), one line (S5).** Controls are 40, 36 or 24px,
+      the selected one included. Every box has one 1px edge.
+    - **Whole previews (U11).** A demo, card or bento tile shows the whole
+      component; a chart is never cropped.
+    - **Uploads show the file (U12).** Thumbnail inside its tile, progress
+      round the edge on top, percent over a soft gradient, both gone when done.
+15. **A changed component is checked where it is used (U10).** Before you ship
+    a change to a base component, find every use in this repo and in the Pro
+    repo, open each one in light and dark, and make it fit. If one look can't
+    fit every place, add a second look and the rule for choosing it; don't
+    delete the old one.
+16. **Pro stays private.** A Pro entry's files live only in the private repo.
+    With Pro checked out the registry build fails if a Pro entry's own files
+    are public source: move them, or list the entry in `free` in
+    `tools/pro/tier.json`. Classes used only by Pro code must be generated in
+    the site build too (`@source` in `apps/playground/src/styles.css`):
+    check a changed Pro component on the live site, not only locally.

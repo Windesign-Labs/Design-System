@@ -513,7 +513,7 @@
       "Slider",
       "RangeSlider"
     ],
-    "summary": "Single value or range on a soft track with an inset knob: steps, marks, sizes sm/md/lg, vertical, custom output."
+    "summary": "Single value or range. Two looks: a soft track with an inset knob (preferred), and a thin line for tight places (automatic under 12rem wide; set variant=\"line\" in rows of 40px or less). Steps, marks, sizes sm/md/lg, vertical, custom output."
   },
   "social-button": {
     "components": [

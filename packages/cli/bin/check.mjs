@@ -7,7 +7,7 @@
 // fills in dark, empty pickers and console errors. And the UX mistakes of
 // principles U2 to U6: menus that open upward, selected ticks before the
 // label, surfaces that vanish into the canvas, fields inside fields and
-// square hover fills.
+// square hover fills. And principle U9: thick sliders in tight places.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -216,9 +216,31 @@ export function domChecks() {
   // (a board column, a stage, a panel) that is the same tone as what it sits
   // on, with no edge and no shadow, reads as nothing. In light, bg-sunken on
   // bg-canvas is exactly this. Use a framed shell (Card variant="framed").
+  // The system's colours compute to oklch() and color-mix(), which parseColor
+  // can't read: these checks paint the colour on one pixel and read it back.
+  const pixel = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const painted = new Map();
+  const readColor = (c) => {
+    if (!painted.has(c)) {
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = "transparent";
+      pixel.fillStyle = c;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+      painted.set(c, { r, g, b, a: a / 255 });
+    }
+    return painted.get(c);
+  };
   const fillOf = (el) => {
-    const c = parseColor(getComputedStyle(el).backgroundColor);
-    return c && c.a > 0.5 ? c : null;
+    const c = readColor(getComputedStyle(el).backgroundColor);
+    return c.a > 0.5 ? c : null;
+  };
+  const underOf = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = fillOf(e);
+      if (c) return c;
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
   };
   const ratioOf = (a, b) => {
     const [x, y] = [lum(a), lum(b)];
@@ -232,9 +254,11 @@ export function domChecks() {
     if (parseFloat(s.borderTopLeftRadius) < 8) continue;
     const own = fillOf(el);
     if (!own) continue;
-    const under = el.parentElement ? bgOf(el.parentElement) : null;
-    if (!under || ratioOf(own, under) >= 1.06) continue;
-    const edge = parseColor(s.borderTopColor);
+    const under = el.parentElement ? underOf(el.parentElement) : null;
+    // A sunken well on a white panel is 1.05:1 and is meant to be there; the
+    // same tone on the same tone is 1.00.
+    if (!under || ratioOf(own, under) >= 1.03) continue;
+    const edge = readColor(s.borderTopColor);
     const edged = parseFloat(s.borderTopWidth) > 0 && edge && edge.a > 0.1 && ratioOf(edge, own) >= 1.1;
     if (edged || (s.boxShadow && s.boxShadow !== "none")) continue;
     out.push({ check: "faint-surface", selector: sel(el), detail: `fill is ${ratioOf(own, under).toFixed(2)}:1 against what it sits on, with no edge or shadow; it disappears (use a framed shell: Card variant="framed")` });
@@ -244,11 +268,11 @@ export function domChecks() {
   // a second bordered box hugging it reads as two fields stacked.
   const drawsBox = (el) => {
     const st = getComputedStyle(el);
-    const edge = parseColor(st.borderTopColor);
+    const edge = readColor(st.borderTopColor);
     if (parseFloat(st.borderTopWidth) > 0 && edge && edge.a > 0.1) return true;
     if (st.boxShadow && st.boxShadow !== "none" && /inset|0px 0px 0px [1-9]/.test(st.boxShadow)) return true;
     const own = fillOf(el);
-    const under = el.parentElement ? bgOf(el.parentElement) : null;
+    const under = el.parentElement ? underOf(el.parentElement) : null;
     return !!(own && under && ratioOf(own, under) > 1.03);
   };
   for (const input of document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]):not([type=file]), textarea')) {
@@ -261,6 +285,21 @@ export function domChecks() {
       if (drawsBox(e)) boxes++;
     }
     if (boxes >= 2) out.push({ check: "nested-field", selector: sel(input), detail: "the input draws a box inside another box; one field, one edge (use Input / SearchField as they are)" });
+  }
+
+  // 12. A thick slider where there is no room for it (principle U9): in a
+  // narrow column, a table cell, or a low row that draws its own box.
+  for (const slider of document.querySelectorAll('.bui-slider[data-variant="soft"]')) {
+    const track = slider.querySelector(".bui-slider-track");
+    if (!track || !visible(track) || slider.matches('[data-orientation="vertical"]')) continue;
+    const r = slider.getBoundingClientRect();
+    let where = r.width < 192 ? `is ${Math.round(r.width)}px wide` : slider.closest("td, [role=gridcell], [role=cell]") ? "sits in a table cell" : "";
+    for (let e = slider.parentElement, depth = 0; !where && e && e !== document.body && depth < 4; e = e.parentElement, depth++) {
+      const h = e.getBoundingClientRect().height;
+      if (h > 40) break;
+      if (drawsBox(e)) where = `sits in a ${Math.round(h)}px row`;
+    }
+    if (where) out.push({ check: "slider-tight", selector: sel(slider), detail: `the thick slider ${where}; use the line look there (variant="line")` });
   }
 
   // 8. Pickers that show nothing.

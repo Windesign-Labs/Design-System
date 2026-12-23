@@ -749,7 +749,7 @@ const BASE_CATALOG: CatalogEntry[] = [
     slug: "slider",
     name: "Slider",
     group: "Selection",
-    summary: "Choose a value or a range by dragging: steps, marks, sizes and vertical.",
+    summary: "Choose a value or a range by dragging: a soft track, or a thin line where space is tight.",
     imports: ["Slider", "RangeSlider"],
     preview: () => <SliderPreview />,
     demo: () => <SliderGallery />,

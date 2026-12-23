@@ -432,3 +432,30 @@
 }
 .bui-slider-thumb { border-radius: var(--sl-r); }
 .bui-slider-knob { border-radius: max(2px, calc(var(--sl-r) - 2px)); }
+
+/* The first and last marks sit under the thumb's end stops, and a wide one
+   ("$1,000") stays inside the track instead of poking past its edge. */
+.bui-slider[data-orientation="horizontal"] .bui-slider-mark[data-edge="start"] { translate: max(-50%, calc(var(--sl-tw) / -2)) 0; }
+.bui-slider[data-orientation="horizontal"] .bui-slider-mark[data-edge="end"] { translate: min(-50%, calc(-100% + var(--sl-tw) / 2)) 0; }
+.bui-slider[data-orientation="horizontal"] .bui-slider-mark[data-edge="start"]:dir(rtl) { translate: min(50%, calc(var(--sl-tw) / 2)) 0; }
+.bui-slider[data-orientation="horizontal"] .bui-slider-mark[data-edge="end"]:dir(rtl) { translate: max(50%, calc(100% - var(--sl-tw) / 2)) 0; }
+
+/* The line look (data-variant="line"), for rows and panels with little room:
+   the bed becomes a 4px rail in the middle of a thumb-high box. The ringed
+   thumb is a true circle, so it keeps rounded-full; the grip thumb takes the
+   height rule like every other tile. */
+.bui-slider[data-variant="line"] .bui-slider-track,
+.bui-slider[data-variant="line"]:not([data-disabled]) .bui-slider-track:hover {
+  background-color: transparent;
+}
+.bui-slider[data-variant="line"] .bui-slider-bed {
+  background-color: var(--sl-bed);
+  transition: background-color var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+}
+.bui-slider[data-variant="line"]:not([data-disabled]) .bui-slider-track:hover .bui-slider-bed {
+  background-color: var(--sl-bed-hover);
+}
+.bui-slider-thumb-line.rounded-full { border-radius: 9999px; }
+@media (prefers-reduced-motion: reduce) {
+  .bui-slider[data-variant="line"] .bui-slider-bed { transition: none; }
+}

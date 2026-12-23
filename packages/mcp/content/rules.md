@@ -112,7 +112,7 @@ like the rest of the system, in light and dark.
   top bar unless the reference has one; only what changed moves.
 - Follow a reference's layout pattern and contrast, never its colours.
 
-## 7a. UX rules (principles U2 to U8)
+## 7a. UX rules (principles U2 to U12)
 
 - **Selected mark at the end.** In menus, pickers and lists the icon and label
   start at the same place on every row; the tick goes at the end of the row.
@@ -128,6 +128,23 @@ like the rest of the system, in light and dark.
 - **Keep the reference's density.** Same information, order and number of
   controls; no extra labels, captions, sections or a card around each
   control. Section headers stay small headings with a chevron.
+- **The slider fits its space.** `Slider` and `RangeSlider` have two looks.
+  The soft, thick track is the first choice wherever there is room. In a
+  column under 12rem wide it turns into the thin line by itself (`variant`
+  stays `auto`). Set `variant="line"` in rows of 40px or less (toolbars,
+  player bars, table cells) and under charts or timelines, where a thick bar
+  reads as data. One look per group.
+- **A list's title is dimmer than its rows** (`text-nav-heading` over
+  `text-nav-item` in a side bar). When two levels look alike, dim the quieter
+  one; never turn every row pure white or black. Only the current row is
+  `text-fg`.
+- **One height scale, one line.** Controls are 40, 36 or 24px tall, selected
+  ones included. Every box has one 1px edge, never two and never a thinner one.
+- **Whole previews.** A chart or component is never cropped in its card.
+- **Uploads show the file:** the thumbnail inside its tile, the progress round
+  the edge on top, the percent over a soft gradient, both gone when done.
+- **A changed component is checked where it is used:** every screen, in light
+  and dark, not only its own page.
 
 ## 8. Ask first, check after
 

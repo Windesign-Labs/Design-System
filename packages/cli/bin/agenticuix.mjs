@@ -828,7 +828,7 @@ looks right. If you notice you skipped a step, say so plainly and redo it.
    \`border-line\`, \`accent-600\`): no hex, no Tailwind palette classes
    (\`bg-zinc-900\`), no \`dark:\`, no \`p-[13px]\`-style values. Cards and
    columns are \`<Card variant="framed">\` with \`<CardPanel>\` inside.
-5. **UX rules** (principles U2 to U8):
+5. **UX rules** (principles U2 to U12):
    - **Selected mark at the end.** In menus, pickers and lists the icon and
      label start at the same place on every row; the tick goes at the end of
      the row, never in front of the icon.
@@ -851,6 +851,18 @@ looks right. If you notice you skipped a step, say so plainly and redo it.
      chevron, not full-width bordered buttons. Compare yours with the
      reference side by side: if yours has more boxes or more lines per
      control, it fails.
+   - **The slider fits its space.** \`Slider\` is the thick soft track where
+     there is room and turns into a thin line by itself in narrow columns.
+     Set \`variant="line"\` in rows of 40px or less, in table cells and under
+     charts. One look per group.
+   - **A list's title is dimmer than its rows.** Dim the quieter one; never
+     turn every row pure white or black. Only the current row is
+     \`text-fg\`.
+   - **One size, one line.** Controls are 40, 36 or 24px tall, the selected
+     one included; every box has one 1px edge.
+   - **Whole previews.** A chart or component is never cropped in its card.
+   - **Changed something shared?** Open every screen that uses it, in light
+     and dark, and make it fit there too.
 6. **Gate.** \`npx agenticuix@latest lint\` must print 0 issues before you
    show anything. Fix findings by rebuilding with components, never by
    hiding them.`;
