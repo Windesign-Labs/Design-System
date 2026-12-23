@@ -4,7 +4,9 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
-## Unreleased
+## 0.4.1 (2026-12-23)
+
+Two slider looks, the rules where every agent reads them, and new checks.
 
 - `Slider` and `RangeSlider`: two looks. The soft track stays the first
   choice; the thin line is back for tight places. `variant="auto"` (default)
