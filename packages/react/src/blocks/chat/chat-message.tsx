@@ -110,7 +110,7 @@ function CodeFence({ block, onOpen }: { block: ChatCodeBlock; onOpen?: (block: C
         </span>
       </figcaption>
       <pre className="overflow-x-auto p-3 font-code text-body-sm text-fg">
-        <code>{block.code}</code>
+        <code className="font-code">{block.code}</code>
       </pre>
     </figure>
   );

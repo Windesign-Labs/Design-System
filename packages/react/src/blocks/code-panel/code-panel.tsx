@@ -112,7 +112,7 @@ export function CodePanel({ files, selectedFile, onSelectedFileChange, onClose, 
       {files.map((file) => (
         <TabPanel key={file.name} id={file.name} className={cx("min-h-0 flex-1 overflow-auto", focusRing)}>
           <pre className="py-3 font-code text-body-sm leading-6 text-fg">
-            <code className="grid grid-cols-[auto_1fr]">
+            <code className="font-code grid grid-cols-[auto_1fr]">
               {file.code.split("\n").map((line, i) => (
                 <span key={i} className="contents">
                   <span aria-hidden className="ps-3 pe-4 text-end text-fg-secondary tabular-nums select-none">
