@@ -6,6 +6,10 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- Pro blocks for AI products: `WorkflowBuilder`, `PromptStudio`, `ModelArena`,
+  `EvalSuite`, `AskData`, `DocumentExtract`, `RedactionPreview` and
+  `CostCalculator`.
+- `CodeBlock` with `wrap` now wraps. Long lines used to run off a narrow card.
 - Pro screens: `CrmContacts`, `TeamDirectory`, `ProductCatalog`, `HelpCenter`,
   `TradingDesk`, `RoadmapPlanner` and `ApiDocs`, on one shared shell.
 - `CandlestickChartCard`: the candles are drawn as candles again. The volume

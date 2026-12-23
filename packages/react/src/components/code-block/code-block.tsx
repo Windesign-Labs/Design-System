@@ -53,7 +53,7 @@ export function CodeBlock({ code, language, title, showLineNumbers = false, high
         className={cx("scrollbar-thin overflow-auto py-3 font-code text-body-sm text-fg", wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre", focusRingNative, "focus-visible:-outline-offset-2")}
       >
         {children ?? (
-          <code className="font-code block min-w-max">
+          <code className={cx("font-code block", !wrap && "min-w-max")}>
             {lines.map((line, i) => (
               <span
                 key={i}
