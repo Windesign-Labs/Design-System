@@ -98,6 +98,7 @@ import { TEMPLATES, TemplateFrame, TemplatePreview } from "./templates-demos";
 import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-demos";
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES, portrait } from "./display-demos";
+import { ACCOUNT_ENTRIES } from "./account-demos";
 import { CONTROL_ENTRIES } from "./control-demos";
 import { MORE_ENTRIES } from "./more-demos";
 import { SliderGallery, SliderPreview } from "./slider-demos";
@@ -1712,6 +1713,7 @@ export const CATALOG: CatalogEntry[] = [
   ...DATA_DISPLAY_ENTRIES,
   ...LAYOUT_ENTRIES,
   ...DATE_ENTRIES,
+  ...ACCOUNT_ENTRIES,
   ...CONTROL_ENTRIES,
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
