@@ -4,6 +4,17 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
+## Unreleased
+
+- Nine new free controls: `SplitButton`, `TagInput`, `ScrubField` (drag, type
+  or do a sum), `RulerSlider`, `HistogramRange`, `ExpandableText`,
+  `ReactionBar`, `ReorderList` (drag or arrow keys) and `ConfirmButton`.
+- Pro charts: connected scatter, slope, ridgeline, beeswarm, horizon, small
+  multiples, line replay and cohort retention.
+- Pro blocks: `PlanPicker`, `TeamMembers`, `ApiKeys` and `SetupChecklist`.
+- Pro screens: `SupportDesk` and `InvoiceEditor`.
+- `tools/height-check` also checks demos that are not on the replay stage.
+
 ## 0.4.1 (2026-12-23)
 
 Two slider looks, the rules where every agent reads them, and new checks.
