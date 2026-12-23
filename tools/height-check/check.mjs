@@ -41,9 +41,10 @@ function agentSlugs() {
 
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : agentSlugs();
 
+// Agent demos sit on a replay stage; every other demo sits straight in the page's preview frame.
 // Runs in the page: samples the demo's card and its visible leaves after every frame.
 const SAMPLER = async ({ ms }) => {
-  const stage = [...document.querySelectorAll("div.rounded-panel.bg-sunken")].find((d) => d.style.minHeight);
+  const stage = [...document.querySelectorAll("div.rounded-panel.bg-sunken")].find((d) => d.style.minHeight) ?? document.querySelector(".site-preview > div:last-child");
   if (!stage) return { err: "no stage" };
   const root = [...stage.children].find((c) => !(c.tagName === "BUTTON" && /Replay/.test(c.textContent || "")));
   if (!root) return { err: "no root" };
@@ -144,7 +145,7 @@ const SAMPLER = async ({ ms }) => {
 
 async function controls(page) {
   return page.evaluate(() => {
-    const stage = [...document.querySelectorAll("div.rounded-panel.bg-sunken")].find((d) => d.style.minHeight);
+    const stage = [...document.querySelectorAll("div.rounded-panel.bg-sunken")].find((d) => d.style.minHeight) ?? document.querySelector(".site-preview > div:last-child");
     if (!stage) return [];
     const els = [...stage.querySelectorAll("button, [role=radio], [role=tab], [role=checkbox], [role=switch], [role=option], label:has(input[type=radio])")]
       .filter((e) => !/Replay/.test(e.textContent || "") && e.getBoundingClientRect().width > 0 && !e.closest("[aria-hidden=true]") && !(e.hasAttribute("disabled") || e.getAttribute("aria-disabled") === "true" || e.hasAttribute("data-disabled")));
@@ -185,7 +186,8 @@ for (const slug of slugs) {
       if (!list.length) break;
       const name = list[0];
       seen.add(name);
-      const stage = page.locator("div.rounded-panel.bg-sunken").first();
+      const replay = page.locator("div.rounded-panel.bg-sunken[style*=min-height]");
+      const stage = (await replay.count()) ? replay.first() : page.locator(".site-preview > div:last-child");
       const byText = stage.locator("button, [role=radio], [role=tab], [role=checkbox], [role=switch], [role=option], label:has(input[type=radio])").filter({ hasText: name.length > 1 ? name : undefined }).first();
       const byLabel = stage.locator(`[aria-label="${name.replace(/"/g, '\\"')}"]`).first();
       const target = (await byLabel.count()) ? byLabel : byText;

@@ -1,4 +1,4 @@
-import { ArcDiagramCard, BarRaceChartCard, BoxPlotChartCard, BulletChartCard, CandlestickChartCard, ColumnChartCard, DependencyWheelCard, DrilldownChartCard, DumbbellChartCard, GanttChartCard, GaugeChartCard, HistogramChartCard, ItemChartCard, LiveChartCard, LollipopChartCard, MultiAxisChartCard, MultiLineChartCard, NegativeAreaChartCard, NetworkGraphCard, OrgChartCard, PackedBubbleChartCard, ParallelCoordinatesCard, ParetoChartCard, PolarChartCard, PopulationPyramidCard, PyramidChartCard, RangeChartCard, SemiDonutChartCard, SparklineTableCard, StreamgraphChartCard, SunburstChartCard, TimeSeriesChartCard, TimelineChartCard, TreemapChartCard, VariablePieChartCard, VariwideChartCard, VennChartCard, WaterfallChartCard, WordCloudCard } from "@agenticuix/react";
+import { ConnectedScatterCard, SlopeChartCard, RidgelineChartCard, BeeswarmChartCard, HorizonChartCard, SmallMultiplesCard, LineReplayCard, CohortRetentionCard, ArcDiagramCard, BarRaceChartCard, BoxPlotChartCard, BulletChartCard, CandlestickChartCard, ColumnChartCard, DependencyWheelCard, DrilldownChartCard, DumbbellChartCard, GanttChartCard, GaugeChartCard, HistogramChartCard, ItemChartCard, LiveChartCard, LollipopChartCard, MultiAxisChartCard, MultiLineChartCard, NegativeAreaChartCard, NetworkGraphCard, OrgChartCard, PackedBubbleChartCard, ParallelCoordinatesCard, ParetoChartCard, PolarChartCard, PopulationPyramidCard, PyramidChartCard, RangeChartCard, SemiDonutChartCard, SparklineTableCard, StreamgraphChartCard, SunburstChartCard, TimeSeriesChartCard, TimelineChartCard, TreemapChartCard, VariablePieChartCard, VariwideChartCard, VennChartCard, WaterfallChartCard, WordCloudCard } from "@agenticuix/react";
 import { Fit } from "./blocks-demos";
 import type { CatalogEntry } from "./catalog";
 
@@ -10,6 +10,126 @@ import type { CatalogEntry } from "./catalog";
  */
 
 export const MORE_CHART_ENTRIES: CatalogEntry[] = [
+  {
+    slug: "connected-scatter-chart",
+    isNew: true,
+    name: "Connected Scatter",
+    group: "Charts",
+    summary: "Two measures joined in time order, with guide curves for equal totals; drag or play the months and the path morphs between series.",
+    imports: ["ConnectedScatterCard"],
+    aliases: ["Connected scatterplot", "Price volume", "Trajectory"],
+    preview: () => (
+      <Fit width={640} center>
+        <ConnectedScatterCard />
+      </Fit>
+    ),
+    demo: () => <ConnectedScatterCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "slope-chart",
+    isNew: true,
+    name: "Slope Chart",
+    group: "Charts",
+    summary: "Before and after for a short list; the biggest climb is lit, and labels never overlap.",
+    imports: ["SlopeChartCard"],
+    aliases: ["Before and after chart", "Slopegraph", "Rank change"],
+    preview: () => (
+      <Fit width={640} center>
+        <SlopeChartCard />
+      </Fit>
+    ),
+    demo: () => <SlopeChartCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "ridgeline-chart",
+    isNew: true,
+    name: "Ridgeline Chart",
+    group: "Charts",
+    summary: "How a measure is spread in each group, one ridge per row, with the median and middle half on hover.",
+    imports: ["RidgelineChartCard"],
+    aliases: ["Joyplot", "Density chart", "Distribution"],
+    preview: () => (
+      <Fit width={640} center>
+        <RidgelineChartCard />
+      </Fit>
+    ),
+    demo: () => <RidgelineChartCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "beeswarm-chart",
+    isNew: true,
+    name: "Beeswarm Chart",
+    group: "Charts",
+    summary: "Every record as a dot, packed without overlap; dots fly when the measure changes or the groups split.",
+    imports: ["BeeswarmChartCard"],
+    aliases: ["Dot plot", "Strip plot", "Distribution"],
+    preview: () => (
+      <Fit width={640} center>
+        <BeeswarmChartCard />
+      </Fit>
+    ),
+    demo: () => <BeeswarmChartCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "horizon-chart",
+    isNew: true,
+    name: "Horizon Chart",
+    group: "Charts",
+    summary: "Many series in little height: areas folded into bands, one pointer reading every row at once.",
+    imports: ["HorizonChartCard"],
+    aliases: ["Folded area", "Dense time series"],
+    preview: () => (
+      <Fit width={640} center>
+        <HorizonChartCard />
+      </Fit>
+    ),
+    demo: () => <HorizonChartCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "small-multiples",
+    isNew: true,
+    name: "Small Multiples",
+    group: "Charts",
+    summary: "One small chart per item with the average behind it, a shared crosshair, and a same or own scale.",
+    imports: ["SmallMultiplesCard"],
+    aliases: ["Trellis chart", "Facet grid", "Panel chart"],
+    preview: () => (
+      <Fit width={640} center>
+        <SmallMultiplesCard />
+      </Fit>
+    ),
+    demo: () => <SmallMultiplesCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "line-replay",
+    isNew: true,
+    name: "Line Replay",
+    group: "Charts",
+    summary: "A day that plays back: the line draws to the playhead and each moment appears as it passes.",
+    imports: ["LineReplayCard"],
+    aliases: ["Time replay", "Animated line chart", "Timeline playback"],
+    preview: () => (
+      <Fit width={640} center>
+        <LineReplayCard />
+      </Fit>
+    ),
+    demo: () => <LineReplayCard className="w-full max-w-3xl" />,
+  },
+  {
+    slug: "cohort-retention",
+    isNew: true,
+    name: "Cohort Retention",
+    group: "Charts",
+    summary: "Who stays, month by month, as a shaded table or as curves.",
+    imports: ["CohortRetentionCard"],
+    aliases: ["Retention table", "Cohort analysis", "Retention curve"],
+    preview: () => (
+      <Fit width={640} center>
+        <CohortRetentionCard />
+      </Fit>
+    ),
+    demo: () => <CohortRetentionCard className="w-full max-w-3xl" />,
+  },
   {
     slug: "multi-line-chart",
     isNew: true,
