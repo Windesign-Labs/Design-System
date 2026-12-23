@@ -9,7 +9,9 @@ import {
   MarketingDashboard,
   MedicalProfile,
   MultiAgentChat,
+  InvoiceEditor,
   ProjectBoard,
+  SupportDesk,
 } from "@agenticuix/react";
 import { Fit } from "./blocks-demos";
 
@@ -43,5 +45,7 @@ export const TEMPLATES = {
   FinanceDashboard,
   MarketingDashboard,
   MedicalProfile,
+  InvoiceEditor,
   ProjectBoard,
+  SupportDesk,
 };
