@@ -35,6 +35,10 @@ in the same pull request round:
 | Agents on the MCP server | `packages/mcp/content/rules.md` |
 | The automatic check | `packages/cli/bin/check.mjs` and `lint.mjs`: a rule a tool can see gets a check |
 
+What we have and what we still lack, compared with other libraries, is one list:
+`docs/library-coverage.md` in the Pro repo. Read it before building something new,
+and update its row when something is built.
+
 ## How we work
 
 1. Branch from the latest `main`. Never push to `main`, never force-push.

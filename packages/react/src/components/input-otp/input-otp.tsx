@@ -158,14 +158,14 @@ export function InputOtp({
       aria-describedby={noteId}
       // No `aria-invalid` here: `group` does not support it. Each box carries
       // its own, which is where a screen reader looks anyway.
-      className={cx("flex items-center gap-2", label == null && hint == null && !showError && className)}
+      className={cx("flex max-w-full items-center gap-2", label == null && hint == null && !showError && className)}
     >
       {Array.from({ length }, (_, index) => {
         const filled = code[index] ?? "";
         const gapBefore = groupEvery !== undefined && index > 0 && index % groupEvery === 0;
 
         return (
-          <div key={index} className={cx("flex items-center", gapBefore && "ms-3")}>
+          <div key={index} className={cx("flex min-w-0 items-center", gapBefore && "ms-3")}>
             <input
               ref={(node) => {
                 inputsRef.current[index] = node;
@@ -192,7 +192,8 @@ export function InputOtp({
                 // Each box is a small field drawn like Input: an inset ring that
                 // thickens to the focus colour, easing in (theme CSS gives every
                 // field the same transition).
-                "size-12 rounded-control-md text-center font-mono text-title-sm-strong tabular-nums",
+                // 48px wide where there is room; on a narrow card the boxes share the row.
+                "h-12 w-12 min-w-0 rounded-control-md text-center font-mono text-title-sm-strong tabular-nums",
                 "bg-surface text-fg shadow-raised ring ring-inset ring-line-field outline-none",
                 "transition-[box-shadow,background-color] duration-(--ds-motion-duration-moderate) ease-out motion-reduce:transition-none",
                 !isInvalid && "hover:not-focus:ring-line-field-hover focus:ring-emphasis focus:ring-focus",

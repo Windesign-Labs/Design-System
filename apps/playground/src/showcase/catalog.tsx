@@ -98,6 +98,8 @@ import { TEMPLATES, TemplateFrame, TemplatePreview } from "./templates-demos";
 import { ACTION_ENTRIES, NAVIGATION_ENTRIES, OVERLAY_ENTRIES } from "./overlay-demos";
 import { DATE_ENTRIES, FORM_ENTRIES, SELECTION_ENTRIES } from "./form-demos";
 import { DATA_DISPLAY_ENTRIES, FEEDBACK_ENTRIES, LAYOUT_ENTRIES, portrait } from "./display-demos";
+import { ACCOUNT_ENTRIES } from "./account-demos";
+import { CONTROL_ENTRIES } from "./control-demos";
 import { MORE_ENTRIES } from "./more-demos";
 import { SliderGallery, SliderPreview } from "./slider-demos";
 import { MORE_CHART_ENTRIES } from "./chart-entries";
@@ -148,7 +150,11 @@ import {
   StatCardsPreview,
 } from "./blocks-demos";
 import {
+  ApiKeys,
   AuthCard,
+  PlanPicker,
+  SetupChecklist,
+  TeamMembers,
   NotificationCenterDemo,
   ActivityRingsCard,
   AreaChartCard,
@@ -1127,6 +1133,66 @@ const BASE_CATALOG: CatalogEntry[] = [
     demo: () => <TableCardDemo />,
   },
   {
+    slug: "plan-picker",
+    isNew: true,
+    name: "Plan Picker",
+    group: "Blocks",
+    summary: "Plans with rolling prices, a confirm step that says what is due today, and a full comparison.",
+    imports: ["PlanPicker"],
+    aliases: ["pricing table", "billing plans", "upgrade", "plan comparison"],
+    preview: () => (
+      <Fit width={960}>
+        <PlanPicker />
+      </Fit>
+    ),
+    demo: () => <PlanPicker className="max-w-4xl" />,
+  },
+  {
+    slug: "team-members",
+    isNew: true,
+    name: "Team Members",
+    group: "Blocks",
+    summary: "Invite several people at once, set roles, watch the seats left and undo a removal.",
+    imports: ["TeamMembers"],
+    aliases: ["user management", "invite people", "roles", "seats"],
+    preview: () => (
+      <Fit width={680}>
+        <TeamMembers />
+      </Fit>
+    ),
+    demo: () => <TeamMembers className="max-w-2xl" />,
+  },
+  {
+    slug: "api-keys",
+    isNew: true,
+    name: "API Keys",
+    group: "Blocks",
+    summary: "Make a key that is shown once, tell keys apart by their last four, and revoke in the row.",
+    imports: ["ApiKeys"],
+    aliases: ["tokens", "developer settings", "secrets"],
+    preview: () => (
+      <Fit width={680}>
+        <ApiKeys />
+      </Fit>
+    ),
+    demo: () => <ApiKeys className="max-w-2xl" />,
+  },
+  {
+    slug: "setup-checklist",
+    isNew: true,
+    name: "Setup Checklist",
+    group: "Blocks",
+    summary: "First steps in a new account: one open at a time, and finished steps fold away.",
+    imports: ["SetupChecklist"],
+    aliases: ["onboarding checklist", "getting started", "progress"],
+    preview: () => (
+      <Fit width={480}>
+        <SetupChecklist />
+      </Fit>
+    ),
+    demo: () => <SetupChecklist className="max-w-md" />,
+  },
+  {
     slug: "notification-center",
     name: "Notification Center",
     group: "Blocks",
@@ -1605,6 +1671,28 @@ const BASE_CATALOG: CatalogEntry[] = [
     preview: () => <TemplatePreview template={TEMPLATES.ProjectBoard} />,
     demo: () => <TemplateFrame template={TEMPLATES.ProjectBoard} />,
   },
+  {
+    slug: "support-desk",
+    isNew: true,
+    name: "Support Desk",
+    group: "Templates",
+    summary: "A shared inbox: folders, queue, conversation and customer, with undo and keyboard moves.",
+    imports: ["SupportDesk"],
+    aliases: ["helpdesk", "shared inbox", "tickets", "customer support"],
+    preview: () => <TemplatePreview template={TEMPLATES.SupportDesk} />,
+    demo: () => <TemplateFrame template={TEMPLATES.SupportDesk} />,
+  },
+  {
+    slug: "invoice-editor",
+    isNew: true,
+    name: "Invoice Editor",
+    group: "Templates",
+    summary: "Write an invoice while the paper fills in beside it: drag lines, scrub prices, then send.",
+    imports: ["InvoiceEditor"],
+    aliases: ["invoice builder", "billing", "quote builder"],
+    preview: () => <TemplatePreview template={TEMPLATES.InvoiceEditor} />,
+    demo: () => <TemplateFrame template={TEMPLATES.InvoiceEditor} />,
+  },
 ];
 
 const groupIndex = (entry: CatalogEntry) => GROUPS.findIndex((g) => g.name === entry.group);
@@ -1625,6 +1713,8 @@ export const CATALOG: CatalogEntry[] = [
   ...DATA_DISPLAY_ENTRIES,
   ...LAYOUT_ENTRIES,
   ...DATE_ENTRIES,
+  ...ACCOUNT_ENTRIES,
+  ...CONTROL_ENTRIES,
   ...MORE_ENTRIES,
   ...NINE_ENTRIES,
   ...MORE_CHART_ENTRIES,

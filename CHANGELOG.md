@@ -6,9 +6,10 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## 0.5.0 (2026-12-23)
 
-Ten background effects move to Pro, the slider gets two looks, and the rules
-are where every agent reads them. A minor bump, because the effects left
-`@agenticuix/react`. 0.4.1 was never published.
+Ten background effects move to Pro, ten new free components arrive, the
+slider gets two looks, and the rules are where every agent reads them. A
+minor bump, because the effects left `@agenticuix/react`. 0.4.1 was never
+published.
 
 - **Breaking:** now Pro, and no longer in `@agenticuix/react`:
   `AuroraBackground`, `BackgroundBeams`, `DitherBackground`,
@@ -16,6 +17,20 @@ are where every agent reads them. A minor bump, because the effects left
   `RetroGrid` and `ShootingStars`. They were listed as Pro, but 0.4.0 still
   shipped them. Add them with a licence:
   `npx agenticuix@latest add aurora-background`.
+- Nine new free controls: `SplitButton`, `TagInput`, `ScrubField` (drag, type
+  or do a sum), `RulerSlider`, `HistogramRange`, `ExpandableText`,
+  `ReactionBar`, `ReorderList` (drag or arrow keys) and `ConfirmButton`.
+- Pro charts: connected scatter, slope, ridgeline, beeswarm, horizon, small
+  multiples, line replay and cohort retention.
+- Pro blocks: `PlanPicker`, `TeamMembers`, `ApiKeys` and `SetupChecklist`.
+- Pro screens: `SupportDesk` and `InvoiceEditor`.
+- `QrCode`, a new free component: drawn in the browser, nothing is sent out.
+- Pro account and billing blocks: `SecuritySettings`, `TwoFactorSetup`,
+  `RolesMatrix`, `BillingOverview`, `Checkout`, `CancelFlow`, `DomainSetup`,
+  `WebhookConsole`, `EnvVariables` and `UptimeStatus`.
+- `InputOtp`: the boxes share the row on a narrow card, so they no longer run
+  past its edge.
+- `tools/height-check` also checks demos that are not on the replay stage.
 - `Slider` and `RangeSlider` have a new default look: a soft, thick track
   with an inset knob, with steps, marks, three sizes and a vertical layout.
   The thin line of 0.4.0 stays for tight places. `variant="auto"` (default)
