@@ -4,8 +4,19 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 `@agenticuix/react`, `@agenticuix/mcp` and the `agenticuix` CLI (before 0.2.0:
 `@windesign-ds/*` and `windesign-ds`).
 
-## Unreleased
+## 0.5.0 (2026-12-23)
 
+Ten background effects move to Pro, ten new free components arrive, the
+slider gets two looks, and the rules are where every agent reads them. A
+minor bump, because the effects left `@agenticuix/react`. 0.4.1 was never
+published.
+
+- **Breaking:** now Pro, and no longer in `@agenticuix/react`:
+  `AuroraBackground`, `BackgroundBeams`, `DitherBackground`,
+  `FlickeringGrid`, `Hyperspeed`, `LightRays`, `LiquidBackground`, `Meteors`,
+  `RetroGrid` and `ShootingStars`. They were listed as Pro, but 0.4.0 still
+  shipped them. Add them with a licence:
+  `npx agenticuix@latest add aurora-background`.
 - Nine new free controls: `SplitButton`, `TagInput`, `ScrubField` (drag, type
   or do a sum), `RulerSlider`, `HistogramRange`, `ExpandableText`,
   `ReactionBar`, `ReorderList` (drag or arrow keys) and `ConfirmButton`.
@@ -20,16 +31,16 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 - `InputOtp`: the boxes share the row on a narrow card, so they no longer run
   past its edge.
 - `tools/height-check` also checks demos that are not on the replay stage.
-
-## 0.4.1 (2026-12-23)
-
-Two slider looks, the rules where every agent reads them, and new checks.
-
-- `Slider` and `RangeSlider`: two looks. The soft track stays the first
-  choice; the thin line is back for tight places. `variant="auto"` (default)
+- `Slider` and `RangeSlider` have a new default look: a soft, thick track
+  with an inset knob, with steps, marks, three sizes and a vertical layout.
+  The thin line of 0.4.0 stays for tight places. `variant="auto"` (default)
   picks the line under 12rem wide, or 8rem tall when vertical; set
-  `variant="line"` in low rows. `thumb="bar"` works again on the line. Wide
-  first and last marks no longer poke past the track.
+  `variant="line"` in low rows, or everywhere you want the old look.
+  `thumb="bar"` works on the line. The value now sits at the top right
+  (`showValue`); `showTooltip` still works.
+- `SideNavigation`: rows are a soft grey and a group's title is one step
+  dimmer (`text-nav-item`, `text-nav-heading`); only the current row is
+  full strength.
 - Menus open below their trigger and the selected tick sits at the end of the
   row. `KanbanBoard` columns show on the canvas in light.
 - CLI: `rules` prints every rule, `lint` is a free reuse gate, `init` writes
