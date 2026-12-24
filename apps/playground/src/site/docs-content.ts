@@ -253,11 +253,11 @@ The default accent is Cobalt (\`#2745F5\`). One ramp, \`accent-50\` to \`accent-
 
 \`\`\`tsx
 const { setAccent } = useTheme();
-setAccent("emerald"); // a preset
+setAccent("jade"); // a preset
 setAccent("#7c3aed"); // or any colour
 \`\`\`
 
-Presets are checked for readable button text in both modes. A custom colour is not, so the \`AccentPicker\` warns when white text on it would be hard to read.
+The presets are Cobalt, Azure, Teal, Jade, Orange, Magenta and Iris. White button text is 4.5:1 on Cobalt, Azure, Teal and Orange. Jade, Magenta and Iris are brighter brand colours, used as given: white text on them is 3.2:1, 4.0:1 and 4.3:1. A custom colour is not checked, so the \`AccentPicker\` warns when white text on it would be hard to read.
 
 The greys follow the accent. Every neutral (the page, surfaces, borders and text greys) carries a quarter tint of the accent's hue, so a green accent gives faintly green greys and an orange one faintly warm greys. It happens in the tokens: set the accent and the neutrals re-tint with it. A grey accent gives pure greys. Don't tint a surface yourself.
 

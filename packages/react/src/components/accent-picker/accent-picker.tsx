@@ -18,9 +18,9 @@ import { cx } from "../../utils/cx";
  * the theme's own accent (Cobalt). Reads and writes the accent through `useTheme()`, so it needs a
  * ThemeProvider above it.
  *
- * The presets are checked for readable button text and visible marks in both
- * themes. A custom colour isn't, so the picker says when white text on it
- * would be hard to read.
+ * The presets are chosen colours with visible marks in both themes (see
+ * `ACCENT_PRESETS` for the button text on each). A custom colour isn't
+ * checked, so the picker says when white text on it would be hard to read.
  */
 
 export interface AccentPickerProps {
