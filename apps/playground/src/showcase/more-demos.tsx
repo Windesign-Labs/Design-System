@@ -253,8 +253,9 @@ function ProseDemo() {
   return (
     <Prose dropCap className="w-full">
       <p>
-        Every screen starts from the same few choices. Soft blue-grey surfaces, near-black type and a single Cobalt accent keep the interface
-        calm, so the content leads. Corners are smooth squircles that grow with the size of the thing they round.
+        Every screen starts from the same few choices. Soft grey surfaces with a hint of the primary, near-black type and a single
+        accent keep the interface calm, so the content leads. Corners are smooth squircles that grow with the size of the thing they
+        round.
       </p>
       <h2>Why one typeface</h2>
       <p>

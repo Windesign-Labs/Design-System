@@ -1,8 +1,9 @@
 # Agentic DS
 
-A token-driven React design system in harbour blue: cool blue-grey neutrals, a
-clear harbour-blue accent, Inter for display and interface type, and soft
-rounded corners with pill buttons. It was
+A token-driven React design system: a Cobalt primary that can be re-pointed
+to any colour, neutral greys that carry a quarter tint of the primary's hue
+and follow it, Inter for display and interface type, and smooth squircle
+corners. It was
 set up according to the blueprint in [docs/blueprint](docs/blueprint/README.md)
 and started from BoardUI's free MIT components, which have since been re-themed;
 the rest is original work. What's in it:
