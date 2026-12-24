@@ -6,6 +6,12 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- `AccentPicker`: a hex code typed into the custom colour stays in the field.
+  It used to show the colour before it, because `setAccent` forced a render in
+  the middle of the field's own update; without a reveal origin it now joins
+  that update. The warning about a pale colour eases in under the swatches
+  instead of jumping the height.
+- The site's accent button offers a custom colour as well as the presets.
 - **The neutrals follow the primary, lightly.** The grey ramp (`color.paper.*`:
   the page, surfaces, borders and text greys) leaned blue whatever the
   primary was. It now carries a quarter of that tint and takes its hue from

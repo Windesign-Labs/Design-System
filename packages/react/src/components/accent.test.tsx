@@ -96,6 +96,23 @@ describe("AccentPicker", () => {
     expect(localStorage.getItem("test-accent")).toBeNull();
   });
 
+  it("keeps a typed custom colour in the hex field", async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider storageKey={null} accentStorageKey={null}>
+        <AccentPicker />
+        <Current />
+      </ThemeProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: /Custom/ }));
+    const hex = screen.getByRole("textbox", { name: "Hex" });
+    await user.clear(hex);
+    await user.type(hex, "#0f766e{Enter}");
+    expect(accent600()).toBe("#0F766E");
+    // The field shows the colour that was typed, not the one before it.
+    expect(hex).toHaveValue("#0F766E");
+  });
+
   it("restores a stored accent and warns about a pale custom one", () => {
     localStorage.setItem("test-accent", "#f5d76e");
     render(
@@ -105,6 +122,8 @@ describe("AccentPicker", () => {
     );
     expect(accent600()).toBe("#f5d76e");
     expect(screen.getAllByRole("radio").every((radio) => !(radio as HTMLInputElement).checked)).toBe(true);
-    expect(screen.getByText(/hard to read/)).toHaveAttribute("role", "status");
+    // Announced once, and shown under the swatches for people who see the page.
+    expect(screen.getByRole("status")).toHaveTextContent(/hard to read/);
+    expect(screen.getAllByText(/hard to read/)).toHaveLength(2);
   });
 });

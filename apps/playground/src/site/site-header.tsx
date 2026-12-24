@@ -66,7 +66,7 @@ export function AccentButton({ className }: { className?: string }) {
     <PopoverTrigger>
       <Button iconOnly variant="secondary" size="sm" leadingIcon={AccentDot} aria-label="Change accent colour" className={className} />
       <Popover title="Accent colour" placement="bottom end" className="w-max">
-        <AccentPicker showCustom={false} />
+        <AccentPicker />
       </Popover>
     </PopoverTrigger>
   );
