@@ -428,6 +428,10 @@
   --text-display-lg--line-height: var(--ds-text-display-lg-line-height);
   --text-display-lg--font-weight: var(--ds-text-display-lg-weight);
   --text-display-lg--letter-spacing: var(--ds-text-display-lg-tracking);
+  --text-display-xl: var(--ds-text-display-xl-size);
+  --text-display-xl--line-height: var(--ds-text-display-xl-line-height);
+  --text-display-xl--font-weight: var(--ds-text-display-xl-weight);
+  --text-display-xl--letter-spacing: var(--ds-text-display-xl-tracking);
   --text-title-md-strong: var(--ds-text-title-md-strong-size);
   --text-title-md-strong--line-height: var(--ds-text-title-md-strong-line-height);
   --text-title-md-strong--font-weight: var(--ds-text-title-md-strong-weight);

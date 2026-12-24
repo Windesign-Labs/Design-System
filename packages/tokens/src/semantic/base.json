@@ -492,6 +492,25 @@
         "$type": "dimension",
         "$value": "{font.tracking.headline}"
       }
+    },
+    "display-xl": {
+      "$description": "The one headline of a marketing page, on wide screens",
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.72}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{font.line-height.76}"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}"
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "{font.tracking.headline}"
+      }
     }
   },
   "motion": {

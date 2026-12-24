@@ -239,7 +239,7 @@ function SupportFor() {
 
 function Hero() {
   return (
-    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden pt-16 pb-6 sm:min-h-192">
+    <section aria-labelledby="hero" className="relative isolate flex min-h-176 items-center overflow-hidden pt-16 pb-6 sm:min-h-192 lg:pt-10">
       <ComponentWall />
       {/* The wall fades out towards the centre so the headline card reads, and into the page at the bottom. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-radial from-canvas from-15% via-canvas/60 via-40% to-transparent to-70% max-sm:bg-canvas/70 max-sm:bg-none" />
@@ -254,18 +254,25 @@ function Hero() {
             <span className="truncate">A design team of agents builds with you</span>
             <ArrowRightIcon aria-hidden className="size-4 shrink-0 transition-transform duration-(--ds-motion-duration-base) ease-out group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100" />
           </a>
-          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-28 text-center sm:px-10 sm:pt-14 sm:pb-36">
-            <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-balance text-fg sm:text-display-lg">
+          <CardPanel className="flex flex-col items-center gap-6 px-5 pt-10 pb-28 text-center sm:px-10 sm:pt-14 sm:pb-36 lg:pt-12">
+            <h1 id="hero" className="max-w-3xl text-display-md font-semibold tracking-tight text-fg sm:text-display-lg lg:text-display-xl">
               <span className="sr-only">Your agentic design system for {HERO_FOR.join(", ")}</span>
+              {/* Three lines: the name on two, then "for" and the kind of product. A phone is too
+                  narrow for that last line, so there "for" ends the second and the product stands alone. */}
               <span aria-hidden>
-                Your agentic design system for
-                {/* Each kind of product arrives as a swarm of particles that settles into the words. */}
+                <span className="block">Your agentic</span>
                 <span className="block">
+                  design system<span className="md:hidden"> for</span>
+                </span>
+                <span className="block">
+                  <span className="max-md:hidden">for </span>
+                  {/* Each kind of product arrives as a swarm of particles that settles into the words. */}
                   <ParticleWord words={HERO_FOR} className="text-fg-accent" />
                 </span>
               </span>
             </h1>
-            <p className="max-w-2xl text-body-lg text-pretty text-fg-secondary">
+            {/* Two lines of about the same length, never a long one over a short one. */}
+            <p className="max-w-2xl text-body-lg text-balance text-fg-secondary">
               {CATALOG.length} React components, charts and templates, and a team of agents that builds with them and checks every screen.
             </p>
             <div className="flex flex-wrap justify-center gap-3">

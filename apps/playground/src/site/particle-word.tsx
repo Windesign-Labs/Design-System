@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "@agenticuix/react";
 
 /**
@@ -85,6 +85,7 @@ function shuffle<T>(a: T[]) {
 export function ParticleWord({ words, className }: { words: string[]; className?: string }) {
   const [index, setIndex] = useState(0);
   const [still, setStill] = useState(false);
+  const [slot, setSlot] = useState<{ width: number; shrinking: boolean }>();
   const word = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const dots = useRef<{ list: Dot[]; W: number }>({ list: [], W: 0 });
@@ -98,6 +99,23 @@ export function ParticleWord({ words, className }: { words: string[]; className?
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // The phrase's own width. The space it takes eases to it, so words beside the phrase
+  // ("for …") glide to their new place when a longer or shorter phrase arrives. For a
+  // shorter one they wait until the old dots have left the place they move into.
+  useLayoutEffect(() => {
+    const el = word.current;
+    if (!el) return;
+    const measure = () =>
+      setSlot((was) => {
+        const width = el.offsetWidth;
+        return was?.width === width ? was : { width, shrinking: !!was && width < was.width };
+      });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [index, still]);
 
   // Reduced motion: a plain cross-fade every few seconds.
   useEffect(() => {
@@ -252,16 +270,27 @@ export function ParticleWord({ words, className }: { words: string[]; className?
   }, [index, still, words]);
 
   return (
-    <span aria-hidden className={cx("relative inline-block whitespace-nowrap", className)}>
-      {/* Animated, the type starts hidden and the loop above shows it; still, it simply cross-fades. */}
-      <span
-        ref={word}
-        key={still ? index : "word"}
-        className={cx("inline-block will-change-[opacity,filter]", still ? "animate-reveal opacity-100" : "opacity-0")}
-      >
-        {words[index]}
+    <span
+      aria-hidden
+      style={slot && { width: slot.width }}
+      data-shrinking={slot?.shrinking || undefined}
+      className={cx(
+        "inline-flex justify-center whitespace-nowrap transition-[width] duration-(--ds-motion-duration-reveal) ease-glide data-[shrinking]:delay-(--ds-motion-duration-hold) motion-reduce:transition-none",
+        className,
+      )}
+    >
+      {/* The phrase stays centred in the space while that eases, and the swarm is drawn around the phrase itself. */}
+      <span className="relative inline-block shrink-0">
+        {/* Animated, the type starts hidden and the loop above shows it; still, it simply cross-fades. */}
+        <span
+          ref={word}
+          key={still ? index : "word"}
+          className={cx("inline-block will-change-[opacity,filter]", still ? "animate-reveal opacity-100" : "opacity-0")}
+        >
+          {words[index]}
+        </span>
+        {!still && <canvas ref={canvas} className="pointer-events-none absolute" style={{ left: -BLEED, top: -BLEED }} />}
       </span>
-      {!still && <canvas ref={canvas} className="pointer-events-none absolute" style={{ left: -BLEED, top: -BLEED }} />}
     </span>
   );
 }
