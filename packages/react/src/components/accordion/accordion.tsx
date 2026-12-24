@@ -87,14 +87,16 @@ export function Disclosure({ title, children, level = 3, className, ...props }: 
           "h-(--disclosure-panel-height) overflow-clip transition-[height] duration-(--ds-motion-duration-move) ease-glide motion-reduce:transition-none",
         )}
       >
-        <div
-          className={cx(
-            "pb-5 text-body-md text-pretty text-fg-secondary",
-            "-translate-y-1 opacity-0 transition-[opacity,translate] duration-(--ds-motion-duration-move) ease-glide group-data-[expanded]:translate-y-0 group-data-[expanded]:opacity-100 motion-reduce:transition-none",
-            numbered && "ps-8",
-          )}
-        >
-          {children}
+        {/* The outer box keeps its place while the text slides. The panel measures it, so it opens to
+            the full height and doesn't add the slide's 4px at the end. */}
+        <div className={cx("pb-5 text-body-md text-pretty text-fg-secondary", numbered && "ps-8")}>
+          <div
+            className={cx(
+              "-translate-y-1 opacity-0 transition-[opacity,translate] duration-(--ds-motion-duration-move) ease-glide group-data-[expanded]:translate-y-0 group-data-[expanded]:opacity-100 motion-reduce:transition-none",
+            )}
+          >
+            {children}
+          </div>
         </div>
       </DisclosurePanel>
     </AriaDisclosure>
