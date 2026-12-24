@@ -20,6 +20,13 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
   gives pure greys. The default Cobalt look is the same hue with less blue in
   it. Lightness is unchanged, so contrast is as before. Browsers without
   relative colours keep the Cobalt-hued greys.
+- Hover stays light. The `ColorPicker` and `FillPicker` triggers are drawn as
+  fields, so they take the theme's field hover (a light accent edge and wash)
+  instead of an edge in the text colour. In dark a tertiary `Button` hovers
+  with a wash of the accent that lifts the surface under it, not a solid deep
+  accent block; light is unchanged.
+- `npx agenticuix check` has a new check, `hover-ink`: it fails a control whose
+  border, outline or ring turns the text colour on hover.
 - Pro blocks for AI products: `WorkflowBuilder`, `PromptStudio`, `ModelArena`,
   `EvalSuite`, `AskData`, `DocumentExtract`, `RedactionPreview` and
   `CostCalculator`.

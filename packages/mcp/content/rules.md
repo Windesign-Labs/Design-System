@@ -128,6 +128,10 @@ like the rest of the system, in light and dark.
   from what it sits on: `bg-sunken` on `bg-canvas` is the same colour in
   light. Use `Card variant="framed"` with `CardPanel`.
 - **Hover takes the control's shape.** Never a square hover fill.
+- **Hover stays light.** An edge never turns the text colour on hover (no
+  `hover:border-fg`). A field takes the theme's hover, a light accent edge
+  and wash; an outlined button keeps its edge and takes a soft fill; in dark
+  a tertiary button fills with a wash of the accent, not a deep accent block.
 - **One field, one edge.** A label and one `Input`, never an input inside a
   second bordered box.
 - **Keep the reference's density.** Same information, order and number of

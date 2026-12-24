@@ -177,8 +177,10 @@ export function ColorPicker({
         <AriaButton
           aria-label={showLabel ? undefined : label}
           className={cx(
-            "inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md border border-line-field bg-surface ps-1.5 pe-2 text-body-md-strong text-fg",
-            "transition-colors duration-(--ds-motion-duration-base) data-[hovered]:border-fg",
+            // A field, like Select: the theme gives every field one hover, a light accent edge and wash.
+            "inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md bg-surface ps-1.5 pe-2 text-body-md-strong text-fg shadow-raised ring ring-inset ring-line-field",
+            "transition-[background-color,box-shadow] duration-(--ds-motion-duration-base) data-[hovered]:ring-line-field-hover",
+            "data-[disabled]:cursor-not-allowed data-[disabled]:bg-surface-disabled data-[disabled]:text-fg-tertiary data-[disabled]:shadow-none",
             focusRing,
             className,
           )}

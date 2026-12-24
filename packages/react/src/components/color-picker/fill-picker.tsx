@@ -139,8 +139,9 @@ export function FillPicker({
     <DialogTrigger>
       <AriaButton
         className={cx(
-          "press-motion inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md border border-line-field bg-surface ps-1.5 pe-2 text-body-md-strong text-fg",
-          "data-[hovered]:bg-surface-hover",
+          // A field, like Select and ColorPicker: the theme gives every field one hover, a light accent edge and wash.
+          "press-motion inline-flex h-control-md cursor-pointer items-center gap-2 rounded-control-md bg-surface ps-1.5 pe-2 text-body-md-strong text-fg shadow-raised ring ring-inset ring-line-field",
+          "data-[hovered]:ring-line-field-hover",
           focusRing,
           className,
         )}
