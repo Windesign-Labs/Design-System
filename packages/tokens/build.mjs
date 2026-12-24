@@ -32,6 +32,33 @@ await build({
   },
 });
 
+// The neutrals follow the accent. Each `color.paper` step keeps its lightness and its
+// chroma and takes the hue of `--ds-color-accent-600`, so re-pointing the accent re-tints
+// every surface, border and text grey with it. The chroma fades to nothing as the accent
+// nears grey, so a grey accent gives grey neutrals. Browsers without relative colours keep
+// the plain values above, which carry the default accent's hue.
+const NEUTRAL_SUPPORTS = "color: oklch(from red 50% calc(0.01 * min(1, c * 20)) h)";
+const { color } = JSON.parse(await readFile(new URL("src/primitives/color.json", import.meta.url), "utf8"));
+const neutralSteps = Object.entries(color.paper)
+  .filter(([step]) => !step.startsWith("$"))
+  .map(([step, token]) => {
+    const match = /^oklch\(([\d.]+%) ([\d.]+) [\d.]+\)$/.exec(token.$value);
+    if (!match) throw new Error(`color.paper.${step} must be written as oklch(L% C H): ${token.$value}`);
+    return `    --ds-color-paper-${step}: oklch(from var(--ds-color-accent-600) ${match[1]} calc(${match[2]} * min(1, c * 20)) h);`;
+  });
+const neutralFollowsAccent = [
+  "",
+  "/* The neutrals follow the accent: each paper step keeps its lightness and chroma and takes the accent's hue. */",
+  `@supports (${NEUTRAL_SUPPORTS}) {`,
+  "  :root {",
+  ...neutralSteps,
+  "  }",
+  "}",
+  "",
+].join("\n");
+const basePath = new URL("dist/css/base.css", import.meta.url);
+await writeFile(basePath, (await readFile(basePath, "utf8")) + neutralFollowsAccent);
+
 const SELECTORS = { light: ':root, [data-theme="light"]', dark: '[data-theme="dark"]' };
 
 for (const theme of ["light", "dark"]) {

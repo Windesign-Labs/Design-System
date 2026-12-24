@@ -6,6 +6,14 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- **The neutrals follow the primary, lightly.** The grey ramp (`color.paper.*`:
+  the page, surfaces, borders and text greys) leaned blue whatever the
+  primary was. It now carries a quarter of that tint and takes its hue from
+  the primary: `--ds-color-paper-*` follow `--ds-color-accent-600`, so
+  `defaultAccent` or `setAccent` re-tints the greys too, and a grey primary
+  gives pure greys. The default Cobalt look is the same hue with less blue in
+  it. Lightness is unchanged, so contrast is as before. Browsers without
+  relative colours keep the Cobalt-hued greys.
 - Hover stays light. The `ColorPicker` and `FillPicker` triggers are drawn as
   fields, so they take the theme's field hover (a light accent edge and wash)
   instead of an edge in the text colour. In dark a tertiary `Button` hovers

@@ -1402,57 +1402,57 @@
     "paper": {
       "50": {
         "$type": "color",
-        "$value": "oklch(98.4% 0.006 252)"
+        "$value": "oklch(98.4% 0.0015 267)"
       },
       "100": {
         "$type": "color",
-        "$value": "oklch(95.8% 0.013 250)"
+        "$value": "oklch(95.8% 0.0032 267)"
       },
       "200": {
         "$type": "color",
-        "$value": "oklch(93.4% 0.017 249)"
+        "$value": "oklch(93.4% 0.0043 267)"
       },
       "300": {
         "$type": "color",
-        "$value": "oklch(87.2% 0.024 249)"
+        "$value": "oklch(87.2% 0.006 267)"
       },
       "400": {
         "$type": "color",
-        "$value": "oklch(76.5% 0.027 251)"
+        "$value": "oklch(76.5% 0.0067 267)"
       },
       "450": {
         "$type": "color",
-        "$value": "oklch(69% 0.027 252)"
+        "$value": "oklch(69% 0.0067 267)"
       },
       "500": {
         "$type": "color",
-        "$value": "oklch(62% 0.028 253)"
+        "$value": "oklch(62% 0.007 267)"
       },
       "600": {
         "$type": "color",
-        "$value": "oklch(49.5% 0.026 255)"
+        "$value": "oklch(49.5% 0.0065 267)"
       },
       "700": {
         "$type": "color",
-        "$value": "oklch(40% 0.023 257)"
+        "$value": "oklch(40% 0.0057 267)"
       },
       "800": {
         "$type": "color",
-        "$value": "oklch(30.5% 0.019 258)"
+        "$value": "oklch(30.5% 0.0047 267)"
       },
       "900": {
         "$type": "color",
-        "$value": "oklch(23.5% 0.016 259)"
+        "$value": "oklch(23.5% 0.004 267)"
       },
       "925": {
         "$type": "color",
-        "$value": "oklch(20% 0.014 259)"
+        "$value": "oklch(20% 0.0035 267)"
       },
       "950": {
         "$type": "color",
-        "$value": "oklch(16.5% 0.013 260)"
+        "$value": "oklch(16.5% 0.0032 267)"
       },
-      "$description": "Windesign neutrals: cool greys tinted towards blue. 950 is the ink in light and the page in dark."
+      "$description": "The neutrals: greys with a quarter-strength tint of the accent. Each step keeps its lightness and chroma and takes the accent's hue (267 here, the default Cobalt); the build adds a rule that makes the ramp follow --ds-color-accent-600 when it is re-pointed. 950 is the ink in light and the page in dark."
     },
     "terracotta": {
       "50": {

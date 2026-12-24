@@ -259,6 +259,8 @@ setAccent("#7c3aed"); // or any colour
 
 Presets are checked for readable button text in both modes. A custom colour is not, so the \`AccentPicker\` warns when white text on it would be hard to read.
 
+The greys follow the accent. Every neutral (the page, surfaces, borders and text greys) carries a quarter tint of the accent's hue, so a green accent gives faintly green greys and an orange one faintly warm greys. It happens in the tokens: set the accent and the neutrals re-tint with it. A grey accent gives pure greys. Don't tint a surface yourself.
+
 ## Framed cards
 
 The card style of the theme. A soft grey shell holds the title row; the content sits in a white inset panel.

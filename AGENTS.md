@@ -26,6 +26,15 @@ consumes them.
    A change asked for one theme stays in that theme: never carry a dark fix
    over to light, or a light fix to dark, unless it was asked for both. Before
    publishing, compare each theme with its last approved screenshot.
+   **Neutrals follow the primary, lightly.** Every grey (canvas, surfaces,
+   borders, text greys: the `color.paper.*` ramp) carries a quarter-strength
+   tint and takes its hue from the primary. It follows `--ds-color-accent-600`
+   by itself when the primary is re-pointed on `:root` (`ThemeProvider`,
+   `setAccent`): a green primary gives faintly green greys, a grey one pure
+   grey. So use the surface and text tokens and never tint a surface
+   yourself, never reach for another grey family (`slate`, `gray`, `zinc`),
+   and never raise the tint: a stronger one makes the surfaces read as
+   coloured.
    **One base colour in both themes.** The brand colour of an app (primary
    button, logo tile, hero card, selected marks) is the same accent step in
    light and dark: the `action-primary` tokens do this, so use them, or
@@ -138,7 +147,8 @@ consumes them.
     - **Layout:** follow a reference's layout pattern; no sticky top bar
       unless the reference has one; title and key numbers top left; one way to
       reach each place.
-    - **Colour:** neutral surfaces stepped by tone (surface order); one accent
+    - **Colour:** neutral surfaces stepped by tone (surface order), with a
+      quarter tint of the primary's hue that follows the primary (C2); one accent
       in three to five interactive places per screen, never a deep accent on a
       big area; chart series bright from `seriesColor(n)`, not accent shades;
       status as soft chips plus a word; three text levels. The accent, chart
