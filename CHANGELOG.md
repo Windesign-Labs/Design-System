@@ -6,9 +6,15 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- Pro blocks for public pages: `ComparisonTable`, `FaqSection`,
+  `ContactSection`, `TestimonialStage` and `SiteFooter`. And the playful ones:
+  `TicketStub`, `PrizeWheel`, `WalletCards`, `MediaPlayer`, `VoiceRecorder` and
+  `VoiceMode`.
 - Pro blocks for AI products: `WorkflowBuilder`, `PromptStudio`, `ModelArena`,
   `EvalSuite`, `AskData`, `DocumentExtract`, `RedactionPreview` and
   `CostCalculator`.
+- `Accordion` and `Disclosure`: a panel opens to its full height in one move.
+  It used to add the last 4px in a jump.
 - `CodeBlock` with `wrap` now wraps. Long lines used to run off a narrow card.
 - Pro screens: `CrmContacts`, `TeamDirectory`, `ProductCatalog`, `HelpCenter`,
   `TradingDesk`, `RoadmapPlanner` and `ApiDocs`, on one shared shell.
