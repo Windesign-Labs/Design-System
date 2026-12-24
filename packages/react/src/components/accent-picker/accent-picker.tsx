@@ -7,6 +7,7 @@ import { RefreshIcon } from "../../icons/generated/refresh";
 import { Button } from "../button/button";
 import { ColorPicker } from "../color-picker/color-picker";
 import { ACCENT_PRESETS, DEFAULT_ACCENT, contrastWithWhite, useTheme, type TransitionOrigin } from "../../foundations/theme";
+import { Expand } from "../../motion/expand";
 import { focusRing } from "../../recipes/focus-ring";
 import { cx } from "../../utils/cx";
 
@@ -45,6 +46,8 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
   const isPreset = ACCENT_PRESETS.some((p) => p.id === accent);
   const [custom, setCustom] = useState(isPreset ? "#2f6f8f" : accent);
   const contrast = !isPreset ? contrastWithWhite(accent) : 21;
+  const warning =
+    contrast < 4.5 ? `White text on this colour is hard to read (${contrast.toFixed(1)}:1). Pick a darker one so buttons stay legible.` : null;
 
   // A click animates from the pointer; a key press from the focused swatch.
   const origin = () => {
@@ -55,7 +58,7 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
 
   return (
     <div
-      className={cx("flex flex-col gap-3", className)}
+      className={cx("flex flex-col", className)}
       onPointerDownCapture={(event) => (pointer.current = { x: event.clientX, y: event.clientY })}
       onKeyDownCapture={() => (pointer.current = undefined)}
     >
@@ -104,11 +107,17 @@ export function AccentPicker({ showCustom = true, showReset = true, "aria-label"
           </Button>
         )}
       </div>
-      <p role="status" className={cx("text-body-sm", contrast < 4.5 ? "text-status-warning-text" : "sr-only")}>
-        {contrast < 4.5
-          ? `White text on this colour is hard to read (${contrast.toFixed(1)}:1). Pick a darker one so buttons stay legible.`
-          : `Accent: ${isPreset ? ACCENT_PRESETS.find((p) => p.id === accent)!.label : accent}`}
+      {/* One line for screen readers; the warning that people see eases in under the swatches. */}
+      <p role="status" className="sr-only">
+        {warning ?? `Accent: ${isPreset ? ACCENT_PRESETS.find((p) => p.id === accent)!.label : accent}`}
       </p>
+      <Expand open={warning !== null} stagger={false}>
+        {warning && (
+          <p aria-hidden className="pt-3 text-body-sm text-status-warning-text">
+            {warning}
+          </p>
+        )}
+      </Expand>
     </div>
   );
 }

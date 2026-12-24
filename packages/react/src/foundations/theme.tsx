@@ -299,11 +299,18 @@ export function ThemeProvider({
   const setAccent = useCallback(
     (next: AccentChoice, origin?: TransitionOrigin) => {
       const update = () => {
+        // Write the variables now, so the transition captures the new look.
         applyAccent(next);
         flushSync(() => setAccentState(next));
       };
       if (origin) startThemeTransition(update, origin);
-      else update();
+      else {
+        // No reveal: the variables are live at once, and the state joins the
+        // caller's own update. A render forced here would land in the middle of
+        // it (a hex field that is committing would show the colour before).
+        applyAccent(next);
+        setAccentState(next);
+      }
       onAccentChange?.(next);
     },
     [onAccentChange],
