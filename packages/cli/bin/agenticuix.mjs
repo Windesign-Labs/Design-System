@@ -828,6 +828,10 @@ looks right. If you notice you skipped a step, say so plainly and redo it.
    \`border-line\`, \`accent-600\`): no hex, no Tailwind palette classes
    (\`bg-zinc-900\`), no \`dark:\`, no \`p-[13px]\`-style values. Cards and
    columns are \`<Card variant="framed">\` with \`<CardPanel>\` inside.
+   The greys follow the primary: every neutral carries a quarter tint of the
+   primary's hue and re-tints by itself when \`defaultAccent\` or
+   \`setAccent\` changes it. Never tint a surface yourself, never use another
+   grey family, and never make the tint stronger.
 5. **UX rules** (principles U2 to U12):
    - **Selected mark at the end.** In menus, pickers and lists the icon and
      label start at the same place on every row; the tick goes at the end of
@@ -895,7 +899,8 @@ Before building any UI, follow the design-team rules in \`.windesign/rules/\`:
    are part of it: skip the ones already answered. Save the answers there.
 2. **Reuse**: the strict build steps above, \`npx agenticuix lint\` at 0.
 3. **Design principles** in \`.windesign/rules/principles.md\`: neutral
-   surfaces stepped by tone, one accent in few places, bright chart colours,
+   surfaces stepped by tone, with a quarter tint of the primary that follows
+   it, one accent in few places, bright chart colours,
    soft status chips, no sticky top bar unless a reference has one.
 4. **Motion** follows \`.windesign/rules/motion.md\`: tokens only, reduced motion.
 5. **After every deploy** run \`npx agenticuix check <url>\` and fix every
