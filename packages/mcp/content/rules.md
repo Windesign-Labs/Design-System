@@ -46,6 +46,11 @@ like the rest of the system, in light and dark.
   Use the `action-primary` tokens or `accent-600`; never a darker step in
   light and a brighter one in dark. Data and status hues stay the same too;
   only surfaces, text and soft tints change with the theme.
+- The greys follow the primary, lightly: every neutral (canvas, surfaces,
+  borders, text greys) carries a quarter tint of the primary's hue and
+  re-tints by itself when `defaultAccent` or `setAccent` changes the primary.
+  A grey primary gives pure greys. Never tint a surface yourself, never use
+  another grey family, and never make the tint stronger.
 - Text: `text-fg`, `text-fg-secondary`, `text-fg-tertiary`,
   `text-fg-disabled`, and `text-on-action` on filled buttons.
 - Borders: `border-line`, `border-line-control`; focus: `outline-focus`.
@@ -105,7 +110,7 @@ like the rest of the system, in light and dark.
 
 - Read `get_design_principles` before laying out a screen. In short:
   neutral surfaces stepped by tone (canvas, card shell, sunken panel,
-  control); one accent in three to five interactive places per screen, never
+  control), carrying a quarter tint of the primary's hue; one accent in three to five interactive places per screen, never
   a deep accent on a big area; chart series from `seriesColor(n)`, bright in
   both themes; status as soft chips plus a word; three text levels; accent, chart and
   status colours identical in light and dark (only neutrals change); no sticky

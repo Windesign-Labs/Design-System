@@ -17,7 +17,10 @@ import { cx } from "../utils/cx";
  * It also owns the accent: one `--ds-color-accent-50…950` ramp that every
  * interactive mark reads (checked controls, switches, sliders, focus rings,
  * selections, the primary button in dark mode). Pick a preset, or any colour,
- * with `setAccent`; status and chart colours deliberately stay put.
+ * with `setAccent`; status and chart colours deliberately stay put. The
+ * neutral greys follow it in the tokens: each carries a quarter tint of the
+ * accent's hue, so re-pointing the accent re-tints surfaces, borders and text
+ * greys with it (a grey accent gives pure greys).
  *
  * Changes to either can animate: pass the point they came from (a click) and
  * the new look spreads out from it in a circle. Without the View Transitions

@@ -112,6 +112,14 @@ adds to it rather than repeating it.
 - A tinted canvas or card shell (a blue cast) makes the whole page look
   dull. Keep neutrals neutral unless the brand asks for a tint, and then keep
   it under the "dash of primary" level (5–15% overlay, Kuleszo).
+- **Our neutrals (owner's decision, Dec 2026).** The grey ramp used to lean
+  blue at full strength, so a green or orange primary sat on blue-grey
+  surfaces. Tints of the primary at 100%, 60%, 40%, 25% and 12% of that
+  strength, and a pure grey, were compared on a real screen in light and
+  dark. **25% was chosen**: the primary's hue is felt, not seen, and an
+  orange primary does not turn dark surfaces brown. The ramp takes its hue
+  from the primary and follows it when the primary changes; a grey primary
+  gives pure greys. Nothing is tinted by hand (principles C2).
 - Our version of this is the **surface order** rule (team.md, AGENTS.md rule
   2, principles C1): page `bg-canvas`. In light, framed card shells keep
   `bg-muted` with white `bg-surface` panels inside. In dark, card shells are

@@ -10,7 +10,9 @@ session needs to know about the project.
 **Agentic DS** (https://agenticds.dev) is a React design system for product
 teams and AI coding agents: tokens, styles, components, an MCP server and a
 CLI, with a free tier and a paid Pro tier. There is one theme, the Smooth
-design theme, in light and dark, with the Cawar squircle shape.
+design theme, in light and dark, with the Cawar squircle shape. The primary
+is Cobalt by default and can be re-pointed; the neutral greys carry a
+quarter tint of the primary's hue and follow it (AGENTS.md rule 2).
 
 - `packages/tokens`: design tokens (source in `src/`, built CSS in `dist/`).
 - `packages/styles`: the Tailwind v4 theme, `theme-smooth.css` and the shape
