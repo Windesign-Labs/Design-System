@@ -1353,6 +1353,194 @@
       },
       "$description": "The accent before Windesign went blue: a muted teal. Kept as an accent choice. Buttons sit on 700 in light; marks, rings and fills on 600."
     },
+    "azure": {
+      "$description": "Accent choice: a clear blue. 600 is the brand colour as given (#0271E0); white button text on it is 4.7:1.",
+      "50": {
+        "$type": "color",
+        "$value": "oklch(97.2% 0.012 255.8)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(94% 0.028 255.8)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(89% 0.054 255.8)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(81.5% 0.094 255.8)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(72.5% 0.143 255.8)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(64% 0.172 255.8)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0271e0"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(49% 0.166 255.8)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(42.5% 0.144 255.8)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(37.5% 0.118 255.8)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(28% 0.08 255.8)"
+      }
+    },
+    "jade": {
+      "$description": "Accent choice: a bright green. 600 is the brand colour as given (#03A665), so white button text on it is 3.2:1, below the 4.5:1 the darker presets keep. 700 and darker pass 4.5:1.",
+      "50": {
+        "$type": "color",
+        "$value": "oklch(97.9% 0.021 157)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(95% 0.05 157)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(90.5% 0.09 157)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(84.5% 0.135 157)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(77% 0.165 157)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(70.5% 0.165 157)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#03a665"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(52% 0.124 157)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(45.5% 0.108 157)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(38.5% 0.088 157)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(26.5% 0.058 157)"
+      }
+    },
+    "magenta": {
+      "$description": "Accent choice: a hot magenta. 600 is the brand colour as given (#EB10B7), so white button text on it is 4.0:1, below the 4.5:1 the darker presets keep. 700 and darker pass 4.5:1.",
+      "50": {
+        "$type": "color",
+        "$value": "oklch(97.4% 0.015 341.8)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(95% 0.032 341.8)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(90.1% 0.066 341.8)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(83% 0.125 341.8)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(75.5% 0.19 341.8)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(69.5% 0.235 341.8)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#eb10b7"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(54% 0.232 341.8)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(46.5% 0.2 341.8)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(40% 0.162 341.8)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(28.8% 0.118 341.8)"
+      }
+    },
+    "iris": {
+      "$description": "Accent choice: a bright violet. 600 is the brand colour as given (#8E54FF), so white button text on it is 4.3:1, just below the 4.5:1 the darker presets keep. 700 and darker pass 4.5:1.",
+      "50": {
+        "$type": "color",
+        "$value": "oklch(96.9% 0.016 293.5)"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "oklch(94.3% 0.029 293.5)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "oklch(89.4% 0.055 293.5)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "oklch(81.5% 0.102 293.5)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "oklch(73.5% 0.15 293.5)"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "oklch(66.5% 0.197 293.5)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#8e54ff"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "oklch(52.5% 0.262 293.5)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "oklch(45% 0.235 293.5)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "oklch(38.5% 0.19 293.5)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "oklch(28.5% 0.142 293.5)"
+      }
+    },
     "accent": {
       "50": {
         "$type": "color",

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AccentPicker } from "./accent-picker/accent-picker";
-import { ThemeProvider, accentVariables, applyAccent, contrastWithWhite, startThemeTransition, useTheme } from "../foundations/theme";
+import { ACCENT_PRESETS, ThemeProvider, accentVariables, applyAccent, contrastWithWhite, startThemeTransition, useTheme } from "../foundations/theme";
 
 const root = document.documentElement;
 const accent600 = () => root.style.getPropertyValue("--ds-color-accent-600");
@@ -23,6 +23,17 @@ describe("accent helpers", () => {
     expect(accentVariables("blue")!["--ds-color-accent-600"]).toBe("var(--ds-color-blue-600)");
     expect(accentVariables("orange")!["--ds-color-accent-600"]).toBe("var(--ds-color-orange-700)");
     expect(accentVariables("orange")!["--ds-color-accent-950"]).toBe("var(--ds-color-orange-950)");
+  });
+
+  it("offers the seven presets, and still resolves the ones it no longer offers", () => {
+    expect(ACCENT_PRESETS.filter((p) => !p.hidden).map((p) => p.id)).toEqual(["cobalt", "azure", "teal", "jade", "orange", "magenta", "iris"]);
+    // The four brand colours sit on 600 of their own ramp, exactly as given.
+    for (const id of ["azure", "jade", "magenta", "iris"]) expect(accentVariables(id)!["--ds-color-accent-600"]).toBe(`var(--ds-color-${id}-600)`);
+    // A stored choice from before still gets its colour.
+    expect(accentVariables("emerald")!["--ds-color-accent-600"]).toBe("var(--ds-color-emerald-700)");
+    expect(accentVariables("purple")!["--ds-color-accent-600"]).toBe("var(--ds-color-purple-600)");
+    expect(accentVariables("pink")!["--ds-color-accent-600"]).toBe("var(--ds-color-pink-700)");
+    expect(accentVariables("sky")!["--ds-color-accent-600"]).toBe("var(--ds-color-sky-700)");
   });
 
   it("builds a custom ramp around the colour", () => {
@@ -84,11 +95,11 @@ describe("AccentPicker", () => {
     expect(screen.getByRole("radio", { name: "Cobalt" })).toBeChecked();
     expect(screen.getByRole("button", { name: /Reset/ })).toBeDisabled();
 
-    await user.click(screen.getByRole("radio", { name: "Purple" }));
-    expect(screen.getByRole("radio", { name: "Purple" })).toBeChecked();
-    expect(accent600()).toBe("var(--ds-color-purple-600)");
-    expect(localStorage.getItem("test-accent")).toBe("purple");
-    expect(screen.getByText("Accent: Purple")).toHaveAttribute("role", "status");
+    await user.click(screen.getByRole("radio", { name: "Iris" }));
+    expect(screen.getByRole("radio", { name: "Iris" })).toBeChecked();
+    expect(accent600()).toBe("var(--ds-color-iris-600)");
+    expect(localStorage.getItem("test-accent")).toBe("iris");
+    expect(screen.getByText("Accent: Iris")).toHaveAttribute("role", "status");
 
     await user.click(screen.getByRole("button", { name: /Reset/ }));
     expect(screen.getByText("cobalt")).toBeInTheDocument();

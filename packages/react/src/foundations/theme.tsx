@@ -53,22 +53,31 @@ export interface AccentPreset {
   hidden?: boolean;
   /**
    * Steps to darken by (0 or 100), so text on the 600 stop stays readable.
-   * Every preset is checked for 4.5:1 button text and 3:1 marks and rings in
-   * both themes.
+   * Marks and rings are 3:1 on a surface in both themes for every preset.
+   * White button text is 4.5:1 on Cobalt, Azure, Teal and Orange. Jade,
+   * Magenta and Iris are brand colours used exactly as given, so it is 3.2:1,
+   * 4.0:1 and 4.3:1 on them; their 700 step and darker pass 4.5:1
+   * (`packages/tokens/tests/accent-ramps.test.ts`).
    */
   shift: 0 | 100;
 }
 
 export const ACCENT_PRESETS: AccentPreset[] = [
-  // Shown in the picker, in hue order: each is a clear, separate colour that keeps white button text readable.
+  // Shown in the picker: each is a clear, separate colour. Azure, Jade, Magenta and Iris sit on their own
+  // ramps in the tokens, with the brand colour on 600 exactly as given.
   { id: "cobalt", label: "Cobalt", hue: "cobalt", shift: 0 },
-  { id: "sky", label: "Sky", hue: "sky", shift: 100 },
+  { id: "azure", label: "Azure", hue: "azure", shift: 0 },
   { id: "teal", label: "Teal", hue: "teal", shift: 100 },
-  { id: "emerald", label: "Emerald", hue: "emerald", shift: 100 },
+  { id: "jade", label: "Jade", hue: "jade", shift: 0 },
   { id: "orange", label: "Orange", hue: "orange", shift: 100 },
-  { id: "pink", label: "Pink", hue: "pink", shift: 100 },
-  { id: "purple", label: "Purple", hue: "purple", shift: 0 },
+  { id: "magenta", label: "Magenta", hue: "magenta", shift: 0 },
+  { id: "iris", label: "Iris", hue: "iris", shift: 0 },
   // Not offered any more (near twins of the ones above, or a status hue): kept, so a stored choice still resolves.
+  // Sky, Emerald, Pink and Purple made way for Azure, Jade, Magenta and Iris.
+  { id: "sky", label: "Sky", hue: "sky", shift: 100, hidden: true },
+  { id: "emerald", label: "Emerald", hue: "emerald", shift: 100, hidden: true },
+  { id: "pink", label: "Pink", hue: "pink", shift: 100, hidden: true },
+  { id: "purple", label: "Purple", hue: "purple", shift: 0, hidden: true },
   { id: "harbor", label: "Harbor", hue: "harbor", shift: 0, hidden: true },
   { id: "lagoon", label: "Lagoon", hue: "lagoon", shift: 0, hidden: true },
   { id: "terracotta", label: "Terracotta", hue: "terracotta", shift: 0, hidden: true },

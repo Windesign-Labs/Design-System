@@ -6,6 +6,14 @@ All packages are versioned together: `@agenticuix/tokens`, `@agenticuix/styles`,
 
 ## Unreleased
 
+- **Four new accent presets.** Azure (`#0271E0`), Jade (`#03A665`), Magenta
+  (`#EB10B7`) and Iris (`#8E54FF`) take the place of Sky, Emerald, Pink and
+  Purple in the `AccentPicker`. Each has its own ramp in the tokens
+  (`color.azure.*`, `color.jade.*`, `color.magenta.*`, `color.iris.*`) with the
+  brand colour on 600 exactly. White button text is 4.7:1 on Azure and, because
+  the colours are used as given, 3.2:1 on Jade, 4.0:1 on Magenta and 4.3:1 on
+  Iris. The four old ids still resolve, so a stored choice or a
+  `defaultAccent="emerald"` keeps its colour.
 - `AccentPicker`: a hex code typed into the custom colour stays in the field.
   It used to show the colour before it, because `setAccent` forced a render in
   the middle of the field's own update; without a reveal origin it now joins
