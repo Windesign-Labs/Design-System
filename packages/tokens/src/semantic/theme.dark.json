@@ -199,15 +199,16 @@
       "tertiary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.accent.950}"
+          "$value": "color-mix(in srgb, {color.accent.400} 12%, transparent)",
+          "$description": "Tertiary button on hover. A light wash of the accent, so it lifts whatever surface it sits on (shell, panel or page) instead of laying a deep accent block on it."
         },
         "bg-hover": {
           "$type": "color",
-          "$value": "{color.accent.900}"
+          "$value": "color-mix(in srgb, {color.accent.400} 18%, transparent)"
         },
         "bg-pressed": {
           "$type": "color",
-          "$value": "{color.accent.800}"
+          "$value": "color-mix(in srgb, {color.accent.400} 24%, transparent)"
         },
         "bg-disabled": {
           "$type": "color",

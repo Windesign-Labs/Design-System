@@ -89,6 +89,8 @@
     { "fg": "color.text.primary", "bg": "color.selection.range", "min": 4.5, "usage": "Days inside a selected range" },
     { "fg": "color.text.primary", "bg": "color.selection.range-edge", "min": 4.5, "usage": "Range start/end day" },
     { "fg": "color.action.tertiary.fg", "bg": "color.action.tertiary.bg", "min": 4.5, "usage": "Tertiary (ghost) button" },
+    { "fg": "color.action.tertiary.fg", "bg": "color.action.tertiary.bg", "backdrop": "color.bg.surface", "min": 4.5, "usage": "Tertiary button hovered on a card shell (in dark the fill is a wash over the surface)" },
+    { "fg": "color.action.tertiary.fg", "bg": "color.action.tertiary.bg", "backdrop": "color.bg.sunken", "min": 4.5, "usage": "Tertiary button hovered on a card panel" },
     { "fg": "color.text.on-action", "bg": "color.accent.600", "min": 4.5, "usage": "Primary button in dark mode (terracotta)" },
     {
       "fg": "color.text.on-action", "bg": "color.paper.950", "min": 4.5,

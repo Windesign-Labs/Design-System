@@ -843,6 +843,11 @@ looks right. If you notice you skipped a step, say so plainly and redo it.
      dark separately.
    - **Hover takes the control's shape.** Rounded control, rounded hover;
      round avatar or icon button, round hover. Never a square fill.
+   - **Hover stays light.** An edge never turns the text colour on hover
+     (no \`hover:border-fg\`). A field takes the theme's hover, a light accent
+     edge and wash; an outlined button keeps its edge and takes a soft fill;
+     in dark a tertiary button fills with a wash of the accent, not a deep
+     accent block.
    - **One field, one edge.** A visible label and one \`Input\`; never an
      input inside another bordered box.
    - **Keep the reference's density.** Same information, order and number of

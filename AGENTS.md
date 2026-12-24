@@ -197,10 +197,17 @@ consumes them.
       (`bui-card-framed`) with panels inside (`bui-card-panel`).
     - **Hover takes the control's shape**, **one field has one edge**, and a
       redesign **keeps the reference's density**.
+    - **Hover stays light (U5).** An edge never turns the text colour on
+      hover. A field (`Input`, `Select`, the `ColorPicker` and `FillPicker`
+      triggers) is drawn as `ring ring-inset ring-line-field`, and the theme
+      gives it the one field hover: a light accent edge and wash. An outlined
+      button keeps its edge and takes a 5% wash. In dark a tertiary button
+      fills with a wash of the accent (`bg-action-tertiary`), which lifts the
+      surface it sits on; never a solid deep accent step.
     - In apps, `npx agenticuix lint` is the reuse gate (free) and
       `npx agenticuix check <url>` opens every menu and hovers every control
       to check these (`menu-upward`, `tick-first`, `faint-surface`,
-      `nested-field`, `hover-square`, `slider-tight`).
+      `nested-field`, `hover-square`, `hover-ink`, `slider-tight`).
     - **The slider fits its space (U9).** `Slider` and `RangeSlider` keep two
       looks. Soft (the thick track with the inset knob) is the first choice
       wherever there is room. Line (the thin rail with a ringed thumb) is for

@@ -350,7 +350,9 @@ async function hoverChecks(page) {
       const inView = r.width > 4 && r.height > 4 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== "hidden" && !el.closest("[inert]") && reachable;
       const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
       const dur = s.transitionDuration.split(",").some((d) => parseFloat(d) > 0);
-      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, bg: s.backgroundColor, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected],[aria-pressed="true"]') };
+      // The edge at rest, however it is drawn: a border, an outline or a ring (a box-shadow with only a spread).
+      const edges = [parseFloat(s.borderTopWidth) > 0 ? s.borderTopColor : "", s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 ? s.outlineColor : "", s.boxShadow];
+      return { inView, label: `${el.tagName.toLowerCase()} "${label}"`, dur, bg: s.backgroundColor, edges, selected: el.matches('[aria-selected="true"],[aria-current],[data-selected],[aria-pressed="true"]') };
     });
     if (!info.inView || info.selected) continue;
     tried++;
@@ -379,6 +381,33 @@ async function hoverChecks(page) {
       return { square: st.backgroundColor !== before && alpha > 0.03 && radius < 2 && r.width < 480 && r.height < 120 };
     }, info.bg).catch(() => ({ square: false }));
     if (shape.square) out.push({ check: "hover-square", selector: info.label, detail: "the hover fill has square corners; give it the control radius (rounded-control-md) or rounded-full on a round control" });
+    // An edge that turns the text colour on hover (principle U5): hover is a light touch.
+    const inked = await h.evaluate((el, was) => {
+      const st = getComputedStyle(el);
+      const pixel = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+      const read = (c) => {
+        pixel.clearRect(0, 0, 1, 1);
+        pixel.fillStyle = "transparent";
+        pixel.fillStyle = c;
+        pixel.fillRect(0, 0, 1, 1);
+        return [...pixel.getImageData(0, 0, 1, 1).data];
+      };
+      const text = getComputedStyle(document.documentElement).getPropertyValue("--ds-color-text-primary").trim() || getComputedStyle(document.body).color;
+      const ink = read(text);
+      const isInk = (c) => {
+        if (!c) return false;
+        const p = read(c);
+        return p[3] > 230 && Math.max(Math.abs(p[0] - ink[0]), Math.abs(p[1] - ink[1]), Math.abs(p[2] - ink[2])) <= 10;
+      };
+      // Ring colours in a box-shadow list: the layers with no offset and no blur, only a spread.
+      const rings = (shadow) => (shadow === "none" ? [] : shadow.split(/,(?![^(]*\))/)).map((l) => /^\s*(.+?) 0px 0px 0px ([\d.]+)px( inset)?\s*$/.exec(l)).filter((m) => m && parseFloat(m[2]) > 0).map((m) => m[1]);
+      const border = parseFloat(st.borderTopWidth) > 0 ? st.borderTopColor : "";
+      const outline = st.outlineStyle !== "none" && parseFloat(st.outlineWidth) > 0 ? st.outlineColor : "";
+      if (isInk(border) && !isInk(was[0])) return true;
+      if (isInk(outline) && !isInk(was[1])) return true;
+      return rings(st.boxShadow).some(isInk) && !rings(was[2]).some(isInk);
+    }, info.edges).catch(() => false);
+    if (inked) out.push({ check: "hover-ink", selector: info.label, detail: "the edge turns the text colour on hover; keep hover light: a field takes the theme's accent edge and wash, an outlined button keeps its edge and takes a soft fill" });
     if (d.changed < INVISIBLE) out.push({ check: "hover-invisible", selector: info.label, detail: "hover changes almost nothing" });
     else if (d.mean > LOUD) out.push({ check: "hover-loud", selector: info.label, detail: `hover changes ${(d.mean * 100).toFixed(1)}% on average` });
     else if (!info.dur) out.push({ check: "hover-instant", selector: info.label, detail: "hover has no transition" });
